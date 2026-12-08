@@ -1,10 +1,11 @@
 /* Service worker: offline režim pro studijní průvodce.
    HTML a data: nejdřív síť (aby byly vidět novinky), bez sítě z cache.
    KaTeX a fonty z CDN: nejdřív cache. */
-const V='vutfit-v2';
+const V='vutfit-v3';
 const CORE=['./','index.html','opakovani.html','postup.js','search.json','bank.js','manifest.webmanifest','icon-192.png','icon-512.png',
   'ILG/index.html','IDM/index.html','IZP/index.html','IUS/index.html','IEL/index.html',
-  'ILG/ILG_tahak.html','IDM/IDM_tahak.html','IZP/IZP_tahak.html','IUS/IUS_tahak.html','IEL/IEL_tahak.html'];
+  'ILG/ILG_tahak.html','IDM/IDM_tahak.html','IZP/IZP_tahak.html','IUS/IUS_tahak.html','IEL/IEL_tahak.html',
+  'ILG/ILG_archiv.html','IDM/IDM_karty.html','IDM/IDM_dukazy.html'];
 const CDN=['https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css','https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js','https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js'];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(V);
   await Promise.all(CORE.map(u=>c.add(u).catch(()=>{})));

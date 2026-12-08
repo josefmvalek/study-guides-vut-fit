@@ -15,10 +15,8 @@ def clean(fragment):
 def pages():
     for s in SUBJ:
         yield from sorted(glob.glob(os.path.join(ROOT, s, 'kapitoly', '*.html')))
-        for name in ('index.html', f'{s}_tahak.html', f'{s}_trenazer_zkousky.html'):
-            p = os.path.join(ROOT, s, name)
-            if os.path.exists(p):
-                yield p
+        # všechny stránky předmětu v jeho kořeni: přehled, tahák, trenažér, archiv, karty a další
+        yield from sorted(glob.glob(os.path.join(ROOT, s, '*.html')))
 
 out = []
 for path in pages():
