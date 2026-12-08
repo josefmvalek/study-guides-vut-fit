@@ -154,6 +154,16 @@ a.pp-btn{text-decoration:none;display:inline-flex;align-items:center;justify-con
 .pp-top .pp-cur{color:#c9ced8;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42ch}
 .pp-top .pp-sp{flex:1}
 .pp-top .pp-rvi{display:none}
+/* mobil: větší dotykové cíle a čitelnější seznamy (platí pro všechny stránky) */
+@media(max-width:700px){
+.mobilebar a{min-height:40px;display:inline-flex;align-items:center;font-size:14px}
+.chips button,button.chip,.opsbar select,.grp select,main select{min-height:40px}
+.pp-mark .pp-nx{display:inline-flex;align-items:center;min-height:40px}
+.pnbar a,.topbar>a{display:inline-flex;align-items:center;min-height:40px}
+input.blank,.ctrl input{min-height:32px;font-size:16px}
+ul.must{padding-left:1.25em;list-style:disc outside}
+ul.must li::marker{color:#7a8396}
+}
 @media(max-width:560px){.pp-top{flex-wrap:nowrap;gap:2px;padding:6px 8px}.pp-top .pp-tb{padding:0 8px;min-height:40px}.pp-top .pp-cur{display:none}.pp-top .pp-sep:has(+.pp-cur){display:none}.pp-top .pp-rvt{display:none}.pp-top .pp-rvi{display:inline;font-size:17px}.pp-top .pp-menu span{display:none}}
 .pp-fab{position:fixed;left:14px;bottom:14px;z-index:40;display:none;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:99px;background:#1c202b;color:#e6e8ee;border:1px solid #343b4d;box-shadow:0 8px 24px rgba(0,0,0,.4);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
 .pp-fab.on{display:inline-flex}
