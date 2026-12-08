@@ -287,7 +287,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
 <section id="zkouska" class="wrap">
   <h2><span class="num">01</span>Modelová zkouška</h2>
   <div class="card" id="setup">
-    <div class="toggles" style="margin-top:0"><button class="primary" data-ex="A">1/2023 (27. 1.)</button><button data-ex="B">2/2023 (3. 2.)</button><button data-ex="C">2025</button><button data-ex="G">🎲 Nová náhodná</button>
+    <div class="toggles" style="margin-top:0"><button class="primary" data-ex="A">1/2023 (27. 1.)</button><button data-ex="B">2/2023 (3. 2.)</button><button data-ex="C">2025</button><button data-ex="D">2021</button><button data-ex="E">2020 (sk. B)</button><button data-ex="G">🎲 Nová náhodná</button>
       <label class="muted">čas (min) <input type="number" id="mins" value="100" min="5" max="300" style="width:80px"></label>
       <button class="primary" id="start">▶ Spustit</button></div>
     <p class="muted" style="margin:8px 0 0">Vybraná: <b id="exName"></b>. Po spuštění se zadání zobrazí a běží čas (vpravo nahoře).</p>
@@ -872,11 +872,32 @@ const EX={
    fields:[{l:'U_x =',ans:-12,unit:'V',abs:0.02},{l:'U_out =',ans:12,unit:'V',abs:0.02},{l:'přenos =',ans:4/3,unit:'',abs:0.01}],
    rub:[['$U_x=-U_{out}$ (druhý stupeň invertor)',3,[0]],['KZ ve vz prvního OZ se třemi proudy',2],['$U_{out}=12\\ \\text{V}$',3,[1]],['přenos 4/3',3,[2]]],
    sol:'<p>$U_x=-U_{out}$. $\\frac{U_{in}}R+\\frac{U_x}R+\\frac{U_{out}}{4R}=0$ → $U_{in}=\\frac34U_{out}$ → $U_{out}=12\\ \\text{V}$, přenos $4/3$.</p>'},
-  wave5('zk. 2025 #5',['half','lim'],5)]}
+  wave5('zk. 2025 #5',['half','lim'],5)]},
+ D:{name:'2021 (přepis studenta)',make:()=>{const a=EX.A.make(),b=EX.B.make();return [
+  {...a[2],src:'zk. 2021 #1 (stejný obvod jako 1/2023 #3)'},
+  {...b[2],src:'zk. 2021 #2'},
+  {t:'Sčítačka s OZ',src:'zk. 2021 #3',ch:10,task:`Určete hodnoty rezistorů $R_1$, $R_2$, $R_3$ tak, aby platilo $U_{out}=5u_1+2u_2+u_3$. $R=1000\\ \\Omega$. Zapojení: invertující sčítačka (vstupy přes $R_1$, $R_2$, $R_3$, zpětná vazba $R$) a za ní invertor se dvěma rezistory $R$.`+fig('sum',520,180),
+   fields:[{l:'R_1 =',ans:200,unit:'Ω'},{l:'R_2 =',ans:500,unit:'Ω'},{l:'R_3 =',ans:1000,unit:'Ω'}],
+   rub:[['princip: sčítačka dává $-\\sum\\frac{R}{R_i}u_i$, invertor otočí znaménko',2],['$R_1=R/5=200\\ \\Omega$',3,[0]],['$R_2=R/2=500\\ \\Omega$',3,[1]],['$R_3=R=1000\\ \\Omega$',3,[2]]],
+   sol:'<p>Za sčítačkou je $U_x=-\\left(\\frac{R}{R_1}u_1+\\frac{R}{R_2}u_2+\\frac{R}{R_3}u_3\\right)$, invertor s poměrem 1 dá $U_{out}=-U_x$. Váha $k_i=R/R_i$ → $R_i=R/k_i$: $R_1=200\\ \\Omega$, $R_2=500\\ \\Omega$, $R_3=1000\\ \\Omega$.</p>'},
+  {...rGate({kind:'NAND',R:2200,A:5,B:5}),src:'zk. 2021 #4 (TTL hradlo; hodnoty R v přepisu nečitelné, zadání je zjednodušené)'},
+  {...rGate({kind:'dOR',R:2150,A:5,B:0}),src:'zk. 2021 #5'}];}},
+ E:{name:'2020 (skupina B)',make:()=>{const b=EX.B.make();const U0=6,R1=100,R2=82,R3=300,Ui=U0*R3/(R1+R3),Ri=R2+R1*R3/(R1+R3),op=opPoint(DLED,Ui,Ri);return [
+  {t:'LED graficky',src:'zk. 2020 #1',ch:7,task:`Zdroj $U_0=${U0}\\ \\text{V}$ přes $R_1=${R1}\\ \\Omega$ napájí paralelní větve $R_3=${R3}\\ \\Omega$ a ($R_2=${R2}\\ \\Omega$ v sérii s LED). Náhradou podle Théveninovy věty určete $U_i$ a $R_i$ a graficky pracovní bod LED (charakteristika v grafu).<div style="max-width:470px">${charTaskPlot()}</div><p class="muted">Původní hodnoty z roku 2020 nemáme celé, obvod a postup odpovídají zadání.</p>`,
+   fields:[{l:'U_i =',ans:Ui,unit:'V',abs:0.03},{l:'R_i =',ans:Ri,unit:'Ω',tol:0.02},{l:'I_D ≈',ans:op.I,unit:'A',tol:0.15,abs:0.0015}],
+   rub:[['$U_i$',3,[0]],['$R_i$',3,[1]],['zatěžovací přímka a průsečík',5,[2]]],
+   sol:`<p>$U_i=${U0}\\cdot\\frac{${R3}}{${R1+R3}}=${tx(Ui,3)}\\ \\text{V}$, $R_i=${R2}+${R1}\\|${R3}=${tx(Ri,4)}\\ \\Omega$. Přímka $(${tx(Ui,3)};0)$–$(0;${tx(Ui/Ri*1000,3)}\\ \\text{mA})$, průsečík $U_D\\approx${tx(op.U,2)}\\ \\text{V}$, $I_D\\approx${tx(op.I*1000,3)}\\ \\text{mA}$.</p>`},
+  {...rGate({kind:'NAND',R:2200,A:5,B:0}),src:'zk. 2020 #3 (NAND se spínačem)'},
+  {t:'Impedance a rezonance',src:'zk. 2020 #4',ch:6,task:`Sériově je zapojena paralelní kombinace $R_1\\|L$, kondenzátor $C$ a rezistor $R_2$. $R_1=2\\ \\Omega$, $L=1\\ \\text{H}$, $C=1\\ \\text{F}$, $R_2=1\\ \\Omega$. (a) Určete impedanci $\\hat Z$ pro $\\omega=1\\ \\text{rad/s}$. (b) Určete rezonanční kmitočet $\\omega_r$ (Im $\\hat Z=0$).`,
+   fields:[{l:'Re Z =',ans:1.4,unit:'Ω',abs:0.01},{l:'Im Z =',ans:-0.2,unit:'Ω',abs:0.01},{l:'ω_r =',ans:2/Math.sqrt(3),unit:'rad/s',abs:0.01}],
+   rub:[['$R_1\\|j\\omega L=0{,}4+0{,}8j$',3],['$\\hat Z=1{,}4-0{,}2j$',3,[0,1]],['podmínka Im $\\hat Z=0$ a $\\omega_r=2/\\sqrt3\\approx1{,}155$',5,[2]]],
+   sol:'<p>(a) $\\frac{R_1\\cdot j\\omega L}{R_1+j\\omega L}=\\frac{2j}{2+j}=\\frac{2j(2-j)}{5}=0{,}4+0{,}8j$; $\\hat Z=0{,}4+0{,}8j-j+1=1{,}4-0{,}2j\\ \\Omega$.<br>(b) Im části $R_1\\|L$ je $\\frac{\\omega LR_1^2}{R_1^2+\\omega^2L^2}=\\frac{4\\omega}{4+\\omega^2}$, musí se rovnat $\\frac1{\\omega C}=\\frac1\\omega$: $4\\omega^2=4+\\omega^2$ → $\\omega_r=2/\\sqrt3\\approx1{,}155\\ \\text{rad/s}$.</p>'},
+  {...rGate({kind:'dAND',R:800,A:0,B:5}),src:'zk. 2020 #6'},
+  {...b[2],src:'zk. 2020 #7 (stejné jako 2/2023 #3)'}];}}
 };
 
 /* ---------- náhodné otázky ---------- */
-function rGate(){const kind=pick(['NOR','NAND','dAND','dOR']);const R=kind[0]==='d'?pick([800,1000,2150,2200,4700]):pick([1000,2200,2400,4700]);const A=pick([0,5]),B=pick([0,5]);
+function rGate(o={}){const kind=o.kind||pick(['NOR','NAND','dAND','dOR']);const R=o.R||(kind[0]==='d'?pick([800,1000,2150,2200,4700]):pick([1000,2200,2400,4700]));const A=o.A??pick([0,5]),B=o.B??pick([0,5]);
   if(kind[0]==='d'){const and=kind==='dAND';const f=(a,b)=>and?(a&b):(a|b);let U,I;if(and){U=(A&&B)?5:0.7;I=U===5?0:4.3/R;}else{U=(A||B)?4.3:0;I=U/R;}
     return {t:'Diodové hradlo',ch:7,task:`${and?`Rezistor $R=${R}\\ \\Omega$ z $+5\\ \\text{V}$ do výstupu C, diody katodami ke vstupům A, B`:`Diody anodami ke vstupům A, B, katodami do výstupu C, rezistor $R=${R}\\ \\Omega$ z C na zem`}. Dioda v propustném směru 0,7 V. Doplňte pravdivostní tabulku a určete $U_C$ a $I_R$ pro $U_A=${A}\\ \\text{V}$, $U_B=${B}\\ \\text{V}$.`+fig(and?'and':'or',360,230),
       fields:[...[[0,0],[0,1],[1,0],[1,1]].map(r=>({l:`C pro ${r[0]}${r[1]}:`,ans:String(f(r[0],r[1])),opts:T01})),{l:'U_C =',ans:U,unit:'V',abs:0.02},{l:'I_R =',ans:I,unit:'A',abs:2e-6}],
