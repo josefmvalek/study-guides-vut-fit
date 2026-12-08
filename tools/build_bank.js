@@ -113,6 +113,20 @@ for (const s of SUBJ) {
       add({ id: s + 'x' + hash(strip(lbl) + '|' + strip(rest).slice(0, 60)), s, ch, k: 'past', q: lbl.replace(/^\s*Past\s*[·:]\s*/i, ''), r: [['Proč je to past', rest]] }); }
   }
 }
+/* samostatné balíčky karet: SUBJ/SUBJ_karty.html, <script type="text/plain" id="karty-data">
+   s řádky „kapitola¦typ¦otázka¦odpověď“. Id = SUBJ + 'q' + hash(strip(otázka)), stejně jako na stránce karet. */
+for (const s of SUBJ) {
+  const fp = path.join(ROOT, s, s + '_karty.html');
+  if (!fs.existsSync(fp)) continue;
+  const m = /<script\b[^>]*\bid="karty-data"[^>]*>([\s\S]*?)<\/script>/.exec(fs.readFileSync(fp, 'utf8'));
+  if (!m) continue;
+  for (const line of m[1].split(/\r?\n/)) {
+    const f = line.split('¦'); if (f.length < 4) continue;
+    const ch = parseInt(f[0], 10), q = f[2].trim(), a = f.slice(3).join('¦').trim();
+    if (!ch || !q || !a) continue;
+    add({ id: s + 'q' + hash(strip(q)), s, ch, k: 'fact', t: f[1].trim(), q, r: [['Odpověď', a]] });
+  }
+}
 const json = JSON.stringify({ v: 1, built: new Date().toISOString().slice(0, 10), cards });
 /* bank.js místo JSON: načte se i u stránek otevřených ze složky (file://), kde fetch nefunguje */
 fs.writeFileSync(path.join(ROOT, 'bank.js'), '/* vygenerováno: node tools/build_bank.js */\nwindow.VUTFIT_BANK=' + json + ';\n');
