@@ -74,6 +74,16 @@ textarea{width:100%;min-height:84px;background:#0f1117;color:var(--ink);border:1
 .msg{font-size:14.5px;color:var(--muted)}
 .msg.ok{color:var(--c3)}.msg.no{color:var(--c5)}
 footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+.plan{display:flex;flex-direction:column;gap:10px}
+.pr{display:grid;grid-template-columns:72px 170px 110px minmax(0,1fr);gap:8px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:14px 18px}
+.pr .code{font-weight:800;font-size:20px;color:var(--c);text-decoration:none}
+.pr input[type=date]{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 10px;font:inherit;font-size:15px;color-scheme:dark;width:100%}
+.pr .cd{font-weight:800;font-size:18px;line-height:1.2}.pr .cd small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.pr .cd.hot{color:var(--c5)}
+.pr .td{font-size:15px;color:var(--muted)}.pr .td b{color:var(--ink)}.pr .td a{color:var(--c)}
+.pr.off{opacity:.75}
+.planhint{color:var(--muted);font-size:14.5px;margin:0 0 12px;max-width:80ch}
+@media(max-width:760px){.pr{grid-template-columns:64px minmax(0,1fr) auto}.pr .td{grid-column:1/-1}}
 @media(max-width:860px){.top,.mng{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.resume{padding:22px 20px 20px 24px}.resume .acts .btn.pri{flex:1 1 100%}.cols{height:72px}}
 @media(prefers-reduced-motion:reduce){.sc{transition:none}}
@@ -88,6 +98,11 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
     <div class="act" id="act"></div>
   </div>
 </header>
+<section class="band" style="padding-top:0" id="plan">
+  <h2>Plán do zkoušek</h2>
+  <p class="planhint">Zadej data svých termínů. Podle priorit z osnov a toho, co máš zvládnuté, tu uvidíš, kolik dní zbývá, kolik hodin učení ti chybí a co projít dnes. Data se ukládají jen v tomto prohlížeči.</p>
+  <div class="plan" id="planList"></div>
+</section>
 <main class="band" style="padding-top:0">
   <h2>Předměty</h2>
   <div class="grid" id="grid"></div>
@@ -178,6 +193,38 @@ function render(){
     </article>`;}).join('');
 }
 render();P.onChange(render);
+/* ---------- plán do zkoušek ---------- */
+const PRIO={ILG:[3,4,9,5,2,7,8,6,10,1],IDM:[8,9,4,6,5,2,3,1,12,11,7,10],IZP:[7,3,5,6,4,9,1,2,8,10],IUS:[1,3,2,4,5,8,10,6,7,9],IEL:[1,10,7,8,5,6,3,2,9,4,11]};
+const TK='vutfit-terminy-v1';
+function loadT(){try{const o=JSON.parse(localStorage.getItem(TK)||'null');if(o&&typeof o==='object')return o;}catch(e){}return {IUS:'2026-12-16'};}
+function saveT(o){try{localStorage.setItem(TK,JSON.stringify(o));}catch(e){}}
+function dayDiff(iso){const [y,m,d]=iso.split('-').map(Number);const t=new Date(y,m-1,d),n=new Date();const a=new Date(n.getFullYear(),n.getMonth(),n.getDate());return Math.round((t-a)/864e5);}
+function fmtH(h){return (Math.round(h*2)/2).toString().replace('.',',')+' h';}
+function dny(n){return n===1?'den':n>=2&&n<=4?'dny':'dní';}
+function renderPlan(){
+  const T=loadT();
+  const rows=P.ORDER.map(s=>{const iso=T[s]||'';const d=iso?dayDiff(iso):null;return {s,iso,d};});
+  rows.sort((a,b)=>(a.d===null||a.d<0?1e6:a.d)-(b.d===null||b.d<0?1e6:b.d));
+  $('#planList').innerHTML=rows.map(({s,iso,d})=>{
+    const K=P.CAT[s];const left=PRIO[s].map(n=>K.find(k=>k[0]===n)).filter(k=>k&&P.chState(P.chRec(s,k[0]))!=='done');
+    const hrs=left.reduce((a,k)=>a+(+k[4]||0),0);
+    let cd='<span class="cd"><small>bez data</small>–</span>',td='';
+    const tr=`<a href="${s}/${s}_trenazer_zkousky.html">trenažér</a>`;
+    if(d===null){td=`Zbývá ${left.length} kapitol (${fmtH(hrs)}). Zadej datum a ukážu ti plán na každý den.`;}
+    else if(d<0){cd='<span class="cd"><small>termín</small>proběhl</span>';td='Termín už proběhl. Zadej další, pokud jdeš znovu.';}
+    else{
+      cd=`<span class="cd${d<=3?' hot':''}">${d===0?'dnes':d===1?'zítra':'za '+d+' '+dny(d)}<small>${iso.split('-').reverse().map(Number).join('. ')}</small></span>`;
+      if(d<=1)td=`<b>Den před zkouškou:</b> projdi ${tr}, <a href="${s}/${s}_tahak.html">tahák</a> a <a href="opakovani.html#${s}">opakování chyb</a>. Nové kapitoly už nezačínej.`;
+      else if(!left.length)td=`Všechny kapitoly zvládnuté. Každý den jedna zkouška v ${tr} a <a href="opakovani.html#${s}">opakování chyb</a>.`;
+      else{const per=hrs/(d-1);const today=[];let acc=0;for(const k of left){const h=+k[4]||0;if(today.length&&(acc>=per-0.25||acc+h>per+0.75))break;today.push(k);acc+=h;}
+        td=`<b>Dnes:</b> ${today.map(k=>`<a href="${s}/kapitoly/${k[2]}.html">${k[0]} · ${E(k[1])}</a>`).join(', ')} (${fmtH(acc)}). Celkem chybí ${left.length} kapitol, ${fmtH(hrs)}, tedy asi ${fmtH(per)} denně a poslední den na ${tr}.`;}
+    }
+    return `<div class="pr${d===null||d<0?' off':''}" style="--c:var(${INFO[s].c})"><a class="code" href="${s}/index.html">${s}</a>
+      <input type="date" data-s="${s}" value="${E(iso)}" aria-label="Datum zkoušky ${s}">${cd}<div class="td">${td}</div></div>`;}).join('');
+  document.querySelectorAll('#planList input[type=date]').forEach(i=>i.onchange=()=>{const T=loadT();if(i.value)T[i.dataset.s]=i.value;else delete T[i.dataset.s];saveT(T);renderPlan();});
+}
+renderPlan();P.onChange(renderPlan);
+
 addEventListener('pageshow',e=>{if(e.persisted)render();});
 /* správa postupu */
 const m1=$('#m1'),m2=$('#m2');
