@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IUS 01 · ER diagramy</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#0f1117;--card:#171a23;--card2:#1c202b;--line:#262b38;--text:#e6e8ee;--muted:#9aa3b2;
+  --def:#7aa2f7;--veta:#bb9af7;--postup:#9ece6a;--past:#f7768e;--tip:#e0af68;
+  --r:14px;--sh:0 6px 24px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;}
+code,.mono{font-variant-ligatures:none;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+a{color:var(--def)}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line);background:#0c0e13}
+nav.side .brand{font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+nav.side .ch{font-weight:700;font-size:19px;line-height:1.3;margin-bottom:22px}
+nav.side a{display:block;color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:9px;font-size:15px;border-left:3px solid transparent;transition:all .18s}
+nav.side a:hover{color:var(--text);background:#151821}
+nav.side .pn a{display:inline;padding:0;border:0;font-size:13px;color:var(--def);text-decoration:none}nav.side .pn a:hover{background:none;text-decoration:underline}
+nav.side a.active{color:var(--text);background:#171b26;border-left-color:var(--def)}
+nav.side .progress{height:4px;background:var(--line);border-radius:4px;margin:18px 0 6px;overflow:hidden}
+nav.side .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--veta));transition:width .2s}
+main{padding:40px 28px 120px}
+.wrap{max-width:760px;margin:0 auto}
+.wide{max-width:980px;margin:0 auto}
+section{padding-top:28px;margin-bottom:28px;scroll-margin-top:12px}
+h1{font-size:38px;line-height:1.15;margin:.2em 0 .3em;letter-spacing:-.01em}
+h2{font-size:27px;margin:0 0 .6em;letter-spacing:-.005em}
+h2 .num{color:var(--muted);font-weight:500;margin-right:.35em}
+h3{font-size:20px;margin:1.4em 0 .5em}
+p{margin:.6em 0}
+.muted{color:var(--muted)}
+.badge{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:#1f2430;border:1px solid var(--line);color:var(--muted);margin:0 6px 6px 0;white-space:nowrap}
+.badge.star{color:var(--tip);border-color:#4a3d25}
+.badge.src{color:var(--postup);border-color:#2f4523}
+.hero{background:radial-gradient(1200px 300px at 10% -20%,rgba(122,162,247,.18),transparent),radial-gradient(800px 300px at 100% 0,rgba(187,154,247,.14),transparent),var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--sh)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;box-shadow:var(--sh);margin:16px 0}
+.box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--def);border-radius:var(--r);padding:14px 20px;margin:16px 0;box-shadow:var(--sh)}
+.box>.lbl{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.box.def{border-left-color:var(--def)}.box.def>.lbl{color:var(--def)}
+.box.veta{border-left-color:var(--veta)}.box.veta>.lbl{color:var(--veta)}
+.box.postup{border-left-color:var(--postup)}.box.postup>.lbl{color:var(--postup)}
+.box.past{border-left-color:var(--past)}.box.past>.lbl{color:var(--past)}
+.box.tip{border-left-color:var(--tip)}.box.tip>.lbl{color:var(--tip)}
+.box ol,.box ul{margin:.4em 0;padding-left:1.3em}
+.ex{font-size:.94em;color:var(--muted);margin-top:.4em}
+.ex b{color:var(--text)}
+.ok{color:var(--postup)}.bad{color:var(--past)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid2>*{min-width:0}@media (max-width:700px){.grid2{grid-template-columns:1fr}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.must li{margin:.25em 0}
+.must .badge{margin:0 0 0 6px;font-size:12px;padding:1px 8px}
+/* buttons */
+button,.btn{font:inherit;font-size:15px;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#1f2430;color:var(--text);padding:7px 14px;transition:all .16s}
+button:hover{border-color:#3a4256;background:#252b39}
+button.primary{background:var(--def);color:#0f1117;border-color:var(--def);font-weight:600}
+button.primary:hover{filter:brightness(1.08)}
+button.ghost{background:transparent}
+button:disabled{opacity:.4;cursor:default}
+input[type=text],input[type=number],input.setin{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 10px;width:90px}
+input:focus{outline:none;border-color:var(--def)}
+input[type=range]{accent-color:var(--def);width:100%}
+/* steps */
+.steps{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--postup);border-radius:var(--r);padding:16px 20px;margin:18px 0;box-shadow:var(--sh)}
+.steps .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.steps .title{font-weight:700}
+.steps .task{margin:.5em 0 .8em;padding:10px 14px;background:#12151d;border-radius:10px;border:1px dashed var(--line)}
+.steps .step{display:none;padding:10px 0 10px 42px;position:relative;border-top:1px solid #1f2430;animation:fade .22s ease}
+.steps .step.on{display:block}
+.steps .step::before{content:attr(data-n);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:#1f2a1a;color:var(--postup);font-weight:700;font-size:14px;display:grid;place-items:center}
+.steps .step.final::before{content:"✓";background:var(--postup);color:#0f1117}
+.steps .ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* reveal */
+details.reveal{background:#12151d;border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 14px}
+details.reveal>summary{cursor:pointer;padding:9px 0;color:var(--muted);font-size:15px;list-style:none}
+details.reveal>summary::before{content:"▸ ";transition:.15s}
+details.reveal[open]>summary::before{content:"▾ "}
+details.reveal[open]>summary{color:var(--text)}
+details.reveal>div{padding:0 0 12px}
+.prob{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:14px 0;box-shadow:var(--sh)}
+.prob .q{margin-bottom:6px}
+.lvl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;margin-right:8px}
+.lvl.l1{background:#1d2b1a;color:var(--postup)}.lvl.l2{background:#2e2716;color:var(--tip)}.lvl.l3{background:#2d1820;color:var(--past)}
+/* viz */
+.viz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0;box-shadow:var(--sh)}
+.viz .vgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.viz svg{width:100%;height:auto;background:#0c0e13;border-radius:12px;border:1px solid var(--line);touch-action:none;user-select:none}
+.viz .katex svg{width:100%;height:inherit;background:none;border:0;border-radius:0;touch-action:auto}
+.viz .panel{font-size:15px}
+.readout{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:#12151d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+.readout .k{color:var(--muted)}
+.status{margin-top:10px;padding:8px 12px;border-radius:10px;font-weight:600;font-size:14.5px;background:#1f2430;transition:all .2s}
+.status.good{background:#1d2b1a;color:var(--postup)}
+.status.warn{background:#2e2716;color:var(--tip)}
+.toggles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.toggles label{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;background:#12151d;padding:4px 10px;border-radius:99px;border:1px solid var(--line);cursor:pointer}
+.handle{cursor:grab}
+.handle:active{cursor:grabbing}
+/* quiz */
+.quiz .qitem{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:12px 0}
+.quiz .opts{display:grid;gap:7px;margin-top:8px}
+.quiz .opt{text-align:left;background:#12151d}
+.quiz .opt.right{border-color:var(--postup);background:#1a2617}
+.quiz .opt.wrong{border-color:var(--past);background:#2a1820}
+.quiz .expl{display:none;margin-top:10px;font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.quiz .expl.on{display:block;animation:fade .2s}
+.score{position:sticky;bottom:14px;display:table;margin-left:auto;background:#1f2430;border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-weight:600}
+/* generator */
+.gen .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.gen .typebtn.sel{border-color:var(--def);color:var(--def)}
+.gen .task{font-size:18px;padding:14px 16px;background:#12151d;border-radius:12px;border:1px dashed var(--line);margin:10px 0}
+.gen .fb{margin-top:8px;font-weight:600}
+.streak{color:var(--tip);font-weight:700}
+/* summary */
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sumgrid .box{margin:0}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th .katex{text-transform:none}
+table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.katex{font-size:1.06em}
+.katex-display{margin:.7em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.mobilebar{display:none}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  main{min-width:0;overflow-x:clip}
+  .badge{white-space:normal}
+  table.t{display:block;overflow-x:auto;position:relative}
+  .prob,.box,.steps,.hero li,.card{overflow-x:auto}
+  nav.side{display:none}
+  .mobilebar{display:flex;position:sticky;top:0;z-index:5;background:#0c0e13ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 12px;gap:6px;overflow-x:auto}
+  .mobilebar a{white-space:nowrap;font-size:13px;color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+  .mobilebar a.active{color:var(--text);border-color:var(--def)}
+  main{padding:20px 14px 80px}
+  h1{font-size:30px}
+  .viz .vgrid,.grid2,.grid3,.sumgrid{grid-template-columns:1fr}
+  .hero{padding:22px}
+}
+@media print{
+  :root{--bg:#fff;--card:#fff;--card2:#fff;--line:#ccc;--text:#111;--muted:#444}
+  body{background:#fff;color:#111;font-size:12pt}
+  nav.side,.mobilebar,.steps .ctrl,.gen,.viz .toggles,button{display:none!important}
+  .layout{display:block}
+  .steps .step{display:block!important}
+  .quiz .expl{display:block}
+  .card,.box,.steps,.prob,.viz,.hero,.quiz .qitem{box-shadow:none;background:#fff}
+  section{break-inside:avoid-page}
+}
+/* ---- IUS doplňky ---- */
+.dg{width:100%;height:auto;background:#0c0e13;border-radius:12px;border:1px solid var(--line);display:block}
+.dgwrap{overflow-x:auto;margin:10px 0;-webkit-overflow-scrolling:touch}
+.dgwrap .dg{min-width:var(--minw,0)}
+.dg .bx rect.b{fill:#171b26;stroke:#6b7489;stroke-width:1.4}
+.dg .bx rect.h{fill:#1d2232}
+.dg .bx line{stroke:#6b7489;stroke-width:1}
+.dg .bx text{fill:var(--text);font:13px "JetBrains Mono",ui-monospace,monospace;dominant-baseline:central}
+.dg .bx text.t{font:700 14px Inter,system-ui,sans-serif;text-anchor:middle}
+.dg .bx text.st{font:12px Inter,system-ui,sans-serif;fill:var(--muted);text-anchor:middle}
+.dg .bx tspan.pk{fill:var(--tip);font-size:11.5px}
+.dg .bx tspan.dk{fill:var(--veta);font-size:11.5px}
+.dg .bx.weak rect.b{stroke:var(--veta);stroke-width:2;stroke-dasharray:6 3}
+.dg .bx.obj text.t{text-decoration:underline}
+.dg .bx.attr rect.b{fill:#191d17;stroke:#5d7a45;stroke-dasharray:4 3}
+.dg .lk path,.dg .lk line{stroke:#8a93a8;stroke-width:1.5;fill:none}
+.dg .lk.dash path{stroke-dasharray:6 4}
+.dg .lk text{fill:var(--text);font:12.5px Inter,system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+.dg .lk text.nm{font-weight:600;fill:#c8d3f5}
+.dg .lk text.mu{fill:var(--tip);font:600 12.5px "JetBrains Mono",ui-monospace,monospace}
+.dg .lk text.idf{fill:var(--veta);font-size:11px}
+.dg .lk rect.bg{fill:#0c0e13}
+.dg .lk .mk{fill:#0c0e13;stroke:#8a93a8;stroke-width:1.5}
+.dg .lk .mk.f{fill:#8a93a8}
+.dg .lk .attrln{stroke:#5d7a45;stroke-dasharray:4 3}
+.dg .bad rect.b,.dg .lk.bad path{stroke:var(--past)!important;stroke-width:2.6!important}
+.dg .lk.bad text.nm,.dg .bad text.t{fill:var(--past)}
+.dg .good rect.b,.dg .lk.good path{stroke:var(--postup)!important;stroke-width:2.6!important}
+.dg .mark{fill:var(--past);font:700 13px Inter,system-ui,sans-serif}
+.dg .markc{fill:#2a1820;stroke:var(--past);stroke-width:1.4}
+.dg .ll{stroke:#4b5570;stroke-dasharray:5 4}
+.dg .msg line,.dg .msg path{stroke:#c8d3f5;stroke-width:1.4;fill:none}
+.dg .msg.ret line{stroke-dasharray:5 4;stroke:#8a93a8}
+.dg .msg text{fill:var(--text);font:12.5px "JetBrains Mono",ui-monospace,monospace;text-anchor:middle}
+.dg .msg.cur line,.dg .msg.cur path{stroke:var(--postup);stroke-width:2.4}
+.dg .msg.cur text{fill:var(--postup);font-weight:700}
+.dg .act{fill:#252b3a;stroke:#6b7489}
+.dg .cm text{fill:var(--text);font:12.5px "JetBrains Mono",ui-monospace,monospace}
+.dg .cm text.cur{fill:var(--postup);font-weight:700}
+.dg .cm line.ar{stroke:#c8d3f5;stroke-width:1.4}
+.dg .q text{fill:var(--muted);font:12px Inter,system-ui,sans-serif}
+/* tagger */
+.tagpal{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;position:sticky;top:0;z-index:3;background:var(--card);padding:6px 0}
+.tagpal button{font-size:14px;padding:5px 11px}
+.tagpal button.sel{outline:2px solid currentColor;outline-offset:1px}
+.tagtxt{line-height:2.05;font-size:16px;background:#12151d;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.tg{cursor:pointer;border-radius:6px;padding:2px 3px;border-bottom:2px dotted #4b5570;transition:background .15s}
+.tg:hover{background:#1f2430}
+.c-E{color:#7aa2f7}.c-A{color:#c0caf5}.c-K{color:#e0af68}.c-R{color:#9ece6a}.c-V{color:#73daca}.c-X{color:#9aa3b2}
+.tg.t-E{background:rgba(122,162,247,.22);border-bottom-color:#7aa2f7}
+.tg.t-A{background:rgba(192,202,245,.13);border-bottom-color:#c0caf5}
+.tg.t-K{background:rgba(224,175,104,.22);border-bottom-color:#e0af68}
+.tg.t-R{background:rgba(158,206,106,.2);border-bottom-color:#9ece6a}
+.tg.t-V{background:rgba(115,218,202,.2);border-bottom-color:#73daca}
+.tg.t-X{background:rgba(154,163,178,.16);border-bottom-color:#9aa3b2;text-decoration:line-through}
+.tg.ok{box-shadow:inset 0 -3px 0 var(--postup)}
+.tg.no{box-shadow:inset 0 -3px 0 var(--past);background:rgba(247,118,142,.18)}
+.tg sup{font-size:10px;font-weight:700;margin-left:2px}
+.taglist{font-size:15px;margin:10px 0}
+.taglist li{margin:4px 0}
+/* kartičky */
+.fc{perspective:1000px;margin:12px 0}
+.fc .card3{min-height:170px;background:#12151d;border:1px solid var(--line);border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;transition:border-color .2s}
+.fc .card3:hover{border-color:#3a4256}
+.fc .front{font-size:20px;font-weight:600;text-align:center}
+.fc .back{font-size:16px;color:var(--text);animation:fade .2s}
+.fc .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:6px;gap:8px;flex-wrap:wrap}
+.fc .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+/* odpověď vlastními slovy */
+.ans{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tip);border-radius:var(--r);padding:14px 20px;margin:16px 0;box-shadow:var(--sh)}
+.ans .qq{font-weight:600}
+.ans textarea{width:100%;min-height:110px;font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;margin:10px 0 6px;resize:vertical}
+.ans textarea:focus{outline:none;border-color:var(--tip)}
+.ans .model{display:none;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.ans .model.on{display:block;animation:fade .2s}
+.ans .rub label{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:6px 0;cursor:pointer}
+.ans .rub input{margin-top:5px;accent-color:var(--postup);flex:none}
+.ans .pts{font-weight:700;color:var(--tip)}
+/* výběr z možností v řádcích */
+.choice{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+.choice select{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:5px 8px;max-width:100%}
+.choice .r{grid-column:1/-1;font-size:14px;color:var(--muted);margin:-2px 0 6px}
+.cmpt{width:100%}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
+.kv div{background:#12151d;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--muted)}
+.kv div b{display:block;font-size:20px;color:var(--text)}
+.kv div.good{border-color:var(--postup)}.kv div.good b{color:var(--postup)}
+.kv div.bad{border-color:var(--past)}.kv div.bad b{color:var(--past)}
+pre.code{font-variant-ligatures:none;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;line-height:1.55;background:#0c0e13;border:1px solid var(--line);border-radius:12px;padding:12px 0;overflow-x:auto;margin:10px 0}
+pre.code .ln{display:block;padding:0 14px 0 0;white-space:pre}
+pre.code .ln::before{content:attr(data-n);display:inline-block;width:2.6em;padding-right:.9em;text-align:right;color:#4b5570}
+pre.code .ln.hit{background:rgba(158,206,106,.16)}
+pre.code .ln.miss{background:rgba(247,118,142,.12)}
+pre.code .ln.cur{box-shadow:inset 4px 0 0 var(--tip)}
+.kw{color:#bb9af7}.cm2{color:#6b7385}.nu{color:#ff9e64}.st2{color:#9ece6a}
+.tl{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:8px 0}
+.tl div{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#0f1117;overflow:hidden;white-space:nowrap}
+.tl .up{background:var(--postup)}.tl .dn{background:var(--past)}.tl .sv{background:var(--tip)}
+@media (max-width:900px){.choice{grid-template-columns:1fr}.fc .front{font-size:18px}.tagtxt{font-size:15px}}
+@media print{.dg{background:#fff}.dg .bx rect.b{fill:#fff;stroke:#333}.dg .bx rect.h{fill:#eee}.dg .bx text,.dg .lk text,.dg .msg text,.dg .cm text{fill:#111}.dg .lk path,.dg .msg line{stroke:#333}.ans .model{display:block}.ans textarea,.tagpal{display:none}.fc .back{display:block}}
+main select{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;max-width:100%}
+.dg .bx.abs text.t{font-style:italic}
+
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side" id="side">
+  <div class="brand">IUS · Softwarové inženýrství</div>
+  <div class="ch">1 · ER diagramy</div>
+  <a href="#uvod">Co musíš umět</a>
+  <a href="#intuice">Intuice</a>
+  <a href="#teorie">Teorie</a>
+  <a href="#viz">Interaktivně</a>
+  <a href="#priklady">Řešené příklady</a>
+  <a href="#pasti">Časté chyby</a>
+  <a href="#procvic">Procvičování</a>
+  <a href="#generator">Generátor úloh</a>
+  <a href="#kviz">Kvíz</a>
+  <a href="#shrnuti">Tahák kapitoly</a>
+  <div class="progress"><i id="prog"></i></div>
+  <div class="muted pn" style="font-size:13px">Další: <a href="IUS_02_diagram_trid.html">2 · Diagram tříd a objektů</a><br><a href="../IUS_trenazer_zkousky.html">Trenažér</a> · <a href="../IUS_tahak.html">Tahák</a> · <a href="../index.html">Přehled IUS</a></div>
+</nav>
+<main>
+<div class="mobilebar" id="mbar"><a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a><a href="../index.html">↑ Přehled</a></div>
+<section id="uvod" class="wrap" data-nav="Co musíš umět" data-short="Úvod">
+  <div class="hero">
+    <span class="badge">IUS · kapitola 1 z 10</span>
+    <span class="badge star">Priorita ★★★</span>
+    <span class="badge">≈ 6 h studia</span>
+    <span class="badge src">otázka 6 · 20 b z 60</span>
+    <h1>ER diagramy ze slovního zadání</h1>
+    <p class="muted">ER diagram je v <b>každém</b> termínu a nese třetinu zkoušky. Zkoušející k němu píše dlouhé komentáře, za co strhával, a ty jsou základem téhle kapitoly. Jeho škála: <b>15–20 b</b> velmi dobré, <b>10–14 b</b> stačí na projití, <b>7–9 b</b> projdeš, když ti téma sedne, <b>6 b a méně</b> je potřeba na ER ještě zapracovat.</p>
+    <h3 style="margin-top:1em">Co musíš umět ke zkoušce</h3>
+    <ul class="must">
+      <li>Ze zadání vybrat entitní množiny, atributy a primární klíče a nepřidat nic, co zadání nepotřebuje <span class="badge src">všechny termíny</span></li>
+      <li>Každý vztah <b>pojmenovat</b> a na obou koncích uvést <b>kardinalitu i členství</b> (0..1, 1, 0..*, 1..*) <span class="badge src">komentář 25-26/3 a 4</span></li>
+      <li>Poznat slabou entitní množinu a její diskriminátor (okruh číslovaný v rámci památky, prohlídka podle času začátku) <span class="badge src">24-25/1</span></li>
+      <li>Vztah M:N s atributem (počet osob v kategorii, spotřebované množství, část povolenky) <span class="badge src">24-25/1, 25-26/1, 25-26/2</span></li>
+      <li>Historii hodnot modelovat samostatnou entitní množinou (ceny od–do, proměnné vlastnosti v čase) <span class="badge src">24-25/1, 25-26/3</span></li>
+      <li>Pokročilé techniky: unární vztah, generalizace (dědičnost), UNION <span class="badge src">25-26/1, 3, 4</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="intuice" class="wrap" data-nav="Intuice">
+  <h2><span class="num">01</span>Intuice</h2>
+  <p>ER diagram je <b>plán databáze</b>: říká, co si systém musí pamatovat, ne co lidé se systémem dělají. Krabice jsou „věci“, o kterých si něco pamatujeme (Klient, Účet), čáry jsou „vztahy“ mezi nimi (Klient <i>vlastní</i> Účet). U čáry jsou čísla, která říkají, kolik věcí z druhé strany se smí k jedné věci připojit.</p>
+  <div id="introDg"></div>
+  <p>Čti diagram <b>od krabice přes čáru k číslu u druhé krabice</b>: „Jeden Klient vlastní <b>0..*</b> Účtů“ a „Jeden Účet je vlastněn <b>právě 1</b> Klientem“. Disponovat účtem ale může víc klientů a jeden klient může disponovat víc účty, proto vztah <i>disponuje</i> má na obou koncích <b>0..*</b> (M:N) a teprve tam se vejde atribut vztahu <i>limit</i>: limit nepatří klientovi (má víc účtů) ani účtu (má víc disponentů), ale dvojici klient–účet.</p>
+  <div class="box tip"><div class="lbl">Jak to vidí zkoušející</div>„Základním problémem při návrhu a implementaci databáze jsou <b>duplicity</b>.“ Každý údaj se zadává jednou a mění se na jednom místě. Většina bodových ztrát vzniká tím, že něco chybí (entitní množina, vztah) nebo že je údaj na místě, kam se nevejde (cena bez historie, počet osob u vstupenky).</div>
+</section>
+
+<section id="teorie" class="wrap" data-nav="Teorie">
+  <h2><span class="num">02</span>Teorie a notace z přednášky</h2>
+  <div class="box def"><div class="lbl">Definice (přednáška 3)</div>
+    <b>Entita</b> je věc reálného světa rozlišitelná od jiných (klient K999). <b>Entitní množina</b> (EM) je množina entit stejného typu se stejnými atributy (Klient). <b>Atribut</b> je vlastnost, která nás v kontextu problému zajímá. <b>Vztah</b> je asociace mezi entitami, <b>vztahová množina</b> je množina vztahů stejného typu (Klient <i>vlastní</i> Účet). <b>Stupeň</b> vztahu: unární (reflexivní), binární, ternární.
+    <div class="ex"><b>Příklad:</b> EM Památka s atributy kód, název, typ. <b>Protipříklad:</b> „Správce zadává prohlídky“ není vztah, je to činnost; data o prohlídce se ukládají, kdo klikal, ne.</div>
+  </div>
+  <div class="box def"><div class="lbl">Kardinalita a členství</div>
+    <b>Kardinalita</b> = <b>maximální</b> počet vztahů, ve kterých může jedna entita participovat (1, N neboli *). <b>Členství</b> (účast) = <b>minimální</b> počet (0 volitelné, 1 povinné). Na zkoušce se píšou dohromady jako <code>min..max</code>: <code>0..1</code>, <code>1</code> (=1..1), <code>0..*</code>, <code>1..*</code>.
+    <div class="ex">Číslo u krabice <b>B</b> říká, kolik entit B patří k <b>jedné</b> entitě A. Typ vztahu se pozná podle maxim: 1:1, 1:N, M:N.</div>
+  </div>
+  <div class="box def"><div class="lbl">Notace na zkoušce (UML styl, přednáška 3)</div>
+    EM je obdélník: nahoře jméno, pod čarou atributy. Primární klíč <code>&lt;&lt;PK&gt;&gt;</code>, složený klíč = víc atributů s <code>&lt;&lt;PK&gt;&gt;</code>. Slabá EM má stereotyp <code>&lt;&lt;weak&gt;&gt;</code>, její dílčí identifikátor (diskriminátor) <code>&lt;&lt;D&gt;&gt;</code> a identifikující vztah <code>&lt;&lt;identif&gt;&gt;</code>. Atributy vztahu jsou v obdélníku připojeném přerušovanou čarou ke vztahu. Dědičnost: šipka s prázdným trojúhelníkem k obecné EM.
+  </div>
+  <div class="box def"><div class="lbl">Identifikátor (primární klíč)</div>
+    Entity musí být identifikovatelné. Hodnota klíče je unikátní (a minimální), jen <b>v rámci vyvíjeného systému</b>. Klíč je jednoduchý nebo složený. Když zadání žádný identifikátor nenabízí, přidej umělý (kód, číslo).
+    <div class="ex"><b>Past:</b> „číslo jednací je jednoznačné <i>v daném státě</i>“ samo klíčem není. Buď složený klíč (kód státu + číslo), nebo diskriminátor slabé EM závislé na Státu.</div>
+  </div>
+  <div class="box def"><div class="lbl">Slabá entitní množina</div>
+    Nemá identifikátor z vlastních atributů. Identifikuje ji <b>PK dominantní (identifikující) EM + diskriminátor</b> a je na ní existenčně závislá. Pravidla z přednášky: (1) slabá, když entita zmizí spolu s identifikující entitou (Objednávka → Položka objednávky); (2) co má samo jednoznačný atribut, slabé být nemá; (3) <b>když váháš, modeluj silnou</b>.
+    <div class="ex"><b>Ze zkoušky:</b> Prohlídkový okruh je číslovaný v rámci Památky → slabá EM s <code>&lt;&lt;D&gt;&gt; číslo okruhu</code>. Prohlídka je určena časem začátku v rámci okruhu → slabá s <code>&lt;&lt;D&gt;&gt; datum a čas začátku</code>. Čas sám klíčem být nemůže, ve stejný čas začínají prohlídky na jiných památkách.</div>
+  </div>
+  <div class="box def"><div class="lbl">Atribut vztahu a vazební EM</div>
+    Atribut vztahu použij, když atribut <b>nelze přiřadit ani jedné</b> z entit. Typicky u <b>M:N</b>. U vztahu 1:N patří atribut do EM na straně N („dávat atribut k vztahu typu 1:N je zcela zbytečné“, komentář 2017).<br>
+    Když se tatáž dvojice entit může ve vztahu objevit <b>opakovaně</b> (nádoba uložená do téže místnosti vícekrát), atribut vztahu nestačí: vztah se povýší na <b>vazební EM</b> (Uložení) s klíčem PK Nádoby + PK Místnosti + čas, nebo na slabou EM závislou na Nádobě.
+  </div>
+  <div class="box veta"><div class="lbl">Pravidla návrhu ERD (přednáška 3)</div>
+    <ul>
+      <li>zobrazujeme jen data a jejich vztahy, <b>žádné procesy</b>; jen perzistentní data</li>
+      <li>každý atribut jen jednou; <b>žádné cizí klíče</b> jako atributy, to jsou vztahy</li>
+      <li>jen nezbytné vztahy: Učitel učí Předmět, který má zapsaný Student ⇒ Učitel učí Studenta je <b>redundantní</b></li>
+      <li>celý systém (úřad, firma, která IS objednala) do ERD nepatří</li>
+      <li>pozor na EM bez atributů, jen s identifikátorem, s jediným výskytem, nebo s cizími atributy</li>
+      <li>entita, nebo atribut? Je-li hodnota důležitá, i když neexistuje entita s touto hodnotou (seznam barev, kategorií, chemických prvků), je to <b>entita</b></li>
+    </ul>
+  </div>
+  <div class="box def"><div class="lbl">Rozšíření ER (EER): generalizace, UNION, unární vztah</div>
+    <b>Generalizace/specializace</b> (vztah is-a): podtypy dědí atributy i vztahy, identifikátor podtypu je stejný jako u nadtypu. Omezení: <b>disjunktní</b> (nejvýš jeden podtyp) × <b>překrývající</b>; <b>úplná</b> (každá entita v některém podtypu) × <b>částečná</b>.<br>
+    <b>UNION (kategorie)</b>: jedna role, kterou může hrát entita z <i>různých</i> EM. Odběratel paliva je Fyzická <i>nebo</i> Právnická osoba (25-26/1, „přímo ukázková situace pro UNION“).<br>
+    <b>Unární vztah</b>: EM ve vztahu sama se sebou. Těleso obíhá kolem tělesa, Kategorie je součástí Kategorie, Potravina je alternativou Potraviny, uprchlík je příbuzný s uprchlíkem.
+  </div>
+  <div class="box postup"><div class="lbl">Postup · ER diagram ze zadání (přednáška 3 + praxe zkoušky)</div>
+    <ol>
+      <li><b>Přečti celé zadání</b> a podtrhni podstatná jména (kandidáti na EM a atributy) a slovesa mezi nimi (kandidáti na vztahy). Informace jsou schválně rozházené po textu.</li>
+      <li>Pro každou EM vypiš atributy ze zadání a urči <b>primární klíč</b>. Nemá-li vlastní, je to slabá EM (diskriminátor) nebo přidej umělý kód.</li>
+      <li>U každého atributu se zeptej: <b>mění se v čase a je potřeba historie?</b> Má víc hodnot? Je to seznam, který existuje sám o sobě? Pak samostatná EM.</li>
+      <li>Nakresli vztahy, <b>každý pojmenuj</b>. Dvě různé role téže EM (výrobce × dodavatel, kdo uložil × kdo vyzvedl) = dva vztahy.</li>
+      <li>Na <b>oba konce</b> každého vztahu napiš <code>min..max</code>.</li>
+      <li>Atribut, který patří dvojici entit (M:N), dej <b>do vztahu</b>.</li>
+      <li>Škrtni <b>redundantní</b> vztahy (dají se odvodit přes jiné) a EM, které zadání nepotřebuje (zákazník kvůli GDPR, úřad, správce).</li>
+    </ol>
+  </div>
+  <div class="box tip"><div class="lbl">Jak zkoušející boduje (komentáře 2017–2026)</div>
+    Nejdražší: <b>chybějící entitní množina</b>, nepojmenované vztahy („diagram nepoužitelný“, citelná ztráta). Pak <b>chybějící vztah</b>. <b>Nadbytečný vztah</b> stojí polovinu chybějícího. Nejlevnější jsou chyby v <b>kardinalitě a členství</b>; neoznačená slabá EM je „poměrně malá chyba“. Domyšlení navíc (PSČ, číselník obcí) může vnímat pozitivně, ale EM pro Návštěvníky, Správce nebo samotný úřad negativně.
+  </div>
+</section>
+
+<section id="viz" class="wide" data-nav="Interaktivně">
+  <h2 class="wrap"><span class="num">03</span>Interaktivně</h2>
+  <div class="viz">
+    <h3 style="margin-top:0">A · Kardinalita a členství: nastav a přečti</h3>
+    <p class="muted" style="margin-top:0">Vyber situaci a nastav min..max na obou koncích. Dole se diagram přečte česky oběma směry. U předvoleb ze zkoušek ukáže, jestli souhlasíš se vzorovým řešením.</p>
+    <div class="opsbar"><select id="kPre"></select></div>
+    <div class="choice" id="kSel"></div>
+    <div id="kDg"></div>
+    <div class="panel" id="kOut"></div>
+  </div>
+  <div class="viz">
+    <h3 style="margin-top:0">B · Rozbor zadání: označ fráze jako u zkoušky</h3>
+    <p class="muted" style="margin-top:0">Vyber v liště typ a klikej na podtržené fráze. <span class="c-E">entitní množina</span>, <span class="c-A">atribut</span>, <span class="c-K">klíč nebo diskriminátor</span>, <span class="c-R">vztah</span>, <span class="c-V">atribut vztahu</span>, <span class="c-X">nemodelovat</span> (činnost, odvoditelný údaj, nadbytečná entita). Pak vyhodnoť a porovnej se vzorovým diagramem. Zadání jsou ze zkoušek 2011, 2018, 2025 a 2026.</p>
+    <div id="tagger"></div>
+  </div>
+  <div class="viz">
+    <h3 style="margin-top:0">C · Najdi chyby: studentské řešení zadání Památky</h3>
+    <p class="muted" style="margin-top:0">Diagram níž je typické odevzdané řešení. U každého očíslovaného místa rozhodni, jestli je to chyba. Po vyhodnocení uvidíš, kolik by to stálo podle komentářů zkoušejícího.</p>
+    <div id="errDg"></div>
+    <div id="errList"></div>
+    <div class="row" style="display:flex;gap:8px;margin-top:10px"><button class="primary" id="errEv">Vyhodnotit</button><button class="ghost" id="errRs">Znovu</button></div>
+    <div id="errFb" class="fb"></div>
+  </div>
+</section>
+
+<section id="priklady" class="wrap" data-nav="Řešené příklady" data-short="Příklady">
+  <h2><span class="num">04</span>Řešené příklady</h2>
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 1 · Prodej vstupenek na památky (MONEY)</div><span class="badge src">zkouška 2. 1. 2025, otázka 6, 20 b</span></div>
+    <div class="task">NPÚ chce systém pro prodej vstupenek. Památka má kód, název, typ, adresu, obec, kraj, e-mail, web a prohlídkové okruhy <b>očíslované v rámci památky</b> (název, popis, omezení, zda s průvodcem). Správci zadávají prohlídky okruhu s datem a časem začátku (na okruhu nemůže začít víc prohlídek současně), jazykem a kapacitou. Vstupenka (unikátní číslo, datum vystavení, způsob úhrady a doručení, e-mail) je na jednu prohlídku, ale pro <b>víc osob v různých kategoriích</b>. Správci určují, které kategorie (název, podmínky přiznání) nabízejí pro okruh a za kolik, a systém musí držet <b>kompletní historii cen</b> (od kdy do kdy). <i>Celé zadání je v nástroji B.</i></div>
+    <div class="step" data-n="1"><b>Kandidáti na EM:</b> Památka, Prohlídkový okruh, Prohlídka, Vstupenka, Kategorie vstupného. Správci, NPÚ a návštěvníci jen „dělají činnosti“, data o nich zadání nechce → nemodelovat (EM Návštěvník zkoušející vnímal negativně: zdržuje prodej, GDPR).</div>
+    <div class="step" data-n="2"><b>Klíče:</b> Památka má kód (PK), Vstupenka unikátní číslo (PK). Okruh je číslovaný <i>v rámci památky</i> → slabá EM, <code>&lt;&lt;D&gt;&gt; číslo okruhu</code>, identifikující vztah k Památce. Prohlídka je jednoznačná časem začátku <i>jen v rámci okruhu</i> → slabá EM s <code>&lt;&lt;D&gt;&gt; datum a čas začátku</code>. Kategorie identifikátor nemá → přidej <code>&lt;&lt;PK&gt;&gt; kód kategorie</code>.</div>
+    <div class="step" data-n="3"><b>Historie:</b> cena se mění a je třeba vědět, od kdy do kdy platila. Atribut vztahu Okruh–Kategorie by unesl jen <b>jednu</b> cenu na dvojici. Proto samostatná EM <b>Cena</b>: klíč z PK Okruhu + PK Kategorie + <code>platí od</code>, atributy platí do a částka. Kategorie je společná pro všechny památky (jednotné věkové hranice), cenu si určuje okruh.</div>
+    <div class="step" data-n="4"><b>M:N s atributem:</b> jedna vstupenka může mít víc kategorií (2 dospělí + 1 dítě) a kategorie je na mnoha vstupenkách. Počet osob nejde dát ani do Vstupenky, ani do Kategorie → <b>atribut vztahu</b> Vstupenka–Kategorie.</div>
+    <div class="step" data-n="5"><b>Vztahy a čísla:</b> Památka 1 — <i>má</i> — 0..* Okruh; Okruh 1 — <i>koná se</i> — 0..* Prohlídka; Prohlídka 1 — <i>na</i> — 0..* Vstupenka; Vstupenka 0..* — <i>pro osoby</i> — 1..* Kategorie; Okruh 1 — 0..* Cena; Kategorie 1 — 0..* Cena.</div>
+    <div class="step final" data-n="6">Hotový diagram (adresu stačí jako jeden atribut, kraj je v zadání výslovně):<div id="ex1Dg"></div></div>
+  </div>
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 2 · Chemická laboratoř (IS CHERT)</div><span class="badge src">zkouška 9. 1. 2026, otázka 6; přednáška 3</span></div>
+    <div class="task">Laboratoř nakupuje chemikálie od výrobců s vlastními katalogovými čísly (IČO výrobce + katalogové číslo; název, vzorec, čistota, molekulová hmotnost, skupenství, forma, účel, množství s jednotkou, zda je hořlavina, výbušnina, jed). Každá nádoba má evidenční číslo, kdy a za kolik byla pořízena, kdy a kde byla uložena, pro jaké pokusy použita a kdy vyřazena. Místnost: kód budovy, patro, číslo na patře, název; systém kontroluje skladování hořlavin, výbušnin, jedů a zda pokusy probíhají v laboratořích. Zapisuje se, kdy a kým byla nádoba do místnosti uložena (i opakovaně), popis umístění, kdy a kým vyzvednuta. Spotřeba: kdy a kolik z které nádoby pro pokus. Pokusy jsou číslované v rámci dne, vedoucí pracovník (osobní číslo, jméno, příjmení, telefon, e-mail) pokus popíše, uvede místnost, začátek a konec.</div>
+    <div class="step" data-n="1"><b>Chemikálie × Nádoba</b> je jako zboží × konkrétní kus: obecné údaje do Chemikálie (složený PK <code>IČO výrobce + katalogové číslo</code>), kusové do Nádoby (PK evidenční číslo). EM Výrobce s jediným atributem nebyla chyba, ale není nutná.</div>
+    <div class="step" data-n="2"><b>Booleovské atributy:</b> hořlavina, výbušnina, jed jsou <b>tři</b> atributy Chemikálie (látka může být hořlavá i jedovatá, „typ látky“ nestačí). Místnost dostane čtyři: smí hořlaviny, výbušniny, jedy, je laboratoř.</div>
+    <div class="step" data-n="3"><b>Uložení:</b> nádoba může jít do téže místnosti opakovaně → atribut vztahu nestačí. EM <b>Uložení</b> (slabá na Nádobě, <code>&lt;&lt;D&gt;&gt; datum a čas uložení</code>, popis umístění, čas vyzvednutí). Kdo uložil a kdo vyzvedl jsou <b>dva vztahy</b> k Pracovníkovi, ne atributy (častá chyba: cizí klíče místo vztahů).</div>
+    <div class="step" data-n="4"><b>Pokus:</b> číslovaný v rámci dne → složený PK <code>datum + číslo pokusu</code>; atribut <b>popis</b> (pracovník ho do systému píše, často se přehlédl), začátek, konec. Vztahy: Pracovník <i>vede</i> Pokus, Pokus <i>probíhá v</i> Místnosti.</div>
+    <div class="step" data-n="5"><b>Spotřeba</b> je M:N Pokus–Nádoba (pokus bere z více nádob, nádoba slouží více pokusům) s atributy <b>čas a množství</b>.</div>
+    <div class="step final" data-n="6">Hotový diagram:<div id="ex2Dg"></div></div>
+  </div>
+</section>
+
+<section id="pasti" class="wrap" data-nav="Časté chyby" data-short="Chyby">
+  <h2><span class="num">05</span>Časté chyby a pasti (z komentářů zkoušejícího)</h2>
+  <div class="box past"><div class="lbl">Past · nepojmenované vztahy, chybějící členství</div>„Pokud nepojmenujete vztahy, je diagram nepoužitelný – protože vím, jaké vztahy mají v diagramu být, tak pokračuji v hodnocení, ale bodová ztráta je velice citelná.“ Vždy jméno + <code>min..max</code> na obou koncích.</div>
+  <div class="box past"><div class="lbl">Past · historie jako atribut vztahu</div>Cena „od–do“, vlastnosti civilizace v čase, změny stavu studia, změny pracovního poměru: atribut vztahu unese jednu hodnotu na dvojici. Je potřeba <b>samostatná (slabá) EM</b> s časem v klíči.</div>
+  <div class="box past"><div class="lbl">Past · údaj dvojice dán do jedné strany</div>Počet osob kategorie na vstupence, množství CO₂ z povolenky na dodávku, procento éčka v potravině, podíl prvku ve složení tělesa: M:N → <b>atribut vztahu</b>.</div>
+  <div class="box past"><div class="lbl">Past · duplicitní EM pro role</div>Dodavatel je také Právnická osoba; výrobce i dovozce je Firma; majitel i klient je Uživatel. Jedna EM a <b>dva vztahy</b> pro dvě role (s různou kardinalitou: výrobce právě 1, dodavatelů 0..*).</div>
+  <div class="box past"><div class="lbl">Past · cizí klíč místo vztahu</div>„Kdo nádobu uložil“, „do které místnosti“, „kdo změnu provedl“ jsou vztahy. Atribut <i>osobní číslo pracovníka</i> v Uložení zkoušející škrtá.</div>
+  <div class="box past"><div class="lbl">Past · redundantní vztah</div>Recept → Alergen není potřeba, systém alergeny zjistí přes doporučené Potraviny. Počty hlasů v okresech se sečtou z okrsků. Nadbytečné stojí polovinu chybějícího, ale stojí.</div>
+  <div class="box past"><div class="lbl">Past · lokálně jednoznačné číslo jako PK</div>Číslo pracovního poměru unikátní na škole, IČO unikátní ve státě, číslo jednací unikátní ve státě → diskriminátor slabé EM nebo složený klíč.</div>
+  <div class="box past"><div class="lbl">Past · seznam do jednoho textového atributu</div>Vybavení chaty, složení tělesa z prvků, souřadnice x, y, z v jednom atributu. Seznam s vlastními údaji = EM; tři souřadnice = tři atributy.</div>
+  <div class="box past"><div class="lbl">Past · činnost jako vztah</div>„Uživatel vybírá vybavení“, „majitel zadává sazby“, „správce zadává prohlídky“ popisují práci se systémem, ne uložená data.</div>
+  <div class="box tip"><div class="lbl">Tip ke zkoušce</div>Kresli od nejvíc „samostatných“ EM (Památka, Pracovník), slabé dej vedle jejich identifikující EM. Nech si místo: zadání i řešení se mají vejít na jednu A4. Na konci projdi checklist: PK u každé silné EM, <code>&lt;&lt;D&gt;&gt;</code> u slabé, jméno u každého vztahu, oba konce min..max.</div>
+</section>
+
+<section id="procvic" class="wrap" data-nav="Procvičování">
+  <h2><span class="num">06</span>Procvičování: celá zadání</h2>
+  <p class="muted">Nakresli na papír, pak odkryj kostru řešení. Počítej si body podle škály: chybějící EM a nepojmenované vztahy bolí nejvíc, kardinalita nejméně.</p>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span><b>Útulek pro psy.</b> Psovi IS přidělí unikátní číslo, ošetřovatel určí jméno a zaznamená plemeno, pohlaví, přibližný rok narození, čas přijetí, kdo psa přivedl, identifikační číslo a způsob identifikace, datum posledního očkování. Výdaje (typ, datum, číslo dokladu, částka) jedna číselná řada, některé souvisí se psem. Adopční poplatek, čas vyzvednutí a uhrazený poplatek. Majitel i ten, kdo psa přivedl: jméno, příjmení, titul, rodné číslo (unikátní), typ a číslo dokladu, adresa, telefon, e-mail. Kontroly u majitele: alespoň týden od sebe, datum, hodnocení, popis. <span class="badge src">zkouška 9. 1. 2012, vzorové řešení FIT</span></div>
+    <details class="reveal"><summary>Kostra řešení</summary><div><ul>
+      <li><b>Pes</b> (&lt;&lt;PK&gt;&gt; číslo psa, jméno, plemeno, pohlaví, rok narození, čas přijetí, způsob identifikace, identifikační číslo, datum očkování, adopční poplatek, čas vyzvednutí, uhrazená částka)</li>
+      <li><b>Osoba</b> (&lt;&lt;PK&gt;&gt; RČ, jméno, příjmení, titul, typ dokladu, číslo dokladu, adresa, telefon, e-mail): jedna EM pro obě role</li>
+      <li><b>Výdaj</b> (&lt;&lt;PK&gt;&gt; číslo výdaje, typ, datum, číslo dokladu, částka)</li>
+      <li><b>Kontrola</b> &lt;&lt;weak&gt;&gt; (&lt;&lt;D&gt;&gt; datum, hodnocení, popis): mezi kontrolami je aspoň týden, datum tedy stačí jako diskriminátor</li>
+      <li>Osoba 1 — <i>přivedla</i> — 0..* Pes; Osoba 0..1 — <i>majitel</i> — 0..* Pes; Pes 0..1 — <i>souvisí s</i> — 0..* Výdaj; Pes 1 — <i>provedena</i> &lt;&lt;identif&gt;&gt; — 0..* Kontrola</li></ul>Diagram je v nástroji B (záložka Útulek).</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span><b>Elektronická evidence diamantů (EED).</b> Trpaslík: jméno (unikátní), datum narození, výška, váha, na které směny a na jaké pozici nastoupil (v rámci směny právě jedna pozice), jaké nástroje má či měl přiděleny. Nástroj: unikátní číslo, typ, hmotnost, datum nákupu, cena, stav, datum vyřazení; nástroj nebude stejnému trpaslíkovi přidělen opakovaně. Směna je určena datem a časem začátku, má délku, důl a patro. Diamant: evidenční číslo, hmotnost, barva, čistota, tvar, odhad ceny, kdo ho vytěžil a ve které směně. Prodej: číslo, datum, kupec (jméno), které diamanty a za kolik (cena každého), který trpaslík za prodej odpovídal. <span class="badge src">zkouška 12. 1. 2016, skupina C; přednáška 3</span></div>
+    <details class="reveal"><summary>Kostra řešení</summary><div><ul>
+      <li><b>Trpaslík</b> (&lt;&lt;PK&gt;&gt; jméno, datum narození, výška, váha), <b>Nástroj</b> (&lt;&lt;PK&gt;&gt; číslo, typ, hmotnost, datum nákupu, cena, stav, datum vyřazení), <b>Směna</b> (&lt;&lt;PK&gt;&gt; datum a čas začátku, délka, důl, patro), <b>Diamant</b> (&lt;&lt;PK&gt;&gt; evidenční číslo, hmotnost, barva, čistota, tvar, odhad ceny), <b>Prodej</b> (&lt;&lt;PK&gt;&gt; číslo, datum, kupec)</li>
+      <li>Trpaslík 0..* — <i>nastoupil na</i> [atribut vztahu: <b>pozice</b>] — 0..* Směna (M:N, pozice patří dvojici)</li>
+      <li>Trpaslík 0..* — <i>má přidělen</i> [atributy vztahu: od, do] — 0..* Nástroj (bez opakování stejné dvojice, takže stačí vztah)</li>
+      <li>Trpaslík 1 — <i>vytěžil</i> — 0..* Diamant; Směna 1 — <i>vytěžen v</i> — 0..* Diamant</li>
+      <li>Prodej 0..1 — <i>prodán v</i> [atribut vztahu: <b>prodejní cena</b>] — 1..* Diamant. Diamant je prodán nejvýš jednou, takže cenu lze dát i do Diamantu; atribut vztahu je čistší.</li>
+      <li>Trpaslík 1 — <i>odpovídá za</i> — 0..* Prodej</li></ul></div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span><b>Elektronická evidence tržeb (CIS EET).</b> Společnost: IČO, DIČ (unikátní), název, právní forma, sídlo, datová schránka, současní i minulí jednatelé s obdobím, kdy mohli jednat (víc jednatelů najednou, osoba jedná za víc společností, ne opakovaně za stejnou), provozovny <b>očíslované v rámci společnosti</b> (označení, adresa, otevírací doba). Účtenka: unikátní číslo dokladu, kód pokladny, datum a čas, kdo vystavil, položky (název, měrná jednotka, cena za jednotku bez DPH, množství, sazba DPH), celková cena s DPH, celkové DPH, zaplaceno, vráceno. Osoby: rodné číslo, jméno, příjmení, adresa, telefon. <span class="badge src">zkouška 12. 1. 2016, skupina A</span></div>
+    <details class="reveal"><summary>Kostra řešení</summary><div><ul>
+      <li><b>Společnost</b> (&lt;&lt;PK&gt;&gt; IČO, DIČ, název, právní forma, sídlo, datová schránka); DIČ je také unikátní, za PK zvol jeden</li>
+      <li><b>Provozovna</b> &lt;&lt;weak&gt;&gt; (&lt;&lt;D&gt;&gt; číslo provozovny, označení, adresa, otevírací doba), Společnost 1 — &lt;&lt;identif&gt;&gt; — 0..* Provozovna</li>
+      <li><b>Osoba</b> (&lt;&lt;PK&gt;&gt; RČ, jméno, příjmení, adresa, telefon), Osoba 0..* — <i>jednatel</i> [od, do] — 1..* Společnost (M:N, bez opakování dvojice)</li>
+      <li><b>Účtenka</b> (&lt;&lt;PK&gt;&gt; číslo dokladu, kód pokladny, datum a čas, celkem s DPH, DPH celkem, zaplaceno, vráceno), Osoba 1 — <i>vystavila</i> — 0..* Účtenka. Vztah k provozovně zadání výslovně nechce, kód pokladny je atribut.</li>
+      <li><b>Položka</b> &lt;&lt;weak&gt;&gt; (&lt;&lt;D&gt;&gt; pořadí, název, jednotka, cena za jednotku, množství, sazba DPH), Účtenka 1 — &lt;&lt;identif&gt;&gt; — 1..* Položka. Celkové částky jsou odvoditelné, ale zadání je výslovně chce uložit.</li></ul></div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span><b>Evidence pohádkových postav.</b> Postava je identifikována jménem, patří do právě jedné kategorie bytostí; typ tvora, smrtelnost, výskyt v reálném světě, pohlaví. V jakých knihách a filmech vystupuje, a v každé knize či filmu zvlášť: hlavní/vedlejší a kladná/záporná/neutrální. Kniha: ISBN, název, vydavatel, rok, počet stran, minimální věk, tvůrci a jejich role. Film: název + rok vzniku, délka, žánr, minimální věk, tvůrci s rolemi, knihy, které byly inspirací. Tvůrce se může na jednom díle podílet ve víc rolích. Tvůrce: astrální signatura, pseudonym, občanské jméno, národnost, datum narození, datum skonu. <span class="badge src">zkouška 27. 1. 2016, skupina B</span></div>
+    <details class="reveal"><summary>Kostra řešení</summary><div><ul>
+      <li><b>Postava</b> (&lt;&lt;PK&gt;&gt; jméno, typ tvora, smrtelná, v reálném světě, pohlaví), <b>Kategorie bytostí</b> (&lt;&lt;PK&gt;&gt; název) s Postava 0..* — 1 Kategorie (kategorie existuje sama o sobě, je to číselník)</li>
+      <li><b>Kniha</b> (&lt;&lt;PK&gt;&gt; ISBN, …), <b>Film</b> (&lt;&lt;PK&gt;&gt; název, &lt;&lt;PK&gt;&gt; rok, …), Film 0..* — <i>inspirován</i> — 0..* Kniha</li>
+      <li>Postava 1..* — <i>vystupuje v</i> [hlavní/vedlejší, charakter] — 0..* Kniha; totéž s Filmem (M:N s atributy). Členství 1..* na straně Postavy: kniha bez postavy se neeviduje.</li>
+      <li><b>Tvůrce</b> (&lt;&lt;PK&gt;&gt; astrální signatura, …). Víc rolí na jednom díle = stejná dvojice tvůrce–kniha opakovaně → atribut vztahu nestačí. Řešení: EM <b>Role</b> (číselník) a <b>ternární</b> vztah Tvůrce–Role–Kniha, nebo vazební EM <b>Účast</b> (Tvůrce + Kniha + role v klíči). Totéž pro Film.</li></ul></div></details></div>
+</section>
+
+<section id="generator" class="wrap" data-nav="Generátor úloh" data-short="Generátor">
+  <h2><span class="num">07</span>Generátor úloh</h2>
+  <p class="muted" style="margin-top:-6px">Rychlé dril úlohy na rozhodnutí, která tvoří ER diagram: kardinalita, kam s atributem, slabá nebo silná, je to chyba.</p>
+  <div class="card gen" id="gen"></div>
+</section>
+
+<section id="kviz" class="wrap" data-nav="Kvíz">
+  <h2><span class="num">08</span>Rychlý kvíz</h2>
+  <div class="quiz" id="quiz"></div>
+  <div class="score" id="qscore">Skóre: 0 / 0</div>
+</section>
+
+<section id="shrnuti" class="wrap" data-nav="Tahák kapitoly" data-short="Tahák">
+  <h2><span class="num">09</span>Tahák kapitoly</h2>
+  <div class="sumgrid">
+    <div class="box def"><div class="lbl">Notace</div>&lt;&lt;PK&gt;&gt; klíč (složený = víc PK)<br>&lt;&lt;weak&gt;&gt; slabá EM, &lt;&lt;D&gt;&gt; diskriminátor<br>&lt;&lt;identif&gt;&gt; identifikující vztah<br>min..max: 0..1 · 1 · 0..* · 1..*<br>atributy vztahu v krabici na přerušované čáře</div>
+    <div class="box postup"><div class="lbl">Rozhodování</div>údaj dvojice u M:N → atribut vztahu<br>u 1:N → atribut strany N<br>historie / opakování dvojice → EM s časem v klíči<br>lokální číslo → slabá EM + &lt;&lt;D&gt;&gt;<br>seznam, který existuje sám → EM<br>dvě role → dva vztahy</div>
+    <div class="box past"><div class="lbl">Neztrácej body</div>každý vztah pojmenovat<br>oba konce min..max<br>žádné cizí klíče, žádné činnosti<br>žádný návštěvník, správce, úřad<br>žádné redundantní vztahy</div>
+    <div class="box tip"><div class="lbl">Bodování</div>chybějící EM ≫ chybějící vztah ≈ 2 × nadbytečný vztah ≫ slabá EM neoznačena ≈ kardinalita/členství<br>15–20 výborné · 10–14 projde · ≤ 6 zapracovat</div>
+  </div>
+  <p class="muted" style="margin-top:22px">Další krok: kapitola 3 · Interakce a převody diagramů (★★★, 10 b), pak kapitola 2 · Diagram tříd.</p>
+</section>
+<div class="wrap muted" style="font-size:14px;border-top:1px solid var(--line);padding-top:14px">Další: <a href="IUS_02_diagram_trid.html">2 · Diagram tříd a objektů</a> · <a href="../IUS_trenazer_zkousky.html">Trenažér</a> · <a href="../IUS_tahak.html">Tahák</a> · <a href="../index.html">Přehled IUS</a></div>
+</main>
+</div>
+<script>
+/* ===== IUS sdílené jádro ===== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function renderMath(node){ if(window.renderMathInElement) renderMathInElement(node||document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false}); }
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function rndNZ(a,b){let x;do{x=rnd(a,b)}while(x===0);return x;}
+function pick(a){return a[rnd(0,a.length-1)];}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a;}
+function lcm(a,b){return a/gcd(a,b)*b;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;}
+function range(a,b){const r=[];for(let i=a;i<=b;i++)r.push(i);return r;}
+function subsets(arr){const out=[];for(let m=0;m<(1<<arr.length);m++)out.push(arr.filter((_,i)=>m>>i&1));return out;}
+function sample(arr,k){return shuffle(arr.slice()).slice(0,k);}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+/* ---- scrollspy + progress ---- */
+const secIds=$$('nav.side a[href^="#"]').map(a=>a.getAttribute('href').slice(1));
+function onScroll(){
+  let cur=secIds[0];
+  for(const id of secIds){const s=document.getElementById(id);if(s&&s.getBoundingClientRect().top<140)cur=id;}
+  $$('nav.side a, #mbar a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+  const h=document.documentElement;const p=$('#prog');if(p)p.style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight||1))+'%';
+}
+document.addEventListener('scroll',onScroll,{passive:true});
+/* ---- krokování ---- */
+function initSteps(root){(root||document).querySelectorAll('.steps').forEach(box=>{
+  if(box.dataset.init)return;box.dataset.init=1;
+  const steps=[...box.querySelectorAll('.step')];let i=0;
+  const ctrl=document.createElement('div');ctrl.className='ctrl';
+  const next=document.createElement('button');next.className='primary';next.textContent='Další krok';
+  const all=document.createElement('button');all.textContent='Ukázat vše';
+  const reset=document.createElement('button');reset.className='ghost';reset.textContent='Od začátku';
+  const cnt=document.createElement('span');cnt.className='muted';cnt.style.cssText='font-size:14px;align-self:center;margin-left:auto';
+  ctrl.append(next,all,reset,cnt);box.appendChild(ctrl);
+  const upd=()=>{steps.forEach((s,k)=>s.classList.toggle('on',k<i));next.disabled=i>=steps.length;cnt.textContent=i+' / '+steps.length;};
+  next.onclick=()=>{i=Math.min(i+1,steps.length);upd();};
+  all.onclick=()=>{i=steps.length;upd();};
+  reset.onclick=()=>{i=0;upd();};
+  upd();
+});}
+window.addEventListener('beforeprint',()=>{$$('details').forEach(d=>d.open=true);});
+/* ---- kvíz ---- */
+function initQuiz(Q){
+  const box=$('#quiz');let score=0,done=0;
+  Q.forEach((it,qi)=>{const d=document.createElement('div');d.className='qitem';
+    d.innerHTML=`<div><b>${qi+1}.</b> ${it.q}</div><div class="opts">${it.o.map((o,k)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+k)}) ${o}</button>`).join('')}</div><div class="expl">${it.e}</div>`;
+    box.appendChild(d);
+    d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;done++;
+      const k=+b.dataset.k;if(k===it.a){b.classList.add('right');score++;}else{b.classList.add('wrong');d.querySelector(`.opt[data-k="${it.a}"]`).classList.add('right');}
+      d.querySelector('.expl').classList.add('on');$('#qscore').textContent=`Skóre: ${score} / ${done}`+(done===Q.length?(score>=Q.length-2?'  · výborně 🎉':'  · zopakuj si pasti'):'');});
+  });
+}
+/* ---- generátor úloh (společný rámec) ----
+   typ: {id,name,gen:()=>úloha}; úloha: {task, sol, label?, ph?, check:(text)=>bool}  nebo  {task, sol, opts:[...], a:index}  nebo {task,sol,multi:[...labels], ans:[bool...]} */
+function initGen(types,startId){
+  const root=$('#gen');if(!root)return;
+  root.innerHTML=`<div class="row" id="gtypes"></div><div class="task" id="gtask"></div><div class="row" id="ginput"></div>
+  <div class="row"><button class="primary" id="gcheck">Zkontrolovat</button><button id="gshow">Ukázat postup</button><button id="gnext">Nová úloha →</button><span class="muted" style="margin-left:auto">série: <span class="streak" id="gstreak">0</span></span></div>
+  <div class="fb" id="gfb"></div><div id="gsol"></div>`;
+  let cur=startId||types[0].id,prob=null,streak=0,answered=false,choice=null;
+  types.forEach(t=>{const b=document.createElement('button');b.className='typebtn';b.textContent=t.name;b.dataset.id=t.id;b.onclick=()=>{cur=t.id;newProb();};$('#gtypes').appendChild(b);});
+  function newProb(){
+    $$('#gtypes button').forEach(b=>b.classList.toggle('sel',b.dataset.id===cur));
+    let g=0;do{try{prob=types.find(t=>t.id===cur).gen();}catch(e){prob=null;console.warn(e);}}while(!prob&&g++<30);
+    answered=false;choice=null;$('#gtask').innerHTML=prob.task;$('#gfb').textContent='';$('#gfb').className='fb';$('#gsol').innerHTML='';
+    const gi=$('#ginput');
+    if(prob.opts){gi.innerHTML='<div class="chips">'+prob.opts.map((o,k)=>`<button class="chip" data-k="${k}">${o}</button>`).join('')+'</div>';
+      gi.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{choice=+b.dataset.k;gi.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));});}
+    else if(prob.multi){gi.innerHTML='<div class="chips">'+prob.multi.map((o,k)=>`<button class="chip" data-k="${k}">${o}: <b>?</b></button>`).join('')+'</div><span class="muted" style="font-size:13px">Klikáním přepínej ? → ano → ne.</span>';
+      choice=prob.multi.map(()=>null);
+      gi.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;choice[k]=choice[k]===null?true:choice[k]===true?false:null;b.querySelector('b').textContent=choice[k]===null?'?':choice[k]?'ano':'ne';b.classList.toggle('on',choice[k]===true);b.classList.toggle('bad',choice[k]===false);});}
+    else{gi.innerHTML=`<label class="muted" style="font-size:14px;flex:1;display:flex;gap:8px;align-items:center;flex-wrap:wrap">${prob.label||'výsledek ='} <input type="text" id="gans" class="setin" placeholder="${esc(prob.ph||'')}" autocomplete="off" spellcheck="false"></label>`;
+      $('#gans').addEventListener('keydown',e=>{if(e.key==='Enter')$('#gcheck').click();});}
+    renderMath(root);
+  }
+  function verdict(ok){const fb=$('#gfb');if(ok){fb.className='fb ok';if(!answered)streak++;fb.textContent='✓ Správně! '+(streak>=3?'Série '+streak+' 🔥':'');}else{fb.className='fb bad';streak=0;fb.textContent='✗ Ještě ne. Zkus to znovu nebo si ukaž postup.';}answered=true;$('#gstreak').textContent=streak;}
+  $('#gcheck').onclick=()=>{
+    if(prob.opts){if(choice===null)return;verdict(choice===prob.a);return;}
+    if(prob.multi){if(choice.some(c=>c===null)){$('#gfb').className='fb';$('#gfb').textContent='Rozhodni u všech vlastností.';return;}verdict(choice.every((c,k)=>c===prob.ans[k]));return;}
+    const v=$('#gans').value;if(!v.trim())return;let ok=false;try{ok=prob.check(v);}catch(e){ok=false;}verdict(ok);};
+  $('#gshow').onclick=()=>{$('#gsol').innerHTML='<div class="box postup" style="margin-top:10px"><div class="lbl">Postup</div>'+prob.sol+'</div>';renderMath($('#gsol'));if(!answered){streak=0;$('#gstreak').textContent=0;}};
+  $('#gnext').onclick=newProb;window._genInit=newProb;
+  /* samotest pro automatickou kontrolu: každý typ 25×, správná odpověď musí projít kontrolou */
+  window._genSelfTest=()=>{const errs=[];types.forEach(t=>{for(let k=0;k<25;k++){let p=null;try{for(let g=0;g<30&&!p;g++)p=t.gen();}catch(e){errs.push(t.id+': výjimka '+e);continue;}
+    if(!p){errs.push(t.id+': null');continue;}
+    if(p.opts){if(!(p.a>=0&&p.a<p.opts.length))errs.push(t.id+': špatný index');}
+    else if(p.multi){if(p.ans.length!==p.multi.length)errs.push(t.id+': multi');}
+    else{if(p.ansText===undefined)errs.push(t.id+': chybí ansText');else if(!p.check(p.ansText))errs.push(t.id+': ansText neprošel: '+p.ansText);
+      if(p.check('xyz123'))errs.push(t.id+': prošel nesmysl');}}});return errs;};
+}
+/* ===== IUS: kreslení diagramů (ER, třídy, objekty) =====
+ M={w,h,nodes:[{id,x,y,w?,t,st?,a:[],m:[],kind:'er'|'class'|'obj'|'attr',weak?,hl?}],
+    links:[{a,b,type:'assoc'|'aggr'|'comp'|'gen'|'real'|'dep',n?,ma?,mb?,ident?,off?,self?,attr?:{x,y,t?,a:[]},hl?,key?,sa?,sb?}],marks?:[{x,y,t}]} */
+const DG={cw:7.8,hh:26,lh:17};
+function txtW(s){return String(s).replace(/<<(PK|D)>>\s*/,'').length*DG.cw+(/<<(PK|D)>>/.test(s)?38:0);}
+function nodeSize(n){const lines=[...(n.a||[]),...(n.m||[])];const w=n.w||Math.max(120,Math.ceil(Math.max(n.t.length*8.4+24,...lines.map(s=>txtW(s)+28))));
+  const hh=DG.hh+(n.st?14:0);const ha=(n.a&&n.a.length)?n.a.length*DG.lh+8:(n.kind==='class'||n.kind==='er'?8:0);const hm=(n.m&&n.m.length)?n.m.length*DG.lh+8:(n.kind==='class'&&n.m?8:0);
+  return {w,h:hh+ha+hm,hh,ha};}
+function clipRect(cx,cy,w,h,dx,dy){/* bod na hraně obdélníku se středem cx,cy ve směru dx,dy */
+  const ax=Math.abs(dx)||1e-9,ay=Math.abs(dy)||1e-9;const s=Math.min((w/2)/ax,(h/2)/ay);return [cx+dx*s,cy+dy*s];}
+function drawDiagram(svg,M){
+  svg.innerHTML='';svg.setAttribute('viewBox',`0 0 ${M.w} ${M.h}`);svg.classList.add('dg');svg.style.maxWidth=(M.w*1.25)+'px';svg.style.marginInline='auto';
+  const N={};const gL=el('g',{},svg),gN=el('g',{},svg),gT=el('g',{class:'lk lt'},svg);
+  M.nodes.forEach(n=>{const s=nodeSize(n);N[n.id]={...n,...s,cx:n.x+s.w/2,cy:n.y+s.h/2};});
+  M.nodes.forEach(n=>{const s=N[n.id];const g=el('g',{class:'bx '+(n.weak?'weak ':'')+(n.kind==='obj'?'obj ':'')+(n.kind==='attr'?'attr ':'')+(n.abs?'abs ':'')+(n.hl||''),'data-key':n.key||n.id},gN);
+    el('rect',{class:'b',x:n.x,y:n.y,width:s.w,height:s.h,rx:4},g);el('rect',{class:'h',x:n.x+1,y:n.y+1,width:s.w-2,height:s.hh-1,rx:3},g);
+    if(n.st){const t=el('text',{class:'st',x:s.cx,y:n.y+11},g);t.textContent=n.st;}
+    const t=el('text',{class:'t',x:s.cx,y:n.y+s.hh-12},g);t.textContent=n.t;
+    if((n.a&&n.a.length)||(n.m)){el('line',{x1:n.x,y1:n.y+s.hh,x2:n.x+s.w,y2:n.y+s.hh},g);}
+    (n.a||[]).forEach((a,i)=>{const tx=el('text',{x:n.x+9,y:n.y+s.hh+4+DG.lh*(i+.5)+1},g);const m=/^<<(PK|D)>>\s*(.*)$/.exec(a);
+      if(m){const p=el('tspan',{class:m[1]==='PK'?'pk':'dk'},tx);p.textContent='<<'+m[1]+'>> ';const r=el('tspan',{},tx);r.textContent=m[2];}else tx.textContent=a;});
+    if(n.m){const y0=n.y+s.hh+s.ha;el('line',{x1:n.x,y1:y0,x2:n.x+s.w,y2:y0},g);n.m.forEach((m,i)=>{const tx=el('text',{x:n.x+9,y:y0+4+DG.lh*(i+.5)+1},g);tx.textContent=m;});}
+  });
+  const label=(x,y,txt,cls,parent)=>{const t=el('text',{class:cls,x,y},parent);t.textContent=txt;const bb=txt.length*(cls==='mu'?7.6:6.9)+8;
+    const r=el('rect',{class:'bg',x:x-bb/2,y:y-9,width:bb,height:18,rx:3});parent.insertBefore(r,t);return t;};
+  (M.links||[]).forEach(L=>{const A=N[L.a],B=N[L.b];const g=el('g',{class:'lk '+((L.type==='dep'||L.type==='real')?'dash ':'')+(L.hl||''),'data-key':L.key||(L.a+'-'+L.b)},gL);
+    let p1,p2,d,mid;
+    if(L.self||L.a===L.b){/* unární vztah: smyčka vpravo nahoře */const side=L.side||'r';
+      const x1=A.x+A.w,y1=A.y+Math.min(16,A.h/3),x2=A.x+A.w-Math.min(30,A.w/3),y2=A.y;const o=L.loop||44;
+      let dpath,mx,my;
+      if(side==='r'){const ya=A.y+A.h*0.3,yb=A.y+A.h*0.7;dpath=`M${x1} ${ya} H${x1+o} V${yb} H${x1}`;mx=x1+o;my=(ya+yb)/2;label(x1+14,ya-10,L.ma||'','mu',gT);label(x1+14,yb+11,L.mb||'','mu',gT);}
+      else if(side==='l'){const xa=A.x,ya=A.y+A.h*0.3,yb=A.y+A.h*0.7;dpath=`M${xa} ${ya} H${xa-o} V${yb} H${xa}`;mx=xa-o;my=(ya+yb)/2;label(xa-14,ya-10,L.ma||'','mu',gT);label(xa-14,yb+11,L.mb||'','mu',gT);}
+      else if(side==='b'){const xa=A.x+A.w*0.3,xb=A.x+A.w*0.7,yb=A.y+A.h;dpath=`M${xa} ${yb} V${yb+o} H${xb} V${yb}`;mx=(xa+xb)/2;my=yb+o;label(xa-16,yb+12,L.ma||'','mu',gT);label(xb+16,yb+12,L.mb||'','mu',gT);}
+      else {const xa=A.x+A.w*0.3,xb=A.x+A.w*0.7,ya=A.y;dpath=`M${xa} ${ya} V${ya-o} H${xb} V${ya}`;mx=(xa+xb)/2;my=ya-o;label(xa-16,ya-12,L.ma||'','mu',gT);label(xb+16,ya-12,L.mb||'','mu',gT);}
+      el('path',{d:dpath},g);if(L.n)label(mx+(side==='r'?0:0),my+(side==='t'?-12:side==='b'?12:0)+(side==='r'||side==='l'?0:0),L.n,'nm',gT);
+      mid=[mx,my];
+    }else{
+      let dx=B.cx-A.cx,dy=B.cy-A.cy;const len=Math.hypot(dx,dy)||1;const ux=dx/len,uy=dy/len;const off=L.off||0;const px=-uy*off,py=ux*off;
+      p1=clipRect(A.cx+px,A.cy+py,A.w,A.h,dx,dy);p2=clipRect(B.cx+px,B.cy+py,B.w,B.h,-dx,-dy);
+      if(L.pts){/* lomená čára přes body */const pts=[p1,...L.pts,p2];
+        const a2=L.pts[0],b2=L.pts[L.pts.length-1];p1=clipRect(A.cx,A.cy,A.w,A.h,a2[0]-A.cx,a2[1]-A.cy);p2=clipRect(B.cx,B.cy,B.w,B.h,b2[0]-B.cx,b2[1]-B.cy);pts[0]=p1;pts[pts.length-1]=p2;
+        el('path',{d:'M'+pts.map(p=>p[0]+' '+p[1]).join(' L')},g);
+        const k=Math.floor((pts.length-1)/2);mid=[(pts[k][0]+pts[k+1][0])/2,(pts[k][1]+pts[k+1][1])/2];
+        const dA=[pts[1][0]-p1[0],pts[1][1]-p1[1]],dB=[pts[pts.length-2][0]-p2[0],pts[pts.length-2][1]-p2[1]];
+        endDecor(g,L,p1,dA,p2,dB,gT,label);
+      }else{
+        el('path',{d:`M${p1[0]} ${p1[1]} L${p2[0]} ${p2[1]}`},g);mid=[(p1[0]+p2[0])/2,(p1[1]+p2[1])/2];
+        endDecor(g,L,p1,[dx,dy],p2,[-dx,-dy],gT,label);
+      }
+      if(L.n){const nx=mid[0]+(L.nx||0),ny=mid[1]+(L.ny||0);label(nx,ny,L.n,'nm',gT);}
+    }
+    if(L.ident){label(mid[0]+(L.nx||0),mid[1]+(L.ny||0)+16,'<<identif>>','idf',gT);}
+    if(L.attr){const at=L.attr;const nd={id:'_'+(L.key||L.a+L.b),x:at.x,y:at.y,t:at.t||L.n||'',a:at.a,kind:'attr'};const s=nodeSize(nd);
+      el('line',{class:'attrln',x1:mid[0],y1:mid[1],x2:at.x+s.w/2,y2:at.y+(at.y>mid[1]?0:s.h)},g);
+      const gg=el('g',{class:'bx attr'},gN);el('rect',{class:'b',x:at.x,y:at.y,width:s.w,height:s.h,rx:4},gg);el('rect',{class:'h',x:at.x+1,y:at.y+1,width:s.w-2,height:s.hh-1,rx:3},gg);
+      const tt=el('text',{class:'t',x:at.x+s.w/2,y:at.y+s.hh-12},gg);tt.textContent=nd.t;el('line',{x1:at.x,y1:at.y+s.hh,x2:at.x+s.w,y2:at.y+s.hh},gg);
+      at.a.forEach((a,i)=>{const tx=el('text',{x:at.x+9,y:at.y+s.hh+4+DG.lh*(i+.5)+1},gg);tx.textContent=a;});}
+  });
+  (M.marks||[]).forEach(m=>{const g=el('g',{},svg);el('circle',{class:'markc',cx:m.x,cy:m.y,r:11},g);const t=el('text',{class:'mark',x:m.x,y:m.y+1,'text-anchor':'middle','dominant-baseline':'central'},g);t.textContent=m.t;});
+  return N;
+}
+function endDecor(g,L,p1,d1,p2,d2,gT,label){
+  const nrm=v=>{const l=Math.hypot(v[0],v[1])||1;return [v[0]/l,v[1]/l];};const u1=nrm(d1),u2=nrm(d2);
+  const poly=(p,u,shape,fill)=>{const px=-u[1],py=u[0];let pts;
+    if(shape==='tri'){pts=[[p[0],p[1]],[p[0]+u[0]*14+px*8,p[1]+u[1]*14+py*8],[p[0]+u[0]*14-px*8,p[1]+u[1]*14-py*8]];}
+    else if(shape==='dia'){pts=[[p[0],p[1]],[p[0]+u[0]*10+px*6,p[1]+u[1]*10+py*6],[p[0]+u[0]*20,p[1]+u[1]*20],[p[0]+u[0]*10-px*6,p[1]+u[1]*10-py*6]];}
+    else {/* otevřená šipka */el('path',{d:`M${p[0]+u[0]*12+px*7} ${p[1]+u[1]*12+py*7} L${p[0]} ${p[1]} L${p[0]+u[0]*12-px*7} ${p[1]+u[1]*12-py*7}`,class:''},g);return;}
+    el('polygon',{class:'mk'+(fill?' f':''),points:pts.map(q=>q.join(',')).join(' ')},g);};
+  if(L.type==='aggr')poly(p1,u1,'dia',false);
+  if(L.type==='comp')poly(p1,u1,'dia',true);
+  if(L.type==='gen'||L.type==='real')poly(p2,u2,'tri',false);
+  if(L.type==='dep'||L.nav)poly(p2,u2,'arr');
+  const lab=(p,u,txt,side)=>{if(!txt)return;const px=-u[1],py=u[0];const s=side||1;const w=txt.length*7.6;const al=14+(w/2)*Math.abs(u[0])+6*Math.abs(u[1]);const pr=12+(w/2-8)*Math.max(0,Math.abs(u[1])-.6);label(p[0]+u[0]*al+px*pr*s,p[1]+u[1]*al+py*pr*s,txt,'mu',gT);};
+  lab(p1,u1,L.ma,L.sa);lab(p2,u2,L.mb,L.sb);
+}
+/* ===== sekvenční diagram: S={objs:[{id,t,cr?}],msgs:[{f,t,l,k:'call'|'create'|'ret'}],w?} ===== */
+function drawSeq(svg,S,cur){
+  svg.innerHTML='';const n=S.objs.length;const colW=S.col||150;const W=S.w||Math.max(360,n*colW+20);const top=16,bh=30,step=36;
+  const H=S.h||(top+bh+30+S.msgs.length*step+30);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.classList.add('dg');svg.style.maxWidth=(W*1.15)+'px';svg.style.marginInline='auto';
+  const X={};S.objs.forEach((o,i)=>X[o.id]=10+colW/2+i*colW);
+  const crY={};S.msgs.forEach((m,i)=>{if(m.k==='create')crY[m.t]=top+bh+28+i*step;});
+  S.objs.forEach(o=>{const x=X[o.id];const y0=crY[o.id]!==undefined?crY[o.id]-bh/2:top;const w=Math.max(84,o.t.length*7.7+18);
+    el('line',{class:'ll',x1:x,y1:y0+bh,x2:x,y2:H-10},svg);const g=el('g',{class:'bx obj'},svg);
+    el('rect',{class:'b',x:x-w/2,y:y0,width:w,height:bh,rx:3},g);const t=el('text',{class:'t',x,y:y0+bh/2+1},g);t.textContent=o.t;});
+  S.msgs.forEach((m,i)=>{const y=top+bh+28+i*step;const x1=X[m.f],x2=X[m.t];const g=el('g',{class:'msg'+(m.k==='ret'?' ret':'')+(cur===i?' cur':'')},svg);
+    const lab=(m.k==='create'?'<<create>>':m.l)+(S.num?'':'');
+    if(m.f===m.t){el('path',{d:`M${x1} ${y-6} h34 v14 h-30`},g);el('path',{d:`M${x1+10} ${y+3} l-6 5 l6 5`},g);const t=el('text',{x:x1+40,y:y-10,'text-anchor':'start'},g);t.textContent=(S.showNum&&m.num?m.num+' ':'')+lab;t.style.textAnchor='start';return;}
+    const dir=x2>x1?1:-1;let xe=x2;if(m.k==='create'){const w=Math.max(84,(S.objs.find(o=>o.id===m.t).t.length)*7.7+18);xe=x2-dir*w/2;}
+    el('line',{x1,y1:y,x2:xe,y2:y},g);
+    if(m.k==='ret')el('path',{d:`M${xe-dir*9} ${y-5} L${xe} ${y} L${xe-dir*9} ${y+5}`},g);
+    else el('path',{d:`M${xe-dir*10} ${y-5} L${xe} ${y} L${xe-dir*10} ${y+5} Z`,style:'fill:#c8d3f5'},g);
+    const t=el('text',{x:(x1+xe)/2,y:y-7},g);t.textContent=(S.showNum&&m.k!=='ret'?(m.num||'')+' ':'')+lab;});
+}
+/* ===== diagram komunikace: C={w,h,objs:[{id,t,x,y}],links:[[a,b]],msgs:[{n,f,t,l}]} ===== */
+function drawComm(svg,C,cur){
+  svg.innerHTML='';svg.setAttribute('viewBox',`0 0 ${C.w} ${C.h}`);svg.classList.add('dg');svg.style.maxWidth=(C.w*1.15)+'px';svg.style.marginInline='auto';const O={};
+  C.objs.forEach(o=>{const w=Math.max(90,o.t.length*7.7+18);O[o.id]={...o,w,h:30,cx:o.x+w/2,cy:o.y+15};});
+  const gl=el('g',{},svg),go=el('g',{},svg),gt=el('g',{class:'cm'},svg);
+  C.links.forEach(([a,b])=>{const A=O[a],B=O[b];const g=el('g',{class:'lk'},gl);
+    if(a===b){el('path',{d:`M${A.x+12} ${A.y+A.h} v22 h34 v-22`},g);
+      const ms=C.msgs.filter(m=>m.f===a&&m.t===a);ms.forEach((m,k)=>{const t=el('text',{x:A.x+6,y:A.y+A.h+20+k*16,'text-anchor':'end'},gt);t.style.textAnchor='end';t.textContent=m.n+': '+(m.l);});return;}
+    const p1=clipRect(A.cx,A.cy,A.w,A.h,B.cx-A.cx,B.cy-A.cy),p2=clipRect(B.cx,B.cy,B.w,B.h,A.cx-B.cx,A.cy-B.cy);
+    el('path',{d:`M${p1[0]} ${p1[1]} L${p2[0]} ${p2[1]}`},g);
+    const mx=(p1[0]+p2[0])/2,my=(p1[1]+p2[1])/2;let dx=p2[0]-p1[0],dy=p2[1]-p1[1];const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;
+    let px=-dy,py=dx;if(py>0||(Math.abs(py)<1e-6&&px<0)){px=-px;py=-py;}/* kolmice směrem nahoru */
+    [[a,b,1],[b,a,-1]].forEach(([f,t,s])=>{const ms=C.msgs.filter(m=>m.f===f&&m.t===t);if(!ms.length)return;
+      const side=s;const ox=mx+px*16*side,oy=my+py*16*side;const ddx=dx*s,ddy=dy*s;
+      el('line',{class:'ar',x1:ox-ddx*16,y1:oy-ddy*16,x2:ox+ddx*16,y2:oy+ddy*16},gt);
+      el('path',{d:`M${ox+ddx*16-ddx*8+(-ddy)*4} ${oy+ddy*16-ddy*8+ddx*4} L${ox+ddx*16} ${oy+ddy*16} L${ox+ddx*16-ddx*8-(-ddy)*4} ${oy+ddy*16-ddy*8-ddx*4}`,style:'stroke:#c8d3f5;fill:none;stroke-width:1.4'},gt);
+      ms.forEach((m,k)=>{const ty=oy+(py*side<0?-10-(ms.length-1-k)*16:14+k*16);const t=el('text',{x:ox,y:ty,'text-anchor':'middle',class:cur!==undefined&&C.msgs.indexOf(m)===cur?'cur':''},gt);t.textContent=m.n+': '+m.l;});});
+  });
+  C.objs.forEach(o=>{const A=O[o.id];const g=el('g',{class:'bx obj'},go);el('rect',{class:'b',x:A.x,y:A.y,width:A.w,height:A.h,rx:3},g);const t=el('text',{class:'t',x:A.cx,y:A.cy+1},g);t.textContent=o.t;});
+}
+function dgBox(id,minw){return `<div class="dgwrap" style="--minw:${Math.min(minw||560,620)}px"><svg id="${id}"></svg></div>`;}
+/* ===== kartičky ===== */
+function initCards(rootId,cards){const root=document.getElementById(rootId);if(!root)return;
+  const tags=[...new Set(cards.map(c=>c.tag).filter(Boolean))];let filt='',order=[],i=0,flip=false,known=new Set();
+  root.innerHTML=`<div class="row" style="display:flex;gap:6px;flex-wrap:wrap">${tags.length>1?`<button data-t="" class="sel">vše</button>`+tags.map(t=>`<button data-t="${esc(t)}">${esc(t)}</button>`).join(''):''}</div>
+  <div class="fc"><div class="meta"><span class="cnt"></span><span class="kn"></span></div><div class="card3" tabindex="0"></div>
+  <div class="row"><button class="primary fl">Otočit</button><button class="ok1">✓ Umím</button><button class="no1">✗ Ještě ne</button><button class="sh ghost">Zamíchat</button></div></div>`;
+  const card=root.querySelector('.card3');
+  function build(){order=shuffle(cards.map((c,k)=>k).filter(k=>!filt||cards[k].tag===filt).filter(k=>!known.has(k)));i=0;flip=false;show();}
+  function show(){const tot=cards.filter(c=>!filt||c.tag===filt).length;root.querySelector('.kn').textContent=`umím ${[...known].filter(k=>!filt||cards[k].tag===filt).length} / ${tot}`;
+    if(!order.length){card.innerHTML='<div class="front">Hotovo, všechny kartičky umíš. 🎉</div><p class="muted" style="text-align:center">Zamíchej pro nové kolo.</p>';root.querySelector('.cnt').textContent='';return;}
+    const c=cards[order[i]];root.querySelector('.cnt').textContent=`${i+1} / ${order.length}${c.tag?' · '+c.tag:''}`;
+    card.innerHTML=flip?`<div class="front" style="font-size:16px;color:var(--muted);margin-bottom:8px">${c.f}</div><div class="back">${c.b}</div>`:`<div class="front">${c.f}</div><p class="muted" style="text-align:center;font-size:14px;margin:8px 0 0">Řekni si odpověď nahlas, pak otoč.</p>`;renderMath(card);}
+  card.onclick=root.querySelector('.fl').onclick=()=>{flip=!flip;show();};
+  card.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip=!flip;show();}};
+  root.querySelector('.ok1').onclick=()=>{if(!order.length)return;known.add(order[i]);order.splice(i,1);if(i>=order.length)i=0;flip=false;show();};
+  root.querySelector('.no1').onclick=()=>{if(!order.length)return;const k=order.splice(i,1)[0];order.push(k);if(i>=order.length)i=0;flip=false;show();};
+  root.querySelector('.sh').onclick=()=>{known.clear();build();};
+  root.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{filt=b.dataset.t;root.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('sel',x===b));build();});
+  build();}
+/* ===== odpověď vlastními slovy + bodovací šablona ===== */
+function initAnswers(rootId,list){const root=document.getElementById(rootId);if(!root)return;
+  root.innerHTML=list.map((q,k)=>`<div class="ans" data-k="${k}"><div class="qq">${q.q} <span class="badge">${q.pts} b</span>${q.src?` <span class="badge src">${q.src}</span>`:''}</div>
+   <textarea placeholder="Napiš odpověď celými větami, jako u zkoušky. Nic se neukládá."></textarea>
+   <button class="primary sm">Ukázat vzorovou odpověď a šablonu</button>
+   <div class="model"><div class="box postup" style="margin:6px 0"><div class="lbl">Vzorová odpověď</div>${q.model}</div>
+   <div class="rub"><div class="muted" style="font-size:14px">Zaškrtni, co ve tvé odpovědi je (bodovací šablona):</div>${q.rubric.map(r=>`<label><input type="checkbox" data-p="${r[0]}"><span><b>${r[0]} b</b> · ${r[1]}</span></label>`).join('')}
+   <div>Tvoje body: <span class="pts">0</span> / ${q.pts}</div>${q.note?`<div class="box past" style="margin-top:8px"><div class="lbl">Za co zkoušející strhával</div>${q.note}</div>`:''}</div></div></div>`).join('');
+  root.querySelectorAll('.ans').forEach(a=>{a.querySelector('button').onclick=()=>{a.querySelector('.model').classList.toggle('on');renderMath(a);};
+    a.querySelectorAll('input').forEach(c=>c.onchange=()=>{const s=[...a.querySelectorAll('input:checked')].reduce((x,i)=>x+parseFloat(i.dataset.p),0);a.querySelector('.pts').textContent=Math.round(s*10)/10;});});}
+/* ===== rozbor zadání: označování frází ===== */
+const TAGC={E:'entitní množina',A:'atribut',K:'klíč / diskriminátor',R:'vztah',V:'atribut vztahu',X:'nemodelovat'};
+function parseTagged(txt){/* [[fráze|KAT|vysvětlení]] */const out=[];let re=/\[\[([^|\]]+)\|([EAKRVX])(?:\|([^\]]*))?\]\]/g,last=0,m;
+  while((m=re.exec(txt))){out.push({s:txt.slice(last,m.index)});out.push({p:m[1],c:m[2],e:m[3]||''});last=re.lastIndex;}out.push({s:txt.slice(last)});return out;}
+function initTagger(rootId,tasks){const root=document.getElementById(rootId);if(!root)return;let ti=0,tool='E';
+  root.innerHTML=`<div class="row" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px" id="${rootId}_tabs">${tasks.map((t,k)=>`<button data-k="${k}">${t.name}</button>`).join('')}</div>
+   <div id="${rootId}_src" class="muted" style="font-size:14px"></div>
+   <div class="tagpal">${Object.entries(TAGC).map(([k,v])=>`<button class="c-${k}" data-c="${k}">${v}</button>`).join('')}<button data-c="0" class="ghost">guma</button></div>
+   <div class="tagtxt" id="${rootId}_txt"></div>
+   <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="primary" id="${rootId}_ev">Vyhodnotit označení</button><button id="${rootId}_hint">Ukázat správné značky</button><button id="${rootId}_sol">Vzorový ER diagram</button><button class="ghost" id="${rootId}_rs">Vymazat</button></div>
+   <div id="${rootId}_fb" class="fb" style="margin-top:8px"></div><ul class="taglist" id="${rootId}_list"></ul><div id="${rootId}_dg"></div>`;
+  const $r=s=>document.getElementById(rootId+s);
+  root.querySelectorAll('.tagpal button').forEach(b=>b.onclick=()=>{tool=b.dataset.c;root.querySelectorAll('.tagpal button').forEach(x=>x.classList.toggle('sel',x===b));});
+  root.querySelector('.tagpal button').classList.add('sel');
+  function load(k){ti=k;const T=tasks[k];root.querySelectorAll(`#${rootId}_tabs button`).forEach(b=>b.classList.toggle('sel',+b.dataset.k===k));
+    $r('_src').innerHTML=T.src||'';const parts=parseTagged(T.text);let n=0;
+    $r('_txt').innerHTML=parts.map(p=>p.p?`<span class="tg" data-i="${n++}" data-c="${p.c}" title="">${esc(p.p)}</span>`:esc(p.s)).join('');
+    T._parts=parts.filter(p=>p.p);$r('_fb').textContent='';$r('_list').innerHTML='';$r('_dg').innerHTML='';
+    $r('_txt').querySelectorAll('.tg').forEach(s=>s.onclick=()=>{s.classList.remove('ok','no');const cur=s.dataset.u;Object.keys(TAGC).forEach(c=>s.classList.remove('t-'+c));
+      if(tool==='0'||cur===tool){delete s.dataset.u;}else{s.dataset.u=tool;s.classList.add('t-'+tool);}});}
+  $r('_ev').onclick=()=>{const sp=[...$r('_txt').querySelectorAll('.tg')];let ok=0,done=0;const wrong=[];
+    sp.forEach((s,i)=>{const want=s.dataset.c,got=s.dataset.u;s.classList.remove('ok','no');if(!got)return;done++;if(got===want){ok++;s.classList.add('ok');}else{s.classList.add('no');wrong.push(i);}});
+    $r('_fb').className='fb '+(ok===sp.length?'ok':'');$r('_fb').innerHTML=`Označeno ${done} z ${sp.length} frází, správně ${ok}. `+(done<sp.length?'Neoznačené fráze se nepočítají, dokonči je.':ok===sp.length?'Výborně, rozbor sedí. 🎉':'Červeně podtržené fráze oprav.');
+    $r('_list').innerHTML=wrong.map(i=>{const p=tasks[ti]._parts[i];return `<li><b>${esc(p.p)}</b>: správně <span class="c-${p.c}">${TAGC[p.c]}</span>. ${p.e}</li>`;}).join('');};
+  $r('_hint').onclick=()=>{const sp=[...$r('_txt').querySelectorAll('.tg')];sp.forEach(s=>{Object.keys(TAGC).forEach(c=>s.classList.remove('t-'+c));s.classList.remove('ok','no');s.dataset.u=s.dataset.c;s.classList.add('t-'+s.dataset.c);});
+    $r('_list').innerHTML=tasks[ti]._parts.filter(p=>p.e).map(p=>`<li><b>${esc(p.p)}</b> → <span class="c-${p.c}">${TAGC[p.c]}</span>. ${p.e}</li>`).join('');$r('_fb').textContent='Správné značky jsou vybarvené, vysvětlení ke sporným frázím je pod textem.';};
+  $r('_sol').onclick=()=>{const T=tasks[ti];$r('_dg').innerHTML=`<h3>Vzorové řešení · ${T.name}</h3>${dgBox(rootId+'_svg',T.minw||760)}${T.notes?`<div class="box tip"><div class="lbl">Proč takhle</div><ul>${T.notes.map(x=>'<li>'+x+'</li>').join('')}</ul></div>`:''}`;drawDiagram(document.getElementById(rootId+'_svg'),T.model);};
+  $r('_rs').onclick=()=>load(ti);
+  root.querySelectorAll(`#${rootId}_tabs button`).forEach(b=>b.onclick=()=>load(+b.dataset.k));
+  load(0);}
+/* drobnosti */
+function codeHTML(lines,opt={}){return '<pre class="code">'+lines.map((l,i)=>`<span class="ln" data-n="${(opt.start||1)+i}" id="${opt.id?opt.id+'_'+(i+1):''}">${hlC(l)}</span>`).join('')+'</pre>';}
+function hlC(s){const i=s.indexOf('//');const code=i>=0?s.slice(0,i):s,cm=i>=0?s.slice(i):'';return esc(code).replace(/\b(if|else|return|for|while|int|boolean|bool|function|void|true|false|then|begin|end|procedure|class|extends|implements|new|public|private|interface|abstract)\b/g,'<span class="kw">$1</span>')+(cm?'<span class="cm2">'+esc(cm)+'</span>':'');}
+function fmt(x,d=2){return (Math.round(x*10**d)/10**d).toString().replace('.',',');}
+
+/* ===== kapitola ===== */
+/* ---------- modely diagramů ---------- */
+const DG_INTRO={w:640,h:190,nodes:[
+  {id:'k',x:20,y:30,t:'Klient',a:['<<PK>> číslo klienta','jméno','adresa','telefon'],kind:'er'},
+  {id:'u',x:430,y:30,t:'Účet',a:['<<PK>> číslo účtu','datum zřízení','stav'],kind:'er'}],
+ links:[{a:'k',b:'u',n:'vlastní',ma:'1',mb:'0..*',off:-26},{a:'k',b:'u',n:'disponuje',ma:'0..*',mb:'0..*',off:26,ny:-14,attr:{x:262,y:118,t:'disponuje',a:['limit']}}]};
+const DG_PAM={w:900,h:600,nodes:[
+  {id:'p',x:16,y:16,t:'Památka',a:['<<PK>> kód','název','typ','adresa','obec','kraj','e-mail','web'],kind:'er'},
+  {id:'o',x:330,y:16,t:'Prohlídkový okruh',st:'<<weak>>',weak:1,a:['<<D>> číslo okruhu','název','popis','omezení','s průvodcem'],kind:'er'},
+  {id:'h',x:664,y:16,t:'Prohlídka',st:'<<weak>>',weak:1,a:['<<D>> datum a čas začátku','jazyk výkladu','kapacita'],kind:'er'},
+  {id:'c',x:330,y:268,t:'Cena',st:'<<weak>>',weak:1,a:['<<D>> platí od','platí do','částka'],kind:'er'},
+  {id:'v',x:664,y:268,t:'Vstupenka',a:['<<PK>> číslo vstupenky','datum vystavení','způsob úhrady','způsob doručení','e-mail'],kind:'er'},
+  {id:'k',x:16,y:420,t:'Kategorie vstupného',a:['<<PK>> kód kategorie','název','podmínky přiznání'],kind:'er'}],
+ links:[{a:'p',b:'o',n:'má',ma:'1',mb:'0..*',ident:1},{a:'o',b:'h',n:'koná se',ma:'1',mb:'0..*',ident:1},
+  {a:'h',b:'v',n:'na',ma:'1',mb:'0..*'},{a:'o',b:'c',n:'cena okruhu',ma:'1',mb:'0..*',ident:1,nx:44},{a:'k',b:'c',n:'cena kategorie',ma:'1',mb:'0..*',ident:1,ny:-14},
+  {a:'v',b:'k',n:'pro osoby',ma:'0..*',mb:'1..*',pts:[[760,560],[290,560]],attr:{x:450,y:470,t:'pro osoby',a:['počet osob']}}]};
+const DG_CHERT={w:1000,h:700,nodes:[
+  {id:'ch',x:16,y:16,t:'Chemikálie',a:['<<PK>> IČO výrobce','<<PK>> katalogové číslo','název','sumární vzorec','čistota','molekulová hmotnost','skupenství','forma','účel','množství','měrná jednotka','hořlavina','výbušnina','jed'],kind:'er'},
+  {id:'n',x:370,y:40,t:'Nádoba',a:['<<PK>> evidenční číslo','datum pořízení','cena','datum vyřazení'],kind:'er'},
+  {id:'u',x:370,y:300,t:'Uložení',st:'<<weak>>',weak:1,a:['<<D>> datum a čas uložení','popis umístění','datum a čas vyzvednutí'],kind:'er'},
+  {id:'m',x:740,y:300,t:'Místnost',a:['<<PK>> kód budovy','<<PK>> patro','<<PK>> číslo místnosti','název','hořlaviny','výbušniny','jedy','laboratoř'],kind:'er'},
+  {id:'pr',x:300,y:540,t:'Pracovník',a:['<<PK>> osobní číslo','jméno','příjmení','telefon','e-mail'],kind:'er'},
+  {id:'po',x:740,y:16,t:'Pokus',a:['<<PK>> datum','<<PK>> číslo pokusu','popis','začátek','konec'],kind:'er'}],
+ links:[{a:'ch',b:'n',n:'v nádobě',ma:'1',mb:'0..*'},{a:'n',b:'u',n:'uložena',ma:'1',mb:'0..*',ident:1},{a:'u',b:'m',n:'do',ma:'0..*',mb:'1'},
+  {a:'pr',b:'u',n:'uložil',ma:'1',mb:'0..*',off:-22,nx:-30},{a:'pr',b:'u',n:'vyzvedl',ma:'0..1',mb:'0..*',off:22,nx:30},
+  {a:'pr',b:'po',n:'vede',ma:'1',mb:'0..*',pts:[[960,600],[960,200]]},{a:'po',b:'m',n:'probíhá v',ma:'0..*',mb:'1',nx:30},
+  {a:'n',b:'po',n:'spotřeba',ma:'0..*',mb:'0..*',ny:-12,attr:{x:560,y:150,t:'spotřeba',a:['datum a čas','množství']}}]};
+const DG_UTULEK={w:900,h:470,nodes:[
+  {id:'pes',x:300,y:16,t:'Pes',a:['<<PK>> číslo psa','jméno','plemeno','pohlaví','rok narození','čas přijetí','způsob identifikace','identifikační číslo','datum očkování','adopční poplatek','čas vyzvednutí','uhrazená částka'],kind:'er'},
+  {id:'os',x:660,y:16,t:'Osoba',a:['<<PK>> RČ','jméno','příjmení','titul','typ dokladu','číslo dokladu','adresa','telefon','e-mail'],kind:'er'},
+  {id:'vy',x:16,y:16,t:'Výdaj',a:['<<PK>> číslo výdaje','typ','datum','číslo dokladu','částka'],kind:'er'},
+  {id:'ko',x:300,y:340,t:'Kontrola',st:'<<weak>>',weak:1,a:['<<D>> datum','hodnocení','popis'],kind:'er'}],
+ links:[{a:'pes',b:'os',n:'přivedla',ma:'0..*',mb:'1',off:-30},{a:'pes',b:'os',n:'majitel',ma:'0..*',mb:'0..1',off:30},{a:'vy',b:'pes',n:'souvisí s',ma:'0..*',mb:'0..1'},{a:'pes',b:'ko',n:'provedena',ma:'1',mb:'0..*',ident:1,nx:44}]};
+const DG_RSRO={w:960,h:560,nodes:[
+  {id:'us',x:16,y:16,t:'Uživatel',a:['<<PK>> e-mail','jméno','příjmení','titul','telefon','název firmy','IČO'],kind:'er'},
+  {id:'re',x:16,y:290,t:'Rezervace pobytu',a:['<<PK>> číslo rezervace','od','do','počet osob','datum a čas vytvoření','datum a čas potvrzení','datum a čas zrušení','stav'],kind:'er'},
+  {id:'ad',x:400,y:16,t:'Adresa',a:['<<PK>> PSČ','<<PK>> číslo popisné','název obce','ulice','číslo orientační'],kind:'er'},
+  {id:'ro',x:400,y:290,t:'Rekreační objekt',a:['<<PK>> kód objektu','název','typ','GPS souřadnice','kapacita','popis','WWW'],kind:'er'},
+  {id:'ce',x:740,y:60,t:'Ceník',st:'<<weak>>',weak:1,a:['<<D>> číslo sazby','popis sazby','částka','typ sazby','platnost od','platnost do'],kind:'er'},
+  {id:'vb',x:740,y:330,t:'Vybavení',a:['<<PK>> kód vybavení','název'],kind:'er'}],
+ links:[{a:'us',b:'re',n:'vytvořil',ma:'1',mb:'0..*'},{a:'us',b:'ad',n:'pobývá na',ma:'0..*',mb:'1'},{a:'us',b:'ro',n:'vlastní',ma:'1',mb:'0..*'},
+  {a:'re',b:'ro',n:'pro',ma:'0..*',mb:'1'},{a:'ro',b:'ad',n:'má',ma:'0..1',mb:'1',nx:-24},{a:'ro',b:'ce',n:'sazba',ma:'1',mb:'1..*',ident:1},
+  {a:'ro',b:'vb',n:'na',ma:'0..*',mb:'0..*',ny:-12,attr:{x:620,y:440,t:'na',a:['popis','množství','jednotka']}}]};
+/* ---------- A: kardinalita ---------- */
+(function(){
+  const PRE=[
+   {a:'Klient',b:'Účet',n:'vlastní',ma:'1',mb:'0..*',src:'přednáška 3',why:'Účet má právě jednoho vlastníka, klient může mít víc účtů (i žádný).'},
+   {a:'Památka',b:'Prohlídkový okruh',n:'má',ma:'1',mb:'0..*',src:'zkouška 24-25/1',why:'Okruh bez památky neexistuje (slabá EM). Počet okruhů památky: 0..* i 1..* je obhajitelné, členství boduje mírně.'},
+   {a:'Vstupenka',b:'Kategorie vstupného',n:'pro osoby',ma:'0..*',mb:'1..*',src:'zkouška 24-25/1',why:'Vstupenka má aspoň jednu kategorii, kategorie může být na libovolně mnoha vstupenkách → M:N s atributem počet osob.'},
+   {a:'Prohlídka',b:'Vstupenka',n:'na',ma:'1',mb:'0..*',src:'zkouška 24-25/1',why:'„Vstupenka je vystavená na jednu prohlídku.“ Na prohlídku nemusí být prodaná žádná.'},
+   {a:'Firma',b:'Potravina',n:'vyrábí',ma:'1',mb:'0..*',src:'zkouška 25-26/4',why:'„Výrobce bude vždy právě jeden.“ Druhý vztah dodává má na straně Firmy 0..* (dodavatelů víc, nebo žádný).'},
+   {a:'Dodávka paliva',b:'Fyzická osoba',n:'odebrala',ma:'0..*',mb:'0..1',src:'zkouška 25-26/1',why:'Odběratel je buď fyzická, nebo právnická osoba, proto u obou 0..1 (jedna z dvojice vztahů je prázdná). Elegantněji UNION.'},
+   {a:'Vesmírné těleso',b:'Vesmírné těleso',n:'obíhá kolem',ma:'0..*',mb:'0..*',src:'zkouška 25-26/3',why:'Unární vztah. Těleso může obíhat kolem dvojice či trojice těles, kolem tělesa obíhá víc jiných.'},
+   {a:'Rekreační objekt',b:'Adresa',n:'má',ma:'0..1',mb:'1',src:'zkouška 2. 2. 2018 (vzorové řešení)',why:'Vzorové řešení předpokládá nejvýš jeden objekt na adrese. Kdyby jich mohlo být víc, byla by strana objektu 0..*.'},
+   {a:'Pracovní poměr',b:'Zaměstnanec',n:'uzavřen s',ma:'0..*',mb:'1',src:'komentář 2017/18',why:'„Je podezřelé, že by v rámci jednoho pracovního poměru pracovalo více zaměstnanců (stejně jako žádný).“'}];
+  const OPT=['0..1','1','0..*','1..*'];
+  $('#kPre').innerHTML=PRE.map((p,i)=>`<option value="${i}">${p.a} — ${p.n} — ${p.b} (${p.src})</option>`).join('');
+  let cur=0,sa='1',sb='0..*';
+  function sel(id,v){return `<select id="${id}">${OPT.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select>`;}
+  const mx=s=>s.endsWith('*')?'N':'1', mn=s=>s.startsWith('0')?0:1;
+  function read(){const p=PRE[cur];sa=$('#kA').value;sb=$('#kB').value;
+    const M={w:640,h:130,nodes:[{id:'a',x:20,y:40,t:p.a,a:[],kind:'er'},{id:'b',x:p.a===p.b?20:420,y:40,t:p.b,a:[],kind:'er'}],links:[]};
+    if(p.a===p.b){M.nodes.pop();M.links.push({a:'a',b:'a',self:1,n:p.n,ma:sa,mb:sb,loop:90});}else M.links.push({a:'a',b:'b',n:p.n,ma:sa,mb:sb});
+    $('#kDg').innerHTML=dgBox('kSvg',520);drawDiagram($('#kSvg'),M);
+    const word=s=>({'0..1':'nejvýš 1','1':'právě 1','0..*':'libovolně mnoho (i žádná)','1..*':'aspoň 1'}[s]);
+    const typ=(mx(sa)==='N'&&mx(sb)==='N')?'M:N':(mx(sa)==='1'&&mx(sb)==='1')?'1:1':'1:N';
+    const ok=sa===p.ma&&sb===p.mb;
+    $('#kOut').innerHTML=`<p>Jedna entita <b>${p.a}</b> ${p.n} <b>${word(sb)}</b> ${p.b}. ${p.a===p.b?'':'Jedna entita <b>'+p.b+'</b> je ve vztahu „'+p.n+'“ s <b>'+word(sa)+'</b> '+p.a+'.'} Typ vztahu <b>${typ}</b>; ${typ==='M:N'?'tady se může objevit atribut vztahu.':typ==='1:N'?'případný atribut patří do EM na straně N.':'zvaž, zda nejde o jednu EM.'}</p>
+      <div class="status ${ok?'good':'warn'}">${ok?'✓ Shoduje se se vzorovým řešením.':'Vzorové řešení: '+p.a+' '+p.ma+' — '+p.mb+' '+p.b+'.'} ${p.why}</div>`;}
+  function load(){const p=PRE[cur];$('#kSel').innerHTML=`<span>Číslo u <b>${p.a}</b> (kolik ${p.a} k jedné ${p.b}):</span>${sel('kA','1')}<span>Číslo u <b>${p.b}</b> (kolik ${p.b} k jedné ${p.a}):</span>${sel('kB','0..*')}`;
+    $('#kA').onchange=$('#kB').onchange=read;read();}
+  $('#kPre').onchange=()=>{cur=+$('#kPre').value;load();};
+  window._kInit=load;
+})();
+/* ---------- B: rozbor zadání ---------- */
+const TASKS=[
+{name:'Památky (2025)',src:'Zkouška 2. 1. 2025, 1. termín, otázka 6 (20 b). Text podle zápisu studentů, kousek popisu okruhu chybí.',model:DG_PAM,minw:760,
+ notes:['Cena je samostatná EM s klíčem z okruhu, kategorie a data „platí od“: atribut vztahu by unesl jen jednu cenu.','Počet osob je atribut vztahu Vstupenka–Kategorie (M:N).','Okruh i Prohlídka jsou slabé EM, čas začátku je jen diskriminátor.','Návštěvníci, správci ani NPÚ se nemodelují.'],
+ text:`[[Národní památkový ústav (NPÚ)|X|Objednatel systému do ERD nepatří („celkový systém by neměl být zahrnut do ERD“).]] Vás požádal o návrh systému pro prodej vstupenek na památky (MONEY). [[Národní památka|E]] má svůj [[jednoznačný kód|K]] a dále v MONEY bude vložen její [[název|A]], [[typ (zámek, hrad, ostatní)|A|Výčet hodnot stačí jako atribut, nikdo k typu další údaje nechce.]], [[poštovní adresa|A|Pokud zadání nic neříká, stačí jeden textový atribut.]], [[obec|A]], [[kraj|A|Kraj je v zadání výslovně kvůli filtrování; číselník obcí by byl bonus, ne povinnost.]], [[e-mail|A]], [[web|A]] a [[prohlídkové okruhy|E|Okruh má vlastní údaje a je jich víc → EM (slabá).]], které je možné navštívit. Ty jsou pro danou památku [[postupně očíslovány|K|Číslo jednoznačné jen v rámci památky → diskriminátor slabé EM.]], přičemž každý okruh má svůj [[název|A]], [[popis|A]], [[případná omezení|A]] (např. je vhodný jen pro fyzicky zdatné návštěvníky), je uvedeno, [[zda je přístupný s průvodcem|A]], …
+
+[[Návštěvníci|X|EM Návštěvník zkoušející vnímal negativně: zdržuje prodej a naráží na GDPR.]] si budou moci zakoupit [[vstupenku|E]] na jednotlivé [[prohlídky|E]], které budou [[správci památek|X|Správce jen zadává data, údaje o něm zadání nechce.]] pro jednotlivé okruhy [[předem do MONEY zadávat|X|Činnost, ne data.]]. Prohlídka [[se vztahuje vždy na jeden prohlídkový okruh|R|Okruh 1 — 0..* Prohlídka, identifikující vztah.]] a bude u ní uvedeno [[datum a čas jejího začátku|K|Ve stejný čas začínají prohlídky jiných okruhů → jen diskriminátor, ne PK.]] (ve stejný čas na daném okruhu nemůže začít více prohlídek současně), [[jazyk výkladu|A]] a její [[kapacita|A]]. Vstupenka je [[vystavená na jednu prohlídku|R|Prohlídka 1 — 0..* Vstupenka.]], ale může být pro více osob. MONEY každé vstupence přidělí [[unikátní číslo|K]] a zaznamená [[datum jejího vystavení|A]], [[způsob úhrady|A]], [[způsob doručení|A]], u elektronických vstupenek [[e-mail|A]] na který má být vstupenka zaslána a [[počet osob v jednotlivých kategoriích vstupného|V|Patří dvojici vstupenka–kategorie (M:N) → atribut vztahu.]] (základní, rodinné, pro seniory, pro mládež, pro děti atd.). Správci památek sami [[určují, které kategorie vstupného pro určitý prohlídkový okruh budou nabízet a za jakou cenu|R|Vazba okruh–kategorie se vyjádří přes EM Cena (dva identifikující vztahy).]]. V MONEY ale musí být uchována [[kompletní historie cen (od kdy do kdy byla která cena platná)|E|Historie → samostatná EM Cena s „platí od“ v klíči.]], protože se z nich [[vypočítává celková cena za vstupenku|X|Odvoditelný údaj se neukládá.]]. Kromě samotné [[kategorie vstupného|E|Kategorie je společná pro všechny památky; nemá identifikátor → přidej kód.]] bude v MONEY zaznamenán i její [[název|A]] a [[podmínky pro přiznání|A]].`},
+{name:'Chemická laboratoř (2026)',src:'Zkouška 9. 1. 2026 ve 12:00, otázka 6 (20 b), text z přednášky 3.',model:DG_CHERT,minw:820,
+ notes:['Uložení je EM (slabá na Nádobě), protože nádoba jde do téže místnosti opakovaně.','Kdo uložil a kdo vyzvedl: dva vztahy k Pracovníkovi, ne atributy.','Spotřeba je M:N Pokus–Nádoba s časem a množstvím.','Hořlavina, výbušnina, jed: tři booleovské atributy; u Místnosti čtyři.','Pokus má složený PK datum + číslo v rámci dne a atribut popis.'],
+ text:`Podařilo se nám od [[Gerharda|X|Zdroj zadání, ne data.]] získat specifikaci informačního systému pro chemickou laboratoř (IS CHERT). Chemická laboratoř nakupuje [[chemikálie|E]] od různých [[výrobců|X|Stačí IČO jako součást klíče Chemikálie. EM Výrobce s jedním atributem nebyla chyba, ale není nutná.]], přičemž výrobci používají pro chemikálie vlastní [[katalogová čísla|K|Katalogové číslo je jednoznačné jen u výrobce → složený PK IČO + katalogové číslo.]]. Kromě výrobce ([[stačí jeho IČO|K]]) a katalogového čísla je třeba v IS CHERT mít [[název chemikálie|A]], [[sumární vzorec|A]], [[čistotu|A]], [[molekulovou hmotnost|A]], [[skupenství|A]] (u pevných látek i [[formu|A]]), [[účel|A]], [[množství (vč. měrné jednotky)|A|Dva atributy: množství a měrná jednotka.]] a [[zda se jedná o hořlavinu, výbušninu či jed|A|Tři booleovské atributy, látka může být hořlavá i jedovatá.]]. Každé [[nádobě s chemikálií|E]] IS CHERT vygeneruje [[unikátní evidenční číslo|K]] a zaznamená, [[kdy|A]] a [[za kolik|A]] byla pořízena, [[kdy a kde byla uložena|E|Uložení se opakuje → samostatná EM Uložení.]], [[kdy a pro jaké pokusy byla použita|R|M:N Nádoba–Pokus (spotřeba).]] a [[kdy byla případně vyřazena|A]].
+
+Chemikálie mohou být skladovány jen ve vhodných [[místnostech|E]] (IS CHERT bude [[kontrolovat správné umístění|X|Kontrola je činnost systému; data pro ni jsou booleovské atributy.]] hořlavin, výbušnin a jedů a také, [[zda se pokusy konají pouze v laboratořích|A|Atribut Místnosti „je laboratoř“ (plus tři „smí skladovat …“).]]). Každá místnost je označena [[kódem budovy, číslem patra a číslem místnosti na patře|K|Složený PK ze tří atributů.]] a může mít svůj [[název|A]]. Do IS CHERT se bude zapisovat, [[kdy přesně|K|Datum a čas uložení = diskriminátor Uložení.]] a [[kým|R|Vztah Pracovník uložil Uložení, ne atribut.]] byla nádoba s chemikálií [[do místnosti uložena|R|Uložení — do — Místnost.]] (do téže místnosti může být uložena i opakovaně), [[bližší popis jejího umístění v místnosti|A]] a [[kdy přesně|A]] a [[kým z ní byla vyzvednuta|R|Druhá role Pracovníka → druhý vztah.]]. Musí být také jasný [[čas spotřeby chemikálie|V]] (včetně [[odebraného množství|V|Patří dvojici nádoba–pokus.]] z jednotlivých nádob) pro určitý [[pokus|E]]. Pokusy jsou [[v rámci dne postupně očíslovány|K|Složený PK datum + číslo pokusu.]] a [[pracovník|E]] vedoucí pokus (pracovníci chemické laboratoře mají svá [[osobní čísla|K]] a v IS CHERT stačí vést jejich [[jméno|A]] a [[příjmení|A]], [[telefon|A]] a [[e-mail|A]]) [[pokus popíše|A|Popis pokusu je atribut, často se přehlédl.]] a dále uvede, [[ve které místnosti probíhal|R]] a kdy přesně [[začal|A]] a [[skončil|A]] (pokus může trvat i více dnů).`},
+{name:'Útulek pro psy (2012)',src:'Zkouška 9. 1. 2012, 8:00, varianta A. Vzorové řešení FIT.',model:DG_UTULEK,minw:760,
+ notes:['Jedna EM Osoba pro obě role (přivedla, majitel) a dva vztahy.','Kontrola je slabá EM, datum stačí jako diskriminátor (mezi kontrolami je aspoň týden).','Výdaj může, ale nemusí souviset se psem: 0..1.','Pohovor ani rozhodnutí o pokračování kontrol se neukládají.'],
+ text:`Vytvořte co nejjednodušší ER diagram, který bude základem informačního systému (IS) útulku pro psy (ÚpP). Útulek přijímá opuštěné a ztracené psy. Pro jednoduchost předpokládejte, že jeden pes se do útulku nedostane opakovaně. Každému [[psovi|E]] při jeho přijetí do útulku IS přidělí [[unikátní číslo|K]] a [[ošetřovatel|X|Ošetřovatel jen zapisuje, údaje o něm zadání nechce.]] určí jeho [[jméno|A]] a zaznamená [[plemeno|A]], [[pohlaví|A]], [[přibližný rok narození|A]], [[čas přijetí|A]], [[kdo psa do útulku přivedl|R|Vztah k Osobě, ne atribut.]] a případné [[identifikační číslo|A]] a použitý [[způsob identifikace|A]] (tetování nebo mikročip). Po přijetí je pes umístěn do karantény a naočkován proti vzteklině ([[datum posledního očkování|A]] musí být evidováno v IS ÚpP). Pokud se o psa přihlásí jeho původní majitel, je povinen uhradit veškeré vzniklé náklady. V IS proto budou uchovány informace o [[výdajích|E]] ([[typ|A]], [[datum|A]], [[číslo účetního dokladu|A]], [[částka|A]]) [[přímo souvisejících s daným psem|R|Výdaj 0..* — 0..1 Pes.]] i o ostatních výdajích útulku. Pro všechny výdaje bude v IS ÚpP vedena [[jedna číselná řada|K|Číslo výdaje je PK.]]. Pro psy, které si nevyzvedl původní majitel, se útulek snaží najít vhodné nové majitele. Vhodnost nového majitele je [[prověřena pohovorem|X|Pohovor je činnost.]], přičemž pro každého psa je útulkem stanoven tzv. [[adopční poplatek|A]]. [[Majitel|R|Role Osoby → vztah majitel.]] (nový nebo původní) se při převzetí psa musí prokázat občanským průkazem nebo pasem a jeho identifikační údaje ([[jméno|A]], [[příjmení|A]], [[titul|A]], [[rodné číslo|K]], [[typ a číslo identifikačního dokladu|A]], [[adresa|A]], [[telefonní číslo|A]] a [[e-mail|A]]) budou zaneseny do IS ÚpP. Stejné údaje jsou zaznamenány i o [[osobě|E|Jedna EM Osoba pro majitele i toho, kdo psa přivedl.]], která psa do útulku přivedla. Rodné číslo osoby lze pro potřeby IS ÚpP považovat za unikátní. IS bude dále evidovat [[čas vyzvednutí psa|A]] z útulku a majitelem [[uhrazený poplatek|A]]. Po umístění psa k novému majiteli provádí ošetřovatelé útulku [[kontroly|E|Kontrola je slabá EM závislá na psovi.]] u majitele psa. Mezi dvěma kontrolami daného psa je alespoň týden přestávka. V IS lze nalézt [[datum kontroly|K|Díky týdenní přestávce stačí datum jako diskriminátor.]], [[číselné hodnocení|A]] a její [[stručný popis|A]]. Podle výsledku kontroly [[se stanoví, zda budou kontroly daného psa pokračovat|X|Rozhodnutí, ne uložený údaj.]].`},
+{name:'Rekreační objekty (2018)',src:'Zkouška 2. 2. 2018, 9:00. Vzorové řešení a komentáře FIT.',model:DG_RSRO,minw:800,
+ notes:['Adresa je EM, potřebuje ji uživatel i objekt; klíč PSČ + číslo popisné.','Vybavení je silná EM (objekty ho sdílejí), Ceník (sazba) slabá na objektu.','Majitel a klient jsou role téhož Uživatele.','Potvrzení a zrušení jsou atributy Rezervace; kdo zrušil se pozná podle stavu.','„Vybírá vybavení“ a „zadává sazby“ jsou činnosti, ne vztahy.'],
+ text:`Vytvořte ER diagram pro rezervační systém rekreačních objektů (RSRO), pomocí kterého budou [[majitelé nabízet své objekty|R|Vztah Uživatel vlastní Rekreační objekt (snadno se přehlédne).]] k rekreaci ostatním uživatelům. Objekty mohou nabízet a rezervovat pouze registrovaní [[uživatelé|E|Jedna EM pro majitele i klienty.]], kteří se budou do RSRO přihlašovat pomocí [[e-mailové adresy|K]]. Dále je třeba znát jejich [[jméno|A]], [[příjmení|A]], [[titul|A]], [[telefon|A]], [[adresu pobytu|R|Adresa je EM, proto vztah Uživatel pobývá na Adrese.]] a, pokud jednají za firmu, i [[název a IČO této firmy|A|Dva atributy Uživatele stačí; EM Firma nebyla chyba.]]. RSRO bude pracovat pouze s [[adresami|E|Podrobná struktura a sdílení uživatelem i objektem → EM.]] v ČR, které se skládají z [[názvu obce|A]], [[poštovního směrovacího čísla (PSČ)|K]], [[ulice|A]], [[čísla popisného|K]], případně [[čísla orientačního|A]]. Dvojice PSČ a číslo popisné jednoznačně určuje adresu.
+
+Každému [[rekreačnímu objektu|E]] (RO) je v RSRO přidělen [[unikátní kód|K]]. RO má v RSRO uveden svůj [[název|A]], [[typ|A]] (chata, apartmán, penzion, rekreační středisko, atd.), [[adresu|R]], [[GPS souřadnice|A]], [[kapacitu|A]], [[dostupné vybavení|E|Vybavení sdílené objekty → silná EM a vztah M:N.]], [[doplňující popis|A]], [[odkaz na webovou stránku|A]] a [[ceník|E|Sazby se vztahují k jednomu objektu → slabá EM.]]. Majitelé mohou při popisu svého RO buď [[vybírat z vybavení, které je již v systému vloženo|X|Činnost, ne vztah.]], nebo mohou vložit i vybavení nové. Některé vybavení u RO k dispozici je nebo není, jiné potřebuje ke svému názvu ještě [[doplňující popis|V|Popis vybavení konkrétního objektu → atribut vztahu RO–Vybavení.]] a další vybavení je třeba doplnit [[množstvím|V]] a [[jednotkou|V]] (např. restaurace 500 m). Na rozdíl od vybavení musí ceny majitel zadat pro každý RO zvlášť, přičemž jednotlivé sazby budou pro daný RO [[postupně očíslovány|K|Diskriminátor slabé EM Ceník.]], každá sazba bude mít svůj [[popis|A]], [[částku|A]], [[typ|A]] a [[období platnosti|A|Dva atributy: platnost od, platnost do.]].
+
+Každé [[rezervaci|E]] RSRO přidělí [[unikátní číslo|K]], přičemž se zaznamená [[termín pobytu|A|Dva atributy od, do.]], [[počet osob|A]], [[kdo|R|Uživatel vytvořil Rezervaci.]] a [[kdy ji vytvořil|A]] (datum a čas) a [[kdy ji majitel RO potvrdil|A|Atribut Rezervace; potvrzuje jen majitel, žádný další vztah není potřeba.]]. RSRO sice neumožní rezervaci, když je [[kapacita RO v termínu rezervace již vyčerpaná|X|Odvoditelné z rezervací, kontrola systému.]], ale rezervace se považuje za platnou až po potvrzení majitelem RO. Uživatel může nepotvrzenou i potvrzenou rezervaci zrušit (v takovém případě se zaznamená [[datum a čas zrušení|A]] rezervace). [[Která strana rezervaci zrušila|X|Pozná se podle stavu, žádný vztah.]], se v takovém případě pozná podle [[stavu rezervace|A]]. Pokud uživatel chce rezervovat více rekreačních objektů ve stejném termínu, musí udělat [[rezervaci pro každý RO zvlášť|R|Rezervace 0..* — pro — 1 Rekreační objekt.]].`}
+];
+/* ---------- C: najdi chyby ---------- */
+(function(){
+  const M={w:900,h:560,nodes:[
+   {id:'p',x:16,y:16,t:'Památka',a:['<<PK>> kód','název','typ','adresa','obec','kraj','e-mail','web'],kind:'er'},
+   {id:'o',x:330,y:16,t:'Prohlídkový okruh',st:'<<weak>>',weak:1,a:['<<D>> číslo okruhu','název','popis','omezení','s průvodcem'],kind:'er'},
+   {id:'h',x:664,y:16,t:'Prohlídka',a:['<<PK>> datum a čas začátku','jazyk výkladu','kapacita'],kind:'er'},
+   {id:'v',x:664,y:268,t:'Vstupenka',a:['<<PK>> číslo vstupenky','datum vystavení','způsob úhrady','způsob doručení','e-mail','počet osob'],kind:'er'},
+   {id:'k',x:300,y:300,t:'Kategorie vstupného',a:['<<PK>> kód kategorie','název','podmínky přiznání'],kind:'er'},
+   {id:'n',x:420,y:440,t:'Návštěvník',a:['<<PK>> e-mail','jméno','příjmení'],kind:'er'}],
+   links:[{a:'p',b:'o',n:'',ma:'1',mb:'0..*',ident:1},{a:'o',b:'h',n:'koná se',ma:'1',mb:'0..*'},{a:'h',b:'v',n:'na',ma:'1',mb:'0..*'},
+    {a:'o',b:'k',n:'nabízí',ma:'0..*',mb:'0..*',attr:{x:110,y:190,t:'nabízí',a:['cena','platí od','platí do']},nx:-34},
+    {a:'v',b:'k',n:'pro',ma:'0..*',mb:'1..*',ny:-12},{a:'n',b:'v',n:'koupil',ma:'1',mb:'0..*'}],
+   marks:[{x:236,y:66,t:'1'},{x:650,y:100,t:'2'},{x:90,y:204,t:'3'},{x:878,y:410,t:'4'},{x:400,y:454,t:'5'},{x:740,y:200,t:'6'},{x:160,y:122,t:'7'}]};
+  const Q=[
+   ['1 · Vztah Památka–Okruh nemá jméno.',true,'Chyba. „Pokud nepojmenujete vztahy, je diagram nepoužitelný… bodová ztráta je velice citelná.“'],
+   ['2 · Prohlídka má jako PK datum a čas začátku.',true,'Chyba, ale menší. Ve stejný čas začínají prohlídky jiných okruhů. Prohlídka má být slabá EM s diskriminátorem (nebo PK složený s klíčem okruhu).'],
+   ['3 · Cena s „platí od/do“ jako atribut vztahu Okruh–Kategorie.',true,'Velká chyba. Atribut vztahu dává jednu cenu na dvojici, historie se nevejde. Potřeba EM Cena s „platí od“ v klíči.'],
+   ['4 · Počet osob je atribut Vstupenky.',true,'Chyba. Vstupenka může mít víc kategorií s různými počty → atribut vztahu Vstupenka–Kategorie.'],
+   ['5 · Entitní množina Návštěvník.',true,'Chyba: nadbytečná EM (zdržuje prodej, GDPR). Zkoušející ji „nevnímal pozitivně“; nadbytečné stojí méně než chybějící.'],
+   ['6 · Kardinalita Prohlídka 1 — 0..* Vstupenka.',false,'Správně. Vstupenka je na jednu prohlídku, na prohlídku může být prodáno libovolně vstupenek.'],
+   ['7 · Kraj jako atribut Památky.',false,'Správně. Kraj je v zadání výslovně. Číselník obcí s krajem by byl bonus, ne povinnost.']];
+  let ans=Q.map(()=>null);
+  function render(){$('#errDg').innerHTML=dgBox('errSvg',760);drawDiagram($('#errSvg'),M);
+    $('#errList').innerHTML='<div class="chips" style="flex-direction:column;align-items:stretch">'+Q.map((q,i)=>`<div class="choice"><span>${q[0]}</span><span><button class="chip" data-i="${i}" data-v="1">chyba</button> <button class="chip" data-i="${i}" data-v="0">v pořádku</button></span><div class="r" id="er${i}"></div></div>`).join('')+'</div>';
+    $$('#errList .chip').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;ans[i]=b.dataset.v==='1';$$(`#errList .chip[data-i="${i}"]`).forEach(c=>c.classList.toggle('on',c===b));});$('#errFb').textContent='';}
+  $('#errEv').onclick=()=>{let ok=0;Q.forEach((q,i)=>{const r=$('#er'+i);if(ans[i]===null){r.innerHTML='<span class="bad">nerozhodnuto</span>';return;}const good=ans[i]===q[1];if(good)ok++;r.innerHTML=`<span class="${good?'ok':'bad'}">${good?'✓':'✗'}</span> ${q[2]}`;});
+    $('#errFb').className='fb '+(ok===Q.length?'ok':'');$('#errFb').textContent=`Správně ${ok} z ${Q.length}. Vzorové řešení je v řešeném příkladu 1.`;};
+  $('#errRs').onclick=()=>{ans=Q.map(()=>null);render();};
+  window._errInit=render;
+})();
+window._vizInit=()=>{$('#introDg').innerHTML=dgBox('introSvg',520);drawDiagram($('#introSvg'),DG_INTRO);window._kInit();initTagger('tagger',TASKS);window._errInit();
+  $('#ex1Dg').innerHTML=dgBox('ex1Svg',760);drawDiagram($('#ex1Svg'),DG_PAM);$('#ex2Dg').innerHTML=dgBox('ex2Svg',820);drawDiagram($('#ex2Svg'),DG_CHERT);};
+/* ---------- generátor ---------- */
+(function(){
+  const KARD=[
+   ['Každá vstupenka je vystavená na jednu prohlídku, na prohlídku se prodá libovolně vstupenek.','Prohlídka 1 — 0..* Vstupenka',['Prohlídka 0..* — 1 Vstupenka','Prohlídka 1..* — 1..* Vstupenka','Prohlídka 0..1 — 1 Vstupenka'],'Číslo u Vstupenky říká, kolik vstupenek má jedna prohlídka.'],
+   ['Uprchlík je umístěn postupně do více středisek (do stejného ne opakovaně), ve středisku je mnoho uprchlíků.','Uprchlík 0..* — 1..* Středisko',['Uprchlík 1 — 0..* Středisko','Uprchlík 0..1 — 1 Středisko','Uprchlík 1..* — 1 Středisko'],'M:N; uprchlík je aspoň v jednom (přijímacím) středisku.'],
+   ['Dodávka paliva je vždy od jednoho dodavatele (právnické osoby), dodavatel může dodávek podat mnoho.','Právnická osoba 1 — 0..* Dodávka paliva',['Právnická osoba 0..* — 1 Dodávka paliva','Právnická osoba 0..1 — 0..1 Dodávka paliva','Právnická osoba 1..* — 1..* Dodávka paliva'],'1:N, dodávka je slabá EM s číslem dodávky jako diskriminátorem.'],
+   ['Potravinu vyrábí právě jeden výrobce, firma vyrábí libovolně potravin.','Firma 1 — 0..* Potravina (vyrábí)',['Firma 0..* — 0..* Potravina (vyrábí)','Firma 0..1 — 1 Potravina (vyrábí)','Firma 1..* — 1 Potravina (vyrábí)'],'„Výrobce bude vždy právě jeden“, zato dodavatelů 0..*.'],
+   ['Potravinu do ČR dováží libovolný počet dodavatelů (i žádný, když ji distribuuje výrobce sám).','Firma 0..* — 0..* Potravina (dodává)',['Firma 1 — 0..* Potravina (dodává)','Firma 1..* — 1..* Potravina (dodává)','Firma 0..1 — 1 Potravina (dodává)'],'Druhá role téže Firmy, jiný vztah, jiná kardinalita.'],
+   ['Fakulta je součástí právě jedné veřejné vysoké školy, škola má fakult víc (soukromé žádné).','Instituce 0..1 — 0..* Instituce (je součástí), unární',['Instituce 1 — 1 Instituce','Instituce 1..* — 1..* Instituce','Instituce 0..* — 1 Instituce, bez unárního vztahu'],'Unární vztah; škola sama součástí ničeho není → 0..1.'],
+   ['Kategorie potravin může být součástí nadřazené kategorie a obsahovat podkategorie.','Kategorie 0..1 — 0..* Kategorie (je součástí), unární',['Kategorie 1 — 1 Kategorie','atribut „úroveň“ v Kategorii','Kategorie 1..* — 1..* Kategorie'],'Hierarchie = unární vztah. Atribut úroveň zkoušející škrtal jako zbytečný a nedostatečný.'],
+   ['Pokus probíhá v jedné místnosti, v místnosti proběhne mnoho pokusů (i žádný).','Místnost 1 — 0..* Pokus',['Místnost 0..* — 1 Pokus','Místnost 1 — 1 Pokus','Místnost 0..1 — 1..* Pokus'],'1:N.'],
+   ['Žádost o azyl podává jeden uprchlík a ten nebude podávat víc žádostí; uprchlík žádost podat nemusel.','Uprchlík 1 — 0..1 Žádost',['Uprchlík 0..* — 0..* Žádost','Uprchlík 1..* — 1 Žádost','Uprchlík 0..1 — 0..* Žádost'],'1:1 s volitelností na straně žádosti.'],
+   ['Kandidát získá v každém okrsku počet hlasů v 1. kole; v okrsku kandiduje víc kandidátů.','Kandidát 1..* — 0..* Okrsek (hlasy 1. kola) s atributem počet hlasů',['Kandidát 1 — 0..* Okrsek, počet hlasů v Okrsku','Kandidát 0..* — 1 Okrsek, počet hlasů v Kandidátovi','jeden vztah s atributem „číslo kola“'],'M:N s atributem; pro 2. kolo druhý vztah. Jeden vztah s číslem kola nefunguje.']];
+  function kard(){const it=pick(KARD);const opts=shuffle([it[1],...it[2]]);return {task:it[0]+'<br><b>Jaký vztah to je?</b>',opts,a:opts.indexOf(it[1]),sol:`<b>${it[1]}</b>. ${it[3]}`};}
+  const KAM=[
+   ['Počet osob dané kategorie na vstupence (vstupenka má víc kategorií).',2,['atribut Vstupenky','atribut Kategorie','atribut vztahu Vstupenka–Kategorie','samostatná EM s historií'],'M:N, údaj patří dvojici.'],
+   ['Cena kategorie pro okruh, potřebujeme celou historii (od–do).',3,['atribut Okruhu','atribut Kategorie','atribut vztahu Okruh–Kategorie','samostatná EM Cena (klíč okruh + kategorie + platí od)'],'Atribut vztahu nese jen jednu hodnotu na dvojici.'],
+   ['Množství CO₂ z povolenky použité na dodávku (povolenka kryje víc dodávek a naopak).',2,['atribut Povolenky','atribut Dodávky','atribut vztahu Povolenka–Dodávka','samostatná EM Palivo'],'M:N, „nezbude nic jiného, než to modelovat jako atribut vztahu“.'],
+   ['Měrná jednotka dodaného paliva (benzín v litrech, uhlí v tunách).',1,['atribut Dodavatele','atribut Dodávky paliva','atribut vztahu','samostatná EM Jednotka'],'Jednotka se liší podle paliva v dodávce.'],
+   ['Procento éčka v potravině.',2,['atribut Éčka','atribut Potraviny','atribut vztahu Potravina–Éčko','samostatná EM Recept'],'Různé potraviny obsahují různé procento téhož éčka.'],
+   ['Aktuální počet jedinců a průměrné IQ civilizace, mění se v čase a chceme historii.',3,['atribut Civilizace','atribut vztahu Civilizace–Planeta','dva atributy Planety','slabá EM Vlastnosti s diskriminátorem lokální čas'],'Chybějící EM je drahá chyba.'],
+   ['Podíl chemického prvku ve složení tělesa (%).',2,['textový atribut složení u Tělesa','atribut Prvku','atribut vztahu Těleso–Prvek','tři atributy x, y, z'],'Jinak by nešlo filtrovat planety podle prvků.'],
+   ['Datum registrace dodavatele do systému.',0,['atribut Dodavatele (Právnické osoby)','atribut Konečného využití','atribut vztahu Fyzická osoba–Dodávka','samostatná EM Registrace'],'Registruje se dodavatel. U vztahu k Užití to zkoušející také uznal.'],
+   ['Pozice trpaslíka na konkrétní směně (na směně má právě jednu).',2,['atribut Trpaslíka','atribut Směny','atribut vztahu Trpaslík–Směna','samostatná EM Pozice s historií'],'Pozice patří dvojici trpaslík–směna (M:N).'],
+   ['Kdy byla rezervace potvrzena (potvrzuje jen majitel objektu).',0,['atribut Rezervace','atribut vztahu Uživatel–Rezervace','atribut Rekreačního objektu','nový vztah Majitel potvrdil Rezervaci'],'Rezervace má jediné potvrzení; atribut k 1:N vztahu je zbytečný.'],
+   ['Souřadnice tělesa jako tři funkce času SGX(t), SGY(t), SGZ(t).',1,['jeden atribut „souřadnice“','tři atributy Tělesa','EM Poloha se vztahem 1:1','atribut vztahu Těleso–Galaxie'],'Samostatná Poloha nedávala smysl, jeden atribut zkoušejícího „úplně neuspokojil“.']];
+  function kam(){const it=pick(KAM);return {task:'Kam patří údaj?<br><b>'+it[0]+'</b>',opts:it[2],a:it[1],sol:`<b>${it[2][it[1]]}</b>. ${it[3]}`};}
+  const SLAB=[
+   ['Prohlídkový okruh, okruhy jsou očíslovány v rámci památky.',1,'Diskriminátor číslo okruhu, identifikující EM Památka.'],
+   ['Vstupenka s unikátním číslem.',0,'Má vlastní jednoznačný atribut → silná.'],
+   ['Provozovna očíslovaná v rámci společnosti.',1,'Diskriminátor číslo provozovny.'],
+   ['Změna stavu studia, změny jsou v rámci studia očíslovány.',1,'„Bez studia není co měnit“, diskriminátor pořadí změny.'],
+   ['Pracovní poměr, číslo je jednoznačné na dané vysoké škole.',1,'Různé školy mají vlastní číslování → diskriminátor, identifikující EM Instituce.'],
+   ['Chemikálie identifikovaná IČO výrobce a katalogovým číslem.',0,'Silná EM se složeným PK (pokud nemáš EM Výrobce; s ní by šla i slabá).'],
+   ['Kontrola psa, mezi kontrolami je aspoň týden.',1,'Diskriminátor datum, identifikující EM Pes.'],
+   ['Pokus číslovaný v rámci dne.',0,'Datum + číslo pokusu jsou vlastní atributy → silná EM se složeným PK.'],
+   ['Sazba ceníku rekreačního objektu, sazby jsou pro objekt očíslované.',1,'Vzorové řešení: slabá EM Ceník s diskriminátorem číslo sazby.'],
+   ['Galaxie s unikátním katalogovým označením.',0,'Silná.']];
+  function slab(){const it=pick(SLAB);const opts=['silná EM s vlastním PK','slabá EM s diskriminátorem'];return {task:'Silná, nebo slabá entitní množina?<br><b>'+it[0]+'</b>',opts,a:it[1],sol:`<b>${opts[it[1]]}</b>. ${it[2]}`};}
+  const CHY=[
+   ['Vztah bez jména, kardinality jsou správně.',1,'citelná ztráta, „diagram nepoužitelný“'],
+   ['EM Správce památky, který zadává prohlídky.',1,'nadbytečná EM'],
+   ['Atribut „osobní číslo pracovníka“ v EM Uložení.',1,'cizí klíč místo vztahu'],
+   ['Vztah Recept obsahuje Alergen, když recept má vztah k Potravinám a ty k Alergenům.',1,'redundantní vztah, poloviční ztráta'],
+   ['Slabá EM Okruh označená jen jako silná se složeným PK (kód památky + číslo okruhu).',0,'funkční řešení; složený klíč je přípustná alternativa slabé EM'],
+   ['Unární vztah Těleso obíhá kolem Tělesa.',0,'správně, zadání ho chtělo'],
+   ['PSČ u adresy navíc, i když ho zadání nežádalo.',0,'zkoušející to vnímal pozitivně'],
+   ['Dvě EM Dodavatel a Právnická osoba se stejnými atributy.',1,'duplicita'],
+   ['Typ planety a typ hvězdy jako dva atributy Tělesa (bez dědičnosti).',0,'přijatelné; dědičnost byla nejlepší, ale ne nutná'],
+   ['Úroveň kategorie jako atribut, hierarchie bez unárního vztahu.',1,'chybějící vztah; úroveň nestačí']];
+  function chy(){const it=pick(CHY);const opts=['je to chyba','je to v pořádku'];return {task:'Strhl by za to zkoušející body?<br><b>'+it[0]+'</b>',opts,a:it[1]?0:1,sol:`<b>${opts[it[1]?0:1]}</b>: ${it[2]}.`};}
+  initGen([{id:'kard',name:'kardinalita',gen:kard},{id:'kam',name:'kam s atributem',gen:kam},{id:'slab',name:'slabá / silná',gen:slab},{id:'chy',name:'je to chyba?',gen:chy}],'kard');
+})();
+initQuiz([
+  {q:'Co je členství (účast) vztahu?',o:['maximální počet vztahů jedné entity','minimální počet vztahů jedné entity','počet entitních množin ve vztahu'],a:1,e:'Členství = minimum (0 volitelné, 1 povinné), kardinalita = maximum.'},
+  {q:'Kdy použít atribut vztahu?',o:['vždy, když vztah má jméno','když atribut nelze přiřadit žádné z entit, typicky M:N','u každého vztahu 1:N'],a:1,e:'U 1:N patří atribut na stranu N.'},
+  {q:'Prohlídky na okruhu jsou jednoznačné časem začátku. Čas začátku je…',o:['primární klíč Prohlídky','diskriminátor slabé EM Prohlídka','atribut vztahu'],a:1,e:'Ve stejný čas začínají prohlídky jiných okruhů.'},
+  {q:'Cena se mění a je třeba držet historii od–do. Řešení:',o:['atribut vztahu s „platí od/do“','samostatná EM s časem v klíči','tři atributy cena1, cena2, cena3'],a:1,e:'Atribut vztahu unese jednu hodnotu na dvojici.'},
+  {q:'Co je nejlevnější chyba u zkoušky?',o:['chybějící EM','nepojmenovaný vztah','špatné členství'],a:2,e:'„Chyby v kardinalitách a v členstvích vedou k nejmenším bodovým ztrátám.“'},
+  {q:'Nadbytečný vztah v porovnání s chybějícím stojí…',o:['stejně','polovinu','nic'],a:1,e:'„Nadbytečný vztah představuje v mém systému hodnocení poloviční ztrátu bodů než vztah chybějící.“'},
+  {q:'Odběratel je fyzická NEBO právnická osoba. Nejelegantnější technika:',o:['dědičnost','UNION (kategorie)','unární vztah'],a:1,e:'„Přímo ukázková situace pro pokročilou modelovací techniku UNION.“'},
+  {q:'Nádoba může být do téže místnosti uložena opakovaně. Co potřebuješ?',o:['atribut vztahu „kdy“','EM Uložení (vazební nebo slabá)','atribut místnost v Nádobě'],a:1,e:'Opakování stejné dvojice se do vztahu nevejde.'}
+]);
+window.addEventListener('load',()=>{renderMath(document.body);initSteps();if(window._vizInit)window._vizInit();if(window._genInit)window._genInit();onScroll();});
+</script>
+<script src="../../postup.js" data-page="IUS/01"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IEL · Tahák</title>
+<style>
+:root{--def:#2f5fd0;--veta:#7a4fc9;--postup:#3d7a1f;--past:#c4304a;--tip:#a66a00;--line:#d5d9e2;--muted:#5d6678;--cur:#2f5fd0;--volt:#c4304a}
+*{box-sizing:border-box}
+body{margin:0;background:#eef0f4;color:#1b1f2a;font:11.2px/1.32 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.bar{position:sticky;top:0;background:#1b1f2a;color:#fff;padding:8px 16px;display:flex;gap:14px;align-items:center;z-index:5;font-size:14px;flex-wrap:wrap}
+.bar a{color:#9fbaff}
+.bar button{font:inherit;background:#2f5fd0;color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+.bar span{opacity:.8}
+.page{width:210mm;height:297mm;overflow:hidden;margin:14px auto;background:#fff;padding:7mm 7mm 6mm;box-shadow:0 2px 14px rgba(0,0,0,.12);column-count:3;column-gap:4.5mm;column-rule:1px solid #e3e6ec;column-fill:auto}
+#p1{column-fill:balance;font-size:12.6px}
+h1{column-span:all;margin:0 0 4px;font-size:16px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid #1b1f2a;padding-bottom:3px}
+h1 small{font-size:10px;font-weight:500;color:var(--muted)}
+.s{break-inside:auto;margin:0 0 2.4mm;border-left:3px solid var(--c,#888);padding:0 0 0 5px}
+.s h2{break-after:avoid;margin:0 0 2px;font-size:12px;color:var(--c)}
+.s h2 .st{float:right;color:#b58900;font-size:10.5px}
+.s p,.s ul,.s ol{margin:1px 0}.s ul,.s ol{padding-left:13px}.s li{margin:0.5px 0}
+.k3{--c:var(--def)}.k2{--c:var(--postup)}.kv{--c:var(--veta)}.kp{--c:var(--past)}.kt{--c:var(--tip)}
+b{font-weight:650}
+.f{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;font-size:1.06em;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.05;margin:0 1px}.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 2px}
+table{break-inside:avoid;border-collapse:collapse;width:100%;font-size:10.4px;margin:2px 0}td,th{border:1px solid #e3e6ec;padding:1px 3px;text-align:left;vertical-align:top}th{background:#f4f6fa}
+.pst{color:var(--past);font-weight:600}
+.ex{background:#f6f7fa;border:1px solid #e3e6ec;border-radius:4px;padding:2px 5px;margin:2px 0;break-inside:avoid}
+.note{column-span:all;font-size:10px;color:var(--muted);margin-top:1mm}
+@media screen and (max-width:900px){.page{width:auto;height:auto;overflow:visible;column-count:1;margin:10px}}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar{display:none}.page{margin:0;box-shadow:none;break-after:page}.page:last-child{break-after:auto}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html" style="margin-right:6px">← Přehled IEL</a><b>IEL · souhrnný tahák</b><span>2 strany A4, čísla ze skutečných zkoušek ověřená výpočtem</span><button onclick="window.print()" style="margin-left:auto">🖨 Tisk / PDF</button></div>
+
+<!-- ======================= STRANA 1 ======================= -->
+<div class="page" id="p1">
+<h1>IEL · Elektronika: tahák 1/2 <small>5 otázek × až 11 b = 55 b · minimum 27 b · výsledky do odpovědní tabulky</small></h1>
+
+<div class="s k3"><h2>Obvody: základ všeho <span class="st">★★★</span></h2>
+<ul><li><span class="f">U = RI</span>, <span class="f">P = UI = RI² = U²/R</span>. V/kΩ = mA.</li>
+<li><b>I. KZ</b>: Σ proudů do uzlu = Σ z uzlu. <b>II. KZ</b>: Σ napětí po smyčce = 0 (znaménka podle šipek ze zadání).</li>
+<li>Série <span class="f">R₁+R₂</span>, paralela <span class="f"><span class="fr"><span>R₁R₂</span><span>R₁+R₂</span></span></span> (menší než nejmenší), <span class="f">2R ∥ 2R = R</span>.</li>
+<li>Dělič napětí <span class="f">U₂ = U·<span class="fr"><span>R₂</span><span>R₁+R₂</span></span></span>, se zátěží R₂ → R₂ ∥ R<sub>z</sub>. Dělič proudu: v čitateli <b>cizí</b> odpor.</li>
+<li>Smyčka s úbytkem: <span class="f">I = (U − U<sub>D</sub>)/R</span>, <span class="f">I<sub>B</sub> = (U − U<sub>BE</sub>)/R<sub>B</sub></span>.</li></ul></div>
+
+<div class="s k3"><h2>Thévenin a metody <span class="st">★★</span></h2>
+<ul><li><b>U<sub>i</sub></b> = napětí naprázdno na svorkách. <b>R<sub>i</sub></b>: zdroje napětí zkratovat, proudu rozpojit, odpor ze svorek.</li>
+<li>Pak <span class="f">I = U<sub>i</sub>/(R<sub>i</sub>+R<sub>z</sub>)</span>, <span class="f">I<sub>k</sub> = U<sub>i</sub>/R<sub>i</sub></span>. Dioda/tranzistor ve složitém obvodu: <b>nejdřív Thévenin, pak přímka</b>.</li>
+<li><b>MUN</b>: zem do uzlu s nejvíc větvemi, pro každý uzel <span class="f">Σ (U<sub>A</sub> − U<sub>konec</sub>)/R = 0</span>. <b>MSP</b>: diagonála = Σ R smyčky, mimo −R společné. <b>Superpozice</b>: zdroje po jednom, sčítat U a I, ne výkony.</li></ul></div>
+
+<div class="s k2"><h2>Měření <span class="st">★★</span></h2>
+<ul><li>Voltmetr paralelně (R<sub>V</sub> → ∞), ampérmetr do série (R<sub>A</sub> → 0).</li>
+<li>Rozšíření <span class="f">n = nový/starý</span>: předřadník <span class="f">R<sub>p</sub> = R<sub>V</sub>(n−1)</span>, bočník <span class="f">R<sub>b</sub> = R<sub>A</sub>/(n−1)</span>.</li>
+<li><b>Dělič pro přístroj</b>: <span class="f">R₂/(R₁+R₂) = U<sub>přístr</sub>/U<sub>vst</sub></span>, <span class="f">R₁+R₂ = R<sub>in</sub></span>, přístroj na R₂.</li></ul>
+<div class="ex"><b>zk. 2025 #1</b>: 0–20 V → 200 mV, 10 MΩ: poměr 1/100 → <b>R₂ = 100 kΩ, R₁ = 9,9 MΩ</b>. Nakreslit zapojení!</div></div>
+
+<div class="s k2"><h2>Kondenzátor a cívka <span class="st">★★</span></h2>
+<table><tr><th></th><th>C</th><th>L</th></tr>
+<tr><td>vztah</td><td><span class="f">i = C·du/dt</span>, Q = CU</td><td><span class="f">u = L·di/dt</span></td></tr>
+<tr><td>energie</td><td>½CU²</td><td>½LI²</td></tr>
+<tr><td>neskočí</td><td>u<sub>C</sub></td><td>i<sub>L</sub></td></tr>
+<tr><td>t = 0⁺ (prázdný)</td><td>zkrat</td><td>rozpojeno</td></tr>
+<tr><td>t → ∞ (DC)</td><td>rozpojeno</td><td>zkrat</td></tr>
+<tr><td>řazení</td><td>∥ sčítat</td><td>série sčítat</td></tr></table></div>
+
+<div class="s kv"><h2>Přechodové jevy <span class="st">★★★</span></h2>
+<ul><li><b>Rovnice</b> (jen sestavit, <b>neřešit</b>): <span class="f">RC·u<sub>C</sub>′ + u<sub>C</sub> − u₀ = 0</span>; RL: <span class="f">L·i′ + Ri − u₀ = 0</span>.</li>
+<li><span class="f">x(t) = x<sub>∞</sub> + (x₀ − x<sub>∞</sub>)·e<sup>−t/τ</sup></span>, <span class="f">τ = RC</span>, <span class="f">τ = L/R</span> (<span class="pst">ne R/L</span>).</li>
+<li>Čas k hodnotě x₁: <span class="f">t = τ·ln<span class="fr"><span>x₀ − x<sub>∞</sub></span><span>x₁ − x<sub>∞</sub></span></span></span>.</li></ul>
+<table><tr><th>t</th><th>τ</th><th>2τ</th><th>3τ</th><th>5τ</th></tr><tr><td>nabíjení</td><td>63 %</td><td>86 %</td><td>95 %</td><td>99,3 %</td></tr><tr><td>vybíjení</td><td>37 %</td><td>14 %</td><td>5 %</td><td>0,7 %</td></tr></table>
+<div class="ex"><b>zk. 2/2023 #3, 2021 #2, 2020 #7</b>: R = 1 Ω, C = 1 F, impulzy 1 V/0 V po 1 s: <b>u′<sub>C</sub> + u<sub>C</sub> − u₀ = 0</b>; u<sub>C</sub>: 0 → <b>0,63</b> (1 s) → <b>0,23</b> (2 s) → 0,72 → 0,26 → 0,73; ustálí se 0,27 až 0,73 V. Kreslit exponenciály (ne přímky), další impulz začíná tam, kde skončil předchozí. Derivační článek: u<sub>R</sub> = u₀ − u<sub>C</sub> skáče do záporu.</div></div>
+
+<div class="s kv"><h2>Střídavý proud, fázory <span class="st">★★</span></h2>
+<ul><li><span class="f">Z<sub>R</sub> = R</span>, <span class="f">Z<sub>L</sub> = jωL</span>, <span class="f">Z<sub>C</sub> = 1/(jωC) = −j/(ωC)</span>.</li>
+<li>Postup: <span class="f">Ẑ → Î = Û/Ẑ → Û<sub>R</sub>, Û<sub>C</sub>, Û<sub>L</sub></span> → modul a úhel → <span class="f">X₀·sin(ωt + φ)</span>.</li>
+<li>Dělení: <span class="f">1/(a+jb) = (a−jb)/(a²+b²)</span>, např. <span class="f">2/(1−j) = 1+j</span>. <span class="f">1/j = −j</span>.</li>
+<li>C: proud předbíhá napětí o 90°, L: napětí předbíhá proud o 90°. Û<sub>R</sub> ⟂ Û<sub>C/L</sub>, sčítají se fázory, ne amplitudy.</li>
+<li>ω ↑: C zkrat, L rozpojeno. Rezonance <span class="f">ω₀ = 1/√(LC)</span>, Z = R, sériové LC = zkrat.</li></ul>
+<div class="ex"><b>zk. 2/2023 #4</b>: R = 1, C = 1, U = 2, ω = 1: Ẑ = 1 − j, <b>Î = 1 + j</b>, <b>Û<sub>C</sub> = 1 − j</b>, Û<sub>R</sub> = 1 + j; i(t) = 1,41 sin(t + π/4). ω₂ = 100: U<sub>C0</sub>(ω₁) &gt; U<sub>C0</sub>(ω₂).<br>
+<b>zk. 2025 #2</b> (s cívkou): R = 2, L = 2, U = 2: <b>Î = 0,5 − 0,5j</b>, <b>Û<sub>L</sub> = 1 + j</b>; ω₂ = 100: U<sub>L0</sub> roste.<br>
+<b>zk. 1/2023 #2</b>: R = 2, L = 1, C = 0,5: <b>Ẑ = 2 − j</b>, Û<sub>C</sub> = 0,4 − 0,8j, <b>ω<sub>r</sub> = √2</b>; v rezonanci dělič R₁ = 1, R₂ = 4, U₁ = 10 → <b>U₂ = 8 V</b>.</div></div>
+
+<div class="s k3"><h2>Skutečný zdroj, napájení <span class="st">★</span></h2>
+<ul><li><span class="f">U = U₀ − R<sub>i</sub>I</span>, <span class="f">I<sub>k</sub> = U₀/R<sub>i</sub></span>, max. výkon při <span class="f">R<sub>z</sub> = R<sub>i</sub></span>: <span class="f">P = U₀²/(4R<sub>i</sub>)</span> (účinnost 50 %).</li>
+<li>Síťový zdroj: trafo → můstek (−1,4 V) → C<sub>f</sub> → stabilizátor. <span class="f">U<sub>max</sub> = U<sub>ef</sub>√2 − 1,4</span>, zvlnění ≈ I/(f<sub>r</sub>C), f<sub>r</sub> = 100 Hz.</li>
+<li>Buck <span class="f">U<sub>out</sub> = D·U<sub>in</sub></span>, boost <span class="f">U<sub>in</sub>/(1−D)</span>. Lineární stabilizátor ztrácí (U<sub>in</sub> − U<sub>out</sub>)·I.</li></ul></div>
+</div>
+
+<!-- ======================= STRANA 2 ======================= -->
+<div class="page" id="p2">
+<h1>IEL · Elektronika: tahák 2/2 <small>polovodiče · OZ · převodníky · poslední večer</small></h1>
+
+<div class="s kp"><h2>Dioda <span class="st">★★★</span></h2>
+<ul><li>Propustně Si ≈ <b>0,7 V</b>, LED 1,6 (červená) až 3,3 V (bílá); závěrně nevede až do průrazu (−120 V ve zkoušce). <span class="f">I = I<sub>S</sub>(e<sup>U/U<sub>T</sub></sup> − 1)</span>, U<sub>T</sub> ≈ 26 mV.</li>
+<li><b>Graficky</b>: Thévenin → přímka <span class="f">(U<sub>i</sub>; 0)–(0; U<sub>i</sub>/R<sub>i</sub>)</span> → průsečík s charakteristikou.</li></ul>
+<div class="ex"><b>zk. 1/2023 #3 = 2021 #1</b>: R₁ = 100, R₂ = 120, R₃ = 400 Ω, U₀ = 5 V: <b>U<sub>i</sub> = 4 V</b>, <b>R<sub>i</sub> = 120 + 100∥400 = 200 Ω</b>, přímka 4 V / 20 mA → <b>I<sub>D</sub> ≈ 12 mA</b> (U<sub>D</sub> ≈ 1,5 V).</div>
+<table><tr><th>obvod, vstup ±U<sub>m</sub></th><th>výstup</th></tr>
+<tr><td>jednocestný usměrňovač</td><td>max(0, u − 0,7), vrchol U<sub>m</sub> − 0,7</td></tr>
+<tr><td>+ C<sub>f</sub> ∥ R<sub>z</sub></td><td>drží vrchol, mezi vrcholy exp. pokles</td></tr>
+<tr><td>můstek</td><td>max(0, |u| − 1,4)</td></tr>
+<tr><td>R + 2 antiparalelní D</td><td>ořez na ±0,7 V</td></tr>
+<tr><td>D na +5 V a na zem</td><td>⟨−0,7; 5,7⟩ V</td></tr></table>
+<div class="ex"><b>#5 ve všech zkouškách 2023–2025</b>, sinus 5 V / 1 Hz: usměrňovač vrchol <b>4,3 V</b>, záporná půlvlna 0; omezovač <b>±0,7 V</b>; s C<sub>f</sub> vyhlazené kolem 4,3 V. Popsat osy a hodnoty do grafu.</div>
+<ul><li><b>AND</b>: R na +U<sub>CC</sub>, diody katodou ke vstupům; vstup 0 → <span class="f">U<sub>C</sub> = 0,7 V, I = (5 − 0,7)/R</span>. <b>zk. 2020 #6</b>: R = 800 → <b>5,375 mA</b>.</li>
+<li><b>OR</b>: diody anodou ke vstupům, R na zem; vstup 1 → <span class="f">U<sub>C</sub> = 4,3 V, I = 4,3/R</span>. <b>zk. 2021 #5</b>: R = 2150 → <b>2 mA</b>.</li>
+<li>Zener (závěrně): <span class="f">I<sub>R</sub> = (U<sub>in</sub> − U<sub>Z</sub>)/R</span>, <span class="f">I<sub>Z</sub> = I<sub>R</sub> − U<sub>Z</sub>/R<sub>zátěž</sub></span>; naprázdno teče vše diodou.</li></ul></div>
+
+<div class="s kp"><h2>Bipolární tranzistor <span class="st">★★★</span></h2>
+<ul><li><span class="f">I<sub>E</sub> = I<sub>B</sub> + I<sub>C</sub></span>, aktivní <span class="f">I<sub>C</sub> = βI<sub>B</sub></span>, U<sub>BE</sub> ≈ 0,7 V (dle zadání), saturace U<sub>CE</sub> ≈ 0,2 V.</li>
+<li>Režim: <span class="f">I<sub>C,max</sub> = (U<sub>CC</sub> − 0,2)/R<sub>C</sub></span>; βI<sub>B</sub> &lt; I<sub>C,max</sub> → aktivní, jinak saturace. Zavřený: I = I<sub>CES</sub> (nA), <span class="pst">ne 0</span>.</li>
+<li>Graficky: I<sub>B</sub> ze vstupu (<b>všechny R v cestě báze</b>), přímka (U<sub>CC</sub>; 0)–(0; U<sub>CC</sub>/R<sub>L</sub>), křivka I<sub>B</sub>. PNP: absolutní hodnoty.</li></ul>
+<div class="ex"><b>zk. 2025 #3</b> (PNP BC556, 10 V, 0,9 V, R<sub>L</sub> 200 Ω, R<sub>B</sub> 20 k, R₁ = R₂ = 6 k): horní poloha → báze na U<sub>CC</sub> → <b>I<sub>E</sub> = 4 nA</b>; spodní → <b>I<sub>B</sub> = 9,1/26 k = 350 µA</b>, přímka 10 V / 50 mA → <b>I<sub>E</sub> ≈ 35 mA</b> (|U<sub>CE</sub>| ≈ 3 V).</div>
+<ul><li>RTL: tranzistory <b>paralelně = NOR</b>, <b>v sérii = NAND</b>. Výstup 0: <span class="f">U<sub>C</sub> = 0,2 V, I<sub>RC</sub> = 4,8/R<sub>C</sub></span>.</li></ul>
+<div class="ex"><b>zk. 1/2023 #1</b>: R = 2,4 kΩ, U<sub>A</sub> = 0, U<sub>B</sub> = 5 V: NOR, <b>U<sub>C</sub> = 0,2 V, I<sub>RC</sub> = 2 mA</b>. Tabulka v pořadí 11, 01, 10, 00 → <b>0, 0, 0, 1</b>.</div>
+<ul><li>TTL NAND: aspoň jeden vstup 0 → T₂ a dolní T₄ zavřené, horní T₃ vede, Y = 1. Všechny 1 → T₂, T₄ vedou, Y = 0.</li></ul></div>
+
+<div class="s kt"><h2>MOSFET a CMOS <span class="st">★★</span></h2>
+<ul><li>Řízení napětím U<sub>GS</sub>, do G neteče proud. NMOS sepne při U<sub>GS</sub> &gt; U<sub>t</sub> (log. 1), PMOS (kolečko) při log. 0.</li>
+<li>Funkce z <b>dolní sítě (NMOS)</b>: série = NAND, paralelně = NOR. + invertor → AND / OR. n vstupů = 2n tranzistorů.</li></ul>
+<div class="ex"><b>zk. 2/2023 #1</b>: PMOS v sérii, NMOS paralelně (NOR) + invertor = <b>OR</b>: Q = 0 jen pro A = B = 0.</div></div>
+
+<div class="s k2"><h2>Operační zesilovač <span class="st">★★★</span></h2>
+<ul><li><b>u₊ = u₋</b> (vz = 0 V), do vstupů <b>neteče proud</b>. V uzlu vz: <span class="f">Σ U<sub>k</sub>/R<sub>k</sub> = 0</span>.</li>
+<li>Invertující <span class="f">−R₂/R₁</span>, neinvertující <span class="f">(R₁+R₂)/R₂</span> (R₁ ve ZV), sledovač 1, sčítačka <span class="f">−R<sub>f</sub>Σu<sub>i</sub>/R<sub>i</sub></span>, integrátor <span class="f">−(1/RC)∫u dt</span>.</li></ul>
+<div class="ex"><b>zk. 2025 #4</b>: U<sub>x</sub> = −U<sub>out</sub>; <span class="f">U<sub>in</sub>/R + U<sub>x</sub>/R + U<sub>out</sub>/4R = 0</span> → <b>U<sub>out</sub> = 12 V</b>, U<sub>x</sub> = −12 V, <b>přenos 4/3</b>.<br>
+<b>zk. 2021 #3</b>: sčítačka + invertor, 5u₁ + 2u₂ + u₃, R = 1000: <b>R<sub>i</sub> = R/váha = 200, 500, 1000 Ω</b>.</div></div>
+
+<div class="s k2"><h2>D/A a A/D převodníky <span class="st">★★★</span></h2>
+<ul><li>R-2R: z uzlu je vidět R → napětí se v každém uzlu <b>půlí</b>. Napěťový 3bit naprázdno <span class="f">(4u<sub>b2</sub> + 2u<sub>b1</sub> + u<sub>b0</sub>)/8</span>. Váhový: <span class="f">−R₂/4R·(4u<sub>b2</sub> + 2u<sub>b1</sub> + u<sub>b0</sub>)</span>.</li></ul>
+<div class="ex"><b>zk. 1/2023 #4</b>: U₀ = −4 V: <b>U<sub>A…F</sub> = −2; −1; −0,5; −0,25; −0,125; −0,0625 V</b>. Přepínač 0 = zem, 1 = vz (uzly se nemění). ZV 2R: <span class="f">U<sub>out</sub> = −Σ U<sub>uzel</sub></span> → S1: <b>2 V</b>, S3: <b>0,5 V</b>, S1+S4: <b>2,25 V</b>.<br>
+<b>zk. 2/2023 #2</b>: u<sub>b0</sub> = 0, u<sub>b1</sub> = u<sub>b2</sub> = 1 V → <b>0,75 V</b>.</div>
+<ul><li>Flash: 2<sup>N</sup> − 1 komparátorů. SAR: půlení intervalu, N kroků (0,17 V, 4 b, 1 V → 0010).</li></ul></div>
+
+<div class="s kt"><h2>Poslední večer: 15 věcí</h2>
+<ol><li>Výsledky <b>do odpovědní tabulky</b>, s jednotkami.</li>
+<li>Dioda Si 0,7 V; usměrňovač vrchol U<sub>m</sub> − 0,7; omezovač ±0,7.</li>
+<li>Grafická metoda: Thévenin, pak přímka naprázdno–nakrátko.</li>
+<li>1/2023 #3: 4 V, 200 Ω, ≈ 12 mA.</li>
+<li>AND: R nahoru, 0,7 V; OR: R dolů, 4,3 V.</li>
+<li>NOR = paralelní tranzistory, 0,2 V, I = 4,8/R<sub>C</sub>.</li>
+<li>CMOS: dolní síť rozhoduje, pozor na invertor na konci.</li>
+<li>BJT: všechny R v cestě báze; zavřený = I<sub>CES</sub>.</li>
+<li>OZ: vz = 0 V, KZ v uzlu vz se všemi proudy.</li>
+<li>Kaskáda 2025: 12 V, 4/3; sčítačka: R/váha.</li>
+<li>R-2R: půlení, U<sub>out</sub> = −Σ uzlů v poloze 1.</li>
+<li>RC: u′<sub>C</sub> + u<sub>C</sub> − u₀ = 0; 0,63 / 0,23 V.</li>
+<li>Fázory: Ẑ, Î = Û/Ẑ, 2/(1 − j) = 1 + j.</li>
+<li>ω<sub>r</sub> = 1/√(LC); v rezonanci LC zkrat.</li>
+<li>Dělič pro přístroj: poměr + R<sub>in</sub> (9,9 MΩ / 100 kΩ).</li></ol></div>
+
+<div class="s kp"><h2>10 nejčastějších chyb</h2>
+<ol><li>Výsledek jen v postupu, ne v tabulce.</li>
+<li>Zapomenutých 0,7 V (u můstku 1,4 V).</li>
+<li>Přímka přes U₀, R₁ místo Théveninova zdroje.</li>
+<li>I<sub>C</sub> = βI<sub>B</sub> i v saturaci.</li>
+<li>Chybějící minus u invertujícího OZ.</li>
+<li>Váha sčítačky obráceně (váha 5 → 200 Ω, ne 5 kΩ).</li>
+<li>τ = R/L místo L/R.</li>
+<li>Druhý impulz kreslený od nuly.</li>
+<li>Sčítání amplitud místo fázorů.</li>
+<li>Přehlédnutý invertor za CMOS hradlem.</li></ol></div>
+<p class="note">Délka zkoušky a povolené pomůcky nejsou v zadáních uvedené (neověřeno). Čísla odečtená z grafů (12 mA, 35 mA) jsou přibližná.</p>
+</div>
+<script src="../postup.js" data-page="IEL/tahak"></script>
+</body>
+</html>

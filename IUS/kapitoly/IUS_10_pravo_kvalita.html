@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IUS 10 · Právo a kvalita</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#0f1117;--card:#171a23;--card2:#1c202b;--line:#262b38;--text:#e6e8ee;--muted:#9aa3b2;
+  --def:#7aa2f7;--veta:#bb9af7;--postup:#9ece6a;--past:#f7768e;--tip:#e0af68;
+  --r:14px;--sh:0 6px 24px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;}
+code,.mono{font-variant-ligatures:none;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+a{color:var(--def)}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line);background:#0c0e13}
+nav.side .brand{font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+nav.side .ch{font-weight:700;font-size:19px;line-height:1.3;margin-bottom:22px}
+nav.side a{display:block;color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:9px;font-size:15px;border-left:3px solid transparent;transition:all .18s}
+nav.side a:hover{color:var(--text);background:#151821}
+nav.side .pn a{display:inline;padding:0;border:0;font-size:13px;color:var(--def);text-decoration:none}nav.side .pn a:hover{background:none;text-decoration:underline}
+nav.side a.active{color:var(--text);background:#171b26;border-left-color:var(--def)}
+nav.side .progress{height:4px;background:var(--line);border-radius:4px;margin:18px 0 6px;overflow:hidden}
+nav.side .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--veta));transition:width .2s}
+main{padding:40px 28px 120px}
+.wrap{max-width:760px;margin:0 auto}
+.wide{max-width:980px;margin:0 auto}
+section{padding-top:28px;margin-bottom:28px;scroll-margin-top:12px}
+h1{font-size:38px;line-height:1.15;margin:.2em 0 .3em;letter-spacing:-.01em}
+h2{font-size:27px;margin:0 0 .6em;letter-spacing:-.005em}
+h2 .num{color:var(--muted);font-weight:500;margin-right:.35em}
+h3{font-size:20px;margin:1.4em 0 .5em}
+p{margin:.6em 0}
+.muted{color:var(--muted)}
+.badge{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:#1f2430;border:1px solid var(--line);color:var(--muted);margin:0 6px 6px 0;white-space:nowrap}
+.badge.star{color:var(--tip);border-color:#4a3d25}
+.badge.src{color:var(--postup);border-color:#2f4523}
+.hero{background:radial-gradient(1200px 300px at 10% -20%,rgba(122,162,247,.18),transparent),radial-gradient(800px 300px at 100% 0,rgba(187,154,247,.14),transparent),var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--sh)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;box-shadow:var(--sh);margin:16px 0}
+.box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--def);border-radius:var(--r);padding:14px 20px;margin:16px 0;box-shadow:var(--sh)}
+.box>.lbl{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.box.def{border-left-color:var(--def)}.box.def>.lbl{color:var(--def)}
+.box.veta{border-left-color:var(--veta)}.box.veta>.lbl{color:var(--veta)}
+.box.postup{border-left-color:var(--postup)}.box.postup>.lbl{color:var(--postup)}
+.box.past{border-left-color:var(--past)}.box.past>.lbl{color:var(--past)}
+.box.tip{border-left-color:var(--tip)}.box.tip>.lbl{color:var(--tip)}
+.box ol,.box ul{margin:.4em 0;padding-left:1.3em}
+.ex{font-size:.94em;color:var(--muted);margin-top:.4em}
+.ex b{color:var(--text)}
+.ok{color:var(--postup)}.bad{color:var(--past)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid2>*{min-width:0}@media (max-width:700px){.grid2{grid-template-columns:1fr}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.must li{margin:.25em 0}
+.must .badge{margin:0 0 0 6px;font-size:12px;padding:1px 8px}
+/* buttons */
+button,.btn{font:inherit;font-size:15px;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#1f2430;color:var(--text);padding:7px 14px;transition:all .16s}
+button:hover{border-color:#3a4256;background:#252b39}
+button.primary{background:var(--def);color:#0f1117;border-color:var(--def);font-weight:600}
+button.primary:hover{filter:brightness(1.08)}
+button.ghost{background:transparent}
+button:disabled{opacity:.4;cursor:default}
+input[type=text],input[type=number],input.setin{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 10px;width:90px}
+input:focus{outline:none;border-color:var(--def)}
+input[type=range]{accent-color:var(--def);width:100%}
+/* steps */
+.steps{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--postup);border-radius:var(--r);padding:16px 20px;margin:18px 0;box-shadow:var(--sh)}
+.steps .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.steps .title{font-weight:700}
+.steps .task{margin:.5em 0 .8em;padding:10px 14px;background:#12151d;border-radius:10px;border:1px dashed var(--line)}
+.steps .step{display:none;padding:10px 0 10px 42px;position:relative;border-top:1px solid #1f2430;animation:fade .22s ease}
+.steps .step.on{display:block}
+.steps .step::before{content:attr(data-n);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:#1f2a1a;color:var(--postup);font-weight:700;font-size:14px;display:grid;place-items:center}
+.steps .step.final::before{content:"✓";background:var(--postup);color:#0f1117}
+.steps .ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* reveal */
+details.reveal{background:#12151d;border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 14px}
+details.reveal>summary{cursor:pointer;padding:9px 0;color:var(--muted);font-size:15px;list-style:none}
+details.reveal>summary::before{content:"▸ ";transition:.15s}
+details.reveal[open]>summary::before{content:"▾ "}
+details.reveal[open]>summary{color:var(--text)}
+details.reveal>div{padding:0 0 12px}
+.prob{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:14px 0;box-shadow:var(--sh)}
+.prob .q{margin-bottom:6px}
+.lvl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;margin-right:8px}
+.lvl.l1{background:#1d2b1a;color:var(--postup)}.lvl.l2{background:#2e2716;color:var(--tip)}.lvl.l3{background:#2d1820;color:var(--past)}
+/* viz */
+.viz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0;box-shadow:var(--sh)}
+.viz .vgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.viz svg{width:100%;height:auto;background:#0c0e13;border-radius:12px;border:1px solid var(--line);touch-action:none;user-select:none}
+.viz .katex svg{width:100%;height:inherit;background:none;border:0;border-radius:0;touch-action:auto}
+.viz .panel{font-size:15px}
+.readout{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:#12151d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+.readout .k{color:var(--muted)}
+.status{margin-top:10px;padding:8px 12px;border-radius:10px;font-weight:600;font-size:14.5px;background:#1f2430;transition:all .2s}
+.status.good{background:#1d2b1a;color:var(--postup)}
+.status.warn{background:#2e2716;color:var(--tip)}
+.toggles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.toggles label{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;background:#12151d;padding:4px 10px;border-radius:99px;border:1px solid var(--line);cursor:pointer}
+.handle{cursor:grab}
+.handle:active{cursor:grabbing}
+/* quiz */
+.quiz .qitem{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:12px 0}
+.quiz .opts{display:grid;gap:7px;margin-top:8px}
+.quiz .opt{text-align:left;background:#12151d}
+.quiz .opt.right{border-color:var(--postup);background:#1a2617}
+.quiz .opt.wrong{border-color:var(--past);background:#2a1820}
+.quiz .expl{display:none;margin-top:10px;font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.quiz .expl.on{display:block;animation:fade .2s}
+.score{position:sticky;bottom:14px;display:table;margin-left:auto;background:#1f2430;border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-weight:600}
+/* generator */
+.gen .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.gen .typebtn.sel{border-color:var(--def);color:var(--def)}
+.gen .task{font-size:18px;padding:14px 16px;background:#12151d;border-radius:12px;border:1px dashed var(--line);margin:10px 0}
+.gen .fb{margin-top:8px;font-weight:600}
+.streak{color:var(--tip);font-weight:700}
+/* summary */
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sumgrid .box{margin:0}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th .katex{text-transform:none}
+table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.katex{font-size:1.06em}
+.katex-display{margin:.7em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.mobilebar{display:none}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  main{min-width:0;overflow-x:clip}
+  .badge{white-space:normal}
+  table.t{display:block;overflow-x:auto;position:relative}
+  .prob,.box,.steps,.hero li,.card{overflow-x:auto}
+  nav.side{display:none}
+  .mobilebar{display:flex;position:sticky;top:0;z-index:5;background:#0c0e13ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 12px;gap:6px;overflow-x:auto}
+  .mobilebar a{white-space:nowrap;font-size:13px;color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+  .mobilebar a.active{color:var(--text);border-color:var(--def)}
+  main{padding:20px 14px 80px}
+  h1{font-size:30px}
+  .viz .vgrid,.grid2,.grid3,.sumgrid{grid-template-columns:1fr}
+  .hero{padding:22px}
+}
+@media print{
+  :root{--bg:#fff;--card:#fff;--card2:#fff;--line:#ccc;--text:#111;--muted:#444}
+  body{background:#fff;color:#111;font-size:12pt}
+  nav.side,.mobilebar,.steps .ctrl,.gen,.viz .toggles,button{display:none!important}
+  .layout{display:block}
+  .steps .step{display:block!important}
+  .quiz .expl{display:block}
+  .card,.box,.steps,.prob,.viz,.hero,.quiz .qitem{box-shadow:none;background:#fff}
+  section{break-inside:avoid-page}
+}
+/* ---- IUS doplňky ---- */
+.dg{width:100%;height:auto;background:#0c0e13;border-radius:12px;border:1px solid var(--line);display:block}
+.dgwrap{overflow-x:auto;margin:10px 0;-webkit-overflow-scrolling:touch}
+.dgwrap .dg{min-width:var(--minw,0)}
+.dg .bx rect.b{fill:#171b26;stroke:#6b7489;stroke-width:1.4}
+.dg .bx rect.h{fill:#1d2232}
+.dg .bx line{stroke:#6b7489;stroke-width:1}
+.dg .bx text{fill:var(--text);font:13px "JetBrains Mono",ui-monospace,monospace;dominant-baseline:central}
+.dg .bx text.t{font:700 14px Inter,system-ui,sans-serif;text-anchor:middle}
+.dg .bx text.st{font:12px Inter,system-ui,sans-serif;fill:var(--muted);text-anchor:middle}
+.dg .bx tspan.pk{fill:var(--tip);font-size:11.5px}
+.dg .bx tspan.dk{fill:var(--veta);font-size:11.5px}
+.dg .bx.weak rect.b{stroke:var(--veta);stroke-width:2;stroke-dasharray:6 3}
+.dg .bx.obj text.t{text-decoration:underline}
+.dg .bx.attr rect.b{fill:#191d17;stroke:#5d7a45;stroke-dasharray:4 3}
+.dg .lk path,.dg .lk line{stroke:#8a93a8;stroke-width:1.5;fill:none}
+.dg .lk.dash path{stroke-dasharray:6 4}
+.dg .lk text{fill:var(--text);font:12.5px Inter,system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+.dg .lk text.nm{font-weight:600;fill:#c8d3f5}
+.dg .lk text.mu{fill:var(--tip);font:600 12.5px "JetBrains Mono",ui-monospace,monospace}
+.dg .lk text.idf{fill:var(--veta);font-size:11px}
+.dg .lk rect.bg{fill:#0c0e13}
+.dg .lk .mk{fill:#0c0e13;stroke:#8a93a8;stroke-width:1.5}
+.dg .lk .mk.f{fill:#8a93a8}
+.dg .lk .attrln{stroke:#5d7a45;stroke-dasharray:4 3}
+.dg .bad rect.b,.dg .lk.bad path{stroke:var(--past)!important;stroke-width:2.6!important}
+.dg .lk.bad text.nm,.dg .bad text.t{fill:var(--past)}
+.dg .good rect.b,.dg .lk.good path{stroke:var(--postup)!important;stroke-width:2.6!important}
+.dg .mark{fill:var(--past);font:700 13px Inter,system-ui,sans-serif}
+.dg .markc{fill:#2a1820;stroke:var(--past);stroke-width:1.4}
+.dg .ll{stroke:#4b5570;stroke-dasharray:5 4}
+.dg .msg line,.dg .msg path{stroke:#c8d3f5;stroke-width:1.4;fill:none}
+.dg .msg.ret line{stroke-dasharray:5 4;stroke:#8a93a8}
+.dg .msg text{fill:var(--text);font:12.5px "JetBrains Mono",ui-monospace,monospace;text-anchor:middle}
+.dg .msg.cur line,.dg .msg.cur path{stroke:var(--postup);stroke-width:2.4}
+.dg .msg.cur text{fill:var(--postup);font-weight:700}
+.dg .act{fill:#252b3a;stroke:#6b7489}
+.dg .cm text{fill:var(--text);font:12.5px "JetBrains Mono",ui-monospace,monospace}
+.dg .cm text.cur{fill:var(--postup);font-weight:700}
+.dg .cm line.ar{stroke:#c8d3f5;stroke-width:1.4}
+.dg .q text{fill:var(--muted);font:12px Inter,system-ui,sans-serif}
+/* tagger */
+.tagpal{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;position:sticky;top:0;z-index:3;background:var(--card);padding:6px 0}
+.tagpal button{font-size:14px;padding:5px 11px}
+.tagpal button.sel{outline:2px solid currentColor;outline-offset:1px}
+.tagtxt{line-height:2.05;font-size:16px;background:#12151d;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.tg{cursor:pointer;border-radius:6px;padding:2px 3px;border-bottom:2px dotted #4b5570;transition:background .15s}
+.tg:hover{background:#1f2430}
+.c-E{color:#7aa2f7}.c-A{color:#c0caf5}.c-K{color:#e0af68}.c-R{color:#9ece6a}.c-V{color:#73daca}.c-X{color:#9aa3b2}
+.tg.t-E{background:rgba(122,162,247,.22);border-bottom-color:#7aa2f7}
+.tg.t-A{background:rgba(192,202,245,.13);border-bottom-color:#c0caf5}
+.tg.t-K{background:rgba(224,175,104,.22);border-bottom-color:#e0af68}
+.tg.t-R{background:rgba(158,206,106,.2);border-bottom-color:#9ece6a}
+.tg.t-V{background:rgba(115,218,202,.2);border-bottom-color:#73daca}
+.tg.t-X{background:rgba(154,163,178,.16);border-bottom-color:#9aa3b2;text-decoration:line-through}
+.tg.ok{box-shadow:inset 0 -3px 0 var(--postup)}
+.tg.no{box-shadow:inset 0 -3px 0 var(--past);background:rgba(247,118,142,.18)}
+.tg sup{font-size:10px;font-weight:700;margin-left:2px}
+.taglist{font-size:15px;margin:10px 0}
+.taglist li{margin:4px 0}
+/* kartičky */
+.fc{perspective:1000px;margin:12px 0}
+.fc .card3{min-height:170px;background:#12151d;border:1px solid var(--line);border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;transition:border-color .2s}
+.fc .card3:hover{border-color:#3a4256}
+.fc .front{font-size:20px;font-weight:600;text-align:center}
+.fc .back{font-size:16px;color:var(--text);animation:fade .2s}
+.fc .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:6px;gap:8px;flex-wrap:wrap}
+.fc .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+/* odpověď vlastními slovy */
+.ans{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tip);border-radius:var(--r);padding:14px 20px;margin:16px 0;box-shadow:var(--sh)}
+.ans .qq{font-weight:600}
+.ans textarea{width:100%;min-height:110px;font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;margin:10px 0 6px;resize:vertical}
+.ans textarea:focus{outline:none;border-color:var(--tip)}
+.ans .model{display:none;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.ans .model.on{display:block;animation:fade .2s}
+.ans .rub label{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:6px 0;cursor:pointer}
+.ans .rub input{margin-top:5px;accent-color:var(--postup);flex:none}
+.ans .pts{font-weight:700;color:var(--tip)}
+/* výběr z možností v řádcích */
+.choice{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+.choice select{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:5px 8px;max-width:100%}
+.choice .r{grid-column:1/-1;font-size:14px;color:var(--muted);margin:-2px 0 6px}
+.cmpt{width:100%}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
+.kv div{background:#12151d;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--muted)}
+.kv div b{display:block;font-size:20px;color:var(--text)}
+.kv div.good{border-color:var(--postup)}.kv div.good b{color:var(--postup)}
+.kv div.bad{border-color:var(--past)}.kv div.bad b{color:var(--past)}
+pre.code{font-variant-ligatures:none;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;line-height:1.55;background:#0c0e13;border:1px solid var(--line);border-radius:12px;padding:12px 0;overflow-x:auto;margin:10px 0}
+pre.code .ln{display:block;padding:0 14px 0 0;white-space:pre}
+pre.code .ln::before{content:attr(data-n);display:inline-block;width:2.6em;padding-right:.9em;text-align:right;color:#4b5570}
+pre.code .ln.hit{background:rgba(158,206,106,.16)}
+pre.code .ln.miss{background:rgba(247,118,142,.12)}
+pre.code .ln.cur{box-shadow:inset 4px 0 0 var(--tip)}
+.kw{color:#bb9af7}.cm2{color:#6b7385}.nu{color:#ff9e64}.st2{color:#9ece6a}
+.tl{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:8px 0}
+.tl div{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#0f1117;overflow:hidden;white-space:nowrap}
+.tl .up{background:var(--postup)}.tl .dn{background:var(--past)}.tl .sv{background:var(--tip)}
+@media (max-width:900px){.choice{grid-template-columns:1fr}.fc .front{font-size:18px}.tagtxt{font-size:15px}}
+@media print{.dg{background:#fff}.dg .bx rect.b{fill:#fff;stroke:#333}.dg .bx rect.h{fill:#eee}.dg .bx text,.dg .lk text,.dg .msg text,.dg .cm text{fill:#111}.dg .lk path,.dg .msg line{stroke:#333}.ans .model{display:block}.ans textarea,.tagpal{display:none}.fc .back{display:block}}
+main select{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;max-width:100%}
+.dg .bx.abs text.t{font-style:italic}
+
+.cmm{display:flex;flex-direction:column-reverse;gap:6px;margin:10px 0}
+.cmm button{display:flex;gap:12px;align-items:center;text-align:left;border-radius:10px;padding:8px 12px;font-size:15px}
+.cmm button b{font:700 18px "JetBrains Mono",monospace;color:var(--tip);min-width:22px}
+.cmm button.sel{outline:2px solid var(--def)}
+.ltab td,.ltab th{text-align:center}.ltab td:first-child,.ltab th:first-child{text-align:left}
+.ltab .y{color:var(--postup);font-weight:700}.ltab .n{color:var(--past);font-weight:700}.ltab .m{color:var(--tip)}
+.rq{display:grid;grid-template-columns:1fr;gap:8px 12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--card2)}
+.rq .opts{display:flex;gap:6px;flex-wrap:wrap}.rq .opts button{font-size:13px;padding:5px 10px}.rq .opts button.sel{outline:2px solid var(--def)}
+.rq.ok{border-color:var(--postup)}.rq.no{border-color:var(--past)}
+.rq .why{grid-column:1/-1;font-size:14px;color:var(--muted);display:none}.rq.ok .why,.rq.no .why{display:block}
+@media (max-width:640px){.rq{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side" id="side">
+  <div class="brand">IUS · Softwarové inženýrství</div>
+  <div class="ch">10 · Právo a kvalita</div>
+  <a href="#uvod">Co musíš umět</a>
+  <a href="#intuice">Intuice</a>
+  <a href="#teorie">Teorie</a>
+  <a href="#viz">Interaktivně</a>
+  <a href="#priklady">Řešené příklady</a>
+  <a href="#pasti">Časté chyby</a>
+  <a href="#procvic">Procvičování</a>
+  <a href="#odpovedi">Odpověz vlastními slovy</a>
+  <a href="#generator">Generátor úloh</a>
+  <a href="#kviz">Kvíz</a>
+  <a href="#shrnuti">Tahák kapitoly</a>
+  <div class="progress"><i id="prog"></i></div>
+  <div class="muted pn" style="font-size:13px">Předchozí: <a href="IUS_09_architektura_navrh.html">9 · Architektura a návrh</a><br><a href="../IUS_trenazer_zkousky.html">Trenažér</a> · <a href="../IUS_tahak.html">Tahák</a> · <a href="../index.html">Přehled IUS</a></div>
+</nav>
+<main>
+<div class="mobilebar" id="mbar"><a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#odpovedi">Odpovědi</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a><a href="../index.html">↑ Přehled</a></div>
+<section id="uvod" class="wrap" data-nav="Co musíš umět" data-short="Úvod">
+  <div class="hero">
+    <span class="badge">IUS · kapitola 10 z 10</span>
+    <span class="badge star">Priorita ★★</span>
+    <span class="badge">≈ 2 h studia</span>
+    <span class="badge src">otázka 1–2 (4 b)</span>
+    <h1>Právo a kvalita: autorské právo, licence, ISO 9001, CMM</h1>
+    <p class="muted">Právo padá skoro každý rok (zaměstnanecké dílo 2025, svobodný software 2026, dříve majetková a výlučná práva, licence) a kvalita v roce 2026 jako ISO 9001 × CMM. Zkoušející nejvíc strhává za to, že student říká „autorské právo“ na všechno a nerozliší osobnostní a majetková práva a jejich výkon.</p>
+    <h3 style="margin-top:1em">Co musíš umět ke zkoušce</h3>
+    <ul class="must">
+      <li>Osobnostní a majetková práva (obojí výlučná), jejich vlastnosti a trvání <span class="badge src">21-22/3, 21-22/4</span></li>
+      <li>Zaměstnanecké dílo: co zůstává autorovi a co přechází na zaměstnavatele <span class="badge src">2. 1. 2025</span></li>
+      <li>Svobodný software, open source, freeware; copyleft, BSD-style, public domain <span class="badge src">19. 1. 2026; 19-20/1</span></li>
+      <li>Licence: proprietární × svobodná, výhradní × nevýhradní <span class="badge src">19-20/2, 19-20/4</span></li>
+      <li>ISO 9000 a CMM (úrovně 0–5), „kvalitní proces ⇒ kvalitní výrobek“ <span class="badge src">9. 1. 2026</span></li>
+      <li>Parametry projektu (cena, čas, kvalita, rozsah), management projektu, PDCA <span class="badge src">přednáška 9</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="intuice" class="wrap" data-nav="Intuice">
+  <h2><span class="num">01</span>Intuice</h2>
+  <p>Autorské právo k programu má dvě vrstvy. <b>Osobnostní</b> vrstva je „to jsem napsal já“: patří autorovi navždy, nedá se prodat ani se jí vzdát. <b>Majetková</b> vrstva je „kdo smí program kopírovat, šířit a vydělávat na něm“: ani té se autor vzdát nemůže, ale může dovolit ostatním program užívat (licence) a u zaměstnaneckého díla ji za něj ze zákona <b>vykonává</b> zaměstnavatel.</p>
+  <p>Kvalita v softwaru se těžko měří na hotovém výrobku, proto normy hodnotí <b>proces</b>: když firma vyvíjí podle dobře nastavených a kontrolovaných postupů, bude i výsledek kvalitní. ISO 9000 říká, jaké body má proces splňovat; CMM říká, <b>jak zralý</b> proces je (0 až 5).</p>
+</section>
+
+<section id="teorie" class="wrap" data-nav="Teorie">
+  <h2><span class="num">02</span>Teorie z přednášek 9 a 11</h2>
+  <div class="box def"><div class="lbl">Ochrana intelektuálního vlastnictví</div>
+    <b>Patent</b>: uděluje patentový úřad (v ČR Úřad průmyslového vlastnictví) na přihlášku; vynález musí být <b>nový</b> (a nezveřejněný), výsledkem <b>vynálezecké činnosti</b> a <b>průmyslově využitelný</b>. Platí <b>20 let</b>, využití se povoluje licenční smlouvou, patent lze prodat.<br>
+    Další typy: <b>užitný vzor</b> (jednodušší, levnější, nezkoumá se novost, max. 10 let), topografie polovodičů, průmyslový vzor (design), označení původu, ochranná známka, obchodní tajemství.
+  </div>
+  <div class="box veta"><div class="lbl">Autorský zákon (č. 121/2000 Sb.)</div>
+    <b>Dílo</b> [§ 2]: jedinečný výsledek tvůrčí činnosti autora vyjádřený v objektivně vnímatelné podobě. <b>Počítačový program</b> je dílo, je-li původní (autorův vlastní duševní výtvor); chrání se jako <b>dílo literární</b> včetně přípravných materiálů [§ 65]. <b>Myšlenky a principy</b> programu chráněny nejsou.<br>
+    <b>Autor</b> je <b>fyzická osoba</b>, která dílo vytvořila [§ 5]. Právo vzniká <b>automaticky</b> okamžikem vyjádření díla, bez registrace [§ 9]. Autorské právo zahrnuje <b>výlučná práva osobnostní</b> (§ 11) a <b>výlučná práva majetková</b> (§ 12 a násl.) [§ 10]: tzv. dualistický přístup.
+    <table class="cmpt"><tr><th></th><th>Osobnostní práva [§ 11]</th><th>Majetková práva [§ 12–27]</th></tr>
+    <tr><td>obsah</td><td>rozhodnout o zveřejnění, osobovat si autorství, nedotknutelnost díla (svolení ke změnám)</td><td>právo dílo užít (rozmnožovat, rozšiřovat, pronajímat, půjčovat…) a udělit jiné osobě oprávnění (licenci)</td></tr>
+    <tr><td>vzdát se</td><td>nelze</td><td>nelze</td></tr>
+    <tr><td>převod</td><td>nepřevoditelná</td><td>nepřevoditelná, ale lze udělit licenci; jsou předmětem dědictví</td></tr>
+    <tr><td>trvání</td><td>zanikají smrtí autora; autorství je chráněno i potom (nikdo si ho nesmí osobovat)</td><td>po dobu života autora a <b>70 let po jeho smrti</b>; pak je dílo volné [§ 28]</td></tr></table>
+    <b>Výlučné</b> znamená, že o užití rozhoduje jen autor; jiná osoba smí dílo užít jen s jeho oprávněním nebo v případech stanovených zákonem.<br>
+    <b>Výjimky</b>: užití pro <b>osobní potřebu</b> fyzické osoby se za užití nepovažuje [§ 30], <b>ale ne u počítačových programů a databází</b> [§ 30 odst. 3]. Citace [§ 31]. Oprávněný uživatel programu si smí udělat <b>záložní kopii</b>, je-li nezbytná [§ 66].
+  </div>
+  <div class="box veta"><div class="lbl">Zaměstnanecké dílo [§ 58]</div>
+    Dílo, které autor vytvořil ke splnění povinností z pracovněprávního nebo služebního vztahu. Není-li sjednáno jinak, <b>zaměstnavatel vykonává svým jménem a na svůj účet autorova majetková práva</b>: může dílo užívat, poskytovat licence.<br>
+    <b>Autor práva neztrácí</b> (osobnostní ani majetková); ze zákona na zaměstnavatele přechází <b>výkon</b> majetkových práv.<br>
+    Zaměstnavatel smí výkon postoupit <b>třetí osobě jen se svolením autora</b> (kromě převodu obchodního závodu). Zanikne-li zaměstnavatel bez právního nástupce, výkon získá autor. <b>Programy a databáze</b> jsou zaměstnaneckým dílem <b>i když vznikly na objednávku</b>; objednatel je pak v roli zaměstnavatele [§ 58 odst. 7].
+  </div>
+  <div class="box def"><div class="lbl">Licence (občanský zákoník § 2358–2361)</div>
+    Licenční smlouvou poskytovatel dává nabyvateli oprávnění k výkonu práva (licenci) v omezeném nebo neomezeném rozsahu; nabyvatel obvykle platí odměnu.<br>
+    <b>Výhradní licence</b>: poskytovatel <b>nesmí poskytnout tutéž licenci třetí osobě</b> po dobu trvání a (není-li ujednán opak) <b>sám se zdrží výkonu</b> práva. <b>Nevýhradní licence</b>: poskytovatel smí právo dál vykonávat sám a <b>poskytovat licence dalším</b>.<br>
+    <b>Softwarová licence</b> je smlouva mezi vykonavatelem majetkových práv a uživatelem; definuje podmínky používání.
+  </div>
+  <div class="box veta"><div class="lbl">Proprietární × svobodný software</div>
+    <b>Proprietární</b> (privátně vlastněný a kontrolovaný): výrobce dodá spustitelnou aplikaci, uživatel <b>nesmí studovat ani upravovat zdrojový kód</b>. Licenční programy: instalace na jeden počítač, <b>OEM</b> (s hardwarem, levnější, podporu dává prodejce HW), vázaná na uživatele, multilicence, aktualizace, školní, serverové (per server, per processor).<br>
+    <b>Svobodný software</b> (free = svobodný, ne zdarma) rozšiřuje práva uživatele: <b>spouštět</b> za jakýmkoli účelem, <b>studovat</b> a <b>přizpůsobit</b>, <b>redistribuovat</b> kopie, <b>vylepšovat a zveřejňovat</b> zlepšení. Předpoklad: <b>přístup ke zdrojovému kódu</b>. S cenou to nesouvisí a autor se autorských práv <b>nevzdává</b> (využívá je k udělení licence).<br>
+    <b>Free software × open source</b>: různé přístupy (etický a praktický) k témuž problému s podobnými závěry.<br>
+    <b>Freeware</b> (není v přednášce): software poskytovaný <b>zdarma</b>, ale obvykle <b>proprietární</b>, bez zdrojového kódu a bez práva upravovat. Zdarma ≠ svobodný.
+  </div>
+  <div class="box def"><div class="lbl">Tři směry svobodných licencí</div>
+    <b>Copyleft</b>: dovolí modifikaci a redistribuci pod podmínkou, že software <b>zůstane svobodný</b> (GNU GPL; slabší LGPL pro knihovny; FDL pro dokumentaci).<br>
+    <b>BSD-style</b>: požaduje jen formální atributy (uvedení autora, licence), jinak lze se softwarem volně nakládat, i šířit pod jinou, <b>i proprietární</b> licencí (BSD, MIT, Apache, Artistic, MPL).<br>
+    <b>Public domain</b>: autor se zříká autorských práv; v právu ČR <b>problematické</b> (osobnostních práv se vzdát nelze) a nemusí splňovat podmínky svobodného softwaru (např. binárka bez zdrojů).<br>
+    Licence nemusí být <b>kompatibilní</b>; pak software s nimi nelze spojit. Používej stejnou rodinu licencí.
+    <table class="cmpt ltab"><tr><th></th><th>zdroj. kód</th><th>úpravy</th><th>šíření</th><th>odvozené dílo musí zůstat svobodné</th></tr>
+    <tr><td>proprietární</td><td class="n">ne</td><td class="n">ne</td><td class="n">ne</td><td>–</td></tr>
+    <tr><td>freeware</td><td class="n">obvykle ne</td><td class="n">ne</td><td class="m">často ano, zdarma</td><td>–</td></tr>
+    <tr><td>copyleft (GPL)</td><td class="y">ano</td><td class="y">ano</td><td class="y">ano</td><td class="y">ano</td></tr>
+    <tr><td>BSD-style (MIT)</td><td class="y">ano</td><td class="y">ano</td><td class="y">ano</td><td class="n">ne</td></tr></table>
+  </div>
+  <div class="box def"><div class="lbl">Etický kodex softwarového inženýra (ACM a IEEE-CS)</div>
+    Osm principů: <b>veřejnost</b> (jednat ve veřejném zájmu), <b>zákazník a zaměstnavatel</b>, <b>produkt</b> (nejvyšší profesionální standardy), <b>posuzování</b> (čestné a nezávislé), <b>management</b>, <b>profese</b>, <b>kolegové</b>, <b>osobnost</b> (celoživotní vzdělávání).
+  </div>
+  <div class="box veta"><div class="lbl">Kvalita (přednáška 9)</div>
+    <b>Kvalita</b> = souhrn vlastností produktu či služby souvisejících se schopností splnit uvedené nebo předpokládané potřeby (ISO 8402); není absolutní míra, ale <b>stupeň splnění požadavků</b>. ISO 9001: vhodnost k danému účelu. Pohledy: uživatel (jednoduchost, spolehlivost), provoz (dokumentace, efektivita), tvůrce (čitelný kód), manažer (včas, v rozpočtu).<br>
+    <b>Kvalita ≠ funkcionalita</b>: systém s mnoha funkcemi může mít nízkou kvalitu; software bez chyb ≠ kvalitní software.<br>
+    <b>Čtyři parametry projektu</b>: <b>cena</b>, <b>čas</b>, <b>kvalita</b>, <b>rozsah</b>; žádný účastník nemůže určit všechny. Heavyweight: zákazník volí rozsah (a kvalitu), tým cenu a čas. Agilní: zákazník volí cenu, čas a kvalitu, tým rozsah. Nízká kvalita = nízké počáteční náklady, ale enormní náklady do budoucna.<br>
+    <b>Základní předpoklad norem: kvalitní proces ⇒ kvalitní výrobek</b> (kvalitu softwaru je těžké změřit výstupní kontrolou).
+  </div>
+  <div class="box def"><div class="lbl">ISO 9000</div>
+    Soustava norem pro <b>řízení a zajištění kvality</b> (ISO = International Organization for Standardization; verze 1987…2015). Vychází z norem britského ministerstva obrany pro muniční závody za 2. světové války, <b>primárně pro hromadnou výrobu</b>, obsahuje ale obecné požadavky pro libovolnou výrobu. Definuje body, které musí systém výroby splnit; mezinárodní měřítko kvality; zavádí zpětnou vazbu do business procesů; umožňuje <b>nezávislé posouzení třetí stranou</b> (certifikace).<br>
+    <b>Silné</b>: slušný základ pro dobře fungující výrobu, lidé vědí, co dělat, zákazník získá představu o organizaci, konkurenceschopnost. <b>Slabé</b>: soustředí se na procesy a jejich kontrolu, ne na samotnou kvalitu; snadno sklouzne k byrokracii; vysoká investice (malým firmám se nemusí vyplatit); dlouhé zavádění; neříká, jak normu zavést.
+  </div>
+  <div class="box veta"><div class="lbl">CMM (Capability Maturity Model)</div>
+    Vznikl pro hodnocení schopnosti <b>dodavatelů vlády USA</b> splnit softwarové projekty (Humphrey, SEI Carnegie Mellon). Zaměřuje se na <b>procesy</b>; model zralosti popisuje, jak dobře jsou nastaveny praktiky, procesy a chování organizace, a slouží ke srovnání organizací. Struktura: úrovně zralosti, klíčové oblasti (Key Process Areas), cíle, vlastnosti, klíčové praktiky.<br>
+    <b>Úrovně</b>: <b>0</b> neexistující řízení (chaos) · <b>1 Initial</b> (ad hoc) · <b>2 Repeatable</b> (dokumentované, opakovatelné) · <b>3 Defined</b> (definované a potvrzené jako standardní) · <b>4 Managed</b> (vyhodnocované podle metrik) · <b>5 Optimizing</b> (inovační cyklus, zlepšování procesů).<br>
+    Nástupce <b>CMMI</b> (integrace, deriváty pro vývoj, služby, akvizice); <b>ISO/IEC 33001</b> (dříve 15504).<br>
+    <b>ISO 9000 × CMM</b>: obojí hodnotí procesy (kvalitní proces ⇒ kvalitní výrobek). ISO 9000 je obecná norma z hromadné výroby, organizace normu splní, nebo ne (certifikát). CMM je přizpůsobené tvorbě softwaru a říká, <b>na jaké úrovni zralosti</b> procesy jsou.
+  </div>
+  <div class="box def"><div class="lbl">Management projektu (přednáška 9)</div>
+    <b>Projekt</b> je časově ohraničené úsilí s cílem vytvořit jedinečný výsledek. <b>Demingův cyklus PDCA</b>: Plan, Do, Check, Act. Procesy: <b>inicializace</b> (koncepce, rizika, často po studii vhodnosti), <b>plánování</b> (tak podrobné, jak je nezbytné, ne jak je možné; plán schválí všichni), <b>provádění</b>, <b>řízení</b> (sledování podle měření, řízení změn), <b>ukončení</b> (poučení, uzavření kontraktů). Projektový plán: cíle, úlohy a odpovědnosti, zdroje, techniky, kontrolní body, definice kvality, rizika.
+  </div>
+</section>
+
+<section id="viz" class="wide" data-nav="Interaktivně">
+  <h2 class="wrap"><span class="num">03</span>Interaktivně</h2>
+  <div class="viz">
+    <h3 style="margin-top:0">A · Kdo má jaké právo?</h3>
+    <p class="muted" style="margin-top:0">Ke každé situaci vyber správnou odpověď a dej Vyhodnotit.</p>
+    <div id="rqList"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="primary" id="rqEv">Vyhodnotit</button><button id="rqNew">Jiná sada</button></div>
+    <div class="fb" id="rqFb"></div>
+  </div>
+  <div class="viz">
+    <h3 style="margin-top:0">B · Schody CMM</h3>
+    <p class="muted" style="margin-top:0">Klikni na úroveň. Ukáže se popis a klíčové oblasti (Key Process Areas), které je potřeba zvládnout.</p>
+    <div class="cmm" id="cmm"></div>
+    <div class="panel" id="cmmOut"></div>
+  </div>
+</section>
+
+<section id="priklady" class="wrap" data-nav="Řešené příklady" data-short="Příklady">
+  <h2><span class="num">04</span>Vzorové odpovědi krok za krokem</h2>
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 1 · Zaměstnanecké dílo (4 b)</div><span class="badge src">zkouška 2. 1. 2025, otázka 2</span></div>
+    <div class="task">Uvažujte autorské právo a právní prostředí ČR. Vysvětlete pojem zaměstnanecké dílo.</div>
+    <div class="step" data-n="1"><b>Rozliš práva:</b> autorské právo má výlučná práva osobnostní a výlučná práva majetková. Obojí jsou nepřevoditelná a nelze se jich vzdát.</div>
+    <div class="step" data-n="2"><b>Definice:</b> zaměstnanecké dílo vytvoří autor ke splnění povinností z pracovního (služebního) poměru.</div>
+    <div class="step" data-n="3"><b>Co se stane:</b> práva zůstávají autorovi, ale <b>výkon majetkových práv</b> přechází ze zákona na zaměstnavatele, který je vykonává svým jménem a na svůj účet (užívá dílo, uděluje licence). Třetí osobě ho smí postoupit jen se svolením autora.</div>
+    <div class="step final" data-n="4"><b>Bonus:</b> program a databáze jsou zaměstnaneckým dílem i na objednávku (objednatel = zaměstnavatel); při zániku zaměstnavatele bez nástupce výkon získá autor. <b>Komentář zkoušejícího:</b> „Často používáte pojem autorské právo na vše… Při zaměstnaneckém díle zůstávají práva autorům, ale výkon majetkových práv přechází na zaměstnavatele.“</div>
+  </div>
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 2 · ISO 9001 a CMM (4 b)</div><span class="badge src">zkouška 9. 1. 2026, otázka 1</span></div>
+    <div class="task">Popište standardy ISO 9001 a CMM a porovnejte je.</div>
+    <div class="step" data-n="1"><b>Společné:</b> obě normy definují požadavky na <b>procesy</b> tvorby produktu. Výchozí předpoklad: kvalitní procesy vedou ke kvalitnímu výsledku.</div>
+    <div class="step" data-n="2"><b>ISO 9000/9001:</b> soustava norem pro řízení a zajištění kvality, vznikla pro <b>hromadnou výrobu</b>, ale jde použít i jinde; certifikace nezávislou třetí stranou. Silné a slabé stránky (byrokracie, cena).</div>
+    <div class="step" data-n="3"><b>CMM:</b> přizpůsobené <b>tvorbě softwaru</b>, pracuje s <b>úrovněmi zralosti</b> 0–5 (Initial, Repeatable, Defined, Managed, Optimizing): jak dobře jsou nastaveny důležité procesy.</div>
+    <div class="step final" data-n="4"><b>Srovnání v jedné větě:</b> ISO říká, zda organizace normu splňuje; CMM říká, jak zralé má softwarové procesy.</div>
+  </div>
+</section>
+
+<section id="pasti" class="wrap" data-nav="Časté chyby" data-short="Chyby">
+  <h2><span class="num">05</span>Časté chyby a pasti</h2>
+  <div class="box past"><div class="lbl">Past · „autorské právo přejde na zaměstnavatele“</div>Nepřejde. Autor práva neztrácí; na zaměstnavatele přechází jen <b>výkon majetkových práv</b>.</div>
+  <div class="box past"><div class="lbl">Past · svobodný = zdarma</div>Svobodný software se může prodávat. Jde o svobody (spouštět, studovat, upravovat, šířit) a přístup ke zdrojům. Zdarma je freeware, který svobodný být nemusí.</div>
+  <div class="box past"><div class="lbl">Past · autor svobodného SW se vzdal práv</div>Nevzdal. Autor práva drží a licencí je uživatelům rozšiřuje. Copyleft dokonce autorské právo používá k tomu, aby odvozená díla zůstala svobodná.</div>
+  <div class="box past"><div class="lbl">Past · osobní potřeba u softwaru</div>Kopie pro osobní potřebu je u knih a hudby volné užití, ale u programů a databází ne [§ 30 odst. 3]. Povolená je jen nezbytná záložní kopie oprávněného uživatele.</div>
+  <div class="box past"><div class="lbl">Past · CMM úrovně</div>Úrovně jsou 0–5: Initial, Repeatable, Defined, Managed, Optimizing. Častá záměna: Managed (metriky) je 4, Defined (standardní procesy) 3.</div>
+  <div class="box past"><div class="lbl">Past · ISO hodnotí výrobek</div>ISO 9000 i CMM hodnotí procesy, ne samotný výrobek. To je i jejich slabina (proces kontrolovaný, kvalita výrobku nezaručená).</div>
+</section>
+
+<section id="procvic" class="wrap" data-nav="Procvičování">
+  <h2><span class="num">06</span>Procvičování</h2>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Vyjmenuj osobnostní práva autora a jejich vlastnosti.</div>
+    <details class="reveal"><summary>Řešení</summary><div>Rozhodnout o zveřejnění, osobovat si autorství, nedotknutelnost díla. Nelze se jich vzdát, jsou nepřevoditelná, zanikají smrtí autora, ale autorství je chráněno i po smrti.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Vysvětlete, co je svobodný software, freeware a open source. <span class="badge src">zkouška 19. 1. 2026, otázka 1</span></div>
+    <details class="reveal"><summary>Řešení</summary><div>Svobodný software: svoboda spouštět, studovat, přizpůsobit, redistribuovat, vylepšovat a zveřejňovat; společné je přístup ke zdrojovému kódu; podmínky dává konkrétní licence (copyleft, BSD-style); s cenou to nesouvisí a autor se práv nevzdává. Open source: jiný (praktický) přístup ke stejné věci s podobnými závěry, důraz na otevřený zdrojový kód. Freeware: zdarma, ale bez svobod, obvykle bez zdrojů.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Firma A dala firmě B výhradní licenci k programu na 3 roky. Smí A program sama dál prodávat? A smí dát licenci firmě C?</div>
+    <details class="reveal"><summary>Řešení</summary><div>Licenci firmě C dát nesmí, dokud výhradní licence trvá. Sama se výkonu práva také zdrží, pokud si ve smlouvě výslovně nevyhradila opak. U nevýhradní licence by mohla obojí.</div></details></div>
+</section>
+
+<section id="odpovedi" class="wrap" data-nav="Odpověz vlastními slovy" data-short="Odpovědi">
+  <h2><span class="num">07</span>Odpověz vlastními slovy</h2>
+  <div id="answers"></div>
+</section>
+
+<section id="generator" class="wrap" data-nav="Generátor úloh" data-short="Generátor">
+  <h2><span class="num">08</span>Generátor úloh</h2>
+  <div class="card gen" id="gen"></div>
+</section>
+
+<section id="kviz" class="wrap" data-nav="Kvíz">
+  <h2><span class="num">09</span>Rychlý kvíz</h2>
+  <div class="quiz" id="quiz"></div>
+  <div class="score" id="qscore">Skóre: 0 / 0</div>
+</section>
+
+<section id="shrnuti" class="wrap" data-nav="Tahák kapitoly" data-short="Tahák">
+  <h2><span class="num">10</span>Tahák kapitoly</h2>
+  <div class="sumgrid">
+    <div class="box veta"><div class="lbl">Autorské právo</div>dílo: jedinečný tvůrčí výsledek; program = dílo literární; vzniká automaticky; autor = fyzická osoba<br>osobnostní: zveřejnění, autorství, nedotknutelnost; zanikají smrtí<br>majetkové: užít, licence; dědí se; život + 70 let<br>obojí výlučná, nepřevoditelná, nelze se vzdát</div>
+    <div class="box postup"><div class="lbl">Zaměstnanecké dílo § 58</div>autor práva drží; výkon majetkových práv má zaměstnavatel (svým jménem, na svůj účet); 3. osobě jen se svolením autora; SW na objednávku = zaměstnanecké dílo</div>
+    <div class="box def"><div class="lbl">Licence</div>výhradní: nikomu dalšímu, poskytovatel se zdrží · nevýhradní: i dalším<br>svobodný SW: spouštět, studovat, upravit, šířit; zdroje; ne cena<br>copyleft (GPL) · BSD-style (MIT) · public domain (v ČR problém) · freeware = zdarma, ne svobodný</div>
+    <div class="box tip"><div class="lbl">Kvalita</div>kvalitní proces ⇒ kvalitní výrobek<br>ISO 9000: hromadná výroba, certifikace 3. stranou, + základ, − byrokracie a cena<br>CMM: SW, úrovně 0 chaos, 1 Initial, 2 Repeatable, 3 Defined, 4 Managed, 5 Optimizing<br>parametry: cena, čas, kvalita, rozsah</div>
+  </div>
+  <p class="muted" style="margin-top:22px">Hotovo všech 10 kapitol. Další krok: <a href="../IUS_trenazer_zkousky.html">trenažér zkoušky</a>.</p>
+</section>
+<div class="wrap muted" style="font-size:14px;border-top:1px solid var(--line);padding-top:14px">Předchozí: <a href="IUS_09_architektura_navrh.html">9 · Architektura a návrh</a> · <a href="../IUS_trenazer_zkousky.html">Trenažér</a> · <a href="../IUS_tahak.html">Tahák</a> · <a href="../index.html">Přehled IUS</a></div>
+</main>
+</div>
+<script>
+/* ===== IUS sdílené jádro ===== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function renderMath(node){ if(window.renderMathInElement) renderMathInElement(node||document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false}); }
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function rndNZ(a,b){let x;do{x=rnd(a,b)}while(x===0);return x;}
+function pick(a){return a[rnd(0,a.length-1)];}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a;}
+function lcm(a,b){return a/gcd(a,b)*b;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;}
+function range(a,b){const r=[];for(let i=a;i<=b;i++)r.push(i);return r;}
+function subsets(arr){const out=[];for(let m=0;m<(1<<arr.length);m++)out.push(arr.filter((_,i)=>m>>i&1));return out;}
+function sample(arr,k){return shuffle(arr.slice()).slice(0,k);}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+/* ---- scrollspy + progress ---- */
+const secIds=$$('nav.side a[href^="#"]').map(a=>a.getAttribute('href').slice(1));
+function onScroll(){
+  let cur=secIds[0];
+  for(const id of secIds){const s=document.getElementById(id);if(s&&s.getBoundingClientRect().top<140)cur=id;}
+  $$('nav.side a, #mbar a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+  const h=document.documentElement;const p=$('#prog');if(p)p.style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight||1))+'%';
+}
+document.addEventListener('scroll',onScroll,{passive:true});
+/* ---- krokování ---- */
+function initSteps(root){(root||document).querySelectorAll('.steps').forEach(box=>{
+  if(box.dataset.init)return;box.dataset.init=1;
+  const steps=[...box.querySelectorAll('.step')];let i=0;
+  const ctrl=document.createElement('div');ctrl.className='ctrl';
+  const next=document.createElement('button');next.className='primary';next.textContent='Další krok';
+  const all=document.createElement('button');all.textContent='Ukázat vše';
+  const reset=document.createElement('button');reset.className='ghost';reset.textContent='Od začátku';
+  const cnt=document.createElement('span');cnt.className='muted';cnt.style.cssText='font-size:14px;align-self:center;margin-left:auto';
+  ctrl.append(next,all,reset,cnt);box.appendChild(ctrl);
+  const upd=()=>{steps.forEach((s,k)=>s.classList.toggle('on',k<i));next.disabled=i>=steps.length;cnt.textContent=i+' / '+steps.length;};
+  next.onclick=()=>{i=Math.min(i+1,steps.length);upd();};
+  all.onclick=()=>{i=steps.length;upd();};
+  reset.onclick=()=>{i=0;upd();};
+  upd();
+});}
+window.addEventListener('beforeprint',()=>{$$('details').forEach(d=>d.open=true);});
+/* ---- kvíz ---- */
+function initQuiz(Q){
+  const box=$('#quiz');let score=0,done=0;
+  Q.forEach((it,qi)=>{const d=document.createElement('div');d.className='qitem';
+    d.innerHTML=`<div><b>${qi+1}.</b> ${it.q}</div><div class="opts">${it.o.map((o,k)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+k)}) ${o}</button>`).join('')}</div><div class="expl">${it.e}</div>`;
+    box.appendChild(d);
+    d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;done++;
+      const k=+b.dataset.k;if(k===it.a){b.classList.add('right');score++;}else{b.classList.add('wrong');d.querySelector(`.opt[data-k="${it.a}"]`).classList.add('right');}
+      d.querySelector('.expl').classList.add('on');$('#qscore').textContent=`Skóre: ${score} / ${done}`+(done===Q.length?(score>=Q.length-2?'  · výborně 🎉':'  · zopakuj si pasti'):'');});
+  });
+}
+/* ---- generátor úloh (společný rámec) ----
+   typ: {id,name,gen:()=>úloha}; úloha: {task, sol, label?, ph?, check:(text)=>bool}  nebo  {task, sol, opts:[...], a:index}  nebo {task,sol,multi:[...labels], ans:[bool...]} */
+function initGen(types,startId){
+  const root=$('#gen');if(!root)return;
+  root.innerHTML=`<div class="row" id="gtypes"></div><div class="task" id="gtask"></div><div class="row" id="ginput"></div>
+  <div class="row"><button class="primary" id="gcheck">Zkontrolovat</button><button id="gshow">Ukázat postup</button><button id="gnext">Nová úloha →</button><span class="muted" style="margin-left:auto">série: <span class="streak" id="gstreak">0</span></span></div>
+  <div class="fb" id="gfb"></div><div id="gsol"></div>`;
+  let cur=startId||types[0].id,prob=null,streak=0,answered=false,choice=null;
+  types.forEach(t=>{const b=document.createElement('button');b.className='typebtn';b.textContent=t.name;b.dataset.id=t.id;b.onclick=()=>{cur=t.id;newProb();};$('#gtypes').appendChild(b);});
+  function newProb(){
+    $$('#gtypes button').forEach(b=>b.classList.toggle('sel',b.dataset.id===cur));
+    let g=0;do{try{prob=types.find(t=>t.id===cur).gen();}catch(e){prob=null;console.warn(e);}}while(!prob&&g++<30);
+    answered=false;choice=null;$('#gtask').innerHTML=prob.task;$('#gfb').textContent='';$('#gfb').className='fb';$('#gsol').innerHTML='';
+    const gi=$('#ginput');
+    if(prob.opts){gi.innerHTML='<div class="chips">'+prob.opts.map((o,k)=>`<button class="chip" data-k="${k}">${o}</button>`).join('')+'</div>';
+      gi.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{choice=+b.dataset.k;gi.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));});}
+    else if(prob.multi){gi.innerHTML='<div class="chips">'+prob.multi.map((o,k)=>`<button class="chip" data-k="${k}">${o}: <b>?</b></button>`).join('')+'</div><span class="muted" style="font-size:13px">Klikáním přepínej ? → ano → ne.</span>';
+      choice=prob.multi.map(()=>null);
+      gi.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;choice[k]=choice[k]===null?true:choice[k]===true?false:null;b.querySelector('b').textContent=choice[k]===null?'?':choice[k]?'ano':'ne';b.classList.toggle('on',choice[k]===true);b.classList.toggle('bad',choice[k]===false);});}
+    else{gi.innerHTML=`<label class="muted" style="font-size:14px;flex:1;display:flex;gap:8px;align-items:center;flex-wrap:wrap">${prob.label||'výsledek ='} <input type="text" id="gans" class="setin" placeholder="${esc(prob.ph||'')}" autocomplete="off" spellcheck="false"></label>`;
+      $('#gans').addEventListener('keydown',e=>{if(e.key==='Enter')$('#gcheck').click();});}
+    renderMath(root);
+  }
+  function verdict(ok){const fb=$('#gfb');if(ok){fb.className='fb ok';if(!answered)streak++;fb.textContent='✓ Správně! '+(streak>=3?'Série '+streak+' 🔥':'');}else{fb.className='fb bad';streak=0;fb.textContent='✗ Ještě ne. Zkus to znovu nebo si ukaž postup.';}answered=true;$('#gstreak').textContent=streak;}
+  $('#gcheck').onclick=()=>{
+    if(prob.opts){if(choice===null)return;verdict(choice===prob.a);return;}
+    if(prob.multi){if(choice.some(c=>c===null)){$('#gfb').className='fb';$('#gfb').textContent='Rozhodni u všech vlastností.';return;}verdict(choice.every((c,k)=>c===prob.ans[k]));return;}
+    const v=$('#gans').value;if(!v.trim())return;let ok=false;try{ok=prob.check(v);}catch(e){ok=false;}verdict(ok);};
+  $('#gshow').onclick=()=>{$('#gsol').innerHTML='<div class="box postup" style="margin-top:10px"><div class="lbl">Postup</div>'+prob.sol+'</div>';renderMath($('#gsol'));if(!answered){streak=0;$('#gstreak').textContent=0;}};
+  $('#gnext').onclick=newProb;window._genInit=newProb;
+  /* samotest pro automatickou kontrolu: každý typ 25×, správná odpověď musí projít kontrolou */
+  window._genSelfTest=()=>{const errs=[];types.forEach(t=>{for(let k=0;k<25;k++){let p=null;try{for(let g=0;g<30&&!p;g++)p=t.gen();}catch(e){errs.push(t.id+': výjimka '+e);continue;}
+    if(!p){errs.push(t.id+': null');continue;}
+    if(p.opts){if(!(p.a>=0&&p.a<p.opts.length))errs.push(t.id+': špatný index');}
+    else if(p.multi){if(p.ans.length!==p.multi.length)errs.push(t.id+': multi');}
+    else{if(p.ansText===undefined)errs.push(t.id+': chybí ansText');else if(!p.check(p.ansText))errs.push(t.id+': ansText neprošel: '+p.ansText);
+      if(p.check('xyz123'))errs.push(t.id+': prošel nesmysl');}}});return errs;};
+}
+/* ===== IUS: kreslení diagramů (ER, třídy, objekty) =====
+ M={w,h,nodes:[{id,x,y,w?,t,st?,a:[],m:[],kind:'er'|'class'|'obj'|'attr',weak?,hl?}],
+    links:[{a,b,type:'assoc'|'aggr'|'comp'|'gen'|'real'|'dep',n?,ma?,mb?,ident?,off?,self?,attr?:{x,y,t?,a:[]},hl?,key?,sa?,sb?}],marks?:[{x,y,t}]} */
+const DG={cw:7.8,hh:26,lh:17};
+function txtW(s){return String(s).replace(/<<(PK|D)>>\s*/,'').length*DG.cw+(/<<(PK|D)>>/.test(s)?38:0);}
+function nodeSize(n){const lines=[...(n.a||[]),...(n.m||[])];const w=n.w||Math.max(120,Math.ceil(Math.max(n.t.length*8.4+24,...lines.map(s=>txtW(s)+28))));
+  const hh=DG.hh+(n.st?14:0);const ha=(n.a&&n.a.length)?n.a.length*DG.lh+8:(n.kind==='class'||n.kind==='er'?8:0);const hm=(n.m&&n.m.length)?n.m.length*DG.lh+8:(n.kind==='class'&&n.m?8:0);
+  return {w,h:hh+ha+hm,hh,ha};}
+function clipRect(cx,cy,w,h,dx,dy){/* bod na hraně obdélníku se středem cx,cy ve směru dx,dy */
+  const ax=Math.abs(dx)||1e-9,ay=Math.abs(dy)||1e-9;const s=Math.min((w/2)/ax,(h/2)/ay);return [cx+dx*s,cy+dy*s];}
+function drawDiagram(svg,M){
+  svg.innerHTML='';svg.setAttribute('viewBox',`0 0 ${M.w} ${M.h}`);svg.classList.add('dg');svg.style.maxWidth=(M.w*1.25)+'px';svg.style.marginInline='auto';
+  const N={};const gL=el('g',{},svg),gN=el('g',{},svg),gT=el('g',{class:'lk lt'},svg);
+  M.nodes.forEach(n=>{const s=nodeSize(n);N[n.id]={...n,...s,cx:n.x+s.w/2,cy:n.y+s.h/2};});
+  M.nodes.forEach(n=>{const s=N[n.id];const g=el('g',{class:'bx '+(n.weak?'weak ':'')+(n.kind==='obj'?'obj ':'')+(n.kind==='attr'?'attr ':'')+(n.abs?'abs ':'')+(n.hl||''),'data-key':n.key||n.id},gN);
+    el('rect',{class:'b',x:n.x,y:n.y,width:s.w,height:s.h,rx:4},g);el('rect',{class:'h',x:n.x+1,y:n.y+1,width:s.w-2,height:s.hh-1,rx:3},g);
+    if(n.st){const t=el('text',{class:'st',x:s.cx,y:n.y+11},g);t.textContent=n.st;}
+    const t=el('text',{class:'t',x:s.cx,y:n.y+s.hh-12},g);t.textContent=n.t;
+    if((n.a&&n.a.length)||(n.m)){el('line',{x1:n.x,y1:n.y+s.hh,x2:n.x+s.w,y2:n.y+s.hh},g);}
+    (n.a||[]).forEach((a,i)=>{const tx=el('text',{x:n.x+9,y:n.y+s.hh+4+DG.lh*(i+.5)+1},g);const m=/^<<(PK|D)>>\s*(.*)$/.exec(a);
+      if(m){const p=el('tspan',{class:m[1]==='PK'?'pk':'dk'},tx);p.textContent='<<'+m[1]+'>> ';const r=el('tspan',{},tx);r.textContent=m[2];}else tx.textContent=a;});
+    if(n.m){const y0=n.y+s.hh+s.ha;el('line',{x1:n.x,y1:y0,x2:n.x+s.w,y2:y0},g);n.m.forEach((m,i)=>{const tx=el('text',{x:n.x+9,y:y0+4+DG.lh*(i+.5)+1},g);tx.textContent=m;});}
+  });
+  const label=(x,y,txt,cls,parent)=>{const t=el('text',{class:cls,x,y},parent);t.textContent=txt;const bb=txt.length*(cls==='mu'?7.6:6.9)+8;
+    const r=el('rect',{class:'bg',x:x-bb/2,y:y-9,width:bb,height:18,rx:3});parent.insertBefore(r,t);return t;};
+  (M.links||[]).forEach(L=>{const A=N[L.a],B=N[L.b];const g=el('g',{class:'lk '+((L.type==='dep'||L.type==='real')?'dash ':'')+(L.hl||''),'data-key':L.key||(L.a+'-'+L.b)},gL);
+    let p1,p2,d,mid;
+    if(L.self||L.a===L.b){/* unární vztah: smyčka vpravo nahoře */const side=L.side||'r';
+      const x1=A.x+A.w,y1=A.y+Math.min(16,A.h/3),x2=A.x+A.w-Math.min(30,A.w/3),y2=A.y;const o=L.loop||44;
+      let dpath,mx,my;
+      if(side==='r'){const ya=A.y+A.h*0.3,yb=A.y+A.h*0.7;dpath=`M${x1} ${ya} H${x1+o} V${yb} H${x1}`;mx=x1+o;my=(ya+yb)/2;label(x1+14,ya-10,L.ma||'','mu',gT);label(x1+14,yb+11,L.mb||'','mu',gT);}
+      else if(side==='l'){const xa=A.x,ya=A.y+A.h*0.3,yb=A.y+A.h*0.7;dpath=`M${xa} ${ya} H${xa-o} V${yb} H${xa}`;mx=xa-o;my=(ya+yb)/2;label(xa-14,ya-10,L.ma||'','mu',gT);label(xa-14,yb+11,L.mb||'','mu',gT);}
+      else if(side==='b'){const xa=A.x+A.w*0.3,xb=A.x+A.w*0.7,yb=A.y+A.h;dpath=`M${xa} ${yb} V${yb+o} H${xb} V${yb}`;mx=(xa+xb)/2;my=yb+o;label(xa-16,yb+12,L.ma||'','mu',gT);label(xb+16,yb+12,L.mb||'','mu',gT);}
+      else {const xa=A.x+A.w*0.3,xb=A.x+A.w*0.7,ya=A.y;dpath=`M${xa} ${ya} V${ya-o} H${xb} V${ya}`;mx=(xa+xb)/2;my=ya-o;label(xa-16,ya-12,L.ma||'','mu',gT);label(xb+16,ya-12,L.mb||'','mu',gT);}
+      el('path',{d:dpath},g);if(L.n)label(mx+(side==='r'?0:0),my+(side==='t'?-12:side==='b'?12:0)+(side==='r'||side==='l'?0:0),L.n,'nm',gT);
+      mid=[mx,my];
+    }else{
+      let dx=B.cx-A.cx,dy=B.cy-A.cy;const len=Math.hypot(dx,dy)||1;const ux=dx/len,uy=dy/len;const off=L.off||0;const px=-uy*off,py=ux*off;
+      p1=clipRect(A.cx+px,A.cy+py,A.w,A.h,dx,dy);p2=clipRect(B.cx+px,B.cy+py,B.w,B.h,-dx,-dy);
+      if(L.pts){/* lomená čára přes body */const pts=[p1,...L.pts,p2];
+        const a2=L.pts[0],b2=L.pts[L.pts.length-1];p1=clipRect(A.cx,A.cy,A.w,A.h,a2[0]-A.cx,a2[1]-A.cy);p2=clipRect(B.cx,B.cy,B.w,B.h,b2[0]-B.cx,b2[1]-B.cy);pts[0]=p1;pts[pts.length-1]=p2;
+        el('path',{d:'M'+pts.map(p=>p[0]+' '+p[1]).join(' L')},g);
+        const k=Math.floor((pts.length-1)/2);mid=[(pts[k][0]+pts[k+1][0])/2,(pts[k][1]+pts[k+1][1])/2];
+        const dA=[pts[1][0]-p1[0],pts[1][1]-p1[1]],dB=[pts[pts.length-2][0]-p2[0],pts[pts.length-2][1]-p2[1]];
+        endDecor(g,L,p1,dA,p2,dB,gT,label);
+      }else{
+        el('path',{d:`M${p1[0]} ${p1[1]} L${p2[0]} ${p2[1]}`},g);mid=[(p1[0]+p2[0])/2,(p1[1]+p2[1])/2];
+        endDecor(g,L,p1,[dx,dy],p2,[-dx,-dy],gT,label);
+      }
+      if(L.n){const nx=mid[0]+(L.nx||0),ny=mid[1]+(L.ny||0);label(nx,ny,L.n,'nm',gT);}
+    }
+    if(L.ident){label(mid[0]+(L.nx||0),mid[1]+(L.ny||0)+16,'<<identif>>','idf',gT);}
+    if(L.attr){const at=L.attr;const nd={id:'_'+(L.key||L.a+L.b),x:at.x,y:at.y,t:at.t||L.n||'',a:at.a,kind:'attr'};const s=nodeSize(nd);
+      el('line',{class:'attrln',x1:mid[0],y1:mid[1],x2:at.x+s.w/2,y2:at.y+(at.y>mid[1]?0:s.h)},g);
+      const gg=el('g',{class:'bx attr'},gN);el('rect',{class:'b',x:at.x,y:at.y,width:s.w,height:s.h,rx:4},gg);el('rect',{class:'h',x:at.x+1,y:at.y+1,width:s.w-2,height:s.hh-1,rx:3},gg);
+      const tt=el('text',{class:'t',x:at.x+s.w/2,y:at.y+s.hh-12},gg);tt.textContent=nd.t;el('line',{x1:at.x,y1:at.y+s.hh,x2:at.x+s.w,y2:at.y+s.hh},gg);
+      at.a.forEach((a,i)=>{const tx=el('text',{x:at.x+9,y:at.y+s.hh+4+DG.lh*(i+.5)+1},gg);tx.textContent=a;});}
+  });
+  (M.marks||[]).forEach(m=>{const g=el('g',{},svg);el('circle',{class:'markc',cx:m.x,cy:m.y,r:11},g);const t=el('text',{class:'mark',x:m.x,y:m.y+1,'text-anchor':'middle','dominant-baseline':'central'},g);t.textContent=m.t;});
+  return N;
+}
+function endDecor(g,L,p1,d1,p2,d2,gT,label){
+  const nrm=v=>{const l=Math.hypot(v[0],v[1])||1;return [v[0]/l,v[1]/l];};const u1=nrm(d1),u2=nrm(d2);
+  const poly=(p,u,shape,fill)=>{const px=-u[1],py=u[0];let pts;
+    if(shape==='tri'){pts=[[p[0],p[1]],[p[0]+u[0]*14+px*8,p[1]+u[1]*14+py*8],[p[0]+u[0]*14-px*8,p[1]+u[1]*14-py*8]];}
+    else if(shape==='dia'){pts=[[p[0],p[1]],[p[0]+u[0]*10+px*6,p[1]+u[1]*10+py*6],[p[0]+u[0]*20,p[1]+u[1]*20],[p[0]+u[0]*10-px*6,p[1]+u[1]*10-py*6]];}
+    else {/* otevřená šipka */el('path',{d:`M${p[0]+u[0]*12+px*7} ${p[1]+u[1]*12+py*7} L${p[0]} ${p[1]} L${p[0]+u[0]*12-px*7} ${p[1]+u[1]*12-py*7}`,class:''},g);return;}
+    el('polygon',{class:'mk'+(fill?' f':''),points:pts.map(q=>q.join(',')).join(' ')},g);};
+  if(L.type==='aggr')poly(p1,u1,'dia',false);
+  if(L.type==='comp')poly(p1,u1,'dia',true);
+  if(L.type==='gen'||L.type==='real')poly(p2,u2,'tri',false);
+  if(L.type==='dep'||L.nav)poly(p2,u2,'arr');
+  const lab=(p,u,txt,side)=>{if(!txt)return;const px=-u[1],py=u[0];const s=side||1;const w=txt.length*7.6;const al=14+(w/2)*Math.abs(u[0])+6*Math.abs(u[1]);const pr=12+(w/2-8)*Math.max(0,Math.abs(u[1])-.6);label(p[0]+u[0]*al+px*pr*s,p[1]+u[1]*al+py*pr*s,txt,'mu',gT);};
+  lab(p1,u1,L.ma,L.sa);lab(p2,u2,L.mb,L.sb);
+}
+/* ===== sekvenční diagram: S={objs:[{id,t,cr?}],msgs:[{f,t,l,k:'call'|'create'|'ret'}],w?} ===== */
+function drawSeq(svg,S,cur){
+  svg.innerHTML='';const n=S.objs.length;const colW=S.col||150;const W=S.w||Math.max(360,n*colW+20);const top=16,bh=30,step=36;
+  const H=S.h||(top+bh+30+S.msgs.length*step+30);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.classList.add('dg');svg.style.maxWidth=(W*1.15)+'px';svg.style.marginInline='auto';
+  const X={};S.objs.forEach((o,i)=>X[o.id]=10+colW/2+i*colW);
+  const crY={};S.msgs.forEach((m,i)=>{if(m.k==='create')crY[m.t]=top+bh+28+i*step;});
+  S.objs.forEach(o=>{const x=X[o.id];const y0=crY[o.id]!==undefined?crY[o.id]-bh/2:top;const w=Math.max(84,o.t.length*7.7+18);
+    el('line',{class:'ll',x1:x,y1:y0+bh,x2:x,y2:H-10},svg);const g=el('g',{class:'bx obj'},svg);
+    el('rect',{class:'b',x:x-w/2,y:y0,width:w,height:bh,rx:3},g);const t=el('text',{class:'t',x,y:y0+bh/2+1},g);t.textContent=o.t;});
+  S.msgs.forEach((m,i)=>{const y=top+bh+28+i*step;const x1=X[m.f],x2=X[m.t];const g=el('g',{class:'msg'+(m.k==='ret'?' ret':'')+(cur===i?' cur':'')},svg);
+    const lab=(m.k==='create'?'<<create>>':m.l)+(S.num?'':'');
+    if(m.f===m.t){el('path',{d:`M${x1} ${y-6} h34 v14 h-30`},g);el('path',{d:`M${x1+10} ${y+3} l-6 5 l6 5`},g);const t=el('text',{x:x1+40,y:y-10,'text-anchor':'start'},g);t.textContent=(S.showNum&&m.num?m.num+' ':'')+lab;t.style.textAnchor='start';return;}
+    const dir=x2>x1?1:-1;let xe=x2;if(m.k==='create'){const w=Math.max(84,(S.objs.find(o=>o.id===m.t).t.length)*7.7+18);xe=x2-dir*w/2;}
+    el('line',{x1,y1:y,x2:xe,y2:y},g);
+    if(m.k==='ret')el('path',{d:`M${xe-dir*9} ${y-5} L${xe} ${y} L${xe-dir*9} ${y+5}`},g);
+    else el('path',{d:`M${xe-dir*10} ${y-5} L${xe} ${y} L${xe-dir*10} ${y+5} Z`,style:'fill:#c8d3f5'},g);
+    const t=el('text',{x:(x1+xe)/2,y:y-7},g);t.textContent=(S.showNum&&m.k!=='ret'?(m.num||'')+' ':'')+lab;});
+}
+/* ===== diagram komunikace: C={w,h,objs:[{id,t,x,y}],links:[[a,b]],msgs:[{n,f,t,l}]} ===== */
+function drawComm(svg,C,cur){
+  svg.innerHTML='';svg.setAttribute('viewBox',`0 0 ${C.w} ${C.h}`);svg.classList.add('dg');svg.style.maxWidth=(C.w*1.15)+'px';svg.style.marginInline='auto';const O={};
+  C.objs.forEach(o=>{const w=Math.max(90,o.t.length*7.7+18);O[o.id]={...o,w,h:30,cx:o.x+w/2,cy:o.y+15};});
+  const gl=el('g',{},svg),go=el('g',{},svg),gt=el('g',{class:'cm'},svg);
+  C.links.forEach(([a,b])=>{const A=O[a],B=O[b];const g=el('g',{class:'lk'},gl);
+    if(a===b){el('path',{d:`M${A.x+12} ${A.y+A.h} v22 h34 v-22`},g);
+      const ms=C.msgs.filter(m=>m.f===a&&m.t===a);ms.forEach((m,k)=>{const t=el('text',{x:A.x+6,y:A.y+A.h+20+k*16,'text-anchor':'end'},gt);t.style.textAnchor='end';t.textContent=m.n+': '+(m.l);});return;}
+    const p1=clipRect(A.cx,A.cy,A.w,A.h,B.cx-A.cx,B.cy-A.cy),p2=clipRect(B.cx,B.cy,B.w,B.h,A.cx-B.cx,A.cy-B.cy);
+    el('path',{d:`M${p1[0]} ${p1[1]} L${p2[0]} ${p2[1]}`},g);
+    const mx=(p1[0]+p2[0])/2,my=(p1[1]+p2[1])/2;let dx=p2[0]-p1[0],dy=p2[1]-p1[1];const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;
+    let px=-dy,py=dx;if(py>0||(Math.abs(py)<1e-6&&px<0)){px=-px;py=-py;}/* kolmice směrem nahoru */
+    [[a,b,1],[b,a,-1]].forEach(([f,t,s])=>{const ms=C.msgs.filter(m=>m.f===f&&m.t===t);if(!ms.length)return;
+      const side=s;const ox=mx+px*16*side,oy=my+py*16*side;const ddx=dx*s,ddy=dy*s;
+      el('line',{class:'ar',x1:ox-ddx*16,y1:oy-ddy*16,x2:ox+ddx*16,y2:oy+ddy*16},gt);
+      el('path',{d:`M${ox+ddx*16-ddx*8+(-ddy)*4} ${oy+ddy*16-ddy*8+ddx*4} L${ox+ddx*16} ${oy+ddy*16} L${ox+ddx*16-ddx*8-(-ddy)*4} ${oy+ddy*16-ddy*8-ddx*4}`,style:'stroke:#c8d3f5;fill:none;stroke-width:1.4'},gt);
+      ms.forEach((m,k)=>{const ty=oy+(py*side<0?-10-(ms.length-1-k)*16:14+k*16);const t=el('text',{x:ox,y:ty,'text-anchor':'middle',class:cur!==undefined&&C.msgs.indexOf(m)===cur?'cur':''},gt);t.textContent=m.n+': '+m.l;});});
+  });
+  C.objs.forEach(o=>{const A=O[o.id];const g=el('g',{class:'bx obj'},go);el('rect',{class:'b',x:A.x,y:A.y,width:A.w,height:A.h,rx:3},g);const t=el('text',{class:'t',x:A.cx,y:A.cy+1},g);t.textContent=o.t;});
+}
+function dgBox(id,minw){return `<div class="dgwrap" style="--minw:${Math.min(minw||560,620)}px"><svg id="${id}"></svg></div>`;}
+/* ===== kartičky ===== */
+function initCards(rootId,cards){const root=document.getElementById(rootId);if(!root)return;
+  const tags=[...new Set(cards.map(c=>c.tag).filter(Boolean))];let filt='',order=[],i=0,flip=false,known=new Set();
+  root.innerHTML=`<div class="row" style="display:flex;gap:6px;flex-wrap:wrap">${tags.length>1?`<button data-t="" class="sel">vše</button>`+tags.map(t=>`<button data-t="${esc(t)}">${esc(t)}</button>`).join(''):''}</div>
+  <div class="fc"><div class="meta"><span class="cnt"></span><span class="kn"></span></div><div class="card3" tabindex="0"></div>
+  <div class="row"><button class="primary fl">Otočit</button><button class="ok1">✓ Umím</button><button class="no1">✗ Ještě ne</button><button class="sh ghost">Zamíchat</button></div></div>`;
+  const card=root.querySelector('.card3');
+  function build(){order=shuffle(cards.map((c,k)=>k).filter(k=>!filt||cards[k].tag===filt).filter(k=>!known.has(k)));i=0;flip=false;show();}
+  function show(){const tot=cards.filter(c=>!filt||c.tag===filt).length;root.querySelector('.kn').textContent=`umím ${[...known].filter(k=>!filt||cards[k].tag===filt).length} / ${tot}`;
+    if(!order.length){card.innerHTML='<div class="front">Hotovo, všechny kartičky umíš. 🎉</div><p class="muted" style="text-align:center">Zamíchej pro nové kolo.</p>';root.querySelector('.cnt').textContent='';return;}
+    const c=cards[order[i]];root.querySelector('.cnt').textContent=`${i+1} / ${order.length}${c.tag?' · '+c.tag:''}`;
+    card.innerHTML=flip?`<div class="front" style="font-size:16px;color:var(--muted);margin-bottom:8px">${c.f}</div><div class="back">${c.b}</div>`:`<div class="front">${c.f}</div><p class="muted" style="text-align:center;font-size:14px;margin:8px 0 0">Řekni si odpověď nahlas, pak otoč.</p>`;renderMath(card);}
+  card.onclick=root.querySelector('.fl').onclick=()=>{flip=!flip;show();};
+  card.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip=!flip;show();}};
+  root.querySelector('.ok1').onclick=()=>{if(!order.length)return;known.add(order[i]);order.splice(i,1);if(i>=order.length)i=0;flip=false;show();};
+  root.querySelector('.no1').onclick=()=>{if(!order.length)return;const k=order.splice(i,1)[0];order.push(k);if(i>=order.length)i=0;flip=false;show();};
+  root.querySelector('.sh').onclick=()=>{known.clear();build();};
+  root.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{filt=b.dataset.t;root.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('sel',x===b));build();});
+  build();}
+/* ===== odpověď vlastními slovy + bodovací šablona ===== */
+function initAnswers(rootId,list){const root=document.getElementById(rootId);if(!root)return;
+  root.innerHTML=list.map((q,k)=>`<div class="ans" data-k="${k}"><div class="qq">${q.q} <span class="badge">${q.pts} b</span>${q.src?` <span class="badge src">${q.src}</span>`:''}</div>
+   <textarea placeholder="Napiš odpověď celými větami, jako u zkoušky. Nic se neukládá."></textarea>
+   <button class="primary sm">Ukázat vzorovou odpověď a šablonu</button>
+   <div class="model"><div class="box postup" style="margin:6px 0"><div class="lbl">Vzorová odpověď</div>${q.model}</div>
+   <div class="rub"><div class="muted" style="font-size:14px">Zaškrtni, co ve tvé odpovědi je (bodovací šablona):</div>${q.rubric.map(r=>`<label><input type="checkbox" data-p="${r[0]}"><span><b>${r[0]} b</b> · ${r[1]}</span></label>`).join('')}
+   <div>Tvoje body: <span class="pts">0</span> / ${q.pts}</div>${q.note?`<div class="box past" style="margin-top:8px"><div class="lbl">Za co zkoušející strhával</div>${q.note}</div>`:''}</div></div></div>`).join('');
+  root.querySelectorAll('.ans').forEach(a=>{a.querySelector('button').onclick=()=>{a.querySelector('.model').classList.toggle('on');renderMath(a);};
+    a.querySelectorAll('input').forEach(c=>c.onchange=()=>{const s=[...a.querySelectorAll('input:checked')].reduce((x,i)=>x+parseFloat(i.dataset.p),0);a.querySelector('.pts').textContent=Math.round(s*10)/10;});});}
+/* ===== rozbor zadání: označování frází ===== */
+const TAGC={E:'entitní množina',A:'atribut',K:'klíč / diskriminátor',R:'vztah',V:'atribut vztahu',X:'nemodelovat'};
+function parseTagged(txt){/* [[fráze|KAT|vysvětlení]] */const out=[];let re=/\[\[([^|\]]+)\|([EAKRVX])(?:\|([^\]]*))?\]\]/g,last=0,m;
+  while((m=re.exec(txt))){out.push({s:txt.slice(last,m.index)});out.push({p:m[1],c:m[2],e:m[3]||''});last=re.lastIndex;}out.push({s:txt.slice(last)});return out;}
+function initTagger(rootId,tasks){const root=document.getElementById(rootId);if(!root)return;let ti=0,tool='E';
+  root.innerHTML=`<div class="row" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px" id="${rootId}_tabs">${tasks.map((t,k)=>`<button data-k="${k}">${t.name}</button>`).join('')}</div>
+   <div id="${rootId}_src" class="muted" style="font-size:14px"></div>
+   <div class="tagpal">${Object.entries(TAGC).map(([k,v])=>`<button class="c-${k}" data-c="${k}">${v}</button>`).join('')}<button data-c="0" class="ghost">guma</button></div>
+   <div class="tagtxt" id="${rootId}_txt"></div>
+   <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="primary" id="${rootId}_ev">Vyhodnotit označení</button><button id="${rootId}_hint">Ukázat správné značky</button><button id="${rootId}_sol">Vzorový ER diagram</button><button class="ghost" id="${rootId}_rs">Vymazat</button></div>
+   <div id="${rootId}_fb" class="fb" style="margin-top:8px"></div><ul class="taglist" id="${rootId}_list"></ul><div id="${rootId}_dg"></div>`;
+  const $r=s=>document.getElementById(rootId+s);
+  root.querySelectorAll('.tagpal button').forEach(b=>b.onclick=()=>{tool=b.dataset.c;root.querySelectorAll('.tagpal button').forEach(x=>x.classList.toggle('sel',x===b));});
+  root.querySelector('.tagpal button').classList.add('sel');
+  function load(k){ti=k;const T=tasks[k];root.querySelectorAll(`#${rootId}_tabs button`).forEach(b=>b.classList.toggle('sel',+b.dataset.k===k));
+    $r('_src').innerHTML=T.src||'';const parts=parseTagged(T.text);let n=0;
+    $r('_txt').innerHTML=parts.map(p=>p.p?`<span class="tg" data-i="${n++}" data-c="${p.c}" title="">${esc(p.p)}</span>`:esc(p.s)).join('');
+    T._parts=parts.filter(p=>p.p);$r('_fb').textContent='';$r('_list').innerHTML='';$r('_dg').innerHTML='';
+    $r('_txt').querySelectorAll('.tg').forEach(s=>s.onclick=()=>{s.classList.remove('ok','no');const cur=s.dataset.u;Object.keys(TAGC).forEach(c=>s.classList.remove('t-'+c));
+      if(tool==='0'||cur===tool){delete s.dataset.u;}else{s.dataset.u=tool;s.classList.add('t-'+tool);}});}
+  $r('_ev').onclick=()=>{const sp=[...$r('_txt').querySelectorAll('.tg')];let ok=0,done=0;const wrong=[];
+    sp.forEach((s,i)=>{const want=s.dataset.c,got=s.dataset.u;s.classList.remove('ok','no');if(!got)return;done++;if(got===want){ok++;s.classList.add('ok');}else{s.classList.add('no');wrong.push(i);}});
+    $r('_fb').className='fb '+(ok===sp.length?'ok':'');$r('_fb').innerHTML=`Označeno ${done} z ${sp.length} frází, správně ${ok}. `+(done<sp.length?'Neoznačené fráze se nepočítají, dokonči je.':ok===sp.length?'Výborně, rozbor sedí. 🎉':'Červeně podtržené fráze oprav.');
+    $r('_list').innerHTML=wrong.map(i=>{const p=tasks[ti]._parts[i];return `<li><b>${esc(p.p)}</b>: správně <span class="c-${p.c}">${TAGC[p.c]}</span>. ${p.e}</li>`;}).join('');};
+  $r('_hint').onclick=()=>{const sp=[...$r('_txt').querySelectorAll('.tg')];sp.forEach(s=>{Object.keys(TAGC).forEach(c=>s.classList.remove('t-'+c));s.classList.remove('ok','no');s.dataset.u=s.dataset.c;s.classList.add('t-'+s.dataset.c);});
+    $r('_list').innerHTML=tasks[ti]._parts.filter(p=>p.e).map(p=>`<li><b>${esc(p.p)}</b> → <span class="c-${p.c}">${TAGC[p.c]}</span>. ${p.e}</li>`).join('');$r('_fb').textContent='Správné značky jsou vybarvené, vysvětlení ke sporným frázím je pod textem.';};
+  $r('_sol').onclick=()=>{const T=tasks[ti];$r('_dg').innerHTML=`<h3>Vzorové řešení · ${T.name}</h3>${dgBox(rootId+'_svg',T.minw||760)}${T.notes?`<div class="box tip"><div class="lbl">Proč takhle</div><ul>${T.notes.map(x=>'<li>'+x+'</li>').join('')}</ul></div>`:''}`;drawDiagram(document.getElementById(rootId+'_svg'),T.model);};
+  $r('_rs').onclick=()=>load(ti);
+  root.querySelectorAll(`#${rootId}_tabs button`).forEach(b=>b.onclick=()=>load(+b.dataset.k));
+  load(0);}
+/* drobnosti */
+function codeHTML(lines,opt={}){return '<pre class="code">'+lines.map((l,i)=>`<span class="ln" data-n="${(opt.start||1)+i}" id="${opt.id?opt.id+'_'+(i+1):''}">${hlC(l)}</span>`).join('')+'</pre>';}
+function hlC(s){const i=s.indexOf('//');const code=i>=0?s.slice(0,i):s,cm=i>=0?s.slice(i):'';return esc(code).replace(/\b(if|else|return|for|while|int|boolean|bool|function|void|true|false|then|begin|end|procedure|class|extends|implements|new|public|private|interface|abstract)\b/g,'<span class="kw">$1</span>')+(cm?'<span class="cm2">'+esc(cm)+'</span>':'');}
+function fmt(x,d=2){return (Math.round(x*10**d)/10**d).toString().replace('.',',');}
+
+/* ===== kapitola ===== */
+(function(){
+  const O=['osobnostní','majetkové','ani jedno'];
+  const POOL=[
+    ['Právo rozhodnout, zda a kdy bude dílo zveřejněno.',0,'§ 11 odst. 1.'],['Právo, aby u díla bylo uvedeno jméno autora.',0,'Právo osobovat si autorství.'],['Právo souhlasit se změnou díla.',0,'Nedotknutelnost díla.'],
+    ['Právo program rozmnožovat a šířit.',1,'Právo dílo užít, § 12–14.'],['Právo udělit jiné osobě licenci.',1,'Majetkové právo § 12 odst. 1.'],['Právo dílo pronajímat a půjčovat.',1,'§ 15–16.'],['Právo, které se dědí.',1,'Majetková práva jsou předmětem dědictví (§ 26).'],['Právo, které trvá 70 let po smrti autora.',1,'§ 27.'],
+    ['Myšlenka, na které je algoritmus programu založen.',2,'Myšlenky a principy chráněny nejsou (§ 65 odst. 2).'],['Citace výňatku cizího díla s uvedením autora a pramene.',2,'Bezúplatná zákonná licence (§ 31), ne právo autora.'],['Záložní kopie programu oprávněným uživatelem, je-li nezbytná.',2,'Výjimka pro uživatele (§ 66).']];
+  const POOL2=[
+    ['Programátor napsal v pracovní době modul pro svého zaměstnavatele. Kdo vykonává majetková práva?',['programátor','zaměstnavatel','nikdo'],1,'Zaměstnanecké dílo (§ 58): výkon majetkových práv má zaměstnavatel. Práva samotná zůstávají autorovi.'],
+    ['Zaměstnavatel chce výkon práv k zaměstnaneckému dílu postoupit jiné firmě. Co potřebuje?',['nic, může sám','svolení autora','souhlas soudu'],1,'Třetí osobě jen se svolením autora (kromě převodu obchodního závodu).'],
+    ['Student napsal na objednávku firmy databázovou aplikaci. Jak se na dílo hledí?',['jako na volné dílo','jako na zaměstnanecké dílo, objednatel = zaměstnavatel','jako na dílo studenta bez omezení'],1,'§ 58 odst. 7: programy a databáze na objednávku.'],
+    ['Zaměstnavatel zanikl bez právního nástupce. Kdo vykonává majetková práva k zaměstnaneckému dílu?',['autor','stát','nikdo, dílo je volné'],0,'§ 58 odst. 2.']];
+  let cur=[];
+  function load(){const a=shuffle(POOL.slice()).slice(0,5).map(r=>({t:r[0],o:O,a:r[1],e:r[2]}));const b=shuffle(POOL2.slice()).slice(0,2).map(r=>({t:r[0],o:r[1],a:r[2],e:r[3]}));cur=shuffle(a.concat(b));$('#rqFb').textContent='';
+    $('#rqList').innerHTML=cur.map((r,i)=>`<div class="rq" data-i="${i}"><div>${r.t}</div><div class="opts">${r.o.map((t,k)=>`<button data-k="${k}">${t}</button>`).join('')}</div><div class="why"></div></div>`).join('');
+    $$('#rqList .rq').forEach(d=>d.querySelectorAll('button').forEach(b=>b.onclick=()=>{d.dataset.u=b.dataset.k;d.classList.remove('ok','no');d.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));}));}
+  window._rqInit=()=>{load();$('#rqNew').onclick=load;$('#rqEv').onclick=()=>{let ok=0,done=0;
+    $$('#rqList .rq').forEach(d=>{const r=cur[+d.dataset.i];d.classList.remove('ok','no');if(d.dataset.u===undefined)return;done++;const g=+d.dataset.u===r.a;if(g)ok++;d.classList.add(g?'ok':'no');d.querySelector('.why').innerHTML=(g?'Správně. ':'Správně: <b>'+r.o[r.a]+'</b>. ')+r.e;});
+    $('#rqFb').className='fb '+(ok===cur.length?'ok':'');$('#rqFb').textContent=`Správně ${ok} z ${cur.length}`+(done<cur.length?` (nevyplněno ${cur.length-done}).`:'.');};};
+})();
+(function(){
+  const L=[['Neexistující','Procesy a jejich řízení jsou zcela chaotické.',''],['Initial (počáteční)','Procesy probíhají ad hoc; organizace je schopna použít nové či nedokumentované procesy. Úspěch závisí na jednotlivcích.',''],
+    ['Repeatable (opakovatelné)','Procesy jsou dostatečně dokumentované a umožňují opakování stejných kroků.','Requirements Management, Software Project Planning, Software Quality Assurance'],
+    ['Defined (definované)','Procesy jsou definovány a potvrzeny jako standardní procesy organizace.','Integrated Software Management, Organization Process Definition, Training Program, Peer Review'],
+    ['Managed (řízené)','Procesy jsou vyhodnocovány na základě předem stanovených metrik.','Quantitative Process Management, Software Quality Management'],
+    ['Optimizing (optimalizující)','Řízení procesů zahrnuje i inovační cyklus; procesy se optimalizují a zlepšují.','Technology Change Management, Process Change Management']];
+  function show(i){$$('#cmm button').forEach((b,j)=>b.classList.toggle('sel',j===i));$('#cmmOut').innerHTML=`<b>Úroveň ${i}: ${L[i][0]}.</b> ${L[i][1]}`+(L[i][2]?`<br><span class="muted">Klíčové oblasti (příklad z CMM 1.1):</span> ${L[i][2]}.`:'');}
+  window._cmmInit=()=>{$('#cmm').innerHTML=L.map((l,i)=>`<button style="margin-left:${i*min(28)}px"><b>${i}</b>${l[0]}</button>`).join('');$$('#cmm button').forEach((b,i)=>b.onclick=()=>show(i));show(2);};
+  function min(x){return window.innerWidth<640?Math.round(x/3):x;}
+})();
+const ANS=[
+ {q:'Uvažujte autorské právo a právní prostředí ČR. Vysvětlete pojem zaměstnanecké dílo.',pts:4,src:'zkouška 2. 1. 2025, otázka 2',
+  model:'Autorské právo zahrnuje výlučná <b>osobnostní</b> a výlučná <b>majetková</b> práva; obě jsou nepřevoditelná a autor se jich nemůže vzdát. <b>Zaměstnanecké dílo</b> vytvoří autor ke splnění povinností z pracovněprávního nebo služebního vztahu. Pokud není sjednáno jinak, <b>zaměstnavatel vykonává majetková práva</b> autora svým jménem a na svůj účet: dílo užívá a poskytuje licence. Autor práva neztrácí, ze zákona přechází jen <b>výkon</b> majetkových práv. Třetí osobě smí zaměstnavatel výkon postoupit jen se svolením autora (kromě převodu závodu); zanikne-li bez nástupce, výkon získá autor. Programy a databáze jsou zaměstnaneckým dílem i na objednávku.',
+  rubric:[[1,'rozlišení osobnostních a majetkových práv'],[1,'definice zaměstnaneckého díla'],[1.5,'výkon majetkových práv přechází, práva zůstávají autorovi'],[0.5,'detail (3. osoba / objednávka / zánik)']],note:'Komentář zkoušejícího: „Autorské právo rozlišuje výlučná osobnostní a majetková práva a výkon těchto práv. Při zaměstnaneckém díle zůstávají práva autorům, ale výkon majetkových práv přechází na zaměstnavatele.“'},
+ {q:'Vysvětlete, co je svobodný software, freeware a open source software.',pts:4,src:'zkouška 19. 1. 2026, otázka 1',
+  model:'<b>Svobodný software</b> dává uživateli svobodu program <b>spouštět</b> za jakýmkoli účelem, <b>studovat</b> a <b>přizpůsobit</b>, <b>redistribuovat</b> a <b>vylepšovat a zveřejňovat</b> úpravy; předpokladem je přístup ke zdrojovému kódu. Konkrétní podmínky dává licence (copyleft jako GPL, BSD-style jako MIT). S cenou to nesouvisí a autor se autorských práv nevzdává. <b>Open source</b> je jiný, praktičtější přístup ke stejné myšlence s podobnými závěry, s důrazem na otevřený kód. <b>Freeware</b> je software zdarma, ale obvykle proprietární: bez zdrojového kódu a bez práva upravovat.',
+  rubric:[[1.5,'svobody: spouštět, studovat, upravit, šířit'],[1,'přístup ke zdrojům, nesouvisí s cenou, autor se práv nevzdává'],[0.5,'open source'],[1,'freeware: zdarma, ne svobodný']],note:'Komentář zkoušejícího: „S cenou to nesouvisí (‚je zdarma‘ apod.), autor se také nevzdává autorských práv.“'},
+ {q:'Popište standardy ISO 9001 a CMM a porovnejte je.',pts:4,src:'zkouška 9. 1. 2026, otázka 1',
+  model:'Obě normy definují požadavky na <b>procesy</b> tvorby produktu; výchozí předpoklad je, že <b>kvalitní procesy vedou ke kvalitnímu výsledku</b>. <b>ISO 9000</b> je soustava norem pro řízení a zajištění kvality, vznikla pro <b>hromadnou výrobu</b>, ale je obecně použitelná; organizace je certifikována nezávislou třetí stranou. Plus: základ fungující výroby, důvěra zákazníka; minus: zaměření na proces místo kvality, byrokracie, cena. <b>CMM</b> je přizpůsobené <b>tvorbě softwaru</b> a hodnotí <b>úroveň zralosti</b> procesů 0–5 (Initial, Repeatable, Defined, Managed, Optimizing).',
+  rubric:[[1,'společný předpoklad: kvalitní proces ⇒ kvalitní výrobek'],[1,'ISO 9000: hromadná výroba, obecné, certifikace'],[1,'CMM: software, úrovně zralosti'],[1,'porovnání']]},
+ {q:'Popište majetková práva autora.',pts:4,src:'zkouška 2021/22, 4. termín',
+  model:'Majetková práva [§ 12–27] jsou <b>výlučná</b>: autor má právo dílo <b>užít</b> (rozmnožovat, rozšiřovat, pronajímat, půjčovat, sdělovat veřejnosti) a <b>udělit jiné osobě licenci</b>; jiná osoba smí dílo užít jen s oprávněním nebo v případech daných zákonem. Autor se jich <b>nemůže vzdát</b>, jsou <b>nepřevoditelná</b>, ale jsou <b>předmětem dědictví</b> a trvají po dobu života autora a <b>70 let po smrti</b>; potom je dílo volné. U zaměstnaneckého díla je vykonává zaměstnavatel.',
+  rubric:[[1.5,'obsah: užít, licence'],[1,'nelze se vzdát, nepřevoditelná, dědí se'],[1,'70 let po smrti'],[0.5,'výlučnost / zaměstnanecké dílo']]},
+ {q:'Vysvětlete pojem výlučná práva v autorském právu.',pts:4,src:'zkouška 2021/22, 3. termín',
+  model:'Autorské právo [§ 10] zahrnuje <b>výlučná práva osobnostní</b> a <b>výlučná práva majetková</b>. Výlučné znamená, že o dané věci rozhoduje <b>pouze autor</b>; ostatní mohou dílo užít jen s jeho oprávněním (licencí) nebo v případech stanovených zákonem (citace, osobní potřeba mimo software). Osobnostní: zveřejnění, autorství, nedotknutelnost; nepřevoditelná, zanikají smrtí. Majetková: užití díla a udělení licence; dědí se, trvají 70 let po smrti.',
+  rubric:[[1,'dvě skupiny výlučných práv'],[1,'význam „výlučné“'],[1,'osobnostní + vlastnosti'],[1,'majetková + vlastnosti']]},
+ {q:'Popište softwarové licence: rozdíl mezi proprietární a svobodnou licencí, výhradní a nevýhradní licence.',pts:6,src:'zkouška 2019/20, 2. a 4. termín',
+  model:'Softwarová licence je smlouva mezi vykonavatelem majetkových práv a uživatelem, která určuje podmínky užívání. <b>Proprietární</b>: výrobce dodá spustitelný program, uživatel nesmí studovat ani měnit kód (OEM, na počítač, na uživatele, serverové licence). <b>Svobodná</b>: spouštět, studovat, upravit, šířit, se zdrojovým kódem; copyleft (GPL, odvozené dílo zůstane svobodné), BSD-style (jen formální podmínky), public domain. <b>Výhradní licence</b>: poskytovatel nesmí poskytnout tutéž licenci třetí osobě a sám se výkonu zdrží, není-li ujednáno jinak. <b>Nevýhradní</b>: poskytovatel může právo vykonávat sám i licencovat dalším.',
+  rubric:[[1,'co je licence'],[1.5,'proprietární'],[1.5,'svobodná + směry'],[2,'výhradní × nevýhradní']]}];
+(function(){
+  const PR=[['právo rozhodnout o zveřejnění díla','osobnostní'],['právo na nedotknutelnost díla','osobnostní'],['právo osobovat si autorství','osobnostní'],['právo dílo rozmnožovat','majetkové'],['právo udělit licenci','majetkové'],['právo dílo rozšiřovat','majetkové'],['právo dílo pronajímat','majetkové']];
+  const PO=['osobnostní','majetkové'];
+  function pr(){const p=pick(PR);return {task:'Jde o osobnostní, nebo majetkové právo?<br><b>'+p[0]+'</b>',opts:PO,a:PO.indexOf(p[1]),sol:`<b>${p[1]}</b> (${p[1]==='osobnostní'?'§ 11, zaniká smrtí':'§ 12 a násl., trvá 70 let po smrti, dědí se'}).`};}
+  const LI=[['GNU GPL','copyleft'],['GNU LGPL','copyleft'],['MIT License','BSD-style'],['Apache License','BSD-style'],['BSD License','BSD-style'],['Zdarma ke stažení, bez zdrojových kódů, úpravy zakázány.','freeware'],['Licence dodaná s notebookem, podporu dává prodejce HW (OEM).','proprietární'],['Licence per processor na serverový software.','proprietární'],['Úpravy smíš šířit jen pod stejnou licencí, se zdrojovým kódem.','copyleft'],['Upravený kód smíš uzavřít do komerčního produktu, jen zachováš upozornění o autorovi.','BSD-style']];
+  const LO=['proprietární','freeware','copyleft','BSD-style'];
+  function lic(){const p=pick(LI);return {task:'Kam patří licence?<br><b>'+p[0]+'</b>',opts:LO,a:LO.indexOf(p[1]),sol:`<b>${p[1]}</b>.`+(p[1]==='copyleft'?' Odvozená díla musí zůstat svobodná.':p[1]==='BSD-style'?' Jen formální podmínky, odvozené dílo smí být i proprietární.':p[1]==='freeware'?' Zdarma, ale ne svobodný.':' Uživatel nemá přístup ke zdrojovému kódu.')};}
+  const CM=[['Každý projekt se dělá jinak, výsledek závisí na hrdinství jednotlivců.',1],['Máme zdokumentované postupy a další podobný projekt dokážeme zopakovat stejně.',2],['Procesy jsou sepsané a schválené jako standard celé firmy, zaměstnanci jsou školeni.',3],['Procesy vyhodnocujeme podle předem stanovených metrik (chybovost, produktivita).',4],['Na základě měření procesy průběžně zlepšujeme a zavádíme inovace.',5],['Žádné řízení, úplný chaos.',0]];
+  function cmm(){const p=pick(CM);const o=['0 neexistující','1 Initial','2 Repeatable','3 Defined','4 Managed','5 Optimizing'];return {task:'Jaké úrovni CMM odpovídá organizace?<br><b>'+p[0]+'</b>',opts:o,a:p[1],sol:`<b>${o[p[1]]}</b>.`};}
+  const ZD=[['Zaměstnanec napíše v rámci pracovních povinností program. Kdo vykonává majetková práva?',['zaměstnavatel','zaměstnanec','objednatel'],0],['Kdo je autorem zaměstnaneckého díla?',['zaměstnanec (fyzická osoba)','zaměstnavatel','oba společně'],0],['Kdo má osobnostní práva k zaměstnaneckému dílu?',['autor (zaměstnanec)','zaměstnavatel','nikdo'],0],['Zaměstnavatel chce výkon práv postoupit jiné firmě (nejde o převod závodu). Smí?',['jen se svolením autora','ano, kdykoli','nikdy'],0],['Program vytvořený na objednávku: kdo je v roli zaměstnavatele?',['objednatel','autor','nikdo, dílo je volné'],0]];
+  function zd(){const p=pick(ZD);const o=shuffle(p[1].slice());return {task:p[0],opts:o,a:o.indexOf(p[1][p[2]]),sol:`<b>${p[1][p[2]]}</b> (§ 58).`};}
+  function vh(){const typ=pick(['výhradní','nevýhradní']);const q=pick(['Smí poskytovatel poskytnout stejnou licenci další firmě?','Smí poskytovatel sám dál dílo užívat (nic jiného si nesjednali)?']);const a=typ==='výhradní'?1:0;const o=['ano','ne'];
+    return {task:`Firma poskytla <b>${typ}</b> licenci. ${q}`,opts:o,a,sol:typ==='výhradní'?'<b>Ne.</b> U výhradní licence poskytovatel nesmí licencovat třetí osobu a sám se výkonu zdrží, není-li ujednán opak.':'<b>Ano.</b> Nevýhradní licence poskytovateli nebrání v dalším výkonu ani v licencování dalších.'};}
+  function dur(){const y=rnd(1930,1990);const e=y+70;return {task:`Autor programu zemřel v roce ${y}. Do konce kterého roku trvají majetková práva?`,label:'rok =',ph:'např. 2050',check:v=>/^\s*\d{4}\s*$/.test(v)&&parseInt(v)===e,ansText:String(e),sol:`Život + 70 let; doba se počítá od 1. ledna roku následujícího po smrti (§ 27), takže práva trvají do konce roku <b>${e}</b>. Pak je dílo volné, autorství je ale chráněno dál.`};}
+  initGen([{id:'pr',name:'osobnostní × majetkové',gen:pr},{id:'lic',name:'typ licence',gen:lic},{id:'cmm',name:'úroveň CMM',gen:cmm},{id:'zd',name:'zaměstnanecké dílo',gen:zd},{id:'vh',name:'výhradní × nevýhradní',gen:vh},{id:'dur',name:'trvání práv',gen:dur}],'pr');
+})();
+initQuiz([
+  {q:'Při zaměstnaneckém díle přechází na zaměstnavatele…',o:['autorství','výkon majetkových práv','osobnostní práva'],a:1,e:'Práva zůstávají autorovi.'},
+  {q:'Svobodný software znamená…',o:['software zdarma','svobodu spouštět, studovat, upravit a šířit, se zdrojovým kódem','software bez autorských práv'],a:1,e:'Free jako svoboda, ne jako zdarma.'},
+  {q:'Která licence vyžaduje, aby upravený program zůstal svobodný?',o:['MIT','GPL','BSD'],a:1,e:'Copyleft.'},
+  {q:'Majetková práva trvají…',o:['50 let od vydání','život autora + 70 let','navždy'],a:1,e:'§ 27.'},
+  {q:'Kopie programu pro osobní potřebu bez licence je…',o:['volné užití jako u hudby','zásah do autorského práva (kromě nezbytné záložní kopie)','vždy povolená'],a:1,e:'§ 30 odst. 3 a § 66.'},
+  {q:'CMM úroveň 4 se jmenuje…',o:['Defined','Managed','Optimizing'],a:1,e:'Procesy vyhodnocované podle metrik.'},
+  {q:'Výchozí předpoklad norem kvality:',o:['výstupní kontrola zaručí kvalitu','kvalitní proces ⇒ kvalitní výrobek','více funkcí = vyšší kvalita'],a:1,e:'Přednáška 9, sl. 40.'},
+  {q:'Patent v ČR platí…',o:['10 let','20 let','70 let po smrti'],a:1,e:'Užitný vzor max. 10 let.'}
+]);
+window._vizInit=()=>{window._rqInit();window._cmmInit();initAnswers('answers',ANS);};
+window.addEventListener('load',()=>{renderMath(document.body);initSteps();if(window._vizInit)window._vizInit();if(window._genInit)window._genInit();onScroll();});
+</script>
+<script src="../../postup.js" data-page="IUS/10"></script>
+</body>
+</html>

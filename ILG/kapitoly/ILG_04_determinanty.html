@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ILG 4 · Determinanty</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#0f1117;--card:#171a23;--card2:#1c202b;--line:#262b38;--text:#e6e8ee;--muted:#9aa3b2;
+  --def:#7aa2f7;--veta:#bb9af7;--postup:#9ece6a;--past:#f7768e;--tip:#e0af68;
+  --r:14px;--sh:0 6px 24px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+a{color:var(--def)}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line);background:#0c0e13}
+nav.side .brand{font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+nav.side .ch{font-weight:700;font-size:19px;line-height:1.3;margin-bottom:22px}
+nav.side a{display:block;color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:9px;font-size:15px;border-left:3px solid transparent;transition:all .18s}
+nav.side a:hover{color:var(--text);background:#151821}
+nav.side .pn a{display:inline;padding:0;border:0;font-size:13px;color:var(--def);text-decoration:none}nav.side .pn a:hover{background:none;text-decoration:underline}
+nav.side a.active{color:var(--text);background:#171b26;border-left-color:var(--def)}
+nav.side .progress{height:4px;background:var(--line);border-radius:4px;margin:18px 0 6px;overflow:hidden}
+nav.side .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--veta));transition:width .2s}
+main{padding:40px 28px 120px}
+.wrap{max-width:760px;margin:0 auto}
+.wide{max-width:980px;margin:0 auto}
+section{padding-top:28px;margin-bottom:28px;scroll-margin-top:12px}
+h1{font-size:38px;line-height:1.15;margin:.2em 0 .3em;letter-spacing:-.01em}
+h2{font-size:27px;margin:0 0 .6em;letter-spacing:-.005em}
+h2 .num{color:var(--muted);font-weight:500;margin-right:.35em}
+h3{font-size:20px;margin:1.4em 0 .5em}
+p{margin:.6em 0}
+.muted{color:var(--muted)}
+.badge{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:#1f2430;border:1px solid var(--line);color:var(--muted);margin:0 6px 6px 0;white-space:nowrap}
+.badge.star{color:var(--tip);border-color:#4a3d25}
+.badge.src{color:var(--postup);border-color:#2f4523}
+.hero{background:radial-gradient(1200px 300px at 10% -20%,rgba(122,162,247,.18),transparent),radial-gradient(800px 300px at 100% 0,rgba(187,154,247,.14),transparent),var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--sh)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;box-shadow:var(--sh);margin:16px 0}
+.box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--def);border-radius:var(--r);padding:14px 20px;margin:16px 0;box-shadow:var(--sh)}
+.box>.lbl{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.box.def{border-left-color:var(--def)}.box.def>.lbl{color:var(--def)}
+.box.veta{border-left-color:var(--veta)}.box.veta>.lbl{color:var(--veta)}
+.box.postup{border-left-color:var(--postup)}.box.postup>.lbl{color:var(--postup)}
+.box.past{border-left-color:var(--past)}.box.past>.lbl{color:var(--past)}
+.box.tip{border-left-color:var(--tip)}.box.tip>.lbl{color:var(--tip)}
+.box ol,.box ul{margin:.4em 0;padding-left:1.3em}
+.ex{font-size:.94em;color:var(--muted);margin-top:.4em}
+.ex b{color:var(--text)}
+.ok{color:var(--postup)}.bad{color:var(--past)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.must li{margin:.25em 0}
+.must .badge{margin:0 0 0 6px;font-size:12px;padding:1px 8px}
+/* buttons */
+button,.btn{font:inherit;font-size:15px;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#1f2430;color:var(--text);padding:7px 14px;transition:all .16s}
+button:hover{border-color:#3a4256;background:#252b39}
+button.primary{background:var(--def);color:#0f1117;border-color:var(--def);font-weight:600}
+button.primary:hover{filter:brightness(1.08)}
+button.ghost{background:transparent}
+button:disabled{opacity:.4;cursor:default}
+input[type=text],input[type=number]{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 10px;width:90px}
+input:focus{outline:none;border-color:var(--def)}
+input[type=range]{accent-color:var(--def);width:100%}
+/* steps */
+.steps{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--postup);border-radius:var(--r);padding:16px 20px;margin:18px 0;box-shadow:var(--sh)}
+.steps .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.steps .title{font-weight:700}
+.steps .task{margin:.5em 0 .8em;padding:10px 14px;background:#12151d;border-radius:10px;border:1px dashed var(--line)}
+.steps .step{display:none;padding:10px 0 10px 42px;position:relative;border-top:1px solid #1f2430;animation:fade .22s ease}
+.steps .step.on{display:block}
+.steps .step::before{content:attr(data-n);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:#1f2a1a;color:var(--postup);font-weight:700;font-size:14px;display:grid;place-items:center}
+.steps .step.final::before{content:"✓";background:var(--postup);color:#0f1117}
+.steps .ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* reveal */
+details.reveal{background:#12151d;border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 14px}
+details.reveal>summary{cursor:pointer;padding:9px 0;color:var(--muted);font-size:15px;list-style:none}
+details.reveal>summary::before{content:"▸ ";transition:.15s}
+details.reveal[open]>summary::before{content:"▾ "}
+details.reveal[open]>summary{color:var(--text)}
+details.reveal>div{padding:0 0 12px}
+.prob{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:14px 0;box-shadow:var(--sh)}
+.prob .q{margin-bottom:6px}
+.lvl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;margin-right:8px}
+.lvl.l1{background:#1d2b1a;color:var(--postup)}.lvl.l2{background:#2e2716;color:var(--tip)}.lvl.l3{background:#2d1820;color:var(--past)}
+/* viz */
+.viz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0;box-shadow:var(--sh)}
+.viz .vgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.viz svg{width:100%;height:auto;background:#0c0e13;border-radius:12px;border:1px solid var(--line);touch-action:none;user-select:none}
+.viz .katex svg{width:100%;height:inherit;background:none;border:0;border-radius:0;touch-action:auto}
+.viz .panel{font-size:15px}
+.readout{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:#12151d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+.readout .k{color:var(--muted)}
+.status{margin-top:10px;padding:8px 12px;border-radius:10px;font-weight:600;font-size:14.5px;background:#1f2430;transition:all .2s}
+.status.good{background:#1d2b1a;color:var(--postup)}
+.status.warn{background:#2e2716;color:var(--tip)}
+.toggles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.toggles label{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;background:#12151d;padding:4px 10px;border-radius:99px;border:1px solid var(--line);cursor:pointer}
+.handle{cursor:grab}
+.handle:active{cursor:grabbing}
+/* quiz */
+.quiz .qitem{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:12px 0}
+.quiz .opts{display:grid;gap:7px;margin-top:8px}
+.quiz .opt{text-align:left;background:#12151d}
+.quiz .opt.right{border-color:var(--postup);background:#1a2617}
+.quiz .opt.wrong{border-color:var(--past);background:#2a1820}
+.quiz .expl{display:none;margin-top:10px;font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.quiz .expl.on{display:block;animation:fade .2s}
+.score{position:sticky;bottom:14px;display:table;margin-left:auto;background:#1f2430;border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-weight:600}
+/* generator */
+.gen .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.gen .typebtn.sel{border-color:var(--def);color:var(--def)}
+.gen .task{font-size:18px;padding:14px 16px;background:#12151d;border-radius:12px;border:1px dashed var(--line);margin:10px 0}
+.gen .fb{margin-top:8px;font-weight:600}
+.streak{color:var(--tip);font-weight:700}
+/* summary */
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sumgrid .box{margin:0}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.katex{font-size:1.06em}
+.katex-display{margin:.7em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.mobilebar{display:none}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  main{min-width:0;overflow-x:clip}
+  .badge{white-space:normal}
+  table.t{display:block;overflow-x:auto;position:relative}
+  .prob,.box,.steps,.hero li,.card{overflow-x:auto}
+  nav.side{display:none}
+  .mobilebar{display:flex;position:sticky;top:0;z-index:5;background:#0c0e13ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 12px;gap:6px;overflow-x:auto}
+  .mobilebar a{white-space:nowrap;font-size:13px;color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+  .mobilebar a.active{color:var(--text);border-color:var(--def)}
+  main{padding:20px 14px 80px}
+  h1{font-size:30px}
+  .viz .vgrid,.grid2,.grid3,.sumgrid{grid-template-columns:1fr}
+  .hero{padding:22px}
+}
+@media print{
+  :root{--bg:#fff;--card:#fff;--card2:#fff;--line:#ccc;--text:#111;--muted:#444}
+  body{background:#fff;color:#111;font-size:12pt}
+  nav.side,.mobilebar,.steps .ctrl,.gen,.viz .toggles,button{display:none!important}
+  .layout{display:block}
+  .steps .step{display:block!important}
+  .quiz .expl{display:block}
+  .card,.box,.steps,.prob,.viz,.hero,.quiz .qitem{box-shadow:none;background:#fff}
+  section{break-inside:avoid-page}
+}
+
+/* matrices */
+.matwrap{display:inline-block;position:relative;padding:4px 10px;margin:6px 0}
+.matwrap::before,.matwrap::after{content:"";position:absolute;top:0;bottom:0;width:9px;border:2px solid #6b7489}
+.matwrap::before{left:0;border-right:none;border-radius:10px 0 0 10px}
+.matwrap::after{right:0;border-left:none;border-radius:0 10px 10px 0}
+table.mat{border-collapse:separate;border-spacing:0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:16px}
+table.mat td{padding:6px 11px;text-align:right;min-width:46px;transition:background .25s}
+table.mat th{color:var(--muted);font-weight:500;font-size:12px;padding:0 8px 0 0;text-align:right}
+table.mat td.rhs{border-left:2px solid #6b7489}
+table.mat td.piv{color:var(--tip);font-weight:700;background:rgba(224,175,104,.12);border-radius:8px}
+table.mat tr.chg td{animation:flash .7s ease}
+@keyframes flash{0%{background:rgba(158,206,106,.35)}100%{background:transparent}}
+.oplog{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;color:var(--muted);max-height:180px;overflow:auto;background:#12151d;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.oplog div{padding:2px 0}
+.oplog b{color:var(--postup);font-weight:600}
+.opsbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.opsbar select,.opsbar input{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:5px 8px}
+.opsbar input{width:64px}
+.opsbar .grp{display:flex;gap:6px;align-items:center;background:#12151d;border:1px solid var(--line);border-radius:10px;padding:5px 8px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.chain .lab{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;color:var(--postup);text-align:center;line-height:1.3}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.verdict div{background:#12151d;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center;font-size:14px;color:var(--muted);transition:all .2s}
+.verdict div b{display:block;font-size:22px;color:var(--text)}
+.verdict div.on{border-color:var(--postup);background:#1a2617;color:var(--text)}
+@media (max-width:900px){.verdict{grid-template-columns:1fr}}
+table.mat.in td{padding:3px}
+table.mat.in input{width:62px;text-align:center;padding:5px 4px;font-family:"JetBrains Mono",ui-monospace,monospace}
+.mm{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.mm .op{font-size:22px;color:var(--muted)}
+table.mat td.hl{background:rgba(122,162,247,.18)}
+table.mat td.hl2{background:rgba(187,154,247,.22)}
+table.mat td.hot{background:rgba(158,206,106,.28);color:var(--text);font-weight:700}
+table.mat.click td{cursor:pointer}
+.dims{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)}
+.dims select{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:3px 6px}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tabs button.sel{border-color:var(--def);color:var(--def)}
+.terms{display:grid;gap:6px;margin-top:8px}
+.terms .t{background:#12151d;border:1px solid var(--line);border-radius:10px;padding:6px 12px;cursor:pointer;font-size:15px;transition:all .15s}
+.terms .t:hover,.terms .t.on{border-color:var(--tip)}
+.terms .t.plus{border-left:4px solid var(--postup)}.terms .t.minus{border-left:4px solid var(--past)}
+table.mat td.c1{background:rgba(158,206,106,.25)}table.mat td.c2{background:rgba(247,118,142,.25)}
+table.mat td.cross{color:#4b5570;text-decoration:line-through}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side" id="side">
+  <div class="brand">ILG · Lineární algebra</div>
+  <div class="ch">4 · Determinanty</div>
+  <a href="#uvod">Co musíš umět</a>
+  <a href="#intuice">Intuice</a>
+  <a href="#teorie">Teorie</a>
+  <a href="#viz">Interaktivně</a>
+  <a href="#priklady">Řešené příklady</a>
+  <a href="#pasti">Časté chyby</a>
+  <a href="#procvic">Procvičování</a>
+  <a href="#generator">Generátor úloh</a>
+  <a href="#kviz">Kvíz</a>
+  <a href="#shrnuti">Tahák kapitoly</a>
+  <div class="progress"><i id="prog"></i></div>
+  <div class="muted pn" style="font-size:13px">Předchozí: <a href="ILG_03_matice_inverze.html">3 · Matice</a><br>Další: <a href="ILG_05_vektorove_prostory.html">5 · Vektorové prostory</a><br><a href="../ILG_trenazer_zkousky.html">Trenažér</a> · <a href="../ILG_tahak.html">Tahák</a> · <a href="../index.html">Přehled ILG</a></div>
+</nav>
+<main>
+<div class="mobilebar" id="mbar">
+  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
+</div>
+
+<section id="uvod" class="wrap">
+  <div class="hero">
+    <span class="badge">ILG · kapitola 4 z 10</span>
+    <span class="badge star">Priorita ★★★</span>
+    <span class="badge">≈ 3 h studia</span>
+    <h1>Determinanty</h1>
+    <p class="muted">Determinant je číslo, které ke čtvercové matici řekne, jestli je regulární, kolikrát zvětšuje plochu a jak řešit soustavu. Ve zkouškách se počítá přímo (test, písemka), s parametrem, nebo „chytře“ z vlastností bez počítání.</p>
+    <h3 style="margin-top:1em">Co musíš umět ke zkoušce</h3>
+    <ul class="must">
+      <li>Determinant 2×2 a 3×3 (Sarrus) bez chyby <span class="badge src">test v každé zkoušce</span></li>
+      <li>Laplaceův rozvoj a eliminace na trojúhelník pro 4×4 <span class="badge src">cvičení 3</span></li>
+      <li>Spočítat $|Y|$ ze známého $|X|$ přes řádkové a sloupcové úpravy <span class="badge src">písemka 2024 2. t. #1</span></li>
+      <li>Vlastnosti $|AB|$, $|A^T|$, $|A^{-1}|$, $|kA|$ a past „součin obdélníkových matic“ <span class="badge src">písemka 2024 3. t. #1, 2025/26 1. t. #2</span></li>
+      <li>Determinant s parametrem: pro která $a$ je $|A|=0$ nebo $|A|=-1$ <span class="badge src">písemka 2024 1. t. #2</span></li>
+      <li>Cramerovo pravidlo <span class="badge src">přednáška, cvičení 3</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="intuice" class="wrap">
+  <h2><span class="num">01</span>Intuice</h2>
+  <p>Vezmi sloupce matice $2\times2$ jako dva vektory. <b>Determinant je orientovaný obsah rovnoběžníku</b>, který tyto vektory napnou. Matice $A$ zobrazí jednotkový čtverec (obsah 1) na tenhle rovnoběžník, takže $|A|$ říká, kolikrát $A$ zvětší plochu. U $3\times3$ je to objem rovnoběžnostěnu.</p>
+  <svg viewBox="0 0 640 190" style="width:100%;background:#0c0e13;border:1px solid var(--line);border-radius:14px">
+    <g font-size="14">
+      <polygon points="40,160 100,160 100,100 40,100" fill="rgba(122,162,247,.18)" stroke="#7aa2f7"/><text x="44" y="180" fill="#9aa3b2">I: obsah 1</text>
+      <text x="125" y="135" fill="#9aa3b2" font-size="22">→</text>
+      <polygon points="170,160 290,130 320,70 200,100" fill="rgba(158,206,106,.18)" stroke="#9ece6a"/><text x="180" y="182" fill="#9ece6a">|A| = 5 → obsah 5</text>
+      <polygon points="390,160 510,130 570,115 450,145" fill="rgba(247,118,142,.18)" stroke="#f7768e"/><text x="400" y="182" fill="#f7768e">|A| ≈ 0 → splácnuté</text>
+      <text x="390" y="40" fill="#9aa3b2" font-size="13">vektory skoro rovnoběžné</text><text x="390" y="58" fill="#9aa3b2" font-size="13">⇒ matice skoro singulární</text>
+    </g>
+  </svg>
+  <p>Odtud všechno plyne: když jsou sloupce (řádky) <b>lineárně závislé</b>, rovnoběžník se splácne → $|A|=0$ → matice nemá inverzi a soustava nemá právě jedno řešení. Prohození dvou vektorů obrátí orientaci → změní znaménko. Natažení jednoho vektoru $k$-krát → obsah $k$-krát.</p>
+  <div class="box tip"><div class="lbl">Klíčová myšlenka kapitoly</div>
+    $|A|\ne0\iff A^{-1}$ existuje $\iff h(A)=n\iff$ soustava $Ax=b$ má právě jedno řešení $\iff$ řádky (sloupce) jsou nezávislé. Tuhle řadu ekvivalencí budeš potřebovat ve všech dalších kapitolách.
+  </div>
+</section>
+
+<section id="teorie" class="wrap">
+  <h2><span class="num">02</span>Teorie</h2>
+  <h3>Výpočet</h3>
+  <div class="box veta"><div class="lbl">Vzorec · řád 2 (křížové pravidlo)</div>
+    $$\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc$$
+    <div class="ex"><b>Příklad:</b> $\begin{vmatrix}1&2\\1&1\end{vmatrix}=1-2=-1$, takže v testu 2024 („je $|A|=1$?“) odpověď ne.</div>
+  </div>
+  <div class="box veta"><div class="lbl">Vzorec · řád 3 (Sarrusovo pravidlo)</div>
+    $$\begin{vmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}\end{vmatrix}=a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31}+a_{13}a_{21}a_{32}-a_{13}a_{22}a_{31}-a_{11}a_{23}a_{32}-a_{12}a_{21}a_{33}$$
+    Tři „hlavní“ diagonály s plus, tři „vedlejší“ s minus (pomůcka: opiš první dva sloupce vpravo). <b>Jen pro 3×3!</b> Pro 4×4 žádná obdoba neplatí.
+  </div>
+  <div class="box def"><div class="lbl">Definice · minor a algebraický doplněk (kofaktor)</div>
+    $M_{ij}$ = matice bez $i$-tého řádku a $j$-tého sloupce. Algebraický doplněk $A_{ij}=(-1)^{i+j}|M_{ij}|$. Znaménka jsou jako na šachovnici: $\begin{pmatrix}+&-&+\\-&+&-\\+&-&+\end{pmatrix}$.
+  </div>
+  <div class="box veta"><div class="lbl">Věta · Laplaceův rozvoj</div>
+    Podle $i$-tého řádku: $|A|=a_{i1}A_{i1}+a_{i2}A_{i2}+\dots+a_{in}A_{in}$ (podobně podle sloupce). Vybírej řádek nebo sloupec <b>s nejvíc nulami</b>.
+  </div>
+  <div class="box postup"><div class="lbl">Postup · determinant eliminací (pro 4×4 a víc)</div>
+    <ol>
+      <li>Upravuj na horní trojúhelníkový tvar a <b>zapisuj, co dělá s determinantem</b>:
+        <ul><li>prohození řádků → znaménko $-$,</li><li>vynásobení řádku číslem $c$ → determinant $\cdot c$ (musíš pak vydělit, nebo $c$ „vytknout“ před determinant),</li><li>přičtení násobku jiného řádku → beze změny.</li></ul></li>
+      <li>Determinant trojúhelníkové matice = <b>součin diagonály</b>.</li>
+      <li>Kombinuj s Laplacem: jakmile má sloupec jediný nenulový prvek, rozviň podle něj.</li>
+    </ol>
+  </div>
+  <h3>Vlastnosti</h3>
+  <div class="box veta"><div class="lbl">Věta · vlastnosti determinantu ($A,B$ řádu $n$)</div>
+    <ul>
+      <li>nulový řádek nebo dva stejné (úměrné) řádky → $|A|=0$</li>
+      <li>$|A^T|=|A|$ (vše pro řádky platí i pro sloupce)</li>
+      <li>$|AB|=|A|\cdot|B|$, $\ |A^{-1}|=\dfrac1{|A|}$, $\ |A^k|=|A|^k$</li>
+      <li>$|cA|=c^n|A|$ (každý z $n$ řádků se násobí $c$!)</li>
+      <li>trojúhelníková matice: $|A|=a_{11}a_{22}\cdots a_{nn}$, $\ |I|=1$</li>
+      <li>$|A+B|\ne|A|+|B|$ obecně</li>
+    </ul>
+  </div>
+  <div class="box past"><div class="lbl">Pozor · determinant existuje jen u čtvercové matice</div>
+    Je-li $A$ typu $2\times4$, pak $A^TB$ ($4\times4$) má hodnost nejvýš 2 &lt; 4, takže $|A^TB|=0$. Vzorec $|A^T|\cdot|B|$ tu <b>nelze</b> použít, protože $|A|$ ani $|B|$ neexistují.
+  </div>
+  <h3>Cramerovo pravidlo</h3>
+  <div class="box veta"><div class="lbl">Věta · Cramerovo pravidlo</div>
+    Je-li $A$ čtvercová a $|A|\ne0$, má $Ax=b$ právě jedno řešení $$x_i=\frac{|A_i|}{|A|},$$ kde $A_i$ vznikne z $A$ nahrazením $i$-tého sloupce pravou stranou $b$. Hodí se na malé soustavy a soustavy s parametrem (pro $|A|\ne0$).
+  </div>
+</section>
+
+<section id="viz" class="wide">
+  <div class="wrap"><h2><span class="num">03</span>Interaktivně</h2>
+  <p class="muted">A: determinant jako obsah. B: kalkulačka, která ukáže výpočet třemi způsoby (Sarrus, Laplace, eliminace). Čísla v matici můžeš měnit.</p></div>
+  <div class="viz" id="arv">
+    <h3 style="margin-top:0">A · Determinant = orientovaný obsah</h3>
+    <div class="vgrid">
+      <svg id="arSvg" viewBox="0 0 440 440"></svg>
+      <div class="panel">
+        <p style="margin-top:0">Táhni konce sloupců $a_1$ (modrý) a $a_2$ (fialový) matice $A=(a_1\,|\,a_2)$.</p>
+        <div class="readout" id="arRead"></div>
+        <div class="status" id="arSt"></div>
+        <div class="toggles"><button id="arSwap">prohoď sloupce</button><button id="arDbl">$a_1\cdot 2$</button><button id="arShear">$a_2 + a_1$</button><button id="arReset">reset</button></div>
+        <p class="muted" style="font-size:14px">Prohození → změna znaménka. Zdvojnásobení sloupce → dvojnásobný obsah. Přičtení jednoho sloupce k druhému je jen „zkosení“, obsah se nemění. Přesně tyhle tři vlastnosti využíváš u eliminace a u příkladu „$|Y|$ z $|X|$“.</p>
+      </div>
+    </div>
+  </div>
+  <div class="viz" id="dcv">
+    <h3 style="margin-top:0">B · Kalkulačka determinantu krok za krokem</h3>
+    <div class="opsbar"><span class="dims">řád <select id="dcN"><option>3</option><option>4</option></select></span><button id="dcRand">Náhodná matice</button><button id="dcEx">Příklad z přednášky (4×4)</button></div>
+    <div class="vgrid">
+      <div><div id="dcIn"></div>
+        <div class="tabs" id="dcTabs"><button data-m="sarrus" class="sel">Sarrus</button><button data-m="laplace">Laplace</button><button data-m="elim">Eliminace</button></div>
+        <div id="dcLap" class="opsbar" style="display:none"><span class="dims">rozvoj podle <select id="dcLt"><option value="r">řádku</option><option value="c">sloupce</option></select> <select id="dcLi"></select></span></div>
+        <div id="dcView"></div>
+      </div>
+      <div class="panel"><div id="dcOut"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="priklady" class="wrap">
+  <h2><span class="num">04</span>Řešené příklady</h2>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 1 · $|Y|$ ze známého $|X|$</div><span class="badge src">zkouška 2024 2. termín, př. 1</span></div>
+    <div class="task">Vypočítejte $|Y|$, víme-li, že $|X|=4$, kde $X=\begin{pmatrix}2&2&0\\1&-1&2\\a&2a&3b\end{pmatrix}$, $Y=\begin{pmatrix}3&1&a\\1&1&-2a\\4&2&3b\end{pmatrix}$, $a,b\in\mathbb R$.</div>
+    <div class="step" data-n="1">Poslední sloupec $Y$ obsahuje $a,\,2a,\,3b$ podobně jako poslední <b>řádek</b> $X$ → začneme transpozicí (determinant se nemění):
+      $$|X^T|=\begin{vmatrix}2&1&a\\2&-1&2a\\0&2&3b\end{vmatrix}=4.$$</div>
+    <div class="step" data-n="2">V $Y$ je $-2a$ místo $2a$ → vynásobíme 2. řádek číslem $-1$ (determinant $\cdot(-1)$):
+      $$\begin{vmatrix}2&1&a\\-2&1&-2a\\0&2&3b\end{vmatrix}=-4.$$</div>
+    <div class="step" data-n="3">Druhý a třetí sloupec už sedí s $Y$. První sloupec $Y$ je $[3,1,4]^T$. Hledáme ho jako $\alpha\,[2,-2,0]^T+\beta\,[1,1,2]^T$: z třetí složky $\beta=2$, z první $2\alpha+2=3\Rightarrow\alpha=\tfrac12$. Kontrola druhé: $-1+2=1$ ✓.</div>
+    <div class="step" data-n="4">Tedy: 1. sloupec $\cdot\tfrac12$ (determinant $\cdot\tfrac12$), pak k 1. sloupci přičteme $2\times$ 2. sloupec (beze změny):
+      $$|Y|=\tfrac12\cdot(-4)=-2.$$</div>
+    <div class="step final" data-n="5"><b>Výsledek:</b> $|Y|=-2$. <span class="muted">Kontrola přímým výpočtem: $|X|=-4(a+3b)$, $|Y|=2(a+3b)=-\tfrac12|X|$ ✓.</span></div>
+  </div>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 2 · past: $|A^TB|$ pro obdélníkové matice</div><span class="badge src">zkouška 2024 3. termín, př. 1</span></div>
+    <div class="task">$A=\begin{pmatrix}4&2&0&-1\\0&-2&2&0\end{pmatrix}$, $B=\begin{pmatrix}2&-1&-4&0\\1&2&-2&3\end{pmatrix}$. Určete $|A^TB|$.</div>
+    <div class="step" data-n="1">Rozměry: $A^T$ je $4\times2$, $B$ je $2\times4$ → $A^TB$ je $4\times4$, determinant existuje.</div>
+    <div class="step" data-n="2">$|A^TB|\ne|A^T|\cdot|B|$, protože $|A|$, $|B|$ neexistují (obdélníkové). Vzorec $|XY|=|X||Y|$ platí jen pro čtvercové.</div>
+    <div class="step" data-n="3">Každý řádek $A^TB$ je lineární kombinací dvou řádků $B$ (řádek $i$ = $a_{1i}\cdot b_1+a_{2i}\cdot b_2$). Čtyři řádky ve 2rozměrném prostoru jsou závislé → $h(A^TB)\le2&lt;4$.</div>
+    <div class="step final" data-n="4"><b>Výsledek:</b> $|A^TB|=0$ (bez počítání 4×4). <span class="muted">Kdo roznásobí a počítá, dojde ke stejnému výsledku, ale za 20 minut a s rizikem chyby.</span></div>
+  </div>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 3 · determinant 4×4 eliminací</div><span class="badge src">přednáška (Hlavičková)</span></div>
+    <div class="task">$$\begin{vmatrix}0&-2&1&4\\1&-1&0&3\\2&-2&3&7\\1&-1&4&2\end{vmatrix}$$</div>
+    <div class="step" data-n="1">$\mathrm{I}\leftrightarrow\mathrm{II}$ (pivot 1 nahoře), determinant mění znaménko:
+      $$=-\begin{vmatrix}1&-1&0&3\\0&-2&1&4\\2&-2&3&7\\1&-1&4&2\end{vmatrix}$$</div>
+    <div class="step" data-n="2">$\mathrm{III}-2\mathrm{I}$, $\mathrm{IV}-\mathrm{I}$ (beze změny):
+      $$=-\begin{vmatrix}1&-1&0&3\\0&-2&1&4\\0&0&3&1\\0&0&4&-1\end{vmatrix}$$</div>
+    <div class="step" data-n="3">Rozvoj podle 1. sloupce (jediný nenulový prvek $1$), pak podle 1. sloupce znovu ($-2$):
+      $$=-1\cdot(-2)\cdot\begin{vmatrix}3&1\\4&-1\end{vmatrix}=2\cdot(-3-4)$$</div>
+    <div class="step final" data-n="4"><b>Výsledek:</b> $-14$.</div>
+  </div>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 4 · parametr: $|A|=-1$ a pak inverze</div><span class="badge src">zkouška 2024 1. termín, př. 2</span></div>
+    <div class="task">$A=\begin{pmatrix}a&-1&1\\1&-2&a\\a&-1&2\end{pmatrix}$. Určete všechna $a\in\mathbb Z$ tak, aby $|A|=-1$.</div>
+    <div class="step" data-n="1">Sarrus: plusové diagonály $a\cdot(-2)\cdot2+(-1)\cdot a\cdot a+1\cdot1\cdot(-1)=-4a-a^2-1$.</div>
+    <div class="step" data-n="2">Minusové: $1\cdot(-2)\cdot a+a\cdot a\cdot(-1)+(-1)\cdot1\cdot2=-2a-a^2-2$.</div>
+    <div class="step" data-n="3">$|A|=(-4a-a^2-1)-(-2a-a^2-2)=-2a+1$.</div>
+    <div class="step final" data-n="4">$1-2a=-1\Rightarrow a=1\in\mathbb Z$ ✓. (Inverzi pak spočítáš jako v kapitole 3: $A^{-1}=\begin{pmatrix}3&-1&-1\\1&-1&0\\-1&0&1\end{pmatrix}$.)</div>
+  </div>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 5 · Cramerovo pravidlo</div><span class="badge src">typ z přednášky</span></div>
+    <div class="task">Řešte $x+2y=5,\ 3x+4y=6$ Cramerovým pravidlem.</div>
+    <div class="step" data-n="1">$|A|=\begin{vmatrix}1&2\\3&4\end{vmatrix}=4-6=-2\ne0$ → pravidlo lze použít.</div>
+    <div class="step" data-n="2">$|A_1|=\begin{vmatrix}5&2\\6&4\end{vmatrix}=20-12=8$, $\ |A_2|=\begin{vmatrix}1&5\\3&6\end{vmatrix}=6-15=-9$.</div>
+    <div class="step final" data-n="3">$x=\dfrac{8}{-2}=-4$, $\ y=\dfrac{-9}{-2}=\dfrac92$. Zkouška: $-4+9=5$ ✓, $-12+18=6$ ✓.</div>
+  </div>
+</section>
+
+<section id="pasti" class="wrap">
+  <h2><span class="num">05</span>Časté chyby a pasti</h2>
+  <div class="box past"><div class="lbl">Past · $|cA|=c\,|A|$</div>Špatně. $|cA|=c^n|A|$. Pro $2\times2$: $|2A|=4|A|$ (cvičení 3: $|A|=11$, $|2A|=44$), $|-A|=|A|$.</div>
+  <div class="box past"><div class="lbl">Past · Sarrus pro 4×4</div>Neexistuje. Pro 4×4 použij Laplace nebo eliminaci.</div>
+  <div class="box past"><div class="lbl">Past · znaménka v Laplaceovi</div>Algebraický doplněk má $(-1)^{i+j}$. Rozvoj podle 2. sloupce začíná minusem.</div>
+  <div class="box past"><div class="lbl">Past · eliminace s násobením řádku</div>Úprava $\mathrm{II}\leftarrow 2\,\mathrm{II}-3\,\mathrm{I}$ násobí determinant dvěma. Buď ji kompenzuj ($\tfrac12$ před determinant), nebo používej jen $\mathrm{II}-\tfrac32\mathrm{I}$.</div>
+  <div class="box past"><div class="lbl">Past · determinant obdélníkové matice</div>„Určete $|B|$“ pro $B$ typu $3\times2$ (test 2025/26) → $|B|$ <b>neexistuje</b>. Napiš to se zdůvodněním.</div>
+  <div class="box tip"><div class="lbl">Tip ke zkoušce · kontrola</div>Spočítej 3×3 dvakrát různými způsoby (Sarrus + rozvoj podle řádku s nulou). Chyba v determinantu rozbije i vlastní čísla (kap. 9) a inverzi.</div>
+</section>
+
+<section id="procvic" class="wrap">
+  <h2><span class="num">06</span>Procvičování</h2>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>$A=\begin{pmatrix}2&3\\-1&4\end{pmatrix}$. Určete $|A|$, $|-A|$, $|2A|$. <span class="badge src">cvičení 3, př. 1</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$11$, $11$, $44$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>$\begin{vmatrix}1&2&2\\3&2&1\\1&1&3\end{vmatrix}$ <span class="badge src">cvičení 3, př. 2</span></div>
+    <details class="reveal"><summary>Postup</summary><div>$6+2+6-(4+1+18)=14-23$.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$-9$</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>$A=\begin{pmatrix}1&2\\1&0\end{pmatrix}$, $B=\begin{pmatrix}1&2\\2&4\end{pmatrix}$. Určete $|AB|$. <span class="badge src">test 2024 3. t.</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$|A||B|=(-2)\cdot0=0$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>$B=\begin{pmatrix}3&2\\1&0\\2&1\end{pmatrix}$. Určete $|B|$. <span class="badge src">test 2025/26 2. t.</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>Neexistuje, $B$ není čtvercová.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>$|X|=-8$, $X=\begin{pmatrix}2&2&0\\1&-1&-2\\2a&a&3b\end{pmatrix}$, $Y=\begin{pmatrix}-a&-2&3\\2a&0&1\\-3b&-2&4\end{pmatrix}$. Určete $|Y|$. <span class="badge src">zkouška 2024 2. t., var. B</span></div>
+    <details class="reveal"><summary>Nápověda</summary><div>Začni transpozicí $X$; pak hledej prohození, násobení a přičítání sloupců.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$|Y|=-\tfrac12|X|=4$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>$|X|=-1$, $X=\begin{pmatrix}1&0&2\\1&2&3\\a&2b&a\end{pmatrix}$, $Y=\begin{pmatrix}1&4&2\\1&3&1\\a&a&b\end{pmatrix}$. Určete $|Y|$. <span class="badge src">cvičení 3, př. 7</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$|Y|=\tfrac12|X|=-\tfrac12$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Určete $c$, aby $\begin{vmatrix}c&2&1\\2&c&1\\1&2&1\end{vmatrix}=0$, a $a$, aby $\begin{vmatrix}a&2&2\\3&2&a\\1&1&3\end{vmatrix}=-4$. <span class="badge src">cvičení 3, př. 5 a 6</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$(c-1)(c-2)=0\Rightarrow c\in\{1,2\}$; $\ a\in\{2,6\}$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>$A=\begin{pmatrix}2&2&1\\2&3&1\\2&2&0\end{pmatrix}$. Určete $|AA^{-1}|$, $|A^TA|$, $|A^{-1}A^T|$. <span class="badge src">cvičení 4, př. 4</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$|A|=-2$: $|AA^{-1}|=1$, $|A^TA|=4$, $|A^{-1}A^T|=1$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>$\begin{vmatrix}2&1&0&0\\1&2&1&0\\0&1&2&1\\0&0&1&2\end{vmatrix}$ a $\begin{vmatrix}1&-2&1&0\\-1&2&-4&2\\1&-4&1&1\\-2&2&1&0\end{vmatrix}$ <span class="badge src">cvičení 3, př. 9</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$5$ a $-6$. (Ověř v kalkulačce B, režim Eliminace.)</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Pomocí determinantu určete obsah rovnoběžníku $ABCD$, $A=[0,2]$, $B=[-1,0]$, $C=[2,1]$. <span class="badge src">cvičení 3, př. 11</span></div>
+    <details class="reveal"><summary>Nápověda</summary><div>$D$ nepotřebuješ: stačí $\vec{BA}$ a $\vec{BC}$ (vrchol $B$ sousedí s $A$ i $C$).</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$\vec{BA}=[1,2]$, $\vec{BC}=[3,1]$, $|1\cdot1-2\cdot3|=5$.</div></details></div>
+</section>
+
+<section id="generator" class="wrap">
+  <h2><span class="num">07</span>Generátor úloh</h2>
+  <p class="muted">Odpověď zadej jako číslo nebo zlomek. Kontroluje se přesně.</p>
+  <div class="card gen" id="gen">
+    <div class="row" id="gtypes"></div>
+    <div class="task" id="gtask"></div>
+    <div class="row" id="ginput"></div>
+    <div class="row"><button class="primary" id="gcheck">Zkontrolovat</button><button id="gshow">Ukázat postup</button><button id="gnext">Nová úloha →</button><span class="muted" style="margin-left:auto">série: <span class="streak" id="gstreak">0</span></span></div>
+    <div class="fb" id="gfb"></div>
+    <div id="gsol"></div>
+  </div>
+</section>
+
+<section id="kviz" class="wrap">
+  <h2><span class="num">08</span>Rychlý kvíz</h2>
+  <div class="quiz" id="quiz"></div>
+  <div class="score" id="qscore">Skóre: 0 / 0</div>
+</section>
+
+<section id="shrnuti" class="wrap">
+  <h2><span class="num">09</span>Tahák kapitoly</h2>
+  <div class="sumgrid">
+    <div class="box veta"><div class="lbl">Výpočet</div>2×2: $ad-bc$<br>3×3: Sarrus (3 plus, 3 minus)<br>n×n: Laplace (šachovnice $\pm$) nebo eliminace<br>trojúhelník: součin diagonály</div>
+    <div class="box postup"><div class="lbl">Úpravy a determinant</div>prohození řádků/sloupců: $\cdot(-1)$<br>řádek $\cdot c$: $\cdot c$<br>přičtení násobku: beze změny<br>transpozice: beze změny</div>
+    <div class="box veta"><div class="lbl">Pravidla</div>$|AB|=|A||B|$<br>$|A^{-1}|=1/|A|$, $|A^T|=|A|$<br>$|cA|=c^n|A|$</div>
+    <div class="box def"><div class="lbl">Ekvivalence</div>$|A|\ne0\iff A^{-1}$ existuje $\iff h(A)=n$<br>$\iff$ $Ax=b$ má právě 1 řešení<br>$\iff$ řádky nezávislé</div>
+    <div class="box veta"><div class="lbl">Cramer</div>$x_i=|A_i|/|A|$, $A_i$: $i$-tý sloupec ← $b$<br>jen pro $|A|\ne0$</div>
+    <div class="box past"><div class="lbl">Pasti</div>obdélníková → žádný determinant<br>$A_{2\times4}^TB_{2\times4}$: $|\cdot|=0$<br>Sarrus jen 3×3</div>
+  </div>
+  <p class="muted" style="margin-top:22px">Další krok: kapitola 5 · Vektorové prostory (★★★).</p>
+</section>
+</main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0), norm=a=>Math.sqrt(dot(a,a));
+const fmt=x=>{const r=Math.round(x*100)/100;return (Object.is(r,-0)?0:r).toString().replace('.',',');};
+function renderMath(node){ if(window.renderMathInElement) renderMathInElement(node||document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false}); }
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function rndNZ(a,b){let x;do{x=rnd(a,b)}while(x===0);return x;}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;}
+/* scrollspy + progress (sections = nav links) */
+const secIds=$$('nav.side a[href^="#"]').map(a=>a.getAttribute('href').slice(1));
+function onScroll(){
+  let cur=secIds[0];
+  for(const id of secIds){const s=document.getElementById(id);if(s&&s.getBoundingClientRect().top<140)cur=id;}
+  $$('nav.side a, #mbar a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+  const h=document.documentElement;$('#prog').style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight||1))+'%';
+}
+document.addEventListener('scroll',onScroll,{passive:true});
+/* steps */
+function initSteps(root){(root||document).querySelectorAll('.steps').forEach(box=>{
+  if(box.dataset.init)return;box.dataset.init=1;
+  const steps=[...box.querySelectorAll('.step')];let i=0;
+  const ctrl=document.createElement('div');ctrl.className='ctrl';
+  const next=document.createElement('button');next.className='primary';next.textContent='Další krok';
+  const all=document.createElement('button');all.textContent='Ukázat vše';
+  const reset=document.createElement('button');reset.className='ghost';reset.textContent='Od začátku';
+  const cnt=document.createElement('span');cnt.className='muted';cnt.style.cssText='font-size:14px;align-self:center;margin-left:auto';
+  ctrl.append(next,all,reset,cnt);box.appendChild(ctrl);
+  const upd=()=>{steps.forEach((s,k)=>s.classList.toggle('on',k<i));next.disabled=i>=steps.length;cnt.textContent=i+' / '+steps.length;};
+  next.onclick=()=>{i=Math.min(i+1,steps.length);upd();};
+  all.onclick=()=>{i=steps.length;upd();};
+  reset.onclick=()=>{i=0;upd();};
+  upd();
+});}
+initSteps();
+window.addEventListener('beforeprint',()=>$$('details').forEach(d=>d.open=true));
+/* quiz */
+function initQuiz(Q){
+  const box=$('#quiz');let score=0,done=0;
+  Q.forEach((it,qi)=>{const d=document.createElement('div');d.className='qitem';
+    d.innerHTML=`<div><b>${qi+1}.</b> ${it.q}</div><div class="opts">${it.o.map((o,k)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+k)}) ${o}</button>`).join('')}</div><div class="expl">${it.e}</div>`;
+    box.appendChild(d);
+    d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;done++;
+      const k=+b.dataset.k;if(k===it.a){b.classList.add('right');score++;}else{b.classList.add('wrong');d.querySelector(`.opt[data-k="${it.a}"]`).classList.add('right');}
+      d.querySelector('.expl').classList.add('on');$('#qscore').textContent=`Skóre: ${score} / ${done}`+(done===Q.length?(score>=Q.length-2?'  · výborně 🎉':'  · zopakuj si pasti'):'');});
+  });
+}
+/* fractions */
+function F(n,d=1){if(d<0){n=-n;d=-d;}const g=gcd(n,d)||1;return {n:n/g+0,d:d/g};}
+const Fz=a=>a.n===0, Fadd=(a,b)=>F(a.n*b.d+b.n*a.d,a.d*b.d), Fsub=(a,b)=>F(a.n*b.d-b.n*a.d,a.d*b.d), Fmul=(a,b)=>F(a.n*b.n,a.d*b.d), Fdiv=(a,b)=>F(a.n*b.d,a.d*b.n), Fneg=a=>F(-a.n,a.d), Feq=(a,b)=>a.n===b.n&&a.d===b.d;
+const Fstr=a=>a.d===1?String(a.n):a.n+'/'+a.d;
+const Ftex=a=>a.d===1?String(a.n):(a.n<0?'-':'')+'\\tfrac{'+Math.abs(a.n)+'}{'+a.d+'}';
+function parseF(s){s=String(s).trim().replace(',','.').replace(/\s/g,'').replace('−','-');if(!s)return null;
+  let m=s.match(/^(-?\d+)\/(-?\d+)$/);if(m){if(+m[2]===0)return null;return F(+m[1],+m[2]);}
+  m=s.match(/^-?\d+(\.\d+)?$/);if(m){const p=(s.split('.')[1]||'').length;return F(Math.round(parseFloat(s)*10**p),10**p);}return null;}
+const ROM=['I','II','III','IV','V','VI'];
+
+/* ---- linalg helpers (fractions) ---- */
+const toF=M=>M.map(r=>r.map(x=>typeof x==='object'?x:F(x)));
+const cloneM=M=>M.map(r=>r.map(x=>({n:x.n,d:x.d})));
+const isIntRow=r=>r.every(x=>x.d===1);
+const rowZero=(r,upTo)=>r.slice(0,upTo??r.length).every(Fz);
+function pivotCols(M){return M.map(r=>{const k=r.findIndex(x=>!Fz(x));return k;});}
+function isEchelon(M){let last=-1,seenZero=false;for(const r of M){const k=r.findIndex(x=>!Fz(x));if(k<0){seenZero=true;continue;}if(seenZero||k<=last)return false;last=k;}return true;}
+function rankOf(M,cols){return M.filter(r=>!rowZero(r,cols)).length;}
+/* label "R − k·P" with tidy signs */
+function combLbl(r,k,p){const neg=k.n<0,a=F(Math.abs(k.n),k.d);const co=(a.n===1&&a.d===1)?'':Fstr(a)+'·';return ROM[r]+(neg?' + ':' − ')+co+ROM[p];}
+const divLbl=(r,pv)=>ROM[r]+' : '+(pv.d===1&&pv.n>0?Fstr(pv):'('+Fstr(pv)+')');
+/* one Gauss step, integer friendly. returns {M,label,note} or null when echelon */
+function gaussStep(M){
+  const m=M.length,N=M[0].length;let pr=0;
+  for(let col=0;col<N&&pr<m;col++){
+    // rows from pr with nonzero in col
+    let nz=[];for(let r=pr;r<m;r++)if(!Fz(M[r][col]))nz.push(r);
+    if(!nz.length)continue;
+    // scale rows with common factor (integer rows)
+    for(const r of nz){const row=M[r];if(isIntRow(row)){const g=row.reduce((g,x)=>gcd(g,x.n),0);if(g>1){const M2=cloneM(M);M2[r]=row.map(x=>F(x.n/g));return {M:M2,label:ROM[r]+' : '+g,note:`Řádek ${ROM[r]} vydělíme ${g}, ať se počítá s menšími čísly.`,row:r,kind:'scale',k:g};}}}
+    // choose pivot row
+    let best=nz[0];
+    if(!Fz(M[pr][col]))best=pr;
+    if(Math.abs(M[best][col].n)!==1||M[best][col].d!==1){const one=nz.find(r=>M[r][col].d===1&&Math.abs(M[r][col].n)===1);if(one!==undefined)best=one;}
+    if(best!==pr){const M2=cloneM(M);[M2[pr],M2[best]]=[M2[best],M2[pr]];return {M:M2,label:ROM[pr]+' ↔ '+ROM[best],note:Fz(M[pr][col])?`V řádku ${ROM[pr]} chybí pivot ve sloupci ${col+1}, prohodíme s řádkem ${ROM[best]}.`:`Prohodíme řádky, aby byl pivot $\\pm1$ (pohodlnější počítání).`,row:pr,row2:best,kind:'swap'};}
+    const p=M[pr][col];
+    const below=nz.filter(r=>r>pr);
+    if(below.length){
+      const r=below[0],a=M[r][col];const M2=cloneM(M);
+      if(isIntRow(M[pr])&&isIntRow(M[r])){
+        const g=gcd(p.n,a.n),kp=p.n/g,ka=a.n/g;let s=kp<0?-1:1;const cr=kp*s,cp=ka*s; // new = cr*R_r - cp*R_pr
+        M2[r]=M[r].map((x,j)=>F(cr*x.n-cp*M[pr][j].n));
+        const lbl=(cr===1?'':cr+'·')+ROM[r]+(cp>0?' − ':' + ')+(Math.abs(cp)===1?'':Math.abs(cp)+'·')+ROM[pr];
+        return {M:M2,label:lbl,note:`Vynulujeme prvek pod pivotem $${p.n}$ ve sloupci ${col+1}.`,row:r,kind:'comb',k:cr};
+      }else{
+        const k=Fdiv(a,p);M2[r]=M[r].map((x,j)=>Fsub(x,Fmul(k,M[pr][j])));
+        return {M:M2,label:combLbl(r,k,pr),note:`Vynulujeme prvek pod pivotem ve sloupci ${col+1}.`,row:r,kind:'comb',k:1};
+      }
+    }
+    pr++;
+  }
+  return null;
+}
+function gaussAll(M){const out=[];let cur=toF(M),s,guard=0;while((s=gaussStep(cur))&&guard++<40){out.push(s);cur=s.M;}return {steps:out,M:cur};}
+/* solution set from echelon (augmented) */
+const VARN=n=>n<=3?['x','y','z'].slice(0,n):Array.from({length:n},(_,i)=>'x_'+(i+1));
+const PAR=['t','s','r','u','v'];
+function linTex(c0,terms){let s='';const z=!Fz(c0);if(z)s=Ftex(c0);
+  for(const [c,p] of terms){if(Fz(c))continue;const neg=c.n<0,ab=F(Math.abs(c.n),c.d);const co=(ab.n===1&&ab.d===1)?'':Ftex(ab);
+    s+=(s?(neg?' - ':' + '):(neg?'-':''))+co+p;}
+  return s||'0';}
+function solveAug(M){ // M echelon or not; returns {type:'none'|'one'|'inf', tex, hA, hAb, free}
+  const m=M.length,N=M[0].length,n=N-1;let R=cloneM(toF(M));
+  // RREF
+  let pr=0;const piv=[];
+  for(let col=0;col<n&&pr<m;col++){let r=pr;while(r<m&&Fz(R[r][col]))r++;if(r===m)continue;[R[pr],R[r]]=[R[r],R[pr]];
+    const p=R[pr][col];R[pr]=R[pr].map(x=>Fdiv(x,p));
+    for(let i=0;i<m;i++)if(i!==pr&&!Fz(R[i][col])){const k=R[i][col];R[i]=R[i].map((x,j)=>Fsub(x,Fmul(k,R[pr][j])));}
+    piv.push(col);pr++;}
+  const hA=pr;const hAb=hA+(R.slice(pr).some(r=>!Fz(r[n]))?1:0);
+  if(hAb>hA)return {type:'none',tex:'\\emptyset',hA,hAb,n};
+  const free=[];for(let j=0;j<n;j++)if(!piv.includes(j))free.push(j);
+  const pname={};free.forEach((j,k)=>pname[j]=PAR[k]);
+  const vals=[];
+  for(let j=0;j<n;j++){if(free.includes(j)){vals.push(pname[j]);continue;}
+    const row=R[piv.indexOf(j)];vals.push(linTex(row[n],free.map(f=>[Fneg(row[f]),pname[f]])));}
+  const vec='\\left['+vals.join(',\\ ')+'\\right]';
+  if(!free.length)return {type:'one',tex:vec,hA,hAb,n,vals};
+  return {type:'inf',tex:'\\left\\{'+vec+';\\ '+free.map(f=>pname[f]).join(',')+'\\in\\mathbb R\\right\\}',hA,hAb,n,free:free.length};
+}
+function augTex(M,aug=true){const N=M[0].length;const spec=aug?'c'.repeat(N-1)+'|c':'c'.repeat(N);
+  return '\\left(\\begin{array}{'+spec+'}'+M.map(r=>r.map(Ftex).join('&')).join('\\\\')+'\\end{array}\\right)';}
+function sysTex(M){const n=M[0].length-1,v=VARN(n);
+  return '\\begin{aligned}'+M.map(r=>{let s='';r.slice(0,n).forEach((c,j)=>{if(Fz(c))return;const neg=c.n<0,ab=F(Math.abs(c.n),c.d);const co=(ab.n===1&&ab.d===1)?'':Ftex(ab);s+=(s?(neg?' - ':' + '):(neg?'-':''))+co+v[j];});return (s||'0')+'&='+Ftex(r[n]);}).join('\\\\')+'\\end{aligned}';}
+function matHTML(M,{aug=true,changed=-1,changed2=-1}={}){
+  const N=M[0].length;const pc=pivotCols(M);
+  return '<table class="mat">'+M.map((r,i)=>'<tr class="'+(i===changed||i===changed2?'chg':'')+'"><th>'+ROM[i]+'</th>'+r.map((x,j)=>`<td class="${pc[i]===j?'piv':''}${aug&&j===N-1?' rhs':''}">${Fstr(x)}</td>`).join('')+'</tr>').join('')+'</table>';
+}
+/* ---- matrix ops ---- */
+const ident=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>F(i===j?1:0)));
+function mmul(A,B){A=toF(A);B=toF(B);return A.map(r=>B[0].map((_,j)=>r.reduce((s,x,k)=>Fadd(s,Fmul(x,B[k][j])),F(0))));}
+const transpose=A=>A[0].map((_,j)=>A.map(r=>r[j]));
+function matTex(M){return '\\begin{pmatrix}'+toF(M).map(r=>r.map(Ftex).join('&')).join('\\\\')+'\\end{pmatrix}';}
+/* Gauss-Jordan step on (A|I); n = size of A */
+function gjStep(M,n){
+  const s=gaussStep(M);if(s)return s;
+  const m=M.length;
+  // singular?
+  for(let r=0;r<m;r++){if(rowZero(M[r],n))return {singular:true};}
+  // eliminate above pivots, from bottom row up
+  for(let p=m-1;p>=0;p--){const col=M[p].findIndex(x=>!Fz(x));
+    for(let r=p-1;r>=0;r--){if(Fz(M[r][col]))continue;const a=M[r][col],pv=M[p][col];const M2=cloneM(M);
+      if(isIntRow(M[r])&&isIntRow(M[p])){const g=gcd(pv.n,a.n);let cr=pv.n/g,cp=a.n/g;if(cr<0){cr=-cr;cp=-cp;}
+        M2[r]=M[r].map((x,j)=>F(cr*x.n-cp*M[p][j].n));
+        return {M:M2,label:(cr===1?'':cr+'·')+ROM[r]+(cp>0?' − ':' + ')+(Math.abs(cp)===1?'':Math.abs(cp)+'·')+ROM[p],note:`Zpětná fáze: nulujeme prvek <b>nad</b> pivotem v řádku ${ROM[p]}.`,row:r};}
+      const k=Fdiv(a,pv);M2[r]=M[r].map((x,j)=>Fsub(x,Fmul(k,M[p][j])));return {M:M2,label:combLbl(r,k,p),note:'Zpětná fáze: nulujeme nad pivotem.',row:r};}}
+  // normalize pivots to 1
+  for(let r=0;r<m;r++){const col=M[r].findIndex(x=>!Fz(x));const pv=M[r][col];if(!(pv.n===1&&pv.d===1)){const M2=cloneM(M);M2[r]=M[r].map(x=>Fdiv(x,pv));
+    return {M:M2,label:divLbl(r,pv),note:`Vydělíme řádek ${ROM[r]} pivotem ${Fstr(pv)}, aby vlevo vznikla jednotková matice.`,row:r};}}
+  return null;
+}
+function gjAll(A){const n=A.length;let M=toF(A).map((r,i)=>[...r,...ident(n)[i]]);const steps=[];let s,g=0;while((s=gjStep(M,n))&&!s.singular&&g++<60){steps.push(s);M=s.M;}
+  return {steps,M,singular:!!(s&&s.singular),inv:(s&&s.singular)?null:M.map(r=>r.slice(n))};}
+function gjTex(M,n){const N=M[0].length;return '\\left(\\begin{array}{'+'c'.repeat(n)+'|'+'c'.repeat(N-n)+'}'+M.map(r=>r.map(Ftex).join('&')).join('\\\\')+'\\end{array}\\right)';}
+function matInputs(id,r,c){return `<div class="matwrap"><table class="mat in" id="${id}">`+Array.from({length:r},(_,i)=>'<tr>'+Array.from({length:c},(_,j)=>`<td><input type="text" data-i="${i}" data-j="${j}"></td>`).join('')+'</tr>').join('')+'</table></div>';}
+function readMat(id){const t=document.getElementById(id);const rows=[...t.querySelectorAll('tr')];return rows.map(tr=>[...tr.querySelectorAll('input')].map(i=>parseF(i.value)));}
+/* determinant via fraction elimination */
+function detF(M){let R=cloneM(toF(M));const n=R.length;let d=F(1);
+  for(let c=0;c<n;c++){let p=c;while(p<n&&Fz(R[p][c]))p++;if(p===n)return F(0);if(p!==c){[R[p],R[c]]=[R[c],R[p]];d=Fneg(d);}
+    d=Fmul(d,R[c][c]);for(let r=c+1;r<n;r++){const k=Fdiv(R[r][c],R[c][c]);R[r]=R[r].map((x,j)=>Fsub(x,Fmul(k,R[c][j])));}}return d;}
+/* RREF with fractions; returns {R,piv} */
+function rrefF(M){let R=cloneM(toF(M));const m=R.length,n=R[0].length;let pr=0;const piv=[];
+  for(let c=0;c<n&&pr<m;c++){let r=pr;while(r<m&&Fz(R[r][c]))r++;if(r===m)continue;[R[pr],R[r]]=[R[r],R[pr]];const p=R[pr][c];R[pr]=R[pr].map(x=>Fdiv(x,p));
+    for(let i=0;i<m;i++)if(i!==pr&&!Fz(R[i][c])){const k=R[i][c];R[i]=R[i].map((x,j)=>Fsub(x,Fmul(k,R[pr][j])));}piv.push(c);pr++;}
+  return {R,piv};}
+/* integer basis of the null space of M (homogeneous system Mx=o) */
+function nullBasis(M){const {R,piv}=rrefF(M);const n=R[0].length;const free=[...Array(n).keys()].filter(j=>!piv.includes(j));
+  return free.map(f=>{const v=Array(n).fill(null).map(()=>F(0));v[f]=F(1);piv.forEach((c,i)=>{v[c]=Fneg(R[i][f]);});
+    const L=v.reduce((l,x)=>l*x.d/gcd(l,x.d),1);let w=v.map(x=>x.n*L/x.d);const g=w.reduce((a,b)=>gcd(a,Math.abs(b)),0)||1;w=w.map(x=>x/g);return w;});}
+
+const pn=x=>x<0?'('+x+')':String(x);
+
+/* ---- A: area ---- */
+(function(){
+  const svg=$('#arSvg'),S=40,C=220,X=x=>C+x*S,Y=y=>C-y*S,inv=(px,py)=>[(px-C)/S,(C-py)/S];
+  let a=[3,1],b=[1,2];
+  const defs=el('defs',{},svg);[['ma','#7aa2f7'],['mb','#bb9af7']].forEach(([id,c])=>{const m=el('marker',{id,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:6,markerHeight:6,orient:'auto'},defs);el('path',{d:'M0,0 L10,5 L0,10 z',fill:c},m);});
+  const g=el('g',{},svg);for(let k=-5;k<=5;k++){el('line',{x1:X(k),y1:0,x2:X(k),y2:440,stroke:k===0?'#3a4256':'#1d2230'},g);el('line',{x1:0,y1:Y(k),x2:440,y2:Y(k),stroke:k===0?'#3a4256':'#1d2230'},g);}
+  el('polygon',{points:[[0,0],[1,0],[1,1],[0,1]].map(p=>X(p[0])+','+Y(p[1])).join(' '),fill:'rgba(230,232,238,.06)',stroke:'#6b7489','stroke-dasharray':'3 3'},svg);
+  const par=el('polygon',{},svg);
+  const la=el('line',{stroke:'#7aa2f7','stroke-width':3.5,'marker-end':'url(#ma)'},svg),lb=el('line',{stroke:'#bb9af7','stroke-width':3.5,'marker-end':'url(#mb)'},svg);
+  const ha=el('circle',{r:11,fill:'#7aa2f7','fill-opacity':.25,stroke:'#7aa2f7',class:'handle'},svg),hb=el('circle',{r:11,fill:'#bb9af7','fill-opacity':.25,stroke:'#bb9af7',class:'handle'},svg);
+  const ta=el('text',{fill:'#7aa2f7','font-size':15,'font-weight':700},svg);ta.textContent='a₁';const tb=el('text',{fill:'#bb9af7','font-size':15,'font-weight':700},svg);tb.textContent='a₂';
+  function draw(){const d=a[0]*b[1]-b[0]*a[1];
+    par.setAttribute('points',[[0,0],a,[a[0]+b[0],a[1]+b[1]],b].map(p=>X(p[0])+','+Y(p[1])).join(' '));
+    par.setAttribute('fill',d>0?'rgba(158,206,106,.18)':d<0?'rgba(247,118,142,.18)':'none');par.setAttribute('stroke',d>0?'#9ece6a':d<0?'#f7768e':'#6b7489');
+    [[la,ha,ta,a],[lb,hb,tb,b]].forEach(([l,h,t,v])=>{l.setAttribute('x1',X(0));l.setAttribute('y1',Y(0));l.setAttribute('x2',X(v[0]));l.setAttribute('y2',Y(v[1]));h.setAttribute('cx',X(v[0]));h.setAttribute('cy',Y(v[1]));t.setAttribute('x',X(v[0])+10);t.setAttribute('y',Y(v[1])-10);});
+    $('#arRead').innerHTML=`<span class="k">A</span><span>( ${a[0]}  ${b[0]} ; ${a[1]}  ${b[1]} )</span><span class="k">|A|</span><span>${a[0]}·${pn(b[1])} − ${pn(b[0])}·${pn(a[1])} = <b>${d}</b></span><span class="k">obsah</span><span>${Math.abs(d)}</span>`;
+    const st=$('#arSt');if(d===0){st.className='status warn';st.textContent='|A| = 0: sloupce leží na jedné přímce, matice je singulární.';}else{st.className='status good';st.textContent=d>0?'Kladná orientace (a₂ je proti směru hodin od a₁).':'Záporná orientace: determinant je záporný, obsah je |det|.';}}
+  function drag(h,which){h.addEventListener('pointerdown',e=>{h.setPointerCapture(e.pointerId);const mv=ev=>{const r=svg.getBoundingClientRect();let [x,y]=inv((ev.clientX-r.left)*440/r.width,(ev.clientY-r.top)*440/r.height);x=Math.max(-5,Math.min(5,Math.round(x)));y=Math.max(-5,Math.min(5,Math.round(y)));if(which==='a')a=[x,y];else b=[x,y];draw();};const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);};h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);});}
+  drag(ha,'a');drag(hb,'b');
+  $('#arSwap').onclick=()=>{[a,b]=[b,a];draw();};
+  $('#arDbl').onclick=()=>{if(Math.abs(a[0]*2)<=5&&Math.abs(a[1]*2)<=5)a=[a[0]*2,a[1]*2];draw();};
+  $('#arShear').onclick=()=>{const n=[b[0]+a[0],b[1]+a[1]];if(Math.abs(n[0])<=5&&Math.abs(n[1])<=5)b=n;draw();};
+  $('#arReset').onclick=()=>{a=[3,1];b=[1,2];draw();};
+  draw();
+})();
+
+/* ---- B: det calculator ---- */
+(function(){
+  let n=3,A=[[2,1,3],[0,-1,2],[1,4,1]],mode='sarrus';
+  function inputs(){$('#dcIn').innerHTML=`<div class="matwrap"><table class="mat in" id="dcT">`+A.map((r,i)=>'<tr>'+r.map((x,j)=>`<td data-i="${i}" data-j="${j}"><input type="text" value="${x}" data-i="${i}" data-j="${j}"></td>`).join('')+'</tr>').join('')+'</table></div>';
+    $$('#dcT input').forEach(inp=>inp.addEventListener('change',()=>{const v=parseInt(inp.value);A[+inp.dataset.i][+inp.dataset.j]=isNaN(v)?0:v;inp.value=A[+inp.dataset.i][+inp.dataset.j];run();}));
+    $('#dcLi').innerHTML=Array.from({length:n},(_,i)=>`<option value="${i}">${i+1}.</option>`).join('');}
+  function hlCells(cells,cls){$$('#dcT td').forEach(t=>t.classList.remove('c1','c2','cross'));cells.forEach(([i,j])=>{const t=$(`#dcT td[data-i="${i}"][data-j="${j}"]`);if(t)t.classList.add(cls);});}
+  function run(){
+    const out=$('#dcOut'),view=$('#dcView');$('#dcLap').style.display=mode==='laplace'?'':'none';
+    $$('#dcT td').forEach(t=>t.classList.remove('c1','c2','cross'));
+    const D=detF(A);
+    if(mode==='sarrus'){
+      if(n!==3){view.innerHTML='<div class="status warn">Sarrusovo pravidlo platí <b>jen pro 3×3</b>. Pro 4×4 použij Laplace nebo eliminaci.</div>';out.innerHTML=`<div class="readout"><span class="k">|A|</span><span><b>${Fstr(D)}</b></span></div>`;return;}
+      const P=[[[0,0],[1,1],[2,2]],[[0,1],[1,2],[2,0]],[[0,2],[1,0],[2,1]]],M=[[[0,2],[1,1],[2,0]],[[0,0],[1,2],[2,1]],[[0,1],[1,0],[2,2]]];
+      const prod=c=>c.reduce((s,[i,j])=>s*A[i][j],1);const txt=c=>c.map(([i,j])=>pn(A[i][j])).join('·');
+      view.innerHTML='<div class="terms">'+P.map((c,k)=>`<div class="t plus" data-s="p${k}">+ ${txt(c)} = ${prod(c)}</div>`).join('')+M.map((c,k)=>`<div class="t minus" data-s="m${k}">− ${txt(c)} = ${prod(c)}</div>`).join('')+'</div>';
+      $$('#dcView .t').forEach(t=>{const f=()=>{$$('#dcView .t').forEach(x=>x.classList.remove('on'));t.classList.add('on');const s=t.dataset.s;hlCells((s[0]==='p'?P:M)[+s[1]],s[0]==='p'?'c1':'c2');};t.addEventListener('mouseenter',f);t.addEventListener('click',f);});
+      const ps=P.map(prod),ms=M.map(prod);
+      out.innerHTML=`<div class="readout"><span class="k">plus</span><span>${ps.join(' + ')} = ${ps.reduce((a,b)=>a+b)}</span><span class="k">minus</span><span>${ms.join(' + ')} = ${ms.reduce((a,b)=>a+b)}</span><span class="k">|A|</span><span><b>${ps.reduce((a,b)=>a+b)} − (${ms.reduce((a,b)=>a+b)}) = ${Fstr(D)}</b></span></div><p class="muted" style="font-size:14px">Najeď na člen a uvidíš jeho diagonálu.</p>`;
+    }else if(mode==='laplace'){
+      const byRow=$('#dcLt').value==='r',k=+$('#dcLi').value;let terms=[];
+      for(let t=0;t<n;t++){const i=byRow?k:t,j=byRow?t:k;const sg=(i+j)%2?-1:1;const minor=A.filter((_,r)=>r!==i).map(r=>r.filter((_,c)=>c!==j));terms.push({i,j,sg,a:A[i][j],minor,md:detF(minor)});}
+      view.innerHTML='<div class="terms">'+terms.map((t,q)=>`<div class="t ${t.sg>0?'plus':'minus'}" data-q="${q}">$${t.sg>0?'+':'-'}\\,(${t.a})\\cdot${'\\begin{vmatrix}'+t.minor.map(r=>r.join('&')).join('\\\\')+'\\end{vmatrix}'}=${t.sg>0?'+':'-'}(${t.a})\\cdot(${Fstr(t.md)})$</div>`).join('')+'</div>';
+      renderMath(view);
+      $$('#dcView .t').forEach(el2=>{const f=()=>{const t=terms[+el2.dataset.q];$$('#dcView .t').forEach(x=>x.classList.remove('on'));el2.classList.add('on');$$('#dcT td').forEach(td=>{td.classList.remove('c1','c2','cross');const i=+td.dataset.i,j=+td.dataset.j;if(i===t.i&&j===t.j)td.classList.add('c1');else if(i===t.i||j===t.j)td.classList.add('cross');});};el2.addEventListener('mouseenter',f);el2.addEventListener('click',f);});
+      const zeros=Array.from({length:n},(_,q)=>({r:A[q].filter(x=>x===0).length,c:A.map(r=>r[q]).filter(x=>x===0).length}));
+      let best={v:-1};zeros.forEach((z,q)=>{if(z.r>best.v)best={v:z.r,t:'řádku',q};if(z.c>best.v)best={v:z.c,t:'sloupce',q};});
+      out.innerHTML=`<div class="readout"><span class="k">šachovnice</span><span>${Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>(i+j)%2?'−':'+').join(' ')).join(' / ')}</span><span class="k">|A|</span><span><b>${terms.map(t=>(t.sg>0?'+':'−')+pn(t.a)+'·'+pn(Fstr(t.md))).join(' ')} = ${Fstr(D)}</b></span></div><div class="status ${best.v>0?'good':''}">${best.v>0?`Tip: nejvíc nul (${best.v}) má ${best.q+1}. ${best.t}. Rozvoj podle něj je nejkratší.`:'Matice nemá nuly; vyber libovolný řádek.'}</div>`;
+    }else{
+      let M=toF(A),Dm=F(1),g=0,s;const rows=[`<span>$${augTex(M,false)}$</span>`];const notes=[];
+      while((s=gaussStep(M))&&g++<40){if(s.kind==='swap')Dm=Fneg(Dm);else if(s.kind==='scale')Dm=Fmul(Dm,F(s.k));else if(s.kind==='comb'&&s.k!==1)Dm=Fdiv(Dm,F(s.k));
+        const eff=s.kind==='swap'?'det·(−1)':s.kind==='scale'?`vytkneme ${s.k}`:s.k!==1?`det·${s.k} → kompenzujeme 1/${s.k}`:'beze změny';
+        M=s.M;rows.push(`<span class="lab">∼<br>${s.label}<br><span class="muted">${eff}</span></span><span>$${augTex(M,false)}$</span>`);}
+      const diag=M.map((r,i)=>r[i]);const prodD=diag.reduce((a,b)=>Fmul(a,b),F(1));
+      view.innerHTML='<div class="chain" style="overflow-x:auto">'+rows.join('')+'</div>';renderMath(view);
+      out.innerHTML=`<div class="readout"><span class="k">diagonála</span><span>${diag.map(Fstr).join(' · ')} = ${Fstr(prodD)}</span><span class="k">faktor úprav</span><span>${Fstr(Dm)}</span><span class="k">|A|</span><span><b>${Fstr(Dm)} · ${pn(Fstr(prodD))} = ${Fstr(Fmul(Dm,prodD))}</b></span></div><p class="muted" style="font-size:14px">Faktor zaznamenává prohození (−1), vytknutí čísla z řádku a násobení řádku při úpravě typu 2·III − I.</p>`;
+    }
+  }
+  $$('#dcTabs button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$$('#dcTabs button').forEach(x=>x.classList.toggle('sel',x===b));run();});
+  $('#dcLt').onchange=run;$('#dcLi').onchange=run;
+  $('#dcN').onchange=()=>{n=+$('#dcN').value;A=Array.from({length:n},()=>Array.from({length:n},()=>rnd(-3,4)));inputs();run();};
+  $('#dcRand').onclick=()=>{A=Array.from({length:n},()=>Array.from({length:n},()=>rnd(-3,4)));inputs();run();};
+  $('#dcEx').onclick=()=>{n=4;$('#dcN').value=4;A=[[0,-2,1,4],[1,-1,0,3],[2,-2,3,7],[1,-1,4,2]];inputs();mode='elim';$$('#dcTabs button').forEach(x=>x.classList.toggle('sel',x.dataset.m==='elim'));run();};
+  window._dcInit=()=>{inputs();run();};
+})();
+
+/* ---- generator ---- */
+(function(){
+  const types=[{id:'d2',name:'Determinant 2×2'},{id:'d3',name:'Determinant 3×3'},{id:'prop',name:'Vlastnosti'},{id:'xy',name:'|Y| z |X|'},{id:'par',name:'Parametr'}];
+  let cur='d3',prob=null,streak=0,answered=false;
+  types.forEach(t=>{const b=document.createElement('button');b.className='typebtn';b.textContent=t.name;b.dataset.id=t.id;b.onclick=()=>{cur=t.id;newProb();};$('#gtypes').appendChild(b);});
+  const rm=(r,c,a=-3,b=4)=>Array.from({length:r},()=>Array.from({length:c},()=>rnd(a,b)));
+  const L=[['a','b','c'],['d','e','f'],['g','h','i']];
+  function combTex(coefs,j){let s='';coefs.forEach((c,k)=>{if(!c)return;const v=L[k][j];const ab=Math.abs(c);s+=(s?(c<0?'-':'+'):(c<0?'-':''))+(ab===1?'':ab)+v;});return s||'0';}
+  function gen(){
+    if(cur==='d2'){const A=rm(2,2,-5,6);const d=A[0][0]*A[1][1]-A[0][1]*A[1][0];return {task:`Určete $\\begin{vmatrix}${A[0].join('&')}\\\\${A[1].join('&')}\\end{vmatrix}$.`,ans:F(d),sol:`$${pn(A[0][0])}\\cdot${pn(A[1][1])}-${pn(A[0][1])}\\cdot${pn(A[1][0])}=${d}$`};}
+    if(cur==='d3'){const A=rm(3,3);const P=[[[0,0],[1,1],[2,2]],[[0,1],[1,2],[2,0]],[[0,2],[1,0],[2,1]]],M=[[[0,2],[1,1],[2,0]],[[0,0],[1,2],[2,1]],[[0,1],[1,0],[2,2]]];
+      const pr=c=>c.reduce((s,[i,j])=>s*A[i][j],1);const ps=P.map(pr),ms=M.map(pr);const d=ps.reduce((a,b)=>a+b)-ms.reduce((a,b)=>a+b);
+      return {task:`Určete $\\begin{vmatrix}${A.map(r=>r.join('&')).join('\\\\')}\\end{vmatrix}$.`,ans:F(d),sol:`Sarrus: $(${ps.join('+')})-(${ms.join('+')})=${ps.reduce((a,b)=>a+b)}-(${ms.reduce((a,b)=>a+b)})=${d}$`};}
+    if(cur==='prop'){const n=rnd(2,4),d=rndNZ(-4,4);const opts=[
+        ()=>{const k=rndNZ(-3,3);return [`${k}A`,F(k**n*d),`|${k}A|=(${k})^{${n}}\\cdot|A|=${k**n}\\cdot(${d})`];},
+        ()=>[`A^T`,F(d),`|A^T|=|A|`],()=>[`A^{-1}`,F(1,d),`|A^{-1}|=\\frac{1}{|A|}`],
+        ()=>[`A^2`,F(d*d),`|A^2|=|A|^2`],()=>[`A^TA`,F(d*d),`|A^TA|=|A^T||A|=|A|^2`],
+        ()=>[`A^{-1}A^T`,F(1),`|A^{-1}||A^T|=\\frac{1}{|A|}|A|=1`],
+        ()=>{const k=rnd(2,3);return [`(${k}A)^{-1}`,F(1,k**n*d),`|(${k}A)^{-1}|=\\frac{1}{${k}^{${n}}|A|}`];},
+        ()=>[`-A`,F((-1)**n*d),`|-A|=(-1)^{${n}}|A|`]];
+      const [ex,ans,why]=opts[rnd(0,opts.length-1)]();
+      return {task:`Matice $A$ je řádu ${n} a $|A|=${d}$. Určete $|${ex}|$.`,ans,sol:`$${why}=${Ftex(ans)}$`};}
+    if(cur==='xy'){let C;let ops;let tries=0;
+      do{C=[[1,0,0],[0,1,0],[0,0,1]];ops=[];const k=rnd(2,3);
+        for(let q=0;q<k;q++){const t=rnd(0,2);
+          if(t===0){const i=rnd(0,2);let j;do{j=rnd(0,2);}while(j===i);[C[i],C[j]]=[C[j],C[i]];ops.push(`prohození řádků ${i+1} a ${j+1}: $\\cdot(-1)$`);}
+          else if(t===1){const i=rnd(0,2),c=[2,3,-1,-2][rnd(0,3)];C[i]=C[i].map(x=>x*c);ops.push(`řádek ${i+1} krát ${c}: $\\cdot(${c})$`);}
+          else{const i=rnd(0,2);let j;do{j=rnd(0,2);}while(j===i);const c=rndNZ(-2,3);C[i]=C[i].map((x,q2)=>x+c*C[j][q2]);ops.push(`k řádku ${i+1} přičteme ${c}× řádek ${j+1}: beze změny`);}}
+      }while(C.flat().some(x=>Math.abs(x)>4)&&tries++<20);
+      const tr=Math.random()<.4;const dX=rndNZ(-6,6);const f=detF(C);
+      let Ytex;const rows=C.map(cf=>[0,1,2].map(j=>combTex(cf,j)));
+      const Ym=tr?rows[0].map((_,j)=>rows.map(r=>r[j])):rows;Ytex='\\begin{pmatrix}'+Ym.map(r=>r.join('&')).join('\\\\')+'\\end{pmatrix}';
+      return {task:`$X=\\begin{pmatrix}a&b&c\\\\d&e&f\\\\g&h&i\\end{pmatrix}$, $|X|=${dX}$. Určete $|Y|$ pro $Y=${Ytex}$.`,ans:Fmul(f,F(dX)),
+        sol:(tr?'Nejdřív si všimni, že $Y$ je transponovaná (sloupce $Y$ = kombinace řádků $X$), $|Y^T|=|Y|$.<br>':'')+ops.map((o,q)=>`${q+1}. ${o}`).join('<br>')+`<br>Celkem $|Y|=${Ftex(f)}\\cdot|X|=${Ftex(f)}\\cdot(${dX})=${Ftex(Fmul(f,F(dX)))}$`};}
+    // par
+    let A,roots,tries=0;
+    do{A=rm(3,3,-2,3);const pos=shuffle([[0,0],[1,1],[2,2],[0,1],[1,2],[2,0]]).slice(0,2);A=A.map(r=>r.map(x=>({n:x})));pos.forEach(([i,j])=>A[i][j]={p:1});
+      // det as polynomial in c via evaluation at 3 points
+      const ev=c=>detF(A.map(r=>r.map(x=>x.p?c:x.n))).n;const y0=ev(0),y1=ev(1),y2=ev(-1);const qa=(y1+y2-2*y0)/2,qb=(y1-y2)/2,qc=y0;
+      roots=null;if(qa!==0){const D=qb*qb-4*qa*qc;const sd=Math.round(Math.sqrt(D));if(D>0&&sd*sd===D&&(-qb+sd)%(2*qa)===0&&(-qb-sd)%(2*qa)===0)roots={r:[(-qb+sd)/(2*qa),(-qb-sd)/(2*qa)],qa,qb,qc};}
+    }while(!roots&&tries++<400);
+    const At='\\begin{vmatrix}'+A.map(r=>r.map(x=>x.p?'c':x.n).join('&')).join('\\\\')+'\\end{vmatrix}';
+    const poly=`${roots.qa===1?'':roots.qa===-1?'-':roots.qa}c^2${roots.qb?(roots.qb>0?'+':'-')+(Math.abs(roots.qb)===1?'':Math.abs(roots.qb))+'c':''}${roots.qc?(roots.qc>0?'+':'')+roots.qc:''}`;
+    return {task:`Určete všechna $c\\in\\mathbb R$, pro která $${At}=0$. <span class="muted">Hodnoty odděl čárkou.</span>`,set:roots.r,sol:`Sarrus dá $${poly}=0$, kořeny $c\\in\\{${[...new Set(roots.r)].join(',')}\\}$.`};
+  }
+  function newProb(){$$('#gtypes button').forEach(b=>b.classList.toggle('sel',b.dataset.id===cur));prob=gen();answered=false;$('#gtask').innerHTML=prob.task;$('#gfb').textContent='';$('#gsol').innerHTML='';
+    $('#ginput').innerHTML=`<label class="muted" style="font-size:14px">${prob.set?'c ∈':'výsledek ='} <input type="text" id="gans" style="width:160px"></label>`;$('#gans').addEventListener('keydown',e=>{if(e.key==='Enter')$('#gcheck').click();});renderMath($('#gen'));}
+  function verdict(ok){const fb=$('#gfb');if(ok){fb.className='fb ok';if(!answered)streak++;fb.textContent='✓ Správně! '+(streak>=3?'Série '+streak+' 🔥':'');}else{fb.className='fb bad';streak=0;fb.textContent='✗ Ještě ne. Zkus to znovu nebo si ukaž postup.';}answered=true;$('#gstreak').textContent=streak;}
+  $('#gcheck').onclick=()=>{const v=$('#gans').value;if(!v.trim())return;
+    if(prob.set){const got=v.split(/[;,\s]+/).filter(Boolean).map(parseF);const want=[...new Set(prob.set)];verdict(got.every(Boolean)&&got.length===want.length&&want.every(w=>got.some(g=>g.n/g.d===w)));}
+    else{const f=parseF(v);verdict(!!f&&Feq(f,prob.ans));}};
+  $('#gshow').onclick=()=>{$('#gsol').innerHTML='<div class="box postup" style="margin-top:10px"><div class="lbl">Postup</div>'+prob.sol+'</div>';renderMath($('#gsol'));if(!answered){streak=0;$('#gstreak').textContent=0;}};
+  $('#gnext').onclick=newProb;window._genInit=newProb;
+})();
+
+initQuiz([
+  {q:'$A$ je řádu 3, $|A|=2$. Kolik je $|2A|$?',o:['4','8','16','6'],a:2,e:'$|2A|=2^3\\cdot2=16$.'},
+  {q:'Prohodíme dva řádky matice. Determinant…',o:['se nezmění','změní znaménko','se zdvojnásobí','bude 0'],a:1,e:'Výměna dvou řádků (i sloupců) mění znaménko.'},
+  {q:'K řádku přičteme 5× jiný řádek. Determinant…',o:['se nezmění','se vynásobí 5','se vynásobí 6','změní znaménko'],a:0,e:'Přičtení násobku jiného řádku determinant nemění; proto eliminace funguje.'},
+  {q:'$|A|=-3$. Pak $|A^{-1}|=$',o:['$3$','$-3$','$-\\frac13$','$\\frac13$'],a:2,e:'$|A^{-1}|=1/|A|$.'},
+  {q:'$A$, $B$ typu $2\\times4$. $|A^TB|=$',o:['$|A||B|$','$0$','nelze určit','$1$'],a:1,e:'$A^TB$ je $4\\times4$ s hodností nejvýš 2 → singulární.'},
+  {q:'Sarrusovo pravidlo lze použít pro…',o:['jakoukoli čtvercovou matici','jen 3×3','2×2 a 3×3 a 4×4','jen trojúhelníkové'],a:1,e:'Jen pro řád 3. Pro 4×4 se „diagonální“ obdoba nedá použít.'},
+  {q:'Znaménko algebraického doplňku $A_{23}$ je…',o:['+','−'],a:1,e:'$(-1)^{2+3}=-1$.'},
+  {q:'$\\begin{vmatrix}2&5&7\\\\0&-1&4\\\\0&0&3\\end{vmatrix}=$',o:['$-6$','$6$','$4$','$0$'],a:0,e:'Trojúhelníková: $2\\cdot(-1)\\cdot3=-6$.'},
+  {q:'Matice má dva stejné sloupce. $|A|=$',o:['0','1','záleží na matici'],a:0,e:'Stejné (nebo úměrné) řádky či sloupce → 0.'},
+  {q:'$|A+B|=|A|+|B|$ platí…',o:['vždy','obecně ne'],a:1,e:'Např. $A=B=I_2$: $|2I|=4\\ne2$.'}
+]);
+
+window.addEventListener('load',()=>{renderMath(document.body);window._dcInit();window._genInit();onScroll();});
+</script>
+<script src="../../postup.js" data-page="ILG/04"></script>
+</body>
+</html>

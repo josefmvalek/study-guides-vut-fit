@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ILG · Souhrnný tahák</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+:root{--def:#2f5fd0;--veta:#7a4fc9;--postup:#3d7a1f;--past:#c4304a;--tip:#a66a00;--line:#d5d9e2;--muted:#5d6678}
+*{box-sizing:border-box}
+body{margin:0;background:#eef0f4;color:#1b1f2a;font:13px/1.4 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.bar{position:sticky;top:0;background:#1b1f2a;color:#fff;padding:8px 16px;display:flex;gap:14px;align-items:center;z-index:5;font-size:14px}
+.bar button{font:inherit;background:#2f5fd0;color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+.bar span{opacity:.8}
+.page{width:210mm;min-height:297mm;margin:14px auto;background:#fff;padding:9mm 9mm 8mm;box-shadow:0 2px 14px rgba(0,0,0,.12);column-count:3;column-gap:5mm;column-rule:1px solid #e3e6ec}
+h1{column-span:all;margin:0 0 4px;font-size:17px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #1b1f2a;padding-bottom:3px}
+h1 small{font-size:10.5px;font-weight:500;color:var(--muted)}
+.s{break-inside:avoid;margin:0 0 4mm;border-left:3px solid var(--c,#888);padding:0 0 0 6px}
+.s h2{margin:0 0 2px;font-size:12.5px;color:var(--c)}
+.s h2 .st{float:right;color:#b58900;font-size:11px}
+.s p,.s ul,.s ol{margin:2px 0}.s ul,.s ol{padding-left:14px}.s li{margin:1px 0}
+.k3{--c:var(--def)}.k2{--c:var(--postup)}.kv{--c:var(--veta)}.kp{--c:var(--past)}.kt{--c:var(--tip)}
+b{font-weight:650}
+.pst{color:var(--past);font-weight:600}
+.katex{font-size:1.02em}
+.katex-display{margin:3px 0}
+.note{column-span:all;font-size:10.5px;color:var(--muted);margin-top:2mm}
+@media screen and (max-width:900px){.page{width:auto;min-height:0;column-count:1;margin:10px}}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar{display:none}.page{margin:0;box-shadow:none;break-after:page}.page:last-child{break-after:auto}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html" style="margin-right:12px">← Přehled</a><b>ILG · souhrnný tahák</b><span>2 strany A4, seřazeno podle priority (★★★ = v téměř každé zkoušce)</span><button onclick="window.print()" style="margin-left:auto">🖨 Tisk / PDF</button></div>
+
+<!-- ======================= STRANA 1 ======================= -->
+<div class="page">
+<h1>ILG · Lineární algebra: tahák <small>zkouška = test 5×2 b (min. 7 b!) + písemka 7×10 b</small></h1>
+
+<div class="s k3"><h2>Matice a inverze <span class="st">★★★</span></h2>
+<ul><li>$A_{m\times n}B_{n\times p}=C_{m\times p}$, $c_{ij}$ = $i$-tý řádek $A$ · $j$-tý sloupec $B$. $AB\ne BA$.</li>
+<li>$AB^T$: prvek $(i,j)$ = řádek $i$ z $A$ · řádek $j$ z $B$.</li>
+<li>$(AB)^T=B^TA^T$, $(AB)^{-1}=B^{-1}A^{-1}$, $(A^T)^{-1}=(A^{-1})^T$.</li>
+<li>2×2: $\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$.</li>
+<li>Obecně Gauss-Jordan: $(A\mid I)\sim(I\mid A^{-1})$. Existuje $\iff|A|\ne0$. Zkouška $AA^{-1}=I$.</li>
+<li><b>Maticové rovnice:</b> $AX=B\Rightarrow X=A^{-1}B$; $XA=B\Rightarrow X=BA^{-1}$; $AXB^{-1}=C\Rightarrow X=A^{-1}CB$. Vytýkej se stranou: $XA-2X=X(A-2I)$.</li></ul></div>
+
+<div class="s k3"><h2>Determinanty <span class="st">★★★</span></h2>
+<ul><li>2×2: $ad-bc$. 3×3: Sarrus nebo rozvoj podle řádku/sloupce s nulami, znaménka $(-1)^{i+j}$.</li>
+<li>Trojúhelníková matice: součin diagonály.</li>
+<li>Úpravy: výměna řádků → $-|A|$; řádek $\cdot k$ → $k|A|$; přičtení násobku jiného řádku → beze změny.</li>
+<li>$|AB|=|A||B|$, $|A^T|=|A|$, $|A^{-1}|=\frac1{|A|}$, $|kA|=k^n|A|$ (pro $n\times n$).</li>
+<li>Nečtvercová matice determinant <b>nemá</b>. $|AB^T|$ pro $A_{4\times2}$: hodnost $\le2$ → $0$.</li>
+<li>$|A|=0\iff$ řádky závislé $\iff A$ singulární.</li>
+<li>Cramer: $x_i=\frac{|A_i|}{|A|}$ ($i$-tý sloupec nahrazen $b$).</li></ul></div>
+
+<div class="s k3"><h2>Soustavy rovnic <span class="st">★★★</span></h2>
+<ol><li>$(A\mid b)$ Gaussem na schodovitý tvar.</li>
+<li><b>Frobenius:</b> řešitelná $\iff h(A)=h(A\mid b)$. Pak $h=n$ → jediné řešení, $h\lt n$ → nekonečně mnoho, $n-h$ parametrů.</li>
+<li>Zpětný chod, volné neznámé = parametry, výsledek $x=x_0+s\,u+t\,v$. Zkouška dosazením.</li></ol>
+<ul><li>Homogenní $Ax=o$: vždy aspoň $o$; netriviální $\iff h\lt n$ ($\iff|A|=0$).</li>
+<li><b>S parametrem:</b> $|A|$ rozlož na činitele → kritické hodnoty. Mimo ně právě jedno řešení; kritické dosaď a porovnej hodnosti.</li>
+<li>Počet řešení je jen 0, 1 nebo ∞: „nanejvýš dvě“ = 0 nebo 1; „alespoň dvě / pět“ = ∞.</li></ul></div>
+
+<div class="s k3"><h2>Vektorové prostory <span class="st">★★★</span></h2>
+<ul><li>Vektory do <b>řádků</b> matice, Gauss: počet nenulových řádků = $\dim\langle\dots\rangle$; nenulové řádky = báze.</li>
+<li>Nezávislé $\iff$ hodnost = počet vektorů ($n$ vektorů v $\mathbb R^n$: $\det\ne0$).</li>
+<li>Báze = nezávislé + generují; $\dim V_n=n$.</li>
+<li>$L_1\subseteq L_2\iff\dim(L_1+L_2)=\dim L_2$. $L_1=L_2\iff$ navíc $\dim L_1=\dim L_2$.</li>
+<li>$L_1+L_2$ = obal všech generátorů. <b>Grassmann:</b> $\dim(L_1\cap L_2)=\dim L_1+\dim L_2-\dim(L_1+L_2)$.</li>
+<li>Báze průniku: $\alpha_1a_1+\dots=\beta_1b_1+\dots$, vyřeš, dosaď.</li>
+<li><b>Podprostor?</b> $o\in M$, $u+v\in M$, $ku\in M$. Homogenní lineární podmínky → ano. Nerovnost, součin, konstanta ≠ 0 → ne (konkrétní protipříklad).</li>
+<li>$\langle u,v\rangle$ v $\mathbb R^3$: závislé → přímka, nezávislé → rovina (počátkem).</li></ul></div>
+
+<div class="s k3"><h2>Vlastní čísla a vektory <span class="st">★★★</span></h2>
+<ol><li>$|A-\lambda I|=0$. Rozvíjej podle řádku/sloupce s nulami, ať zůstane součin.</li>
+<li>Kořeny = $\lambda$. Racionální kořeny mezi děliteli absolutního členu.</li>
+<li>Pro každé $\lambda$: $(A-\lambda I)v=o$ Gaussem (musí vyjít singulární!). Počet vektorů $=n-h$.</li>
+<li>Kontrola: $Av=\lambda v$; $\sum\lambda=\operatorname{tr}A$, $\prod\lambda=|A|$.</li></ol>
+<ul><li>2×2: $\lambda^2-\operatorname{tr}A\,\lambda+|A|=0$.</li>
+<li><b>„Pro která $a,b$ je $v$ vlastní?“</b> Spočítej $Av$, řádek bez parametru dá $\lambda$, ostatní $a,b$.</li>
+<li>$A^{-1}$: $\frac1\lambda$, $A^2$: $\lambda^2$, $A+cI$: $\lambda+c$ (stejné vektory). Trojúhelníková: diagonála.</li>
+<li>$v=o$ není vlastní vektor; zapisuj $t\,v$, $t\ne0$.</li></ul></div>
+
+<div class="s k3"><h2>Skalární součin, G-S, průmět <span class="st">★★★</span></h2>
+<ul><li>$u\cdot v=\sum u_iv_i$, $\|u\|=\sqrt{u\cdot u}$, $\cos\varphi=\frac{u\cdot v}{\|u\|\|v\|}$, kolmé $\iff u\cdot v=0$.</li>
+<li><b>Gram-Schmidt:</b> $u_1=v_1$, $u_k=v_k-\sum_{j\lt k}\frac{v_k\cdot u_j}{u_j\cdot u_j}u_j$. Mezivýsledky můžeš násobit konstantou (zbav se zlomků). <b>Kontrolní součiny zapiš.</b></li>
+<li>Ortonormální = navíc $\frac{u_i}{\|u_i\|}$. Čti zadání: ortogonální × ortonormální!</li>
+<li><b>Průmět</b> $v$ do $W=\langle a,b\rangle$: $p=c_1a+c_2b$, $\begin{pmatrix}a\cdot a&a\cdot b\\b\cdot a&b\cdot b\end{pmatrix}\binom{c_1}{c_2}=\binom{v\cdot a}{v\cdot b}$. Kontrola $(v-p)\perp a,b$; vzdálenost $\|v-p\|$.</li>
+<li>Ortogonální báze $W$: $p=\sum\frac{v\cdot u_i}{u_i\cdot u_i}u_i$.</li></ul></div>
+</div>
+
+<!-- ======================= STRANA 2 ======================= -->
+<div class="page">
+<h1>ILG · tahák (2/2) <small>★★ často · plus poslední večer</small></h1>
+
+<div class="s k2"><h2>Lineární zobrazení <span class="st">★★</span></h2>
+<ul><li>Linearita: $f(\alpha u+\beta v)=\alpha f(u)+\beta f(v)$.</li>
+<li>Matice $F$: obrazy <b>standardní</b> báze do <b>sloupců</b>; $f(x)=Fx$.</li>
+<li>Obrazy jiných vektorů: $F\,[v_1\ v_2]=[f(v_1)\ f(v_2)]\Rightarrow F=[f(v_1)\ f(v_2)]\,[v_1\ v_2]^{-1}$, nebo $(\text{vzory v řádcích}\mid\text{obrazy v řádcích})\sim(I\mid F^T)$.</li>
+<li>Jádro $\ker f$: $Fx=o$ (báze řešení). $\ker f=\{o\}\iff$ prosté.</li>
+<li>Skládání: $f_2\circ f_1$ má matici $F_2F_1$ (nejdřív $f_1$!). Jde jen při sedících rozměrech.</li>
+<li>Parametr $a$: vyjádři hledaný vektor jako kombinaci vzorů, použij linearitu.</li></ul></div>
+
+<div class="s k2"><h2>Souřadnice, matice přechodu <span class="st">★★</span></h2>
+<ul><li>$[v]_A=(c_1,c_2)$ $\iff v=c_1a_1+c_2a_2$; $v=A[v]_A$, $[v]_A=A^{-1}v$ (báze ve sloupcích).</li>
+<li>$C_{(A,B)}=A^{-1}B$: ve sloupcích vektory $B$ v souřadnicích $A$; převádí $[v]_B\mapsto[v]_A$. Výpočet $(A\mid B)\sim(I\mid C_{(A,B)})$.</li>
+<li>$C_{(B,A)}=C_{(A,B)}^{-1}$.</li>
+<li><span class="pst">Směr!</span> Ověř na jednom vektoru: $v=A[v]_A=B[v]_B$.</li>
+<li>Náčrt: báze jako šipky, vektor jako součet násobků.</li></ul></div>
+
+<div class="s k2"><h2>Numerické metody <span class="st">★★</span></h2>
+<ul><li><b>LU:</b> Gauss jen úpravami „řádek $j$ − $m\cdot$ řádek $i$“ → $U$; $\ell_{ji}=m=\frac{a_{ji}}{a_{ii}}$ (<span class="pst">opačné znaménko</span> než přičítaný násobek). $L$ má 1 na diagonále.</li>
+<li>Pomůcka $\begin{pmatrix}1&&\\a&1&\\b&c&1\end{pmatrix}\begin{pmatrix}x&y&z\\&t&u\\&&v\end{pmatrix}$: roznásob a porovnávej po řádcích.</li>
+<li>$Ax=b$: $Ly=b$ shora, pak $Ux=y$ zdola.</li>
+<li><b>Diag. dominance</b> (ostrá): $|a_{ii}|>\sum_{j\ne i}|a_{ij}|$ pro každý řádek (nebo sloupec) → Jacobi i G-S konvergují. <b>Nejdřív přerovnej rovnice!</b></li>
+<li><b>Jacobi:</b> $x_i^{(k+1)}=\frac1{a_{ii}}\big(b_i-\sum_{j\ne i}a_{ij}x_j^{(k)}\big)$, vpravo jen staré hodnoty.</li>
+<li><b>Gauss-Seidel:</b> totéž s nejnovějšími hodnotami ($y_{n+1}$ už s $x_{n+1}$).</li>
+<li>Stop: $|x^{(k+1)}-x^{(k)}|<\varepsilon$. GEM s pivotem: největší $|a_{ki}|$ nahoru.</li></ul></div>
+
+<div class="s k2"><h2>Analytická geometrie <span class="st">★★</span></h2>
+<ul><li>Přímka $X=P+t\,s$. Rovina $ax+by+cz+d=0$, normála $n=(a,b,c)$; ze 2 směrů $n=u\times v$.</li>
+<li>Leží bod na přímce? Z jedné souřadnice $t$, ověř ostatní.</li>
+<li><b>Nejbližší bod</b> přímky k $A$: $(P+ts-A)\cdot s=0$ → $t$ → bod, vzdálenost $\|X-A\|$.</li>
+<li>Bod od roviny: $\frac{|ax_0+by_0+cz_0+d|}{\|n\|}$.</li></ul></div>
+
+<div class="s kv"><h2>Rozhodovací mapa písemky</h2>
+<ul><li>„počet řešení v závislosti na $a$“ → $|A|$ → kritické $a$ → Frobenius.</li>
+<li>„najdi $X$“ → osamostatni $X$ (strana!) → inverze → zkouška.</li>
+<li>„dimenze, báze, $L_1+L_2$, $\cap$“ → vektory do řádků → Gauss → Grassmann.</li>
+<li>„vlastní čísla“ → $|A-\lambda I|$ v součinu → Gauss pro každé $\lambda$.</li>
+<li>„ortogonální/ortonormální báze“ → G-S + kontrola + normování.</li>
+<li>„matice zobrazení z obrazů“ → sloupce / $F=[f(v_i)][v_i]^{-1}$.</li></ul></div>
+
+<div class="s kt"><h2>Poslední večer: 15 nejdůležitějších věcí</h2>
+<ol><li>Test je síto: 7/10, jinak 0. Každou odpověď testu ověř (zkouška, dosazení).</li>
+<li>Inverze 2×2 zpaměti, vždy $AA^{-1}=I$.</li>
+<li>$|kA|=k^n|A|$, $|AB|=|A||B|$, $|A^{-1}|=1/|A|$.</li>
+<li>Frobenius: $h(A)=h(A|b)$; $=n$ jedno, $\lt n$ ∞.</li>
+<li>Determinant s parametrem rozkládej na činitele.</li>
+<li>Maticová rovnice: inverze na správnou stranu.</li>
+<li>Dimenze = hodnost matice z vektorů v řádcích.</li>
+<li>Grassmann pro průnik.</li>
+<li>Podprostor: $o$, součet, násobek; jinak protipříklad.</li>
+<li>Vlastní čísla: rozvoj podle nul, kontrola stopou.</li>
+<li>$(A-\lambda I)$ musí být singulární.</li>
+<li>G-S: kontrolní skalární součiny písemně.</li>
+<li>Průmět: Gramova soustava, kontrola kolmosti.</li>
+<li>$C_{(A,B)}=A^{-1}B$, převádí z $B$ do $A$.</li>
+<li>Iterace: přerovnat → vztahy → kroky.</li></ol></div>
+
+<div class="s kp"><h2>10 nejčastějších chyb</h2>
+<ol><li>Numerický překlep v testu (žádná zkouška správnosti).</li>
+<li>$XA=B$ řešené jako $X=A^{-1}B$.</li>
+<li>$|2A|=2|A|$ místo $2^n|A|$.</li>
+<li>„Nanejvýš dvě řešení“ chápané jako ∞.</li>
+<li>Vlastní vektor $o$, nebo regulární $A-\lambda I$.</li>
+<li>Roznásobený polynom 3. stupně bez kořenů.</li>
+<li>Ortogonální místo ortonormální (chybí normování).</li>
+<li>Obrácený směr matice přechodu.</li>
+<li>Obrazy báze do řádků místo sloupců; $F_1F_2$ místo $F_2F_1$.</li>
+<li>Iterace bez přerovnání; Jacobi s novými hodnotami; znaménko v $L$.</li></ol></div>
+
+<p class="note">Zdroj: zkoušky 2024–2026 a přednášky ILG (Hlavičková, Hliněná). Zda je u zkoušky povolený vlastní tahák, v zadáních uvedeno není (neověřeno). Podrobnosti najdeš v kapitolách 1–10 a v trenažéru.</p>
+</div>
+<script src="../postup.js" data-page="ILG/tahak"></script>
+</body>
+</html>

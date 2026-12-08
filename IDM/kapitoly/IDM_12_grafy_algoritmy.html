@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDM 12 · Grafy: Dijkstra a minimální kostra</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#0f1117;--card:#171a23;--card2:#1c202b;--line:#262b38;--text:#e6e8ee;--muted:#9aa3b2;
+  --def:#7aa2f7;--veta:#bb9af7;--postup:#9ece6a;--past:#f7768e;--tip:#e0af68;
+  --r:14px;--sh:0 6px 24px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+a{color:var(--def)}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line);background:#0c0e13}
+nav.side .brand{font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+nav.side .ch{font-weight:700;font-size:19px;line-height:1.3;margin-bottom:22px}
+nav.side a{display:block;color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:9px;font-size:15px;border-left:3px solid transparent;transition:all .18s}
+nav.side a:hover{color:var(--text);background:#151821}
+nav.side .pn a{display:inline;padding:0;border:0;font-size:13px;color:var(--def);text-decoration:none}nav.side .pn a:hover{background:none;text-decoration:underline}
+nav.side a.active{color:var(--text);background:#171b26;border-left-color:var(--def)}
+nav.side .progress{height:4px;background:var(--line);border-radius:4px;margin:18px 0 6px;overflow:hidden}
+nav.side .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--veta));transition:width .2s}
+main{padding:40px 28px 120px}
+.wrap{max-width:760px;margin:0 auto}
+.wide{max-width:980px;margin:0 auto}
+section{padding-top:28px;margin-bottom:28px;scroll-margin-top:12px}
+h1{font-size:38px;line-height:1.15;margin:.2em 0 .3em;letter-spacing:-.01em}
+h2{font-size:27px;margin:0 0 .6em;letter-spacing:-.005em}
+h2 .num{color:var(--muted);font-weight:500;margin-right:.35em}
+h3{font-size:20px;margin:1.4em 0 .5em}
+p{margin:.6em 0}
+.muted{color:var(--muted)}
+.badge{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:#1f2430;border:1px solid var(--line);color:var(--muted);margin:0 6px 6px 0;white-space:nowrap}
+.badge.star{color:var(--tip);border-color:#4a3d25}
+.badge.src{color:var(--postup);border-color:#2f4523}
+.hero{background:radial-gradient(1200px 300px at 10% -20%,rgba(122,162,247,.18),transparent),radial-gradient(800px 300px at 100% 0,rgba(187,154,247,.14),transparent),var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--sh)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;box-shadow:var(--sh);margin:16px 0}
+.box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--def);border-radius:var(--r);padding:14px 20px;margin:16px 0;box-shadow:var(--sh)}
+.box>.lbl{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.box.def{border-left-color:var(--def)}.box.def>.lbl{color:var(--def)}
+.box.veta{border-left-color:var(--veta)}.box.veta>.lbl{color:var(--veta)}
+.box.postup{border-left-color:var(--postup)}.box.postup>.lbl{color:var(--postup)}
+.box.past{border-left-color:var(--past)}.box.past>.lbl{color:var(--past)}
+.box.tip{border-left-color:var(--tip)}.box.tip>.lbl{color:var(--tip)}
+.box ol,.box ul{margin:.4em 0;padding-left:1.3em}
+.ex{font-size:.94em;color:var(--muted);margin-top:.4em}
+.ex b{color:var(--text)}
+.ok{color:var(--postup)}.bad{color:var(--past)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.must li{margin:.25em 0}
+.must .badge{margin:0 0 0 6px;font-size:12px;padding:1px 8px}
+/* buttons */
+button,.btn{font:inherit;font-size:15px;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#1f2430;color:var(--text);padding:7px 14px;transition:all .16s}
+button:hover{border-color:#3a4256;background:#252b39}
+button.primary{background:var(--def);color:#0f1117;border-color:var(--def);font-weight:600}
+button.primary:hover{filter:brightness(1.08)}
+button.ghost{background:transparent}
+button:disabled{opacity:.4;cursor:default}
+input[type=text],input[type=number]{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 10px;width:90px}
+input:focus{outline:none;border-color:var(--def)}
+input[type=range]{accent-color:var(--def);width:100%}
+/* steps */
+.steps{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--postup);border-radius:var(--r);padding:16px 20px;margin:18px 0;box-shadow:var(--sh)}
+.steps .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.steps .title{font-weight:700}
+.steps .task{margin:.5em 0 .8em;padding:10px 14px;background:#12151d;border-radius:10px;border:1px dashed var(--line)}
+.steps .step{display:none;padding:10px 0 10px 42px;position:relative;border-top:1px solid #1f2430;animation:fade .22s ease}
+.steps .step.on{display:block}
+.steps .step::before{content:attr(data-n);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:#1f2a1a;color:var(--postup);font-weight:700;font-size:14px;display:grid;place-items:center}
+.steps .step.final::before{content:"✓";background:var(--postup);color:#0f1117}
+.steps .ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* reveal */
+details.reveal{background:#12151d;border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 14px}
+details.reveal>summary{cursor:pointer;padding:9px 0;color:var(--muted);font-size:15px;list-style:none}
+details.reveal>summary::before{content:"▸ ";transition:.15s}
+details.reveal[open]>summary::before{content:"▾ "}
+details.reveal[open]>summary{color:var(--text)}
+details.reveal>div{padding:0 0 12px}
+.prob{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:14px 0;box-shadow:var(--sh)}
+.prob .q{margin-bottom:6px}
+.lvl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;margin-right:8px}
+.lvl.l1{background:#1d2b1a;color:var(--postup)}.lvl.l2{background:#2e2716;color:var(--tip)}.lvl.l3{background:#2d1820;color:var(--past)}
+/* viz */
+.viz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0;box-shadow:var(--sh)}
+.viz .vgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.viz svg{width:100%;height:auto;background:#0c0e13;border-radius:12px;border:1px solid var(--line);touch-action:none;user-select:none}
+.viz .katex svg{width:100%;height:inherit;background:none;border:0;border-radius:0;touch-action:auto}
+.viz .panel{font-size:15px}
+.readout{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:#12151d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+.readout .k{color:var(--muted)}
+.status{margin-top:10px;padding:8px 12px;border-radius:10px;font-weight:600;font-size:14.5px;background:#1f2430;transition:all .2s}
+.status.good{background:#1d2b1a;color:var(--postup)}
+.status.warn{background:#2e2716;color:var(--tip)}
+.toggles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.toggles label{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;background:#12151d;padding:4px 10px;border-radius:99px;border:1px solid var(--line);cursor:pointer}
+.handle{cursor:grab}
+.handle:active{cursor:grabbing}
+/* quiz */
+.quiz .qitem{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:12px 0}
+.quiz .opts{display:grid;gap:7px;margin-top:8px}
+.quiz .opt{text-align:left;background:#12151d}
+.quiz .opt.right{border-color:var(--postup);background:#1a2617}
+.quiz .opt.wrong{border-color:var(--past);background:#2a1820}
+.quiz .expl{display:none;margin-top:10px;font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.quiz .expl.on{display:block;animation:fade .2s}
+.score{position:sticky;bottom:14px;display:table;margin-left:auto;background:#1f2430;border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-weight:600}
+/* generator */
+.gen .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.gen .typebtn.sel{border-color:var(--def);color:var(--def)}
+.gen .task{font-size:18px;padding:14px 16px;background:#12151d;border-radius:12px;border:1px dashed var(--line);margin:10px 0}
+.gen .fb{margin-top:8px;font-weight:600}
+.streak{color:var(--tip);font-weight:700}
+/* summary */
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sumgrid .box{margin:0}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th .katex{text-transform:none}
+table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.katex{font-size:1.06em}
+.katex-display{margin:.7em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.mobilebar{display:none}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  main{min-width:0;overflow-x:clip}
+  .badge{white-space:normal}
+  table.t{display:block;overflow-x:auto;position:relative}
+  .prob,.box,.steps,.hero li,.card{overflow-x:auto}
+  nav.side{display:none}
+  .mobilebar{display:flex;position:sticky;top:0;z-index:5;background:#0c0e13ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 12px;gap:6px;overflow-x:auto}
+  .mobilebar a{white-space:nowrap;font-size:13px;color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+  .mobilebar a.active{color:var(--text);border-color:var(--def)}
+  main{padding:20px 14px 80px}
+  h1{font-size:30px}
+  .viz .vgrid,.grid2,.grid3,.sumgrid{grid-template-columns:minmax(0,1fr)}
+  .viz .vgrid>*,.viz .panel{min-width:0}.viz .panel{overflow-x:auto}
+  .katex-display{overflow-x:auto;overflow-y:hidden}
+  .hero{padding:22px}
+}
+@media print{
+  :root{--bg:#fff;--card:#fff;--card2:#fff;--line:#ccc;--text:#111;--muted:#444}
+  body{background:#fff;color:#111;font-size:12pt}
+  nav.side,.mobilebar,.steps .ctrl,.gen,.viz .toggles,button{display:none!important}
+  .layout{display:block}
+  .steps .step{display:block!important}
+  .quiz .expl{display:block}
+  .card,.box,.steps,.prob,.viz,.hero,.quiz .qitem{box-shadow:none;background:#fff}
+  section{break-inside:avoid-page}
+}
+/* ---- IDM doplňky ---- */
+.setin{font-family:"JetBrains Mono",ui-monospace,monospace;width:100%!important;max-width:520px}
+table.op{border-collapse:separate;border-spacing:0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:15px;margin:8px 0}
+table.op td,table.op th{width:38px;height:34px;text-align:center;border:1px solid var(--line);padding:0}
+table.op th{color:var(--muted);background:#12151d;font-weight:600}
+table.op td.hl{background:rgba(122,162,247,.2)}
+table.op td.bad{background:rgba(247,118,142,.28);color:var(--text);font-weight:700}
+table.op td.good{background:rgba(158,206,106,.22)}
+table.op td.dim{color:#4b5570}
+table.op input{width:34px;height:30px;border:0;background:transparent;color:var(--text);text-align:center;font:inherit;padding:0}
+table.op input:focus{outline:2px solid var(--def)}
+table.op.click td{cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;background:#12151d;border:1px solid var(--line);border-radius:99px;padding:3px 11px;cursor:pointer;transition:all .15s;color:var(--text)}
+.chip.on{border-color:var(--postup);background:#1a2617}
+.chip.off{opacity:.45}
+.chip.bad{border-color:var(--past);background:#2a1820}
+.props{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.props div{background:#12151d;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;color:var(--muted)}
+.props div b{display:block;font-size:16px;color:var(--text)}
+.props div.yes{border-color:var(--postup)}.props div.yes b{color:var(--postup)}
+.props div.no{border-color:var(--past)}.props div.no b{color:var(--past)}
+.svgbox{width:100%;height:auto;background:#0c0e13;border-radius:12px;border:1px solid var(--line)}
+.vertex circle{fill:#1f2430;stroke:#6b7489;stroke-width:1.6}
+.vertex text{fill:var(--text);font:600 14px Inter,system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.vertex.on circle{fill:#1a2617;stroke:var(--postup);stroke-width:2.4}
+.vertex.cur circle{fill:#2e2716;stroke:var(--tip);stroke-width:2.6}
+.vertex.sel circle{fill:#171b26;stroke:var(--def);stroke-width:2.6}
+.edge line{stroke:#4b5570;stroke-width:1.6}
+.edge.on line{stroke:var(--postup);stroke-width:3.4}
+.edge.cand line{stroke:var(--tip);stroke-width:2.6;stroke-dasharray:6 4}
+.edge.off line{stroke:#2a2f3c}
+.edge text{fill:var(--muted);font:600 13px Inter,system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+.edge.on text{fill:var(--postup)}
+.edge rect{fill:#0c0e13}
+.tagv{font:600 12px Inter,system-ui,sans-serif;fill:var(--tip);text-anchor:middle}
+.kbd{font-family:"JetBrains Mono",ui-monospace,monospace;background:#12151d;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.88em}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow .s{background:#12151d;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14px}
+.flow .a{color:var(--muted)}
+@media (max-width:900px){table.op td,table.op th{width:32px;height:30px}.props{grid-template-columns:repeat(2,minmax(0,1fr))}.props>div{min-width:0;overflow-x:auto}}
+@media print{.svgbox{background:#fff}.vertex circle{fill:#fff;stroke:#333}.vertex text,.edge text{fill:#111}.edge line{stroke:#555}}
+.oplog{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;color:var(--muted);max-height:180px;overflow:auto;background:#12151d;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.oplog div{padding:2px 0}
+.oplog b{color:var(--postup);font-weight:600}
+.opsbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.opsbar select,.opsbar input{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:5px 8px}
+.opsbar input{width:64px}
+.opsbar .grp{display:flex;gap:6px;align-items:center;background:#12151d;border:1px solid var(--line);border-radius:10px;padding:5px 8px}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.verdict div{background:#12151d;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center;font-size:14px;color:var(--muted);transition:all .2s}
+.verdict div b{display:block;font-size:22px;color:var(--text)}
+.verdict div.on{border-color:var(--postup);background:#1a2617;color:var(--text)}
+@media (max-width:900px){.verdict{grid-template-columns:1fr}}
+.dims{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)}
+.dims select{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:3px 6px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tabs button.sel{border-color:var(--def);color:var(--def)}
+.opsbar select{max-width:100%}
+
+table.dj{border-collapse:collapse;font-size:14px}
+table.dj th,table.dj td{border:1px solid var(--line);padding:4px 7px;text-align:center;font-family:"JetBrains Mono",monospace}
+table.dj th{color:var(--muted);background:#12151d}
+table.dj td.fix{color:var(--postup);font-weight:700}
+table.dj td.upd{color:var(--tip);font-weight:700}
+table.dj td.gone{color:#3a4050}
+.genfig svg{max-width:460px;width:100%}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side" id="side">
+  <div class="brand">IDM · Diskrétní matematika</div>
+  <div class="ch">12 · Grafy: Dijkstra a minimální kostra</div>
+  <a href="#uvod">Co musíš umět</a>
+  <a href="#intuice">Intuice</a>
+  <a href="#teorie">Teorie</a>
+  <a href="#viz">Interaktivně</a>
+  <a href="#priklady">Řešené příklady</a>
+  <a href="#pasti">Časté chyby</a>
+  <a href="#procvic">Procvičování</a>
+  <a href="#generator">Generátor úloh</a>
+  <a href="#kviz">Kvíz</a>
+  <a href="#shrnuti">Tahák kapitoly</a>
+  <div class="progress"><i id="prog"></i></div>
+  <div class="muted pn" style="font-size:13px">Předchozí: <a href="IDM_11_grafy_pojmy.html">11 · Grafy I</a><br><a href="../IDM_trenazer_zkousky.html">Trenažér</a> · <a href="../IDM_tahak.html">Tahák</a> · <a href="../index.html">Přehled IDM</a></div>
+</nav>
+<main>
+<div class="mobilebar" id="mbar"><a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a><a href="../index.html">↑ Přehled</a></div>
+<section id="uvod" class="wrap" data-nav="Co musíš umět" data-short="Úvod">
+  <div class="hero">
+    <span class="badge">IDM · kapitola 12 z 12</span>
+    <span class="badge star">Priorita ★★</span>
+    <span class="badge">≈ 2 h studia</span>
+    <h1>Algoritmy na grafech: nejkratší cesta a minimální kostra</h1>
+    <p class="muted">Jisté body: v písemce byl graf s ohodnocenými hranami <b>v 5 z 9 zkoušek</b> (nejkratší cesta z $A$ do $B$ nebo minimální kostra) a obrázek se mění, postup ne. Body se dávají hlavně za <b>vyznačený postup</b>, ne jen za číslo.</p>
+    <h3 style="margin-top:1em">Co musíš umět ke zkoušce</h3>
+    <ul class="must">
+      <li>Dijkstrův algoritmus s tabulkou dočasných vzdáleností a zpětným přečtením cesty <span class="badge src">písemka 24-2/6a, 25-2/7a, 26-0/7a</span></li>
+      <li>Minimální kostra Jarníkovým (Primovým) nebo Kruskalovým (hladovým) algoritmem <span class="badge src">písemka 24-1/6a, 25-1/7a</span></li>
+      <li>Postup vyznačit do obrázku: pořadí hran, konečné vzdálenosti u vrcholů</li>
+    </ul>
+  </div>
+</section>
+
+<section id="intuice" class="wrap" data-nav="Intuice">
+  <h2><span class="num">01</span>Intuice</h2>
+  <p><b>Dijkstra</b> šíří „vlnu“ z $A$: vždy trvale označí vrchol s nejmenší dočasnou vzdáleností (k němu už lepší cesta neexistuje, protože všechny délky jsou kladné) a z něj zkusí zlepšit sousedy. Skončí, když trvale označí $B$.</p>
+  <p><b>Minimální kostra</b> spojí všechny vrcholy co nejlevněji bez kružnic ($n-1$ hran). Kruskal bere hrany od nejlevnější a přeskočí ty, které by uzavřely kružnici. Jarník roste z jednoho vrcholu: vždy přidá nejlevnější hranu, která vede z hotového stromu ven. Oba dají stejnou (minimální) váhu.</p>
+</section>
+
+<section id="teorie" class="wrap" data-nav="Teorie">
+  <h2><span class="num">02</span>Teorie</h2>
+  <div class="box postup"><div class="lbl">Algoritmus · Dijkstra (nezáporné váhy)</div>
+    <ol>
+      <li>$d(A)=0$, ostatní $d=\infty$. Žádný vrchol není hotový.</li>
+      <li>Vyber nehotový vrchol $u$ s nejmenším $d(u)$ a označ ho jako hotový.</li>
+      <li>Pro každého nehotového souseda $v$: je-li $d(u)+w(uv)\lt d(v)$, nastav $d(v):=d(u)+w(uv)$ a pamatuj si předchůdce $p(v)=u$.</li>
+      <li>Opakuj, dokud není hotový cíl $B$. Cestu přečti pozpátku po předchůdcích.</li>
+    </ol>
+  </div>
+  <div class="box postup"><div class="lbl">Algoritmus · Kruskal (hladový)</div>
+    <ol>
+      <li>Seřaď hrany vzestupně podle váhy.</li>
+      <li>Postupně přidávej hranu, pokud nespojuje dva vrcholy už propojené (nevytvoří kružnici).</li>
+      <li>Skonči po $n-1$ hranách.</li>
+    </ol>
+  </div>
+  <div class="box postup"><div class="lbl">Algoritmus · Jarník (Prim)</div>
+    <ol>
+      <li>Začni libovolným vrcholem, strom $T=\{v\}$.</li>
+      <li>Přidej nejlevnější hranu s právě jedním koncem v $T$ (i s jejím druhým koncem).</li>
+      <li>Opakuj, dokud $T$ neobsahuje všechny vrcholy.</li>
+    </ol>
+  </div>
+  <div class="box veta"><div class="lbl">Fakta</div>
+    Kostra souvislého grafu na $n$ vrcholech má $n-1$ hran. Minimálních koster může být víc (při stejných vahách), jejich <b>váha</b> je ale stejná. Dijkstra funguje jen pro nezáporné váhy; nejkratších cest může být víc.
+  </div>
+  <div class="box tip"><div class="lbl">Jak to zapsat u zkoušky</div>
+    Dijkstra: tabulka, sloupce = vrcholy, řádky = kroky; v každém řádku dočasné $d$, hotový vrchol podtrhni nebo zakroužkuj. Do obrázku napiš ke každému vrcholu konečné $d$ a zvýrazni cestu. Kostra: hrany v obrázku očísluj podle pořadí přidání a napiš celkovou váhu.
+  </div>
+</section>
+
+<section id="viz" class="wide" data-nav="Interaktivně">
+  <h2 class="wrap"><span class="num">03</span>Interaktivně</h2>
+  <div class="viz">
+    <h3 style="margin-top:0">Krokovač algoritmů</h3>
+    <p class="muted" style="margin-top:0">Zelené hrany = hotový strom / cesta, oranžově čárkované = právě zkoumané. U vrcholů jsou dočasné vzdálenosti (Dijkstra) nebo pořadí přidání (kostra). Grafy ze zkoušek mají písmena doplněná, aby šly popsat; „náhodný graf“ vytvoří nový rovinný graf.</p>
+    <div class="opsbar"><select id="aG"><option value="g252">zkouška 25-2/7a</option><option value="g251">zkouška 25-1/7a</option><option value="rnd">náhodný graf</option></select><select id="aAlg"><option value="dij">Dijkstra A → B</option><option value="jar">Jarník (z A)</option><option value="kru">Kruskal</option></select><button id="aNew" class="ghost">Nový náhodný</button></div>
+    <div class="toggles"><button class="primary" id="aStep">Další krok</button><button id="aAll">Až do konce</button><button class="ghost" id="aRe">Od začátku</button></div>
+    <svg id="aSvg" class="svgbox" viewBox="0 0 880 560"></svg>
+    <div class="vgrid" style="margin-top:8px"><div id="aLog" style="overflow-x:auto"></div><div class="panel" id="aOut"></div></div>
+  </div>
+</section>
+
+<section id="priklady" class="wrap" data-nav="Řešené příklady" data-short="Příklady">
+  <h2><span class="num">04</span>Řešené příklady</h2>
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 1 · nejkratší cesta z A do B</div><span class="badge src">zkouška 25-2, př. 7a</span></div>
+    <div class="task">Graf z písemky (v krokovači „zkouška 25-2/7a“, Dijkstra). Neoznačené vrcholy jsme pojmenovali $T,M,C,R,E,L,X,D,F$. Najděte nejkratší cestu z $A$ do $B$.</div>
+    <div class="step" data-n="1">Start $d(A)=0$. Hotový $A$: $d(M)=5$, $d(L)=6$, $d(T)=8$.</div>
+    <div class="step" data-n="2">Hotový $M$ (5): $T$ přes $M$: $5+2=7\lt8$ → $7$; $L$: $5+1=6$ (nezlepší); $C=10$, $X=13$.</div>
+    <div class="step" data-n="3">Hotový $L$ (6): $D=9$, $X=11$. Hotový $T$ (7): $C=8$, $R=8$.</div>
+    <div class="step" data-n="4">Hotový $C$ (8): $B=16$ (dočasně). Hotový $R$ (8): $B=13$, $E=12$. Hotový $D$ (9): $X=10$, $F=15$.</div>
+    <div class="step" data-n="5">Hotový $X$ (10): $F=12$. Hotové $E$ (12), $F$ (12): $B$ zůstává $13$. Hotový $B$ (13).</div>
+    <div class="step final" data-n="6">Délka $13$, cesta např. $A\to M\to T\to R\to B$ ($5+2+1+5$). Stejně dlouhá je i $A\,M\,T\,R\,E\,B$ ($5+2+1+4+1$); stačí uvést jednu.</div>
+  </div>
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 2 · minimální kostra Kruskalem</div><span class="badge src">zkouška 25-1, př. 7a</span></div>
+    <div class="task">Graf z písemky (v krokovači „zkouška 25-1/7a“), vrcholy $A$–$K$, 22 hran. Najděte minimální kostru.</div>
+    <div class="step" data-n="1">Hrany váhy 1: $AH, AI, EF, GK$ (a $HI$). Přidej $AH$, $AI$; $HI$ by uzavřela trojúhelník $AHI$ → přeskoč. Přidej $EF$, $GK$.</div>
+    <div class="step" data-n="2">Hrany váhy 2: $AB$ ✓, $BC$ ✓, $CD$ ✓, $BG$ ✓, $CE$ ✓; ostatní dvojky ($BH$, $CG$, $DE$, $GE$, $EK$) už spojují propojené vrcholy.</div>
+    <div class="step" data-n="3">Zbývá připojit $J$: nejlevnější hrana do $J$ má váhu 3 ($HJ$, $IJ$ nebo $GJ$). Přidej jednu, např. $HJ$.</div>
+    <div class="step final" data-n="4">$n=11$, kostra má $10$ hran, váha $4\cdot1+5\cdot2+3=17$.</div>
+  </div>
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 3 · totéž Jarníkem</div><span class="badge src">přednáška Grafy, alg. 2.1</span></div>
+    <div class="task">Stejný graf, Jarníkův algoritmus z vrcholu $A$.</div>
+    <div class="step" data-n="1">$T=\{A\}$: nejlevnější ven $AH$ (1). Pak $AI$ (1). Pak z $\{A,H,I\}$: dvojka $AB$ nebo $BH$ → $AB$.</div>
+    <div class="step" data-n="2">Z $\{A,B,H,I\}$ vedou ven dvojky $BC$, $BG$ → $BC$. Pak dvojky $CD$, $BG$, $CG$, $CE$ → $CD$, pak $BG$, pak $GK$ (1), $CE$ (2), $EF$ (1). (Při shodě vah je volba libovolná.)</div>
+    <div class="step final" data-n="3">Nakonec $J$ přes trojku. Váha opět $17$; pořadí hran je jiné, ale množina může vyjít stejná. Ověř v krokovači.</div>
+  </div>
+</section>
+
+<section id="pasti" class="wrap" data-nav="Časté chyby" data-short="Chyby">
+  <h2><span class="num">05</span>Časté chyby a pasti</h2>
+  <div class="box past"><div class="lbl">Past · trvale označený vrchol se znovu mění</div>Hotový vrchol už nikdy neaktualizuj. Když se ti to stane, vybral(a) jsi předtím vrchol, který neměl nejmenší $d$.</div>
+  <div class="box past"><div class="lbl">Past · konec Dijkstry dřív, než je $B$ hotový</div>Dočasná hodnota $d(B)$ se ještě může zlepšit (v příkladu 1: $16\to13$).</div>
+  <div class="box past"><div class="lbl">Past · kostra s kružnicí nebo bez vrcholu</div>Spočítej hrany: musí jich být $n-1$, a každý vrchol musí být zasažen.</div>
+  <div class="box past"><div class="lbl">Past · bez postupu</div>Za samotné číslo je minimum bodů. Tabulka kroků a očíslované hrany v obrázku jsou to, co se hodnotí.</div>
+  <div class="box tip"><div class="lbl">Tip ke zkoušce</div>U Kruskala si nejdřív vypiš hrany podle vah (jedničky, dvojky, …). Při shodě vah je jedno, kterou vezmeš první.</div>
+</section>
+
+<section id="procvic" class="wrap" data-nav="Procvičování">
+  <h2><span class="num">06</span>Procvičování</h2>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>V krokovači zvol „zkouška 25-1/7a“ a Jarníka. Sleduj pořadí hran a porovnej s příkladem 3.</div>
+    <details class="reveal"><summary>Výsledek</summary><div>$AH,AI,AB,BC,CD,BG,GK,CE,EF,HJ$, váha 17.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>V krokovači zvol „zkouška 25-2/7a“ a najdi minimální kostru Kruskalem i Jarníkem. Porovnej váhy.</div>
+    <details class="reveal"><summary>Výsledek</summary><div>Oba dají váhu $19$; hrany se mohou lišit jen u stejných vah.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Pět náhodných grafů: v krokovači „náhodný graf“ si nejdřív na papír spočítej Dijkstru a kostru, pak ověř. <span class="badge src">simulace písemky</span></div>
+    <details class="reveal"><summary>Tip</summary><div>Měř si čas: na jeden graf u zkoušky počítej s 10–12 minutami.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Proč Dijkstra nefunguje se zápornými vahami? Najdi graf se třemi vrcholy, kde selže.</div>
+    <details class="reveal"><summary>Výsledek</summary><div>$AB=2$, $AC=3$, $CB=-2$: Dijkstra označí $B$ s $d=2$, ale cesta $A\,C\,B$ má délku $1$.</div></details></div>
+</section>
+
+<section id="generator" class="wrap" data-nav="Generátor úloh" data-short="Generátor">
+  <h2><span class="num">07</span>Generátor úloh</h2>
+  <p class="muted">Každá úloha má vlastní náhodný graf. Odpovídej číslem.</p>
+  <div class="card gen" id="gen"></div>
+</section>
+
+<section id="kviz" class="wrap" data-nav="Kvíz">
+  <h2><span class="num">08</span>Rychlý kvíz</h2>
+  <div class="quiz" id="quiz"></div>
+  <div class="score" id="qscore">Skóre: 0 / 0</div>
+</section>
+
+<section id="shrnuti" class="wrap" data-nav="Tahák kapitoly" data-short="Tahák">
+  <h2><span class="num">09</span>Tahák kapitoly</h2>
+  <div class="sumgrid">
+    <div class="box postup"><div class="lbl">Dijkstra</div>vyber nehotový s min $d$ → hotový<br>uvolni sousedy: $d(v)=\min(d(v),d(u)+w)$<br>konec, až je $B$ hotový; cesta po předchůdcích</div>
+    <div class="box postup"><div class="lbl">Kruskal</div>hrany vzestupně, přeskoč kružnice<br>$n-1$ hran</div>
+    <div class="box postup"><div class="lbl">Jarník</div>roste z vrcholu<br>vždy nejlevnější hrana ven ze stromu</div>
+    <div class="box past"><div class="lbl">Pasti</div>hotový vrchol neměň<br>dočasné $d(B)$ není výsledek<br>vyznač postup do obrázku</div>
+  </div>
+  <p class="muted" style="margin-top:22px">Hotovo se všemi kapitolami. Pokračuj <a href="../IDM_trenazer_zkousky.html">trenažérem zkoušky</a>.</p>
+</section>
+</main>
+</div>
+<script>
+/* ===== IDM sdílené jádro ===== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function renderMath(node){ if(window.renderMathInElement) renderMathInElement(node||document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false}); }
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function rndNZ(a,b){let x;do{x=rnd(a,b)}while(x===0);return x;}
+function pick(a){return a[rnd(0,a.length-1)];}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a;}
+function lcm(a,b){return a/gcd(a,b)*b;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;}
+function range(a,b){const r=[];for(let i=a;i<=b;i++)r.push(i);return r;}
+function subsets(arr){const out=[];for(let m=0;m<(1<<arr.length);m++)out.push(arr.filter((_,i)=>m>>i&1));return out;}
+function sample(arr,k){return shuffle(arr.slice()).slice(0,k);}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+/* ---- scrollspy + progress ---- */
+const secIds=$$('nav.side a[href^="#"]').map(a=>a.getAttribute('href').slice(1));
+function onScroll(){
+  let cur=secIds[0];
+  for(const id of secIds){const s=document.getElementById(id);if(s&&s.getBoundingClientRect().top<140)cur=id;}
+  $$('nav.side a, #mbar a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+  const h=document.documentElement;const p=$('#prog');if(p)p.style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight||1))+'%';
+}
+document.addEventListener('scroll',onScroll,{passive:true});
+/* ---- krokování ---- */
+function initSteps(root){(root||document).querySelectorAll('.steps').forEach(box=>{
+  if(box.dataset.init)return;box.dataset.init=1;
+  const steps=[...box.querySelectorAll('.step')];let i=0;
+  const ctrl=document.createElement('div');ctrl.className='ctrl';
+  const next=document.createElement('button');next.className='primary';next.textContent='Další krok';
+  const all=document.createElement('button');all.textContent='Ukázat vše';
+  const reset=document.createElement('button');reset.className='ghost';reset.textContent='Od začátku';
+  const cnt=document.createElement('span');cnt.className='muted';cnt.style.cssText='font-size:14px;align-self:center;margin-left:auto';
+  ctrl.append(next,all,reset,cnt);box.appendChild(ctrl);
+  const upd=()=>{steps.forEach((s,k)=>s.classList.toggle('on',k<i));next.disabled=i>=steps.length;cnt.textContent=i+' / '+steps.length;};
+  next.onclick=()=>{i=Math.min(i+1,steps.length);upd();};
+  all.onclick=()=>{i=steps.length;upd();};
+  reset.onclick=()=>{i=0;upd();};
+  upd();
+});}
+window.addEventListener('beforeprint',()=>{$$('details').forEach(d=>d.open=true);});
+/* ---- kvíz ---- */
+function initQuiz(Q){
+  const box=$('#quiz');let score=0,done=0;
+  Q.forEach((it,qi)=>{const d=document.createElement('div');d.className='qitem';
+    d.innerHTML=`<div><b>${qi+1}.</b> ${it.q}</div><div class="opts">${it.o.map((o,k)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+k)}) ${o}</button>`).join('')}</div><div class="expl">${it.e}</div>`;
+    box.appendChild(d);
+    d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;done++;
+      const k=+b.dataset.k;if(k===it.a){b.classList.add('right');score++;}else{b.classList.add('wrong');d.querySelector(`.opt[data-k="${it.a}"]`).classList.add('right');}
+      d.querySelector('.expl').classList.add('on');$('#qscore').textContent=`Skóre: ${score} / ${done}`+(done===Q.length?(score>=Q.length-2?'  · výborně 🎉':'  · zopakuj si pasti'):'');});
+  });
+}
+/* ---- generátor úloh (společný rámec) ----
+   typ: {id,name,gen:()=>úloha}; úloha: {task, sol, label?, ph?, check:(text)=>bool}  nebo  {task, sol, opts:[...], a:index}  nebo {task,sol,multi:[...labels], ans:[bool...]} */
+function initGen(types,startId){
+  const root=$('#gen');if(!root)return;
+  root.innerHTML=`<div class="row" id="gtypes"></div><div class="task" id="gtask"></div><div class="row" id="ginput"></div>
+  <div class="row"><button class="primary" id="gcheck">Zkontrolovat</button><button id="gshow">Ukázat postup</button><button id="gnext">Nová úloha →</button><span class="muted" style="margin-left:auto">série: <span class="streak" id="gstreak">0</span></span></div>
+  <div class="fb" id="gfb"></div><div id="gsol"></div>`;
+  let cur=startId||types[0].id,prob=null,streak=0,answered=false,choice=null;
+  types.forEach(t=>{const b=document.createElement('button');b.className='typebtn';b.textContent=t.name;b.dataset.id=t.id;b.onclick=()=>{cur=t.id;newProb();};$('#gtypes').appendChild(b);});
+  function newProb(){
+    $$('#gtypes button').forEach(b=>b.classList.toggle('sel',b.dataset.id===cur));
+    let g=0;do{try{prob=types.find(t=>t.id===cur).gen();}catch(e){prob=null;console.warn(e);}}while(!prob&&g++<30);
+    answered=false;choice=null;$('#gtask').innerHTML=prob.task;$('#gfb').textContent='';$('#gfb').className='fb';$('#gsol').innerHTML='';
+    const gi=$('#ginput');
+    if(prob.opts){gi.innerHTML='<div class="chips">'+prob.opts.map((o,k)=>`<button class="chip" data-k="${k}">${o}</button>`).join('')+'</div>';
+      gi.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{choice=+b.dataset.k;gi.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));});}
+    else if(prob.multi){gi.innerHTML='<div class="chips">'+prob.multi.map((o,k)=>`<button class="chip" data-k="${k}">${o}: <b>?</b></button>`).join('')+'</div><span class="muted" style="font-size:13px">Klikáním přepínej ? → ano → ne.</span>';
+      choice=prob.multi.map(()=>null);
+      gi.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;choice[k]=choice[k]===null?true:choice[k]===true?false:null;b.querySelector('b').textContent=choice[k]===null?'?':choice[k]?'ano':'ne';b.classList.toggle('on',choice[k]===true);b.classList.toggle('bad',choice[k]===false);});}
+    else{gi.innerHTML=`<label class="muted" style="font-size:14px;flex:1;display:flex;gap:8px;align-items:center;flex-wrap:wrap">${prob.label||'výsledek ='} <input type="text" id="gans" class="setin" placeholder="${esc(prob.ph||'')}" autocomplete="off" spellcheck="false"></label>`;
+      $('#gans').addEventListener('keydown',e=>{if(e.key==='Enter')$('#gcheck').click();});}
+    renderMath(root);
+  }
+  function verdict(ok){const fb=$('#gfb');if(ok){fb.className='fb ok';if(!answered)streak++;fb.textContent='✓ Správně! '+(streak>=3?'Série '+streak+' 🔥':'');}else{fb.className='fb bad';streak=0;fb.textContent='✗ Ještě ne. Zkus to znovu nebo si ukaž postup.';}answered=true;$('#gstreak').textContent=streak;}
+  $('#gcheck').onclick=()=>{
+    if(prob.opts){if(choice===null)return;verdict(choice===prob.a);return;}
+    if(prob.multi){if(choice.some(c=>c===null)){$('#gfb').className='fb';$('#gfb').textContent='Rozhodni u všech vlastností.';return;}verdict(choice.every((c,k)=>c===prob.ans[k]));return;}
+    const v=$('#gans').value;if(!v.trim())return;let ok=false;try{ok=prob.check(v);}catch(e){ok=false;}verdict(ok);};
+  $('#gshow').onclick=()=>{$('#gsol').innerHTML='<div class="box postup" style="margin-top:10px"><div class="lbl">Postup</div>'+prob.sol+'</div>';renderMath($('#gsol'));if(!answered){streak=0;$('#gstreak').textContent=0;}};
+  $('#gnext').onclick=newProb;window._genInit=newProb;
+  /* samotest pro automatickou kontrolu: každý typ 25×, správná odpověď musí projít kontrolou */
+  window._genSelfTest=()=>{const errs=[];types.forEach(t=>{for(let k=0;k<25;k++){let p=null;try{for(let g=0;g<30&&!p;g++)p=t.gen();}catch(e){errs.push(t.id+': výjimka '+e);continue;}
+    if(!p){errs.push(t.id+': null');continue;}
+    if(p.opts){if(!(p.a>=0&&p.a<p.opts.length))errs.push(t.id+': špatný index');}
+    else if(p.multi){if(p.ans.length!==p.multi.length)errs.push(t.id+': multi');}
+    else{if(p.ansText===undefined)errs.push(t.id+': chybí ansText');else if(!p.check(p.ansText))errs.push(t.id+': ansText neprošel: '+p.ansText);
+      if(p.check('xyz123'))errs.push(t.id+': prošel nesmysl');}}});return errs;};
+}
+/* ===== MNOŽINY: hodnoty = číslo | řetězec | {t:'S',v:[...]} (množina) | {t:'T',v:[a,b]} (uspořádaná dvojice) ===== */
+const S=(...v)=>normS(v), T=(a,b)=>({t:'T',v:[a,b]});
+function key(x){if(typeof x==='number')return 'n'+x;if(typeof x==='string')return 's'+x;if(x.t==='T')return 'T('+key(x.v[0])+','+key(x.v[1])+')';return 'S{'+x.v.map(key).join(',')+'}';}
+function cmpV(a,b){const ta=typeof a==='number'?0:typeof a==='string'?1:a.t==='S'?2:3, tb=typeof b==='number'?0:typeof b==='string'?1:b.t==='S'?2:3;
+  if(ta!==tb)return ta-tb;if(ta===0)return a-b;if(ta===1)return a<b?-1:a>b?1:0;const ka=key(a),kb=key(b);return ta===2&&a.v.length!==b.v.length?a.v.length-b.v.length:(ka<kb?-1:ka>kb?1:0);}
+function normS(arr){const m=new Map();arr.forEach(x=>m.set(key(x),x));return {t:'S',v:[...m.values()].sort(cmpV)};}
+const eqV=(a,b)=>key(a)===key(b);
+const has=(A,x)=>A.v.some(y=>eqV(x,y));
+const isSet=x=>x&&x.t==='S';
+const sUnion=(A,B)=>normS([...A.v,...B.v]), sInter=(A,B)=>normS(A.v.filter(x=>has(B,x))), sDiff=(A,B)=>normS(A.v.filter(x=>!has(B,x)));
+const sSym=(A,B)=>sUnion(sDiff(A,B),sDiff(B,A));
+const sProd=(A,B)=>normS(A.v.flatMap(a=>B.v.map(b=>T(a,b))));
+const sPow=A=>normS(subsets(A.v).map(s=>normS(s)));
+const sSub=(A,B)=>A.v.every(x=>has(B,x));
+const sEq=(A,B)=>key(A)===key(B);
+function vTex(x){if(typeof x==='number')return String(x);if(typeof x==='string')return x;if(x.t==='T')return '['+vTex(x.v[0])+','+vTex(x.v[1])+']';return x.v.length?'\\{'+x.v.map(vTex).join(',\\allowbreak ')+'\\}':'\\emptyset';}
+function vTxt(x){if(typeof x==='number')return String(x);if(typeof x==='string')return x;if(x.t==='T')return '['+vTxt(x.v[0])+','+vTxt(x.v[1])+']';return x.v.length?'{'+x.v.map(vTxt).join(',')+'}':'∅';}
+/* parser: {1,{2},[1,2]}, (a,b) = dvojice, ∅ / {} / prázdná, čísla i písmena */
+function parseVal(str){
+  let s=String(str).replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/⟨/g,'[').replace(/⟩/g,']');let i=0;
+  function val(){const c=s[i];
+    if(c==='{'){i++;const items=[];if(s[i]==='}'){i++;return {t:'S',v:[]};}
+      for(;;){items.push(val());if(s[i]===','){i++;continue;}if(s[i]==='}'){i++;break;}throw 'syntax';}return normS(items);}
+    if(c==='['||c==='('){const close=c==='['?']':')';i++;const a=val();if(s[i]!==',')throw 'syntax';i++;const b=val();if(s[i]!==close)throw 'syntax';i++;return T(a,b);}
+    if(c==='∅'||c==='Ø'||c==='ø'){i++;return {t:'S',v:[]};}
+    const m=s.slice(i).match(/^-?\d+|^[A-Za-zÁ-ž]\w*/);if(!m)throw 'syntax';i+=m[0].length;return /^-?\d/.test(m[0])?+m[0]:m[0];}
+  if(s===''||s==='∅'||s==='{}')return {t:'S',v:[]};
+  if(s[0]!=='{')s='{'+s+'}';
+  const r=val();if(i!==s.length)throw 'syntax';return r;}
+function parseSetOrNull(str){try{return parseVal(str);}catch(e){return null;}}
+function checkSet(want){return t=>{const g=parseSetOrNull(t);return !!g&&sEq(g,want);};}
+/* ===== parser výrazů nad množinami (Venn, kalkulačka, rovnosti) ===== */
+function setExprParse(str){
+  const s=str.replace(/\s+/g,'');let i=0;
+  const isOp=c=>'∪u+|∩n&\\-−Δ^d'.includes(c);
+  function expr(){let a=term();for(;;){const c=s[i];if(c===undefined||!isOp(c))return a;i++;
+    const op='∪u+|'.includes(c)?'∪':'∩n&'.includes(c)?'∩':'\\-−'.includes(c)?'\\':'Δ';a={op,a,b:term()};}}
+  function term(){let a=post();while(s[i]==='x'||s[i]==='×'||s[i]==='*'){i++;a={op:'×',a,b:post()};}return a;}
+  function post(){let a=atom();while(s[i]==="'"){i++;a={op:"'",a};}return a;}
+  function atom(){const c=s[i];
+    if(c==='('){i++;const e=expr();if(s[i]!==')')throw 'Chybí „)“';i++;return e;}
+    if((c==='P'||c==='𝒫')&&s[i+1]==='('){i+=2;const e=expr();if(s[i]!==')')throw 'Chybí „)“';i++;return {op:'P',a:e};}
+    if(/[ABC]/.test(c)){i++;return {v:c};}
+    if(c==='{'||c==='∅'){let d=0,j=i;if(c==='∅'){i++;return {lit:{t:'S',v:[]}};}for(;j<s.length;j++){if(s[j]==='{')d++;if(s[j]==='}'){d--;if(!d)break;}}const lit=parseVal(s.slice(i,j+1));i=j+1;return {lit};}
+    throw 'Nečekaný znak „'+(c||'konec')+'“';}
+  const e=expr();if(i<s.length)throw 'Nečekaný znak „'+s[i]+'“';return e;}
+function exprTex(e,top=true){if(e.v)return e.v;if(e.lit)return vTex(e.lit);if(e.op==='P')return '\\mathcal P('+exprTex(e.a)+')';if(e.op==="'")return exprTex(e.a,false)+"'";
+  const o={'∪':'\\cup','∩':'\\cap','\\':'\\setminus','Δ':'\\triangle','×':'\\times'}[e.op];const s=exprTex(e.a,false)+o+' '+exprTex(e.b,false);return top?s:'('+s+')';}
+function exprBool(e,bits){if(e.v)return bits[e.v];if(e.lit)throw 'Ve Vennově diagramu jen A, B, C';const a=exprBool(e.a,bits);if(e.op==="'")return !a;if(e.op==='P'||e.op==='×')throw 'Ve Vennově diagramu nejsou × ani P';const b=exprBool(e.b,bits);
+  return e.op==='∪'?a||b:e.op==='∩'?a&&b:e.op==='\\'?a&&!b:a!==b;}
+/* ===== RELACE: množina dvojic (pole [a,b]) ===== */
+const rKey=p=>p[0]+'\u0001'+p[1];
+function rNorm(R){const m=new Map();R.forEach(p=>m.set(rKey(p),p));return [...m.values()].sort((p,q)=>cmpV(p[0],q[0])||cmpV(p[1],q[1]));}
+const rHas=(R,a,b)=>R.some(p=>p[0]===a&&p[1]===b);
+const rInv=R=>rNorm(R.map(([a,b])=>[b,a]));
+/* R∘S = {[a,c]: ∃b [a,b]∈S ∧ [b,c]∈R}  — nejdřív S, pak R (konvence přednášky) */
+const rComp=(R,S)=>rNorm(S.flatMap(([a,b])=>R.filter(p=>p[0]===b).map(p=>[a,p[1]])));
+function rPlus(R){let C=rNorm(R);for(;;){const N=rNorm([...C,...rComp(R,C)]);if(N.length===C.length)return C;C=N;}}
+const rRefl=(R,M)=>rNorm([...R,...M.map(x=>[x,x])]);
+const rStar=(R,M)=>rRefl(rPlus(R),M);
+const rSym=R=>rNorm([...R,...rInv(R)]);
+const rTex=R=>R.length?'\\{'+R.map(p=>'['+p[0]+','+p[1]+']').join(',\\allowbreak ')+'\\}':'\\emptyset';
+function rProps(R,M){const h=(a,b)=>rHas(R,a,b);const res={};
+  let w=M.find(a=>!h(a,a));res.refl=w===undefined?{ok:true}:{ok:false,w:`$[${w},${w}]\\notin R$`};
+  w=M.find(a=>h(a,a));res.irefl=w===undefined?{ok:true}:{ok:false,w:`$[${w},${w}]\\in R$`};
+  let p=R.find(([a,b])=>!h(b,a));res.sym=!p?{ok:true}:{ok:false,w:`$[${p[0]},${p[1]}]\\in R$, ale $[${p[1]},${p[0]}]\\notin R$`};
+  p=R.find(([a,b])=>a!==b&&h(b,a));res.anti=!p?{ok:true}:{ok:false,w:`$[${p[0]},${p[1]}]$ i $[${p[1]},${p[0]}]\\in R$, ale $${p[0]}\\ne ${p[1]}$`};
+  let t=null;for(const [a,b] of R){for(const [b2,c] of R){if(b2===b&&!h(a,c)){t=[a,b,c];break;}}if(t)break;}
+  res.trans=!t?{ok:true}:{ok:false,w:`$[${t[0]},${t[1]}],[${t[1]},${t[2]}]\\in R$, ale $[${t[0]},${t[2]}]\\notin R$`};
+  return res;}
+function relInput(str){/* vstup relace: {[1,2],[2,3]} */const v=parseVal(str);if(!isSet(v)||!v.v.every(x=>x&&x.t==='T'))throw 'rel';return rNorm(v.v.map(p=>p.v));}
+function checkRel(want){return t=>{try{const g=relInput(t);return g.length===want.length&&g.every((p,i)=>eqV(p[0],want[i][0])&&eqV(p[1],want[i][1]));}catch(e){return false;}};}
+/* ===== USPOŘÁDÁNÍ A SVAZY ===== */
+/* P = {E:[prvky], le:(a,b)=>bool} */
+function poset(E,le){const P={E,le};
+  P.lt=(a,b)=>a!==b&&le(a,b);
+  P.covers=[];E.forEach(a=>E.forEach(b=>{if(P.lt(a,b)&&!E.some(c=>P.lt(a,c)&&P.lt(c,b)))P.covers.push([a,b]);}));
+  P.up=S=>E.filter(x=>S.every(s=>le(s,x)));P.down=S=>E.filter(x=>S.every(s=>le(x,s)));
+  P.sup=(a,b)=>{const U=P.up([a,b]);const m=U.filter(x=>U.every(y=>le(x,y)));return m.length?m[0]:null;};
+  P.inf=(a,b)=>{const D=P.down([a,b]);const m=D.filter(x=>D.every(y=>le(y,x)));return m.length?m[0]:null;};
+  P.min=E.filter(a=>!E.some(b=>P.lt(b,a)));P.max=E.filter(a=>!E.some(b=>P.lt(a,b)));
+  P.bottom=P.min.length===1&&E.every(x=>le(P.min[0],x))?P.min[0]:null;P.top=P.max.length===1&&E.every(x=>le(x,P.max[0]))?P.max[0]:null;
+  return P;}
+function latticeInfo(P){const E=P.E;const r={};
+  r.badPair=null;for(const a of E)for(const b of E){if(a===b)continue;if(P.sup(a,b)===null){r.badPair=[a,b,'sup'];break;}if(P.inf(a,b)===null){r.badPair=[a,b,'inf'];break;}}
+  r.lattice=!r.badPair;if(!r.lattice)return r;
+  const J=P.sup,M=P.inf;
+  r.distW=null;outer:for(const x of E)for(const y of E)for(const z of E){if(J(x,M(y,z))!==M(J(x,y),J(x,z))){r.distW=[x,y,z];break outer;}}
+  r.distributive=!r.distW;
+  r.modW=null;outer2:for(const x of E)for(const y of E)for(const z of E){if(P.le(x,z)&&J(x,M(y,z))!==M(J(x,y),z)){r.modW=[x,y,z];break outer2;}}
+  r.modular=!r.modW;
+  r.comp={};E.forEach(x=>{r.comp[x]=E.filter(y=>M(x,y)===P.bottom&&J(x,y)===P.top);});
+  r.complemented=E.every(x=>r.comp[x].length>0);
+  r.boolean=r.distributive&&r.complemented;
+  /* hledání podsvazu N5 / M3 */
+  r.sub=null;if(!r.distributive){for(const S5 of combos(E,5)){const Q=poset(S5,P.le);if(Q.bottom===null||Q.top===null)continue;
+    const closed=S5.every(a=>S5.every(b=>S5.includes(J(a,b))&&S5.includes(M(a,b))));if(!closed)continue;
+    const mid=S5.filter(x=>x!==Q.bottom&&x!==Q.top);const comp=(a,b)=>P.le(a,b)||P.le(b,a);
+    const chains=mid.filter(a=>mid.some(b=>b!==a&&comp(a,b))).length;
+    if(chains===0){r.sub={type:'M3',els:S5,bot:Q.bottom,top:Q.top};break;}
+    if(chains===2){r.sub={type:'N5',els:S5,bot:Q.bottom,top:Q.top};break;}}}
+  return r;}
+function combos(arr,k){const out=[];(function rec(st,c){if(c.length===k){out.push(c.slice());return;}for(let i=st;i<arr.length;i++){c.push(arr[i]);rec(i+1,c);c.pop();}})(0,[]);return out;}
+/* vrstvy hasseovského diagramu (podle přednášky: minimální prvky dole) */
+function hasseLayers(P){const lvl={};const E=P.E;const rest=new Set(E);let L=0;const layers=[];
+  while(rest.size){const cur=[...rest].filter(x=>!E.some(y=>rest.has(y)&&P.lt(y,x)));cur.forEach(x=>{lvl[x]=L;rest.delete(x);});layers.push(cur);L++;}
+  /* jednoduché vylepšení: pořadí ve vrstvě podle průměru sousedů ve vrstvě pod */
+  for(let i=1;i<layers.length;i++){const prevPos={};layers[i-1].forEach((x,k)=>prevPos[x]=k);
+    layers[i].sort((a,b)=>{const f=v=>{const d=P.covers.filter(c=>c[1]===v&&prevPos[c[0]]!==undefined).map(c=>prevPos[c[0]]);return d.length?d.reduce((s,q)=>s+q,0)/d.length:0;};return f(a)-f(b);});}
+  return layers;}
+function drawHasse(svg,P,opt={}){svg.innerHTML='';const W=opt.W||420,H=opt.H||Math.max(200,90*hasseLayers(P).length);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const layers=hasseLayers(P);const pos={};const pad=36;
+  layers.forEach((Lr,i)=>{const y=H-pad-(layers.length>1?i*(H-2*pad)/(layers.length-1):0);Lr.forEach((x,k)=>{pos[x]=[W/2+(k-(Lr.length-1)/2)*Math.min(110,(W-60)/Math.max(1,Lr.length-1||1)),y];});});
+  if(opt.pos)Object.assign(pos,opt.pos);
+  const hl=opt.hl||{};
+  P.covers.forEach(([a,b])=>{const g=el('g',{class:'edge'+((hl.edges||[]).some(e=>e[0]===a&&e[1]===b)?' on':'')},svg);el('line',{x1:pos[a][0],y1:pos[a][1],x2:pos[b][0],y2:pos[b][1]},g);});
+  P.E.forEach(x=>{const cls=(hl.on||[]).includes(x)?' on':(hl.cur||[]).includes(x)?' cur':(hl.sel||[]).includes(x)?' sel':'';
+    const g=el('g',{class:'vertex'+cls,'data-v':x},svg);const lab=String(opt.label?opt.label(x):x);el('circle',{cx:pos[x][0],cy:pos[x][1],r:Math.max(16,6+lab.length*4.6)},g);const t=el('text',{x:pos[x][0],y:pos[x][1]},g);t.textContent=lab;});
+  return pos;}
+/* ===== GRAFY ===== */
+/* G={V:[{id,x,y}], E:[{u,v,w}]} */
+function drawGraph(svg,G,opt={}){svg.innerHTML='';svg.setAttribute('viewBox',opt.vb||'0 0 640 420');const P={};G.V.forEach(v=>P[v.id]=v);
+  const hl=opt.hl||{};const ek=e=>e.u+'-'+e.v;
+  G.E.forEach(e=>{const st=(hl.on||[]).includes(ek(e))?' on':(hl.cand||[]).includes(ek(e))?' cand':(hl.off||[]).includes(ek(e))?' off':'';
+    const g=el('g',{class:'edge'+st},svg);const a=P[e.u],b=P[e.v];el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y},g);
+    if(e.w!==undefined&&!opt.noW){const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;el('rect',{x:mx-9,y:my-9,width:18,height:18,rx:5},g);const t=el('text',{x:mx,y:my},g);t.textContent=e.w;}});
+  G.V.forEach(v=>{const cls=(hl.von||[]).includes(v.id)?' on':(hl.vcur||[]).includes(v.id)?' cur':(hl.vsel||[]).includes(v.id)?' sel':'';
+    const g=el('g',{class:'vertex'+cls},svg);el('circle',{cx:v.x,cy:v.y,r:opt.r||15},g);const t=el('text',{x:v.x,y:v.y},g);t.textContent=v.id;
+    if(opt.tags&&opt.tags[v.id]!==undefined){const tt=el('text',{x:v.x,y:v.y-(opt.r||15)-7,class:'tagv'},svg);tt.textContent=opt.tags[v.id];}});}
+function dijkstra(G,s){const d={},prev={},done=new Set(),log=[];G.V.forEach(v=>d[v.id]=Infinity);d[s]=0;
+  const nb=u=>G.E.filter(e=>e.u===u||e.v===u).map(e=>({to:e.u===u?e.v:e.u,w:e.w,e}));
+  while(done.size<G.V.length){let u=null;G.V.forEach(v=>{if(!done.has(v.id)&&(u===null||d[v.id]<d[u]))u=v.id;});if(u===null||d[u]===Infinity)break;
+    done.add(u);const upd=[];nb(u).forEach(({to,w,e})=>{if(!done.has(to)&&d[u]+w<d[to]){d[to]=d[u]+w;prev[to]={v:u,e};upd.push(to);}});
+    log.push({u,d:{...d},done:[...done],upd});}
+  return {d,prev,log};}
+function pathTo(res,t){const p=[t];const es=[];let c=t;while(res.prev[c]){es.push(res.prev[c].e);c=res.prev[c].v;p.unshift(c);}return {p,es};}
+function jarnik(G,s){const inT=new Set([s]),T=[],log=[];while(inT.size<G.V.length){let best=null;G.E.forEach(e=>{const a=inT.has(e.u),b=inT.has(e.v);if(a!==b&&(!best||e.w<best.w))best=e;});if(!best)break;T.push(best);inT.add(best.u);inT.add(best.v);log.push({e:best,inT:[...inT]});}return {T,log,w:T.reduce((s,e)=>s+e.w,0)};}
+function kruskal(G){const par={};G.V.forEach(v=>par[v.id]=v.id);const f=x=>par[x]===x?x:(par[x]=f(par[x]));const Es=G.E.slice().sort((a,b)=>a.w-b.w);const T=[],log=[];
+  Es.forEach(e=>{const a=f(e.u),b=f(e.v);if(a!==b){par[a]=b;T.push(e);log.push({e,take:true});}else log.push({e,take:false});});return {T,log,w:T.reduce((s,e)=>s+e.w,0)};}
+/* Věta 1.4 z přednášky (Havel–Hakimi): odeber největší d, od d předchozích odečti 1 */
+function degSeqSteps(seq){let s=seq.slice().sort((a,b)=>a-b);const steps=[s.slice()];
+  for(let g=0;g<50;g++){if(s.some(x=>x<0))return {ok:false,steps,why:'záporný stupeň'};if(s.every(x=>x===0))return {ok:true,steps};
+    const d=s.pop();if(d>s.length)return {ok:false,steps,why:`stupeň ${d} je větší než počet ostatních vrcholů (${s.length})`};
+    for(let i=s.length-d;i<s.length;i++)s[i]--;s.sort((a,b)=>a-b);steps.push(s.slice());}
+  return {ok:false,steps};}
+/* ===== OPERACE (grupoidy) ===== */
+/* O = {E:[...], op:(a,b)=>v}  (v nemusí být v E → neuzavřenost) */
+function opTable(E,f){const t={};E.forEach(a=>{t[a]={};E.forEach(b=>t[a][b]=f(a,b));});return t;}
+function opInfo(E,t){const r={};const inE=x=>E.some(y=>String(y)===String(x));const o=(a,b)=>t[a][b];
+  r.closedW=null;for(const a of E)for(const b of E)if(!inE(o(a,b))){r.closedW=[a,b];break;}r.closed=!r.closedW;
+  r.commW=null;for(const a of E)for(const b of E)if(String(o(a,b))!==String(o(b,a))){r.commW=[a,b];break;}r.comm=!r.commW;
+  r.assocW=null;if(r.closed){outer:for(const a of E)for(const b of E)for(const c of E){if(String(o(o(a,b),c))!==String(o(a,o(b,c)))){r.assocW=[a,b,c];break outer;}}}r.assoc=r.closed&&!r.assocW;
+  r.e=r.closed?E.find(e=>E.every(a=>String(o(e,a))===String(a)&&String(o(a,e))===String(a))):undefined;
+  r.inv={};if(r.e!==undefined)E.forEach(a=>{r.inv[a]=E.filter(b=>String(o(a,b))===String(r.e)&&String(o(b,a))===String(r.e));});
+  r.allInv=r.e!==undefined&&E.every(a=>r.inv[a].length>0);
+  r.sub=r.closed?subsets(E).filter(s=>s.length&&s.every(a=>s.every(b=>s.some(x=>String(x)===String(o(a,b)))))):[];
+  r.kind=!r.closed?'není grupoid (operace není uzavřená)':!r.assoc?'grupoid (ne pologrupa)':r.e===undefined?'pologrupa (ne monoid)':!r.allInv?'monoid (ne grupa)':(r.comm?'komutativní grupa':'grupa');
+  return r;}
+function opTableHTML(E,t,opt={}){const sym=opt.sym||'\\circ';const cls=opt.cls||(()=> '');
+  return `<table class="op"><tr><th>$${sym}$</th>${E.map(b=>`<th>${b}</th>`).join('')}</tr>`+E.map(a=>`<tr><th>${a}</th>${E.map(b=>`<td class="${cls(a,b)}">${t[a][b]}</td>`).join('')}</tr>`).join('')+'</table>';}
+function opTex(E,t,sym='\\circ'){return '\\begin{array}{c|'+'c'.repeat(E.length)+'}'+sym+'&'+E.join('&')+'\\\\\\hline '+E.map(a=>a+'&'+E.map(b=>t[a][b]).join('&')).join('\\\\')+'\\end{array}';}
+function perms(arr){if(arr.length<=1)return [arr.slice()];const out=[];arr.forEach((x,i)=>{perms(arr.filter((_,j)=>j!==i)).forEach(p=>out.push([x,...p]));});return out;}
+function findIso(E1,t1,E2,t2){for(const p of perms(E2)){const f={};E1.forEach((x,i)=>f[x]=p[i]);if(E1.every(a=>E1.every(b=>String(f[t1[a][b]])===String(t2[f[a]][f[b]]))))return f;}return null;}
+/* ===== kontrola čísel a seznamů ===== */
+function parseNum(s){s=String(s).trim().replace(',','.').replace(/[−–]/g,'-').replace(/\s/g,'');if(!s)return null;if(/^-?\d+\/\d+$/.test(s)){const [a,b]=s.split('/');return +a/+b;}const x=Number(s);return isNaN(x)?null:x;}
+const checkNum=want=>t=>{const x=parseNum(t);return x!==null&&Math.abs(x-want)<1e-9;};
+const yesNo=t=>/^(a|ano|y|yes|1|true|platí|plati)$/i.test(t.trim())?true:/^(n|ne|no|0|false|neplatí|neplati)$/i.test(t.trim())?false:null;
+
+const EXG={
+  g252:{V:{A:[66,276],T:[212,42],M:[212,255],C:[358,148],R:[601,42],B:[585,303],E:[813,316],L:[142,457],X:[393,373],D:[310,530],F:[585,508]},
+    E:'A-T 8, A-M 5, A-L 6, T-R 1, T-C 1, T-M 2, M-C 5, C-R 2, R-B 5, R-E 4, C-X 3, C-B 8, M-X 8, M-L 1, L-X 5, L-D 3, X-D 1, X-B 6, X-F 2, B-E 1, B-F 5, E-F 2, D-F 6'},
+  g251:{sx:1.3,ox:30,V:{A:[48,210],B:[159,91],C:[301,40],D:[519,68],E:[455,176],F:[605,241],G:[321,194],H:[179,230],I:[103,352],J:[236,408],K:[455,390]},
+    E:'A-B 2, B-C 2, C-D 2, A-H 1, A-I 1, B-H 2, B-G 2, C-G 2, C-E 2, D-E 2, D-F 4, H-G 3, G-E 2, E-F 1, H-I 1, H-J 3, I-J 3, G-J 3, G-K 1, E-K 2, J-K 6, K-F 3'}};
+function mkG(x){return {V:Object.entries(x.V).map(([id,[a,b]])=>({id,x:a*(x.sx||0.98)+(x.ox||25),y:b*0.95+20})),E:x.E.split(', ').map(s=>{const [uv,w]=s.split(' ');const [u,v]=uv.split('-');return {u,v,w:+w};})};}
+function randG(rows=3,cols=4,W=880,H=560){const L='ACDEFGHIJKLMNOPQRS'.split('');const V=[];let k=0;const id=(r,c)=>r*cols+c;
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){V.push({id:'',x:80+c*(W-160)/(cols-1)+rnd(-35,35),y:70+r*(H-140)/(rows-1)+rnd(-30,30)});}
+  const E=[];const add=(a,b)=>E.push({u:a,v:b,w:rnd(1,9)});
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){if(c<cols-1&&Math.random()<.9)add(id(r,c),id(r,c+1));if(r<rows-1&&Math.random()<.9)add(id(r,c),id(r+1,c));if(r<rows-1&&c<cols-1&&Math.random()<.7){if(Math.random()<.5)add(id(r,c),id(r+1,c+1));else add(id(r,c+1),id(r+1,c));}}
+  const names={};names[0]='A';names[rows*cols-1]='B';let li=1;V.forEach((v,i)=>{if(names[i]===undefined){names[i]=L[li++];}v.id=names[i];});
+  const G={V,E:E.map(e=>({u:names[e.u],v:names[e.v],w:e.w}))};
+  /* souvislost */const seen=new Set(['A']);const st=['A'];while(st.length){const u=st.pop();G.E.forEach(e=>{const t=e.u===u?e.v:e.v===u?e.u:null;if(t&&!seen.has(t)){seen.add(t);st.push(t);}});}
+  return seen.size===V.length?G:randG(rows,cols,W,H);}
+const ek=e=>e.u+'-'+e.v;
+(function(){
+  let G,alg,k=0,res=null;
+  function setup(){const g=$('#aG').value;if(g==='rnd'){if(!window._rg)window._rg=randG();G=window._rg;}else G=mkG(EXG[g]);alg=$('#aAlg').value;k=0;
+    if(alg==='dij')res=dijkstra(G,'A');else if(alg==='jar')res=jarnik(G,'A');else res=kruskal(G);draw();}
+  function draw(){const V=G.V.map(v=>v.id);let hl={},tags={},log='',out='';
+    if(alg==='dij'){const L=res.log.slice(0,k);const last=L[L.length-1];const done=last?last.done:[];
+      const d={};V.forEach(v=>d[v]=Infinity);d.A=0;if(last)Object.assign(d,last.d);
+      V.forEach(v=>tags[v]=d[v]===Infinity?'∞':d[v]);
+      const prevE=[];if(last){/* stromy předchůdců mezi hotovými */Object.entries(res.prev).forEach(([v,p])=>{if(done.includes(v))prevE.push(ek(p.e));});}
+      hl={on:prevE,cand:last?G.E.filter(e=>(e.u===last.u||e.v===last.u)&&!done.includes(e.u===last.u?e.v:e.u)).map(ek):[],von:done,vcur:last?[last.u]:[]};
+      const fin=done.includes('B');
+      if(fin){const P=pathTo(res,'B');hl.on=P.es.map(ek);out=`<p class="ok"><b>Hotovo:</b> $d(B)=${res.d.B}$, cesta $${P.p.join('\\to ')}$.</p>`;}
+      else out=last?`<p>Krok ${k}: hotový $${last.u}$ ($d=${last.d[last.u]}$). ${last.upd.length?'Zlepšeno: '+last.upd.map(v=>`$${v}$ na $${last.d[v]}$`).join(', '):'Nic se nezlepšilo.'}</p>`:'<p>Start: $d(A)=0$. Klikni na „Další krok“.</p>';
+      log='<table class="dj"><tr><th>krok</th><th>hotový</th>'+V.map(v=>`<th>${v}</th>`).join('')+'</tr>'+L.map((s,i)=>`<tr><td>${i+1}</td><td>${s.u}</td>`+V.map(v=>{const was=i>0&&res.log[i-1].done.includes(v);const c=was?'gone':v===s.u?'fix':s.upd.includes(v)?'upd':'';return `<td class="${c}">${was?'':s.d[v]===Infinity?'∞':s.d[v]}</td>`;}).join('')+'</tr>').join('')+'</table>';}
+    else{const L=res.log.slice(0,k);const T=alg==='jar'?L.map(s=>s.e):L.filter(s=>s.take).map(s=>s.e);const last=L[L.length-1];
+      T.forEach((e,i)=>{});const ord={};T.forEach((e,i)=>ord[ek(e)]=i+1);
+      const inV=new Set(T.flatMap(e=>[e.u,e.v]));if(alg==='jar')inV.add('A');
+      hl={on:T.map(ek),cand:last?[ek(last.e)]:[],off:alg==='kru'?L.filter(s=>!s.take).map(s=>ek(s.e)):[],von:[...inV]};
+      const fin=k>=res.log.length;const w=T.reduce((s,e)=>s+e.w,0);
+      out=fin?`<p class="ok"><b>Hotovo:</b> ${res.T.length} hran ($n-1=${G.V.length-1}$), váha $${res.w}$.</p>`:last?`<p>Krok ${k}: hrana $${last.e.u}${last.e.v}$ (${last.e.w}) ${alg==='kru'&&!last.take?'<b class="bad">přeskočena (kružnice)</b>':'přidána'}. Váha zatím ${w}.</p>`:'<p>Klikni na „Další krok“.</p>';
+      log='<table class="dj"><tr><th>#</th><th>hrana</th><th>váha</th>'+(alg==='kru'?'<th>akce</th>':'')+'</tr>'+L.map((s,i)=>`<tr><td>${i+1}</td><td>${s.e.u}${s.e.v}</td><td>${s.e.w}</td>${alg==='kru'?`<td class="${s.take?'fix':'gone'}">${s.take?'přidat':'kružnice'}</td>`:''}</tr>`).join('')+'</table>';}
+    drawGraph($('#aSvg'),G,{vb:'0 0 880 560',hl,tags:alg==='dij'?tags:undefined,r:17});
+    $('#aLog').innerHTML=log;$('#aOut').innerHTML=out;renderMath($('#aOut'));}
+  $('#aStep').onclick=()=>{if(k<res.log.length){k++;draw();}};$('#aAll').onclick=()=>{k=res.log.length;if(alg==='dij'){const i=res.log.findIndex(s=>s.u==='B');k=i+1;}draw();};$('#aRe').onclick=()=>{k=0;draw();};
+  $('#aG').onchange=setup;$('#aAlg').onchange=setup;$('#aNew').onclick=()=>{window._rg=randG();$('#aG').value='rnd';setup();};
+  window._vizInit=setup;
+})();
+(function(){
+  function fig(G){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','svgbox');drawGraph(s,G,{vb:'0 0 880 560',r:17});return '<div class="genfig">'+s.outerHTML+'</div>';}
+  function dij(){const G=randG(rnd(2,3),rnd(3,4));const r=dijkstra(G,'A');const P=pathTo(r,'B');
+    return {task:'Najděte délku nejkratší cesty z $A$ do $B$.'+fig(G),sol:`Dijkstra: pořadí hotových vrcholů ${r.log.map(s=>s.u+' ('+s.d[s.u]+')').join(', ')}.<br>Cesta $${P.p.join('\\to ')}$, délka <b>${r.d.B}</b>.`,check:checkNum(r.d.B),ansText:String(r.d.B),label:'d(B) =',ph:'12'};}
+  function mst(){const G=randG(rnd(2,3),rnd(3,4));const r=kruskal(G);
+    return {task:'Určete váhu minimální kostry.'+fig(G),sol:`Kruskal: ${r.T.map(e=>e.u+e.v+' ('+e.w+')').join(', ')}. ${r.T.length} hran, váha <b>${r.w}</b>.`,check:checkNum(r.w),ansText:String(r.w),label:'váha =',ph:'20'};}
+  function jar(){const G=randG(3,3);const r=jarnik(G,'A');const k=rnd(2,4);const e=r.T[k-1];
+    return {task:`Jarníkův algoritmus z $A$: jakou váhu má ${k}. přidaná hrana?`+fig(G),sol:`Pořadí: ${r.T.map(e=>e.u+e.v+' ('+e.w+')').join(', ')}.`,check:checkNum(e.w),ansText:String(e.w),label:'váha =',ph:'3'};}
+  initGen([{id:'dij',name:'nejkratší cesta',gen:dij},{id:'mst',name:'minimální kostra',gen:mst},{id:'jar',name:'krok Jarníka',gen:jar}],'dij');
+})();
+initQuiz([
+  {q:'Kostra grafu na 11 vrcholech má hran…',o:['10','11','záleží na grafu'],a:0,e:'$n-1$.'},
+  {q:'Dijkstra: dočasné $d(B)=16$. Je to výsledek?',o:['ano','ne, dokud $B$ není hotový'],a:1,e:'V 25-2/7a se pak zlepší na 13.'},
+  {q:'Kruskal přeskočí hranu, když…',o:['je dražší než předchozí','spojuje dva už propojené vrcholy','vede z listu'],a:1,e:'Vytvořila by kružnici.'},
+  {q:'Kruskal a Jarník na stejném grafu dají…',o:['stejnou váhu kostry','různé váhy','Jarník vždy menší'],a:0,e:'Oba najdou minimální kostru.'},
+  {q:'Dijkstra s zápornou hranou…',o:['funguje vždy','může dát špatný výsledek'],a:1,e:'Předpoklad nezáporných vah.'}
+]);
+window.addEventListener('load',()=>{renderMath(document.body);initSteps();if(window._vizInit)window._vizInit();if(window._genInit)window._genInit();onScroll();});
+</script>
+<script src="../../postup.js" data-page="IDM/12"></script>
+</body>
+</html>

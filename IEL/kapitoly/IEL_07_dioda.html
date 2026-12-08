@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IEL 07 · Polovodiče a dioda</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#0f1117;--card:#171a23;--card2:#1c202b;--line:#262b38;--text:#e6e8ee;--muted:#9aa3b2;
+  --def:#7aa2f7;--veta:#bb9af7;--postup:#9ece6a;--past:#f7768e;--tip:#e0af68;
+  --r:14px;--sh:0 6px 24px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+a{color:var(--def)}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line);background:#0c0e13}
+nav.side .brand{font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+nav.side .ch{font-weight:700;font-size:19px;line-height:1.3;margin-bottom:22px}
+nav.side a{display:block;color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:9px;font-size:15px;border-left:3px solid transparent;transition:all .18s}
+nav.side a:hover{color:var(--text);background:#151821}
+nav.side .pn a{display:inline;padding:0;border:0;font-size:13px;color:var(--def);text-decoration:none}nav.side .pn a:hover{background:none;text-decoration:underline}
+nav.side a.active{color:var(--text);background:#171b26;border-left-color:var(--def)}
+nav.side .progress{height:4px;background:var(--line);border-radius:4px;margin:18px 0 6px;overflow:hidden}
+nav.side .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--veta));transition:width .2s}
+main{padding:40px 28px 120px}
+.wrap{max-width:760px;margin:0 auto}
+.wide{max-width:980px;margin:0 auto}
+section{padding-top:28px;margin-bottom:28px;scroll-margin-top:12px}
+h1{font-size:38px;line-height:1.15;margin:.2em 0 .3em;letter-spacing:-.01em}
+h2{font-size:27px;margin:0 0 .6em;letter-spacing:-.005em}
+h2 .num{color:var(--muted);font-weight:500;margin-right:.35em}
+h3{font-size:20px;margin:1.4em 0 .5em}
+p{margin:.6em 0}
+.muted{color:var(--muted)}
+.badge{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:#1f2430;border:1px solid var(--line);color:var(--muted);margin:0 6px 6px 0;white-space:nowrap}
+.badge.star{color:var(--tip);border-color:#4a3d25}
+.badge.src{color:var(--postup);border-color:#2f4523}
+.hero{background:radial-gradient(1200px 300px at 10% -20%,rgba(122,162,247,.18),transparent),radial-gradient(800px 300px at 100% 0,rgba(187,154,247,.14),transparent),var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--sh)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;box-shadow:var(--sh);margin:16px 0}
+.box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--def);border-radius:var(--r);padding:14px 20px;margin:16px 0;box-shadow:var(--sh)}
+.box>.lbl{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.box.def{border-left-color:var(--def)}.box.def>.lbl{color:var(--def)}
+.box.veta{border-left-color:var(--veta)}.box.veta>.lbl{color:var(--veta)}
+.box.postup{border-left-color:var(--postup)}.box.postup>.lbl{color:var(--postup)}
+.box.past{border-left-color:var(--past)}.box.past>.lbl{color:var(--past)}
+.box.tip{border-left-color:var(--tip)}.box.tip>.lbl{color:var(--tip)}
+.box ol,.box ul{margin:.4em 0;padding-left:1.3em}
+.ex{font-size:.94em;color:var(--muted);margin-top:.4em}
+.ex b{color:var(--text)}
+.ok{color:var(--postup)}.bad{color:var(--past)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.must li{margin:.25em 0}
+.must .badge{margin:0 0 0 6px;font-size:12px;padding:1px 8px}
+/* buttons */
+button,.btn{font:inherit;font-size:15px;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#1f2430;color:var(--text);padding:7px 14px;transition:all .16s}
+button:hover{border-color:#3a4256;background:#252b39}
+button.primary{background:var(--def);color:#0f1117;border-color:var(--def);font-weight:600}
+button.primary:hover{filter:brightness(1.08)}
+button.ghost{background:transparent}
+button:disabled{opacity:.4;cursor:default}
+input[type=text],input[type=number]{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 10px;width:90px}
+input:focus{outline:none;border-color:var(--def)}
+input[type=range]{accent-color:var(--def);width:100%}
+/* steps */
+.steps{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--postup);border-radius:var(--r);padding:16px 20px;margin:18px 0;box-shadow:var(--sh)}
+.steps .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.steps .title{font-weight:700}
+.steps .task{margin:.5em 0 .8em;padding:10px 14px;background:#12151d;border-radius:10px;border:1px dashed var(--line)}
+.steps .step{display:none;padding:10px 0 10px 42px;position:relative;border-top:1px solid #1f2430;animation:fade .22s ease}
+.steps .step.on{display:block}
+.steps .step::before{content:attr(data-n);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:#1f2a1a;color:var(--postup);font-weight:700;font-size:14px;display:grid;place-items:center}
+.steps .step.final::before{content:"✓";background:var(--postup);color:#0f1117}
+.steps .ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* reveal */
+details.reveal{background:#12151d;border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 14px}
+details.reveal>summary{cursor:pointer;padding:9px 0;color:var(--muted);font-size:15px;list-style:none}
+details.reveal>summary::before{content:"▸ ";transition:.15s}
+details.reveal[open]>summary::before{content:"▾ "}
+details.reveal[open]>summary{color:var(--text)}
+details.reveal>div{padding:0 0 12px}
+.prob{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:14px 0;box-shadow:var(--sh)}
+.prob .q{margin-bottom:6px}
+.lvl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;margin-right:8px}
+.lvl.l1{background:#1d2b1a;color:var(--postup)}.lvl.l2{background:#2e2716;color:var(--tip)}.lvl.l3{background:#2d1820;color:var(--past)}
+/* viz */
+.viz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0;box-shadow:var(--sh)}
+.viz .vgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.viz svg{width:100%;height:auto;background:#0c0e13;border-radius:12px;border:1px solid var(--line);touch-action:none;user-select:none}
+.viz .katex svg{width:100%;height:inherit;background:none;border:0;border-radius:0;touch-action:auto}
+.viz .panel{font-size:15px}
+.readout{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:#12151d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+.readout .k{color:var(--muted)}
+.status{margin-top:10px;padding:8px 12px;border-radius:10px;font-weight:600;font-size:14.5px;background:#1f2430;transition:all .2s}
+.status.good{background:#1d2b1a;color:var(--postup)}
+.status.warn{background:#2e2716;color:var(--tip)}
+.toggles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.toggles label{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;background:#12151d;padding:4px 10px;border-radius:99px;border:1px solid var(--line);cursor:pointer}
+.handle{cursor:grab}
+.handle:active{cursor:grabbing}
+/* quiz */
+.quiz .qitem{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:12px 0}
+.quiz .opts{display:grid;gap:7px;margin-top:8px}
+.quiz .opt{text-align:left;background:#12151d}
+.quiz .opt.right{border-color:var(--postup);background:#1a2617}
+.quiz .opt.wrong{border-color:var(--past);background:#2a1820}
+.quiz .expl{display:none;margin-top:10px;font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.quiz .expl.on{display:block;animation:fade .2s}
+.score{position:sticky;bottom:14px;display:table;margin-left:auto;background:#1f2430;border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-weight:600}
+/* generator */
+.gen .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.gen .typebtn.sel{border-color:var(--def);color:var(--def)}
+.gen .task{font-size:18px;padding:14px 16px;background:#12151d;border-radius:12px;border:1px dashed var(--line);margin:10px 0}
+.gen .fb{margin-top:8px;font-weight:600}
+.streak{color:var(--tip);font-weight:700}
+/* summary */
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sumgrid .box{margin:0}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.katex{font-size:1.06em}
+.katex-display{margin:.7em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.mobilebar{display:none}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  main{min-width:0;overflow-x:clip}
+  .badge{white-space:normal}
+  table.t{display:block;overflow-x:auto;position:relative}
+  .prob,.box,.steps,.hero li,.card{overflow-x:auto}
+  nav.side{display:none}
+  .mobilebar{display:flex;position:sticky;top:0;z-index:5;background:#0c0e13ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 12px;gap:6px;overflow-x:auto}
+  .mobilebar a{white-space:nowrap;font-size:13px;color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+  .mobilebar a.active{color:var(--text);border-color:var(--def)}
+  main{padding:20px 14px 80px}
+  h1{font-size:30px}
+  .viz .vgrid,.grid2,.grid3,.sumgrid{grid-template-columns:1fr}
+  .hero{padding:22px}
+}
+@media print{
+  :root{--bg:#fff;--card:#fff;--card2:#fff;--line:#ccc;--text:#111;--muted:#444}
+  body{background:#fff;color:#111;font-size:12pt}
+  nav.side,.mobilebar,.steps .ctrl,.gen,.viz .toggles,button{display:none!important}
+  .layout{display:block}
+  .steps .step{display:block!important}
+  .quiz .expl{display:block}
+  .card,.box,.steps,.prob,.viz,.hero,.quiz .qitem{box-shadow:none;background:#fff}
+  section{break-inside:avoid-page}
+}
+
+
+/* ===== IEL: schémata, grafy, barvy veličin ===== */
+:root{--cur:#7aa2f7;--volt:#f7768e;--hl:#e0af68;--ink:#d7dbe4;--ink2:#9aa3b2;--grid:#232836}
+.cI{color:var(--cur);font-weight:600}.cU{color:var(--volt);font-weight:600}
+.mark{background:rgba(224,175,104,.16);border-radius:4px;padding:0 4px}
+.legend3{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted);margin:6px 0}
+.legend3 i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+figure.fig{margin:14px 0;text-align:center}
+figure.fig figcaption{font-size:13.5px;color:var(--muted);margin-top:4px}
+.schwrap{background:#0c0e13;border:1px solid var(--line);border-radius:12px;padding:10px;overflow-x:auto}
+svg.sch{max-width:100%;height:auto;overflow:visible;font-family:Inter,system-ui,sans-serif}
+svg.sch .w,svg.sch .ld{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+svg.sch .body{fill:#12151d;stroke:var(--ink);stroke-width:1.7}
+svg.sch .bodyf{fill:var(--ink);stroke:var(--ink);stroke-width:1.2}
+svg.sch .ln{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round}
+svg.sch .dash{fill:none;stroke:var(--ink2);stroke-width:1.3;stroke-dasharray:5 4}
+svg.sch .dot{fill:var(--ink)}
+svg.sch .term{fill:#0c0e13;stroke:var(--ink);stroke-width:1.5}
+svg.sch text{fill:var(--ink);font-size:15px}
+svg.sch text.lab{font-style:italic}
+svg.sch text.val{font-size:12.5px;fill:var(--ink2);font-style:normal}
+svg.sch text.pm{font-size:14px;font-style:normal}
+svg.sch .ia{fill:#0c0e13;stroke:var(--cur);stroke-width:1.6;stroke-linejoin:round}
+svg.sch text.il{fill:var(--cur);font-style:italic}
+svg.sch .ua{stroke:var(--volt);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg.sch text.ul{fill:var(--volt);font-style:italic}
+svg.sch .loop{stroke:var(--cur);stroke-width:1.5;fill:none}
+svg.sch .el{transition:opacity .2s}
+svg.sch.dim .el:not(.hl){opacity:.3}
+svg.sch .el.hl .body{fill:rgba(224,175,104,.35)}
+svg.sch .el.hl .w,svg.sch .el.hl .ld,svg.sch .el.hl .ln{stroke:var(--hl);stroke-width:2.6}
+svg.sch .el.gone{opacity:.1}
+svg.sch .on .ln,svg.sch .on .w{stroke:var(--postup)}
+svg.sch .off{opacity:.35}
+svg.sch .flow{stroke:var(--cur);stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:2 12;animation:flow 1s linear infinite;opacity:.85}
+@keyframes flow{to{stroke-dashoffset:-14}}
+@media (prefers-reduced-motion:reduce){svg.sch .flow{animation:none}}
+svg.plot{display:block;width:100%;height:auto;background:#0c0e13;border:1px solid var(--line);border-radius:12px;font-family:Inter,system-ui,sans-serif}
+svg.plot .ax{stroke:var(--ink2);stroke-width:1.2}
+svg.plot .gr{stroke:var(--grid);stroke-width:.8}
+svg.plot text{fill:var(--ink2);font-size:13px}
+svg.plot text.t{fill:var(--ink);font-size:13.5px}
+svg.plot path{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+svg.plot .s0{stroke:var(--volt)}svg.plot .s1{stroke:var(--cur)}svg.plot .s2{stroke:var(--postup)}svg.plot .s3{stroke:var(--veta)}svg.plot .s4{stroke:var(--tip)}
+svg.plot .sd{stroke:var(--ink2);stroke-dasharray:5 5;stroke-width:1.6}
+svg.plot .sth{stroke-width:1.4!important}
+svg.plot .guide{stroke:var(--tip);stroke-dasharray:4 4;stroke-width:1.2}
+svg.plot circle{stroke:#0c0e13;stroke-width:2}
+svg.plot .ptI{fill:var(--tip)}svg.plot .ptU{fill:var(--volt)}svg.plot .ptG{fill:var(--postup)}
+svg.plot .ph{stroke-width:2.6}
+.ctlgrid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;align-items:center;font-size:15px}
+.ctlgrid output{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;min-width:84px;text-align:right}
+.sw{display:inline-flex;gap:6px;flex-wrap:wrap}
+.sw button.on{border-color:var(--postup);color:var(--postup);background:#1a2617}
+.gen .fld{display:flex;gap:6px;align-items:center;font-size:15px;color:var(--muted)}
+.gen .fld input{width:110px}
+.gen .fld.ok input,.gen .fld.ok select{border-color:var(--postup)}
+.gen .fld.bad input,.gen .fld.bad select{border-color:var(--past)}
+select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 8px}
+.srcnote{font-size:13px;color:var(--muted)}
+.truth{border-collapse:collapse;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:15px;margin:8px 0}
+.truth td,.truth th{border:1px solid var(--line);padding:4px 12px;text-align:center}
+.truth th{color:var(--muted);font-weight:600}
+.truth td.one{color:var(--postup);font-weight:700}
+@media print{svg.plot,.schwrap{background:#fff;border-color:#ccc}
+  svg.sch .w,svg.sch .ld,svg.sch .ln,svg.sch .body{stroke:#111}svg.sch text{fill:#111}svg.sch .bodyf,svg.sch .dot{fill:#111;stroke:#111}svg.sch .body,svg.sch .term,svg.sch .ia{fill:#fff}
+  svg.plot text{fill:#333}svg.plot .gr{stroke:#ddd}svg.plot .ax{stroke:#555}}
+
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side" id="side">
+  <div class="brand">IEL · Elektronika</div>
+  <div class="ch">7 · Polovodiče a dioda</div>
+  <a href="#uvod">Co musíš umět</a>
+  <a href="#intuice">Intuice</a>
+  <a href="#teorie">Teorie</a>
+  <a href="#viz">Interaktivně</a>
+  <a href="#priklady">Řešené příklady</a>
+  <a href="#pasti">Časté chyby</a>
+  <a href="#procvic">Procvičování</a>
+  <a href="#generator">Generátor úloh</a>
+  <a href="#kviz">Kvíz</a>
+  <a href="#shrnuti">Tahák kapitoly</a>
+  <div class="progress"><i id="prog"></i></div>
+  <div class="legend3"><span><i style="background:var(--cur)"></i>proud</span><span><i style="background:var(--volt)"></i>napětí</span><span><i style="background:var(--hl)"></i>právě řešíš</span></div>
+  <div class="muted pn" style="font-size:13px">Předchozí: <a href="IEL_06_stridavy_proud.html">6 · Střídavý proud</a><br>Další: <a href="IEL_08_bipolarni_tranzistor.html">8 · Bipolární tranzistor</a><br><a href="../IEL_trenazer_zkousky.html">Trenažér</a> · <a href="../IEL_tahak.html">Tahák</a> · <a href="../index.html">Přehled IEL</a></div>
+</nav>
+<main>
+<div class="mobilebar" id="mbar">
+  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
+</div>
+
+<section id="uvod" class="wrap">
+  <div class="hero">
+    <span class="badge">IEL · kapitola 7 z 11</span>
+    <span class="badge star">Priorita ★★★</span>
+    <span class="badge">≈ 4 h studia</span>
+    <h1>Polovodiče a dioda</h1>
+    <p class="muted">PN přechod, VA charakteristika, <b>pracovní bod grafickou metodou</b>, usměrňovač a omezovač se sinusovým vstupem a diodová logika. Dioda byla v každé ze zkoušek, které máme, často dvakrát (graficky a průběhy, nebo logika).</p>
+    <h3 style="margin-top:1em">Co musíš umět ke zkoušce</h3>
+    <ul class="must">
+      <li>Pracovní bod diody grafickou metodou přes Théveninův zdroj <span class="badge src">zk. 2021 #1, zk. 1/2023 #3</span></li>
+      <li>Nakreslit výstup jednocestného usměrňovače se sinusovým vstupem <span class="badge src">zk. 2025 #5a, zk. 2/2023 #5a</span></li>
+      <li>Usměrňovač s filtračním kondenzátorem a omezovač se dvěma antiparalelními diodami <span class="badge src">zk. 2/2023 #5b, zk. 2025 #5b, zk. 1/2023 #5b</span></li>
+      <li>Diodová logika AND/OR: pravdivostní tabulka, výstupní napětí a proud rezistorem <span class="badge src">zk. 2021 #5, zk. 2020 #6</span></li>
+      <li>Zenerova dioda jako stabilizátor, LED s rezistorem <span class="badge src">přednáška Polovodiče</span></li>
+    </ul>
+  </div>
+</section>
+<section id="intuice" class="wrap">
+  <h2><span class="num">01</span>Intuice</h2>
+  <p><b>Dioda je ventil.</b> Proud pustí jen jedním směrem, z anody do katody (směr šipky ve značce). V propustném směru na ní ale zůstane skoro stálé napětí: u křemíkové asi <b>0,7 V</b>, u LED podle barvy 1,6 až 3,3 V. V závěrném směru neteče skoro nic, dokud nepřijde průraz (u diody ze zkoušky až kolem −120 V).</p>
+  <p>Proto se dioda nedá řešit Ohmovým zákonem: její proud roste s napětím exponenciálně. Ve zkoušce se to obchází dvěma způsoby: <b>graficky</b> (průsečík charakteristiky diody se zatěžovací přímkou zdroje) nebo <b>modelem</b> „otevřená dioda = zdroj 0,7 V, zavřená = rozpojeno“.</p>
+  <figure class="fig"><div id="introPlot"></div><figcaption>VA charakteristika křemíkové diody: do asi 0,5 V skoro nic, kolem 0,7 V proud prudce roste. Čárkovaně model „0,7 V + spínač“.</figcaption></figure>
+  <div class="box tip"><div class="lbl">Ve zkoušce (11 b, skoro vždy)</div>Buď „<b>určete grafickou metodou</b> přibližnou hodnotu proudu diodou, využijte charakteristiku diody v Obr. 3b“ (zk. 1/2023 #3, zk. 2021 #1, LED ve zk. 2020 #1), nebo „<b>zakreslete výstupní napětí</b> do grafu se sinusovým vstupem“ (zk. 2025 #5, obě zkoušky 2023 #5), nebo diodové hradlo AND/OR (zk. 2021 #5, zk. 2020 #6).</div>
+</section>
+
+<section id="teorie" class="wrap">
+  <h2><span class="num">02</span>Teorie</h2>
+  <div class="box def"><div class="lbl">PN přechod</div>
+    Polovodič typu <b>N</b> (příměs s 5 valenčními elektrony, např. P, As) má přebytek elektronů, typ <b>P</b> (příměs se 3, např. B) přebytek děr. Na styku vznikne <b>ochuzená vrstva</b> bez volných nosičů s vnitřním napětím. Kladné napětí na P (anoda) vrstvu zúží a proud teče (propustný směr), opačné ji rozšíří (závěrný směr, teče jen malý saturační proud $I_S$).
+  </div>
+  <div class="box veta"><div class="lbl">Shockleyova rovnice</div>
+    $$I=I_S\left(e^{\frac{U}{U_T}}-1\right),\qquad U_T=\frac{kT}{q}\approx 25{,}9\ \text{mV při }300\ \text{K}$$
+    $I_S$ je zpětný saturační proud (pA až nA, silně závislý na teplotě), $k=1{,}38\cdot10^{-23}\ \text{J/K}$, $q=1{,}6\cdot10^{-19}\ \text{C}$. Každých asi 60 mV navíc znamená desetkrát větší proud.
+  </div>
+  <table class="t">
+    <tr><th>Model</th><th>Otevřená</th><th>Zavřená</th><th>Kdy</th></tr>
+    <tr><td>1 · ideální spínač</td><td>zkrat, 0 V</td><td>rozpojeno</td><td>velká napětí v obvodu</td></tr>
+    <tr><td>2 · 0,7 V + spínač</td><td>zdroj 0,7 V</td><td>rozpojeno</td><td><b>běžně ve zkoušce</b></td></tr>
+    <tr><td>3 · 0,6 V + $R_D$ + spínač</td><td>0,6 V + odpor</td><td>rozpojeno</td><td>přesnější</td></tr>
+  </table>
+  <div class="box postup"><div class="lbl">Postup · grafická metoda (pracovní bod)</div>
+    <ol>
+      <li>Zbytek obvodu (vše kromě diody) nahraď Théveninovým zdrojem $U_i$, $R_i$ (kapitola 2). Tip ze zadání: „zjistit charakteristiku skutečného zdroje, který pro diodu reprezentuje zbytek obvodu“.</li>
+      <li>Zatěžovací přímka zdroje: $I=\dfrac{U_i-U}{R_i}$. Body: <b>naprázdno</b> $(U_i;\,0)$ a <b>nakrátko</b> $(0;\,U_i/R_i)$.</li>
+      <li>Přímku nakresli do grafu s charakteristikou diody. <b>Průsečík</b> je pracovní bod $(U_D;\,I_D)$.</li>
+      <li>Hodnoty odečti z os, napiš je do tabulky s jednotkami (přibližně stačí).</li>
+    </ol>
+  </div>
+  <div class="box postup"><div class="lbl">Postup · obvod se sinusovým vstupem</div>
+    <ol>
+      <li>Rozhodni, kdy je která dioda otevřená. Typicky jen podle znaménka vstupu a prahu 0,7 V.</li>
+      <li>Pro každý stav napiš výstup: otevřená dioda = zdroj 0,7 V, zavřená = rozpojeno.</li>
+      <li>Nakresli do grafu se vstupem: kde je výstup roven vstupu minus 0,7, kde je nula, kde je oříznutý na ±0,7 V.</li>
+    </ol>
+  </div>
+  <div class="grid2">
+    <div class="box def"><div class="lbl">Jednocestný usměrňovač</div>Dioda v sérii se zátěží. Kladná půlvlna projde (zmenšená o 0,7 V), záporná ne: $u_z=\max(0,\,u_{in}-0{,}7)$. S filtračním kondenzátorem $C_f$ paralelně k zátěži se C nabije na vrchol $U_m-0{,}7$ a mezi vrcholy se vybíjí přes $R_z$ (exponenciála, $\tau=R_zC_f$).</div>
+    <div class="box def"><div class="lbl">Můstkový (dvoucestný)</div>Čtyři diody, v každé půlvlně vedou dvě v sérii: $u_{out}=\max(0,\,|u_{in}|-1{,}4)$. Kmitočet zvlnění je dvojnásobný.</div>
+    <div class="box def"><div class="lbl">Omezovač (ochrana vstupu)</div>Rezistor v sérii a dvě <b>antiparalelní</b> diody k zemi: výstup je oříznutý na $\langle-0{,}7;\,+0{,}7\rangle\ \text{V}$. Diody proti zemi a proti +5 V: $\langle-0{,}7;\,5{,}7\rangle\ \text{V}$.</div>
+    <div class="box def"><div class="lbl">Zenerova dioda</div>Zapojená <b>v závěrném směru</b>, drží napětí $U_Z$ (vyrábí se 3 až 200 V). Stabilizátor: $I_R=\dfrac{U_{in}-U_Z}{R}$, $I_Z=I_R-I_{zátěž}$. Funguje, dokud $I_Z>0$.</div>
+  </div>
+  <div class="box veta"><div class="lbl">Diodová logika (kladná logika, 0 V = 0, 5 V = 1)</div>
+    <div class="grid2">
+      <div><b>AND</b>: rezistor z $+U_{CC}$ do výstupu, diody katodou ke vstupům. Stačí jeden vstup na 0 → jeho dioda vede → $U_Y=0{,}7\ \text{V}$, $I_R=\dfrac{U_{CC}-0{,}7}{R}$. Všechny vstupy 1 → diody zavřené → $U_Y=U_{CC}$, $I_R=0$.</div>
+      <div><b>OR</b>: diody anodou ke vstupům, rezistor z výstupu na zem. Stačí jeden vstup na 1 → $U_Y=5-0{,}7=4{,}3\ \text{V}$, $I_R=4{,}3/R$. Všechny 0 → $U_Y=0$, $I_R=0$.</div>
+    </div>
+  </div>
+</section>
+
+<section id="viz" class="wide">
+  <div class="wrap"><h2><span class="num">03</span>Interaktivně: pracovní bod a průběhy</h2>
+  <p><b>A · Pracovní bod.</b> Měň zdroj a odpor, sleduj, kde zatěžovací přímka (<span class="cU">červeně</span>) protne charakteristiku diody (<span class="cI">modře</span>). Všimni si, že napětí na diodě se skoro nemění, mění se hlavně proud.</p></div>
+  <div class="viz"><div class="vgrid">
+    <div id="llPlot"></div>
+    <div class="panel">
+      <div class="sw" style="margin-bottom:10px"><button id="llSi" class="on">křemíková dioda</button><button id="llLed">dioda ze zk. 1/2023</button></div>
+      <div class="ctlgrid">
+        <label>$U_i$ [V]</label><input type="range" id="llU" min="1" max="10" step="0.1" value="4"><output id="llUo"></output>
+        <label>$R_i$ [Ω]</label><input type="range" id="llR" min="50" max="1000" step="10" value="200"><output id="llRo"></output>
+      </div>
+      <div class="readout" id="llOut"></div>
+    </div>
+  </div></div>
+  <div class="wrap"><p style="margin-top:22px"><b>B · Sinusový vstup.</b> Vstup $u_{in}$ (čárkovaně) s periodou 1 s jako ve zkoušce, výstup <span class="cU">červeně</span>. Přepni obvod a zkus, jak filtrační kondenzátor vyhladí výstup.</p></div>
+  <div class="viz"><div class="vgrid">
+    <div id="rcPlot"></div>
+    <div class="panel">
+      <div class="sw" style="margin-bottom:10px"><button data-r="half" class="on">jednocestný</button><button data-r="filt">+ C<sub>f</sub></button><button data-r="bridge">můstek</button><button data-r="lim">omezovač ±</button><button data-r="clip">1 dioda</button></div>
+      <div class="ctlgrid">
+        <label>$U_m$ [V]</label><input type="range" id="rcU" min="1" max="10" step="0.5" value="5"><output id="rcUo"></output>
+        <label>$\tau=R_zC_f$ [s]</label><input type="range" id="rcT" min="0.1" max="5" step="0.1" value="1"><output id="rcTo"></output>
+      </div>
+      <figure class="fig" id="rcSch" style="margin:8px 0 0"></figure>
+      <div class="readout" id="rcOut"></div>
+    </div>
+  </div></div>
+</section>
+
+<section id="priklady" class="wrap">
+  <h2><span class="num">04</span>Řešené příklady</h2>
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 1 · proud diodou grafickou metodou</div><span class="badge src">zk. 1/2023 #3, zk. 2021 #1</span></div>
+    <div class="task">$R_1=100\ \Omega$, $R_2=120\ \Omega$, $R_3=400\ \Omega$, $U_0=5\ \text{V}$. Dioda D je v sérii s $R_2$, větev $R_2$+D je paralelně k $R_3$, obojí napájeno přes $R_1$. Určete grafickou metodou přibližný proud $I_D$, využijte charakteristiku diody v grafu.</div>
+    <figure class="fig" data-sch="ex1a" data-size="440,220" data-cap="Obvod ze zadání. Pro grafickou metodu nahradíme vše kromě diody Théveninovým zdrojem."></figure>
+    <div class="step" data-n="1" data-hl="R1 R3">Odpoj jen diodu (svorky A, K). Napětí naprázdno je napětí na $R_3$ v děliči $R_1$, $R_3$ (přes $R_2$ bez diody neteče nic): $U_i=5\cdot\dfrac{400}{100+400}=4\ \text{V}$.</div>
+    <div class="step" data-n="2" data-hl="R1 R2 R3">Vnitřní odpor (zdroj zkratovat): $R_i=R_2+R_1\parallel R_3=120+\dfrac{100\cdot400}{500}=120+80=200\ \Omega$.</div>
+    <div class="step" data-n="3">Zatěžovací přímka: naprázdno $(4\ \text{V};\,0)$, nakrátko $(0;\,4/200=20\ \text{mA})$. Spojit přímkou v grafu.</div>
+    <div class="step final" data-n="4"><div id="ex1Plot"></div>Průsečík: $\boxed{I_D\approx12\ \text{mA}}$ při $U_D\approx1{,}5\ \text{V}$. (Z fotky zadání se dá číst jen přibližně, uznává se rozumná tolerance.)</div>
+  </div>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 2 · usměrňovač a omezovač se sinusem 5 V</div><span class="badge src">zk. 2025 #5, zk. 2/2023 #5a, zk. 1/2023 #5b</span></div>
+    <div class="task">Vstup $u_{in}(t)$ je sinus s amplitudou 5 V a periodou 1 s, dioda křemíková (charakteristika: otevírá se kolem 0,7 V, průraz −120 V). Zakreslete (a) výstupní napětí $u_{z1}$ na odporu $R_{z1}$ jednocestného usměrňovače, (b) výstupní napětí na diodách $D_1$, $D_2$ zapojených antiparalelně za rezistorem $R_o$.</div>
+    <div class="grid2"><figure class="fig" data-sch="half" data-size="360,200"></figure><figure class="fig" data-sch="lim" data-size="360,200"></figure></div>
+    <div class="step" data-n="1">Průraz je až při −120 V, vstup má jen −5 V, takže v závěrném směru dioda <b>nikdy nevede</b>. Stačí model 0,7 V + spínač.</div>
+    <div class="step" data-n="2">(a) $u_{in}>0{,}7\ \text{V}$: dioda vede, $u_{z1}=u_{in}-0{,}7$ (vrchol 4,3 V). Jinak dioda zavřená, $i=0$, $u_{z1}=0$.</div>
+    <div class="step" data-n="3"><div id="ex2aPlot"></div>Nakresli půlvlny posunuté o 0,7 V dolů, v záporné půlvlně nulu. Výstup začíná a končí o kousek později a dřív než nulové průchody vstupu.</div>
+    <div class="step" data-n="4">(b) $|u_{in}|\lt0{,}7$: obě diody zavřené, proud $R_o$ nulový, $u_{out}=u_{in}$. Kladně nad 0,7 V vede $D_1$, záporně pod −0,7 V vede $D_2$: výstup drží ±0,7 V, zbytek napětí je na $R_o$.</div>
+    <div class="step final" data-n="5"><div id="ex2bPlot"></div>Výstup je „lichoběžník“ oříznutý na $\pm0{,}7\ \text{V}$. Popsat osy a hodnoty 4,3 V / 0,7 V přímo do grafu.</div>
+  </div>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 3 · diodové hradlo OR</div><span class="badge src">zk. 2021 #5</span></div>
+    <div class="task">Diody anodami na vstupy A, B, katody spojené do výstupu, rezistor $R=2150\ \Omega$ z výstupu na zem. Vyplňte pravdivostní tabulku a pro $U_A=0\ \text{V}$, $U_B=5\ \text{V}$ určete výstupní napětí $U_C$ (výstup se v zadání jmenuje C) a proud rezistorem $I_R$.</div>
+    <figure class="fig" data-sch="or" data-size="360,230"></figure>
+    <div class="step" data-n="1" data-hl="DB R">$U_B=5\ \text{V}$: dioda $D_B$ je v propustném směru a vede: $U_C=5-0{,}7=4{,}3\ \text{V}$.</div>
+    <div class="step" data-n="2" data-hl="DA">Dioda $D_A$ má na anodě 0 V a na katodě 4,3 V, je v závěrném směru, neteče jí nic.</div>
+    <div class="step" data-n="3">$I_R=\dfrac{4{,}3}{2150}=2\ \text{mA}$.</div>
+    <div class="step final" data-n="4"><table class="truth"><tr><th>A</th><th>B</th><th>C</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td class="one">1</td></tr><tr><td>1</td><td>0</td><td class="one">1</td></tr><tr><td>1</td><td>1</td><td class="one">1</td></tr></table>Funkce <b>OR</b>, $U_C=4{,}3\ \text{V}$, $I_R=2\ \text{mA}$.</div>
+  </div>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 4 · diodové hradlo AND</div><span class="badge src">zk. 2020 #6</span></div>
+    <div class="task">Rezistor $R=800\ \Omega$ z $+5\ \text{V}$ do výstupu, diody katodami ke vstupům A, B. Pro $U_A=0$, $U_B=5\ \text{V}$ určete $U_Y$ a $I_R$.</div>
+    <figure class="fig" data-sch="and" data-size="360,230"></figure>
+    <div class="step" data-n="1" data-hl="DA R">$D_A$: anoda přes R na +5 V, katoda na 0 V → vede, $U_Y=0+0{,}7=0{,}7\ \text{V}$.</div>
+    <div class="step" data-n="2" data-hl="DB">$D_B$: anoda 0,7 V, katoda 5 V → zavřená.</div>
+    <div class="step final" data-n="3">$I_R=\dfrac{5-0{,}7}{800}=5{,}375\ \text{mA}$. Tabulka: Y = 1 jen pro A = B = 1, funkce <b>AND</b>.</div>
+  </div>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 5 · Zenerův stabilizátor</div><span class="badge src">přednáška Polovodiče, příklad 2</span></div>
+    <div class="task">$U_{in}=12\ \text{V}$, $R=220\ \Omega$, Zenerova dioda 5 V. Urči proudy bez zátěže a se zátěží $R_Z=220\ \Omega$ a ztrátový výkon diody bez zátěže.</div>
+    <figure class="fig" data-sch="zen" data-size="400,210"></figure>
+    <div class="step" data-n="1" data-hl="R">Na R je $12-5=7\ \text{V}$: $I_R=7/220=31{,}8\ \text{mA}$ (stejně se zátěží i bez ní, dokud dioda stabilizuje).</div>
+    <div class="step" data-n="2" data-hl="Z">Bez zátěže teče všechno diodou: $I_Z=31{,}8\ \text{mA}$, $P_Z=5\cdot0{,}0318=0{,}16\ \text{W}$.</div>
+    <div class="step final" data-n="3" data-hl="RZ Z">Se zátěží: $I_{zátěž}=5/220=22{,}7\ \text{mA}$, diodou zbude $I_Z=31{,}8-22{,}7=9{,}1\ \text{mA}$. Výstup zůstává asi 5 V (v grafu přednášky klesne jen nepatrně, o $\Delta U$).</div>
+  </div>
+</section>
+
+<section id="pasti" class="wrap">
+  <h2><span class="num">05</span>Časté chyby a pasti</h2>
+  <div class="box past"><div class="lbl">Past 1 · přímka přes špatné body</div>Zatěžovací přímka jde z $(U_i;\,0)$ do $(0;\,U_i/R_i)$. Kdo dosadí $U_0$ a $R_1$ místo Théveninova zdroje, dostane jiný průsečík. Nejdřív náhradní zdroj.</div>
+  <div class="box past"><div class="lbl">Past 2 · Ohmův zákon na diodu</div>Dioda nemá odpor. Proud se počítá z rezistoru: $I=(U-0{,}7)/R$, nikdy $U/R_D$.</div>
+  <div class="box past"><div class="lbl">Past 3 · zapomenutých 0,7 V</div>Výstup usměrňovače má vrchol $U_m-0{,}7$, ne $U_m$. Můstek $U_m-1{,}4$. Do grafu to napiš číslem.</div>
+  <div class="box past"><div class="lbl">Past 4 · průraz</div>Dioda z charakteristiky se prorazí až při −120 V. Se vstupem ±5 V v závěrném směru nevede. Neztrácet čas.</div>
+  <div class="box past"><div class="lbl">Past 5 · obrácená logika</div>AND má rezistor nahoru na $U_{CC}$ a diody katodou ke vstupům. OR má rezistor dolů na zem a diody anodou ke vstupům. Podívej se na směr šipky diody.</div>
+  <div class="box past"><div class="lbl">Past 6 · Zenerova dioda „obráceně“</div>Stabilizuje v <b>závěrném</b> směru. V propustném je to obyčejná dioda s 0,7 V.</div>
+</section>
+
+<section id="procvic" class="wrap">
+  <h2><span class="num">06</span>Procvičování</h2>
+  <div class="prob"><div class="q"><span class="lvl l1">základ</span>Červená LED (1,8 V), zdroj 5 V, požadovaný proud 15 mA. Jaký rezistor?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$R=(5-1{,}8)/0{,}015=213\ \Omega$, z řady E12 220 Ω (pak $I=14{,}5\ \text{mA}$).</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Hradlo OR jako v příkladu 3, $R=2150\ \Omega$, ale $U_A=U_B=5\ \text{V}$. Kolik je $U_Y$ a $I_R$?</div>
+    <details class="reveal"><summary>Řešení</summary><div>Obě diody vedou paralelně, $U_Y=4{,}3\ \text{V}$, $I_R=2\ \text{mA}$ (každou diodou asi 1 mA).</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Graficky: $U_i=4\ \text{V}$, $R_i=400\ \Omega$, dioda ze zk. 1/2023. Pracovní bod?</div>
+    <details class="reveal"><summary>Nápověda</summary><div>Přímka z $(4;\,0)$ do $(0;\,10\ \text{mA})$. Zkus ji v interaktivním grafu A.</div></details>
+    <details class="reveal"><summary>Řešení</summary><div>Asi $U_D\approx1{,}47\ \text{V}$, $I_D\approx6{,}3\ \text{mA}$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">těžší</span>Omezovač z přednášky: $R_o$, dioda $D_1$ z výstupu na +5 V (anodou k výstupu) a $D_2$ ze země na výstup (katodou k výstupu). V jakém rozsahu je $u_{out}$ při vstupu ±10 V?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$D_1$ vede nad $5{,}7\ \text{V}$, $D_2$ pod $-0{,}7\ \text{V}$: $u_{out}\in\langle-0{,}7;\,5{,}7\rangle\ \text{V}$. Tak se chrání vstupy logických obvodů.</div></details></div>
+</section>
+
+<section id="generator" class="wrap">
+  <h2><span class="num">07</span>Generátor úloh</h2>
+  <div class="card gen" id="gen"></div>
+</section>
+<section id="kviz" class="wrap">
+  <h2><span class="num">08</span>Rychlý kvíz</h2>
+  <div class="quiz" id="quiz"></div>
+  <div class="score" id="qscore">Skóre: 0 / 0</div>
+</section>
+<section id="shrnuti" class="wrap">
+  <h2><span class="num">09</span>Tahák kapitoly</h2>
+  <div class="sumgrid">
+    <div class="box veta"><div class="lbl">Dioda</div>$I=I_S(e^{U/U_T}-1)$, $U_T\approx26\ \text{mV}$<br>Si: 0,7 V, LED 1,6 až 3,3 V<br>model: otevřená = 0,7 V, zavřená = rozpojeno</div>
+    <div class="box postup"><div class="lbl">Grafická metoda</div>Thévenin $U_i$, $R_i$ → přímka $(U_i;0)$–$(0;U_i/R_i)$ → průsečík s charakteristikou</div>
+    <div class="box def"><div class="lbl">Průběhy, vstup $U_m$</div>jednocestný: $\max(0,u-0{,}7)$<br>můstek: $\max(0,|u|-1{,}4)$<br>antiparalelní: ořez ±0,7 V<br>$C_f$: drží vrchol, vybíjí se přes $R_z$</div>
+    <div class="box def"><div class="lbl">Logika</div>AND: R na +$U_{CC}$; vstup 0 → $U_Y=0{,}7$, $I=(U_{CC}-0{,}7)/R$<br>OR: R na zem; vstup 1 → $U_Y=4{,}3$, $I=4{,}3/R$</div>
+    <div class="box tip"><div class="lbl">Zener</div>$I_R=(U_{in}-U_Z)/R$, $I_Z=I_R-U_Z/R_Z$, $P_Z=U_ZI_Z$</div>
+    <div class="box past"><div class="lbl">Nezapomeň</div>nejdřív Théveninův zdroj, pak přímka<br>0,7 V odečíst ve vrcholu<br>průraz −120 V se ±5 V neuplatní</div>
+  </div>
+</section>
+
+<p class="muted wrap" style="margin-top:24px">Další krok: <a href="IEL_08_bipolarni_tranzistor.html">kapitola 8 · Bipolární tranzistor</a>.</p>
+</main>
+</div>
+<script>
+/* ===== IEL sdílené jádro (vkládá se do každé stránky) ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function renderMath(node){ if(window.renderMathInElement) renderMathInElement(node||document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false}); }
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function pick(a){return a[rnd(0,a.length-1)];}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;}
+const E12=[1,1.2,1.5,1.8,2.2,2.7,3.3,3.9,4.7,5.6,6.8,8.2];
+function rndE(lo,hi){const out=[];for(let d=-1;d<=7;d++)for(const m of E12){const v=+(m*Math.pow(10,d)).toPrecision(3);if(v>=lo&&v<=hi)out.push(v);}return pick(out);}
+/* čísla: desetinná čárka, sig platných číslic */
+function fmt(x,sig=4){
+  if(!isFinite(x)) return x>0?'∞':'−∞';
+  if(Math.abs(x)<1e-12) return '0';
+  let s=Number(x.toPrecision(sig)).toString();
+  if(s.includes('e')){const [m,e]=s.split('e');s=Number(m).toString()+'·10^'+(+e);}
+  return s.replace('-','−').replace('.',',');
+}
+/* inženýrský zápis s předponou: eng(0.0021,'A') -> "2,1 mA" */
+function eng(x,unit='',sig=3){
+  if(!isFinite(x)) return fmt(x)+' '+unit;
+  if(Math.abs(x)<1e-15) return '0 '+unit;
+  const P=[[1e9,'G'],[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n'],[1e-12,'p']];
+  const a=Math.abs(x);let p=P.find(([f])=>a>=f*0.9995)||P[P.length-1];
+  if(unit==='°'||unit==='%'||unit==='rad/s'||unit==='')p=[1,''];
+  return fmt(x/p[0],sig)+' '+p[1]+unit;
+}
+/* TeX verze čísla (desetinná čárka) */
+const tx=(x,sig=4)=>fmt(x,sig).replace('−','-').replace(',','{,}').replace(/·10\^(-?\d+)/,'\\cdot10^{$1}');
+const txe=(x,unit,sig=3)=>{const s=eng(x,unit,sig);const [n,u]=[s.slice(0,s.lastIndexOf(' ')),s.slice(s.lastIndexOf(' ')+1)];return n.replace('−','-').replace(',','{,}')+'\\,\\text{'+u.replace('µ','\\textmu ')+'}';};
+/* parsování odpovědi: "2,5k", "2.5 kΩ", "-3,3 mA", "1e-3", "0,5V" */
+function parseNum(v){
+  if(v==null) return NaN; let s=String(v).trim().replace(/\s+/g,'').replace(/−/g,'-').replace(',','.');
+  if(!s) return NaN;
+  const m=s.match(/^([-+]?\d*\.?\d+(?:e[-+]?\d+)?)([GMkmuµnp]?)(?:Ω|ohm|V|A|F|H|W|s|Hz|rad\/s|°|%)?$/i);
+  if(!m){const f=s.match(/^([-+]?\d+)\/(\d+)$/);return f?(+f[1])/(+f[2]):NaN;}
+  const mult={G:1e9,M:1e6,k:1e3,K:1e3,m:1e-3,u:1e-6,'µ':1e-6,n:1e-9,p:1e-12}[m[2]]||1;
+  return parseFloat(m[1])*mult;
+}
+function near(x,ans,tol=0.02,abs=1e-9){ if(!isFinite(x)) return false; return Math.abs(x-ans)<=Math.max(Math.abs(ans)*tol,abs); }
+
+/* ===== navigace, krokování, odkrývání ===== */
+function onScroll(){
+  const ids=$$('nav.side a[href^="#"]').map(a=>a.getAttribute('href').slice(1));
+  let cur=ids[0];
+  for(const id of ids){const s=document.getElementById(id);if(s&&s.getBoundingClientRect().top<140)cur=id;}
+  $$('nav.side a, #mbar a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+  const h=document.documentElement,p=$('#prog');if(p)p.style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight||1))+'%';
+}
+document.addEventListener('scroll',onScroll,{passive:true});
+function initSteps(root){(root||document).querySelectorAll('.steps').forEach(box=>{
+  if(box.dataset.init)return;box.dataset.init=1;
+  const steps=[...box.querySelectorAll('.step')];let i=0;
+  const ctrl=document.createElement('div');ctrl.className='ctrl';
+  const next=document.createElement('button');next.className='primary';next.textContent='Další krok';
+  const all=document.createElement('button');all.textContent='Ukázat vše';
+  const reset=document.createElement('button');reset.className='ghost';reset.textContent='Od začátku';
+  const cnt=document.createElement('span');cnt.className='muted';cnt.style.cssText='font-size:14px;align-self:center;margin-left:auto';
+  ctrl.append(next,all,reset,cnt);box.appendChild(ctrl);
+  const upd=()=>{steps.forEach((s,k)=>s.classList.toggle('on',k<i));next.disabled=i>=steps.length;cnt.textContent=i+' / '+steps.length;
+    const svg=box.querySelector('svg.sch');if(svg){const cur=steps[i-1];hlSch(svg,cur?cur.dataset.hl:'',cur?cur.dataset.gone:'');}};
+  next.onclick=()=>{i=Math.min(i+1,steps.length);upd();};
+  all.onclick=()=>{i=steps.length;upd();};
+  reset.onclick=()=>{i=0;upd();};
+  upd();
+});}
+window.addEventListener('beforeprint',()=>{$$('details').forEach(d=>d.open=true);$$('.steps .step').forEach(s=>s.classList.add('on'));});
+
+/* ===== kvíz ===== */
+function initQuiz(Q){
+  const box=$('#quiz');if(!box)return;let score=0,done=0;
+  Q.forEach((it,qi)=>{const d=document.createElement('div');d.className='qitem';
+    d.innerHTML=`<div><b>${qi+1}.</b> ${it.q}</div><div class="opts">${it.o.map((o,k)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+k)}) ${o}</button>`).join('')}</div><div class="expl">${it.e}</div>`;
+    box.appendChild(d);
+    d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;done++;
+      const k=+b.dataset.k;if(k===it.a){b.classList.add('right');score++;}else{b.classList.add('wrong');d.querySelector(`.opt[data-k="${it.a}"]`).classList.add('right');}
+      d.querySelector('.expl').classList.add('on');$('#qscore').textContent=`Skóre: ${score} / ${done}`+(done===Q.length?(score>=Q.length-2?'  · výborně':'  · zopakuj si pasti'):'');});
+  });
+}
+
+/* ===== generátor úloh =====
+   TYPES=[{id,name,make:()=>({task, fields:[{l,ans,tol,abs,unit,opts}], sol})}] */
+function initGen(TYPES,rootSel='#gen'){
+  const root=$(rootSel);if(!root)return;
+  root.innerHTML=`<div class="row gtypes"></div><div class="task gtask"></div><div class="row ginput"></div>
+  <div class="row"><button class="primary gcheck">Zkontrolovat</button><button class="gshow">Ukázat postup</button><button class="gnext">Nová úloha →</button><span class="muted" style="margin-left:auto">série: <span class="streak gstreak">0</span></span></div>
+  <div class="fb gfb"></div><div class="gsol"></div>`;
+  let cur=TYPES[0].id,prob=null,streak=0,answered=false;
+  const q=s=>root.querySelector(s);
+  q('.gtypes').innerHTML=TYPES.map(t=>`<button class="typebtn" data-id="${t.id}">${t.name}</button>`).join('');
+  q('.gtypes').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.id;fresh();});
+  function fresh(){
+    q('.gtypes').querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.dataset.id===cur));
+    prob=TYPES.find(t=>t.id===cur).make();answered=false;
+    q('.gtask').innerHTML=prob.task;q('.gfb').textContent='';q('.gsol').innerHTML='';
+    q('.ginput').innerHTML=prob.fields.map((f,k)=>f.opts?`<label class="fld" data-k="${k}">${f.l} <select><option value="">–</option>${f.opts.map(o=>`<option>${o}</option>`).join('')}</select></label>`:`<label class="fld" data-k="${k}">${f.l} <input type="text" autocomplete="off" spellcheck="false"> <span>${f.unit||''}</span></label>`).join('');
+    q('.ginput').querySelectorAll('input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')q('.gcheck').click();}));
+    drawSchIn(q('.gtask'));renderMath(root);
+  }
+  q('.gcheck').onclick=()=>{let ok=true,empty=false;
+    q('.ginput').querySelectorAll('.fld').forEach(l=>{const f=prob.fields[+l.dataset.k];const el=l.querySelector('input,select');const v=el.value;
+      if(!String(v).trim()){empty=true;return;}
+      const good=f.opts?v===f.ans:near(parseNum(v),f.ans,f.tol??0.02,f.abs??1e-9);
+      l.classList.toggle('ok',good);l.classList.toggle('bad',!good);if(!good)ok=false;});
+    const fb=q('.gfb');
+    if(empty){fb.className='fb gfb';fb.textContent='Vyplň všechna pole. Desetinná čárka i předpony (k, m, µ) fungují.';return;}
+    if(ok){fb.className='fb gfb ok';if(!answered)streak++;fb.textContent='✓ Správně! '+(streak>=3?'Série '+streak:'');}
+    else{fb.className='fb gfb bad';streak=0;fb.textContent='✗ Něco nesedí (červené pole). Zkus to znovu nebo si ukaž postup.';}
+    answered=true;q('.gstreak').textContent=streak;};
+  q('.gshow').onclick=()=>{q('.gsol').innerHTML='<div class="box postup" style="margin-top:10px;overflow-x:auto"><div class="lbl">Postup</div>'+prob.sol+'</div>';drawSchIn(q('.gsol'));renderMath(q('.gsol'));if(!answered){streak=0;q('.gstreak').textContent=0;}};
+  q('.gnext').onclick=fresh;
+  fresh();
+}
+
+/* ===== schémata (třída Sch: z původního study guidu k půlsemestrálce, upraveno) ===== */
+function lab(s){
+  s=String(s); if(!s.includes('_')) return esc(s);
+  let out='',low=false;const re=/_(\{[^}]*\}|[^\s_]+)/g;let last=0,m;
+  while((m=re.exec(s))){const pre=s.slice(last,m.index);
+    if(pre){out+=low?`<tspan dy="-4">${esc(pre)}</tspan>`:esc(pre);low=false;} else if(low){out+=`<tspan dy="-4"></tspan>`;low=false;}
+    const sub=m[1].replace(/^\{|\}$/g,'');out+=`<tspan dy="4" font-size="72%" font-style="normal">${esc(sub)}</tspan>`;low=true;last=re.lastIndex;}
+  const rest=s.slice(last); if(rest) out+=low?`<tspan dy="-4">${esc(rest)}</tspan>`:esc(rest);
+  return out;
+}
+class Sch{
+  constructor(w,h,title){this.w=w;this.h=h;this.title=title||'Schéma obvodu';this.o=[];}
+  add(id,inner){this.o.push(`<g class="el"${id?` data-id="${id}"`:''}>${inner}</g>`);return this;}
+  wire(pts,id){return this.add(id,`<path class="w" d="M${pts.map(p=>p.join(' ')).join(' L')}"/>`);}
+  dash(pts){this.o.push(`<path class="dash" d="M${pts.map(p=>p.join(' ')).join(' L')}"/>`);return this;}
+  dot(x,y){this.o.push(`<circle class="dot" cx="${x}" cy="${y}" r="3.3"/>`);return this;}
+  term(x,y,l,dx=0,dy=-10,anchor='middle'){this.o.push(`<circle class="term" cx="${x}" cy="${y}" r="4"/>`);
+    if(l) this.o.push(`<text class="lab" x="${x+dx}" y="${y+dy}" text-anchor="${anchor}">${lab(l)}</text>`);return this;}
+  text(x,y,s,o={}){this.o.push(`<text class="${o.cls||'lab'}" x="${x}" y="${y}" text-anchor="${o.a||'middle'}"${o.fs?` style="font-size:${o.fs}px"`:''}>${o.raw?s:lab(s)}</text>`);return this;}
+  gnd(x,y){this.o.push(`<path class="ln" d="M${x} ${y} v6 M${x-11} ${y+6} h22 M${x-7} ${y+10} h14 M${x-3} ${y+14} h6"/>`);return this;}
+  comp(kind,x1,y1,x2,y2,o={}){
+    const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,mx=(x1+x2)/2,my=(y1+y2)/2,ang=Math.atan2(dy,dx)*180/Math.PI;
+    const BL={R:40,V:28,AC:28,SQ:28,I:28,C:9,L:40,D:16,LED:16,Z:16,M:28,S:30}[kind]||30;
+    const HW={R:7,V:14,AC:14,SQ:14,I:14,C:12,L:7,D:9,LED:9,Z:9,M:14,S:8}[kind]||10;
+    let side=o.side||1;const nx=uy*side,ny=-ux*side;
+    const ax=mx-ux*BL/2,ay=my-uy*BL/2,bx=mx+ux*BL/2,by=my+uy*BL/2;
+    let g=`<path class="ld" d="M${x1} ${y1} L${ax} ${ay} M${bx} ${by} L${x2} ${y2}"/>`;
+    const T=`transform="translate(${mx} ${my}) rotate(${ang})"`;
+    switch(kind){
+      case 'R': g+=`<rect class="body" ${T} x="-20" y="-7" width="40" height="14"/>`;break;
+      case 'V': g+=`<circle class="body" cx="${mx}" cy="${my}" r="14"/><path class="ln" d="M${mx-6} ${my-3} h12 M${mx-6} ${my+3} h12"/>`;break;
+      case 'AC': g+=`<circle class="body" cx="${mx}" cy="${my}" r="14"/><path class="ln" d="M${mx-8} ${my} q4 -7 8 0 q4 7 8 0"/>`;break;
+      case 'SQ': g+=`<circle class="body" cx="${mx}" cy="${my}" r="14"/><path class="ln" d="M${mx-8} ${my+4} h4 v-8 h8 v8 h4" style="stroke-width:1.4"/>`;break;
+      case 'I': {const d=(o.dir||1);g+=`<circle class="body" cx="${mx}" cy="${my}" r="14"/><g ${T}><path class="ln" d="M${-8*d} 0 L${8*d} 0 M${3*d} -4.5 L${8.5*d} 0 L${3*d} 4.5"/></g>`;break;}
+      case 'C': g+=`<g ${T}><path class="ln" d="M-4.5 -12 V12 M4.5 -12 V12" style="stroke-width:2.4"/></g>`;break;
+      case 'L': g+=`<g ${T}><path class="ln" d="M-20 0 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0"/></g>`;break;
+      case 'D': case 'LED': case 'Z': {const r=o.rev?180:0;
+        g+=`<g ${T}><g transform="rotate(${r})"><path class="bodyf" d="M-8 -8 L-8 8 L7 0 Z"/><path class="ln" d="${kind==='Z'?'M4 -10 L7 -8 L7 8 L10 10':'M7 -9 V9'}" style="stroke-width:2"/>`;
+        if(kind==='LED') g+=`<path class="ln" d="M0 10 l7 9 m-4 -1 l4 1 l0 -4 M6 8 l7 9 m-4 -1 l4 1 l0 -4" style="stroke-width:1.3"/>`;
+        g+=`</g></g>`;break;}
+      case 'M': g+=`<circle class="body" cx="${mx}" cy="${my}" r="14"/><text x="${mx}" y="${my+5.5}" text-anchor="middle" style="font-weight:600;font-size:16px">${o.m||'V'}</text>`;break;
+      case 'S': g+=`<g ${T}><circle class="term" cx="-15" cy="0" r="2.6"/><circle class="term" cx="15" cy="0" r="2.6"/><path class="ln" d="${o.closed?'M-13 0 L15 -3':'M-13 0 L13 -13'}"/></g>`;break;
+    }
+    if(kind==='V'&&o.plus){const s=o.plus==='a'?-1:1,px=mx+ux*s*22+nx*13,py=my+uy*s*22+ny*13+5,qx=mx-ux*s*22+nx*13,qy=my-uy*s*22+ny*13+5;
+      g+=`<text class="pm" x="${px}" y="${py}" text-anchor="middle">+</text><text class="pm" x="${qx}" y="${qy}" text-anchor="middle">−</text>`;}
+    const lines=[];if(o.l)lines.push(['lab',o.l]);if(o.v)lines.push(['val',o.v]);
+    if(lines.length){const off=HW+(kind==='V'&&o.plus?20:8)+(o.loff||0);let px=mx+nx*off,py=my+ny*off,anchor='middle';
+      if(Math.abs(nx)>0.5){anchor=nx>0?'start':'end';py=py-(lines.length-1)*7.5+5;} else if(ny<0){py=py-(lines.length-1)*15;} else {py=py+12;}
+      lines.forEach(([c,t],i)=>{g+=`<text class="${c}" x="${px}" y="${py+i*15}" text-anchor="${anchor}">${c==='lab'?lab(t):esc(t)}</text>`;});}
+    if(o.ua){const us=o.ua.side||-side,unx=uy*us,uny=-ux*us,off=HW+9+(o.ua.off||0),half=(BL/2+(o.ua.ext!=null?o.ua.ext:6));const d=o.ua.dir||1;
+      const sx=mx-ux*half*d+unx*off,sy=my-uy*half*d+uny*off,ex=mx+ux*half*d+unx*off,ey=my+uy*half*d+uny*off;
+      g+=this._arrow(sx,sy,ex,ey,'ua');const lx=mx+unx*(off+9),ly=my+uny*(off+9);
+      let an='middle',lyy=ly+5;if(Math.abs(unx)>0.5)an=unx>0?'start':'end';else if(uny<0)lyy=ly-1;else lyy=ly+11;
+      g+=`<text class="ul" x="${lx}" y="${lyy}" text-anchor="${an}">${lab(o.ua.l)}</text>`;}
+    return this.add(o.id||null,g);
+  }
+  _arrow(sx,sy,ex,ey,cls){const L=Math.hypot(ex-sx,ey-sy),ux=(ex-sx)/L,uy=(ey-sy)/L,h=7,w=4;
+    const p1=[ex-ux*h-uy*w,ey-uy*h+ux*w],p2=[ex-ux*h+uy*w,ey-uy*h-ux*w];
+    return `<path class="${cls}" d="M${sx} ${sy} L${ex} ${ey} M${p1[0]} ${p1[1]} L${ex} ${ey} L${p2[0]} ${p2[1]}"/>`;}
+  R(...a){return this.comp('R',...a)} V(...a){return this.comp('V',...a)} Isrc(...a){return this.comp('I',...a)}
+  C(...a){return this.comp('C',...a)} Lc(...a){return this.comp('L',...a)} D(...a){return this.comp('D',...a)}
+  LED(...a){return this.comp('LED',...a)} M(...a){return this.comp('M',...a)}
+  I(x,y,dir,l,o={}){const a={r:0,d:90,l:180,u:270}[dir];
+    let g=`<path class="ia" transform="translate(${x} ${y}) rotate(${a})" d="M-5 -5.5 L6 0 L-5 5.5 Z"/>`;
+    if(l){const p=o.p||(dir==='r'||dir==='l'?'t':'r');const P={t:[x,y-10,'middle'],b:[x,y+20,'middle'],r:[x+10,y+5,'start'],l:[x-10,y+5,'end']}[p];
+      g+=`<text class="il" x="${P[0]+(o.dx||0)}" y="${P[1]+(o.dy||0)}" text-anchor="${P[2]}">${lab(l)}</text>`;}
+    return this.add(o.id||null,g);}
+  U(x1,y1,x2,y2,l,o={}){let g=this._arrow(x1,y1,x2,y2,'ua');
+    if(l){const mx=(x1+x2)/2,my=(y1+y2)/2;g+=`<text class="ul" x="${mx+(o.dx||0)}" y="${my+(o.dy||0)}" text-anchor="${o.a||'middle'}">${lab(l)}</text>`;}
+    return this.add(o.id||null,g);}
+  Uc(x1,y1,x2,y2,bx,by,l,o={}){const cx=(x1+x2)/2+bx,cy=(y1+y2)/2+by;const tx_=x2-cx,ty_=y2-cy,L=Math.hypot(tx_,ty_),ux=tx_/L,uy=ty_/L,h=7,w=4;
+    const p1=[x2-ux*h-uy*w,y2-uy*h+ux*w],p2=[x2-ux*h+uy*w,y2-uy*h-ux*w];
+    let g=`<path class="ua" d="M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2} M${p1[0]} ${p1[1]} L${x2} ${y2} L${p2[0]} ${p2[1]}"/>`;
+    if(l) g+=`<text class="ul" x="${cx+(o.dx||0)}" y="${cy+(o.dy||0)}" text-anchor="${o.a||'middle'}">${lab(l)}</text>`;
+    return this.add(o.id||null,g);}
+  loop(cx,cy,r,cw,l,o={}){const a0=cw?200:-20,a1=cw?470:-290,rad=d=>d*Math.PI/180;
+    const sx=cx+r*Math.cos(rad(a0)),sy=cy+r*Math.sin(rad(a0)),ex=cx+r*Math.cos(rad(a1)),ey=cy+r*Math.sin(rad(a1));
+    const tang=cw?1:-1,tx_=-Math.sin(rad(a1))*tang,ty_=Math.cos(rad(a1))*tang,h=8,w=4.5;
+    const p1=[ex-tx_*h-ty_*w,ey-ty_*h+tx_*w],p2=[ex-tx_*h+ty_*w,ey-ty_*h-tx_*w];
+    let g=`<path class="loop" d="M${sx} ${sy} A${r} ${r} 0 1 ${cw?1:0} ${ex} ${ey}"/><path class="ia" d="M${p1[0]} ${p1[1]} L${ex} ${ey} L${p2[0]} ${p2[1]} Z"/>`;
+    if(l) g+=`<text class="il" x="${cx}" y="${cy+5}" text-anchor="middle">${lab(l)}</text>`;
+    return this.add(o.id||null,g);}
+  /* bipolární tranzistor: (x,y) = střed; NPN: C nahoře, E dole; PNP: E nahoře, C dole */
+  bjt(x,y,pnp,o={}){const top=y-30,bot=y+30;
+    let g=`<path class="ln" d="M${x-30} ${y} H${x-10} M${x-10} ${y-15} V${y+15}" style="stroke-width:2.2"/>`;
+    g+=`<path class="ln" d="M${x-10} ${y-7} L${x+8} ${y-19} V${top} M${x-10} ${y+7} L${x+8} ${y+19} V${bot}"/>`;
+    const arr=pnp?`M${x-2} ${y-17} L${x-10} ${y-8} L${x+1} ${y-9} Z`:`M${x+8} ${y+19} L${x-3} ${y+18} L${x+2} ${y+10} Z`;
+    g+=`<path class="bodyf" d="${arr}"/>`;
+    if(o.circle!==false) g+=`<circle cx="${x}" cy="${y}" r="21" style="fill:none;stroke:var(--ink);stroke-width:1.3"/>`;
+    if(o.labels){g+=`<text class="val" x="${x-30}" y="${y-6}">B</text><text class="val" x="${x+14}" y="${top+12}">${pnp?'E':'C'}</text><text class="val" x="${x+14}" y="${bot-4}">${pnp?'C':'E'}</text>`;}
+    if(o.l) g+=`<text class="lab" x="${x+26}" y="${y+5}">${lab(o.l)}</text>`;
+    return this.add(o.id||null,g);}
+  /* MOSFET: (x,y) střed; G vlevo, D nahoře, S dole (NMOS); PMOS má kroužek na G a S nahoře */
+  mos(x,y,p,o={}){let g=`<path class="ln" d="M${x-26} ${y} H${p?x-15:x-10} M${x-10} ${y-15} V${y+15}" style="stroke-width:2"/>`;
+    if(p) g+=`<circle cx="${x-12.5}" cy="${y}" r="3" style="fill:#0c0e13;stroke:var(--ink);stroke-width:1.5"/>`;
+    g+=`<path class="ln" d="M${x-5} ${y-15} V${y+15}" style="stroke-width:2.4"/><path class="ln" d="M${x-5} ${y-11} H${x+8} V${y-28} M${x-5} ${y+11} H${x+8} V${y+28}"/>`;
+    if(o.l) g+=`<text class="lab" x="${x+14}" y="${y+5}">${lab(o.l)}</text>`;
+    return this.add(o.id||null,g);}
+  /* operační zesilovač: (x,y) = levý horní roh trojúhelníku; vstupy − nahoře (y+15), + dole (y+45), výstup (x+60,y+30) */
+  oz(x,y,o={}){const inv=o.plusTop;let g=`<path class="body" d="M${x} ${y} L${x+60} ${y+30} L${x} ${y+60} Z"/>`;
+    g+=`<text class="pm" x="${x+9}" y="${y+20}">${inv?'+':'−'}</text><text class="pm" x="${x+9}" y="${y+50}">${inv?'−':'+'}</text>`;
+    if(o.vz) g+=`<text class="val" x="${x-6}" y="${y+(inv?40:10)}" text-anchor="end">vz</text>`;
+    return this.add(o.id||null,g);}
+  raw(s){this.o.push(s);return this;}
+  svg(){return `<svg class="sch" viewBox="0 0 ${this.w} ${this.h}" width="${this.w}" role="img" aria-label="${esc(this.title)}">${this.o.join('')}</svg>`;}
+}
+const SCH={};
+function drawSch(el){const f=SCH[el.dataset.sch];if(!f)return;const [w,h]=(el.dataset.size||'420,240').split(',').map(Number);
+  const s=new Sch(w,h,el.dataset.title||el.getAttribute('aria-label'));f(s,el);
+  el.innerHTML=`<div class="schwrap">${s.svg()}</div>`+(el.dataset.cap?`<figcaption>${el.dataset.cap}</figcaption>`:'');}
+function drawSchIn(root){$$('[data-sch]',root||document).forEach(drawSch);}
+function schHTML(w,h,f,cap){const s=new Sch(w,h);f(s);return `<figure class="fig"><div class="schwrap">${s.svg()}</div>${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;}
+function hlSch(svg,ids,gone){if(!svg)return;const want=(ids||'').split(/\s+/).filter(Boolean),g=(gone||'').split(/\s+/).filter(Boolean);
+  svg.classList.toggle('dim',want.length>0);
+  $$('.el',svg).forEach(e=>{const t=(e.dataset.id||'').split(/\s+/);e.classList.toggle('hl',want.some(w=>t.includes(w)));e.classList.toggle('gone',g.some(w=>t.includes(w)));});}
+
+/* ===== grafy ===== */
+function niceTicks(a,b,n=5){const span=b-a,step0=span/n,mag=Math.pow(10,Math.floor(Math.log10(step0))),r=step0/mag;
+  const step=(r<1.5?1:r<3?2:r<7?5:10)*mag,out=[];for(let v=Math.ceil(a/step-1e-9)*step;v<=b+1e-9*step;v+=step)out.push(Math.abs(v)<1e-12?0:v);return out;}
+let _plotId=0;
+function plot(o){
+  const W=o.w||520,H=o.h||300,m=Object.assign({l:52,r:16,t:16,b:40},o.m||{});const id='cp'+(++_plotId);
+  const [x0,x1]=o.x,[y0,y1]=o.y;
+  const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r), Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);
+  let s=`<svg class="plot" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.title||'Graf')}">`;
+  const xt=o.xt||niceTicks(x0,x1,o.nx||6),yt=o.yt||niceTicks(y0,y1,o.ny||5);
+  xt.forEach(v=>{s+=`<line class="gr" x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}"/><text x="${X(v)}" y="${H-m.b+16}" text-anchor="middle">${o.xf?o.xf(v):fmt(v,3)}</text>`});
+  yt.forEach(v=>{s+=`<line class="gr" x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${o.yf?o.yf(v):fmt(v,3)}</text>`});
+  const zy=(y0<=0&&y1>=0)?Y(0):H-m.b,zx=(x0<=0&&x1>=0)?X(0):m.l;
+  s+=`<line class="ax" x1="${m.l}" x2="${W-m.r}" y1="${zy}" y2="${zy}"/><line class="ax" x1="${zx}" x2="${zx}" y1="${m.t}" y2="${H-m.b}"/>`;
+  if(o.xl) s+=`<text class="t" x="${W-m.r}" y="${H-6}" text-anchor="end">${lab(o.xl)}</text>`;
+  if(o.yl) s+=`<text class="t" x="${zx+6}" y="${m.t+12}" text-anchor="start">${lab(o.yl)}</text>`;
+  s+=`<clipPath id="${id}"><rect x="${m.l}" y="${m.t-2}" width="${W-m.l-m.r}" height="${H-m.t-m.b+4}"/></clipPath><g clip-path="url(#${id})">`;
+  (o.guides||[]).forEach(g=>{if(g.x!=null)s+=`<line class="guide" x1="${X(g.x)}" x2="${X(g.x)}" y1="${Y(g.y0!=null?g.y0:y0)}" y2="${Y(g.y1!=null?g.y1:y1)}"/>`;
+    if(g.y!=null)s+=`<line class="guide" y1="${Y(g.y)}" y2="${Y(g.y)}" x1="${X(g.x0!=null?g.x0:x0)}" x2="${X(g.x1!=null?g.x1:x1)}"/>`;});
+  (o.series||[]).forEach(se=>{if(!se.pts.length)return;s+=`<path class="${se.c||'s0'}" d="M${se.pts.map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' L')}"/>`;});
+  (o.arrows||[]).forEach(a=>{const [ax,ay,bx,by]=[X(a.x0),Y(a.y0),X(a.x1),Y(a.y1)];const L=Math.hypot(bx-ax,by-ay)||1,ux=(bx-ax)/L,uy=(by-ay)/L;
+    s+=`<path class="${a.c||'s0'} ph" d="M${ax} ${ay} L${bx} ${by} M${bx-ux*10-uy*5} ${by-uy*10+ux*5} L${bx} ${by} L${bx-ux*10+uy*5} ${by-uy*10-ux*5}"/>`;
+    if(a.l)s+=`<text class="t" x="${bx+(a.dx||6)}" y="${by+(a.dy||-6)}">${lab(a.l)}</text>`;});
+  s+=`</g>`;
+  (o.pts||[]).forEach(p=>{s+=`<circle class="${p.c||'ptI'}" cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.r||5.5}"/>`;
+    if(p.l)s+=`<text class="t" x="${X(p.x)+(p.dx||9)}" y="${Y(p.y)+(p.dy||-8)}" text-anchor="${p.a||'start'}">${lab(p.l)}</text>`;});
+  (o.labels||[]).forEach(t=>{s+=`<text class="t" x="${X(t.x)+(t.dx||0)}" y="${Y(t.y)+(t.dy||0)}" text-anchor="${t.a||'start'}" style="${t.c?'fill:var(--'+t.c+')':''}">${lab(t.t)}</text>`});
+  return s+'</svg>';
+}
+const linspace=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
+/* posuvníky: <input type=range data-o="out"> -> aktualizuje <output id=out> přes fn */
+function bindSliders(root,fn){$$('input[type=range]',root).forEach(r=>r.addEventListener('input',fn));fn();}
+
+window.addEventListener('load',()=>{drawSchIn(document);initSteps();renderMath(document.body);window.PAGE_INIT&&window.PAGE_INIT();onScroll();});
+
+</script>
+<script>
+/* ===== modely diod ===== */
+const DSI={Is:1e-14,nv:0.02585,name:'Si'};
+const DLED={Is:3.386e-11,nv:0.077085,name:'zk. 1/2023'};   /* proloženo charakteristikou ze zadání: 5 mA při 1,45 V, 35 mA při 1,6 V */
+const dI=(d,U)=>d.Is*(Math.exp(U/d.nv)-1);
+const dU=(d,I)=>d.nv*Math.log(I/d.Is+1);
+function opPoint(d,Ui,Ri){let a=0,b=Ui;for(let k=0;k<80;k++){const m=(a+b)/2;if(dI(d,m)-(Ui-m)/Ri>0)b=m;else a=m;}const U=(a+b)/2;return {U,I:(Ui-U)/Ri};}
+function charPts(d,Umax,Imax){const pts=[];for(let k=0;k<=160;k++){const I=Imax*1.2*k/160;const U=dU(d,I);if(U<=Umax)pts.push([U,I]);}return [[0,0],...pts];}
+
+/* ===== schémata ===== */
+SCH.ex1a=s=>{
+  s.V(70,190,70,40,{l:'U_0',v:'5 V',plus:'b'});
+  s.R(70,40,200,40,{id:'R1',l:'R_1',v:'100 Ω'});
+  s.wire([[200,40],[340,40]]);s.dot(200,40);
+  s.R(200,40,200,110,{id:'R2',l:'R_2',v:'120 Ω'});
+  s.D(200,110,200,190,{id:'D',l:'D',ua:{l:'U_D',dir:1}});
+  s.R(340,40,340,190,{id:'R3',l:'R_3',v:'400 Ω'});
+  s.wire([[70,190],[340,190]]);s.dot(200,190);
+  s.I(200,128,'d','I_D',{p:'r'});
+};
+function rectSch(s,kind){
+  s.comp('AC',40,170,40,50,{l:'u_{in}'});
+  if(kind==='lim'||kind==='clip'){
+    s.R(40,50,160,50,{id:'R',l:'R_o'});s.wire([[160,50],[320,50]]);s.dot(200,50);s.dot(200,170);
+    s.D(200,50,200,170,{id:'D1',l:kind==='lim'?'D_1':'D'});
+    if(kind==='lim'){s.D(260,170,260,50,{id:'D2',l:'D_2',side:-1});s.dot(260,50);s.dot(260,170);}
+    s.wire([[40,170],[320,170]]);s.term(320,50);s.term(320,170);s.U(334,62,334,158,'u_{out}',{dx:8,a:'start'});
+    return;}
+  s.wire([[40,50],[90,50]]);s.D(90,50,170,50,{id:'D',l:'D'});s.wire([[170,50],[290,50]]);s.I(250,50,'r','i_z');
+  if(kind==='filt'){s.C(210,50,210,170,{id:'C',l:'C_f',side:-1});s.dot(210,50);s.dot(210,170);}
+  s.R(290,50,290,170,{id:'R',l:'R_z',side:-1,ua:{l:'u_z',dir:1}});
+  s.wire([[40,170],[290,170]]);
+}
+SCH.half=s=>rectSch(s,'half');
+SCH.lim=s=>rectSch(s,'lim');
+SCH.or=s=>{
+  s.term(40,50,'A',-14,5,'end');s.term(40,120,'B',-14,5,'end');
+  s.wire([[40,50],[70,50]]);s.wire([[40,120],[70,120]]);
+  s.D(70,50,170,50,{id:'DA',l:'D_A'});s.D(70,120,170,120,{id:'DB',l:'D_B'});
+  s.wire([[170,50],[170,120]]);s.dot(170,50);s.dot(170,120);
+  s.R(170,120,170,200,{id:'R',l:'R',v:'2150 Ω'});s.gnd(170,200);
+  s.wire([[170,50],[300,50]]);s.term(300,50,'C',0,-12);
+  s.I(170,133,'d','I_R',{p:'l'});
+};
+SCH.and=s=>{
+  s.term(170,22,'+5 V',14,5,'start');
+  s.R(170,22,170,100,{id:'R',l:'R',v:'800 Ω'});s.I(170,40,'d','I_R',{p:'l'});
+  s.wire([[170,100],[300,100]]);s.term(300,100,'Y',0,-12);s.dot(170,100);
+  s.D(170,100,70,100,{id:'DA',l:'D_A'});s.wire([[70,100],[40,100]]);s.term(40,100,'A',-14,5,'end');
+  s.wire([[170,100],[170,175]]);
+  s.D(170,175,70,175,{id:'DB',l:'D_B'});s.wire([[70,175],[40,175]]);s.term(40,175,'B',-14,5,'end');
+};
+SCH.zen=s=>{
+  s.V(60,170,60,50,{l:'U_{in}',v:'12 V',plus:'b'});
+  s.R(60,50,200,50,{id:'R',l:'R',v:'220 Ω'});s.I(170,50,'r','I_R');
+  s.comp('Z',200,170,200,50,{id:'Z',l:'5 V',side:-1});
+  s.wire([[200,50],[330,50]]);s.dot(200,50);s.dot(200,170);s.I(200,80,'d','I_Z',{p:'l'});
+  s.R(330,50,330,170,{id:'RZ',l:'R_Z',v:'220 Ω'});
+  s.wire([[60,170],[330,170]]);
+};
+
+/* ===== průběhy se sinusovým vstupem ===== */
+const sinIn=(Um,t)=>Um*Math.sin(2*Math.PI*t);
+function rectOut(kind,Um,tau,T=2.5,n=500){const pts=[],inp=[];let prev=0;
+  for(let k=0;k<=n;k++){const t=T*k/n,u=sinIn(Um,t);inp.push([t,u]);let y;
+    if(kind==='half')y=Math.max(0,u-0.7);
+    else if(kind==='bridge')y=Math.max(0,Math.abs(u)-1.4);
+    else if(kind==='lim')y=Math.max(-0.7,Math.min(0.7,u));
+    else if(kind==='clip')y=Math.min(0.7,u);
+    else {const dec=prev*Math.exp(-(T/n)/tau);y=Math.max(u-0.7,dec,0);}
+    prev=y;pts.push([t,y]);}
+  return {pts,inp};}
+const RDESC={
+  half:(Um)=>['jednocestný usměrňovač','vrchol $U_m-0{,}7$ = '+fmt(Um-0.7,3)+' V, záporná půlvlna 0'],
+  filt:(Um)=>['jednocestný s $C_f$','nabije se na '+fmt(Um-0.7,3)+' V, mezi vrcholy se vybíjí s $\\tau=R_zC_f$'],
+  bridge:(Um)=>['můstek (4 diody)','obě půlvlny kladně, vrchol $U_m-1{,}4$ = '+fmt(Math.max(0,Um-1.4),3)+' V'],
+  lim:()=>['omezovač, antiparalelní diody','výstup oříznutý na ±0,7 V'],
+  clip:()=>['omezovač s jednou diodou','kladně ořez na 0,7 V, záporná půlvlna projde celá']};
+let rcKind='half';
+function rcUpd(){
+  const Um=+$('#rcU').value,tau=+$('#rcT').value;$('#rcUo').textContent=fmt(Um)+' V';$('#rcTo').textContent=fmt(tau)+' s';
+  $('#rcT').disabled=rcKind!=='filt';
+  const r=rectOut(rcKind,Um,tau);const ym=Math.max(Um,1)*1.1;
+  $('#rcPlot').innerHTML=plot({x:[0,2.5],y:[-ym,ym],w:540,h:300,xl:'t [s]',yl:'u [V]',xt:[0,0.5,1,1.5,2,2.5],series:[{pts:r.inp,c:'sd'},{pts:r.pts,c:'s0'}],guides:[{y:0.7},{y:-0.7}]});
+  const sch=new Sch(360,200,'Schéma');if(rcKind==='bridge'){sch.text(180,95,'čtyři diody v můstku, zátěž R_z',{cls:'val'});sch.text(180,120,'(schéma v přednášce Polovodiče)',{cls:'val'});}else rectSch(sch,rcKind);
+  $('#rcSch').innerHTML=sch.svg();
+  const d=RDESC[rcKind](Um);
+  $('#rcOut').innerHTML=`<span class="k">obvod</span><span>${d[0]}</span><span class="k">výstup</span><span>${d[1]}</span>`;renderMath($('#rcOut'));
+}
+let llD=DSI;
+function llUpd(){
+  const Ui=+$('#llU').value,Ri=+$('#llR').value;$('#llUo').textContent=fmt(Ui)+' V';$('#llRo').textContent=fmt(Ri)+' Ω';
+  const Ik=Ui/Ri,op=opPoint(llD,Ui,Ri),Imax=Ik*1.15;
+  $('#llPlot').innerHTML=plot({x:[0,Ui*1.05],y:[0,Imax*1000],w:540,h:320,xl:'U [V]',yl:'I [mA]',
+    series:[{pts:charPts(llD,Ui*1.05,Imax).map(p=>[p[0],p[1]*1000]),c:'s1'},{pts:[[Ui,0],[0,Ik*1000]],c:'s0'}],
+    guides:[{x:op.U,y1:op.I*1000},{y:op.I*1000,x1:op.U}],
+    pts:[{x:op.U,y:op.I*1000,c:'ptG',l:'P',dx:10,dy:-8},{x:Ui,y:0,c:'ptU',r:4},{x:0,y:Ik*1000,c:'ptU',r:4}]});
+  const Um=llD===DSI?0.7:1.5,Im=Math.max(0,(Ui-Um)/Ri);
+  $('#llOut').innerHTML=`<span class="k">nakrátko</span><span>${eng(Ik,'A')}</span><span class="k">U<sub>D</sub></span><span>${fmt(op.U,3)} V</span><span class="k">I<sub>D</sub></span><span>${eng(op.I,'A')}</span><span class="k">model ${fmt(Um)} V</span><span>${eng(Im,'A')}</span>`;
+}
+
+/* ===== generátor ===== */
+function charTaskPlot(){const d=DLED;return plot({x:[0,5],y:[0,35],w:460,h:260,xl:'U [V]',yl:'I [mA]',xt:[0,0.5,1,1.5,2,2.5,3,3.5,4,4.5,5],yt:[0,5,10,15,20,25,30,35],
+  xf:v=>v%1===0?fmt(v):'',series:[{pts:charPts(d,5,0.035).map(p=>[p[0],p[1]*1000]),c:'s1'}]});}
+const GEN=[
+ {id:'graf',name:'Graficky (charakteristika)',make(){const Ui=pick([3,4,5,4]),Ri=pick([100,150,200,250,300,400]);const op=opPoint(DLED,Ui,Ri);
+  return {task:`Zbytek obvodu je nahrazen zdrojem $U_i=${Ui}\\ \\text{V}$, $R_i=${Ri}\\ \\Omega$. Grafickou metodou urči pracovní bod diody s touto charakteristikou (stačí přibližně):<div style="max-width:470px">${charTaskPlot()}</div>`,
+   fields:[{l:'U_D =',ans:op.U,unit:'V',abs:0.12},{l:'I_D =',ans:op.I,unit:'A',tol:0.12,abs:0.0015}],
+   sol:`<p>Přímka z $(${Ui}\\ \\text{V};\\,0)$ do $(0;\\,${tx(Ui/Ri*1000,3)}\\ \\text{mA})$. Průsečík asi $U_D\\approx${tx(op.U,3)}\\ \\text{V}$, $I_D\\approx${tx(op.I*1000,3)}\\ \\text{mA}$ (kontrola: $(${Ui}-${tx(op.U,3)})/${Ri}=${tx(op.I*1000,3)}\\ \\text{mA}$).</p>`};}},
+ {id:'ser',name:'Model 0,7 V',make(){const U=pick([3,5,9,12]),R=rndE(100,4700),fwd=Math.random()<0.75;const I=fwd?(U-0.7)/R:0;
+  return {task:`Sériově zdroj $${U}\\ \\text{V}$, rezistor $${txe(R,'Ω')}$ a křemíková dioda zapojená ${fwd?'v <b>propustném</b>':'v <b>závěrném</b>'} směru. Model 0,7 V + spínač. Urči proud a napětí na rezistoru.`,
+   fields:[{l:'I =',ans:I,unit:'A',abs:2e-6},{l:'U_R =',ans:I*R,unit:'V',abs:0.01}],
+   sol:fwd?`<p>Dioda vede: $I=\\dfrac{${U}-0{,}7}{${txe(R,'Ω')}}=${txe(I,'A')}$, $U_R=${tx(U-0.7)}\\ \\text{V}$.</p>`:`<p>Dioda je zavřená, $I=0$, $U_R=0$ (celé napětí je na diodě).</p>`};}},
+ {id:'log',name:'Diodová logika',make(){const and=Math.random()<0.5,R=pick([800,1000,2150,2200,4700,1500]),A=pick([0,5]),B=pick([0,5]);
+  let U,I;if(and){U=(A===0||B===0)?0.7:5;I=U===5?0:(5-0.7)/R;}else{U=(A===5||B===5)?4.3:0;I=U/R;}
+  const desc=and?`Rezistor $R=${R}\\ \\Omega$ z $+5\\ \\text{V}$ do výstupu Y, diody katodami ke vstupům A, B`:`Diody anodami ke vstupům A, B, katodami do výstupu Y, rezistor $R=${R}\\ \\Omega$ z Y na zem`;
+  return {task:`${desc}. $U_A=${A}\\ \\text{V}$, $U_B=${B}\\ \\text{V}$, dioda 0,7 V. Urči $U_Y$, $I_R$ a funkci hradla.`,
+   fields:[{l:'U_Y =',ans:U,unit:'V',abs:0.02},{l:'I_R =',ans:I,unit:'A',abs:2e-6},{l:'funkce:',ans:and?'AND':'OR',opts:['AND','OR','NAND','NOR']}],
+   sol:and?`<p>${U===5?'Oba vstupy 1: diody zavřené, $U_Y=5\\ \\text{V}$, $I_R=0$.':`Vstup na 0 V: jeho dioda vede, $U_Y=0{,}7\\ \\text{V}$, $I_R=\\dfrac{5-0{,}7}{${R}}=${txe(I,'A')}$.`} Funkce AND.</p>`
+     :`<p>${U===0?'Oba vstupy 0: nic neteče, $U_Y=0$, $I_R=0$.':`Vstup na 5 V: jeho dioda vede, $U_Y=4{,}3\\ \\text{V}$, $I_R=\\dfrac{4{,}3}{${R}}=${txe(I,'A')}$.`} Funkce OR.</p>`};}},
+ {id:'zen',name:'Zenerův stabilizátor',make(){const Uz=pick([3.3,5.1,5,6.2,9.1]),Uin=pick([12,15,24]),R=rndE(100,470);const IR=(Uin-Uz)/R;let RL=rndE(220,4700);if(Uz/RL>=IR*0.9)RL=rndE(2200,10000);const IL=Uz/RL,IZ=IR-IL;
+  return {task:`Stabilizátor: $U_{in}=${Uin}\\ \\text{V}$, $R=${R}\\ \\Omega$, Zenerova dioda $${tx(Uz)}\\ \\text{V}$, zátěž $R_Z=${txe(RL,'Ω')}$. Urči $I_R$, $I_Z$ a ztrátový výkon diody.`,
+   fields:[{l:'I_R =',ans:IR,unit:'A'},{l:'I_Z =',ans:IZ,unit:'A'},{l:'P_Z =',ans:IZ*Uz,unit:'W'}],
+   sol:`<p>$I_R=\\dfrac{${Uin}-${tx(Uz)}}{${R}}=${txe(IR,'A')}$, $I_{zátěž}=\\dfrac{${tx(Uz)}}{${txe(RL,'Ω')}}=${txe(IL,'A')}$, $I_Z=${txe(IZ,'A')}$, $P_Z=${tx(Uz)}\\cdot I_Z=${txe(IZ*Uz,'W')}$.</p>`};}},
+ {id:'led',name:'Rezistor k LED',make(){const led=pick([['červená',1.8],['zelená',2.1],['žlutá',2.0],['modrá',3.1],['bílá',3.3]]),U=pick([5,9,12]),I=pick([5,10,15,20])*1e-3;const R=(U-led[1])/I;
+  return {task:`${led[0][0].toUpperCase()+led[0].slice(1)} LED ($U_{LED}=${tx(led[1])}\\ \\text{V}$) má svítit proudem $${txe(I,'A')}$ ze zdroje $${U}\\ \\text{V}$. Jaký předřadný rezistor a jaký výkon na LED?`,
+   fields:[{l:'R =',ans:R,unit:'Ω'},{l:'P_LED =',ans:led[1]*I,unit:'W'}],
+   sol:`<p>$R=\\dfrac{${U}-${tx(led[1])}}{${txe(I,'A')}}=${txe(R,'Ω')}$, $P=${tx(led[1])}\\cdot${txe(I,'A')}=${txe(led[1]*I,'W')}$.</p>`};}},
+ {id:'prub',name:'Průběh se sinusem',make(){const k=pick(['half','bridge','lim','clip','half']),Um=pick([5,5,10,3,8]);
+  const mx={half:Um-0.7,bridge:Um-1.4,lim:0.7,clip:0.7}[k],mn={half:0,bridge:0,lim:-0.7,clip:-Um}[k];
+  const name={half:'jednocestný usměrňovač (dioda v sérii, výstup na zátěži)',bridge:'můstkový usměrňovač (výstup na zátěži)',lim:'rezistor a dvě antiparalelní diody k zemi (výstup na diodách)',clip:'rezistor a jedna dioda k zemi anodou k výstupu (výstup na diodě)'}[k];
+  return {task:`Vstup je sinus s amplitudou $${Um}\\ \\text{V}$, diody křemíkové (0,7 V, průraz daleko). Obvod: ${name}. Jaké je maximum a minimum výstupního napětí?`,
+   fields:[{l:'u_max =',ans:mx,unit:'V',abs:0.05},{l:'u_min =',ans:mn,unit:'V',abs:0.05}],
+   sol:`<p>${RDESC[k](Um)[1]}.</p><div style="max-width:460px">${plot({x:[0,2],y:[-Um*1.1,Um*1.1],w:460,h:220,xl:'t [s]',yl:'u [V]',series:[{pts:rectOut(k,Um,1,2).inp,c:'sd'},{pts:rectOut(k,Um,1,2).pts,c:'s0'}]})}</div>`};}}
+];
+
+window.PAGE_INIT=()=>{
+  const ch=[];for(let k=0;k<=200;k++){const U=-1+1.85*k/200;ch.push([U,dI(DSI,U)]);}
+  $('#introPlot').innerHTML=plot({x:[-1,1],y:[-0.05,0.2],w:560,h:280,xl:'U [V]',yl:'I [A]',series:[{pts:ch.filter(p=>p[1]<0.3),c:'s1'},{pts:[[-1,0],[0.7,0],[0.7,0.2]],c:'sd'}],
+    labels:[{x:0.68,y:0.17,t:'0,7 V',a:'end'},{x:-0.95,y:0.03,t:'závěrný směr: skoro 0'},{x:0.1,y:0.1,t:'propustný',c:'cur'}]});
+  const op=opPoint(DLED,4,200);
+  $('#ex1Plot').innerHTML=plot({x:[0,4.5],y:[0,35],w:540,h:300,xl:'U [V]',yl:'I [mA]',yt:[0,5,10,15,20,25,30,35],
+    series:[{pts:charPts(DLED,4.5,0.035).map(p=>[p[0],p[1]*1000]),c:'s1'},{pts:[[4,0],[0,20]],c:'s0'}],guides:[{x:op.U,y1:op.I*1000},{y:op.I*1000,x1:op.U}],
+    pts:[{x:4,y:0,c:'ptU',r:4.5,l:'4 V naprázdno',dy:-10,dx:-90},{x:0,y:20,c:'ptU',r:4.5,l:'20 mA nakrátko',dx:10,dy:-4},{x:op.U,y:op.I*1000,c:'ptG',l:'≈ 1,5 V; 12 mA',dx:12,dy:-10}]});
+  const a=rectOut('half',5,1),b=rectOut('lim',5,1);
+  const rp=(r,lbls)=>plot({x:[0,2.5],y:[-5.5,5.5],w:540,h:260,xl:'t [s]',yl:'u [V]',xt:[0,0.5,1,1.5,2,2.5],series:[{pts:r.inp,c:'sd'},{pts:r.pts,c:'s0'}],labels:lbls});
+  $('#ex2aPlot').innerHTML=rp(a,[{x:0.55,y:3.2,t:'vrchol 4,3 V',c:'volt'},{x:0.62,y:-4.6,t:'u_{in} (čárkovaně)'}]);
+  $('#ex2bPlot').innerHTML=rp(b,[{x:0.3,y:1.3,t:'+0,7 V',c:'volt'},{x:0.6,y:-1.7,t:'−0,7 V',c:'volt'}]);
+  $('#llSi').onclick=()=>{llD=DSI;$('#llSi').classList.add('on');$('#llLed').classList.remove('on');llUpd();};
+  $('#llLed').onclick=()=>{llD=DLED;$('#llLed').classList.add('on');$('#llSi').classList.remove('on');llUpd();};
+  $$('#viz [data-r]').forEach(b=>b.onclick=()=>{rcKind=b.dataset.r;$$('#viz [data-r]').forEach(x=>x.classList.toggle('on',x===b));rcUpd();});
+  bindSliders($('#viz'),()=>{llUpd();rcUpd();});initGen(GEN);};
+initQuiz([
+ {q:'V propustném směru je na křemíkové diodě přibližně…',o:['0 V','0,2 V','0,7 V','5 V'],a:2,e:'Model 0,7 V + spínač.'},
+ {q:'Zatěžovací přímka zdroje $U_i$, $R_i$ prochází body…',o:['$(U_i;0)$ a $(0;U_i/R_i)$','$(0;0)$ a $(U_i;U_i/R_i)$','$(U_i;U_i/R_i)$ a $(0;0)$','$(0,7;0)$ a $(U_i;0)$'],a:0,e:'Naprázdno a nakrátko.'},
+ {q:'Vrchol výstupu jednocestného usměrňovače se vstupem 5 V je…',o:['5 V','4,3 V','3,6 V','0,7 V'],a:1,e:'$5-0{,}7$.'},
+ {q:'Dvě antiparalelní diody za rezistorem omezí výstup na…',o:['0 až 0,7 V','±0,7 V','±5 V','−0,7 až 5,7 V'],a:1,e:'Kladně vede jedna, záporně druhá.'},
+ {q:'Diodové OR s R = 2150 Ω, jeden vstup 5 V. Proud rezistorem je…',o:['2,33 mA','2 mA','0 mA','4,3 mA'],a:1,e:'$4{,}3/2150=2\\ \\text{mA}$.'},
+ {q:'Diodové AND s R = 800 Ω na +5 V, jeden vstup 0 V. $U_Y$ je…',o:['0 V','0,7 V','4,3 V','5 V'],a:1,e:'Dioda ke vstupu 0 V vede.'},
+ {q:'Zenerova dioda stabilizuje napětí, když je zapojená…',o:['v propustném směru','v závěrném směru','v obou','jen se střídavým proudem'],a:1,e:'Závěrný směr, průrazné napětí $U_Z$.'},
+ {q:'Filtrační kondenzátor za jednocestným usměrňovačem způsobí, že výstup…',o:['je nulový','drží se kolem vrcholu a mezi vrcholy pomalu klesá','má dvojnásobný kmitočet','je záporný'],a:1,e:'Nabije se na $U_m-0{,}7$, vybíjí se přes $R_z$.'}
+]);
+
+</script>
+<script src="../../postup.js" data-page="IEL/07"></script>
+</body>
+</html>

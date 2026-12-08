@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IZP · Tahák</title>
+<meta name="claude:search" content="Tisknutelný tahák IZP na dvě strany A4: vzorce a šablony kódu v C pro všech osm typů zkouškových úloh, poslední večer a nejčastější chyby.">
+<style>
+
+ 
+:root{--def:#2f5fd0;--veta:#7a4fc9;--postup:#3d7a1f;--past:#c4304a;--tip:#a66a00;--line:#d5d9e2;--muted:#5d6678}
+*{box-sizing:border-box}
+body{margin:0;background:#eef0f4;color:#1b1f2a;font:12.5px/1.38 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.bar{position:sticky;top:0;background:#1b1f2a;color:#fff;padding:8px 16px;display:flex;gap:14px;align-items:center;z-index:5;font-size:14px;flex-wrap:wrap}
+.bar a{color:#9fbaff}
+.bar button{font:inherit;background:#2f5fd0;color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+.bar span{opacity:.8}
+.page{width:210mm;min-height:297mm;margin:14px auto;background:#fff;padding:8mm 8mm 7mm;box-shadow:0 2px 14px rgba(0,0,0,.12);column-count:3;column-gap:5mm;column-rule:1px solid #e3e6ec}
+h1{column-span:all;margin:0 0 4px;font-size:17px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid #1b1f2a;padding-bottom:3px}
+h1 small{font-size:10.5px;font-weight:500;color:var(--muted)}
+.s{break-inside:avoid;margin:0 0 3.2mm;border-left:3px solid var(--c,#888);padding:0 0 0 6px}
+.s h2{margin:0 0 2px;font-size:12.5px;color:var(--c)}
+.s h2 .st{float:right;color:#b58900;font-size:11px}
+.s p,.s ul,.s ol{margin:2px 0}.s ul,.s ol{padding-left:14px}.s li{margin:1px 0}
+.k3{--c:var(--def)}.k2{--c:var(--postup)}.kv{--c:var(--veta)}.kp{--c:var(--past)}.kt{--c:var(--tip)}
+b{font-weight:650}
+code,pre{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}
+code{font-size:.93em;background:#f2f4f8;border-radius:3px;padding:0 2px}
+pre{font-size:10.3px;line-height:1.32;background:#f6f7fa;border:1px solid #e3e6ec;border-radius:4px;padding:3px 5px;margin:2px 0;white-space:pre-wrap;word-break:break-word}
+.pst{color:var(--past);font-weight:600}
+.note{column-span:all;font-size:10.5px;color:var(--muted);margin-top:2mm}
+@media screen and (max-width:900px){.page{width:auto;min-height:0;column-count:1;margin:10px}}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar{display:none}.page{margin:0;box-shadow:none;break-after:page}.page:last-child{break-after:auto}}
+
+</style>
+
+</head>
+<body>
+<div class="bar"><a href="index.html" style="margin-right:6px">← Přehled IZP</a><b>IZP · souhrnný tahák</b><span>2 strany A4, úlohy v pořadí zkoušky (★★★ = v každé zkoušce)</span><button onclick="window.print()" style="margin-left:auto">🖨 Tisk / PDF</button></div>
+
+<!-- ======================= STRANA 1 ======================= -->
+<div class="page">
+<h1>IZP · Základy programování: tahák <small>90 min · 8 úloh · 54 b · minimum 23 b · C11</small></h1>
+
+<div class="s k3"><h2>Úloha 1 · výraz s modulem (6 b) <span class="st">★★★</span></h2>
+<ul><li>Dny 1..7: zítra <code>d % 7 + 1</code>, včera <code>(d + 5) % 7 + 1</code>.</li>
+<li>Dny 0..6 (enum MON = 0): zítra <code>(d + 1) % 7</code>, včera <code>(d + 6) % 7</code>.</li>
+<li><span class="pst">Záporné modulo:</span> <code>-1 % 7 == -1</code>. Proto ne <code>(d - 1) % 7</code>, ale <code>+ 6</code>.</li>
+<li>Bez <code>? :</code>: porovnání má hodnotu 0/1, <code>count += a[i] == 1;</code></li>
+<li>Přestupný: <code>y % 4 == 0 &amp;&amp; y % 100 != 0 || y % 400 == 0</code>.</li>
+<li>Není dělitelné žádným z 2,3,5,7: <code>n % 2 &amp;&amp; n % 3 &amp;&amp; n % 5 &amp;&amp; n % 7</code>.</li>
+<li>Priorita: <code>! * / % + - &lt;&lt; &gt;&gt; &lt; &lt;= == != &amp; ^ | &amp;&amp; || ?: =</code>.</li>
+<li><code>7 / 2 == 3</code>, <code>-7 / 2 == -3</code>, <code>1.0 / 2 == 0.5</code>, <code>(double)a / b</code>.</li></ul></div>
+
+<div class="s k3"><h2>Úloha 2 · pole: posuny (8 b) <span class="st">★★★</span></h2>
+<p><b>Vložení</b> na idx (kapacita len + 1): posun <b>od konce</b>, jinak se data přepíšou.</p>
+<pre>for (int i = len; i &gt; idx; i--)
+  arr[i] = arr[i - 1];
+arr[idx] = item;</pre>
+<p><b>Vložení pole</b> arr2 (len2) do arr1 na idx:</p>
+<pre>for (int i = len1 - 1; i &gt;= idx; i--)
+  arr1[i + len2] = arr1[i];
+for (int i = 0; i &lt; len2; i++)
+  arr1[idx + i] = arr2[i];</pre>
+<p><b>Smazání</b> na idx: posun <b>od začátku</b>.</p>
+<pre>for (int i = idx; i &lt; len - 1; i++)
+  arr[i] = arr[i + 1];
+return len - 1;</pre>
+<p><b>Výřez</b> len2 prvků od idx do arr2, zbytek posunout:</p>
+<pre>for (unsigned i = 0; i &lt; len2; i++)
+  arr2[i] = arr1[idx + i];
+for (unsigned i = idx; i + len2 &lt; len1; i++)
+  arr1[i] = arr1[i + len2];</pre>
+<ul><li>Výměna úseků: <code>swap(&amp;arr1[idx1 + i], &amp;arr2[idx2 + i])</code>, i &lt; len.</li>
+<li><span class="pst">unsigned i:</span> <code>i &gt;= 0</code> platí vždy → nekonečný cyklus. Piš <code>i &gt; idx</code> a <code>[i - 1]</code>.</li>
+<li>Ověř na hranách: idx = 0, idx = len, len = 0.</li></ul></div>
+
+<div class="s k3"><h2>Úloha 3 · rekurze (6 b) <span class="st">★★★</span></h2>
+<ul><li>Nejdřív <b>ukončovací podmínka</b>, pak volání s menším n.</li>
+<li>Tisk <b>před</b> voláním = sestupně, <b>po</b> volání = vzestupně.</li></ul>
+<pre>void zavorky(int n) {
+  if (n &lt;= 0) return;
+  putchar('(');
+  zavorky(n - 1);
+  putchar(')');
+}
+void posloupnost(unsigned n) {
+  if (n &gt; 0) posloupnost(n - 1);
+  printf("%u ", n);
+}</pre>
+<ul><li>([{}]): pomocná <code>rek(n, typ)</code>, znak <code>"([{"[typ % 3]</code>, volání <code>rek(n - 1, typ + 1)</code>.</li>
+<li>Fibonacci rekurzí: počet volání roste exponenciálně (≈1,6ⁿ), stejné hodnoty se počítají znovu. Podmínky n == 0, n == 1 = ukončení; bez nich přetečení zásobníku.</li>
+<li>Ciferný součet: <code>n &lt; 10 ? n : n % 10 + f(n / 10)</code>.</li></ul></div>
+
+<div class="s k3"><h2>Úloha 4 · matice, diagonály (8 b) <span class="st">★★★</span></h2>
+<ul><li>Hlavní: <code>r == c</code>. Vedlejší: <code>r + c == n - 1</code>, prvek <code>a[i][n - 1 - i]</code>.</li>
+<li>Nad hlavní <code>c &gt; r</code>, pod hlavní <code>c &lt; r</code>.</li>
+<li>Nad vedlejší <code>r + c &lt; n - 1</code>: <code>for (r = 0; r &lt; n - 1; r++) for (c = 0; c &lt; n - 1 - r; c++)</code>.</li>
+<li>Pod vedlejší <code>r + c &gt; n - 1</code>: <code>c = n - r; c &lt; n</code>.</li>
+<li>Hlavní diagonála pozpátku: <code>for (i = n - 1; i &gt;= 0; i--) a[i][i]</code>, nebo <code>i = 0; i &lt; n</code> s <code>a[n-i-1][n-i-1]</code>.</li>
+<li>Obě diagonály, průsečík jednou: liché n, řádek <code>i == n / 2</code> tiskne jeden prvek.</li>
+<li>Transpozice: prohazuj jen <code>c &gt; r</code>, jinak se vše vrátí zpět.</li></ul></div>
+
+<div class="s kv"><h2>Úloha 6 · ukazatele a 1D matice (6 b) <span class="st">★★★</span></h2>
+<ul><li><code>&amp;x</code> adresa, <code>*p</code> hodnota na adrese, <code>p[i] == *(p + i)</code>.</li>
+<li><code>*p++</code> = <code>*(p++)</code>: vrátí *p, posune p. <code>(*p)++</code> zvýší hodnotu.</li>
+<li><code>p - q</code> = počet prvků mezi nimi. <code>x &lt;&lt; 3 == x * 8</code>, <code>x &gt;&gt; 1</code> = děl. 2.</li>
+<li><code>float b = -1.0 / 10;</code> → −0.1; <code>int x = 7 / 2 * 2.0;</code> → 6.</li>
+<li>Prvek [r][c] matice n×n v 1D: <b><code>r * n + c</code></b>, ukazatel <code>matrix + r * n + c</code>.</li></ul>
+<pre>Matrix m; m.n = n;
+m.data = malloc(n * n * sizeof(double));
+if (m.data == NULL) { m.n = 0; return m; }
+for (unsigned r = 0; r &lt; n; r++)
+  for (unsigned c = 0; c &lt; n; c++)
+  m.data[r * n + c] = (r == c);
+return m;</pre></div>
+<div class="s k2"><h2>Vyhledávání, řazení, řetězce <span class="st">★★</span></h2>
+<pre>int lo = 0, hi = len - 1;
+while (lo &lt;= hi) {
+  int mid = lo + (hi - lo) / 2;
+  if (a[mid] == key) return mid;
+  if (a[mid] &lt; key) lo = mid + 1;
+  else hi = mid - 1;
+}
+return -1;</pre>
+<p>Typické chyby k opravě: <code>lo &lt; hi</code>, <code>lo = mid</code>.</p>
+<ul><li>Bubble: <code>j &lt; n - 1 - i</code>, <code>a[j] &gt; a[j + 1]</code>. Vkládání: <code>while (j &gt;= 0 &amp;&amp; a[j] &gt; x)</code>.</li>
+<li>Řetězec končí <code>'\0'</code>; <code>strcmp</code> &lt; 0 = s1 dřív. Číslice: <code>c - '0'</code>, <code>isdigit(c)</code>.</li>
+<li><code>sizeof(arr)</code> v parametru funkce = velikost ukazatele, délku předávej.</li></ul></div>
+</div>
+
+<!-- ======================= STRANA 2 ======================= -->
+<div class="page">
+<h1>IZP · tahák, strana 2 <small>seznam · testy · ladění · poslední večer</small></h1>
+
+<div class="s k3"><h2>Úloha 5 · vázaný seznam (10 b) <span class="st">★★★</span></h2>
+<pre>struct item {tdata data; titem *next;};
+
+titem *findMax(tlist *list)
+{
+  if (list == NULL ||
+      list-&gt;head == NULL)
+    return NULL;
+  titem *max = list-&gt;head;
+  titem *it = max-&gt;next;
+  while (it != NULL) {
+    if (it-&gt;data.pay &gt;= max-&gt;data.pay)
+      max = it;
+    it = it-&gt;next;
+  }
+  return max;
+}</pre>
+<p><code>&gt;=</code> vrátí poslední z rovných, <code>&gt;</code> první.</p>
+<ul><li>Vždy ošetři <b>prázdný seznam</b> (NULL) jako první.</li>
+<li>Seřazení podle jména: dvojice <code>it</code> a <code>it-&gt;next</code>, <code>while (it != NULL &amp;&amp; it-&gt;next != NULL)</code>, chyba když <code>strcmp(a, b) &gt; 0</code>.</li>
+<li>Velké písmeno: <code>isupper(s[0])</code> nebo <code>s[0] &gt;= 'A' &amp;&amp; s[0] &lt;= 'Z'</code>.</li>
+<li>Opačné znaménko: <code>a * b &lt; 0</code> (pozor přetečení) nebo <code>(a &lt; 0 &amp;&amp; b &gt; 0) || (a &gt; 0 &amp;&amp; b &lt; 0)</code>.</li>
+<li>Vložení na začátek: malloc, kontrola NULL, <code>n-&gt;next = list-&gt;head; list-&gt;head = n;</code></li>
+<li>Uvolnění: ulož <code>next</code> <b>před</b> <code>free(it)</code>.</li>
+<li><code>p-&gt;x == (*p).x</code>; struktura ve struktuře: <code>it-&gt;data.name</code>.</li></ul></div>
+
+<div class="s kt"><h2>Úloha 7 · jednotkový test (4 b) <span class="st">★★★</span></h2>
+<ol><li><b>Příprava (setup)</b>: vstupní data, výchozí stav.</li>
+<li><b>Provedení (exercise)</b>: zavolání testované funkce.</li>
+<li><b>Ověření (verify)</b>: porovnání s očekávaným výstupem ze specifikace.</li>
+<li><b>Úklid (teardown)</b>: free, fclose; neovlivnit další testy.</li></ol>
+<pre>int data[] = { 0, 1, 2, 1 };
+printf("%d\n",
+       sum_ones(data, 4) == 2);
+printf("%d\n",
+       sum_ones(data, 0) &lt; 0);</pre>
+<ul><li>Bez if: vypiš hodnotu porovnání, nebo <code>assert(…)</code>.</li>
+<li>Vstupy: ekvivalenční třídy + meze <b>M − 1, M, M + 1</b>.</li>
+<li>Testem lze dokázat přítomnost chyby, ne nepřítomnost.</li></ul></div>
+
+<div class="s kt"><h2>Úloha 8 · ladění (6 b) <span class="st">★★★</span></h2>
+<ul><li>Fáze: lokalizace → klasifikace → pochopení → report → oprava.</li>
+<li><b>Ověření správného programu:</b> jednoduchý vstup → přesměrování ze souboru → spuštění → sledovat výstup → složitý vstup → spustit → výstup → valgrind. <span class="pst">Ne</span> debugger, -g, opravu.</li>
+<li><b>Hledání známé chyby ve funkci F:</b> vstup, který chybu vyvolá (např. s duplicitami) → <code>-g</code> + debugger → breakpoint na F → krokovat (step). Nebo: výpis stavu za F → přeložit, spustit. <span class="pst">Nezakomentovávej</span> kroky před F (změní data).</li>
+<li>gdb: <code>break 440</code>, <code>run &lt; in.txt</code>, <code>next</code> (přes funkci), <code>step</code> (do funkce), <code>print x</code>, <code>bt</code>.</li>
+<li>valgrind: čtení mimo, neinicializované hodnoty, úniky.</li>
+<li>Chyby: syntaktické · sestavení · základní sémantické · sémantické.</li></ul></div>
+
+
+
+<div class="s kp"><h2>Poslední večer: 15 věcí <span class="st">★★★</span></h2>
+<ol><li>Zítra/včera pro 1..7 i 0..6 zpaměti.</li><li>Vkládání do pole od konce, mazání od začátku.</li><li>Index 1D matice <code>r * n + c</code>.</li><li>Diagonály: <code>r == c</code>, <code>r + c == n - 1</code>.</li><li>Rekurze: podmínka, volání s n − 1, tisk před/po.</li><li>Seznam: NULL, průchod <code>it = it-&gt;next</code>, <code>&gt;=</code> vs <code>&gt;</code>.</li><li><code>strcmp(a, b) &gt; 0</code> = špatné pořadí.</li><li>malloc + kontrola NULL + free.</li><li>4 části testu se smyslem.</li><li>Test bez if: <code>printf("%d\n", f(x) == y)</code>.</li><li>Pořadí ladění: vstup → spuštění → výstup → (debugger) → oprava → test.</li><li><code>*p++</code> vs <code>(*p)++</code>.</li><li>Celočíselné dělení a <code>%</code> se zápornými čísly.</li><li>Binární vyhledávání <code>lo &lt;= hi</code>, ±1.</li><li>Nejdřív úlohy 7, 8, 1, 6, pak zbytek.</li></ol></div>
+
+<div class="s kp"><h2>10 nejčastějších chyb</h2>
+<ol><li><code>(d - 1) % 7</code> pro d = 0 dá −1.</li><li>Posun pole špatným směrem přepíše data.</li><li><code>i &lt;= len</code> čte za konec pole.</li><li><code>unsigned i &gt;= 0</code> je nekonečný cyklus.</li><li>Chybí test <code>head == NULL</code>.</li><li><code>free(it)</code> a pak <code>it-&gt;next</code>.</li><li>Rekurze bez ukončení nebo s <code>n</code> místo <code>n - 1</code>.</li><li>Ternární operátor tam, kde je zakázaný.</li><li><code>=</code> místo <code>==</code> v podmínce.</li><li>Test vypíše jen výsledek, ne porovnání s očekávaným.</li></ol></div>
+<div class="note">Vše ověřeno spuštěním v gcc (C11) nebo v interpretu kapitol. Podrobnosti a interaktivní cvičení: kapitoly 1–10 a trenažér zkoušky.</div>
+</div>
+
+<script src="../postup.js" data-page="IZP/tahak"></script>
+</body>
+</html>

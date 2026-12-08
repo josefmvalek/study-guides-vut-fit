@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IEL 10 · Operační zesilovač a převodníky</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#0f1117;--card:#171a23;--card2:#1c202b;--line:#262b38;--text:#e6e8ee;--muted:#9aa3b2;
+  --def:#7aa2f7;--veta:#bb9af7;--postup:#9ece6a;--past:#f7768e;--tip:#e0af68;
+  --r:14px;--sh:0 6px 24px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+a{color:var(--def)}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line);background:#0c0e13}
+nav.side .brand{font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+nav.side .ch{font-weight:700;font-size:19px;line-height:1.3;margin-bottom:22px}
+nav.side a{display:block;color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:9px;font-size:15px;border-left:3px solid transparent;transition:all .18s}
+nav.side a:hover{color:var(--text);background:#151821}
+nav.side .pn a{display:inline;padding:0;border:0;font-size:13px;color:var(--def);text-decoration:none}nav.side .pn a:hover{background:none;text-decoration:underline}
+nav.side a.active{color:var(--text);background:#171b26;border-left-color:var(--def)}
+nav.side .progress{height:4px;background:var(--line);border-radius:4px;margin:18px 0 6px;overflow:hidden}
+nav.side .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--veta));transition:width .2s}
+main{padding:40px 28px 120px}
+.wrap{max-width:760px;margin:0 auto}
+.wide{max-width:980px;margin:0 auto}
+section{padding-top:28px;margin-bottom:28px;scroll-margin-top:12px}
+h1{font-size:38px;line-height:1.15;margin:.2em 0 .3em;letter-spacing:-.01em}
+h2{font-size:27px;margin:0 0 .6em;letter-spacing:-.005em}
+h2 .num{color:var(--muted);font-weight:500;margin-right:.35em}
+h3{font-size:20px;margin:1.4em 0 .5em}
+p{margin:.6em 0}
+.muted{color:var(--muted)}
+.badge{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:#1f2430;border:1px solid var(--line);color:var(--muted);margin:0 6px 6px 0;white-space:nowrap}
+.badge.star{color:var(--tip);border-color:#4a3d25}
+.badge.src{color:var(--postup);border-color:#2f4523}
+.hero{background:radial-gradient(1200px 300px at 10% -20%,rgba(122,162,247,.18),transparent),radial-gradient(800px 300px at 100% 0,rgba(187,154,247,.14),transparent),var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--sh)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;box-shadow:var(--sh);margin:16px 0}
+.box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--def);border-radius:var(--r);padding:14px 20px;margin:16px 0;box-shadow:var(--sh)}
+.box>.lbl{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.box.def{border-left-color:var(--def)}.box.def>.lbl{color:var(--def)}
+.box.veta{border-left-color:var(--veta)}.box.veta>.lbl{color:var(--veta)}
+.box.postup{border-left-color:var(--postup)}.box.postup>.lbl{color:var(--postup)}
+.box.past{border-left-color:var(--past)}.box.past>.lbl{color:var(--past)}
+.box.tip{border-left-color:var(--tip)}.box.tip>.lbl{color:var(--tip)}
+.box ol,.box ul{margin:.4em 0;padding-left:1.3em}
+.ex{font-size:.94em;color:var(--muted);margin-top:.4em}
+.ex b{color:var(--text)}
+.ok{color:var(--postup)}.bad{color:var(--past)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.must li{margin:.25em 0}
+.must .badge{margin:0 0 0 6px;font-size:12px;padding:1px 8px}
+/* buttons */
+button,.btn{font:inherit;font-size:15px;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#1f2430;color:var(--text);padding:7px 14px;transition:all .16s}
+button:hover{border-color:#3a4256;background:#252b39}
+button.primary{background:var(--def);color:#0f1117;border-color:var(--def);font-weight:600}
+button.primary:hover{filter:brightness(1.08)}
+button.ghost{background:transparent}
+button:disabled{opacity:.4;cursor:default}
+input[type=text],input[type=number]{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 10px;width:90px}
+input:focus{outline:none;border-color:var(--def)}
+input[type=range]{accent-color:var(--def);width:100%}
+/* steps */
+.steps{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--postup);border-radius:var(--r);padding:16px 20px;margin:18px 0;box-shadow:var(--sh)}
+.steps .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.steps .title{font-weight:700}
+.steps .task{margin:.5em 0 .8em;padding:10px 14px;background:#12151d;border-radius:10px;border:1px dashed var(--line)}
+.steps .step{display:none;padding:10px 0 10px 42px;position:relative;border-top:1px solid #1f2430;animation:fade .22s ease}
+.steps .step.on{display:block}
+.steps .step::before{content:attr(data-n);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:#1f2a1a;color:var(--postup);font-weight:700;font-size:14px;display:grid;place-items:center}
+.steps .step.final::before{content:"✓";background:var(--postup);color:#0f1117}
+.steps .ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* reveal */
+details.reveal{background:#12151d;border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 14px}
+details.reveal>summary{cursor:pointer;padding:9px 0;color:var(--muted);font-size:15px;list-style:none}
+details.reveal>summary::before{content:"▸ ";transition:.15s}
+details.reveal[open]>summary::before{content:"▾ "}
+details.reveal[open]>summary{color:var(--text)}
+details.reveal>div{padding:0 0 12px}
+.prob{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:14px 0;box-shadow:var(--sh)}
+.prob .q{margin-bottom:6px}
+.lvl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;margin-right:8px}
+.lvl.l1{background:#1d2b1a;color:var(--postup)}.lvl.l2{background:#2e2716;color:var(--tip)}.lvl.l3{background:#2d1820;color:var(--past)}
+/* viz */
+.viz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0;box-shadow:var(--sh)}
+.viz .vgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.viz svg{width:100%;height:auto;background:#0c0e13;border-radius:12px;border:1px solid var(--line);touch-action:none;user-select:none}
+.viz .katex svg{width:100%;height:inherit;background:none;border:0;border-radius:0;touch-action:auto}
+.viz .panel{font-size:15px}
+.readout{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:#12151d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+.readout .k{color:var(--muted)}
+.status{margin-top:10px;padding:8px 12px;border-radius:10px;font-weight:600;font-size:14.5px;background:#1f2430;transition:all .2s}
+.status.good{background:#1d2b1a;color:var(--postup)}
+.status.warn{background:#2e2716;color:var(--tip)}
+.toggles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.toggles label{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;background:#12151d;padding:4px 10px;border-radius:99px;border:1px solid var(--line);cursor:pointer}
+.handle{cursor:grab}
+.handle:active{cursor:grabbing}
+/* quiz */
+.quiz .qitem{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:12px 0}
+.quiz .opts{display:grid;gap:7px;margin-top:8px}
+.quiz .opt{text-align:left;background:#12151d}
+.quiz .opt.right{border-color:var(--postup);background:#1a2617}
+.quiz .opt.wrong{border-color:var(--past);background:#2a1820}
+.quiz .expl{display:none;margin-top:10px;font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.quiz .expl.on{display:block;animation:fade .2s}
+.score{position:sticky;bottom:14px;display:table;margin-left:auto;background:#1f2430;border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-weight:600}
+/* generator */
+.gen .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.gen .typebtn.sel{border-color:var(--def);color:var(--def)}
+.gen .task{font-size:18px;padding:14px 16px;background:#12151d;border-radius:12px;border:1px dashed var(--line);margin:10px 0}
+.gen .fb{margin-top:8px;font-weight:600}
+.streak{color:var(--tip);font-weight:700}
+/* summary */
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sumgrid .box{margin:0}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.katex{font-size:1.06em}
+.katex-display{margin:.7em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.mobilebar{display:none}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  main{min-width:0;overflow-x:clip}
+  .badge{white-space:normal}
+  table.t{display:block;overflow-x:auto;position:relative}
+  .prob,.box,.steps,.hero li,.card{overflow-x:auto}
+  nav.side{display:none}
+  .mobilebar{display:flex;position:sticky;top:0;z-index:5;background:#0c0e13ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 12px;gap:6px;overflow-x:auto}
+  .mobilebar a{white-space:nowrap;font-size:13px;color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+  .mobilebar a.active{color:var(--text);border-color:var(--def)}
+  main{padding:20px 14px 80px}
+  h1{font-size:30px}
+  .viz .vgrid,.grid2,.grid3,.sumgrid{grid-template-columns:1fr}
+  .hero{padding:22px}
+}
+@media print{
+  :root{--bg:#fff;--card:#fff;--card2:#fff;--line:#ccc;--text:#111;--muted:#444}
+  body{background:#fff;color:#111;font-size:12pt}
+  nav.side,.mobilebar,.steps .ctrl,.gen,.viz .toggles,button{display:none!important}
+  .layout{display:block}
+  .steps .step{display:block!important}
+  .quiz .expl{display:block}
+  .card,.box,.steps,.prob,.viz,.hero,.quiz .qitem{box-shadow:none;background:#fff}
+  section{break-inside:avoid-page}
+}
+
+
+/* ===== IEL: schémata, grafy, barvy veličin ===== */
+:root{--cur:#7aa2f7;--volt:#f7768e;--hl:#e0af68;--ink:#d7dbe4;--ink2:#9aa3b2;--grid:#232836}
+.cI{color:var(--cur);font-weight:600}.cU{color:var(--volt);font-weight:600}
+.mark{background:rgba(224,175,104,.16);border-radius:4px;padding:0 4px}
+.legend3{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted);margin:6px 0}
+.legend3 i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+figure.fig{margin:14px 0;text-align:center}
+figure.fig figcaption{font-size:13.5px;color:var(--muted);margin-top:4px}
+.schwrap{background:#0c0e13;border:1px solid var(--line);border-radius:12px;padding:10px;overflow-x:auto}
+svg.sch{max-width:100%;height:auto;overflow:visible;font-family:Inter,system-ui,sans-serif}
+svg.sch .w,svg.sch .ld{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+svg.sch .body{fill:#12151d;stroke:var(--ink);stroke-width:1.7}
+svg.sch .bodyf{fill:var(--ink);stroke:var(--ink);stroke-width:1.2}
+svg.sch .ln{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round}
+svg.sch .dash{fill:none;stroke:var(--ink2);stroke-width:1.3;stroke-dasharray:5 4}
+svg.sch .dot{fill:var(--ink)}
+svg.sch .term{fill:#0c0e13;stroke:var(--ink);stroke-width:1.5}
+svg.sch text{fill:var(--ink);font-size:15px}
+svg.sch text.lab{font-style:italic}
+svg.sch text.val{font-size:12.5px;fill:var(--ink2);font-style:normal}
+svg.sch text.pm{font-size:14px;font-style:normal}
+svg.sch .ia{fill:#0c0e13;stroke:var(--cur);stroke-width:1.6;stroke-linejoin:round}
+svg.sch text.il{fill:var(--cur);font-style:italic}
+svg.sch .ua{stroke:var(--volt);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg.sch text.ul{fill:var(--volt);font-style:italic}
+svg.sch .loop{stroke:var(--cur);stroke-width:1.5;fill:none}
+svg.sch .el{transition:opacity .2s}
+svg.sch.dim .el:not(.hl){opacity:.3}
+svg.sch .el.hl .body{fill:rgba(224,175,104,.35)}
+svg.sch .el.hl .w,svg.sch .el.hl .ld,svg.sch .el.hl .ln{stroke:var(--hl);stroke-width:2.6}
+svg.sch .el.gone{opacity:.1}
+svg.sch .on .ln,svg.sch .on .w{stroke:var(--postup)}
+svg.sch .off{opacity:.35}
+svg.sch .flow{stroke:var(--cur);stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:2 12;animation:flow 1s linear infinite;opacity:.85}
+@keyframes flow{to{stroke-dashoffset:-14}}
+@media (prefers-reduced-motion:reduce){svg.sch .flow{animation:none}}
+svg.plot{display:block;width:100%;height:auto;background:#0c0e13;border:1px solid var(--line);border-radius:12px;font-family:Inter,system-ui,sans-serif}
+svg.plot .ax{stroke:var(--ink2);stroke-width:1.2}
+svg.plot .gr{stroke:var(--grid);stroke-width:.8}
+svg.plot text{fill:var(--ink2);font-size:13px}
+svg.plot text.t{fill:var(--ink);font-size:13.5px}
+svg.plot path{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+svg.plot .s0{stroke:var(--volt)}svg.plot .s1{stroke:var(--cur)}svg.plot .s2{stroke:var(--postup)}svg.plot .s3{stroke:var(--veta)}svg.plot .s4{stroke:var(--tip)}
+svg.plot .sd{stroke:var(--ink2);stroke-dasharray:5 5;stroke-width:1.6}
+svg.plot .sth{stroke-width:1.4!important}
+svg.plot .guide{stroke:var(--tip);stroke-dasharray:4 4;stroke-width:1.2}
+svg.plot circle{stroke:#0c0e13;stroke-width:2}
+svg.plot .ptI{fill:var(--tip)}svg.plot .ptU{fill:var(--volt)}svg.plot .ptG{fill:var(--postup)}
+svg.plot .ph{stroke-width:2.6}
+.ctlgrid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;align-items:center;font-size:15px}
+.ctlgrid output{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;min-width:84px;text-align:right}
+.sw{display:inline-flex;gap:6px;flex-wrap:wrap}
+.sw button.on{border-color:var(--postup);color:var(--postup);background:#1a2617}
+.gen .fld{display:flex;gap:6px;align-items:center;font-size:15px;color:var(--muted)}
+.gen .fld input{width:110px}
+.gen .fld.ok input,.gen .fld.ok select{border-color:var(--postup)}
+.gen .fld.bad input,.gen .fld.bad select{border-color:var(--past)}
+select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 8px}
+.srcnote{font-size:13px;color:var(--muted)}
+.truth{border-collapse:collapse;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:15px;margin:8px 0}
+.truth td,.truth th{border:1px solid var(--line);padding:4px 12px;text-align:center}
+.truth th{color:var(--muted);font-weight:600}
+.truth td.one{color:var(--postup);font-weight:700}
+@media print{svg.plot,.schwrap{background:#fff;border-color:#ccc}
+  svg.sch .w,svg.sch .ld,svg.sch .ln,svg.sch .body{stroke:#111}svg.sch text{fill:#111}svg.sch .bodyf,svg.sch .dot{fill:#111;stroke:#111}svg.sch .body,svg.sch .term,svg.sch .ia{fill:#fff}
+  svg.plot text{fill:#333}svg.plot .gr{stroke:#ddd}svg.plot .ax{stroke:#555}}
+
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side" id="side">
+  <div class="brand">IEL · Elektronika</div>
+  <div class="ch">10 · Operační zesilovač a převodníky</div>
+  <a href="#uvod">Co musíš umět</a>
+  <a href="#intuice">Intuice</a>
+  <a href="#teorie">Teorie</a>
+  <a href="#viz">Interaktivně</a>
+  <a href="#priklady">Řešené příklady</a>
+  <a href="#pasti">Časté chyby</a>
+  <a href="#procvic">Procvičování</a>
+  <a href="#generator">Generátor úloh</a>
+  <a href="#kviz">Kvíz</a>
+  <a href="#shrnuti">Tahák kapitoly</a>
+  <div class="progress"><i id="prog"></i></div>
+  <div class="legend3"><span><i style="background:var(--cur)"></i>proud</span><span><i style="background:var(--volt)"></i>napětí</span><span><i style="background:var(--hl)"></i>právě řešíš</span></div>
+  <div class="muted pn" style="font-size:13px">Předchozí: <a href="IEL_09_unipolarni_cmos.html">9 · MOSFET a CMOS</a><br>Další: <a href="IEL_11_zdroje.html">11 · Zdroje</a><br><a href="../IEL_trenazer_zkousky.html">Trenažér</a> · <a href="../IEL_tahak.html">Tahák</a> · <a href="../index.html">Přehled IEL</a></div>
+</nav>
+<main>
+<div class="mobilebar" id="mbar">
+  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
+</div>
+
+<section id="uvod" class="wrap">
+  <div class="hero">
+    <span class="badge">IEL · kapitola 10 z 11</span>
+    <span class="badge star">Priorita ★★★</span>
+    <span class="badge">≈ 4 h studia</span>
+    <h1>Operační zesilovač a převodníky</h1>
+    <p class="muted">Ideální OZ, virtuální zem, invertující a neinvertující zesilovač, sčítačka, kaskády a D/A převodníky (váhový, R-2R). <b>Byl v každé zkoušce, kterou máme</b>: navrhnout R pro $u_{out}=5u_1+2u_2+u_3$, kaskáda se zpětnou vazbou, R-2R s přepínači.</p>
+    <h3 style="margin-top:1em">Co musíš umět ke zkoušce</h3>
+    <ul class="must">
+      <li>Invertující a neinvertující zesilovač, sledovač: zesílení <span class="badge src">základ pro všechny úlohy s OZ</span></li>
+      <li>Sčítačka + invertor: navrhnout rezistory pro dané váhy <span class="badge src">zk. 2021 #3</span></li>
+      <li>Kaskáda OZ se zpětnou vazbou přes oba stupně: $U_x$, $U_{out}$, přenos <span class="badge src">zk. 2025 #4</span></li>
+      <li>R-2R převodník: napětí uzlů, proudy větví, výstup pro dané přepínače <span class="badge src">zk. 1/2023 #4, zk. 2/2023 #2</span></li>
+      <li>A/D převodníky (flash, SAR) principiálně <span class="badge src">přednáška OZ a převodníky</span></li>
+    </ul>
+  </div>
+</section>
+<section id="intuice" class="wrap">
+  <h2><span class="num">01</span>Intuice</h2>
+  <p><b>Operační zesilovač (OZ)</b> zesiluje rozdíl napětí svých dvou vstupů obrovským zesílením: $u_{out}=A_u(u_+-u_-)$, kde $A_u$ je $10^4$ až $10^7$. Sám o sobě je skoro nepoužitelný (výstup by hned narazil na napájení). Teprve <b>záporná zpětná vazba</b> z výstupu na invertující vstup (−) ho zkrotí: výstup se nastaví přesně tak, aby byl rozdíl vstupů nulový.</p>
+  <p>Z toho plynou dvě pravidla, kterými se počítá <b>každá</b> zkoušková úloha s OZ:</p>
+  <div class="box veta"><div class="lbl">Dvě zlatá pravidla ideálního OZ (se zápornou zpětnou vazbou)</div>
+    <b>1.</b> Napětí obou vstupů je stejné: $u_+=u_-$. Je-li + na zemi, je na − „<b>virtuální zem</b>“ (vz), tedy 0 V, i když tam není drát na zem.<br>
+    <b>2.</b> Do vstupů neteče žádný proud. Co přiteče do uzlu −, musí odtéct zpětnovazebním rezistorem.
+  </div>
+  <figure class="fig" data-sch="basic" data-size="520,210" data-cap="Vlevo invertující zesilovač, vpravo neinvertující. Značení podle přednášky: u neinvertujícího je $R_1$ ve zpětné vazbě a $R_2$ k zemi."></figure>
+  <div class="box tip"><div class="lbl">Ve zkoušce (11 až 12 b, v každé zkoušce)</div>„Určete $U_x$ a $U_{out}$, určete přenos“ (kaskáda, zk. 2025 #4). „Určete parametry $R_1$, $R_2$, $R_3$ tak, aby platilo $U_{out}=5u_1+2u_2+u_3$“ (zk. 2021 #3). „Určete napětí $U_A$, $U_B$, … a $U_{out}$ pro přepínač S1 v poloze 1“ (R-2R, zk. 1/2023 #4). „Zjistěte výstupní napětí D/A převodníku“ (zk. 2/2023 #2).</div>
+</section>
+
+<section id="teorie" class="wrap">
+  <h2><span class="num">02</span>Teorie</h2>
+  <div class="box def"><div class="lbl">Ideální a reálný OZ</div>
+    Ideální: $A_u=\infty$, $R_{in}=\infty$, $R_{out}=0$, neomezené napětí i kmitočet, bez šumu a nesymetrie.<br>
+    Reálný: $A_u$ 40 až 140 dB, $R_{in}$ 100 kΩ až TΩ, $R_{out}$ desítky až stovky Ω, napájení symetrické (±15 V) nebo nesymetrické (5 V), výstup omezený napájením, offset µV až mV, omezený kmitočet (GBP), rychlost přeběhu (slew rate, V/µs), CMRR, PSRR. Příklady: µA741, LM324, TL071.<br>
+    <b>Komparátor</b>: bez zpětné vazby, porovná $u_+$ a $u_-$ a dá logický výstup (H pro $u_+>u_-$).
+  </div>
+  <table class="t">
+    <tr><th>Zapojení</th><th>Výstup</th><th>Poznámka</th></tr>
+    <tr><td>invertující</td><td>$u_{out}=-\dfrac{R_2}{R_1}u_{in}$</td><td>$R_1$ na vstupu, $R_2$ ve ZV, $R_{in}=R_1$; pro $R_1=R_2$ invertor</td></tr>
+    <tr><td>neinvertující</td><td>$u_{out}=\dfrac{R_1+R_2}{R_2}u_{in}$</td><td>$R_1$ ve ZV, $R_2$ k zemi, $R_{in}$ velký</td></tr>
+    <tr><td>sledovač (buffer)</td><td>$u_{out}=u_{in}$</td><td>výstup přímo na −</td></tr>
+    <tr><td>sčítačka (invertující)</td><td>$u_{out}=-R_f\left(\dfrac{u_1}{R_1}+\dfrac{u_2}{R_2}+\dfrac{u_3}{R_3}\right)$</td><td>váha vstupu $=R_f/R_i$</td></tr>
+    <tr><td>integrátor</td><td>$u_{out}(T)=-\dfrac{1}{RC}\displaystyle\int_0^T u_{in}\,dt+u_C(0)$</td><td>C ve ZV</td></tr>
+    <tr><td>derivační</td><td>$u_{out}=-RC\dfrac{du_{in}}{dt}$</td><td>C na vstupu, citlivý na šum</td></tr>
+  </table>
+  <div class="box postup"><div class="lbl">Postup · libovolný obvod s OZ</div>
+    <ol>
+      <li>Najdi uzly − všech OZ. Je-li + na zemi, je uzel − virtuální zem (0 V).</li>
+      <li>Pro každý takový uzel napiš I. KZ: součet proudů všemi rezistory do uzlu je nula. Proud rezistorem z napětí $U_k$ do vz je $U_k/R$.</li>
+      <li>Vazby mezi stupni: výstup jednoho OZ je zdroj napětí pro další.</li>
+      <li>Vyřeš soustavu (obvykle dvě rovnice), zkontroluj, že výstup nepřesáhne napájení (u ±15 V je to v pořádku).</li>
+    </ol>
+  </div>
+  <div class="box def"><div class="lbl">D/A převodníky</div>
+    <b>Řetězec rezistorů</b> (dělič s přepínačem): $u_{out}=\dfrac{U_{ref}}{2^N}\cdot\text{číslo}$.<br>
+    <b>Váhový</b> (sčítačka s rezistory $R$, $2R$, $4R$): $u_{out}=-\dfrac{R_2}{4R}(4u_{b2}+2u_{b1}+u_{b0})$. Nevýhoda: potřeba mnoha přesných hodnot.<br>
+    <b>R-2R</b>: jen dvě hodnoty rezistorů. Každý uzel žebříku „vidí“ doprava odpor $2R$, takže napětí se v každém uzlu <b>půlí</b>. Napěťový žebřík: $u_{out}=\dfrac{U_{ref}}{2^N}\cdot\text{číslo}$ (pro 3 bity $u_{out}=\frac{4u_{b2}+2u_{b1}+u_{b0}}{8}$). Proudový (zk. 1/2023): přepínač pošle proud větve do vz nebo do země, napětí uzlů se nemění.
+  </div>
+  <div class="box def"><div class="lbl">A/D převodníky</div>
+    <b>Komparační (flash)</b>: $2^N-1$ komparátorů porovnává $u_{in}$ s děličem $k\,U_{ref}/2^N$, dekodér udělá binární číslo. Nejrychlejší, drahý.<br>
+    <b>Aproximační (SAR)</b>: půlení intervalu. Začne s registrem 1000 ($u_R=U_{ref}/2$), DAC převede registr na $u_R$, komparátor rozhodne, jestli bit nechat (1, když $u_{in}>u_R$) nebo shodit (0), a pokračuje dalším bitem. N bitů = N kroků. Vstup se během převodu nesmí měnit (sample and hold).<br>
+    Další: $\Sigma\Delta$ (váhy, audio), integrační dual-slope (multimetry).
+  </div>
+</section>
+
+<section id="viz" class="wide">
+  <div class="wrap"><h2><span class="num">03</span>Interaktivně: R-2R s přepínači a SAR převodník</h2>
+  <p><b>A · R-2R ze zk. 1/2023 #4.</b> $U_0=-4\ \text{V}$, $R=1\ \text{k}\Omega$, zpětná vazba $2R$. Klikni na přepínač, přepne se mezi zemí (0) a virtuální zemí (1). Napětí uzlů se nemění, mění se jen výstup.</p></div>
+  <div class="viz">
+    <div id="ladSch"></div>
+    <div class="sw" id="ladSw" style="margin:10px 0"></div>
+    <div class="readout" id="ladOut"></div>
+  </div>
+  <div class="wrap"><p style="margin-top:22px"><b>B · Aproximační A/D převodník (4 bity, $U_{ref}=1\ \text{V}$).</b> Nastav vstup a sleduj, jak registr půlí interval. Příklad z přednášky: 0,17 V → 0010.</p></div>
+  <div class="viz"><div class="vgrid">
+    <div id="sarPlot"></div>
+    <div class="panel">
+      <div class="ctlgrid"><label>$u_{in}$ [V]</label><input type="range" id="sarU" min="0" max="0.99" step="0.01" value="0.17"><output id="sarUo"></output></div>
+      <div class="readout" id="sarOut"></div>
+    </div>
+  </div></div>
+</section>
+
+<section id="priklady" class="wrap">
+  <h2><span class="num">04</span>Řešené příklady</h2>
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 1 · kaskáda se zpětnou vazbou přes oba stupně</div><span class="badge src">zk. 2025 #4</span></div>
+    <div class="task">$R=1000\ \Omega$, $U_{in}=9\ \text{V}$. (a) Určete $U_{out}$, (b) určete přenos $U_{out}/U_{in}$. První OZ: vstup přes $R$, zpětná vazba $R$, a navíc rezistor $4R$ z jeho uzlu vz na výstup $U_{out}$. Druhý OZ: invertor ($R$, $R$) z $U_x$ na $U_{out}$.</div>
+    <figure class="fig" data-sch="ex1" data-size="540,240"></figure>
+    <div class="step" data-n="1" data-hl="R2 Rf2">Druhý stupeň je invertor: $U_{out}=-\dfrac{R}{R}U_x=-U_x$, tedy $U_x=-U_{out}$.</div>
+    <div class="step" data-n="2" data-hl="R1 Rf1 R4">Uzel vz prvního OZ (0 V), I. KZ, do uzlu tečou proudy ze tří rezistorů: $\dfrac{U_{in}}{R}+\dfrac{U_x}{R}+\dfrac{U_{out}}{4R}=0$.</div>
+    <div class="step" data-n="3">Dosaď $U_x=-U_{out}$ a vynásob $R$: $U_{in}-U_{out}+\dfrac{U_{out}}{4}=0\Rightarrow U_{in}=\dfrac34U_{out}$.</div>
+    <div class="step final" data-n="4">$\boxed{U_{out}=\tfrac43\cdot9=12\ \text{V}}$, $U_x=-12\ \text{V}$, přenos $\boxed{U_{out}/U_{in}=4/3\approx1{,}33}$. Výsledek nezávisí na velikosti $R$, jen na poměru 4. (Napájení OZ zadání neuvádí; při ±15 V se 12 V vejde.)</div>
+  </div>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 2 · sčítačka s vahami 5, 2, 1</div><span class="badge src">zk. 2021 #3</span></div>
+    <div class="task">Určete $R_1$, $R_2$, $R_3$ tak, aby platilo $U_{out}=5u_1+2u_2+u_3$. Ostatní rezistory $R=1000\ \Omega$. Zapojení: invertující sčítačka (ZV $R$), za ní invertor ($R$, $R$).</div>
+    <figure class="fig" data-sch="sum" data-size="520,180"></figure>
+    <div class="step" data-n="1" data-hl="R1 R2 R3 Rf1">Sčítačka: $U_x=-R\left(\dfrac{u_1}{R_1}+\dfrac{u_2}{R_2}+\dfrac{u_3}{R_3}\right)$.</div>
+    <div class="step" data-n="2" data-hl="Ri Rf2">Invertor: $U_{out}=-U_x=\dfrac{R}{R_1}u_1+\dfrac{R}{R_2}u_2+\dfrac{R}{R_3}u_3$. Mínusy se vyruší.</div>
+    <div class="step final" data-n="3">Porovnej s $5u_1+2u_2+u_3$: $\dfrac{R}{R_1}=5$, $\dfrac{R}{R_2}=2$, $\dfrac{R}{R_3}=1$, tedy $\boxed{R_1=200\ \Omega,\ R_2=500\ \Omega,\ R_3=1000\ \Omega}$.</div>
+  </div>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 3 · R-2R s přepínači</div><span class="badge src">zk. 1/2023 #4</span></div>
+    <div class="task">$R=1\ \text{k}\Omega$ ($2R=2\ \text{k}\Omega$), $U_0=-4\ \text{V}$, v klidu jsou všechny přepínače v poloze 0. Určete $U_A$, $U_B$, …, $U_F$. Pak $U_{out}$ pro (a) S1 v poloze 1, (b) S3 v poloze 1, (c) S1 a S4 v poloze 1.</div>
+    <figure class="fig" data-sch="lad" data-size="680,290"></figure>
+    <div class="step" data-n="1">Poloha 0 je zem, poloha 1 virtuální zem: obojí 0 V. Spodní konce všech $2R$ jsou tedy vždy na 0 V a žebřík se nemění.</div>
+    <div class="step" data-n="2">Odzadu: v uzlu F jsou paralelně dva $2R$ (k přepínači a koncový) → $R$. S předchozím $R$ v sérii $2R$, paralelně s $2R$ v uzlu E → $R$… Z každého uzlu je doprava vidět $R$, zleva přichází přes $R$: každý uzel je dělič 1:1.</div>
+    <div class="step" data-n="3">$U_A=-2\ \text{V}$, $U_B=-1\ \text{V}$, $U_C=-0{,}5\ \text{V}$, $U_D=-0{,}25\ \text{V}$, $U_E=-0{,}125\ \text{V}$, $U_F=-0{,}0625\ \text{V}$.</div>
+    <div class="step" data-n="4">(a) S1 v poloze 1: proud větví A teče do vz: $I_{S1}=\dfrac{U_A}{2R}=\dfrac{-2}{2000}=-1\ \text{mA}$. Odtéct musí zpětnou vazbou: $U_{out}=-2R\cdot I_{S1}=+2\ \text{V}$.</div>
+    <div class="step" data-n="5">(b) S3: $I_{S3}=\dfrac{-0{,}5}{2000}=-0{,}25\ \text{mA}$, $U_{out}=+0{,}5\ \text{V}$.</div>
+    <div class="step final" data-n="6">(c) S1 + S4: $I=-1-0{,}125=-1{,}125\ \text{mA}$, $\boxed{U_{out}=+2{,}25\ \text{V}}$. Obecně se ZV $2R$: $U_{out}=-(\text{součet napětí uzlů s přepínačem v poloze 1})$.</div>
+  </div>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 4 · napěťový žebřík R-2R, 3 bity</div><span class="badge src">zk. 2/2023 #2</span></div>
+    <div class="task">Zjistěte výstupní napětí D/A převodníku při $u_{b0}=0\ \text{V}$, $u_{b1}=1\ \text{V}$, $u_{b2}=1\ \text{V}$, $R=1\ \Omega$. Symbol 0 vlevo je připojení k zemi, výstup je naprázdno.</div>
+    <figure class="fig" data-sch="lad3" data-size="360,230"></figure>
+    <div class="step" data-n="1" data-hl="G0 B0">Uzel 0: zem přes $2R$ a $u_{b0}$ přes $2R$. Théveninův náhradní zdroj: $\dfrac{u_{b0}}{2}$ s odporem $R$.</div>
+    <div class="step" data-n="2" data-hl="S1 B1">Přes $R$ do uzlu 1: zdroj $\frac{u_{b0}}2$ s odporem $2R$ paralelně s $u_{b1}$ přes $2R$ → $\dfrac{u_{b0}}{4}+\dfrac{u_{b1}}{2}$, odpor $R$.</div>
+    <div class="step" data-n="3" data-hl="S2 B2">Uzel 2 stejně: $u_{out}=\dfrac{u_{b0}}{8}+\dfrac{u_{b1}}{4}+\dfrac{u_{b2}}{2}=\dfrac{4u_{b2}+2u_{b1}+u_{b0}}{8}$.</div>
+    <div class="step final" data-n="4">$u_{out}=\dfrac{4+2+0}{8}=\boxed{0{,}75\ \text{V}}$. Číslo $110_2=6$, krok $1/8\ \text{V}$. Na velikosti $R$ nezáleží.</div>
+  </div>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 5 · neinvertující zesilovač a sledovač</div><span class="badge src">přednáška OZ</span></div>
+    <div class="task">Neinvertující zesilovač, $R_1=9\ \text{k}\Omega$ ve zpětné vazbě, $R_2=1\ \text{k}\Omega$ k zemi, $u_{in}=0{,}3\ \text{V}$. Kolik je $u_{out}$ a kolik je napětí na invertujícím vstupu?</div>
+    <div class="step" data-n="1">$u_-=u_+=0{,}3\ \text{V}$ (pravidlo 1).</div>
+    <div class="step" data-n="2">$R_2$ teče proud $0{,}3/1000=0{,}3\ \text{mA}$, stejný proud musí téct $R_1$ (pravidlo 2).</div>
+    <div class="step final" data-n="3">$u_{out}=0{,}3+9000\cdot0{,}0003=3\ \text{V}$, tedy $A_u=\dfrac{R_1+R_2}{R_2}=10$. Pro $R_1=0$ a $R_2=\infty$ je to sledovač, $A_u=1$.</div>
+  </div>
+</section>
+
+<section id="pasti" class="wrap">
+  <h2><span class="num">05</span>Časté chyby a pasti</h2>
+  <div class="box past"><div class="lbl">Past 1 · zapomenutý minus</div>Invertující zesilovač a sčítačka mají $-$. Dva invertující stupně za sebou dají plus. Ve zk. 2021 #3 je invertor právě proto, aby vyšly kladné váhy.</div>
+  <div class="box past"><div class="lbl">Past 2 · váha obráceně</div>Váha je $R_f/R_i$. Větší váha = <b>menší</b> vstupní rezistor (váha 5 → 200 Ω, ne 5 kΩ).</div>
+  <div class="box past"><div class="lbl">Past 3 · neinvertující zesílení</div>$\frac{R_1+R_2}{R_2}=1+\frac{R_1}{R_2}$, nikdy ne $\frac{R_1}{R_2}$. Pozor na značení: v přednášce je $R_1$ ve zpětné vazbě, v jiných zdrojích obráceně. Rozhoduje, který rezistor je kde.</div>
+  <div class="box past"><div class="lbl">Past 4 · globální zpětná vazba</div>Ve zk. 2025 #4 jde $4R$ z výstupu celé kaskády do vz prvního stupně. Do KZ prvního uzlu patří <b>tři</b> proudy, ne dva.</div>
+  <div class="box past"><div class="lbl">Past 5 · R-2R a přepínače</div>Přepínač nemění napětí uzlů (zem i vz mají 0 V). Napětí uzlů spočítej jednou, pak jen sčítej proudy větví v poloze 1.</div>
+  <div class="box past"><div class="lbl">Past 6 · znaménko u $U_0=-4\ \text{V}$</div>Záporný zdroj a invertující OZ dají kladný výstup. Neztratit znaménko v průběhu.</div>
+</section>
+
+<section id="procvic" class="wrap">
+  <h2><span class="num">06</span>Procvičování</h2>
+  <div class="prob"><div class="q"><span class="lvl l1">základ</span>Invertující zesilovač $R_1=2\ \text{k}\Omega$, $R_2=10\ \text{k}\Omega$, $u_{in}=0{,}5\ \text{V}$. Výstup a vstupní odpor?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$u_{out}=-5\cdot0{,}5=-2{,}5\ \text{V}$, $R_{in}=2\ \text{k}\Omega$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Stejné zapojení jako zk. 2021 #3, ale $U_{out}=3u_1+u_2+4u_3$, $R=1200\ \Omega$.</div>
+    <details class="reveal"><summary>Řešení</summary><div>$R_1=400\ \Omega$, $R_2=1200\ \Omega$, $R_3=300\ \Omega$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Kaskáda ze zk. 2025 #4, ale místo $4R$ je $2R$ a $U_{in}=3\ \text{V}$. $U_{out}$?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$U_{in}-U_{out}+U_{out}/2=0\Rightarrow U_{out}=2U_{in}=6\ \text{V}$, přenos 2.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>R-2R ze zk. 1/2023, přepínače S2, S3 a S6 v poloze 1. $U_{out}$?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$U_{out}=-(-1-0{,}5-0{,}0625)=1{,}5625\ \text{V}$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">těžší</span>SAR, 4 bity, $U_{ref}=1\ \text{V}$, $u_{in}=0{,}6\ \text{V}$. Napiš obsah registru po každém kroku.</div>
+    <details class="reveal"><summary>Řešení</summary><div>1000 (0,5 &lt; 0,6, nech) → 1100 (0,75 &gt; 0,6, shoď) → 1010 (0,625 &gt; 0,6, shoď) → 1001 (0,5625 &lt; 0,6, nech). Výsledek 1001 = 9.</div></details></div>
+</section>
+
+<section id="generator" class="wrap">
+  <h2><span class="num">07</span>Generátor úloh</h2>
+  <div class="card gen" id="gen"></div>
+</section>
+<section id="kviz" class="wrap">
+  <h2><span class="num">08</span>Rychlý kvíz</h2>
+  <div class="quiz" id="quiz"></div>
+  <div class="score" id="qscore">Skóre: 0 / 0</div>
+</section>
+<section id="shrnuti" class="wrap">
+  <h2><span class="num">09</span>Tahák kapitoly</h2>
+  <div class="sumgrid">
+    <div class="box veta"><div class="lbl">Pravidla</div>$u_+=u_-$ (vz = 0 V), do vstupů neteče proud<br>KZ v uzlu vz: $\sum U_k/R_k=0$</div>
+    <div class="box postup"><div class="lbl">Zesilovače</div>invertující $-R_2/R_1$<br>neinvertující $(R_1+R_2)/R_2$<br>sčítačka $-R_f\sum u_i/R_i$</div>
+    <div class="box def"><div class="lbl">Zk. 2025 #4</div>$U_{in}/R+U_x/R+U_{out}/4R=0$, $U_x=-U_{out}$<br>$U_{out}=12\ \text{V}$, přenos 4/3</div>
+    <div class="box def"><div class="lbl">Zk. 2021 #3</div>váhy 5, 2, 1 → $R_i=R/\text{váha}$: 200, 500, 1000 Ω</div>
+    <div class="box tip"><div class="lbl">R-2R</div>uzly se půlí: −2, −1, −0,5, −0,25 …<br>ZV $2R$: $U_{out}=-\sum U_{uzel}$ (poloha 1)<br>3 bity naprázdno: $(4u_{b2}+2u_{b1}+u_{b0})/8$</div>
+    <div class="box past"><div class="lbl">ADC</div>flash: $2^N-1$ komparátorů<br>SAR: půlení, N kroků, 0,17 V → 0010</div>
+  </div>
+</section>
+
+<p class="muted wrap" style="margin-top:24px">Další krok: <a href="IEL_11_zdroje.html">kapitola 11 · Zdroje: skutečný zdroj, stabilizátory, měniče</a>.</p>
+</main>
+</div>
+<script>
+/* ===== IEL sdílené jádro (vkládá se do každé stránky) ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function renderMath(node){ if(window.renderMathInElement) renderMathInElement(node||document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false}); }
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function pick(a){return a[rnd(0,a.length-1)];}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;}
+const E12=[1,1.2,1.5,1.8,2.2,2.7,3.3,3.9,4.7,5.6,6.8,8.2];
+function rndE(lo,hi){const out=[];for(let d=-1;d<=7;d++)for(const m of E12){const v=+(m*Math.pow(10,d)).toPrecision(3);if(v>=lo&&v<=hi)out.push(v);}return pick(out);}
+/* čísla: desetinná čárka, sig platných číslic */
+function fmt(x,sig=4){
+  if(!isFinite(x)) return x>0?'∞':'−∞';
+  if(Math.abs(x)<1e-12) return '0';
+  let s=Number(x.toPrecision(sig)).toString();
+  if(s.includes('e')){const [m,e]=s.split('e');s=Number(m).toString()+'·10^'+(+e);}
+  return s.replace('-','−').replace('.',',');
+}
+/* inženýrský zápis s předponou: eng(0.0021,'A') -> "2,1 mA" */
+function eng(x,unit='',sig=3){
+  if(!isFinite(x)) return fmt(x)+' '+unit;
+  if(Math.abs(x)<1e-15) return '0 '+unit;
+  const P=[[1e9,'G'],[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n'],[1e-12,'p']];
+  const a=Math.abs(x);let p=P.find(([f])=>a>=f*0.9995)||P[P.length-1];
+  if(unit==='°'||unit==='%'||unit==='rad/s'||unit==='')p=[1,''];
+  return fmt(x/p[0],sig)+' '+p[1]+unit;
+}
+/* TeX verze čísla (desetinná čárka) */
+const tx=(x,sig=4)=>fmt(x,sig).replace('−','-').replace(',','{,}').replace(/·10\^(-?\d+)/,'\\cdot10^{$1}');
+const txe=(x,unit,sig=3)=>{const s=eng(x,unit,sig);const [n,u]=[s.slice(0,s.lastIndexOf(' ')),s.slice(s.lastIndexOf(' ')+1)];return n.replace('−','-').replace(',','{,}')+'\\,\\text{'+u.replace('µ','\\textmu ')+'}';};
+/* parsování odpovědi: "2,5k", "2.5 kΩ", "-3,3 mA", "1e-3", "0,5V" */
+function parseNum(v){
+  if(v==null) return NaN; let s=String(v).trim().replace(/\s+/g,'').replace(/−/g,'-').replace(',','.');
+  if(!s) return NaN;
+  const m=s.match(/^([-+]?\d*\.?\d+(?:e[-+]?\d+)?)([GMkmuµnp]?)(?:Ω|ohm|V|A|F|H|W|s|Hz|rad\/s|°|%)?$/i);
+  if(!m){const f=s.match(/^([-+]?\d+)\/(\d+)$/);return f?(+f[1])/(+f[2]):NaN;}
+  const mult={G:1e9,M:1e6,k:1e3,K:1e3,m:1e-3,u:1e-6,'µ':1e-6,n:1e-9,p:1e-12}[m[2]]||1;
+  return parseFloat(m[1])*mult;
+}
+function near(x,ans,tol=0.02,abs=1e-9){ if(!isFinite(x)) return false; return Math.abs(x-ans)<=Math.max(Math.abs(ans)*tol,abs); }
+
+/* ===== navigace, krokování, odkrývání ===== */
+function onScroll(){
+  const ids=$$('nav.side a[href^="#"]').map(a=>a.getAttribute('href').slice(1));
+  let cur=ids[0];
+  for(const id of ids){const s=document.getElementById(id);if(s&&s.getBoundingClientRect().top<140)cur=id;}
+  $$('nav.side a, #mbar a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+  const h=document.documentElement,p=$('#prog');if(p)p.style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight||1))+'%';
+}
+document.addEventListener('scroll',onScroll,{passive:true});
+function initSteps(root){(root||document).querySelectorAll('.steps').forEach(box=>{
+  if(box.dataset.init)return;box.dataset.init=1;
+  const steps=[...box.querySelectorAll('.step')];let i=0;
+  const ctrl=document.createElement('div');ctrl.className='ctrl';
+  const next=document.createElement('button');next.className='primary';next.textContent='Další krok';
+  const all=document.createElement('button');all.textContent='Ukázat vše';
+  const reset=document.createElement('button');reset.className='ghost';reset.textContent='Od začátku';
+  const cnt=document.createElement('span');cnt.className='muted';cnt.style.cssText='font-size:14px;align-self:center;margin-left:auto';
+  ctrl.append(next,all,reset,cnt);box.appendChild(ctrl);
+  const upd=()=>{steps.forEach((s,k)=>s.classList.toggle('on',k<i));next.disabled=i>=steps.length;cnt.textContent=i+' / '+steps.length;
+    const svg=box.querySelector('svg.sch');if(svg){const cur=steps[i-1];hlSch(svg,cur?cur.dataset.hl:'',cur?cur.dataset.gone:'');}};
+  next.onclick=()=>{i=Math.min(i+1,steps.length);upd();};
+  all.onclick=()=>{i=steps.length;upd();};
+  reset.onclick=()=>{i=0;upd();};
+  upd();
+});}
+window.addEventListener('beforeprint',()=>{$$('details').forEach(d=>d.open=true);$$('.steps .step').forEach(s=>s.classList.add('on'));});
+
+/* ===== kvíz ===== */
+function initQuiz(Q){
+  const box=$('#quiz');if(!box)return;let score=0,done=0;
+  Q.forEach((it,qi)=>{const d=document.createElement('div');d.className='qitem';
+    d.innerHTML=`<div><b>${qi+1}.</b> ${it.q}</div><div class="opts">${it.o.map((o,k)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+k)}) ${o}</button>`).join('')}</div><div class="expl">${it.e}</div>`;
+    box.appendChild(d);
+    d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;done++;
+      const k=+b.dataset.k;if(k===it.a){b.classList.add('right');score++;}else{b.classList.add('wrong');d.querySelector(`.opt[data-k="${it.a}"]`).classList.add('right');}
+      d.querySelector('.expl').classList.add('on');$('#qscore').textContent=`Skóre: ${score} / ${done}`+(done===Q.length?(score>=Q.length-2?'  · výborně':'  · zopakuj si pasti'):'');});
+  });
+}
+
+/* ===== generátor úloh =====
+   TYPES=[{id,name,make:()=>({task, fields:[{l,ans,tol,abs,unit,opts}], sol})}] */
+function initGen(TYPES,rootSel='#gen'){
+  const root=$(rootSel);if(!root)return;
+  root.innerHTML=`<div class="row gtypes"></div><div class="task gtask"></div><div class="row ginput"></div>
+  <div class="row"><button class="primary gcheck">Zkontrolovat</button><button class="gshow">Ukázat postup</button><button class="gnext">Nová úloha →</button><span class="muted" style="margin-left:auto">série: <span class="streak gstreak">0</span></span></div>
+  <div class="fb gfb"></div><div class="gsol"></div>`;
+  let cur=TYPES[0].id,prob=null,streak=0,answered=false;
+  const q=s=>root.querySelector(s);
+  q('.gtypes').innerHTML=TYPES.map(t=>`<button class="typebtn" data-id="${t.id}">${t.name}</button>`).join('');
+  q('.gtypes').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.id;fresh();});
+  function fresh(){
+    q('.gtypes').querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.dataset.id===cur));
+    prob=TYPES.find(t=>t.id===cur).make();answered=false;
+    q('.gtask').innerHTML=prob.task;q('.gfb').textContent='';q('.gsol').innerHTML='';
+    q('.ginput').innerHTML=prob.fields.map((f,k)=>f.opts?`<label class="fld" data-k="${k}">${f.l} <select><option value="">–</option>${f.opts.map(o=>`<option>${o}</option>`).join('')}</select></label>`:`<label class="fld" data-k="${k}">${f.l} <input type="text" autocomplete="off" spellcheck="false"> <span>${f.unit||''}</span></label>`).join('');
+    q('.ginput').querySelectorAll('input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')q('.gcheck').click();}));
+    drawSchIn(q('.gtask'));renderMath(root);
+  }
+  q('.gcheck').onclick=()=>{let ok=true,empty=false;
+    q('.ginput').querySelectorAll('.fld').forEach(l=>{const f=prob.fields[+l.dataset.k];const el=l.querySelector('input,select');const v=el.value;
+      if(!String(v).trim()){empty=true;return;}
+      const good=f.opts?v===f.ans:near(parseNum(v),f.ans,f.tol??0.02,f.abs??1e-9);
+      l.classList.toggle('ok',good);l.classList.toggle('bad',!good);if(!good)ok=false;});
+    const fb=q('.gfb');
+    if(empty){fb.className='fb gfb';fb.textContent='Vyplň všechna pole. Desetinná čárka i předpony (k, m, µ) fungují.';return;}
+    if(ok){fb.className='fb gfb ok';if(!answered)streak++;fb.textContent='✓ Správně! '+(streak>=3?'Série '+streak:'');}
+    else{fb.className='fb gfb bad';streak=0;fb.textContent='✗ Něco nesedí (červené pole). Zkus to znovu nebo si ukaž postup.';}
+    answered=true;q('.gstreak').textContent=streak;};
+  q('.gshow').onclick=()=>{q('.gsol').innerHTML='<div class="box postup" style="margin-top:10px;overflow-x:auto"><div class="lbl">Postup</div>'+prob.sol+'</div>';drawSchIn(q('.gsol'));renderMath(q('.gsol'));if(!answered){streak=0;q('.gstreak').textContent=0;}};
+  q('.gnext').onclick=fresh;
+  fresh();
+}
+
+/* ===== schémata (třída Sch: z původního study guidu k půlsemestrálce, upraveno) ===== */
+function lab(s){
+  s=String(s); if(!s.includes('_')) return esc(s);
+  let out='',low=false;const re=/_(\{[^}]*\}|[^\s_]+)/g;let last=0,m;
+  while((m=re.exec(s))){const pre=s.slice(last,m.index);
+    if(pre){out+=low?`<tspan dy="-4">${esc(pre)}</tspan>`:esc(pre);low=false;} else if(low){out+=`<tspan dy="-4"></tspan>`;low=false;}
+    const sub=m[1].replace(/^\{|\}$/g,'');out+=`<tspan dy="4" font-size="72%" font-style="normal">${esc(sub)}</tspan>`;low=true;last=re.lastIndex;}
+  const rest=s.slice(last); if(rest) out+=low?`<tspan dy="-4">${esc(rest)}</tspan>`:esc(rest);
+  return out;
+}
+class Sch{
+  constructor(w,h,title){this.w=w;this.h=h;this.title=title||'Schéma obvodu';this.o=[];}
+  add(id,inner){this.o.push(`<g class="el"${id?` data-id="${id}"`:''}>${inner}</g>`);return this;}
+  wire(pts,id){return this.add(id,`<path class="w" d="M${pts.map(p=>p.join(' ')).join(' L')}"/>`);}
+  dash(pts){this.o.push(`<path class="dash" d="M${pts.map(p=>p.join(' ')).join(' L')}"/>`);return this;}
+  dot(x,y){this.o.push(`<circle class="dot" cx="${x}" cy="${y}" r="3.3"/>`);return this;}
+  term(x,y,l,dx=0,dy=-10,anchor='middle'){this.o.push(`<circle class="term" cx="${x}" cy="${y}" r="4"/>`);
+    if(l) this.o.push(`<text class="lab" x="${x+dx}" y="${y+dy}" text-anchor="${anchor}">${lab(l)}</text>`);return this;}
+  text(x,y,s,o={}){this.o.push(`<text class="${o.cls||'lab'}" x="${x}" y="${y}" text-anchor="${o.a||'middle'}"${o.fs?` style="font-size:${o.fs}px"`:''}>${o.raw?s:lab(s)}</text>`);return this;}
+  gnd(x,y){this.o.push(`<path class="ln" d="M${x} ${y} v6 M${x-11} ${y+6} h22 M${x-7} ${y+10} h14 M${x-3} ${y+14} h6"/>`);return this;}
+  comp(kind,x1,y1,x2,y2,o={}){
+    const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,mx=(x1+x2)/2,my=(y1+y2)/2,ang=Math.atan2(dy,dx)*180/Math.PI;
+    const BL={R:40,V:28,AC:28,SQ:28,I:28,C:9,L:40,D:16,LED:16,Z:16,M:28,S:30}[kind]||30;
+    const HW={R:7,V:14,AC:14,SQ:14,I:14,C:12,L:7,D:9,LED:9,Z:9,M:14,S:8}[kind]||10;
+    let side=o.side||1;const nx=uy*side,ny=-ux*side;
+    const ax=mx-ux*BL/2,ay=my-uy*BL/2,bx=mx+ux*BL/2,by=my+uy*BL/2;
+    let g=`<path class="ld" d="M${x1} ${y1} L${ax} ${ay} M${bx} ${by} L${x2} ${y2}"/>`;
+    const T=`transform="translate(${mx} ${my}) rotate(${ang})"`;
+    switch(kind){
+      case 'R': g+=`<rect class="body" ${T} x="-20" y="-7" width="40" height="14"/>`;break;
+      case 'V': g+=`<circle class="body" cx="${mx}" cy="${my}" r="14"/><path class="ln" d="M${mx-6} ${my-3} h12 M${mx-6} ${my+3} h12"/>`;break;
+      case 'AC': g+=`<circle class="body" cx="${mx}" cy="${my}" r="14"/><path class="ln" d="M${mx-8} ${my} q4 -7 8 0 q4 7 8 0"/>`;break;
+      case 'SQ': g+=`<circle class="body" cx="${mx}" cy="${my}" r="14"/><path class="ln" d="M${mx-8} ${my+4} h4 v-8 h8 v8 h4" style="stroke-width:1.4"/>`;break;
+      case 'I': {const d=(o.dir||1);g+=`<circle class="body" cx="${mx}" cy="${my}" r="14"/><g ${T}><path class="ln" d="M${-8*d} 0 L${8*d} 0 M${3*d} -4.5 L${8.5*d} 0 L${3*d} 4.5"/></g>`;break;}
+      case 'C': g+=`<g ${T}><path class="ln" d="M-4.5 -12 V12 M4.5 -12 V12" style="stroke-width:2.4"/></g>`;break;
+      case 'L': g+=`<g ${T}><path class="ln" d="M-20 0 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0"/></g>`;break;
+      case 'D': case 'LED': case 'Z': {const r=o.rev?180:0;
+        g+=`<g ${T}><g transform="rotate(${r})"><path class="bodyf" d="M-8 -8 L-8 8 L7 0 Z"/><path class="ln" d="${kind==='Z'?'M4 -10 L7 -8 L7 8 L10 10':'M7 -9 V9'}" style="stroke-width:2"/>`;
+        if(kind==='LED') g+=`<path class="ln" d="M0 10 l7 9 m-4 -1 l4 1 l0 -4 M6 8 l7 9 m-4 -1 l4 1 l0 -4" style="stroke-width:1.3"/>`;
+        g+=`</g></g>`;break;}
+      case 'M': g+=`<circle class="body" cx="${mx}" cy="${my}" r="14"/><text x="${mx}" y="${my+5.5}" text-anchor="middle" style="font-weight:600;font-size:16px">${o.m||'V'}</text>`;break;
+      case 'S': g+=`<g ${T}><circle class="term" cx="-15" cy="0" r="2.6"/><circle class="term" cx="15" cy="0" r="2.6"/><path class="ln" d="${o.closed?'M-13 0 L15 -3':'M-13 0 L13 -13'}"/></g>`;break;
+    }
+    if(kind==='V'&&o.plus){const s=o.plus==='a'?-1:1,px=mx+ux*s*22+nx*13,py=my+uy*s*22+ny*13+5,qx=mx-ux*s*22+nx*13,qy=my-uy*s*22+ny*13+5;
+      g+=`<text class="pm" x="${px}" y="${py}" text-anchor="middle">+</text><text class="pm" x="${qx}" y="${qy}" text-anchor="middle">−</text>`;}
+    const lines=[];if(o.l)lines.push(['lab',o.l]);if(o.v)lines.push(['val',o.v]);
+    if(lines.length){const off=HW+(kind==='V'&&o.plus?20:8)+(o.loff||0);let px=mx+nx*off,py=my+ny*off,anchor='middle';
+      if(Math.abs(nx)>0.5){anchor=nx>0?'start':'end';py=py-(lines.length-1)*7.5+5;} else if(ny<0){py=py-(lines.length-1)*15;} else {py=py+12;}
+      lines.forEach(([c,t],i)=>{g+=`<text class="${c}" x="${px}" y="${py+i*15}" text-anchor="${anchor}">${c==='lab'?lab(t):esc(t)}</text>`;});}
+    if(o.ua){const us=o.ua.side||-side,unx=uy*us,uny=-ux*us,off=HW+9+(o.ua.off||0),half=(BL/2+(o.ua.ext!=null?o.ua.ext:6));const d=o.ua.dir||1;
+      const sx=mx-ux*half*d+unx*off,sy=my-uy*half*d+uny*off,ex=mx+ux*half*d+unx*off,ey=my+uy*half*d+uny*off;
+      g+=this._arrow(sx,sy,ex,ey,'ua');const lx=mx+unx*(off+9),ly=my+uny*(off+9);
+      let an='middle',lyy=ly+5;if(Math.abs(unx)>0.5)an=unx>0?'start':'end';else if(uny<0)lyy=ly-1;else lyy=ly+11;
+      g+=`<text class="ul" x="${lx}" y="${lyy}" text-anchor="${an}">${lab(o.ua.l)}</text>`;}
+    return this.add(o.id||null,g);
+  }
+  _arrow(sx,sy,ex,ey,cls){const L=Math.hypot(ex-sx,ey-sy),ux=(ex-sx)/L,uy=(ey-sy)/L,h=7,w=4;
+    const p1=[ex-ux*h-uy*w,ey-uy*h+ux*w],p2=[ex-ux*h+uy*w,ey-uy*h-ux*w];
+    return `<path class="${cls}" d="M${sx} ${sy} L${ex} ${ey} M${p1[0]} ${p1[1]} L${ex} ${ey} L${p2[0]} ${p2[1]}"/>`;}
+  R(...a){return this.comp('R',...a)} V(...a){return this.comp('V',...a)} Isrc(...a){return this.comp('I',...a)}
+  C(...a){return this.comp('C',...a)} Lc(...a){return this.comp('L',...a)} D(...a){return this.comp('D',...a)}
+  LED(...a){return this.comp('LED',...a)} M(...a){return this.comp('M',...a)}
+  I(x,y,dir,l,o={}){const a={r:0,d:90,l:180,u:270}[dir];
+    let g=`<path class="ia" transform="translate(${x} ${y}) rotate(${a})" d="M-5 -5.5 L6 0 L-5 5.5 Z"/>`;
+    if(l){const p=o.p||(dir==='r'||dir==='l'?'t':'r');const P={t:[x,y-10,'middle'],b:[x,y+20,'middle'],r:[x+10,y+5,'start'],l:[x-10,y+5,'end']}[p];
+      g+=`<text class="il" x="${P[0]+(o.dx||0)}" y="${P[1]+(o.dy||0)}" text-anchor="${P[2]}">${lab(l)}</text>`;}
+    return this.add(o.id||null,g);}
+  U(x1,y1,x2,y2,l,o={}){let g=this._arrow(x1,y1,x2,y2,'ua');
+    if(l){const mx=(x1+x2)/2,my=(y1+y2)/2;g+=`<text class="ul" x="${mx+(o.dx||0)}" y="${my+(o.dy||0)}" text-anchor="${o.a||'middle'}">${lab(l)}</text>`;}
+    return this.add(o.id||null,g);}
+  Uc(x1,y1,x2,y2,bx,by,l,o={}){const cx=(x1+x2)/2+bx,cy=(y1+y2)/2+by;const tx_=x2-cx,ty_=y2-cy,L=Math.hypot(tx_,ty_),ux=tx_/L,uy=ty_/L,h=7,w=4;
+    const p1=[x2-ux*h-uy*w,y2-uy*h+ux*w],p2=[x2-ux*h+uy*w,y2-uy*h-ux*w];
+    let g=`<path class="ua" d="M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2} M${p1[0]} ${p1[1]} L${x2} ${y2} L${p2[0]} ${p2[1]}"/>`;
+    if(l) g+=`<text class="ul" x="${cx+(o.dx||0)}" y="${cy+(o.dy||0)}" text-anchor="${o.a||'middle'}">${lab(l)}</text>`;
+    return this.add(o.id||null,g);}
+  loop(cx,cy,r,cw,l,o={}){const a0=cw?200:-20,a1=cw?470:-290,rad=d=>d*Math.PI/180;
+    const sx=cx+r*Math.cos(rad(a0)),sy=cy+r*Math.sin(rad(a0)),ex=cx+r*Math.cos(rad(a1)),ey=cy+r*Math.sin(rad(a1));
+    const tang=cw?1:-1,tx_=-Math.sin(rad(a1))*tang,ty_=Math.cos(rad(a1))*tang,h=8,w=4.5;
+    const p1=[ex-tx_*h-ty_*w,ey-ty_*h+tx_*w],p2=[ex-tx_*h+ty_*w,ey-ty_*h-tx_*w];
+    let g=`<path class="loop" d="M${sx} ${sy} A${r} ${r} 0 1 ${cw?1:0} ${ex} ${ey}"/><path class="ia" d="M${p1[0]} ${p1[1]} L${ex} ${ey} L${p2[0]} ${p2[1]} Z"/>`;
+    if(l) g+=`<text class="il" x="${cx}" y="${cy+5}" text-anchor="middle">${lab(l)}</text>`;
+    return this.add(o.id||null,g);}
+  /* bipolární tranzistor: (x,y) = střed; NPN: C nahoře, E dole; PNP: E nahoře, C dole */
+  bjt(x,y,pnp,o={}){const top=y-30,bot=y+30;
+    let g=`<path class="ln" d="M${x-30} ${y} H${x-10} M${x-10} ${y-15} V${y+15}" style="stroke-width:2.2"/>`;
+    g+=`<path class="ln" d="M${x-10} ${y-7} L${x+8} ${y-19} V${top} M${x-10} ${y+7} L${x+8} ${y+19} V${bot}"/>`;
+    const arr=pnp?`M${x-2} ${y-17} L${x-10} ${y-8} L${x+1} ${y-9} Z`:`M${x+8} ${y+19} L${x-3} ${y+18} L${x+2} ${y+10} Z`;
+    g+=`<path class="bodyf" d="${arr}"/>`;
+    if(o.circle!==false) g+=`<circle cx="${x}" cy="${y}" r="21" style="fill:none;stroke:var(--ink);stroke-width:1.3"/>`;
+    if(o.labels){g+=`<text class="val" x="${x-30}" y="${y-6}">B</text><text class="val" x="${x+14}" y="${top+12}">${pnp?'E':'C'}</text><text class="val" x="${x+14}" y="${bot-4}">${pnp?'C':'E'}</text>`;}
+    if(o.l) g+=`<text class="lab" x="${x+26}" y="${y+5}">${lab(o.l)}</text>`;
+    return this.add(o.id||null,g);}
+  /* MOSFET: (x,y) střed; G vlevo, D nahoře, S dole (NMOS); PMOS má kroužek na G a S nahoře */
+  mos(x,y,p,o={}){let g=`<path class="ln" d="M${x-26} ${y} H${p?x-15:x-10} M${x-10} ${y-15} V${y+15}" style="stroke-width:2"/>`;
+    if(p) g+=`<circle cx="${x-12.5}" cy="${y}" r="3" style="fill:#0c0e13;stroke:var(--ink);stroke-width:1.5"/>`;
+    g+=`<path class="ln" d="M${x-5} ${y-15} V${y+15}" style="stroke-width:2.4"/><path class="ln" d="M${x-5} ${y-11} H${x+8} V${y-28} M${x-5} ${y+11} H${x+8} V${y+28}"/>`;
+    if(o.l) g+=`<text class="lab" x="${x+14}" y="${y+5}">${lab(o.l)}</text>`;
+    return this.add(o.id||null,g);}
+  /* operační zesilovač: (x,y) = levý horní roh trojúhelníku; vstupy − nahoře (y+15), + dole (y+45), výstup (x+60,y+30) */
+  oz(x,y,o={}){const inv=o.plusTop;let g=`<path class="body" d="M${x} ${y} L${x+60} ${y+30} L${x} ${y+60} Z"/>`;
+    g+=`<text class="pm" x="${x+9}" y="${y+20}">${inv?'+':'−'}</text><text class="pm" x="${x+9}" y="${y+50}">${inv?'−':'+'}</text>`;
+    if(o.vz) g+=`<text class="val" x="${x-6}" y="${y+(inv?40:10)}" text-anchor="end">vz</text>`;
+    return this.add(o.id||null,g);}
+  raw(s){this.o.push(s);return this;}
+  svg(){return `<svg class="sch" viewBox="0 0 ${this.w} ${this.h}" width="${this.w}" role="img" aria-label="${esc(this.title)}">${this.o.join('')}</svg>`;}
+}
+const SCH={};
+function drawSch(el){const f=SCH[el.dataset.sch];if(!f)return;const [w,h]=(el.dataset.size||'420,240').split(',').map(Number);
+  const s=new Sch(w,h,el.dataset.title||el.getAttribute('aria-label'));f(s,el);
+  el.innerHTML=`<div class="schwrap">${s.svg()}</div>`+(el.dataset.cap?`<figcaption>${el.dataset.cap}</figcaption>`:'');}
+function drawSchIn(root){$$('[data-sch]',root||document).forEach(drawSch);}
+function schHTML(w,h,f,cap){const s=new Sch(w,h);f(s);return `<figure class="fig"><div class="schwrap">${s.svg()}</div>${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;}
+function hlSch(svg,ids,gone){if(!svg)return;const want=(ids||'').split(/\s+/).filter(Boolean),g=(gone||'').split(/\s+/).filter(Boolean);
+  svg.classList.toggle('dim',want.length>0);
+  $$('.el',svg).forEach(e=>{const t=(e.dataset.id||'').split(/\s+/);e.classList.toggle('hl',want.some(w=>t.includes(w)));e.classList.toggle('gone',g.some(w=>t.includes(w)));});}
+
+/* ===== grafy ===== */
+function niceTicks(a,b,n=5){const span=b-a,step0=span/n,mag=Math.pow(10,Math.floor(Math.log10(step0))),r=step0/mag;
+  const step=(r<1.5?1:r<3?2:r<7?5:10)*mag,out=[];for(let v=Math.ceil(a/step-1e-9)*step;v<=b+1e-9*step;v+=step)out.push(Math.abs(v)<1e-12?0:v);return out;}
+let _plotId=0;
+function plot(o){
+  const W=o.w||520,H=o.h||300,m=Object.assign({l:52,r:16,t:16,b:40},o.m||{});const id='cp'+(++_plotId);
+  const [x0,x1]=o.x,[y0,y1]=o.y;
+  const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r), Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);
+  let s=`<svg class="plot" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.title||'Graf')}">`;
+  const xt=o.xt||niceTicks(x0,x1,o.nx||6),yt=o.yt||niceTicks(y0,y1,o.ny||5);
+  xt.forEach(v=>{s+=`<line class="gr" x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}"/><text x="${X(v)}" y="${H-m.b+16}" text-anchor="middle">${o.xf?o.xf(v):fmt(v,3)}</text>`});
+  yt.forEach(v=>{s+=`<line class="gr" x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${o.yf?o.yf(v):fmt(v,3)}</text>`});
+  const zy=(y0<=0&&y1>=0)?Y(0):H-m.b,zx=(x0<=0&&x1>=0)?X(0):m.l;
+  s+=`<line class="ax" x1="${m.l}" x2="${W-m.r}" y1="${zy}" y2="${zy}"/><line class="ax" x1="${zx}" x2="${zx}" y1="${m.t}" y2="${H-m.b}"/>`;
+  if(o.xl) s+=`<text class="t" x="${W-m.r}" y="${H-6}" text-anchor="end">${lab(o.xl)}</text>`;
+  if(o.yl) s+=`<text class="t" x="${zx+6}" y="${m.t+12}" text-anchor="start">${lab(o.yl)}</text>`;
+  s+=`<clipPath id="${id}"><rect x="${m.l}" y="${m.t-2}" width="${W-m.l-m.r}" height="${H-m.t-m.b+4}"/></clipPath><g clip-path="url(#${id})">`;
+  (o.guides||[]).forEach(g=>{if(g.x!=null)s+=`<line class="guide" x1="${X(g.x)}" x2="${X(g.x)}" y1="${Y(g.y0!=null?g.y0:y0)}" y2="${Y(g.y1!=null?g.y1:y1)}"/>`;
+    if(g.y!=null)s+=`<line class="guide" y1="${Y(g.y)}" y2="${Y(g.y)}" x1="${X(g.x0!=null?g.x0:x0)}" x2="${X(g.x1!=null?g.x1:x1)}"/>`;});
+  (o.series||[]).forEach(se=>{if(!se.pts.length)return;s+=`<path class="${se.c||'s0'}" d="M${se.pts.map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' L')}"/>`;});
+  (o.arrows||[]).forEach(a=>{const [ax,ay,bx,by]=[X(a.x0),Y(a.y0),X(a.x1),Y(a.y1)];const L=Math.hypot(bx-ax,by-ay)||1,ux=(bx-ax)/L,uy=(by-ay)/L;
+    s+=`<path class="${a.c||'s0'} ph" d="M${ax} ${ay} L${bx} ${by} M${bx-ux*10-uy*5} ${by-uy*10+ux*5} L${bx} ${by} L${bx-ux*10+uy*5} ${by-uy*10-ux*5}"/>`;
+    if(a.l)s+=`<text class="t" x="${bx+(a.dx||6)}" y="${by+(a.dy||-6)}">${lab(a.l)}</text>`;});
+  s+=`</g>`;
+  (o.pts||[]).forEach(p=>{s+=`<circle class="${p.c||'ptI'}" cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.r||5.5}"/>`;
+    if(p.l)s+=`<text class="t" x="${X(p.x)+(p.dx||9)}" y="${Y(p.y)+(p.dy||-8)}" text-anchor="${p.a||'start'}">${lab(p.l)}</text>`;});
+  (o.labels||[]).forEach(t=>{s+=`<text class="t" x="${X(t.x)+(t.dx||0)}" y="${Y(t.y)+(t.dy||0)}" text-anchor="${t.a||'start'}" style="${t.c?'fill:var(--'+t.c+')':''}">${lab(t.t)}</text>`});
+  return s+'</svg>';
+}
+const linspace=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
+/* posuvníky: <input type=range data-o="out"> -> aktualizuje <output id=out> přes fn */
+function bindSliders(root,fn){$$('input[type=range]',root).forEach(r=>r.addEventListener('input',fn));fn();}
+
+window.addEventListener('load',()=>{drawSchIn(document);initSteps();renderMath(document.body);window.PAGE_INIT&&window.PAGE_INIT();onScroll();});
+
+</script>
+<script>
+/* ===== schémata ===== */
+SCH.basic=s=>{
+  s.term(20,70,'u_{in}',0,-12);s.R(24,70,100,70,{id:'R1',l:'R_1'});s.wire([[100,70],[120,70]]);s.dot(110,70);
+  s.oz(120,55,{vz:true});s.wire([[120,100],[110,100],[110,118]]);s.gnd(110,118);
+  s.wire([[110,70],[110,30]]);s.R(110,30,200,30,{id:'R2',l:'R_2'});s.wire([[200,30],[200,85]]);s.wire([[180,85],[226,85]]);s.dot(200,85);s.term(230,85,'u_{out}',0,-12);
+  s.term(300,70,'u_{in}',0,-12);s.wire([[304,70],[380,70]]);
+  s.oz(380,55,{plusTop:true});s.wire([[380,100],[360,100],[360,130]]);s.dot(360,130);
+  s.R(360,130,460,130,{id:'R1n',l:'R_1'});s.wire([[460,130],[460,85]]);s.wire([[440,85],[486,85]]);s.dot(460,85);s.term(490,85,'u_{out}',0,-12);
+  s.R(360,130,360,185,{id:'R2n',l:'R_2',side:-1});s.gnd(360,185);
+};
+SCH.ex1=s=>{
+  s.term(20,50,'U_{in}',0,-12);s.R(24,50,110,50,{id:'R1',l:'R'});s.wire([[110,50],[150,50]]);s.dot(120,50);
+  s.oz(150,35,{vz:true});s.wire([[150,80],[145,80],[145,98]]);s.gnd(145,98);
+  s.wire([[120,50],[120,15]]);s.R(120,15,250,15,{id:'Rf1',l:'R'});s.wire([[250,15],[250,65]]);s.wire([[210,65],[270,65]]);s.dot(250,65);s.text(255,88,'U_x',{a:'start',cls:'ul'});
+  s.wire([[120,50],[120,120]]);s.R(120,120,120,195,{id:'R4',l:'4R',side:-1});s.wire([[120,195],[120,220],[490,220],[490,80]]);
+  s.R(270,65,350,65,{id:'R2',l:'R'});s.wire([[350,65],[370,65]]);s.dot(355,65);
+  s.oz(370,50,{vz:true});s.wire([[370,95],[365,95],[365,113]]);s.gnd(365,113);
+  s.wire([[355,65],[355,28]]);s.R(355,28,450,28,{id:'Rf2',l:'R'});s.wire([[450,28],[450,80]]);s.wire([[430,80],[516,80]]);s.dot(450,80);s.dot(490,80);s.term(520,80,'U_{out}',-4,-12,'end');
+};
+SCH.sum=s=>{
+  [['u_1','R_1','R1',40],['u_2','R_2','R2',80],['u_3','R_3','R3',120]].forEach(([u,l,id,y])=>{s.term(20,y,u,-10,5,'end');s.R(24,y,120,y,{id,l});});
+  s.wire([[120,40],[140,40]]);s.wire([[120,120],[140,120]]);s.wire([[140,40],[140,120]]);s.wire([[120,80],[170,80]]);s.dot(140,80);s.dot(140,40);
+  s.oz(170,65,{vz:true});s.wire([[170,110],[160,110],[160,128]]);s.gnd(160,128);
+  s.wire([[140,40],[140,26]]);s.R(140,26,250,26,{id:'Rf1',l:'R'});s.wire([[250,26],[250,95]]);s.wire([[230,95],[270,95]]);s.dot(250,95);
+  s.R(270,95,350,95,{id:'Ri',l:'R'});s.wire([[350,95],[380,95]]);s.dot(360,95);
+  s.oz(380,80,{vz:true});s.wire([[380,125],[375,125],[375,143]]);s.gnd(375,143);
+  s.wire([[360,95],[360,55]]);s.R(360,55,460,55,{id:'Rf2',l:'R'});s.wire([[460,55],[460,110]]);s.wire([[440,110],[496,110]]);s.dot(460,110);s.term(500,110,'U_{out}',-4,-12,'end');
+};
+const LADX=[110,180,250,320,390,460];
+function drawLadder(s,sw,U){
+  s.V(30,180,30,50,{l:'U_0',v:'−4 V',plus:'b',side:-1,loff:-4});
+  s.wire([[30,180],[30,190]]);s.gnd(30,190);
+  let px=30;LADX.forEach((x,i)=>{const L='ABCDEF'[i];s.R(px,50,x,50,{id:'s'+i,l:'R'});s.dot(x,50);s.text(x,38,L,{cls:'lab'});
+    s.R(x,50,x,120,{id:'b'+i,l:'2R',side:-1});
+    const on=sw[i];s.raw(`<g class="el${on?' hl':''}" data-id="sw${i}"><path class="ln" d="M${x} 120 L${on?x+10:x-10} 152"/><circle class="term" cx="${x}" cy="120" r="2.5"/><circle class="term" cx="${x-10}" cy="156" r="2.6"/><circle class="term" cx="${x+10}" cy="156" r="2.6"/><path class="w" d="M${x-10} 159 V185 M${x+10} 159 V215"/></g>`);
+    s.text(x-14,170,'0',{cls:'val',a:'end'});s.text(x+14,170,'1',{cls:'val',a:'start'});s.text(x+16,143,'S'+(i+1),{cls:'val',a:'start'});
+    if(U)s.text(x,24,fmt(U[i],3)+' V',{cls:'ul',fs:12});
+    px=x;});
+  s.wire([[460,50],[520,50]]);s.R(520,50,520,130,{id:'bt',l:'2R'});s.wire([[520,130],[520,185]]);
+  s.wire([[30,185],[520,185]]);s.text(50,200,'zem',{cls:'val',a:'start'});
+  s.wire([[110-10,215],[560,215],[560,205],[580,205]]);s.text(96,212,'vz',{cls:'val',a:'end'});
+  s.oz(580,190,{vz:false});s.wire([[580,235],[572,235],[572,250]]);s.gnd(572,250);
+  s.wire([[566,205],[566,160]]);s.dot(566,205);s.R(566,160,650,160,{id:'Rf',l:'2R'});s.wire([[650,160],[650,220]]);s.wire([[640,220],[670,220]]);s.dot(650,220);s.term(672,220,'U_{out}',-2,-12,'end');
+}
+SCH.lad=s=>drawLadder(s,[0,0,0,0,0,0]);
+SCH.lad3=s=>{
+  s.term(30,120,'0',-10,5,'end');s.R(34,120,120,120,{id:'G0',l:'2R',side:-1});s.dot(120,120);
+  [[120,'u_{b0}','B0'],[200,'u_{b1}','B1'],[280,'u_{b2}','B2']].forEach(([x,l,id])=>{s.R(x,120,x,40,{id,l:'2R',side:-1});s.term(x,36,l,0,-10);});
+  s.R(120,120,200,120,{id:'S1',l:'R',side:-1});s.dot(200,120);s.R(200,120,280,120,{id:'S2',l:'R',side:-1});s.dot(280,120);
+  s.wire([[30,124],[30,190]]);s.term(30,194);s.wire([[280,120],[320,120],[320,190]]);s.term(320,194);
+  s.U(316,212,34,212,'u_{out}',{dy:-6});
+};
+
+/* ===== interaktivně: R-2R ===== */
+const ladSw=[0,0,0,0,0,0],LADU=[-2,-1,-0.5,-0.25,-0.125,-0.0625];
+function ladUpd(){const s=new Sch(680,290,'R-2R převodník');drawLadder(s,ladSw,LADU);$('#ladSch').innerHTML=`<div class="schwrap">${s.svg()}</div>`;
+  $('#ladSw').innerHTML=ladSw.map((v,i)=>`<button data-i="${i}" class="${v?'on':''}">S${i+1} = ${v}</button>`).join('');
+  $$('#ladSw button').forEach(b=>b.onclick=()=>{ladSw[+b.dataset.i]^=1;ladUpd();});
+  const I=ladSw.reduce((a,v,i)=>a+(v?LADU[i]/2000:0),0),U=-2000*I;
+  $('#ladOut').innerHTML=`<span class="k">uzly A–F</span><span>−2; −1; −0,5; −0,25; −0,125; −0,0625 V</span><span class="k">proud do vz</span><span>${ladSw.some(Boolean)?ladSw.map((v,i)=>v?`I<sub>S${i+1}</sub> = ${fmt(LADU[i]/2,4)} mA`:'').filter(Boolean).join(' + ')+' = '+fmt(I*1000,4)+' mA':'0 (všechny na zemi)'}</span><span class="k">U<sub>out</sub></span><span>−2R · I = ${fmt(U,5)} V</span>`;}
+/* ===== interaktivně: SAR ===== */
+function sarRun(u,N=4,Uref=1){let R=0;const st=[];for(let b=N-1;b>=0;b--){R|=1<<b;const uR=R*Uref/2**N,keep=u>uR;st.push({R,uR,keep});if(!keep)R&=~(1<<b);}return {R,st};}
+const bin=(v,N=4)=>v.toString(2).padStart(N,'0');
+function sarUpd(){const u=+$('#sarU').value;$('#sarUo').textContent=fmt(u,3)+' V';const r=sarRun(u);
+  const pts=[];r.st.forEach((x,k)=>{pts.push([k,x.uR],[k+1,x.uR]);});const fin=r.R/16;pts.push([4,fin],[5,fin]);
+  $('#sarPlot').innerHTML=plot({x:[0,5],y:[0,1],w:540,h:290,xl:'t [clk]',yl:'u [V]',xt:[0,1,2,3,4,5],series:[{pts:[[0,u],[5,u]],c:'s1'},{pts,c:'s0'}],
+    labels:r.st.map((x,k)=>({x:k+0.08,y:x.uR+0.035,t:bin(x.R),c:'volt'})).concat([{x:4.08,y:fin+0.035,t:bin(r.R),c:'postup'},{x:0.1,y:u-0.06,t:'u_{in}',c:'cur'}])});
+  $('#sarOut').innerHTML=r.st.map((x,k)=>`<span class="k">krok ${k+1}</span><span>${bin(x.R)}: u<sub>R</sub> = ${fmt(x.uR,4)} V, u<sub>in</sub> ${x.keep?'&gt;':'&lt;'} u<sub>R</sub> → bit ${x.keep?1:0}</span>`).join('')+`<span class="k">výsledek</span><span>${bin(r.R)} = ${r.R}, tj. ${fmt(r.R/16,4)} V</span>`;}
+
+/* ===== generátor ===== */
+const GEN=[
+ {id:'inv',name:'Invertující / neinvertující',make(){const ni=Math.random()<0.5,R1=rndE(1000,100000),R2=rndE(1000,100000),u=pick([0.1,0.2,0.5,1,-0.3,-1]);const A=ni?(R1+R2)/R2:-R2/R1;
+  return {task:ni?`Neinvertující zesilovač: $R_1=${txe(R1,'Ω')}$ ve zpětné vazbě, $R_2=${txe(R2,'Ω')}$ z − na zem, $u_{in}=${tx(u)}\\ \\text{V}$ na +. Urči zesílení a výstup (ideální OZ, bez omezení napájením).`:`Invertující zesilovač: $R_1=${txe(R1,'Ω')}$ na vstupu, $R_2=${txe(R2,'Ω')}$ ve zpětné vazbě, $u_{in}=${tx(u)}\\ \\text{V}$. Urči zesílení a výstup.`,
+   fields:[{l:'A_u =',ans:A,unit:''},{l:'u_out =',ans:A*u,unit:'V'}],
+   sol:ni?`<p>$A_u=\\dfrac{R_1+R_2}{R_2}=${tx(A)}$, $u_{out}=${tx(A*u)}\\ \\text{V}$.</p>`:`<p>$A_u=-\\dfrac{R_2}{R_1}=${tx(A)}$, $u_{out}=${tx(A*u)}\\ \\text{V}$.</p>`};}},
+ {id:'sum',name:'Navrhni sčítačku',make(){const w=[pick([1,2,3,4,5,10]),pick([1,2,4,5]),pick([1,2,3,0.5])],R=pick([1000,1200,2000,10000]);
+  return {task:`Invertující sčítačka se zpětnou vazbou $R=${txe(R,'Ω')}$, za ní invertor ($R$, $R$). Urči vstupní rezistory, aby $U_{out}=${tx(w[0])}u_1+${tx(w[1])}u_2+${tx(w[2])}u_3$.`,
+   fields:w.map((x,i)=>({l:`R_${i+1} =`,ans:R/x,unit:'Ω'})),
+   sol:`<p>Dva invertující stupně → kladné váhy $R/R_i$. $R_i=R/\\text{váha}$: ${w.map((x,i)=>`$R_${i+1}=${txe(R/x,'Ω')}$`).join(', ')}.</p>`};}},
+ {id:'kask',name:'Kaskáda (zk. 2025)',make(){const k=pick([2,3,4,5,6]),U=pick([1,2,3,4.5,6,9]);const Uo=U*k/(k-1);
+  return {task:`Zapojení jako zk. 2025 #4: první OZ se vstupem přes $R$ a ZV $R$, druhý OZ invertor ($R$, $R$), z výstupu $U_{out}$ vede rezistor $${k}R$ zpět do vz prvního OZ. $U_{in}=${tx(U)}\\ \\text{V}$. Urči $U_{out}$, $U_x$ a přenos.`,
+   fields:[{l:'U_out =',ans:Uo,unit:'V'},{l:'U_x =',ans:-Uo,unit:'V'},{l:'přenos =',ans:k/(k-1),unit:''}],
+   sol:`<p>$U_x=-U_{out}$; KZ ve vz: $\\dfrac{U_{in}}{R}+\\dfrac{U_x}{R}+\\dfrac{U_{out}}{${k}R}=0\\Rightarrow U_{in}=U_{out}\\left(1-\\tfrac1{${k}}\\right)$, $U_{out}=${tx(Uo)}\\ \\text{V}$, přenos $${k}/${k-1}=${tx(k/(k-1))}$.</p>`};}},
+ {id:'r2r',name:'R-2R s přepínači',make(){const U0=pick([-4,-8,4,-2,-1]),sw=LADX.map(()=>Math.random()<0.35?1:0);if(!sw.some(Boolean))sw[rnd(0,5)]=1;const Un=[1,2,3,4,5,6].map(i=>U0/2**i);const Uo=-sw.reduce((a,v,i)=>a+(v?Un[i]:0),0);const which=sw.map((v,i)=>v?'S'+(i+1):'').filter(Boolean);
+  return {task:`R-2R jako ve zk. 1/2023 #4 (6 uzlů A–F, $R=1\\ \\text{k}\\Omega$, zpětná vazba $2R$), ale $U_0=${U0}\\ \\text{V}$. V poloze 1 jsou ${which.join(', ')}, ostatní v 0. Urči $U_C$ a $U_{out}$.`,
+   fields:[{l:'U_C =',ans:Un[2],unit:'V',abs:1e-4},{l:'U_out =',ans:Uo,unit:'V',abs:1e-4}],
+   sol:`<p>Uzly se půlí: ${Un.map((u,i)=>`$U_${'ABCDEF'[i]}=${tx(u,4)}$`).join(', ')} V. $U_{out}=-\\sum U_{uzel}$ (poloha 1) $=${tx(Uo,5)}\\ \\text{V}$.</p>`};}},
+ {id:'lad',name:'Napěťový žebřík 3 bity',make(){const Ur=pick([1,1,2,5,8]),b=[pick([0,1]),pick([0,1]),pick([0,1])];const N=4*b[2]+2*b[1]+b[0];
+  return {task:`Napěťový R-2R žebřík jako ve zk. 2/2023 #2, výstup naprázdno. $u_{b0}=${b[0]*Ur}\\ \\text{V}$, $u_{b1}=${b[1]*Ur}\\ \\text{V}$, $u_{b2}=${b[2]*Ur}\\ \\text{V}$. Urči $u_{out}$.`,
+   fields:[{l:'u_out =',ans:N*Ur/8,unit:'V',abs:1e-4}],
+   sol:`<p>$u_{out}=\\dfrac{4u_{b2}+2u_{b1}+u_{b0}}{8}=\\dfrac{${4*b[2]*Ur}+${2*b[1]*Ur}+${b[0]*Ur}}{8}=${tx(N*Ur/8,4)}\\ \\text{V}$ (číslo ${b[2]}${b[1]}${b[0]}₂ = ${N}).</p>`};}},
+ {id:'sar',name:'SAR převodník',make(){const Uref=pick([1,2,5]),N=4;let u;do{u=Math.round(Math.random()*Uref*0.97*100)/100;}while(Math.abs(u*16/Uref-Math.round(u*16/Uref))<1e-9);const r=sarRun(u,N,Uref);
+  return {task:`Aproximační A/D převodník, ${N} bity, $U_{ref}=${Uref}\\ \\text{V}$, $u_{in}=${tx(u)}\\ \\text{V}$. Jaké číslo bude v registru po převodu (dekadicky) a jaké $u_R$ testuje 2. krok?`,
+   fields:[{l:'číslo =',ans:r.R,unit:'',abs:0.1},{l:'u_R (2. krok) =',ans:r.st[1].uR,unit:'V',abs:1e-4}],
+   sol:`<p>${r.st.map((x,k)=>`${k+1}. ${bin(x.R)} ($u_R=${tx(x.uR,4)}$) → ${x.keep?'nechat':'shodit'}`).join('; ')}. Výsledek ${bin(r.R)} = ${r.R}.</p>`};}}
+];
+
+/* široký žebřík R-2R: na úzkém displeji se posouvá do strany místo zmenšení na nečitelnou velikost */
+{const st=document.createElement('style');st.textContent='@media (max-width:700px){#ladSch svg.sch,[data-sch="lad"] svg.sch{min-width:640px}}';document.head.appendChild(st);}
+window.PAGE_INIT=()=>{ladUpd();bindSliders($('#viz'),sarUpd);initGen(GEN);};
+initQuiz([
+ {q:'Na invertujícím vstupu OZ s + na zemi a zápornou ZV je…',o:['napájecí napětí','virtuální zem, 0 V','vstupní napětí','nedefinované napětí'],a:1,e:'$u_+=u_-=0$.'},
+ {q:'Zesílení neinvertujícího zesilovače ($R_1$ ve ZV, $R_2$ k zemi) je…',o:['$-R_2/R_1$','$R_1/R_2$','$(R_1+R_2)/R_2$','1'],a:2,e:'$1+R_1/R_2$.'},
+ {q:'Sčítačka s ZV 1 kΩ, váha vstupu má být 5. Vstupní rezistor je…',o:['5 kΩ','200 Ω','1 kΩ','500 Ω'],a:1,e:'$R_i=R_f/\\text{váha}$.'},
+ {q:'Zk. 2025 #4 (4R, $U_{in}=9\\ \\text{V}$): $U_{out}$ je…',o:['9 V','−9 V','12 V','36 V'],a:2,e:'$U_{in}=\\frac34U_{out}$.'},
+ {q:'V R-2R ze zk. 1/2023 s $U_0=-4\\ \\text{V}$ je $U_C$…',o:['−2 V','−1 V','−0,5 V','−4 V'],a:2,e:'−2, −1, −0,5.'},
+ {q:'Napěťový žebřík 3 bity, $u_{b2}=u_{b1}=1\\ \\text{V}$, $u_{b0}=0$. $u_{out}$ je…',o:['0,5 V','0,75 V','0,875 V','6 V'],a:1,e:'$(4+2)/8$.'},
+ {q:'Kolik komparátorů má 3bitový flash ADC?',o:['3','7','8','1'],a:1,e:'$2^N-1$.'},
+ {q:'Sledovač má zesílení…',o:['0','1','−1','∞'],a:1,e:'$u_{out}=u_{in}$, velký vstupní odpor.'}
+]);
+
+</script>
+<script src="../../postup.js" data-page="IEL/10"></script>
+</body>
+</html>

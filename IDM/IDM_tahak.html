@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDM · Souhrnný tahák</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+:root{--def:#2f5fd0;--veta:#7a4fc9;--postup:#3d7a1f;--past:#c4304a;--tip:#a66a00;--line:#d5d9e2;--muted:#5d6678}
+*{box-sizing:border-box}
+body{margin:0;background:#eef0f4;color:#1b1f2a;font:13px/1.4 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.bar{position:sticky;top:0;background:#1b1f2a;color:#fff;padding:8px 16px;display:flex;gap:14px;align-items:center;z-index:5;font-size:14px}
+.bar button{font:inherit;background:#2f5fd0;color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+.bar span{opacity:.8}
+.page{width:210mm;min-height:297mm;margin:14px auto;background:#fff;padding:9mm 9mm 8mm;box-shadow:0 2px 14px rgba(0,0,0,.12);column-count:3;column-gap:5mm;column-rule:1px solid #e3e6ec}
+h1{column-span:all;margin:0 0 4px;font-size:17px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #1b1f2a;padding-bottom:3px}
+h1 small{font-size:10.5px;font-weight:500;color:var(--muted)}
+.s{break-inside:avoid;margin:0 0 4mm;border-left:3px solid var(--c,#888);padding:0 0 0 6px}
+.s h2{margin:0 0 2px;font-size:12.5px;color:var(--c)}
+.s h2 .st{float:right;color:#b58900;font-size:11px}
+.s p,.s ul,.s ol{margin:2px 0}.s ul,.s ol{padding-left:14px}.s li{margin:1px 0}
+.k3{--c:var(--def)}.k2{--c:var(--postup)}.kv{--c:var(--veta)}.kp{--c:var(--past)}.kt{--c:var(--tip)}
+b{font-weight:650}
+.pst{color:var(--past);font-weight:600}
+.katex{font-size:1.02em}
+.katex-display{margin:3px 0}
+.note{column-span:all;font-size:10.5px;color:var(--muted);margin-top:2mm}
+@media screen and (max-width:900px){.page{width:auto;min-height:0;column-count:1;margin:10px}}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar{display:none}.page{margin:0;box-shadow:none;break-after:page}.page:last-child{break-after:auto}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html" style="margin-right:12px;color:#9ab8ff">← Přehled</a><b>IDM · souhrnný tahák</b><span>2 strany A4, seřazeno podle priority (★★★ = v téměř každé zkoušce)</span><button onclick="window.print()" style="margin-left:auto">🖨 Tisk / PDF</button></div>
+
+<!-- ======================= STRANA 1 ======================= -->
+<div class="page">
+<h1>IDM · Diskrétní matematika: tahák <small>zkouška = test 5×2 b (min. 7 b!) + písemka 7×10 b</small></h1>
+
+<div class="s k3"><h2>Množiny <span class="st">★★★</span></h2>
+<ul><li>$1$, $\{1\}$, $\{\{1\}\}$, $[1,2]$ jsou <b>různé</b> prvky. $x\in A$ = prvek; $X\subseteq A$ = každý prvek $X$ je v $A$.</li>
+<li>$\emptyset\subseteq A$ vždy; $\emptyset\in A$ jen když je $\emptyset$ vypsaná jako prvek. $\mathcal P(\emptyset)=\{\emptyset\}$.</li>
+<li>$|\mathcal P(A)|=2^{|A|}$, $|A\times B|=|A|\cdot|B|$. $A^2=A\times A$ (dvojice, ne čtverce čísel!).</li>
+<li>$A\triangle B\triangle C$ = prvky v <b>lichém</b> počtu množin.</li>
+<li>$A\setminus(B\times C)$: odebírám jen <b>dvojice</b>; čísla v $A$ zůstanou.</li>
+<li>Z $|\mathcal P(M)|=8$ plyne $|M|=3$; $\{\{1\}\}\in\mathcal P(M)\iff\{1\}\in M$; $\{\emptyset\}\in\mathcal P(M)\iff\emptyset\in M$.</li></ul></div>
+
+<div class="s k3"><h2>Dvojice $X,Y$ a důkazy rovností <span class="st">★★★</span></h2>
+<ul><li>Při $X\cup Y=M$ je každý prvek v jedné ze tří částí: jen $X$, obě, jen $Y$ → $3^{|M|}$ možností. Rozeber podmínky po prvcích, vypiš <b>všechna</b> řešení, spočítej je.</li>
+<li>$X\setminus Y=X\iff X\cap Y=\emptyset$. $X\cap(M\setminus Y)=X\setminus Y$.</li>
+<li>Rovnost množin: $x\in L\iff\dots\iff x\in P$ (výroková logika), nebo dvě inkluze. De Morgan: $\neg(p\wedge q)\equiv\neg p\vee\neg q$.</li>
+<li>Neplatnost: konkrétní protipříklad (malé množiny).</li></ul></div>
+
+<div class="s k3"><h2>Matematická indukce <span class="st">★★★</span></h2>
+<ol><li><b>Základ</b> $n=1$: spočítej <b>obě</b> strany (vypiš všechny členy levé!).</li>
+<li><b>Předpoklad</b> pro $n$ napiš celý.</li>
+<li><b>Krok:</b> L$(n+1)$ = L$(n)$ + <b>přidané členy</b>. Když poslední člen je $4n+3$ s krokem 2, přibudou <b>dva</b> členy: $4n+5$, $4n+7$.</li>
+<li>Dosaď předpoklad, uprav na P$(n+1)$ (roznásob obě a porovnej).</li>
+<li>Závěr: „podle principu matematické indukce…“</li></ol>
+<ul><li>$s_k-s_j$ v testu = jen členy navíc, nepočítej celé sumy.</li></ul></div>
+
+<div class="s k3"><h2>Skládání relací <span class="st">★★★</span></h2>
+<ul><li>$R\circ S$ = <b>nejdřív $S$, pak $R$</b>: $[a,c]\iff\exists b: [a,b]\in S\wedge[b,c]\in R$.</li>
+<li>Řetízky: pro každou $[a,b]\in S$ hledej $[b,\cdot]\in R$.</li>
+<li>$R^{-1}$ = otočené dvojice. $(R\circ S)^{-1}=S^{-1}\circ R^{-1}$.</li>
+<li>$R^+$ = vše dosažitelné ≥1 krokem (opakuj skládání, dokud přibývá). $R^*=R^+\cup$ identita na $M$.</li>
+<li>Platí jen $R\circ(S_1\cap S_2)\subseteq R\circ S_1\cap R\circ S_2$; rovnost ne (protipříklad se 2 dvojicemi).</li></ul></div>
+
+<div class="s k3"><h2>Vlastnosti relací <span class="st">★★★</span></h2>
+<ul><li><b>Reflexivní:</b> $\forall x: [x,x]\in R$. <b>Ireflexivní:</b> žádná $[x,x]$. (Může neplatit ani jedno!)</li>
+<li><b>Symetrická:</b> $[a,b]\Rightarrow[b,a]$. <b>Antisymetrická:</b> $[a,b]\wedge[b,a]\Rightarrow a=b$. (Diagonála je obojí.)</li>
+<li><b>Tranzitivní:</b> $[a,b],[b,c]\Rightarrow[a,c]$; bez řetízků platí triviálně.</li>
+<li>Platnost <b>obecně</b> (algebra), neplatnost <b>jedním</b> konkrétním protipříkladem.</li>
+<li>Typické protipříklady: $0$ (pro $mn\ge0$), $[1,2],[2,1]\to[1,1]$ (pro $3\mid m+n$), $[0,1],[1,2]$ (pro $|m-n|\le1$).</li></ul></div>
+
+<div class="s k3"><h2>Uspořádání a svazy <span class="st">★★★</span></h2>
+<ul><li>Uspořádání = reflexivní + antisymetrické + tranzitivní. Dělitelnost na kladných číslech vždy.</li>
+<li><b>Hasse:</b> jen pokrytí (bez smyček a tranzitivních hran), <b>menší dole</b>.</li>
+<li>Svaz: každá dvojice má sup a inf. Dělitelé čísla $n$: sup = nsn, inf = nsd. Podmnožina: sup = nejmenší <b>společný násobek v množině</b>.</li>
+<li><b>Distributivní</b> $\iff$ nemá podsvaz $N_5$ ani $M_5$. Modulární $\iff$ nemá $N_5$. Distributivní ⇒ modulární.</li>
+<li><b>Komplement</b> $x'$: $x\wedge x'=0$, $x\vee x'=1$. Dělitelé $n$: komplementární $\iff n$ bez čtverců; $x'=n/x$.</li>
+<li>Booleův = distributivní + komplementární; konečný má $2^k$ prvků.</li>
+<li>Řetězec je vždy distributivní; $N_5$/$M_5$ + prvek navíc = nedistributivní na 6 prvcích.</li></ul></div>
+
+<div class="s k3"><h2>Grupoidy <span class="st">★★★</span></h2>
+<ul><li>Uzavřenost: v tabulce jen prvky $M$. Komutativní = souměrná tabulka.</li>
+<li><b>Podgrupoid</b> = neprázdná $N\subseteq M$ uzavřená na $\circ$. Začni jednoprvkovými ($x\circ x=x$?), přidávej.</li>
+<li><b>Asociativita</b> z tabulky: hledej protipříklad $(a\circ b)\circ c\ne a\circ(b\circ c)$; vzorec: roznásob obě strany.</li>
+<li><b>Neutrální</b> $e$: řádek i sloupec $e$ = záhlaví. Vzorec: řeš $a\circ e=a$ pro všechna $a$, ověř i $e\circ a$.</li>
+<li><b>Inverzní</b> k $a$: $a\circ b=e=b\circ a$. Hledej výjimku (např. $a=\frac12$ u $a+b-2ab$).</li>
+<li>grupoid → pologrupa (asoc.) → monoid (+ $e$) → grupa (+ inverze).</li>
+<li>$a\circ b=a+b+ab=(a+1)(b+1)-1$; $a+b-2ab$: $e=0$, $a^{-1}=\frac a{2a-1}$.</li></ul></div>
+</div>
+
+<!-- ======================= STRANA 2 ======================= -->
+<div class="page">
+<h1>IDM · tahák (2/2) <small>★★ často · plus poslední večer</small></h1>
+
+<div class="s k2"><h2>Ekvivalence a zobrazení <span class="st">★★</span></h2>
+<ul><li>Ekvivalence = reflexivní + symetrická + tranzitivní ↔ rozklad na třídy. Relace tvaru $f(a)=f(b)$ je ekvivalence vždy; třídy = skupiny se stejnou hodnotou $f$.</li>
+<li>Z rozkladu: $R$ = všechny dvojice <b>uvnitř</b> tříd, včetně $[x,x]$.</li>
+<li><b>Zobrazení</b> (přednáška): každý prvek vlevo nejvýš jednou (dva obrazy ⇒ není).</li>
+<li>$f(X)$ = obrazy prvků $X$; $f^{-1}(Y)$ = všechna $x$ s $f(x)\in Y$ (u $|1-x|$ řeš obě znaménka).</li>
+<li>Prosté: různé prvky → různé obrazy.</li></ul></div>
+
+<div class="s k2"><h2>Kongruence, izomorfismus <span class="st">★★</span></h2>
+<ul><li>Kongruence: $a\sim a'$, $b\sim b'$ ⇒ $a\circ b\sim a'\circ b'$. Tabulka: bloky tříd musí dát výsledky v jedné třídě.</li>
+<li>Faktorová operace: $[a]\circ[b]=[a\circ b]$.</li>
+<li><b>Sestrojit operaci</b> (asociativní, s $e$, $R$ kongruence): seřaď prvky tak, aby třídy byly <b>intervaly</b>, a vezmi $\max$. Faktor jako grupa: očísluj třídy, $(i+j)\bmod k$.</li>
+<li>Izomorfismus: bijekce s $f(a\circ b)=f(a)*f(b)$. Párovací vodítka: neutrální ↔ neutrální, idempotenty, počty výskytů v tabulce.</li></ul></div>
+
+<div class="s k2"><h2>Grafy: pojmy <span class="st">★★</span></h2>
+<ul><li>$\sum\deg=2|E|$: lichý součet ⇒ graf neexistuje.</li>
+<li><b>Věta 1.4:</b> seřaď vzestupně, odeber největší $d$, od $d$ předchozích odečti 1, opakuj; záporné číslo nebo $d$ větší než zbytek ⇒ ne.</li>
+<li>Rovinný: $m\le3n-6$ (nutné). $K_5$, $K_{3,3}$ nejsou rovinné. $K_5-e$, osmistěn, hranol jsou.</li>
+<li>Strom: souvislý bez kružnice, $m=n-1$. Stromy na 4/5/6 vrcholech: 2/3/6.</li></ul></div>
+
+<div class="s k2"><h2>Grafy: algoritmy <span class="st">★★</span></h2>
+<ul><li><b>Dijkstra:</b> vyber nejbližší dočasný vrchol, udělej trvalý, zlepši sousedy; pamatuj předchůdce, cestu čti zpětně. Pište tabulku!</li>
+<li><b>Jarník:</b> od $A$ vždy nejlehčí hrana ven ze stromu. <b>Kruskal:</b> hrany podle vah, přeskoč kružnice. $n-1$ hran.</li>
+<li>Postup vyznač do obrázku (pořadí hran, vzdálenosti).</li></ul></div>
+
+<div class="s k2"><h2>Logika <span class="st">★★</span></h2>
+<ul><li>$\neg\forall x\,P\equiv\exists x\,\neg P$, $\neg\exists x\,P\equiv\forall x\,\neg P$.</li>
+<li>$\neg(A\Rightarrow B)\equiv A\wedge\neg B$; $A\Rightarrow B$ je pravda při nepravdivém $A$.</li>
+<li>„Alespoň dvě nejsou“ → „nejvýše jedna není“. Negace $x\lt y$ je $x\ge y$.</li></ul></div>
+
+<div class="s kv"><h2>Rozhodovací mapa písemky</h2>
+<ul><li>„všechny dvojice $X,Y$“ → tři části, rozbor po prvcích.</li>
+<li>„dokažte pro všechna $n$“ → indukce, kolik členů přibude?</li>
+<li>„určete $R^+$, $R\circ S$…“ → řetízky, pořadí skládání.</li>
+<li>„relace na $\mathbb Z$, vlastnosti“ → 5× důkaz/protipříklad.</li>
+<li>„dělitelnost, Hasse, svaz“ → pokrytí, $N_5$/$M_5$, komplementy.</li>
+<li>„operace tabulkou/vzorcem“ → podgrupoidy, asoc., $e$, inverze.</li>
+<li>„graf na obrázku“ → Dijkstra / Jarník + posloupnost stupňů.</li></ul></div>
+
+<div class="s kt"><h2>Poslední večer: 15 nejdůležitějších věcí</h2>
+<ol><li>Test je síto: 7/10, jinak 0. Každou odpověď ještě jednou přepočítej.</li>
+<li>$\in$ vs. $\subseteq$ a $1$ vs. $\{1\}$.</li>
+<li>$\mathcal P(A)$ má $2^{|A|}$ prvků, včetně $\emptyset$ a $A$.</li>
+<li>$R\circ S$: nejdřív $S$.</li>
+<li>$R^+$ opakuj, dokud přibývají dvojice.</li>
+<li>Ekvivalence: reflexivita na <b>celé</b> $M$.</li>
+<li>Zobrazení: dva obrazy ⇒ ne.</li>
+<li>Posloupnost stupňů: nejdřív parita součtu.</li>
+<li>Indukce: kolik členů přibude.</li>
+<li>Vlastnosti relací: důkaz obecně, vyvrácení příkladem.</li>
+<li>Hasse bez tranzitivních hran, minimum dole.</li>
+<li>Distributivita: hledej $N_5$, $M_5$.</li>
+<li>Komplement: inf = 0 a sup = 1 současně.</li>
+<li>Podgrupoidy: nezapomeň na celé $M$ a jednoprvkové.</li>
+<li>Dijkstra: tabulka + předchůdci.</li></ol></div>
+
+<div class="s kp"><h2>10 nejčastějších chyb</h2>
+<ol><li>$R\circ S$ složené v opačném pořadí.</li>
+<li>$1\in\{\{1\}\}$ nebo $\{1\}\subseteq\{\{1\}\}$ za pravdu.</li>
+<li>Zapomenutý $\emptyset$ v $\mathcal P(A)$.</li>
+<li>V indukci přidaný jen jeden člen místo dvou.</li>
+<li>Antisymetrie zaměněná za „není symetrická“.</li>
+<li>Ireflexivita odvozená z „není reflexivní“.</li>
+<li>V Hasseově diagramu tranzitivní hrany nebo obrácený směr.</li>
+<li>Sup v podmnožině dělitelů spočtený jako nsn, který v ní není.</li>
+<li>Neutrální prvek ověřený jen z jedné strany.</li>
+<li>Kruskal s hranou, která uzavře kružnici.</li></ol></div>
+
+<p class="note">Zdroj: zkoušky 2024–2026 a přednášky IDM. Zda je u zkoušky povolený vlastní tahák, v zadáních uvedeno není (neověřeno). Podrobnosti najdeš v kapitolách 1–12 a v trenažéru.</p>
+</div>
+<script src="../postup.js" data-page="IDM/tahak"></script>
+</body>
+</html>

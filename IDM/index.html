@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDM · Diskrétní matematika</title>
+<meta name="claude:search" content="Přehled studijního průvodce Diskrétní matematika (IDM) pro VUT FIT. Obsahuje formát zkoušky, studijní plán dvanácti kapitol jako pás podle hodin a priority, odkazy na kapitoly, trenažér zkoušky a tahák. Tmavý vzhled.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: věcný studijní plán. IDEA: rozvrh přípravy, dvanáct kapitol na jedné časové ose.
+   PICTURE: pás 33 hodin rozdělený na kapitoly, barva podle priority, klikací.
+   COLOUR and TYPE: tmavé pozadí průvodce, modrá IDM, zelená/oranžová/šedá priority; Inter.
+   LAYOUT: zpět, titulek a formát zkoušky, pás plánu, dvě velké akce, seznam kapitol, pořadí při nedostatku času. */
+:root{color-scheme:dark;--bg:#0f1117;--card:#171a23;--card2:#1c202b;--line:#262b38;--ink:#e6e8ee;--muted:#9aa3b2;
+  --def:#7aa2f7;--veta:#bb9af7;--postup:#9ece6a;--tip:#e0af68;--past:#f7768e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--def)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.back{font-size:15px;text-decoration:none;color:var(--muted)}.back:hover{color:var(--ink)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:14px 0 12px;text-wrap:balance;letter-spacing:-.02em}
+h1 span{color:var(--def)}
+h2{font-size:24px;margin:0 0 16px}
+.fmt{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.fmt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px;color:var(--muted)}
+.fmt b{color:var(--ink);font-size:17px}
+.plan{margin-top:30px}
+.bar{display:flex;gap:4px;height:84px}
+.bar a{flex:var(--h) 1 0;border-radius:10px;text-decoration:none;color:#0f1117;display:flex;flex-direction:column;justify-content:space-between;padding:8px 9px;font-weight:700;background:var(--pc);transition:filter .2s,transform .2s;overflow:hidden}
+.bar a small{font-weight:600;font-size:13px;opacity:.85;white-space:nowrap}
+.bar a:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.bar a:focus-visible,.btn:focus-visible,.row:focus-visible{outline:3px solid var(--def);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.act{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:8px;border-top:5px solid var(--ac)}
+.act:hover{border-color:var(--ac)}
+.act h3{margin:0;font-size:21px}.act p{margin:0;color:var(--muted);font-size:15px}
+.act .go{margin-top:auto;color:var(--ac);font-weight:600}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--ink)}
+.row:hover{border-color:var(--def);background:var(--card2)}
+.row .n{font-size:28px;font-weight:800;color:var(--pc);text-align:center;line-height:1}
+.row .t{font-weight:600;font-size:17px}
+.row .d{color:var(--muted);font-size:14px}
+.row .m{text-align:right;font-size:14px;color:var(--muted);white-space:nowrap}
+.row .m b{display:block;color:var(--pc);font-size:15px;letter-spacing:.1em}
+.order{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.order a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:11px;background:var(--card2);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700}
+.order a:hover{border-color:var(--def)}
+.order span{color:var(--muted)}
+.muted{color:var(--muted);font-size:15px}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:700px){.bar{height:auto;flex-wrap:wrap}.bar a{flex:1 1 calc(20% - 4px);min-height:56px}.bar a small{display:none}.row{grid-template-columns:40px minmax(0,1fr)}.row .m{grid-column:2;text-align:left}.row .m b{display:inline;margin-right:8px}}
+@media(prefers-reduced-motion:reduce){.bar a{transition:none}.bar a:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <a class="back" href="../index.html">← Všechny předměty</a>
+  <h1><span>IDM</span> Diskrétní matematika</h1>
+  <div class="fmt">
+    <div><b>Test 10 b</b> · 5 otázek po 2 b, minimum 7 b</div>
+    <div><b>Písemka 70 b</b> · 7 příkladů po 10 b</div>
+    <div>Pod 7 b z testu se písemka neopravuje</div>
+  </div>
+  <div class="plan">
+    <h2 style="font-size:18px;margin-bottom:10px">Studijní plán: <span id="tot"></span> hodin, šířka dílku = čas na kapitolu</h2>
+    <nav class="bar" id="bar" aria-label="Kapitoly podle času"></nav>
+    <div class="legend"><span><i style="background:var(--postup)"></i>★★★ téměř v každé zkoušce</span><span><i style="background:var(--tip)"></i>★★ často</span></div>
+  </div>
+</header>
+<main>
+<section class="band" style="padding-top:0">
+  <div class="acts">
+    <a class="act" style="--ac:var(--def)" href="IDM_trenazer_zkousky.html"><h3>Trenažér zkoušky</h3><p>Modelové zkoušky A a B ve stylu skutečných zadání a tlačítko „Nová náhodná“: pokaždé jiná zkouška se vzorovým řešením a bodovací šablonou. K tomu rychlý test 7/10 ze 13 typů otázek a banka 120 úloh ze všech 9 zkoušek 2024–2026.</p><span class="go">Otevřít trenažér →</span></a>
+    <a class="act" style="--ac:var(--veta)" href="IDM_tahak.html"><h3>Tahák</h3><p>Celý předmět na dvou stránkách A4, seřazený podle toho, co přináší nejvíc bodů. Seznam „Poslední večer“ a 10 nejčastějších chyb. Dá se vytisknout.</p><span class="go">Otevřít tahák →</span></a>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <h2>Kapitoly</h2>
+  <div class="list" id="list"></div>
+</section>
+<section class="band" style="padding-top:0">
+  <h2>Když je málo času</h2>
+  <p class="muted" style="margin-top:-6px">Kapitoly 8, 9, 4, 6 a 5 (svazy, grupoidy, indukce, vlastnosti a skládání relací) pokrývají zhruba 50 ze 70 bodů písemky. Pořadí:</p>
+  <div class="order" id="order"></div>
+</section>
+</main>
+<footer class="band">Osobní studijní materiál, ne oficiální materiál fakulty. Údaje, které se nepodařilo ověřit, jsou v kapitolách označené jako <i>neověřeno</i>.</footer>
+<script>
+{
+const K=[
+ [1,'Výroková a predikátová logika','IDM_01_logika','negace s kvantifikátory, pravdivostní hodnota',2,2],
+ [2,'Množiny a operace s nimi','IDM_02_mnoziny','∈ vs. ⊆, potenční množina, kartézský součin',3,3],
+ [3,'Množinové rovnice a důkazy rovností','IDM_03_mnozinove_rovnice','všechny dvojice X, Y; důkaz rovnosti množin',3,2],
+ [4,'Matematická indukce','IDM_04_indukce','součtové vzorce, kolik členů přibude',3,3],
+ [5,'Relace: skládání, inverze, uzávěry','IDM_05_relace_skladani','R∘S (nejdřív S), R⁻¹, R⁺, R*',3,3],
+ [6,'Vlastnosti relací','IDM_06_vlastnosti_relaci','reflexivita až tranzitivita, důkaz a protipříklad',3,3],
+ [7,'Ekvivalence, rozklad a zobrazení','IDM_07_ekvivalence_zobrazeni','třídy rozkladu, obraz a vzor, prostota',2,2],
+ [8,'Uspořádání, Hasseův diagram, svazy','IDM_08_usporadani_svazy','Hasse, sup a inf, distributivita, komplementy',3,4],
+ [9,'Grupoidy, pologrupy, monoidy, grupy','IDM_09_grupoidy','podgrupoidy, asociativita, neutrální a inverzní prvky',3,4],
+ [10,'Kongruence, homomorfismus, izomorfismus','IDM_10_kongruence_izomorfismus','kongruence z rozkladu, faktorová operace, izomorfismus',2,2],
+ [11,'Grafy: stupně, stromy, rovinnost','IDM_11_grafy_pojmy','posloupnost stupňů (Věta 1.4), stromy, m ≤ 3n−6',2,3],
+ [12,'Grafy: Dijkstra a minimální kostra','IDM_12_grafy_algoritmy','nejkratší cesta, Jarník, Kruskal',2,2],
+];
+const pc=p=>p===3?'var(--postup)':'var(--tip)';const href=f=>'kapitoly/'+f+'.html';
+document.getElementById('tot').textContent=K.reduce((s,k)=>s+k[5],0);
+document.getElementById('bar').innerHTML=K.map(k=>`<a href="${href(k[2])}" style="--h:${k[5]};--pc:${pc(k[4])}" title="${k[0]} · ${k[1]} (${k[5]} h)"><span>${k[0]}</span><small>${k[5]} h</small></a>`).join('');
+document.getElementById('list').innerHTML=K.map(k=>`<a class="row" href="${href(k[2])}" style="--pc:${pc(k[4])}"><span class="n">${k[0]}</span><span><span class="t">${k[1]}</span><br><span class="d">${k[3]}</span></span><span class="m"><b>${'★'.repeat(k[4])}</b>${k[5]} h</span></a>`).join('');
+const O=[8,9,4,6,5,2,3,1,12,11,7,10];
+document.getElementById('order').innerHTML=O.map((n,i)=>`<a href="${href(K[n-1][2])}" title="${K[n-1][1]}">${n}</a>${i<O.length-1?'<span>→</span>':''}`).join('');
+}
+</script>
+<script src="../postup.js" data-page="IDM"></script>
+</body>
+</html>

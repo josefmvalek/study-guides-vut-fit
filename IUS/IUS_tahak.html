@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IUS · Tahák</title>
+<style>
+:root{--def:#2f5fd0;--veta:#7a4fc9;--postup:#3d7a1f;--past:#c4304a;--tip:#a66a00;--line:#d5d9e2;--muted:#5d6678}
+*{box-sizing:border-box}
+body{margin:0;background:#eef0f4;color:#1b1f2a;font:11.6px/1.34 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.bar{position:sticky;top:0;background:#1b1f2a;color:#fff;padding:8px 16px;display:flex;gap:14px;align-items:center;z-index:5;font-size:14px;flex-wrap:wrap}
+.bar a{color:#9fbaff}
+.bar button{font:inherit;background:#2f5fd0;color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+.bar span{opacity:.8}
+.page{width:210mm;height:297mm;overflow:hidden;margin:14px auto;background:#fff;padding:7mm 7mm 6mm;box-shadow:0 2px 14px rgba(0,0,0,.12);column-count:3;column-gap:4.5mm;column-rule:1px solid #e3e6ec;column-fill:auto}
+h1{column-span:all;margin:0 0 4px;font-size:16px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid #1b1f2a;padding-bottom:3px}
+h1 small{font-size:10px;font-weight:500;color:var(--muted)}
+.s{break-inside:auto;margin:0 0 2.6mm;border-left:3px solid var(--c,#888);padding:0 0 0 5px}
+.s h2{break-after:avoid;margin:0 0 2px;font-size:12px;color:var(--c)}
+.s h2 .st{float:right;color:#b58900;font-size:10.5px}
+.s p,.s ul,.s ol{margin:1px 0}.s ul,.s ol{padding-left:13px}.s li{margin:0.5px 0}
+.k3{--c:var(--def)}.k2{--c:var(--postup)}.kv{--c:var(--veta)}.kp{--c:var(--past)}.kt{--c:var(--tip)}
+b{font-weight:650}
+code,pre{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}
+code{font-size:.92em;background:#f2f4f8;border-radius:3px;padding:0 2px}
+pre{break-inside:avoid;font-size:9.8px;line-height:1.3;background:#f6f7fa;border:1px solid #e3e6ec;border-radius:4px;padding:3px 5px;margin:2px 0;white-space:pre-wrap;word-break:break-word}
+table{break-inside:avoid;border-collapse:collapse;width:100%;font-size:10.6px;margin:2px 0}td,th{border:1px solid #e3e6ec;padding:1px 3px;text-align:left;vertical-align:top}th{background:#f4f6fa}
+.pst{color:var(--past);font-weight:600}
+.note{column-span:all;font-size:10px;color:var(--muted);margin-top:1mm}
+@media screen and (max-width:900px){.page{width:auto;height:auto;overflow:visible;column-count:1;margin:10px}}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar{display:none}.page{margin:0;box-shadow:none;break-after:page}.page:last-child{break-after:auto}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html" style="margin-right:6px">← Přehled IUS</a><b>IUS · souhrnný tahák</b><span>2 strany A4, otázky v pořadí zkoušky</span><button onclick="window.print()" style="margin-left:auto">🖨 Tisk / PDF</button></div>
+
+<!-- ======================= STRANA 1 ======================= -->
+<div class="page" id="p1">
+<h1>IUS · Úvod do softwarového inženýrství: tahák <small>106 min · 6 otázek · 60 b · minimum 30 b · ERD = 20 b</small></h1>
+
+<div class="s k3"><h2>Otázka 6 · ER diagram (20 b) <span class="st">★★★</span></h2>
+<ul><li><b>Vždy:</b> PK u každé EM, atributy ze zadání, <b>název každého vztahu</b>, kardinalita + členství na obou koncích (0..1, 1, 0..*, 1..*). Nepojmenovaný vztah = „diagram nepoužitelný“.</li>
+<li><b>EM</b> = věc, o které ukládám víc údajů nebo ji potřebuji opakovaně. Jen <b>perzistentní</b> data. Systém sám, objednatel, uživatel IS ani „úřad“ do ERD nepatří.</li>
+<li><b>Atribut vztahu</b>: údaj, který patří k dvojici (M:N), např. počet osob kategorie na vstupence, podíl prvku v tělese, množství chemikálie na pokus.</li>
+<li><b>Historie</b> (ceny od–do, opakované uložení) = <b>samostatná EM</b>, atribut vztahu unese jen 1 hodnotu na dvojici.</li>
+<li><b>Slabá EM</b>: nemá vlastní klíč, existuje jen s vlastníkem; klíč = PK vlastníka + <b>diskriminátor</b> (číslo okruhu v památce, čas začátku prohlídky).</li>
+<li><b>Unární vztah</b>: hierarchie kategorií, alternativní potraviny, těleso obíhá těleso.</li>
+<li><b>Dědičnost</b> (Planeta, Hvězda ⊂ Těleso) jen při odlišných atributech/vztazích; <b>UNION</b>: odběratel = FO nebo PO.</li>
+<li><b>Cizí klíče nepiš</b>, to jsou vztahy. Číselník jen, když ho zadání chce.</li>
+<li>Bodování: chybějící EM ≫ chybějící vztah ≈ 2 × nadbytečný vztah ≫ neoznačená slabá EM &gt; kardinalita/členství.</li>
+<li>15–20 b velmi dobré, 10–14 b projde, ≤ 6 b nutno zapracovat.</li></ul></div>
+
+<div class="s k3"><h2>Postup ERD za 25 minut</h2>
+<ol><li>Podtrhni podstatná jména (EM, atributy), slovesa (vztahy), „pro každý / v rámci“ (slabé EM), „kdy, kolik, od–do“ (atribut vztahu nebo historie).</li>
+<li>Nakresli EM s PK. Složený klíč? IČO + stát, budova + patro + místnost.</li>
+<li>Vztahy po dvojicích: „jeden A … kolik B?“ a obráceně.</li>
+<li>M:N s údajem → atribut vztahu. Více hodnot v čase → EM.</li>
+<li>Kontrola: každý údaj ze zadání má místo, nic dvakrát (Dodavatel je PO!).</li></ol></div>
+
+<div class="s k3"><h2>Otázka 5 · převody diagramů (10 b) <span class="st">★★★</span></h2>
+<ul><li><b>Metodu implementuje příjemce zprávy.</b> Odesílatel bez přijatých zpráv = třída bez metod.</li>
+<li>Třídy se propojí, když si objekty posílají zprávy (asociace; „používá“ je ok). Dva objekty téže třídy komunikují → <b>asociace třídy sama se sebou</b>.</li>
+<li>«create» se v diagramu tříd nezachycuje (nanejvýš závislost).</li>
+<li><b>Komunikace</b>: objekty <code>o1:Třída</code> (podtržené), mezi dvojicí <b>jedno spojení</b>, nad ním všechny zprávy se šipkou a číslem (1, 1.1, 1.2, 2). Počet spojení ≠ počet zpráv.</li>
+<li><b>Sekvenční</b>: objekty nahoře, čáry života, zprávy shora dolů v pořadí; vytvořený objekt začíná v místě «create».</li>
+<li>Abstraktní třída (Shape) <b>nemá instance</b>. Nezapomeň objekty d2, p2 (druhé findPerson posílá d1, ne Company).</li></ul></div>
+
+<div class="s kv"><h2>Diagram tříd</h2>
+<table><tr><th>vztah</th><th>značka</th><th>význam</th></tr>
+<tr><td>asociace</td><td>plná čára</td><td>objekty spolu „mluví“, násobnost</td></tr>
+<tr><td>agregace</td><td>◇ u celku</td><td>část může existovat bez celku, sdílená</td></tr>
+<tr><td>kompozice</td><td>◆ u celku</td><td>část zaniká s celkem, max. 1 celek</td></tr>
+<tr><td>generalizace</td><td>▷ plná, k předkovi</td><td>dědičnost „je“</td></tr>
+<tr><td>realizace</td><td>▷ čárkovaná</td><td>třída implementuje rozhraní</td></tr>
+<tr><td>závislost</td><td>→ čárkovaná</td><td>«use», dočasné použití</td></tr></table>
+<p><b>Objektový diagram</b>: instance a spojení v jednom okamžiku. OO principy: abstrakce, zapouzdření, dědičnost, polymorfismus.</p></div>
+
+<div class="s k2"><h2>Otázka 3 · testování (8–10 b) <span class="st">★★★</span></h2>
+<ul><li><b>Verifikace</b>: děláme výrobek správně (podle specifikace)? <b>Validace</b>: děláme správný výrobek (potřeby uživatele)?</li>
+<li><b>Statické</b>: bez běhu, kdykoli, na jakémkoli dokumentu (prohlídka, code review, formální verifikace). <b>Dynamické</b>: z běhu programu (náhodné, funkcionální, strukturální).</li>
+<li><b>Funkcionální (black box)</b>: data ze <b>specifikace</b>; úplné je nemožné. <b>Strukturální (white box)</b>: data podle kódu a kritéria pokrytí (příkazy, větve, podmínky).</li>
+<li><b>Třída ekvivalence</b>: vstupy se stejným chováním → 1 zástupce stačí. I neplatné třídy, hranice.</li>
+<li><b>Mutační</b>: hodnotí sadu testů; mutant zabit = jiný výsledek; ekvivalentní mutant zabít nejde.</li></ul>
+<p><b>Postup praktické části:</b> třídy (ze specifikace!) → 1 vzorek z každé → <b>očekáváno</b> ze specifikace → <b>skutečně</b> z kódu → vyhodnocení větou (odhalil chybu? kde?). Body jsou za systematický postup, ne za nalezení chyby.</p></div>
+
+<div class="s kp"><h2>Pozor u testování</h2>
+<ul><li>Třídy z kódu místo ze specifikace.</li><li>Jen vstupy bez očekávaného výsledku.</li><li>Prohlídka dokumentu místo testu, když se chce dynamický test.</li></ul></div>
+<div class="s k2" style="break-inside:auto"><h2>Otázka 4 · modely životního cyklu (10–12 b) <span class="st">★★★</span></h2>
+<p><b>Etapy</b>: analýza a specifikace požadavků → architektonický návrh → podrobný návrh → implementace a testování součástí → integrace a testování systému → akceptační testování a instalace → provoz a údržba (≈ 67 % nákladů).</p>
+<ul><li><b>Vodopád</b> (lineární): etapy za sebou, další až po ukončení předchozí; jednoduché řízení, chyby ve specifikaci se zjistí pozdě.</li>
+<li><b>V-model</b>: testy se <b>plánují během návrhu</b>; horizontální vazba požadavky ↔ akceptační test, návrh ↔ systémový/integrační, podrobný návrh ↔ test součástí.</li>
+<li><b>W-model</b>: druhé souběžné V ověřování; <b>ověřuje i výstupy etap</b> (specifikace, návrh) a při testech se rovnou ladí.</li>
+<li><b>Iterativní</b>: sekvence etap se opakuje; po iteraci reálný výsledek → validace požadavků; − náročné řízení, horší struktura.</li>
+<li><b>Inkrementální</b>: na začátku rozdělit na moduly, každý v iteraci, předávat postupně; + dřív část systému; − rozhraní, plánování.</li>
+<li><b>Spirála</b> (Boehm): cykly 1. koncept, 2. požadavky, 3. návrh, 4. implementace + test; v každém kvadranty Q1 cíle/alternativy/omezení, Q2 <b>analýza rizik</b>, prototyp, Q3 realizace, Q4 plán dalšího cyklu. Produkt až na konci, <b>po cyklu nevzniká inkrement</b>.</li>
+<li><b>RUP</b>: cyklus = verze; fáze <b>zahájení</b> (LCO) → <b>projektování</b> (LCA) → <b>realizace</b> (IOC) → <b>předání</b> (verze); pracovní procesy běží přes všechny fáze s různou intenzitou; iterace týdny; use-case driven, architektura.</li>
+<li><b>Prototypování</b> není samostatný model: validace požadavků, rychlé, neúplné, pak se zahodí (kromě RAD).</li></ul></div>
+
+</div>
+
+<!-- ======================= STRANA 2 ======================= -->
+<div class="page" id="p2">
+<h1>IUS · tahák, strana 2 <small>teorie na otázky 1 a 2 · Poslední večer · nejčastější chyby</small></h1>
+
+<div class="s kt"><h2>Agilní metodiky <span class="st">★★</span></h2>
+<ul><li>Heavyweight: prediktivní, velký tým, dokumentace; zákazník volí rozsah. Agilní: adaptivní, lidé, krátké iterace; tým určí rozsah.</li>
+<li><b>Párové programování</b>: 2 na 1 problému, píše 1 (syntaxe), druhý koncepce; páry se mění. <b>Refaktorizace</b>: zpřehlednit, zjednodušit, <b>funkcionalita se nemění</b>.</li>
+<li><b>Průběžná integrace</b>: časté začleňování malých změn; repozitář + automatický build + automatické testy, mnohokrát denně → méně problémů s integrací na konci.</li>
+<li><b>XP</b>: Exploration (stories, metafora, spikes) → Development Engine (Planning → Iterations to Release → Productionizing → Maintenance; výsledek <b>verze</b>) → Death.</li>
+<li><b>Scrum</b>: pre-game (Product Backlog, rizika, týmy 5–10, Scrum Master, architektura) → sprinty 1–4 týdny (Planning + Sprint Backlog → vývoj + daily 15 min → Review, úprava backlogu) → post-game (integrace, testy, dokumentace, akceptace).</li></ul></div>
+
+<div class="s kt"><h2>Požadavky <span class="st">★★</span></h2>
+<ul><li><b>Obchodní</b> (proč) · <b>uživatelské</b> (co uživatel dělá → <b>use case diagram</b>) · <b>funkční</b> (chování systému → <b>diagram aktivit</b>, sekvenční) · <b>nefunkční</b> (vlastnosti a omezení, měřitelné). Obchodní a nefunkční se v UML obvykle nemodelují.</li>
+<li>Nefunkční: provoz (statické, dynamické), výsledný systém, vývojový proces, rozhraní, externí.</li>
+<li><b>Studie vhodnosti</b>: zvládne to náš tým za podmínek zákazníka? Na začátku, rychle a levně.</li>
+<li><b>Prototyp</b>: rychlá neúplná implementace → <b>validace požadavků</b>; nepoužívá se dál (kromě RAD). Neodpovídej „ukáže se a zahodí“ bez účelu.</li>
+<li>Postup: získávání → analýza → specifikace → validace. Cena chyby: 2 · 5 · 15 · 50 · 150 h.</li>
+<li>«include»: základní → vkládaný (vždy). «extend»: rozšiřující → základní (volitelně).</li></ul></div>
+
+<div class="s kt"><h2>Spolehlivost a SLA <span class="st">★★</span></h2>
+<pre>MTBF = MTTF + MTTR        (spolehlivost = MTBF)
+dostupnost = 100 · MTTF / MTBF [%]   = pravděpodobnost
+SLA = (43 200 − downtime + excusable) / 43 200
+30 dní = 720 h; povoleno = (1 − cíl) · 720 h</pre>
+<ul><li>SLA = dohoda o službách provozu IT, parametry + <b>sankce</b>. OLA = interní dohoda uvnitř organizace, podpírá SLA.</li>
+<li><b>Každé období zvlášť</b>, žádný průměr; garance = minimum. Plánované odstávky se nepočítají. Komentuj postup.</li></ul></div>
+
+<div class="s kv"><h2>Právo a kvalita <span class="st">★★</span></h2>
+<ul><li>Výlučná práva <b>osobnostní</b> (zveřejnění, autorství, nedotknutelnost; zanikají smrtí) a <b>majetková</b> (užít, licence; dědí se; život + 70 let). Obojí nepřevoditelná, nelze se vzdát. Program = dílo literární, právo vzniká automaticky.</li>
+<li><b>Zaměstnanecké dílo</b>: práva zůstávají autorovi, <b>výkon majetkových práv</b> má zaměstnavatel; 3. osobě jen se svolením autora; SW na objednávku taky.</li>
+<li><b>Svobodný SW</b>: spouštět, studovat, upravit, šířit; zdrojový kód; <b>nesouvisí s cenou</b>, autor se práv nevzdává. Copyleft (GPL) × BSD-style (MIT) × public domain. Freeware = zdarma, ne svobodný.</li>
+<li>Výhradní licence: nikomu dalšímu, poskytovatel se zdrží. Nevýhradní: i dalším.</li>
+<li><b>Kvalitní proces ⇒ kvalitní výrobek.</b> ISO 9000: hromadná výroba, certifikace 3. stranou; − byrokracie, cena. <b>CMM</b>: SW, zralost 0 chaos, 1 Initial, 2 Repeatable, 3 Defined, 4 Managed (metriky), 5 Optimizing.</li>
+<li>Parametry projektu: cena, čas, kvalita, rozsah. PDCA.</li></ul></div>
+
+<div class="s kv"><h2>Architektura <span class="st">★</span></h2>
+<p><b>MVC</b>: Model (data, stav, oznamuje změny) · View (zobrazení) · Controller (akce uživatele → model); + více pohledů; − režie; <b>Observer</b> 1:N. <b>ADP</b>: bez cyklů mezi balíky, rozbít přes DIP. SOLID, DRY, LSP (kružnice × elipsa). <b>OCL</b>: deklarativní, inv/pre/post/guard: <code>context Customer inv: age &gt;= 18</code>.</p></div>
+
+<div class="s kp"><h2>Poslední večer (15 bodů)</h2>
+<ol><li>Projdi 2 ER zadání načisto s časomírou 25 min.</li><li>Kontrolní seznam ERD: PK, názvy vztahů, kardinalita + členství, slabé EM, atributy vztahů.</li><li>Jeden převod seq → tříd + komunikace, jeden opačně.</li><li>Pravidlo: metoda u příjemce.</li><li>Black box f(m,d) celé: třídy, vzorky, očekáváno, skutečně, vyhodnocení.</li><li>White box: kritérium pokrytí + data.</li><li>Spirála: 4 cykly + 4 kvadranty, bez obrázku.</li><li>V × W × vodopád ve 3 větách.</li><li>RUP: 4 fáze, 4 milníky (LCO, LCA, IOC, Product Release), procesy přes fáze.</li><li>SLA příklad: 720 h, období zvlášť.</li><li>Prototyp: účel validace, zahodí se.</li><li>Typy požadavků + UML diagram.</li><li>Zaměstnanecké dílo: výkon majetkových práv.</li><li>Svobodný SW ≠ zdarma.</li><li>Spát. Pero, index, pití.</li></ol></div>
+
+<div class="s kp"><h2>10 nejčastějších chyb</h2>
+<ol><li>Nepojmenované vztahy v ERD.</li><li>Cizí klíče jako atributy.</li><li>Historie jako atribut vztahu.</li><li>Duplicitní EM (Dodavatel vs. Právnická osoba).</li><li>Metody u odesílatele zprávy.</li><li>Spojení v komunikaci za každou zprávu.</li><li>Třídy ekvivalence z kódu, bez vyhodnocení.</li><li>„Po cyklu spirály vzniká inkrement.“</li><li>SLA zprůměrované přes období.</li><li>„Autorské právo přechází na zaměstnavatele.“</li></ol></div>
+<p class="note">Osobní studijní materiál podle přednášek 2026/27 a komentářů zkoušejícího 2024–2026; není to oficiální materiál fakulty.</p>
+</div>
+<script>
+/* kontrola: obsah se musí vejít na stránku (sloupce nepřetékají) */
+window._genSelfTest=()=>{const e=[];document.querySelectorAll('.page').forEach(p=>{if(getComputedStyle(p).height==='auto')return;if(p.scrollWidth>p.clientWidth+2)e.push(p.id+': obsah přetéká do 4. sloupce');});return e;};
+</script>
+<script src="../postup.js" data-page="IUS/tahak"></script>
+</body>
+</html>

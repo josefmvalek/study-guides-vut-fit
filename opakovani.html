@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opakování chyb · VUT FIT</title>
+<meta name="claude:search" content="Opakování chyb z kvízů a zkouškových trenažérů studijních průvodců VUT FIT. Otázky, které jsi pokazil, se vracejí v rostoucích odstupech, dokud je nezvládneš. Karta s otázkou nebo zadáním, možnosti nebo vzorové řešení a sebehodnocení, pod ní seznam všech uložených chyb. Tmavý vzhled.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/* VOICE: věcný trenér, krátké pokyny, žádná slova navíc.
+   IDEA: balíček kartiček k opakování: jedna karta uprostřed, pod ní krabička se všemi chybami.
+   PICTURE: velká karta s otázkou v barvě předmětu, nad ní pásek pěti přihrádek (0 až 4 zvládnutí).
+   COLOUR and TYPE: tmavé pozadí průvodců, barva předmětu jako akcent karty, zelená a růžová pro správně a špatně; Inter.
+   LAYOUT: titulek a filtr předmětů, karta s ovládáním, seznam chyb. */
+:root{color-scheme:dark;--bg:#0f1117;--card:#171a23;--card2:#1c202b;--line:#262b38;--line2:#343b4d;--ink:#e6e8ee;--muted:#9aa3b2;
+  --def:#7aa2f7;--veta:#bb9af7;--postup:#9ece6a;--tip:#e0af68;--past:#f7768e;--text:#e6e8ee;--r:14px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px);max-width:1000px;margin:0 auto}
+h1{font-size:clamp(30px,4.5vw,44px);line-height:1.05;margin:0 0 10px;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:22px;margin:0 0 12px}
+.lead{color:var(--muted);margin:0;max-width:68ch}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 0}
+.tabs button{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.tabs button.on{border-color:var(--c,var(--def));background:var(--card2);color:var(--c,var(--ink))}
+.tabs button i{font-style:normal;font-size:12.5px;font-weight:800;min-width:22px;height:22px;border-radius:99px;display:grid;place-items:center;background:var(--line);color:var(--muted);padding:0 6px}
+.tabs button i.due{background:var(--past);color:#0f1117}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--muted);font-size:15px;margin-top:14px}
+.stats b{color:var(--ink)}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px clamp(18px,3vw,30px) 24px;margin-top:22px;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--c,var(--def))}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:12px}
+.meta .s{font-weight:800;color:var(--c);font-size:15px}
+.meta a{color:var(--muted)}
+.boxes{display:inline-flex;gap:3px;margin-left:auto}.boxes i{width:18px;height:7px;border-radius:3px;background:var(--line)}.boxes i.on{background:var(--postup)}
+.q{font-size:17px}
+.q .n{color:var(--muted);margin-right:6px}
+.q img,.q svg{max-width:100%;height:auto}
+.q table{border-collapse:collapse;max-width:100%;display:block;overflow-x:auto}.q td,.q th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+pre,code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:14px}
+pre{background:#0c0e13;border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-x:auto}
+.box{background:#12151d;border:1px solid var(--line);border-left:4px solid var(--postup);border-radius:12px;padding:12px 16px;margin:10px 0}
+.box .lbl{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--postup)}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opt{font:inherit;font-size:16px;text-align:left;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:#12151d;color:var(--ink);padding:10px 14px;min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--line2);background:#1a1e29}
+.opt.right{border-color:var(--postup);background:#1a2617}.opt.wrong{border-color:var(--past);background:#2a1820}
+.opt:disabled{cursor:default}
+.expl{margin-top:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.sol{margin-top:14px;background:#12151d;border:1px solid var(--line);border-left:4px solid var(--postup);border-radius:12px;padding:12px 16px}
+.sol>.lbl{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--postup);margin-bottom:4px}
+.sol .st{margin:6px 0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
+.btn{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:0 16px;border-radius:11px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.pri{background:var(--c,var(--def));border-color:var(--c,var(--def));color:#0f1117}
+.btn.ok{background:#1d2b1a;border-color:var(--postup);color:var(--postup)}
+.btn.no{background:#2a1820;border-color:var(--past);color:var(--past)}
+.btn:hover{filter:brightness(1.1)}
+.btn:focus-visible,.opt:focus-visible,.tabs button:focus-visible{outline:3px solid var(--c,var(--def));outline-offset:2px}
+.fb{font-weight:700;margin-left:4px}.fb.ok{color:var(--postup)}.fb.no{color:var(--past)}
+.empty{text-align:center;padding:34px 10px}
+.empty .big{font-size:26px;font-weight:800;margin-bottom:6px}
+.empty p{color:var(--muted);margin:0 auto 14px;max-width:52ch}
+.list{display:flex;flex-direction:column;gap:6px}
+.it{display:grid;grid-template-columns:52px minmax(0,1fr) auto auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.it .s{font-weight:800;color:var(--c)}
+.it .t{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .d{font-size:13.5px;color:var(--muted)}
+.it .w{font-size:13.5px;color:var(--muted);white-space:nowrap;text-align:right}
+.it button{background:none;border:1px solid transparent;color:var(--muted);border-radius:9px;min-width:44px;min-height:44px;cursor:pointer;font-size:15px}
+.it button:hover{border-color:var(--line2);color:var(--past)}
+details{margin-top:14px}summary{cursor:pointer;color:var(--muted);min-height:44px;display:flex;align-items:center}
+.muted{color:var(--muted)}
+.katex{font-size:1.05em}.katex-display{overflow-x:auto;overflow-y:hidden}
+@media(max-width:600px){.it{grid-template-columns:44px minmax(0,1fr) auto}.it .w{display:none}.ctl .btn{flex:1 1 auto;justify-content:center}}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>Opakování chyb</h1>
+  <p class="lead">Sem se ukládá každá otázka z kvízu, kterou pokazíš, a každá úloha ze zkouškového trenažéru pod 60 % bodů. Vrací se ti po 1, 3, 7 a 14 dnech; když ji čtyřikrát po sobě zvládneš, je hotová. Chyba vrací otázku na začátek.</p>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Předmět"></div>
+  <div class="stats" id="stats"></div>
+</header>
+<main class="band" style="padding-top:0">
+  <div id="stage"></div>
+</main>
+<section class="band" style="padding-top:0">
+  <h2>Všechny uložené chyby</h2>
+  <div class="list" id="list"></div>
+  <details id="doneBox"><summary id="doneSum"></summary><div class="list" id="doneList"></div></details>
+</section>
+<script src="postup.js" data-page="opakovani"></script>
+<script>
+{
+const P=window.Postup,E=P.esc;
+const $=s=>document.querySelector(s);
+let sel=(location.hash||'').slice(1);if(!P.SUBJ[sel])sel='';
+let queue=[],cur=null,phase='q',doneNow=0;
+function clean(html){const d=document.createElement('div');d.innerHTML=html||'';d.querySelectorAll('script,iframe,object,embed,link,style,meta').forEach(e=>e.remove());
+  d.querySelectorAll('*').forEach(e=>{[...e.attributes].forEach(a=>{if(/^on/i.test(a.name)||/^\s*javascript:/i.test(a.value))e.removeAttribute(a.name);});if(e.tagName==='A'){e.removeAttribute('target');}});
+  d.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');if(/^kapitoly\//.test(h)&&cur)a.setAttribute('href',cur.s+'/'+h);else if(/^[A-Z]{3}_\d\d_/.test(h)&&cur)a.setAttribute('href',cur.s+'/kapitoly/'+h);});
+  return d.innerHTML;}
+function math(el){if(window.renderMathInElement)try{renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}catch(e){}}
+function chInfo(c){const k=(P.CAT[c.s]||[]).find(x=>x[0]===c.ch);return k?{n:k[0],t:k[1],h:c.s+'/kapitoly/'+k[2]+'.html'}:null;}
+function build(){const due=P.rvDue(sel).sort((a,b)=>a.due-b.due);queue=due.map(c=>c.id);}
+function tabs(){
+  const all=P.rvList().filter(c=>!c.done),due=P.rvDue();
+  const t=[['','Vše',null]].concat(P.ORDER.map(s=>[s,s,P.SUBJ[s].c]));
+  $('#tabs').innerHTML=t.map(([s,l,c])=>{const n=due.filter(x=>!s||x.s===s).length,m=all.filter(x=>!s||x.s===s).length;
+    return `<button type="button" role="tab" aria-selected="${s===sel}" class="${s===sel?'on':''}" data-s="${s}" ${c?`style="--c:${c}"`:''}>${l}<i class="${n?'due':''}" title="${n} k opakování z ${m}">${n||m}</i></button>`;}).join('');
+  $('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{sel=b.dataset.s;history.replaceState(null,'',sel?'#'+sel:location.pathname);build();next();tabs();list();});
+  const L=P.rvList(sel),open=L.filter(c=>!c.done);
+  $('#stats').innerHTML=`<span>K opakování teď: <b>${P.rvDue(sel).length}</b></span><span>Uložených chyb: <b>${open.length}</b></span><span>Zvládnuto: <b>${L.length-open.length}</b></span>${doneNow?`<span>Dnes v tomto sezení: <b>${doneNow}</b></span>`:''}`;
+}
+function next(){
+  cur=null;phase='q';
+  while(queue.length){const id=queue.shift();const c=P.rvList().find(x=>x.id===id);if(c&&!c.done){cur=c;break;}}
+  render();
+}
+function render(){
+  const st=$('#stage');
+  if(!cur){
+    const open=P.rvList(sel).filter(c=>!c.done);const nx=open.sort((a,b)=>a.due-b.due)[0];
+    st.innerHTML=`<div class="card empty" style="--c:${sel?P.SUBJ[sel].c:'#9ece6a'}"><div class="big">${open.length?'Na teď hotovo':'Zatím žádné chyby'}</div>
+      <p>${open.length?`Další opakování ${nx?E(when(nx.due)):''}. Mezitím můžeš pokračovat v kapitolách nebo zkusit trenažér.`:'Až v kvízu nebo trenažéru něco pokazíš, otázka se sem uloží a bude se ti vracet, dokud ji nezvládneš.'}</p>
+      <div class="ctl" style="justify-content:center">${open.length?`<button class="btn" type="button" id="early">Opakovat i to, co ještě nečeká (${open.length})</button>`:''}<a class="btn pri" href="index.html">Zpět na rozcestník</a></div></div>`;
+    const e=$('#early');if(e)e.onclick=()=>{queue=P.rvList(sel).filter(c=>!c.done).sort((a,b)=>a.due-b.due).map(c=>c.id);next();};
+    return;}
+  const c=cur,ch=chInfo(c),col=P.SUBJ[c.s].c;
+  const boxes=Array.from({length:P.BOX_DAYS.length},(_,i)=>`<i class="${i<c.box?'on':''}"></i>`).join('');
+  let body=`<div class="q">${clean(c.q)}</div>`;
+  if(c.kind==='mc'){
+    body+=`<div class="opts">${c.o.map((o,i)=>`<button type="button" class="opt" data-i="${i}">${clean(o)}</button>`).join('')}</div><div class="expl" hidden>${clean(c.e)}</div>
+      <div class="ctl"><span class="fb" id="fb" role="status"></span><button type="button" class="btn pri" id="nx" hidden>Další →</button></div>`;
+  }else{
+    body+=`<div class="sol" hidden><div class="lbl">Vzorové řešení</div>${c.sol?clean(c.sol):'<p class="muted">U této úlohy řešení uložené není, otevři ji v trenažéru.</p>'}</div>
+      <div class="ctl" id="c1"><button type="button" class="btn pri" id="show">Ukázat řešení</button><span class="muted" style="font-size:14px">Nejdřív to zkus na papír.</span></div>
+      <div class="ctl" id="c2" hidden><span class="muted">Zvládl bys to?</span><button type="button" class="btn ok" id="yes">Ano, zvládl</button><button type="button" class="btn no" id="no">Ještě ne</button></div>`;
+  }
+  const links=[ch?`<a href="${E(ch.h)}">kapitola ${ch.n} · ${E(ch.t)}</a>`:'',c.ln?`<a href="${E(c.s+'/'+c.ln)}">procvičit v trenažéru</a>`:''].filter(Boolean).join(' · ');
+  st.innerHTML=`<article class="card" style="--c:${col}"><div class="meta"><span class="s">${c.s}</span><span>${E(c.src||'')}${c.ti?' · '+E(c.ti):''}</span>${links?`<span>${links}</span>`:''}<span class="boxes" title="Zvládnuto ${c.box}× po sobě z ${P.BOX_DAYS.length}">${boxes}</span></div>${body}</article>`;
+  math(st);
+  const done=ok=>{P.rvAnswer(c.id,ok);doneNow++;if(!ok)queue.push(c.id);tabs();list();};
+  if(c.kind==='mc'){
+    st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(phase!=='q')return;phase='a';const i=+b.dataset.i,ok=i===c.a;
+      st.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===c.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+      st.querySelector('.expl').hidden=!c.e;const fb=$('#fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Správně.':'Špatně, vrátí se ti znovu.';
+      const nb=$('#nx');nb.hidden=false;nb.focus();nb.onclick=next;done(ok);});
+  }else{
+    $('#show').onclick=()=>{st.querySelector('.sol').hidden=false;$('#c1').hidden=true;$('#c2').hidden=false;math(st.querySelector('.sol'));$('#yes').focus();};
+    $('#yes').onclick=()=>{done(true);next();};$('#no').onclick=()=>{done(false);next();};
+  }
+}
+function when(t){const d=t-Date.now();if(d<=0)return 'je na řadě teď';if(d<3600e3)return 'za '+Math.max(1,Math.round(d/60e3))+' min';if(d<86400e3)return 'za '+Math.round(d/3600e3)+' h';return P.fmtDate(t);}
+function row(c){const ch=chInfo(c);const t=(c.ti?c.ti+': ':'')+txt(c.q);
+  return `<div class="it" style="--c:${P.SUBJ[c.s].c}"><span class="s">${c.s}</span><div><div class="t" title="${E(t)}">${E(t)}</div><div class="d">${E(c.src||'')}${ch?' · kap. '+ch.n:''} · chyb ${c.miss||1}×</div></div><span class="w">${c.done?'zvládnuto':E(when(c.due))}</span><button type="button" data-del="${E(c.id)}" aria-label="Smazat" title="Smazat">✕</button></div>`;}
+function txt(h){const d=document.createElement('div');d.innerHTML=h||'';d.querySelectorAll('.katex-mathml,annotation,.n').forEach(e=>e.remove());return d.textContent.replace(/\s+/g,' ').trim().slice(0,160);}
+function list(){
+  const L=P.rvList(sel),open=L.filter(c=>!c.done).sort((a,b)=>a.due-b.due),dn=L.filter(c=>c.done);
+  $('#list').innerHTML=open.length?open.map(row).join(''):'<p class="muted" style="margin:0">Žádné otevřené chyby.</p>';
+  $('#doneBox').hidden=!dn.length;$('#doneSum').textContent=`Zvládnuté (${dn.length})`;$('#doneList').innerHTML=dn.map(row).join('');
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{P.removeMistake(b.dataset.del);if(cur&&cur.id===b.dataset.del)next();tabs();list();});
+}
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);sel=P.SUBJ[h]?h:'';build();next();tabs();list();});
+build();next();tabs();list();
+addEventListener('load',()=>math($('#stage')));
+}
+</script>
+</body>
+</html>

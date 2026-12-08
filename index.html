@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studijní průvodci VUT FIT</title>
+<meta name="claude:search" content="Rozcestník interaktivních studijních průvodců k pěti předmětům 1. ročníku VUT FIT s ukládáním postupu. Ukazuje, kde jsi skončil, kolik kapitol máš zvládnutých, výsledky z trenažérů zkoušek, počet chyb k opakování a čas strávený studiem za poslední dva týdny. Tmavý vzhled, barevné karty předmětů s ukazatelem postupu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: klidný, studijní, povzbudivý; žádné prázdné fráze.
+   IDEA: studijní deník semestru: kde jsem skončil, co mám za sebou, kolik jsem dnes udělal.
+   PICTURE: velká karta „Pokračovat“ v barvě předmětu a vedle sloupky času za 14 dní; pod tím pět karet předmětů s prstencem postupu.
+   COLOUR and TYPE: tmavé pozadí průvodců, barvy předmětů (modrá, fialová, zelená, oranžová, růžová) jen jako akcenty; Inter.
+   LAYOUT: titulek, pás pokračovat + aktivita, mřížka předmětů, jak pracovat, správa postupu. */
+:root{color-scheme:dark;--bg:#0f1117;--card:#171a23;--card2:#1c202b;--line:#262b38;--line2:#343b4d;--ink:#e6e8ee;--muted:#9aa3b2;
+  --c1:#7aa2f7;--c2:#bb9af7;--c3:#9ece6a;--c4:#e0af68;--c5:#f7768e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--c1)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 12px;text-wrap:balance;letter-spacing:-.02em}
+.lead{color:var(--muted);font-size:17px;max-width:64ch;margin:0}
+h2{font-size:24px;margin:0 0 16px;letter-spacing:-.01em}
+.top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;margin-top:28px}
+.resume{position:relative;overflow:hidden;border-radius:20px;padding:26px 28px;background:radial-gradient(600px 260px at 100% 0,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%),var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;min-height:220px}
+.resume::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.resume .k{color:var(--muted);font-size:15px;font-weight:600}
+.resume .sub{font-size:15px;font-weight:700;color:var(--c)}
+.resume .ti{font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+.resume .meta{color:var(--muted);font-size:15px}
+.resume .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:11px;background:var(--card2);border:1px solid var(--line);color:var(--ink);text-decoration:none;font:inherit;font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--c,var(--c1));border-color:var(--c,var(--c1));color:#0f1117}
+.btn:hover{border-color:var(--c,var(--c1));filter:brightness(1.06)}
+.btn:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--c,var(--c1));outline-offset:2px}
+.act{border-radius:20px;padding:22px 24px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.act .k{color:var(--muted);font-size:15px;font-weight:600}
+.act .big{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:4px 0 2px}
+.act .sm{color:var(--muted);font-size:14.5px}
+.cols{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:92px;margin-top:auto;padding-top:14px}
+.cols div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px}
+.cols i{display:block;width:100%;border-radius:4px 4px 2px 2px;background:var(--c3);min-height:2px}
+.cols i.z{background:var(--line)}
+.cols i.t{background:var(--c1)}
+.act .rv{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--card2);border:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:44px}.act .rv span{color:var(--muted);font-size:14px}.act .rv:hover{border-color:var(--c5)}
+.cols span{font-size:11.5px;color:var(--muted);line-height:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:16px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;transition:border-color .2s}
+.sc:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--line))}
+.sc .hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.sc .code{font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--c);line-height:1;text-decoration:none}
+.sc .nm{font-size:15px;color:var(--muted);margin-top:4px;line-height:1.35}
+.ring{--p:0;width:70px;height:70px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring span{width:56px;height:56px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:800;font-size:16px}
+.chips{display:flex;gap:3px}
+.chips i{flex:1;height:8px;border-radius:3px;background:var(--line)}
+.chips i.d{background:var(--c)}
+.chips i.w{background:color-mix(in srgb,var(--c) 40%,var(--line))}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;font-size:14.5px;color:var(--muted);margin:0}
+.facts dt{font-weight:600}
+.facts dd{margin:0;color:var(--ink)}
+.facts .ok{color:var(--c3)}.facts .no{color:var(--c5)}
+.sc .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.note{color:var(--muted);font-size:15.5px;max-width:72ch;padding-left:1.1em;margin:0}
+.note li{margin:6px 0}
+.note b{color:var(--ink)}
+.mng{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.panel h3{margin:0 0 6px;font-size:18px}
+.panel p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+textarea{width:100%;min-height:84px;background:#0f1117;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:14px/1.4 ui-monospace,Consolas,monospace;resize:vertical;margin-bottom:10px}
+.msg{font-size:14.5px;color:var(--muted)}
+.msg.ok{color:var(--c3)}.msg.no{color:var(--c5)}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:860px){.top,.mng{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.resume{padding:22px 20px 20px 24px}.resume .acts .btn.pri{flex:1 1 100%}.cols{height:72px}}
+@media(prefers-reduced-motion:reduce){.sc{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>Studijní průvodci VUT FIT</h1>
+  <p class="lead">Příprava na zkoušky 1. ročníku, ZS 2026/27. Výklad od základů, řešené příklady podle skutečných zadání, pasti a trenažéry. Tady vidíš, kde jsi skončil, co máš za sebou a co si zopakovat. Na každé stránce najdeš nahoře Menu se všemi předměty a kapitolami.</p>
+  <div class="top">
+    <div class="resume" id="resume"></div>
+    <div class="act" id="act"></div>
+  </div>
+</header>
+<main class="band" style="padding-top:0">
+  <h2>Předměty</h2>
+  <div class="grid" id="grid"></div>
+</main>
+<section class="band" style="padding-top:0">
+  <h2>Jak s tím pracovat</h2>
+  <ul class="note">
+    <li>Každá kapitola má výklad, interaktivní vizualizace, řešené příklady krok po kroku a kvíz. Postup si <b>značíš sám</b>: pod každou částí je tlačítko „Mám prošlé“, stejně funguje kolečko v bočním menu.</li>
+    <li>Kapitolu jako celek označíš za <b>zvládnutou</b> tlačítkem v bočním menu nebo na konci kapitoly. Po kvízu aspoň na 80 % ti to stránka nabídne.</li>
+    <li>Chyby z kvízů a úlohy z trenažéru pod 60 % bodů se ukládají do <a href="opakovani.html">Opakování chyb</a> a vracejí se po 1, 3, 7 a 14 dnech.</li>
+    <li>Na každé stránce je nahoře lišta s cestou zpět, předchozí a další kapitolou a tlačítko <b>Menu</b> (nebo klávesa M) se všemi předměty a kapitolami.</li>
+    <li>Trenažér zkoušky simuluje skutečný formát včetně času a bodovací šablony a umí generovat stále nové zkoušky. Výsledek každého odevzdaného pokusu se uloží.</li>
+    <li>U IZP se doplněný kód v jazyce C spouští přímo v prohlížeči proti testům.</li>
+    <li>Vzorce se vykreslují knihovnou KaTeX z internetu, proto je potřeba být online.</li>
+    <li>Údaje, které se z materiálů nepodařilo ověřit, jsou ve stránkách označené jako <i>neověřeno</i>.</li>
+  </ul>
+</section>
+<section class="band" style="padding-top:0">
+  <h2>Tvůj postup</h2>
+  <div class="mng">
+    <div class="panel">
+      <h3>Kde je uložený</h3>
+      <p>Jen v tomto prohlížeči na tomto počítači, bez účtu. Stránky otevřené ze složky a stránky na claude.ai mají každá svůj vlastní postup. Přenese se zkopírováním a vložením na druhém místě.</p>
+      <div class="row"><button class="btn" id="copy" type="button">Zkopírovat postup</button><button class="btn" id="reset" type="button">Smazat postup</button><span class="msg" id="m1" role="status"></span></div>
+    </div>
+    <div class="panel">
+      <h3>Vložit postup odjinud</h3>
+      <p>Vlož text zkopírovaný tlačítkem vlevo. Postup se sloučí s tím, co už tu máš, nic se nepřepíše.</p>
+      <textarea id="imp" placeholder="Sem vlož zkopírovaný postup" spellcheck="false" aria-label="Postup k vložení"></textarea>
+      <div class="row"><button class="btn" id="load" type="button">Načíst</button><span class="msg" id="m2" role="status"></span></div>
+    </div>
+  </div>
+</section>
+<footer class="band">Studijní materiály vytvořené jako osobní příprava. Nejde o oficiální materiály fakulty.</footer>
+<script src="postup.js" data-page="home"></script>
+<script>
+{
+const P=window.Postup;
+const INFO={
+ ILG:{c:'--c1',fmt:'Test 10 b (minimum 7) + písemka 7 × 10 b'},
+ IDM:{c:'--c2',fmt:'Test 10 b (minimum 7) + písemka 7 × 10 b'},
+ IZP:{c:'--c3',fmt:'Písemná, 90 min, 8 úloh, 54 b, minimum 23 b'},
+ IUS:{c:'--c4',fmt:'Písemná, 6 otázek, 60 b, minimum 30 b'},
+ IEL:{c:'--c5',fmt:'Písemná, 5 příkladů, 55 b, minimum 27 b'},
+};
+const $=s=>document.querySelector(s);
+const E=P.esc,num=P.num;
+function link(p,h){return E(p)+(h?'#'+E(h):'');}
+function render(){
+  const D=P.get();
+  /* pokračovat */
+  const L=D.last._,r=$('#resume');
+  if(L&&L.s&&INFO[L.s]){
+    const st=P.subjStats(L.s),nx=P.nextChapter(L.s);
+    r.style.setProperty('--c',`var(${INFO[L.s].c})`);
+    r.innerHTML=`<div class="k">Pokračuj tam, kde jsi skončil · ${E(P.fmtAgo(L.t))}</div>
+      <div class="sub">${E(L.s)} · ${E(P.SUBJ[L.s].name)}</div>
+      <div class="ti">${E(L.ti||'')}</div>
+      <div class="meta">${st.done} z ${st.total} kapitol zvládnuto · ${st.pct} % předmětu</div>
+      <div class="acts"><a class="btn pri" href="${link(L.p,L.h)}">Pokračovat →</a>${nx&&!L.p.endsWith(nx[2]+'.html')?`<a class="btn" href="${E(L.s)}/kapitoly/${E(nx[2])}.html">${st.started?'Další':'Začít'}: ${nx[0]} · ${E(nx[1])}</a>`:''}<a class="btn" href="${E(L.s)}/index.html">Přehled ${E(L.s)}</a></div>`;
+  }else{
+    r.style.setProperty('--c','var(--c1)');
+    r.innerHTML=`<div class="k">Vítej</div><div class="ti">Vyber předmět a začni první kapitolou.</div>
+      <div class="meta">Ukládá se, co si označíš jako prošlé, výsledky kvízů, pokusy v trenažérech a chyby k opakování. Až se sem vrátíš, tahle karta tě vezme přesně tam, kde jsi skončil.${P.canStore()?'':' <b style="color:var(--c5)">Tento prohlížeč ale ukládání nepovolil.</b>'}</div>
+      <div class="acts">${P.ORDER.map(s=>`<a class="btn" style="--c:var(${INFO[s].c})" href="${s}/index.html">${s}</a>`).join('')}</div>`;
+  }
+  /* aktivita 14 dní */
+  const days=[];const now=new Date();
+  for(let i=13;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');days.push([d,D.day[k]||0,i===0]);}
+  const mx=Math.max(1800,...days.map(x=>x[1]));const wk=days.slice(-7).reduce((s,x)=>s+x[1],0);const td=days[13][1];
+  const dn=['ne','po','út','st','čt','pá','so'];
+  $('#act').innerHTML=`<div class="k">Čas u studia</div><div class="big">${td?P.fmtMin(td):'0 min'}</div><div class="sm">dnes · posledních 7 dní ${P.fmtMin(wk)}</div>${(()=>{const n=P.rvDue().length,m=P.rvList().filter(c=>!c.done).length;return `<a class="rv" href="opakovani.html"><b>${n?n+' k opakování':m?'Opakování: na teď hotovo':'Opakování chyb'}</b><span>${m?m+' uložených chyb':'zatím prázdné'} →</span></a>`;})()}
+    <div class="cols" role="img" aria-label="Minuty studia za posledních 14 dní">${days.map(([d,v,t])=>`<div title="${d.getDate()}. ${d.getMonth()+1}.: ${P.fmtMin(v)}"><i class="${v?(t?'t':''):'z'}" style="height:${Math.max(3,Math.round(100*v/mx))}%"></i><span>${dn[d.getDay()]}</span></div>`).join('')}</div>`;
+  /* předměty */
+  $('#grid').innerHTML=P.ORDER.map(s=>{
+    const st=P.subjStats(s),K=P.CAT[s],nx=P.nextChapter(s),le=st.ex[st.ex.length-1];
+    const best=st.ex.length?st.ex.reduce((a,b)=>b.s/b.m>a.s/a.m?b:a):null;
+    const chips=K.map(k=>{const q=P.chState(P.chRec(s,k[0]));return `<i class="${q==='done'?'d':q==='wip'?'w':''}" title="${k[0]} · ${E(k[1])}"></i>`;}).join('');
+    return `<article class="sc" style="--c:var(${INFO[s].c})">
+      <div class="hd"><div><a class="code" href="${s}/index.html">${s}</a><div class="nm">${E(P.SUBJ[s].name)}</div></div><div class="ring" style="--p:${st.pct}" role="img" aria-label="Postup ${st.pct} %"><span>${st.pct} %</span></div></div>
+      <div class="chips" aria-hidden="true">${chips}</div>
+      <dl class="facts"><dt>Kapitoly</dt><dd>${st.done} z ${st.total} zvládnuto${st.started>st.done?`, ${st.started-st.done} rozpracováno`:''}</dd>
+        <dt>Trenažér</dt><dd>${le?`naposledy <b class="${le.p?'ok':'no'}">${num(le.s)}/${le.m} b</b>, ${P.fmtDate(le.t)}${st.ex.length>1?` · nejlépe ${num(best.s)}/${best.m}`:''}`:'zatím nespuštěn'}</dd>
+        ${(()=>{const n=P.rvDue(s).length,m=P.rvList(s).filter(c=>!c.done).length;return m?`<dt>Chyby</dt><dd><a href="opakovani.html#${s}" style="color:${n?'var(--c5)':'var(--ink)'}">${n?n+' k opakování':'na teď hotovo'}</a> z ${m}</dd>`:'';})()}
+        <dt>Zkouška</dt><dd>${INFO[s].fmt}</dd>
+        ${st.time>=60?`<dt>Čas</dt><dd>${P.fmtMin(st.time)}</dd>`:''}</dl>
+      <div class="links">${nx?`<a class="btn pri" href="${s}/kapitoly/${E(nx[2])}.html">${st.started?'Pokračovat':'Začít'}: kap. ${nx[0]}</a>`:`<a class="btn pri" href="${s}/${s}_trenazer_zkousky.html">Vše zvládnuto · trenažér</a>`}<a class="btn" href="${s}/index.html">Kapitoly</a>${nx?`<a class="btn" href="${s}/${s}_trenazer_zkousky.html">Trenažér</a>`:''}<a class="btn" href="${s}/${s}_tahak.html">Tahák</a></div>
+    </article>`;}).join('');
+}
+render();P.onChange(render);
+addEventListener('pageshow',e=>{if(e.persisted)render();});
+/* správa postupu */
+const m1=$('#m1'),m2=$('#m2');
+$('#copy').onclick=async()=>{const t=P.exportData();try{await navigator.clipboard.writeText(t);m1.className='msg ok';m1.textContent='Zkopírováno. Na druhém místě vlož do pole „Vložit postup odjinud“.';}
+  catch(e){$('#imp').value=t;$('#imp').select();m1.className='msg';m1.textContent='Schránka nepovolena: text je v poli vpravo, zkopíruj ho Ctrl+C.';}};
+$('#reset').onclick=()=>P.ask('Smazat celý uložený postup ve všech předmětech? Nejde to vrátit.',()=>{P.resetData();m1.className='msg';m1.textContent='Postup smazán.';},'Smazat','Nechat');
+$('#load').onclick=()=>{const t=$('#imp').value.trim();if(!t){m2.className='msg no';m2.textContent='Pole je prázdné.';return;}
+  try{P.importData(t);$('#imp').value='';m2.className='msg ok';m2.textContent='Postup načten a sloučen.';}catch(e){m2.className='msg no';m2.textContent='Tohle nevypadá jako zkopírovaný postup.';}};
+}
+</script>
+</body>
+</html>

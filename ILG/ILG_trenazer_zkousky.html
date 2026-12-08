@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ILG · Zkouškový trenažér</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#0f1117;--card:#171a23;--card2:#1c202b;--line:#262b38;--text:#e6e8ee;--muted:#9aa3b2;
+  --def:#7aa2f7;--veta:#bb9af7;--postup:#9ece6a;--past:#f7768e;--tip:#e0af68;
+  --r:14px;--sh:0 6px 24px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+a{color:var(--def)}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line);background:#0c0e13}
+nav.side .brand{font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+nav.side .ch{font-weight:700;font-size:19px;line-height:1.3;margin-bottom:22px}
+nav.side a{display:block;color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:9px;font-size:15px;border-left:3px solid transparent;transition:all .18s}
+nav.side a:hover{color:var(--text);background:#151821}
+nav.side .pn a{display:inline;padding:0;border:0;font-size:13px;color:var(--def);text-decoration:none}nav.side .pn a:hover{background:none;text-decoration:underline}
+nav.side a.active{color:var(--text);background:#171b26;border-left-color:var(--def)}
+nav.side .progress{height:4px;background:var(--line);border-radius:4px;margin:18px 0 6px;overflow:hidden}
+nav.side .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--veta));transition:width .2s}
+main{padding:40px 28px 120px}
+.wrap{max-width:760px;margin:0 auto}
+.wide{max-width:980px;margin:0 auto}
+section{padding-top:28px;margin-bottom:28px;scroll-margin-top:12px}
+h1{font-size:38px;line-height:1.15;margin:.2em 0 .3em;letter-spacing:-.01em}
+h2{font-size:27px;margin:0 0 .6em;letter-spacing:-.005em}
+h2 .num{color:var(--muted);font-weight:500;margin-right:.35em}
+h3{font-size:20px;margin:1.4em 0 .5em}
+p{margin:.6em 0}
+.muted{color:var(--muted)}
+.badge{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:#1f2430;border:1px solid var(--line);color:var(--muted);margin:0 6px 6px 0;white-space:nowrap}
+.badge.star{color:var(--tip);border-color:#4a3d25}
+.badge.src{color:var(--postup);border-color:#2f4523}
+.hero{background:radial-gradient(1200px 300px at 10% -20%,rgba(122,162,247,.18),transparent),radial-gradient(800px 300px at 100% 0,rgba(187,154,247,.14),transparent),var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--sh)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;box-shadow:var(--sh);margin:16px 0}
+.box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--def);border-radius:var(--r);padding:14px 20px;margin:16px 0;box-shadow:var(--sh)}
+.box>.lbl{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.box.def{border-left-color:var(--def)}.box.def>.lbl{color:var(--def)}
+.box.veta{border-left-color:var(--veta)}.box.veta>.lbl{color:var(--veta)}
+.box.postup{border-left-color:var(--postup)}.box.postup>.lbl{color:var(--postup)}
+.box.past{border-left-color:var(--past)}.box.past>.lbl{color:var(--past)}
+.box.tip{border-left-color:var(--tip)}.box.tip>.lbl{color:var(--tip)}
+.box ol,.box ul{margin:.4em 0;padding-left:1.3em}
+.ex{font-size:.94em;color:var(--muted);margin-top:.4em}
+.ex b{color:var(--text)}
+.ok{color:var(--postup)}.bad{color:var(--past)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.must li{margin:.25em 0}
+.must .badge{margin:0 0 0 6px;font-size:12px;padding:1px 8px}
+/* buttons */
+button,.btn{font:inherit;font-size:15px;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#1f2430;color:var(--text);padding:7px 14px;transition:all .16s}
+button:hover{border-color:#3a4256;background:#252b39}
+button.primary{background:var(--def);color:#0f1117;border-color:var(--def);font-weight:600}
+button.primary:hover{filter:brightness(1.08)}
+button.ghost{background:transparent}
+button:disabled{opacity:.4;cursor:default}
+input[type=text],input[type=number]{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 10px;width:90px}
+input:focus{outline:none;border-color:var(--def)}
+input[type=range]{accent-color:var(--def);width:100%}
+/* steps */
+.steps{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--postup);border-radius:var(--r);padding:16px 20px;margin:18px 0;box-shadow:var(--sh)}
+.steps .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.steps .title{font-weight:700}
+.steps .task{margin:.5em 0 .8em;padding:10px 14px;background:#12151d;border-radius:10px;border:1px dashed var(--line)}
+.steps .step{display:none;padding:10px 0 10px 42px;position:relative;border-top:1px solid #1f2430;animation:fade .22s ease}
+.steps .step.on{display:block}
+.steps .step::before{content:attr(data-n);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:#1f2a1a;color:var(--postup);font-weight:700;font-size:14px;display:grid;place-items:center}
+.steps .step.final::before{content:"✓";background:var(--postup);color:#0f1117}
+.steps .ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* reveal */
+details.reveal{background:#12151d;border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 14px}
+details.reveal>summary{cursor:pointer;padding:9px 0;color:var(--muted);font-size:15px;list-style:none}
+details.reveal>summary::before{content:"▸ ";transition:.15s}
+details.reveal[open]>summary::before{content:"▾ "}
+details.reveal[open]>summary{color:var(--text)}
+details.reveal>div{padding:0 0 12px}
+.prob{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:14px 0;box-shadow:var(--sh)}
+.prob .q{margin-bottom:6px}
+.lvl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;margin-right:8px}
+.lvl.l1{background:#1d2b1a;color:var(--postup)}.lvl.l2{background:#2e2716;color:var(--tip)}.lvl.l3{background:#2d1820;color:var(--past)}
+/* viz */
+.viz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0;box-shadow:var(--sh)}
+.viz .vgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.viz svg{width:100%;height:auto;background:#0c0e13;border-radius:12px;border:1px solid var(--line);touch-action:none;user-select:none}
+.viz .katex svg{width:100%;height:inherit;background:none;border:0;border-radius:0;touch-action:auto}
+.viz .panel{font-size:15px}
+.readout{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:#12151d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+.readout .k{color:var(--muted)}
+.status{margin-top:10px;padding:8px 12px;border-radius:10px;font-weight:600;font-size:14.5px;background:#1f2430;transition:all .2s}
+.status.good{background:#1d2b1a;color:var(--postup)}
+.status.warn{background:#2e2716;color:var(--tip)}
+.toggles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.toggles label{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;background:#12151d;padding:4px 10px;border-radius:99px;border:1px solid var(--line);cursor:pointer}
+.handle{cursor:grab}
+.handle:active{cursor:grabbing}
+/* quiz */
+.quiz .qitem{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:12px 0}
+.quiz .opts{display:grid;gap:7px;margin-top:8px}
+.quiz .opt{text-align:left;background:#12151d}
+.quiz .opt.right{border-color:var(--postup);background:#1a2617}
+.quiz .opt.wrong{border-color:var(--past);background:#2a1820}
+.quiz .expl{display:none;margin-top:10px;font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.quiz .expl.on{display:block;animation:fade .2s}
+.score{position:sticky;bottom:14px;display:table;margin-left:auto;background:#1f2430;border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-weight:600}
+/* generator */
+.gen .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.gen .typebtn.sel{border-color:var(--def);color:var(--def)}
+.gen .task{font-size:18px;padding:14px 16px;background:#12151d;border-radius:12px;border:1px dashed var(--line);margin:10px 0}
+.gen .fb{margin-top:8px;font-weight:600}
+.streak{color:var(--tip);font-weight:700}
+/* summary */
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sumgrid .box{margin:0}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.katex{font-size:1.06em}
+.katex-display{margin:.7em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.mobilebar{display:none}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  main{min-width:0;overflow-x:clip}
+  .badge{white-space:normal}
+  table.t{display:block;overflow-x:auto;position:relative}
+  .prob,.box,.steps,.hero li,.card{overflow-x:auto}
+  nav.side{display:none}
+  .mobilebar{display:flex;position:sticky;top:0;z-index:5;background:#0c0e13ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 12px;gap:6px;overflow-x:auto}
+  .mobilebar a{white-space:nowrap;font-size:13px;color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+  .mobilebar a.active{color:var(--text);border-color:var(--def)}
+  main{padding:20px 14px 80px}
+  h1{font-size:30px}
+  .viz .vgrid,.grid2,.grid3,.sumgrid{grid-template-columns:1fr}
+  .hero{padding:22px}
+}
+@media print{
+  :root{--bg:#fff;--card:#fff;--card2:#fff;--line:#ccc;--text:#111;--muted:#444}
+  body{background:#fff;color:#111;font-size:12pt}
+  nav.side,.mobilebar,.steps .ctrl,.gen,.viz .toggles,button{display:none!important}
+  .layout{display:block}
+  .steps .step{display:block!important}
+  .quiz .expl{display:block}
+  .card,.box,.steps,.prob,.viz,.hero,.quiz .qitem{box-shadow:none;background:#fff}
+  section{break-inside:avoid-page}
+}
+
+/* matrices */
+.matwrap{display:inline-block;position:relative;padding:4px 10px;margin:6px 0}
+.matwrap::before,.matwrap::after{content:"";position:absolute;top:0;bottom:0;width:9px;border:2px solid #6b7489}
+.matwrap::before{left:0;border-right:none;border-radius:10px 0 0 10px}
+.matwrap::after{right:0;border-left:none;border-radius:0 10px 10px 0}
+table.mat{border-collapse:separate;border-spacing:0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:16px}
+table.mat td{padding:6px 11px;text-align:right;min-width:46px;transition:background .25s}
+table.mat th{color:var(--muted);font-weight:500;font-size:12px;padding:0 8px 0 0;text-align:right}
+table.mat td.rhs{border-left:2px solid #6b7489}
+table.mat td.piv{color:var(--tip);font-weight:700;background:rgba(224,175,104,.12);border-radius:8px}
+table.mat tr.chg td{animation:flash .7s ease}
+@keyframes flash{0%{background:rgba(158,206,106,.35)}100%{background:transparent}}
+.oplog{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;color:var(--muted);max-height:180px;overflow:auto;background:#12151d;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.oplog div{padding:2px 0}
+.oplog b{color:var(--postup);font-weight:600}
+.opsbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.opsbar select,.opsbar input{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:5px 8px}
+.opsbar input{width:64px}
+.opsbar .grp{display:flex;gap:6px;align-items:center;background:#12151d;border:1px solid var(--line);border-radius:10px;padding:5px 8px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.chain .lab{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;color:var(--postup);text-align:center;line-height:1.3}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.verdict div{background:#12151d;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center;font-size:14px;color:var(--muted);transition:all .2s}
+.verdict div b{display:block;font-size:22px;color:var(--text)}
+.verdict div.on{border-color:var(--postup);background:#1a2617;color:var(--text)}
+@media (max-width:900px){.verdict{grid-template-columns:1fr}}
+table.mat.in td{padding:3px}
+table.mat.in input{width:62px;text-align:center;padding:5px 4px;font-family:"JetBrains Mono",ui-monospace,monospace}
+.mm{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.mm .op{font-size:22px;color:var(--muted)}
+table.mat td.hl{background:rgba(122,162,247,.18)}
+table.mat td.hl2{background:rgba(187,154,247,.22)}
+table.mat td.hot{background:rgba(158,206,106,.28);color:var(--text);font-weight:700}
+table.mat.click td{cursor:pointer}
+.dims{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)}
+.dims select{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:3px 6px}
+
+.timer{position:fixed;top:14px;right:18px;z-index:50;background:#171a23;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font:600 18px 'JetBrains Mono',monospace;box-shadow:0 6px 20px rgba(0,0,0,.35);display:none}
+.timer.on{display:block}.timer.warn{color:var(--tip);border-color:var(--tip)}.timer.crit{color:var(--past);border-color:var(--past)}
+.tq,.pq{background:#171a23;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:12px 0}
+.tq .n,.pq .n{font-weight:700;color:var(--def);margin-right:6px}
+.pq .pts{float:right;color:var(--muted);font-size:14px}
+.ans{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.ans input{width:64px}.ans select{font:inherit;background:#0f1117;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.mgrid{display:inline-grid;gap:5px;padding:4px 10px;border-left:2px solid #6b7489;border-right:2px solid #6b7489;border-radius:8px}
+.mgrid input{width:54px;text-align:center}
+.why{display:none;margin-top:10px;padding:10px 12px;background:#12151d;border-radius:10px;border-left:3px solid var(--postup)}
+.graded .why{display:block}
+.mark{font-weight:700;margin-left:8px}.mark.ok{color:var(--postup)}.mark.no{color:var(--past)}
+.sol{display:none}.examdata{display:none}
+.res .sol{display:block;margin-top:10px}
+.sol .st{padding:6px 0 6px 14px;border-left:2px solid var(--line);margin:6px 0}
+.rub{list-style:none;padding:10px 12px;margin:12px 0 0;background:#12151d;border-radius:10px;border-left:3px solid var(--tip)}
+.rub li{padding:3px 0}.rub label{cursor:pointer}.rub .p{color:var(--tip);font-weight:600;margin-right:6px}
+.rub .tot{margin-top:6px;font-weight:700}
+.kap{display:inline-block;margin-top:10px;font-size:14px}
+.big{font-size:28px;font-weight:800}
+.scorebar{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+.scorebar>div{background:#171a23;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+table.t td.l{text-align:left}
+.bank .item{background:#171a23;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:12px 0}
+.hide{display:none}
+@media print{.timer{display:none!important}.sol,.why{display:block!important}}
+</style>
+</head>
+<body>
+<div class="timer" id="timer">--:--</div>
+<div class="layout">
+<nav class="side" id="side">
+  <div class="brand">ILG · Lineární algebra</div>
+  <div class="ch">Zkouškový trenažér</div>
+  <a href="index.html" style="font-size:14px">← Přehled ILG</a>
+  <a href="#uvod">Jak to funguje</a>
+  <a href="#zkouska">Modelová zkouška</a>
+  <a href="#vysledky">Vyhodnocení</a>
+  <a href="#rtest">Rychlý test 7/10</a>
+  <a href="#banka">Banka úloh</a>
+  <div class="progress"><i id="prog"></i></div>
+  <div class="muted" style="font-size:13px">Kapitoly: složka <code>kapitoly</code><br>Tahák: <code>ILG_tahak.html</code></div>
+</nav>
+<main>
+<div class="mobilebar" id="mbar">
+  <a href="#uvod">Úvod</a><a href="#zkouska">Zkouška</a><a href="#vysledky">Vyhodnocení</a><a href="#rtest">Rychlý test</a><a href="#banka">Banka</a>
+</div>
+
+<section id="uvod" class="wrap">
+  <div class="hero">
+    <span class="badge">ILG · závěrečná fáze</span>
+    <span class="badge star">2 modelové zkoušky</span>
+    <span class="badge">test 10 b + písemka 70 b</span>
+    <h1>Zkouškový trenažér</h1>
+    <p class="muted">Formát přesně podle zadání 2024–2026: <b>test</b> 5 otázek po 2 b (odpovědi s výpočtem nebo zdůvodněním), <b>minimum 7 b</b>, jinak se písemka neopravuje a zkouška má 0 b. Pak <b>písemka</b> 7 příkladů po 10 b na vlastní papír. Zadání jsou nová, ve stylu posledních let, všechny výsledky jsou ověřené.</p>
+    <h3 style="margin-top:1em">Jak trénovat</h3>
+    <ul class="must">
+      <li><b>Modelová zkouška:</b> vyber A nebo B, nastav čas a spusť. Test vyplňuješ tady, písemku počítáš na papír. Tlačítko <b>Odevzdat</b> (nebo konec času) ukáže vzorová řešení.</li>
+      <li><b>Vyhodnocení:</b> test se opraví sám (body můžeš ručně upravit). U písemky odškrtáš body podle bodovací šablony. Uvidíš součet a kapitoly k zopakování.</li>
+      <li><b>Rychlý test 7/10:</b> nekonečně mnoho náhodných testů. Test je síto, jeden překlep stojí celou zkoušku.</li>
+      <li><b>Banka úloh:</b> skutečné příklady ze zkoušek 2024–2026 podle typu, s výsledky a odkazem na kapitolu.</li>
+    </ul>
+    <p class="muted">Před zkouškou si projdi i <a href="ILG_tahak.html" target="_blank">souhrnný tahák</a>. Kapitoly se otevírají z odkazů u každého příkladu.</p>
+    <div class="box tip"><div class="lbl">Délka zkoušky</div>V zadáních čas uvedený není (<b>neověřeno</b>). Výchozích 120 minut je jen odhad, nastav si čas podle pokynů cvičících. Jako cíl si dej <b>10–12 minut na příklad</b>, ať zbyde čas na kontrolu.</div>
+  </div>
+</section>
+
+<section id="zkouska" class="wrap">
+  <h2><span class="num">01</span>Modelová zkouška</h2>
+  <div class="card" id="setup">
+    <div class="toggles" style="margin-top:0"><button class="primary" data-ex="A">Zkouška A</button><button data-ex="B">Zkouška B</button><button data-ex="G">🎲 Nová náhodná</button>
+      <label class="muted">čas (min) <input type="number" id="mins" value="120" min="5" max="300" style="width:80px"></label>
+      <button class="primary" id="start">▶ Spustit</button></div>
+    <p class="muted" style="margin:8px 0 0">Vybraná: <b id="exName">Zkouška A</b>. Po spuštění se zadání zobrazí a běží čas.</p>
+    <p class="muted" style="margin:6px 0 0;font-size:14px"><b>Nová náhodná</b> vygeneruje při každém spuštění úplně novou zkoušku: 5 testových otázek a 7 příkladů ve stejném složení jako skutečná písemka (soustava, matice, podprostory, zobrazení/souřadnice, skalární součin, vlastní čísla, numerika). Čísla jsou volená tak, aby vycházela „hezky“, a ke každému příkladu je vzorové řešení s bodovací šablonou. Zkoušky A a B jsou pevné (sestavené podle skutečných zadání).</p>
+  </div>
+  <div id="run" class="hide">
+    <h3>Test <span class="muted" style="font-size:15px">(5 × 2 b, minimum 7 b)</span></h3>
+    <p class="muted">Odpověď zapiš do políček. U zkoušky nezapomeň na papír i výpočet nebo zdůvodnění.</p>
+    <div id="runT"></div>
+    <h3 style="margin-top:28px">Písemka <span class="muted" style="font-size:15px">(7 × 10 b, počítej na papír)</span></h3>
+    <div id="runP"></div>
+    <div class="toggles"><button class="primary" id="submit">Odevzdat</button><button class="ghost" id="abort">Zrušit pokus</button></div>
+  </div>
+</section>
+
+<section id="vysledky" class="wrap">
+  <h2><span class="num">02</span>Vyhodnocení</h2>
+  <p class="muted" id="resEmpty">Vyhodnocení se objeví po odevzdání modelové zkoušky.</p>
+  <div id="res" class="res hide">
+    <div class="scorebar">
+      <div><div class="muted">Test</div><div class="big" id="sT">0</div><div class="muted">z 10 (minimum 7)</div></div>
+      <div><div class="muted">Písemka</div><div class="big" id="sP">0</div><div class="muted">ze 70</div></div>
+      <div><div class="muted">Celkem</div><div class="big" id="sS">0</div><div class="muted">z 80</div></div>
+      <div><div class="muted">Čas</div><div class="big" id="sTime">–</div><div class="muted" id="sTimeL">použito</div></div>
+    </div>
+    <div class="status" id="sVerdict"></div>
+    <h3>Test: opravení</h3>
+    <div id="resT"></div>
+    <h3 style="margin-top:28px">Písemka: vzorová řešení a bodovací šablona</h3>
+    <p class="muted">Za každý splněný bod šablony zaškrtni políčko. Částečné body můžeš dopsat ručně do pole u příkladu.</p>
+    <div id="resP"></div>
+    <h3 style="margin-top:28px">Co zopakovat</h3>
+    <table class="t" id="resTab"></table>
+  </div>
+</section>
+
+<section id="rtest" class="wrap">
+  <h2><span class="num">03</span>Rychlý test 7/10</h2>
+  <p class="muted">Pět náhodných otázek ze 17 typů, které chodí do testu (determinant, inverze 2×2, součin a transpozice, bod na přímce, lineární kombinace, ortogonalita, $f(\alpha u+\beta v)$, báze, $L_1\subseteq L_2$, počet řešení, soustava 2×2, geometrický objekt, norma). Zlomky piš jako <code>3/4</code>, odmocninu jako <code>√14</code> nebo <code>sqrt14</code>.</p>
+  <div id="rtBox"></div>
+  <div class="toggles"><button class="primary" id="rtCheck">Vyhodnotit</button><button id="rtNew">Nový test →</button><span class="muted" id="rtStat" style="margin-left:auto"></span></div>
+  <div class="status" id="rtRes"></div>
+</section>
+
+<section id="banka" class="wrap bank">
+  <h2><span class="num">04</span>Banka úloh ze zkoušek</h2>
+  <p class="muted">Skutečná zadání písemek 2024–2026 (výsledky ověřené). Filtruj podle typu, nebo nech vybrat náhodnou úlohu.</p>
+  <div class="toggles" id="bkF"></div>
+  <div class="toggles"><button class="primary" id="bkRand">🎲 Náhodná úloha</button><button id="bkAll">Zobrazit všechny</button></div>
+  <div id="bkOut"></div>
+</section>
+
+<!-- ===================== DATA: ZKOUŠKA A ===================== -->
+<div class="examdata" id="exG"></div>
+<div class="examdata" id="exA">
+  <div class="tq" data-kind="num" data-ans="5"><span class="n">1.</span>Nechť $A=\begin{pmatrix}3&-1\\2&1\end{pmatrix}$. Určete $|A|$.
+    <div class="why">$|A|=3\cdot1-(-1)\cdot2=3+2=5$.</div></div>
+  <div class="tq" data-kind="mat" data-ans="3,-1;-5,2"><span class="n">2.</span>Určete inverzní matici k matici $A=\begin{pmatrix}2&1\\5&3\end{pmatrix}$.
+    <div class="why">$|A|=6-5=1$. Pro 2×2: prohodit diagonálu, změnit znaménka mimo ni, vydělit $|A|$: $A^{-1}=\begin{pmatrix}3&-1\\-5&2\end{pmatrix}$. Zkouška: $AA^{-1}=I$ ✓.</div></div>
+  <div class="tq" data-kind="yn" data-ans="ano"><span class="n">3.</span>Leží bod $B=[1,4,-1]$ na přímce $p:\ x=2+t,\ y=1-3t,\ z=t,\ t\in\mathbb R$?
+    <div class="why">Z $z$: $t=-1$. Pak $x=2-1=1$ ✓, $y=1+3=4$ ✓. <b>Ano</b>, pro $t=-1$.</div></div>
+  <div class="tq" data-kind="vec" data-ans="2,-7,9"><span class="n">4.</span>Víme, že $f$ je lineární zobrazení, pro které $f(u)=[1,-2,3]^T$, $f(v)=[0,1,-1]^T$. Určete $f(2u-3v)$.
+    <div class="why">Linearita: $f(2u-3v)=2f(u)-3f(v)=[2,-4,6]^T-[0,3,-3]^T=[2,-7,9]^T$.</div></div>
+  <div class="tq" data-kind="yn" data-ans="ano"><span class="n">5.</span>Je vektor $u=[3,1,4]$ lineární kombinací vektorů $[1,1,2]$, $[1,-1,0]$?
+    <div class="why">$a[1,1,2]+b[1,-1,0]=[3,1,4]$: $a+b=3$, $a-b=1$, $2a=4$ → $a=2$, $b=1$, všechny rovnice sedí. <b>Ano</b>: $u=2[1,1,2]+[1,-1,0]$.</div></div>
+
+  <div class="pq" data-kap="2" data-topic="Soustava s parametrem"><span class="n">1.</span>Určete všechna $a\in\mathbb R$, pro která má soustava
+    $$\begin{aligned}ax+y+z&=1\\x+ay+z&=1\\x+y+az&=1\end{aligned}$$
+    (a) právě jedno řešení, (b) žádné řešení, (c) nekonečně mnoho řešení. Pro $a=1$ řešení zapište.
+    <div class="sol">
+      <div class="st"><b>Determinant.</b> Sečti všechny řádky do prvního: $|A|=(a+2)\begin{vmatrix}1&1&1\\1&a&1\\1&1&a\end{vmatrix}=(a+2)\begin{vmatrix}1&1&1\\0&a-1&0\\0&0&a-1\end{vmatrix}=(a+2)(a-1)^2$.</div>
+      <div class="st"><b>(a)</b> $|A|\ne0\iff a\ne1\wedge a\ne-2$: právě jedno řešení (Cramer, regulární matice). Ze symetrie $x=y=z=\frac1{a+2}$.</div>
+      <div class="st"><b>$a=-2$:</b> součet všech tří rovnic dá $0=3$, spor. $h(A)=2$, $h(A|b)=3$ → <b>(b) žádné řešení</b> (Frobeniova věta).</div>
+      <div class="st"><b>$a=1$:</b> všechny rovnice jsou $x+y+z=1$, $h(A)=h(A|b)=1<3$ → <b>(c) nekonečně mnoho</b>: $[x,y,z]=[1-s-t,\ s,\ t]$, $s,t\in\mathbb R$.</div>
+    </div>
+    <ul class="rub"><li data-p="3">determinant / eliminace s parametrem, kritické hodnoty $1$, $-2$</li><li data-p="2">(a) $a\in\mathbb R\setminus\{1,-2\}$</li><li data-p="2">(b) $a=-2$ se zdůvodněním hodností</li><li data-p="1">(c) $a=1$</li><li data-p="2">řešení pro $a=1$ se dvěma parametry</li></ul></div>
+
+  <div class="pq" data-kap="3" data-topic="Maticová rovnice"><span class="n">2.</span>Jsou dány $A=\begin{pmatrix}3&1\\2&3\end{pmatrix}$, $B=\begin{pmatrix}1&2\\0&1\end{pmatrix}$. Najděte matici $X$, pro kterou platí $X\cdot A^T=B+2X$.
+    <div class="sol">
+      <div class="st"><b>Úprava.</b> $XA^T-2X=B\Rightarrow X(A^T-2I)=B\Rightarrow X=B\,(A^T-2I)^{-1}$. Inverze násobí <b>zprava</b>, protože $X$ stojí vlevo.</div>
+      <div class="st">$A^T=\begin{pmatrix}3&2\\1&3\end{pmatrix}$, $A^T-2I=\begin{pmatrix}1&2\\1&1\end{pmatrix}$, determinant $-1$, $(A^T-2I)^{-1}=\begin{pmatrix}-1&2\\1&-1\end{pmatrix}$.</div>
+      <div class="st">$X=\begin{pmatrix}1&2\\0&1\end{pmatrix}\begin{pmatrix}-1&2\\1&-1\end{pmatrix}=\begin{pmatrix}1&0\\1&-1\end{pmatrix}$.</div>
+      <div class="st"><b>Zkouška:</b> $XA^T=\begin{pmatrix}3&2\\2&-1\end{pmatrix}$, $B+2X=\begin{pmatrix}3&2\\2&-1\end{pmatrix}$ ✓.</div>
+    </div>
+    <ul class="rub"><li data-p="3">převod na $X(A^T-2I)=B$, správná strana násobení</li><li data-p="1">$A^T-2I$</li><li data-p="3">inverze</li><li data-p="2">součin, výsledek $X$</li><li data-p="1">zkouška</li></ul></div>
+
+  <div class="pq" data-kap="5" data-topic="Podprostory"><span class="n">3.</span>V $\mathbb R^4$ jsou dány $L_1=\langle[1,0,1,2],[0,1,1,-1],[1,1,2,1]\rangle$, $L_2=\langle[1,1,0,1],[2,1,1,3]\rangle$. Určete dimenzi a bázi $L_1$, $L_2$, $L_1+L_2$, $L_1\cap L_2$.
+    <div class="sol">
+      <div class="st"><b>$L_1$:</b> $[1,1,2,1]=[1,0,1,2]+[0,1,1,-1]$ → $\dim L_1=2$, báze $[1,0,1,2],[0,1,1,-1]$.</div>
+      <div class="st"><b>$L_2$:</b> vektory nejsou násobky → $\dim L_2=2$, báze $[1,1,0,1],[2,1,1,3]$.</div>
+      <div class="st"><b>$L_1+L_2$:</b> všechny čtyři vektory do řádků a Gauss → hodnost 3. $\dim(L_1+L_2)=3$, báze např. $[1,0,1,2],[0,1,1,-1],[1,1,0,1]$ (RREF: $[1,0,0,2],[0,1,0,-1],[0,0,1,0]$).</div>
+      <div class="st"><b>$L_1\cap L_2$:</b> $\dim=2+2-3=1$. $[2,1,1,3]-[1,1,0,1]=[1,0,1,2]\in L_1$, tedy $L_1\cap L_2=\langle[1,0,1,2]\rangle$.</div>
+    </div>
+    <ul class="rub"><li data-p="2">$\dim L_1=2$ a báze (závislost zdůvodněná)</li><li data-p="1">$L_2$</li><li data-p="3">$L_1+L_2$: dimenze 3 a báze</li><li data-p="2">$\dim(L_1\cap L_2)$ přes $\dim L_1+\dim L_2-\dim(L_1+L_2)$</li><li data-p="2">báze průniku</li></ul></div>
+
+  <div class="pq" data-kap="6" data-topic="Souřadnice a matice přechodu"><span class="n">4.</span>Jsou dány báze $V_2(\mathbb R)$: $A=([1,2]^T,[1,3]^T)$, $B=([2,1]^T,[1,1]^T)$. Najděte obě matice přechodu. K vektoru s $[u]_A=[2,-1]^T$ určete $u$ a $[u]_B$. Situaci načrtněte.
+    <div class="sol">
+      <div class="st"><b>$C_{(A,B)}=A^{-1}B$</b> (převádí $[v]_B\mapsto[v]_A$): $(A|B)=\left(\begin{array}{cc|cc}1&1&2&1\\2&3&1&1\end{array}\right)\sim\left(\begin{array}{cc|cc}1&0&5&2\\0&1&-3&-1\end{array}\right)$, $C_{(A,B)}=\begin{pmatrix}5&2\\-3&-1\end{pmatrix}$.</div>
+      <div class="st"><b>$C_{(B,A)}=C_{(A,B)}^{-1}=\begin{pmatrix}-1&-2\\3&5\end{pmatrix}$</b> (determinant $1$).</div>
+      <div class="st">$u=2[1,2]^T-[1,3]^T=[1,1]^T$. $[u]_B=C_{(B,A)}[u]_A=\begin{pmatrix}-1&-2\\3&5\end{pmatrix}\begin{pmatrix}2\\-1\end{pmatrix}=[0,1]^T$. Kontrola: $0\cdot[2,1]+1\cdot[1,1]=[1,1]$ ✓.</div>
+      <div class="st"><b>Náčrt:</b> $u=[1,1]$ je přímo druhý vektor báze $B$; v bázi $A$ jdeš 2× po $[1,2]$ a 1× zpět po $[1,3]$.</div>
+    </div>
+    <ul class="rub"><li data-p="3">$C_{(A,B)}$ (správný směr)</li><li data-p="2">$C_{(B,A)}$</li><li data-p="2">$u$</li><li data-p="2">$[u]_B$</li><li data-p="1">náčrt</li></ul></div>
+
+  <div class="pq" data-kap="7" data-topic="Gram-Schmidt"><span class="n">5.</span>Pomocí Gram-Schmidtova procesu najděte <b>ortonormální</b> bázi prostoru $V\subseteq\mathbb R^4$ generovaného vektory $[1,1,0,1]$, $[2,0,1,1]$, $[2,1,2,0]$. Kontrolní výpočty zapište.
+    <div class="sol">
+      <div class="st">$u_1=v_1=[1,1,0,1]$, $\|u_1\|^2=3$.</div>
+      <div class="st">$u_2=v_2-\frac{v_2\cdot u_1}{u_1\cdot u_1}u_1=[2,0,1,1]-\frac33[1,1,0,1]=[1,-1,1,0]$.</div>
+      <div class="st">$u_3=v_3-\frac{v_3\cdot u_1}{3}u_1-\frac{v_3\cdot u_2}{3}u_2=[2,1,2,0]-\frac33[1,1,0,1]-\frac33[1,-1,1,0]=[0,1,1,-1]$.</div>
+      <div class="st"><b>Kontrola:</b> $u_1\cdot u_2=1-1+0+0=0$, $u_1\cdot u_3=0+1+0-1=0$, $u_2\cdot u_3=0-1+1+0=0$ ✓.</div>
+      <div class="st"><b>Normování</b> (všechny mají normu $\sqrt3$): $\frac1{\sqrt3}[1,1,0,1]$, $\frac1{\sqrt3}[1,-1,1,0]$, $\frac1{\sqrt3}[0,1,1,-1]$.</div>
+    </div>
+    <ul class="rub"><li data-p="1">$u_1$</li><li data-p="3">$u_2$</li><li data-p="3">$u_3$</li><li data-p="1">kontrolní skalární součiny</li><li data-p="2">normování (zadání chce ortonormální!)</li></ul></div>
+
+  <div class="pq" data-kap="9" data-topic="Vlastní čísla"><span class="n">6.</span>Najděte vlastní čísla a vlastní vektory matice $A=\begin{pmatrix}4&0&-2\\1&2&-1\\0&0&2\end{pmatrix}$.
+    <div class="sol">
+      <div class="st">Rozvoj podle 3. řádku: $|A-\lambda I|=(2-\lambda)\begin{vmatrix}4-\lambda&0\\1&2-\lambda\end{vmatrix}=(2-\lambda)^2(4-\lambda)$.</div>
+      <div class="st">$\lambda_{1,2}=2$ (dvojnásobné), $\lambda_3=4$. Kontrola: $2+2+4=8=\operatorname{tr}A$ ✓.</div>
+      <div class="st">$\lambda=2$: $A-2I=\begin{pmatrix}2&0&-2\\1&0&-1\\0&0&0\end{pmatrix}\sim\begin{pmatrix}1&0&-1\\0&0&0\\0&0&0\end{pmatrix}$ → $x=z$, $y$ volné: $p[1,0,1]^T+r[0,1,0]^T$.</div>
+      <div class="st">$\lambda=4$: $A-4I=\begin{pmatrix}0&0&-2\\1&-2&-1\\0&0&-2\end{pmatrix}$ → $z=0$, $x=2y$: $t[2,1,0]^T$.</div>
+      <div class="st"><b>Kontrola:</b> $A[2,1,0]^T=[8,4,0]^T=4[2,1,0]^T$ ✓.</div>
+    </div>
+    <ul class="rub"><li data-p="3">charakteristický polynom</li><li data-p="1">vlastní čísla</li><li data-p="3">dva nezávislé vektory k $\lambda=2$</li><li data-p="2">vektor k $\lambda=4$</li><li data-p="1">kontrola / zápis s $t\ne0$</li></ul></div>
+
+  <div class="pq" data-kap="10" data-topic="Iterační metody"><span class="n">7.</span>Je dána soustava $$\begin{aligned}x+6y-2z&=9\\x-y+5z&=5\\7x+y-2z&=10\end{aligned}$$ Předveďte řešení Gauss-Seidelovou metodou: je-li potřeba, upravte soustavu tak, aby byla zaručena konvergence, zapište iterační vztahy a proveďte dva kroky z bodu $(0,1,-1)$. <span class="muted">Vzorce: $x_{n+1}=\frac1{a_{11}}(b_1-a_{12}y_n-a_{13}z_n)$, $y_{n+1}=\frac1{a_{22}}(b_2-a_{21}x_{n+1}-a_{23}z_n)$, $z_{n+1}=\frac1{a_{33}}(b_3-a_{31}x_{n+1}-a_{32}y_{n+1})$.</span>
+    <div class="sol">
+      <div class="st"><b>Přerovnání:</b> pořadí rovnic 3, 1, 2: $\begin{pmatrix}7&1&-2\\1&6&-2\\1&-1&5\end{pmatrix}$, ostře řádkově diagonálně dominantní ($7>3$, $6>3$, $5>2$) → konvergence zaručena.</div>
+      <div class="st">$x_{n+1}=\frac17(10-y_n+2z_n)$, $\ y_{n+1}=\frac16(9-x_{n+1}+2z_n)$, $\ z_{n+1}=\frac15(5-x_{n+1}+y_{n+1})$.</div>
+      <div class="st"><b>1. krok:</b> $x_1=\frac17(10-1-2)=1$, $y_1=\frac16(9-1-2)=1$, $z_1=\frac15(5-1+1)=1$.</div>
+      <div class="st"><b>2. krok:</b> $x_2=\frac17(10-1+2)=\frac{11}7\approx1{,}5714$, $y_2=\frac16(9-\frac{11}7+2)=\frac{11}7\approx1{,}5714$, $z_2=\frac15(5-\frac{11}7+\frac{11}7)=1$.</div>
+      <div class="st muted">Přesné řešení $\approx(1{,}4926;\ 1{,}5911;\ 1{,}0197)$.</div>
+    </div>
+    <ul class="rub"><li data-p="3">přerovnání a zdůvodnění diagonální dominance</li><li data-p="3">konkrétní iterační vztahy</li><li data-p="2">1. krok</li><li data-p="2">2. krok (s nejnovějšími hodnotami)</li></ul></div>
+</div>
+
+<!-- ===================== DATA: ZKOUŠKA B ===================== -->
+<div class="examdata" id="exB">
+  <div class="tq" data-kind="mat" data-ans="2,7;-1,-2"><span class="n">1.</span>Nechť $A=\begin{pmatrix}1&0&2\\-1&1&0\end{pmatrix}$, $B=\begin{pmatrix}2&1&0\\1&-1&3\end{pmatrix}$. Určete $A\cdot B^T$.
+    <div class="why">$B^T$ je 3×2, výsledek 2×2. Prvek $(i,j)$ = řádek $i$ matice $A$ · řádek $j$ matice $B$: $\begin{pmatrix}2+0+0&1+0+6\\-2+1+0&-1-1+0\end{pmatrix}=\begin{pmatrix}2&7\\-1&-2\end{pmatrix}$.</div></div>
+  <div class="tq" data-kind="num" data-ans="27"><span class="n">2.</span>Nechť $A=\begin{pmatrix}1&2\\-1&1\end{pmatrix}$. Určete $|3A|$.
+    <div class="why">$|A|=1+2=3$, $|3A|=3^2|A|=27$ (pro $n\times n$ je $|kA|=k^n|A|$).</div></div>
+  <div class="tq" data-kind="yn" data-ans="ano"><span class="n">3.</span>Jsou vektory $u=[2,-1,3]$, $v=[1,5,1]$ ortogonální (vzhledem k obvyklému skalárnímu součinu)?
+    <div class="why">$u\cdot v=2-5+3=0$ → <b>ano</b>.</div></div>
+  <div class="tq" data-kind="yn" data-ans="ne"><span class="n">4.</span>Tvoří vektory $[1,0,1]$, $[0,2,1]$, $[1,2,2]$ bázi prostoru $V_3(\mathbb R)$?
+    <div class="why">$[1,2,2]=[1,0,1]+[0,2,1]$, vektory jsou závislé ($\det=0$) → <b>ne</b>.</div></div>
+  <div class="tq" data-kind="ch" data-opts="bod|přímka|rovina|celý prostor V₃" data-ans="1"><span class="n">5.</span>Jaký geometrický objekt je $\langle[1,2,-1],[-2,-4,2]\rangle$?
+    <div class="why">$[-2,-4,2]=-2[1,2,-1]$, obal má dimenzi 1 → <b>přímka</b> procházející počátkem.</div></div>
+
+  <div class="pq" data-kap="2" data-topic="Soustava (Gauss)"><span class="n">1.</span>Na množině reálných čísel najděte řešení soustavy $$\begin{aligned}x_1+2x_2-x_3+x_4&=2\\2x_1+4x_2+x_3-x_4&=7\\x_1+2x_2+2x_3-2x_4&=5\end{aligned}$$
+    <div class="sol">
+      <div class="st">$\left(\begin{array}{cccc|c}1&2&-1&1&2\\2&4&1&-1&7\\1&2&2&-2&5\end{array}\right)\sim\left(\begin{array}{cccc|c}1&2&-1&1&2\\0&0&3&-3&3\\0&0&3&-3&3\end{array}\right)\sim\left(\begin{array}{cccc|c}1&2&-1&1&2\\0&0&1&-1&1\\0&0&0&0&0\end{array}\right)$</div>
+      <div class="st">$h(A)=h(A|b)=2<4$ → nekonečně mnoho řešení, $4-2=2$ parametry ($x_2=s$, $x_4=t$).</div>
+      <div class="st">$x_3=1+t$, $x_1=2-2s+x_3-x_4=3-2s$. <b>Řešení:</b> $[x_1,x_2,x_3,x_4]=[3,0,1,0]+s[-2,1,0,0]+t[0,0,1,1]$, $s,t\in\mathbb R$.</div>
+      <div class="st">Zkouška pro $s=t=0$: $3-1=2$ ✓, $6+1=7$ ✓, $3+2=5$ ✓.</div>
+    </div>
+    <ul class="rub"><li data-p="4">Gaussova eliminace</li><li data-p="2">hodnosti a závěr (Frobeniova věta)</li><li data-p="3">parametrický zápis řešení</li><li data-p="1">zkouška</li></ul></div>
+
+  <div class="pq" data-kap="3" data-topic="Inverze a determinant"><span class="n">2.</span>Najděte inverzní matici k $A=\begin{pmatrix}1&0&2\\2&1&3\\1&1&2\end{pmatrix}$, pokud existuje. Vypočítejte $|A|$, $|A^{-1}|$, $|2A^T|$.
+    <div class="sol">
+      <div class="st">$(A|I)\sim\dots\sim(I|A^{-1})$ (Gauss-Jordan): $A^{-1}=\begin{pmatrix}-1&2&-2\\-1&0&1\\1&-1&1\end{pmatrix}$. Zkouška $AA^{-1}=I$ ✓.</div>
+      <div class="st">$|A|=1\cdot(2-3)-0+2\cdot(2-1)=1$.</div>
+      <div class="st">$|A^{-1}|=\frac1{|A|}=1$, $\ |2A^T|=2^3|A|=8$.</div>
+    </div>
+    <ul class="rub"><li data-p="6">inverze (postup + výsledek)</li><li data-p="2">$|A|$</li><li data-p="1">$|A^{-1}|$</li><li data-p="1">$|2A^T|$</li></ul></div>
+
+  <div class="pq" data-kap="8" data-topic="Lineární zobrazení"><span class="n">3.</span>Lineární zobrazení $f:\mathbb R^2\to\mathbb R^3$ splňuje $f[1,2]^T=[3,1,-1]^T$, $f[1,1]^T=[2,0,1]^T$. Najděte matici a předpis $f$, $f[3,-1]^T$ a jádro $f$.
+    <div class="sol">
+      <div class="st">Odečtením: $f[0,1]^T=f[1,2]^T-f[1,1]^T=[1,1,-2]^T$, $f[1,0]^T=f[1,1]^T-f[0,1]^T=[1,-1,3]^T$.</div>
+      <div class="st">Obrazy standardní báze do <b>sloupců</b>: $F=\begin{pmatrix}1&1\\-1&1\\3&-2\end{pmatrix}$, $f[x,y]^T=[x+y,\ -x+y,\ 3x-2y]^T$.</div>
+      <div class="st">$f[3,-1]^T=[2,-4,11]^T$.</div>
+      <div class="st">Jádro: $Fv=o$, $h(F)=2$ = počet neznámých → jen triviální řešení, $\ker f=\{o\}$ (zobrazení je prosté).</div>
+    </div>
+    <ul class="rub"><li data-p="5">matice $F$</li><li data-p="1">předpis</li><li data-p="2">$f[3,-1]^T$</li><li data-p="2">jádro se zdůvodněním</li></ul></div>
+
+  <div class="pq" data-kap="5" data-topic="Podprostory"><span class="n">4.</span>a) Určete všechna $a\in\mathbb R$, pro která má $\langle[1,a,1],[a,1,1],[1,1,a]\rangle$ dimenzi 3, 2, 1. b) Je $M=\{[x,y,z]\in\mathbb R^3;\ x=2y-z\}$ podprostor $V_3(\mathbb R)$? c) Je $N=\{[x,y,z]\in\mathbb R^3;\ xy=0\}$ podprostor? Zdůvodněte.
+    <div class="sol">
+      <div class="st">a) $\begin{vmatrix}1&a&1\\a&1&1\\1&1&a\end{vmatrix}=-(a-1)^2(a+2)$. Pro $a\ne1,-2$ dimenze <b>3</b>. $a=-2$: hodnost 2 → dimenze <b>2</b>. $a=1$: tři stejné vektory → dimenze <b>1</b>.</div>
+      <div class="st">b) <b>Ano.</b> $o\in M$; pro $u,v\in M$ platí $u_1+v_1=2(u_2+v_2)-(u_3+v_3)$ a $ku_1=2ku_2-ku_3$. Je to množina řešení homogenní rovnice.</div>
+      <div class="st">c) <b>Ne.</b> $[1,0,0]\in N$, $[0,1,0]\in N$, ale součet $[1,1,0]\notin N$ ($1\cdot1\ne0$).</div>
+    </div>
+    <ul class="rub"><li data-p="2">determinant s parametrem</li><li data-p="3">tři případy dimenze</li><li data-p="3">b) ano s ověřením uzavřenosti</li><li data-p="2">c) ne s protipříkladem</li></ul></div>
+
+  <div class="pq" data-kap="7" data-topic="Ortogonální průmět"><span class="n">5.</span>Najděte ortogonální průmět vektoru $v=[2,6,4]$ do prostoru $W=\langle a,b\rangle$, $a=[1,0,2]$, $b=[3,1,1]$. Určete i vzdálenost $v$ od $W$.
+    <div class="sol">
+      <div class="st">$p=c_1a+c_2b$, $v-p\perp a,b$ → Gramova soustava $\begin{pmatrix}a\cdot a&a\cdot b\\b\cdot a&b\cdot b\end{pmatrix}\begin{pmatrix}c_1\\c_2\end{pmatrix}=\begin{pmatrix}v\cdot a\\v\cdot b\end{pmatrix}$: $\begin{pmatrix}5&5\\5&11\end{pmatrix}\begin{pmatrix}c_1\\c_2\end{pmatrix}=\begin{pmatrix}10\\16\end{pmatrix}$.</div>
+      <div class="st">$c_2=1$, $c_1=1$ → $p=[1,0,2]+[3,1,1]=[4,1,3]$.</div>
+      <div class="st"><b>Kontrola:</b> $v-p=[-2,5,1]$; $(v-p)\cdot a=-2+0+2=0$ ✓, $(v-p)\cdot b=-6+5+1=0$ ✓. Vzdálenost $\|v-p\|=\sqrt{30}$.</div>
+    </div>
+    <ul class="rub"><li data-p="4">Gramova soustava</li><li data-p="2">$c_1,c_2$</li><li data-p="2">průmět $p$</li><li data-p="2">kontrola kolmosti / vzdálenost</li></ul></div>
+
+  <div class="pq" data-kap="9" data-topic="Vlastní vektor s parametry"><span class="n">6.</span>Pro které $a,b$ je $v=[1,2,1]^T$ vlastním vektorem matice $A=\begin{pmatrix}1&a&2\\2&1&b\\0&1&1\end{pmatrix}$ a ke kterému vlastnímu číslu? Pro nalezené $a,b$ určete všechny vlastní vektory k tomuto číslu.
+    <div class="sol">
+      <div class="st">$Av=[1+2a+2,\ 2+2+b,\ 0+2+1]^T=[3+2a,\ 4+b,\ 3]^T$.</div>
+      <div class="st">3. řádek je bez parametru: $3=\lambda\cdot1\Rightarrow\lambda=3$. 1. řádek: $3+2a=3\Rightarrow a=0$. 2. řádek: $4+b=6\Rightarrow b=2$.</div>
+      <div class="st">$A-3I=\begin{pmatrix}-2&0&2\\2&-2&2\\0&1&-2\end{pmatrix}$, hodnost 2 → jediný směr: vlastní vektory $t[1,2,1]^T$, $t\ne0$.</div>
+    </div>
+    <ul class="rub"><li data-p="3">$Av$ s parametry</li><li data-p="2">$\lambda=3$ z řádku bez parametru</li><li data-p="3">$a=0$, $b=2$</li><li data-p="2">všechny vlastní vektory k $\lambda=3$</li></ul></div>
+
+  <div class="pq" data-kap="10" data-topic="LU rozklad"><span class="n">7.</span>Najděte LU rozklad matice $\begin{pmatrix}2&1&-1\\4&1&0\\-2&2&1\end{pmatrix}$ a pomocí něj vyřešte $2x+y-z=1$, $4x+y=5$, $-2x+2y+z=2$. <span class="muted">Pomůcka: $A=\begin{pmatrix}1&0&0\\a&1&0\\b&c&1\end{pmatrix}\begin{pmatrix}x&y&z\\0&t&u\\0&0&v\end{pmatrix}$.</span>
+    <div class="sol">
+      <div class="st">$\text{II}-2\cdot\text{I}$, $\text{III}+\text{I}$: $\ell_{21}=2$, $\ell_{31}=-1$ → $\begin{pmatrix}2&1&-1\\0&-1&2\\0&3&0\end{pmatrix}$. $\text{III}+3\cdot\text{II}$: $\ell_{32}=-3$ → $U=\begin{pmatrix}2&1&-1\\0&-1&2\\0&0&6\end{pmatrix}$.</div>
+      <div class="st">$L=\begin{pmatrix}1&0&0\\2&1&0\\-1&-3&1\end{pmatrix}$. Kontrola 3. řádku $LU$: $-[2,1,-1]-3[0,-1,2]+[0,0,6]=[-2,2,1]$ ✓.</div>
+      <div class="st">$Ly=b$: $y_1=1$, $y_2=5-2=3$, $y_3=2+1+9=12$.</div>
+      <div class="st">$Ux=y$: $6z=12\Rightarrow z=2$; $-y+4=3\Rightarrow y=1$; $2x+1-2=1\Rightarrow x=1$. <b>Řešení $[1,1,2]^T$.</b></div>
+    </div>
+    <ul class="rub"><li data-p="3">$L$</li><li data-p="3">$U$</li><li data-p="2">$Ly=b$</li><li data-p="2">$Ux=y$, výsledek</li></ul></div>
+</div>
+
+<!-- ===================== DATA: BANKA ===================== -->
+<div class="examdata" id="bankData">
+  <div class="item" data-type="Matice a determinanty" data-kap="3"><span class="badge src">2025/26 předt. #2</span> Jsou dány $A=\begin{pmatrix}1&2\\0&2\end{pmatrix}$, $B=\begin{pmatrix}1&1\\3&1\end{pmatrix}$, $C=\begin{pmatrix}1&3\\0&2\end{pmatrix}$. Určete $X$ tak, aby $AXB^{-1}=C$.
+    <div class="res">$X=A^{-1}CB=\begin{pmatrix}4&2\\3&1\end{pmatrix}$.</div></div>
+  <div class="item" data-type="Matice a determinanty" data-kap="3"><span class="badge src">2025/26 2. t. #1</span> $A=\begin{pmatrix}1&0&0\\0&-1&0\end{pmatrix}$, $B=\begin{pmatrix}1&-2\\-1&5\end{pmatrix}$. Určete $|A|$ a najděte všechny $X$, pro které $AX=B^T$.
+    <div class="res">$|A|$ <b>neexistuje</b> ($A$ není čtvercová). $X$ je 3×2: $X=\begin{pmatrix}1&-1\\2&-5\\p&q\end{pmatrix}$, $p,q\in\mathbb R$.</div></div>
+  <div class="item" data-type="Matice a determinanty" data-kap="3"><span class="badge src">2025/26 2. t. #2</span> Najděte inverzi k $A=\begin{pmatrix}0&-1&1\\1&0&3\\1&0&2\end{pmatrix}$; vypočítejte $|A|$, $|A^{-1}|$, $|A^T|$.
+    <div class="res">$A^{-1}=\begin{pmatrix}0&-2&3\\-1&1&-1\\0&1&-1\end{pmatrix}$, $|A|=-1$, $|A^{-1}|=-1$, $|A^T|=-1$.</div></div>
+  <div class="item" data-type="Matice a determinanty" data-kap="4"><span class="badge src">2025/26 1. t. #2</span> $A=\begin{pmatrix}1&-1\\3&2\\-2&0\\-1&3\end{pmatrix}$, $B=\begin{pmatrix}1&0\\-1&2\\0&2\\-1&1\end{pmatrix}$. Určete $|A\cdot B^T|$.
+    <div class="res">$AB^T$ je 4×4 s hodností nejvýš 2 → $|AB^T|=0$ (bez počítání součinu).</div></div>
+  <div class="item" data-type="Soustavy" data-kap="2"><span class="badge src">2025/26 předt. #1</span> Pro která $a$ má soustava $ax+y-z=0$, $-x+ay+3z=0$, $x+2y+z=0$ (a) právě jedno řešení, (b) alespoň dvě řešení, (c) nanejvýš dvě řešení?
+    <div class="res">$|A|=(a-2)(a-3)$. Homogenní soustava má vždy aspoň $o$. (a) $a\ne2,3$; (b) $a\in\{2,3\}$ (pak nekonečně mnoho); (c) $a\ne2,3$.</div></div>
+  <div class="item" data-type="Soustavy" data-kap="2"><span class="badge src">2025/26 1. t. #1</span> Řešte $2x_1-2x_2+6x_3+2x_4=2$, $x_1-x_2+2x_3-x_4=0$, $4x_1-4x_2+10x_3-6x_4=0$.
+    <div class="res">$[x_1,x_2,x_3,x_4]=[-\frac13+t,\ t,\ \frac13,\ \frac13]$, $t\in\mathbb R$.</div></div>
+  <div class="item" data-type="Podprostory" data-kap="5"><span class="badge src">2025/26 předt. #3</span> $L_1=\langle[1,2,3],[2,3,1],[1,1,-2]\rangle$, $L_2=\langle[1,4,7],[1,3,5],[1,1,2]\rangle$. Rozhodněte: a) $L_1=L_2$, b) $L_1\subseteq L_2$, c) $L_2\subseteq L_1$, d) $\{o\}\subseteq L_1\cap L_2$, e) $L_1+L_2=V_3$.
+    <div class="res">$\dim L_1=2$, $\dim L_2=3$ ($L_2=V_3$). a) ne, b) ano, c) ne, d) ano, e) ano.</div></div>
+  <div class="item" data-type="Podprostory" data-kap="5"><span class="badge src">2025/26 1. t. #4</span> Pro která $a$ má $\langle[a,-1,2],[-1,a,-2],[a+1,-2,4]\rangle$ dimenzi a) 3, b) 2?
+    <div class="res">$\det=2(a-1)^2$. a) $a\ne1$; b) <b>pro žádné</b> $a$ (pro $a=1$ je dimenze 1).</div></div>
+  <div class="item" data-type="Podprostory" data-kap="5"><span class="badge src">2025/26 2. t. #3</span> $L_1=\langle[1,2,3],[2,3,1],[-1,-1,2]\rangle$, $L_2=\langle[1,2,3],[3,5,5],[2,3,2]\rangle$. Dimenze a báze $L_1$, $L_2$, $L_1+L_2$, $L_1\cap L_2$; dva vektory z $L_1+L_2$, které neleží v $L_1$ ani $L_2$.
+    <div class="res">$\dim L_1=\dim L_2=2$, $L_1+L_2=V_3$, $L_1\cap L_2=\langle[1,2,3]\rangle$. Např. $[1,0,0]$, $[0,0,1]$.</div></div>
+  <div class="item" data-type="Podprostory" data-kap="5"><span class="badge src">2025/26 2. t. #5</span> Je $M=\{[a,b,c]\in\mathbb R^3;\ a+b\le100\}$ podprostor $V_3(\mathbb R)$?
+    <div class="res"><b>Ne:</b> $[100,0,0]\in M$, ale $2\cdot[100,0,0]=[200,0,0]\notin M$.</div></div>
+  <div class="item" data-type="Souřadnice" data-kap="6"><span class="badge src">2025/26 předt. #4</span> $A=([2,1]^T,[-1,2]^T)$, $B=([2,3]^T,[1,-1]^T)$, $[v]_B=[0,5]^T$. Určete $v$ a $[v]_A$, načrtněte.
+    <div class="res">$v=[5,-5]^T$, $[v]_A=[1,-3]^T$.</div></div>
+  <div class="item" data-type="Geometrie" data-kap="1"><span class="badge src">2025/26 předt. #5</span> Na přímce $p:x=3-t,\ y=1+2t,\ z=-1+t$ najděte bod nejblíže k $A=[-2,2,4]$ a vzdálenost.
+    <div class="res">$t=2$, bod $[1,5,1]$, vzdálenost $3\sqrt3$.</div></div>
+  <div class="item" data-type="Gram-Schmidt, průmět" data-kap="7"><span class="badge src">2025/26 1. t. #6</span> G-S ortogonální báze $V=\langle[1,-1,2,0],[0,4,-7,1],[0,0,6,-6]\rangle$, s kontrolou.
+    <div class="res">$[1,-1,2,0]$, $[3,1,-1,1]$, $[1,3,1,-5]$ (v celočíselném škálování).</div></div>
+  <div class="item" data-type="Gram-Schmidt, průmět" data-kap="7"><span class="badge src">2025/26 2. t. #6</span> Ortogonální průmět $v=[-4,7,9]$ do $W=\langle[2,-1,1],[3,-4,2]\rangle$.
+    <div class="res">$p=[0,5,-1]$.</div></div>
+  <div class="item" data-type="Lineární zobrazení" data-kap="8"><span class="badge src">2025/26 2. t. #4</span> $f[1,2,1]^T=[1,3]^T$, $f[1,1,1]^T=[2,5]^T$, $f[2,3,3]^T=[2,a]^T$. Určete $a$, aby $f[0,0,-1]^T=[1,7]^T$.
+    <div class="res">$a=1$.</div></div>
+  <div class="item" data-type="Lineární zobrazení" data-kap="8"><span class="badge src">2025/26 1. t. #5</span> $f_1[x,y]^T=[x-y,2x,-2y]^T$, $f_2[x,y,z]^T=[z,x,-y]^T$. Matice, $b=f_1(a)$, $c=f_2(b)$ pro $a=[1,-1]^T$, $f_2\circ f_1$, $f_1\circ f_2$.
+    <div class="res">$b=[2,2,2]^T$, $c=[2,2,-2]^T$; $f_2\circ f_1[x,y]^T=[-2y,\ x-y,\ -2x]^T$; $f_1\circ f_2$ <b>nelze</b> složit ($f_2$ jde do $\mathbb R^3$, $f_1$ bere $\mathbb R^2$).</div></div>
+  <div class="item" data-type="Vlastní čísla" data-kap="9"><span class="badge src">2025/26 2. t. #7</span> Vlastní čísla a vektory $\begin{pmatrix}1&1&-2\\1&1&-2\\0&0&-2\end{pmatrix}$.
+    <div class="res">$0:[-1,1,0]^T$, $2:[1,1,0]^T$, $-2:[1,1,2]^T$.</div></div>
+  <div class="item" data-type="Vlastní čísla" data-kap="9"><span class="badge src">2025/26 předt. #6</span> Vlastní čísla a vektory $\begin{pmatrix}2&1&0\\0&1&0\\1&1&1\end{pmatrix}$.
+    <div class="res">$\lambda=1$ (dvojnásobné): $[-1,1,0]^T$, $[0,0,1]^T$; $\lambda=2$: $[1,0,1]^T$.</div></div>
+  <div class="item" data-type="Vlastní čísla" data-kap="9"><span class="badge src">2024 1. t. #7</span> Pro která $a,b$ je $v=[1,2,3,0]^T$ vlastním vektorem $\begin{pmatrix}a&-1&2&3\\1&2&1&3\\1&-2&b&1\\2&2&-2&3\end{pmatrix}$?
+    <div class="res">$a=0$, $b=5$, $\lambda=4$.</div></div>
+  <div class="item" data-type="Numerické metody" data-kap="10"><span class="badge src">2024 1. t. #5</span> LU rozklad $\begin{pmatrix}2&-1&0\\-4&3&-3\\6&-1&-3\end{pmatrix}$ a řešení pro $b=[-1,2,0]^T$.
+    <div class="res">$L=\begin{pmatrix}1&0&0\\-2&1&0\\3&2&1\end{pmatrix}$, $U=\begin{pmatrix}2&-1&0\\0&1&-3\\0&0&3\end{pmatrix}$, $x=[1,3,1]^T$.</div></div>
+  <div class="item" data-type="Numerické metody" data-kap="10"><span class="badge src">2025/26 1. t. #7</span> Gauss-Seidel: $x-y+5z=3$, $4x-y+z=5$, $2x+10y-z=-5$, dva kroky z $(1,2,-1)$.
+    <div class="res">Pořadí rovnic 2, 3, 1. Kroky $(2,-1,0)$, $(1;\,-0{,}7;\,0{,}26)$.</div></div>
+</div>
+</main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0), norm=a=>Math.sqrt(dot(a,a));
+const fmt=x=>{const r=Math.round(x*100)/100;return (Object.is(r,-0)?0:r).toString().replace('.',',');};
+function renderMath(node){ if(window.renderMathInElement) renderMathInElement(node||document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false}); }
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function rndNZ(a,b){let x;do{x=rnd(a,b)}while(x===0);return x;}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;}
+/* scrollspy + progress (sections = nav links) */
+const secIds=$$('nav.side a[href^="#"]').map(a=>a.getAttribute('href').slice(1));
+function onScroll(){
+  let cur=secIds[0];
+  for(const id of secIds){const s=document.getElementById(id);if(s&&s.getBoundingClientRect().top<140)cur=id;}
+  $$('nav.side a, #mbar a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+  const h=document.documentElement;$('#prog').style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight||1))+'%';
+}
+document.addEventListener('scroll',onScroll,{passive:true});
+/* steps */
+function initSteps(root){(root||document).querySelectorAll('.steps').forEach(box=>{
+  if(box.dataset.init)return;box.dataset.init=1;
+  const steps=[...box.querySelectorAll('.step')];let i=0;
+  const ctrl=document.createElement('div');ctrl.className='ctrl';
+  const next=document.createElement('button');next.className='primary';next.textContent='Další krok';
+  const all=document.createElement('button');all.textContent='Ukázat vše';
+  const reset=document.createElement('button');reset.className='ghost';reset.textContent='Od začátku';
+  const cnt=document.createElement('span');cnt.className='muted';cnt.style.cssText='font-size:14px;align-self:center;margin-left:auto';
+  ctrl.append(next,all,reset,cnt);box.appendChild(ctrl);
+  const upd=()=>{steps.forEach((s,k)=>s.classList.toggle('on',k<i));next.disabled=i>=steps.length;cnt.textContent=i+' / '+steps.length;};
+  next.onclick=()=>{i=Math.min(i+1,steps.length);upd();};
+  all.onclick=()=>{i=steps.length;upd();};
+  reset.onclick=()=>{i=0;upd();};
+  upd();
+});}
+initSteps();
+window.addEventListener('beforeprint',()=>$$('details').forEach(d=>d.open=true));
+/* quiz */
+function initQuiz(Q){
+  const box=$('#quiz');let score=0,done=0;
+  Q.forEach((it,qi)=>{const d=document.createElement('div');d.className='qitem';
+    d.innerHTML=`<div><b>${qi+1}.</b> ${it.q}</div><div class="opts">${it.o.map((o,k)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+k)}) ${o}</button>`).join('')}</div><div class="expl">${it.e}</div>`;
+    box.appendChild(d);
+    d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;done++;
+      const k=+b.dataset.k;if(k===it.a){b.classList.add('right');score++;}else{b.classList.add('wrong');d.querySelector(`.opt[data-k="${it.a}"]`).classList.add('right');}
+      d.querySelector('.expl').classList.add('on');$('#qscore').textContent=`Skóre: ${score} / ${done}`+(done===Q.length?(score>=Q.length-2?'  · výborně 🎉':'  · zopakuj si pasti'):'');});
+  });
+}
+/* fractions */
+function F(n,d=1){if(d<0){n=-n;d=-d;}const g=gcd(n,d)||1;return {n:n/g+0,d:d/g};}
+const Fz=a=>a.n===0, Fadd=(a,b)=>F(a.n*b.d+b.n*a.d,a.d*b.d), Fsub=(a,b)=>F(a.n*b.d-b.n*a.d,a.d*b.d), Fmul=(a,b)=>F(a.n*b.n,a.d*b.d), Fdiv=(a,b)=>F(a.n*b.d,a.d*b.n), Fneg=a=>F(-a.n,a.d), Feq=(a,b)=>a.n===b.n&&a.d===b.d;
+const Fstr=a=>a.d===1?String(a.n):a.n+'/'+a.d;
+const Ftex=a=>a.d===1?String(a.n):(a.n<0?'-':'')+'\\tfrac{'+Math.abs(a.n)+'}{'+a.d+'}';
+function parseF(s){s=String(s).trim().replace(',','.').replace(/\s/g,'').replace('−','-');if(!s)return null;
+  let m=s.match(/^(-?\d+)\/(-?\d+)$/);if(m){if(+m[2]===0)return null;return F(+m[1],+m[2]);}
+  m=s.match(/^-?\d+(\.\d+)?$/);if(m){const p=(s.split('.')[1]||'').length;return F(Math.round(parseFloat(s)*10**p),10**p);}return null;}
+const ROM=['I','II','III','IV','V','VI'];
+
+/* ---- linalg helpers (fractions) ---- */
+const toF=M=>M.map(r=>r.map(x=>typeof x==='object'?x:F(x)));
+const cloneM=M=>M.map(r=>r.map(x=>({n:x.n,d:x.d})));
+const isIntRow=r=>r.every(x=>x.d===1);
+const rowZero=(r,upTo)=>r.slice(0,upTo??r.length).every(Fz);
+function pivotCols(M){return M.map(r=>{const k=r.findIndex(x=>!Fz(x));return k;});}
+function isEchelon(M){let last=-1,seenZero=false;for(const r of M){const k=r.findIndex(x=>!Fz(x));if(k<0){seenZero=true;continue;}if(seenZero||k<=last)return false;last=k;}return true;}
+function rankOf(M,cols){return M.filter(r=>!rowZero(r,cols)).length;}
+/* label "R − k·P" with tidy signs */
+function combLbl(r,k,p){const neg=k.n<0,a=F(Math.abs(k.n),k.d);const co=(a.n===1&&a.d===1)?'':Fstr(a)+'·';return ROM[r]+(neg?' + ':' − ')+co+ROM[p];}
+const divLbl=(r,pv)=>ROM[r]+' : '+(pv.d===1&&pv.n>0?Fstr(pv):'('+Fstr(pv)+')');
+/* one Gauss step, integer friendly. returns {M,label,note} or null when echelon */
+function gaussStep(M){
+  const m=M.length,N=M[0].length;let pr=0;
+  for(let col=0;col<N&&pr<m;col++){
+    // rows from pr with nonzero in col
+    let nz=[];for(let r=pr;r<m;r++)if(!Fz(M[r][col]))nz.push(r);
+    if(!nz.length)continue;
+    // scale rows with common factor (integer rows)
+    for(const r of nz){const row=M[r];if(isIntRow(row)){const g=row.reduce((g,x)=>gcd(g,x.n),0);if(g>1){const M2=cloneM(M);M2[r]=row.map(x=>F(x.n/g));return {M:M2,label:ROM[r]+' : '+g,note:`Řádek ${ROM[r]} vydělíme ${g}, ať se počítá s menšími čísly.`,row:r,kind:'scale',k:g};}}}
+    // choose pivot row
+    let best=nz[0];
+    if(!Fz(M[pr][col]))best=pr;
+    if(Math.abs(M[best][col].n)!==1||M[best][col].d!==1){const one=nz.find(r=>M[r][col].d===1&&Math.abs(M[r][col].n)===1);if(one!==undefined)best=one;}
+    if(best!==pr){const M2=cloneM(M);[M2[pr],M2[best]]=[M2[best],M2[pr]];return {M:M2,label:ROM[pr]+' ↔ '+ROM[best],note:Fz(M[pr][col])?`V řádku ${ROM[pr]} chybí pivot ve sloupci ${col+1}, prohodíme s řádkem ${ROM[best]}.`:`Prohodíme řádky, aby byl pivot $\\pm1$ (pohodlnější počítání).`,row:pr,row2:best,kind:'swap'};}
+    const p=M[pr][col];
+    const below=nz.filter(r=>r>pr);
+    if(below.length){
+      const r=below[0],a=M[r][col];const M2=cloneM(M);
+      if(isIntRow(M[pr])&&isIntRow(M[r])){
+        const g=gcd(p.n,a.n),kp=p.n/g,ka=a.n/g;let s=kp<0?-1:1;const cr=kp*s,cp=ka*s; // new = cr*R_r - cp*R_pr
+        M2[r]=M[r].map((x,j)=>F(cr*x.n-cp*M[pr][j].n));
+        const lbl=(cr===1?'':cr+'·')+ROM[r]+(cp>0?' − ':' + ')+(Math.abs(cp)===1?'':Math.abs(cp)+'·')+ROM[pr];
+        return {M:M2,label:lbl,note:`Vynulujeme prvek pod pivotem $${p.n}$ ve sloupci ${col+1}.`,row:r,kind:'comb',k:cr};
+      }else{
+        const k=Fdiv(a,p);M2[r]=M[r].map((x,j)=>Fsub(x,Fmul(k,M[pr][j])));
+        return {M:M2,label:combLbl(r,k,pr),note:`Vynulujeme prvek pod pivotem ve sloupci ${col+1}.`,row:r,kind:'comb',k:1};
+      }
+    }
+    pr++;
+  }
+  return null;
+}
+function gaussAll(M){const out=[];let cur=toF(M),s,guard=0;while((s=gaussStep(cur))&&guard++<40){out.push(s);cur=s.M;}return {steps:out,M:cur};}
+/* solution set from echelon (augmented) */
+const VARN=n=>n<=3?['x','y','z'].slice(0,n):Array.from({length:n},(_,i)=>'x_'+(i+1));
+const PAR=['t','s','r','u','v'];
+function linTex(c0,terms){let s='';const z=!Fz(c0);if(z)s=Ftex(c0);
+  for(const [c,p] of terms){if(Fz(c))continue;const neg=c.n<0,ab=F(Math.abs(c.n),c.d);const co=(ab.n===1&&ab.d===1)?'':Ftex(ab);
+    s+=(s?(neg?' - ':' + '):(neg?'-':''))+co+p;}
+  return s||'0';}
+function solveAug(M){ // M echelon or not; returns {type:'none'|'one'|'inf', tex, hA, hAb, free}
+  const m=M.length,N=M[0].length,n=N-1;let R=cloneM(toF(M));
+  // RREF
+  let pr=0;const piv=[];
+  for(let col=0;col<n&&pr<m;col++){let r=pr;while(r<m&&Fz(R[r][col]))r++;if(r===m)continue;[R[pr],R[r]]=[R[r],R[pr]];
+    const p=R[pr][col];R[pr]=R[pr].map(x=>Fdiv(x,p));
+    for(let i=0;i<m;i++)if(i!==pr&&!Fz(R[i][col])){const k=R[i][col];R[i]=R[i].map((x,j)=>Fsub(x,Fmul(k,R[pr][j])));}
+    piv.push(col);pr++;}
+  const hA=pr;const hAb=hA+(R.slice(pr).some(r=>!Fz(r[n]))?1:0);
+  if(hAb>hA)return {type:'none',tex:'\\emptyset',hA,hAb,n};
+  const free=[];for(let j=0;j<n;j++)if(!piv.includes(j))free.push(j);
+  const pname={};free.forEach((j,k)=>pname[j]=PAR[k]);
+  const vals=[];
+  for(let j=0;j<n;j++){if(free.includes(j)){vals.push(pname[j]);continue;}
+    const row=R[piv.indexOf(j)];vals.push(linTex(row[n],free.map(f=>[Fneg(row[f]),pname[f]])));}
+  const vec='\\left['+vals.join(',\\ ')+'\\right]';
+  if(!free.length)return {type:'one',tex:vec,hA,hAb,n,vals};
+  return {type:'inf',tex:'\\left\\{'+vec+';\\ '+free.map(f=>pname[f]).join(',')+'\\in\\mathbb R\\right\\}',hA,hAb,n,free:free.length};
+}
+function augTex(M,aug=true){const N=M[0].length;const spec=aug?'c'.repeat(N-1)+'|c':'c'.repeat(N);
+  return '\\left(\\begin{array}{'+spec+'}'+M.map(r=>r.map(Ftex).join('&')).join('\\\\')+'\\end{array}\\right)';}
+function sysTex(M){const n=M[0].length-1,v=VARN(n);
+  return '\\begin{aligned}'+M.map(r=>{let s='';r.slice(0,n).forEach((c,j)=>{if(Fz(c))return;const neg=c.n<0,ab=F(Math.abs(c.n),c.d);const co=(ab.n===1&&ab.d===1)?'':Ftex(ab);s+=(s?(neg?' - ':' + '):(neg?'-':''))+co+v[j];});return (s||'0')+'&='+Ftex(r[n]);}).join('\\\\')+'\\end{aligned}';}
+function matHTML(M,{aug=true,changed=-1,changed2=-1}={}){
+  const N=M[0].length;const pc=pivotCols(M);
+  return '<table class="mat">'+M.map((r,i)=>'<tr class="'+(i===changed||i===changed2?'chg':'')+'"><th>'+ROM[i]+'</th>'+r.map((x,j)=>`<td class="${pc[i]===j?'piv':''}${aug&&j===N-1?' rhs':''}">${Fstr(x)}</td>`).join('')+'</tr>').join('')+'</table>';
+}
+/* ---- matrix ops ---- */
+const ident=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>F(i===j?1:0)));
+function mmul(A,B){A=toF(A);B=toF(B);return A.map(r=>B[0].map((_,j)=>r.reduce((s,x,k)=>Fadd(s,Fmul(x,B[k][j])),F(0))));}
+const transpose=A=>A[0].map((_,j)=>A.map(r=>r[j]));
+function matTex(M){return '\\begin{pmatrix}'+toF(M).map(r=>r.map(Ftex).join('&')).join('\\\\')+'\\end{pmatrix}';}
+/* Gauss-Jordan step on (A|I); n = size of A */
+function gjStep(M,n){
+  const s=gaussStep(M);if(s)return s;
+  const m=M.length;
+  // singular?
+  for(let r=0;r<m;r++){if(rowZero(M[r],n))return {singular:true};}
+  // eliminate above pivots, from bottom row up
+  for(let p=m-1;p>=0;p--){const col=M[p].findIndex(x=>!Fz(x));
+    for(let r=p-1;r>=0;r--){if(Fz(M[r][col]))continue;const a=M[r][col],pv=M[p][col];const M2=cloneM(M);
+      if(isIntRow(M[r])&&isIntRow(M[p])){const g=gcd(pv.n,a.n);let cr=pv.n/g,cp=a.n/g;if(cr<0){cr=-cr;cp=-cp;}
+        M2[r]=M[r].map((x,j)=>F(cr*x.n-cp*M[p][j].n));
+        return {M:M2,label:(cr===1?'':cr+'·')+ROM[r]+(cp>0?' − ':' + ')+(Math.abs(cp)===1?'':Math.abs(cp)+'·')+ROM[p],note:`Zpětná fáze: nulujeme prvek <b>nad</b> pivotem v řádku ${ROM[p]}.`,row:r};}
+      const k=Fdiv(a,pv);M2[r]=M[r].map((x,j)=>Fsub(x,Fmul(k,M[p][j])));return {M:M2,label:combLbl(r,k,p),note:'Zpětná fáze: nulujeme nad pivotem.',row:r};}}
+  // normalize pivots to 1
+  for(let r=0;r<m;r++){const col=M[r].findIndex(x=>!Fz(x));const pv=M[r][col];if(!(pv.n===1&&pv.d===1)){const M2=cloneM(M);M2[r]=M[r].map(x=>Fdiv(x,pv));
+    return {M:M2,label:divLbl(r,pv),note:`Vydělíme řádek ${ROM[r]} pivotem ${Fstr(pv)}, aby vlevo vznikla jednotková matice.`,row:r};}}
+  return null;
+}
+function gjAll(A){const n=A.length;let M=toF(A).map((r,i)=>[...r,...ident(n)[i]]);const steps=[];let s,g=0;while((s=gjStep(M,n))&&!s.singular&&g++<60){steps.push(s);M=s.M;}
+  return {steps,M,singular:!!(s&&s.singular),inv:(s&&s.singular)?null:M.map(r=>r.slice(n))};}
+function gjTex(M,n){const N=M[0].length;return '\\left(\\begin{array}{'+'c'.repeat(n)+'|'+'c'.repeat(N-n)+'}'+M.map(r=>r.map(Ftex).join('&')).join('\\\\')+'\\end{array}\\right)';}
+function matInputs(id,r,c){return `<div class="matwrap"><table class="mat in" id="${id}">`+Array.from({length:r},(_,i)=>'<tr>'+Array.from({length:c},(_,j)=>`<td><input type="text" data-i="${i}" data-j="${j}"></td>`).join('')+'</tr>').join('')+'</table></div>';}
+function readMat(id){const t=document.getElementById(id);const rows=[...t.querySelectorAll('tr')];return rows.map(tr=>[...tr.querySelectorAll('input')].map(i=>parseF(i.value)));}
+/* determinant via fraction elimination */
+function detF(M){let R=cloneM(toF(M));const n=R.length;let d=F(1);
+  for(let c=0;c<n;c++){let p=c;while(p<n&&Fz(R[p][c]))p++;if(p===n)return F(0);if(p!==c){[R[p],R[c]]=[R[c],R[p]];d=Fneg(d);}
+    d=Fmul(d,R[c][c]);for(let r=c+1;r<n;r++){const k=Fdiv(R[r][c],R[c][c]);R[r]=R[r].map((x,j)=>Fsub(x,Fmul(k,R[c][j])));}}return d;}
+/* RREF with fractions; returns {R,piv} */
+function rrefF(M){let R=cloneM(toF(M));const m=R.length,n=R[0].length;let pr=0;const piv=[];
+  for(let c=0;c<n&&pr<m;c++){let r=pr;while(r<m&&Fz(R[r][c]))r++;if(r===m)continue;[R[pr],R[r]]=[R[r],R[pr]];const p=R[pr][c];R[pr]=R[pr].map(x=>Fdiv(x,p));
+    for(let i=0;i<m;i++)if(i!==pr&&!Fz(R[i][c])){const k=R[i][c];R[i]=R[i].map((x,j)=>Fsub(x,Fmul(k,R[pr][j])));}piv.push(c);pr++;}
+  return {R,piv};}
+/* integer basis of the null space of M (homogeneous system Mx=o) */
+function nullBasis(M){const {R,piv}=rrefF(M);const n=R[0].length;const free=[...Array(n).keys()].filter(j=>!piv.includes(j));
+  return free.map(f=>{const v=Array(n).fill(null).map(()=>F(0));v[f]=F(1);piv.forEach((c,i)=>{v[c]=Fneg(R[i][f]);});
+    const L=v.reduce((l,x)=>l*x.d/gcd(l,x.d),1);let w=v.map(x=>x.n*L/x.d);const g=w.reduce((a,b)=>gcd(a,Math.abs(b)),0)||1;w=w.map(x=>x/g);return w;});}
+
+/* ===== Generátor modelových zkoušek ILG ===== */
+const EG=(function(){
+  const R=rnd,NZ=rndNZ;const pick=a=>a[R(0,a.length-1)];
+  const tx=x=>typeof x==='object'?Ftex(x):String(x);
+  const vT=v=>'['+v.map(tx).join(',')+']';
+  const mT=M=>matTex(M);
+  const fv=f=>typeof f==='object'?f.n/f.d:f;
+  const dec=f=>{const v=fv(f);return Number.isInteger(v)?String(v):(Math.round(v*1e4)/1e4).toString().replace('.','{,}');};
+  const fd=f=>typeof f==='object'&&f.d!==1?`${Ftex(f)}\\approx${dec(f)}`:tx(f);
+  const ints=M=>M.map(r=>r.map(fv));
+  const imul=(A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((s,x,k)=>s+x*B[k][j],0)));
+  const mv=(A,v)=>A.map(r=>r.reduce((s,x,k)=>s+x*v[k],0));
+  const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const gcdv=v=>v.reduce((g,x)=>gcd(g,x),0)||1;
+  const red=v=>{const g=gcdv(v);let w=v.map(x=>x/g);if(w.find(x=>x!==0)<0)w=w.map(x=>-x||0);return w;};
+  const detI=M=>fv(detF(M));
+  const rankI=M=>rrefF(M).piv.length;
+  const T=M=>M[0].map((_,j)=>M.map(r=>r[j]));
+  const inv=M=>ints(gjAll(M).inv);
+  const maxAbs=M=>Math.max(...M.flat().map(Math.abs));
+  function unimod(n,lim=2,maxE=9){for(let g=0;g<4000;g++){const M=Array.from({length:n},()=>Array.from({length:n},()=>R(-lim,lim)));if(Math.abs(detI(M))===1&&maxAbs(inv(M))<=maxE)return M;}return n===2?[[2,1],[1,1]]:[[1,1,0],[0,1,1],[1,1,1]];}
+  const chain=(M,aug=true)=>{const {steps}=gaussAll(M);return `<div class="chain"><span>$${augTex(toF(M),aug)}$</span>${steps.map(s=>`<span class="lab">∼<br>${s.label}</span><span>$${augTex(s.M,aug)}$</span>`).join('')}</div>`;};
+  const st=h=>`<div class="st">${h}</div>`;
+  const VN=['x','y','z','w'],XN=['x_1','x_2','x_3','x_4'];
+  const term=(c,v,first)=>{if(c===0)return '';const a=Math.abs(c);return (c<0?'-':(first?'':'+'))+(a===1?'':a)+v;};
+  const lin=(row,vars)=>{let s='';row.forEach((c,j)=>{s+=term(c,vars[j],!s);});return s||'0';};
+  const sysTex=(A,b,vars)=>'\\begin{aligned}'+A.map((r,i)=>lin(r,vars)+'&='+b[i]).join('\\\\')+'\\end{aligned}';
+  const polyTex=(cs,v)=>{let s='';for(let k=cs.length-1;k>=0;k--){const c=cs[k];if(!c)continue;const a=Math.abs(c);s+=(c<0?'-':(s?'+':''))+(k===0?a:(a===1?'':a)+v+(k>1?'^'+k:''));}return s||'0';};
+  const lf=(r)=>r===0?'\\lambda':`(\\lambda${r<0?'+':'-'}${Math.abs(r)})`;
+  const af=(r)=>r===0?'a':`(a${r<0?'+':'-'}${Math.abs(r)})`;
+
+  /* 1a soustava s parametrem (homogenní) */
+  function sysParam(){for(let g=0;g<3000;g++){
+    const B=Array.from({length:3},()=>Array.from({length:3},()=>R(-3,3)));const rs=shuffle([0,1,2]).slice(0,2),cs=shuffle([0,1,2]).slice(0,2);const off=[0,pick([0,1,-1,2])];
+    const At=a=>B.map((r,i)=>r.map((x,j)=>{const k=rs.findIndex((rr,t)=>rr===i&&cs[t]===j);return k>=0?a+off[k]:x;}));
+    const d0=detI(At(0)),d1=detI(At(1)),d2=detI(At(2));const c2=(d2-2*d1+d0)/2,c1=d1-d0-c2,c0=d0;if(c2===0)continue;
+    const D=c1*c1-4*c2*c0;if(D<=0)continue;const s=Math.round(Math.sqrt(D));if(s*s!==D)continue;const r1=(-c1+s)/(2*c2),r2=(-c1-s)/(2*c2);
+    if(!Number.isInteger(r1)||!Number.isInteger(r2)||Math.abs(r1)>5||Math.abs(r2)>5||Math.abs(c2)>3)continue;
+    const ra=pick([r1,r2]);const A0=At(ra);const NB=nullBasis(A0);if(NB.length!==1||NB[0].some(x=>Math.abs(x)>9))continue;
+    const cell=(i,j)=>{const k=rs.findIndex((rr,t)=>rr===i&&cs[t]===j);if(k<0)return null;return off[k]===0?'a':`(a${off[k]<0?'':'+'}${off[k]})`;};
+    const eq=i=>{let s='';for(let j=0;j<3;j++){const c=cell(i,j);if(c){s+=(s?'+':'')+c+VN[j];}else s+=term(B[i][j],VN[j],!s);}return (s||'0')+'&=0';};
+    const roots=[...new Set([r1,r2])].sort((x,y)=>x-y);
+    return {_d:{A0,NB:NB[0],roots,At:[At(-1),At(0),At(1),At(2),At(3)],c:[c0,c1,c2]},topic:'Soustava s parametrem',kap:2,
+      q:`Určete všechna $a\\in\\mathbb R$, pro která má soustava $$\\begin{aligned}${[0,1,2].map(eq).join('\\\\')}\\end{aligned}$$ (a) právě jedno řešení, (b) nekonečně mnoho řešení. Pro $a=${ra}$ najděte všechna řešení.`,
+      sol:st(`<b>Determinant matice soustavy</b> (rozvoj nebo Sarrus) jako polynom v $a$: $|A|=${polyTex([c0,c1,c2],'a')}=${c2===1?'':c2===-1?'-':c2}${roots.length===1?af(roots[0])+'^2':[r1,r2].sort((x,y)=>(x!==0)-(y!==0)).map(af).join("")}$.`)
+        +st(`Soustava je homogenní, takže má vždy aspoň řešení $o$. <b>(a)</b> $|A|\\ne0\\iff a\\notin\\{${roots.join(',')}\\}$: jen triviální řešení $[0,0,0]$.`)
+        +st(`<b>(b)</b> $a\\in\\{${roots.join(',')}\\}$: $|A|=0$, $h(A)<3$ → nekonečně mnoho řešení.`)
+        +st(`<b>$a=${ra}$:</b> ${chain(A0.map(r=>[...r,0]))} $h(A)=2$ → jeden parametr: $[x,y,z]=t\\,${vT(NB[0])}$, $t\\in\\mathbb R$. Kontrola dosazením.`),
+      rub:[[3,'determinant jako polynom v $a$'],[2,'kritické hodnoty'],[2,'(a) a (b) se zdůvodněním'],[3,`řešení pro $a=${ra}$`]]};}
+    return sysGauss();}
+
+  /* 1b Gauss, nekonečně mnoho řešení */
+  function sysGauss(){for(let g=0;g<3000;g++){
+    const p=pick([[0,1],[0,2],[0,3],[1,2]]);const fr=[0,1,2,3].filter(j=>!p.includes(j));
+    const r1=Array(4).fill(0),r2=Array(4).fill(0);r1[p[0]]=1;r2[p[1]]=1;fr.forEach(j=>{if(j>p[0])r1[j]=R(-3,3);if(j>p[1])r2[j]=R(-3,3);});if(p[1]>p[0])r1[p[1]]=0;
+    const x0=[0,0,0,0];x0[p[0]]=R(-3,3);x0[p[1]]=R(-3,3);const b1=x0[p[0]],b2=x0[p[1]];
+    const M=pick([[[1,0],[2,1]],[[1,1],[1,2]],[[2,1],[1,1]],[[1,-1],[0,1]],[[1,2],[1,3]]]);const k=[pick([1,-1,2]),pick([1,-1,1,2])];
+    const rows=[[...r1,b1],[...r2,b2]];const E=[0,1].map(i=>rows[0].map((x,j)=>M[i][0]*x+M[i][1]*rows[1][j]));E.push(E[0].map((x,j)=>k[0]*x+k[1]*E[1][j]));
+    const s0=pick([1,-1,2]);E[0]=E[0].map(x=>x*s0);
+    if(maxAbs(E)>12||E.some(r=>r.slice(0,4).every(x=>x===0)))continue;const S=shuffle(E.slice());if(S[0][0]===0&&S[1][0]===0&&S[2][0]===0)continue;
+    const A=S.map(r=>r.slice(0,4)),b=S.map(r=>r[4]);if(A.some(r=>r.filter(x=>x).length<2))continue;
+    const NB=nullBasis(A);if(NB.length!==2||NB.flat().some(x=>Math.abs(x)>6))continue;
+    const par=['s','t'];const gen=`${vT(x0)}+${par.map((q,i)=>q+vT(NB[i])).join('+')}`;
+    return {_d:{A,b,x0,NB},topic:'Soustava (Gauss)',kap:2,q:`Na množině reálných čísel najděte řešení soustavy $$${sysTex(A,b,XN)}$$`,
+      sol:st(`<b>Gaussova eliminace</b> rozšířené matice: ${chain(S)}`)+st(`$h(A)=h(A|b)=2<4$ → soustava má nekonečně mnoho řešení se $4-2=2$ parametry (volné neznámé $${fr.map(j=>XN[j]).join(', ')}$).`)
+        +st(`Zpětný chod: $[x_1,x_2,x_3,x_4]=${gen}$, $s,t\\in\\mathbb R$.`)+st(`Zkouška pro $s=t=0$: dosazení $${vT(x0)}$ splní všechny rovnice ✓.`),
+      rub:[[4,'Gaussova eliminace'],[2,'hodnosti a závěr (Frobeniova věta)'],[3,'parametrický zápis řešení'],[1,'zkouška']]};}
+    return sysParam();}
+
+  /* 2a maticová rovnice */
+  function matEq(){const f=R(0,3);const Bm=[[R(-3,3),R(-3,3)],[R(-3,3),R(-3,3)]];let C=null,A,X,q,s1,inner,innerTex,form;
+    const U=unimod(2,3,6);
+    if(f===0){A=U.map((r,i)=>r.map((x,j)=>x+(i===j?1:0)));const Ui=inv(U);X=imul(Ui,Bm);q=`$AX=B+X$`;s1=`$AX-X=B\\Rightarrow (A-I)X=B\\Rightarrow X=(A-I)^{-1}B$ (inverze násobí <b>zleva</b>).`;innerTex='A-I';inner=U;form=`X=${mT(Ui)}${mT(Bm)}`;}
+    else if(f===1){const At=U.map((r,i)=>r.map((x,j)=>x+(i===j?2:0)));A=T(At);const Ui=inv(U);X=imul(Bm,Ui);q=`$XA^T=B+2X$`;s1=`$XA^T-2X=B\\Rightarrow X(A^T-2I)=B\\Rightarrow X=B(A^T-2I)^{-1}$ (inverze násobí <b>zprava</b>).`;innerTex='A^T-2I';inner=U;form=`X=${mT(Bm)}${mT(Ui)}`;}
+    else if(f===2){A=U;const Bx=unimod(2,2,6);C=Bx;const Ai=inv(A);X=imul(imul(Ai,Bm),Bx);q=`$AXC^{-1}=B$, kde $C=${mT(Bx)}$`;s1=`Zleva $A^{-1}$, zprava $C$: $X=A^{-1}BC$.`;innerTex='A';inner=A;form=`X=${mT(Ai)}${mT(Bm)}${mT(Bx)}`;}
+    else{A=U.map((r,i)=>r.map((x,j)=>x+(i===j?3:0)));const Ui=inv(U);X=imul(Bm,Ui);q=`$XA-B=3X$`;s1=`$XA-3X=B\\Rightarrow X(A-3I)=B\\Rightarrow X=B(A-3I)^{-1}$.`;innerTex='A-3I';inner=U;form=`X=${mT(Bm)}${mT(Ui)}`;}
+    if(maxAbs(X)>15||maxAbs(A)>8)return matEq();
+    return {_d:{f,A,B:Bm,X,C},topic:'Maticová rovnice',kap:3,q:`Jsou dány $A=${mT(A)}$, $B=${mT(Bm)}$. Najděte matici $X$, pro kterou platí ${q}&#8288;.`,
+      sol:st(`<b>Úprava:</b> ${s1}`)+st(`$${innerTex}=${mT(inner)}$, determinant $${detI(inner)}$, inverze $(${innerTex})^{-1}=${mT(inv(inner))}$.`)+st(`$${form}=${mT(X)}$.`)+st('<b>Zkouška:</b> dosaď $X$ do původní rovnice, obě strany vyjdou stejně ✓.'),
+      rub:[[3,'osamostatnění $X$ (správná strana násobení)'],[1,`matice $${innerTex}$`],[3,'inverze'],[2,'součin, výsledek'],[1,'zkouška']]};}
+
+  /* 2b inverze 3x3 + determinanty */
+  function inv3(){const A=unimod(3,2,6);if(maxAbs(A)<2)return inv3();const Ai=inv(A);const d=detI(A);const k=pick([2,3,-2]);
+    const {steps}=gjAll(A);const n=3;let M=toF(A).map((r,i)=>[...r,...ident(n)[i]]);
+    return {_d:{A,Ai,d,k},topic:'Inverze a determinant',kap:3,q:`Najděte inverzní matici k $A=${mT(A)}$, pokud existuje. Vypočítejte $|A|$, $|A^{-1}|$, $|${k}A^T|$.`,
+      sol:st(`<b>Gauss-Jordan</b> $(A|I)\\sim(I|A^{-1})$: <div class="chain"><span>$${gjTex(M,n)}$</span>${steps.map(s=>`<span class="lab">∼<br>${s.label}</span><span>$${gjTex(s.M,n)}$</span>`).join('')}</div>`)
+        +st(`$A^{-1}=${mT(Ai)}$. Zkouška $AA^{-1}=I$ ✓.`)+st(`$|A|=${d}$ (Sarrus), $|A^{-1}|=\\frac1{|A|}=${d}$, $|${k}A^T|=(${k})^3|A|=${k*k*k*d}$.`),
+      rub:[[6,'inverze (postup + výsledek)'],[2,'$|A|$'],[1,'$|A^{-1}|$'],[1,`$|${k}A^T|$`]]};}
+
+  /* 3 podprostory */
+  function subspace(){for(let g=0;g<3000;g++){
+    const u=Array.from({length:4},()=>R(-2,2)),v=Array.from({length:4},()=>R(-2,2)),w=Array.from({length:4},()=>R(-2,2));if(rankI([u,v,w])<3)continue;
+    const k=pick([1,-1,2]);const e=u.map((x,i)=>x+v[i]);const al=pick([0,1,-1]),be=al+pick([1,2]);
+    const L1=shuffle([u,v,u.map((x,i)=>x+k*v[i])]),L2=[w.map((x,i)=>x+al*e[i]),w.map((x,i)=>x+be*e[i])];
+    if(maxAbs([...L1,...L2])>6||[...L1,...L2].some(x=>x.every(y=>y===0)))continue;
+    const ie=red(e);if(ie.every(x=>x===0))continue;
+    return {_d:{L1,L2,ie},topic:'Podprostory',kap:5,q:`V $\\mathbb R^4$ jsou dány $L_1=\\langle${L1.map(vT).join(',')}\\rangle$, $L_2=\\langle${L2.map(vT).join(',')}\\rangle$. Určete dimenzi a bázi $L_1$, $L_2$, $L_1+L_2$ a $L_1\\cap L_2$.`,
+      sol:st(`<b>$L_1$:</b> vektory do řádků a Gauss: ${chain(L1,false)} hodnost 2 → $\\dim L_1=2$, báze např. nenulové řádky.`)
+        +st(`<b>$L_2$:</b> vektory nejsou násobky → $\\dim L_2=2$, báze $${L2.map(vT).join(',')}$.`)
+        +st(`<b>$L_1+L_2$:</b> všechny generátory do řádků: ${chain([...L1,...L2],false)} hodnost 3 → $\\dim(L_1+L_2)=3$, báze = nenulové řádky.`)
+        +st(`<b>$L_1\\cap L_2$:</b> Grassmann $\\dim=2+2-3=1$. Rozdíl generátorů $L_2$ dává $${vT(L2[1].map((x,i)=>x-L2[0][i]))}$, ten leží i v $L_1$ (je kombinací jeho vektorů). $L_1\\cap L_2=\\langle${vT(ie)}\\rangle$.`),
+      rub:[[2,'$\\dim L_1$ a báze'],[1,'$L_2$'],[3,'$L_1+L_2$: dimenze a báze'],[2,'$\\dim(L_1\\cap L_2)$ přes Grassmannovu větu'],[2,'báze průniku']]};}return subspace();}
+
+  /* 4a lineární zobrazení */
+  function linmap(){const big=Math.random()<.5;
+    if(!big){for(let g=0;g<2000;g++){const F=Array.from({length:3},()=>[R(-3,3),R(-3,3)]);if(rankI(F)<2)continue;const V=unimod(2,2,5);const Vi=inv(V);const v=T(V);const im=v.map(x=>mv(F,x));const w=[R(-3,3),R(-3,3)];
+      if(maxAbs(im)>9)continue;const fw=mv(F,w);
+      return {_d:{F,v,im,w,fw},topic:'Lineární zobrazení',kap:8,q:`Lineární zobrazení $f:\\mathbb R^2\\to\\mathbb R^3$ splňuje $f${vT(v[0])}^T=${vT(im[0])}^T$, $f${vT(v[1])}^T=${vT(im[1])}^T$. Najděte matici a předpis $f$, obraz $f${vT(w)}^T$ a jádro $f$.`,
+        sol:st(`$F\\,[v_1\\ v_2]=[f(v_1)\\ f(v_2)]\\Rightarrow F=[f(v_1)\\ f(v_2)]\\,[v_1\\ v_2]^{-1}$, kde $[v_1\\ v_2]^{-1}=${mT(V)}^{-1}=${mT(Vi)}$.`)
+          +st(`$F=${mT(T(im))}${mT(Vi)}=${mT(F)}$, tedy $f[x,y]^T=[${F.map(r=>lin(r,['x','y'])).join(',\\ ')}]^T$. Kontrola: $F${vT(v[0])}^T=${vT(im[0])}^T$ ✓.`)
+          +st(`$f${vT(w)}^T=${vT(fw)}^T$.`)+st('Jádro: $Fx=o$, $h(F)=2$ = počet neznámých → $\\ker f=\\{o\\}$ (prosté zobrazení).'),
+        rub:[[5,'matice $F$'],[1,'předpis'],[2,'obraz vektoru'],[2,'jádro se zdůvodněním']]};}}
+    for(let g=0;g<2000;g++){const F=Array.from({length:2},()=>[R(-3,3),R(-3,3),R(-3,3)]);if(rankI(F)<2)continue;const V=unimod(3,1,4);const Vi=inv(V);const v=T(V);const im=v.map(x=>mv(F,x));if(maxAbs(im)>9)continue;
+      const NB=nullBasis(F);const w=[R(-2,2),R(-2,2),R(-2,2)];const fw=mv(F,w);
+      return {_d:{F,v,im,w,fw},topic:'Lineární zobrazení',kap:8,q:`Lineární zobrazení $f:\\mathbb R^3\\to\\mathbb R^2$ splňuje ${v.map((x,i)=>`$f${vT(x)}^T=${vT(im[i])}^T$`).join(', ')}. Najděte matici a předpis $f$, obraz $f${vT(w)}^T$ a jádro $f$.`,
+        sol:st(`$F=[f(v_1)\\ f(v_2)\\ f(v_3)]\\,[v_1\\ v_2\\ v_3]^{-1}$, kde $${mT(V)}^{-1}=${mT(Vi)}$ (Gauss-Jordan).`)
+          +st(`$F=${mT(T(im))}${mT(Vi)}=${mT(F)}$, $f[x,y,z]^T=[${F.map(r=>lin(r,['x','y','z'])).join(',\\ ')}]^T$.`)+st(`$f${vT(w)}^T=${vT(fw)}^T$.`)
+          +st(`Jádro: ${chain(F.map(r=>[...r,0]))} $h(F)=2$, jeden parametr: $\\ker f=\\langle${vT(NB[0])}^T\\rangle$.`),
+        rub:[[5,'matice $F$'],[1,'předpis'],[1,'obraz vektoru'],[3,'jádro (Gauss, báze)']]};}return linmap();}
+
+  /* 4b souřadnice a matice přechodu */
+  function coords(){const A=unimod(2,3,6),B=unimod(2,3,6);if(rankI(A.map((r,i)=>[...r,...B[i]]))<2)return coords();const uA=[R(-3,3),R(-3,3)];const u=mv(A,uA);const CAB=imul(inv(A),B),CBA=imul(inv(B),A);const uB=mv(CBA,uA);
+    if(maxAbs(CAB)>9||maxAbs(CBA)>9||maxAbs(B)<2||maxAbs(A)<2||A.flat().join()===B.flat().join()||uA.every(x=>!x))return coords();const a=T(A),b=T(B);
+    return {_d:{A,B,CAB,CBA,uA,u,uB},topic:'Souřadnice a matice přechodu',kap:6,q:`Jsou dány báze $V_2(\\mathbb R)$: $A=(${a.map(x=>vT(x)+'^T').join(',')})$, $B=(${b.map(x=>vT(x)+'^T').join(',')})$. Najděte obě matice přechodu. K vektoru s $[u]_A=${vT(uA)}^T$ určete $u$ a $[u]_B$. Situaci načrtněte.`,
+      sol:st(`$C_{(A,B)}=A^{-1}B$ (převádí $[v]_B\\mapsto[v]_A$): $(A|B)\\sim(I|C_{(A,B)})$, $C_{(A,B)}=${mT(CAB)}$.`)+st(`$C_{(B,A)}=C_{(A,B)}^{-1}=${mT(CBA)}$.`)
+        +st(`$u=${uA[0]}\\cdot${vT(a[0])}^T${uA[1]<0?'':'+'}${uA[1]}\\cdot${vT(a[1])}^T=${vT(u)}^T$.`)+st(`$[u]_B=C_{(B,A)}[u]_A=${vT(uB)}^T$. Kontrola: $${uB[0]}\\cdot${vT(b[0])}${uB[1]<0?'':'+'}${uB[1]}\\cdot${vT(b[1])}=${vT(u)}$ ✓.`)
+        +st('Náčrt: bázové vektory jako šipky z počátku, $u$ jako součet jejich násobků.'),
+      rub:[[3,'$C_{(A,B)}$ (správný směr)'],[2,'$C_{(B,A)}$'],[2,'$u$'],[2,'$[u]_B$'],[1,'náčrt']]};}
+
+  /* 5a Gram-Schmidt */
+  function gs(){let w1,w2,w3;for(let g=0;g<20000;g++){w1=Array.from({length:4},()=>R(-2,2));if(w1.filter(x=>x).length<3)continue;w2=Array.from({length:4},()=>R(-2,2));if(dot(w1,w2)||w2.filter(x=>x).length<2)continue;
+      w3=Array.from({length:4},()=>R(-2,2));if(dot(w1,w3)||dot(w2,w3)||w3.filter(x=>x).length<2)continue;break;}if(dot(w1,w3)||dot(w2,w3)||dot(w1,w2))return gs();
+    const k1=NZ(-2,2),k2=R(-2,2),k3=NZ(-2,2);const v1=w1,v2=w2.map((x,i)=>x+k1*w1[i]),v3=w3.map((x,i)=>x+k2*w1[i]+k3*w2[i]);if(maxAbs([v1,v2,v3])>8)return gs();
+    const on=Math.random()<.4;const n=[dot(w1,w1),dot(w2,w2),dot(w3,w3)];const sq=x=>{const r=Math.round(Math.sqrt(x));return r*r===x?String(r):`\\sqrt{${x}}`;};
+    const c=(a,b)=>Ftex(F(dot(a,b),dot(b,b)));
+    return {_d:{v:[v1,v2,v3],w:[w1,w2,w3]},topic:'Gram-Schmidt',kap:7,q:`Pomocí Gram-Schmidtova procesu najděte <b>${on?'ortonormální':'ortogonální'}</b> bázi prostoru $V\\subseteq\\mathbb R^4$ generovaného vektory $${vT(v1)}$, $${vT(v2)}$, $${vT(v3)}$. Ověřte, že jsou vypočtené vektory ortogonální.`,
+      sol:st(`$u_1=v_1=${vT(w1)}$, $u_1\\cdot u_1=${n[0]}$.`)+st(`$u_2=v_2-\\frac{v_2\\cdot u_1}{u_1\\cdot u_1}u_1=v_2-(${c(v2,w1)})u_1=${vT(w2)}$.`)
+        +st(`$u_3=v_3-\\frac{v_3\\cdot u_1}{u_1\\cdot u_1}u_1-\\frac{v_3\\cdot u_2}{u_2\\cdot u_2}u_2=v_3-(${c(v3,w1)})u_1-(${c(v3,w2)})u_2=${vT(w3)}$.`)
+        +st(`<b>Kontrola:</b> $u_1\\cdot u_2=u_1\\cdot u_3=u_2\\cdot u_3=0$ ✓.`)+(on?st(`<b>Normování:</b> $\\frac{u_1}{${sq(n[0])}}$, $\\frac{u_2}{${sq(n[1])}}$, $\\frac{u_3}{${sq(n[2])}}$.`):''),
+      rub:on?[[1,'$u_1$'],[3,'$u_2$'],[3,'$u_3$'],[1,'kontrolní součiny'],[2,'normování']]:[[1,'$u_1$'],[3,'$u_2$'],[4,'$u_3$'],[2,'kontrolní součiny zapsané']]};}
+
+  /* 5b průmět */
+  function proj(){for(let g=0;g<3000;g++){const a=[R(-2,3),R(-2,3),R(-2,3)],b=[R(-2,3),R(-2,3),R(-2,3)];const n=red(cross(a,b));if(n.every(x=>!x))continue;const al=NZ(-2,2),be=NZ(-2,2),m=R(-1,1);
+      const bb=b.map((x,i)=>x+m*a[i]);const p=a.map((x,i)=>al*x+be*b[i]);const v=p.map((x,i)=>x+n[i]);if(maxAbs([v,a,bb])>9||a.every(x=>!x)||bb.every(x=>!x))continue;
+      const c1=al-be*m,c2=be;const G=[[dot(a,a),dot(a,bb)],[dot(bb,a),dot(bb,bb)]];const rhs=[dot(v,a),dot(v,bb)];const nn=dot(n,n);const r=Math.round(Math.sqrt(nn));
+      return {_d:{v,a,b:bb,p,c1,c2},topic:'Ortogonální průmět',kap:7,q:`Najděte ortogonální průmět vektoru $v=${vT(v)}$ do prostoru $W=\\langle a,b\\rangle$, $a=${vT(a)}$, $b=${vT(bb)}$. Určete i vzdálenost $v$ od $W$.`,
+        sol:st(`$p=c_1a+c_2b$, $v-p\\perp a,b$ → Gramova soustava $${mT(G)}\\begin{pmatrix}c_1\\\\c_2\\end{pmatrix}=${mT([[rhs[0]],[rhs[1]]])}$.`)+st(`$c_1=${c1}$, $c_2=${c2}$ → $p=${vT(p)}$.`)
+          +st(`<b>Kontrola:</b> $v-p=${vT(n)}$, $(v-p)\\cdot a=0$ ✓, $(v-p)\\cdot b=0$ ✓. Vzdálenost $\\|v-p\\|=${r*r===nn?r:'\\sqrt{'+nn+'}'}$.`),
+        rub:[[4,'Gramova soustava'],[2,'$c_1,c_2$'],[2,'průmět $p$'],[2,'kontrola kolmosti, vzdálenost']]};}return proj();}
+
+  /* 6 vlastní čísla: blokově, ať jde rozvoj podle řádku s nulami */
+  function eigBase(){for(let g=0;g<5000;g++){const Q=unimod(2,2,4);const l=[R(-3,4),R(-3,4)];const B=imul(imul(Q,[[l[0],0],[0,l[1]]]),inv(Q));const d=R(-3,4);const c=[R(-2,2),R(-2,2)];
+      let A=[[B[0][0],B[0][1],c[0]],[B[1][0],B[1][1],c[1]],[0,0,d]];const p=shuffle([0,1,2]);A=p.map(i=>p.map(j=>A[i][j]));if(maxAbs(A)>7||A.flat().filter(x=>x===0).length<2)continue;
+      const ev=[...l,d].sort((x,y)=>x-y);const uq=[...new Set(ev)];const vecs=uq.map(L=>({L,m:ev.filter(x=>x===L).length,NB:nullBasis(A.map((r,i)=>r.map((x,j)=>x-(i===j?L:0))))}));
+      if(vecs.some(o=>o.NB.length!==o.m||o.NB.flat().some(x=>Math.abs(x)>6)))continue;return {A,ev,uq,vecs,zrow:p.indexOf(2),d};}return eigBase();}
+  function eig(){const {A,ev,uq,vecs,zrow,d}=eigBase();const tr=A[0][0]+A[1][1]+A[2][2];
+    return {_d:{A,vecs,ev},topic:'Vlastní čísla',kap:9,q:`Najděte vlastní čísla a vlastní vektory matice $A=${mT(A)}$.`,
+      sol:st(`Rozvoj podle ${zrow+1}. řádku (dvě nuly): $|A-\\lambda I|=-${uq.map(L=>lf(L)+(vecs.find(o=>o.L===L).m>1?'^'+vecs.find(o=>o.L===L).m:'')).join('')}$.`)
+        +st(`Vlastní čísla: ${vecs.map(o=>`$\\lambda=${o.L}$${o.m>1?' ('+o.m+'-násobné)':''}`).join(', ')}. Kontrola: součet $${ev.join('+').replace(/\+-/g,'-')}=${tr}=\\operatorname{tr}A$ ✓.`)
+        +vecs.map(o=>st(`$\\lambda=${o.L}$: ${chain(A.map((r,i)=>[...r.map((x,j)=>x-(i===j?o.L:0)),0]))} → ${o.NB.map(v=>'$'+vT(v)+'^T$').join(', ')}${o.NB.length>1?' (dva nezávislé)':''}.`)).join('')
+        +st('Vlastní vektory jsou všechny nenulové násobky (kombinace) uvedených. Kontrola $Av=\\lambda v$ ✓.'),
+      rub:[[3,'charakteristický polynom'],[1,'vlastní čísla'],[4,'vlastní vektory (Gauss pro každé $\\lambda$)'],[2,'kontrola, zápis $t\\ne0$']]};}
+  function eigParam(){for(let g=0;g<3000;g++){const {A,ev,vecs}=eigBase();const o=pick(vecs.filter(o=>o.m===1));if(!o)continue;const v=o.NB[0];const L=o.L;
+      const nzr=[0,1,2].filter(i=>v[i]!==0);if(nzr.length<2)continue;const cols=[0,1,2].filter(j=>v[j]!==0);
+      const cand=[];for(let i1=0;i1<3;i1++)for(let i2=i1+1;i2<3;i2++){const k=[0,1,2].find(x=>x!==i1&&x!==i2);if(v[k]===0)continue;for(const j1 of cols)for(const j2 of cols)cand.push([i1,j1,i2,j2,k]);}
+      if(!cand.length)continue;const [i1,j1,i2,j2,k]=pick(cand);const S=A.map((r,i)=>r.map((x,j)=>(i===i1&&j===j1)?'a':(i===i2&&j===j2)?'b':x));
+      const Av=mv(A,v);const rest=ev.slice();rest.splice(rest.indexOf(L),1);const tr=A[0][0]+A[1][1]+A[2][2],dt=detI(A);
+      const pv=x=>typeof x==='number'&&x<0?'('+x+')':x;const rowTex=i=>S[i].map((x,j)=>`${pv(x)}\\cdot${pv(v[j])}`).join('+');const sT='\\begin{pmatrix}'+S.map(r=>r.join('&')).join('\\\\')+'\\end{pmatrix}';
+      return {_d:{A,S,v,L,rest,ev},topic:'Vlastní vektor s parametry',kap:9,q:`Pro které $a,b$ je $v=${vT(v)}^T$ vlastním vektorem matice $A=${sT}$ a ke kterému vlastnímu číslu? Pro nalezené $a,b$ určete zbylá vlastní čísla.`,
+        sol:st(`$Av=\\lambda v$ po složkách. Řádek ${k+1} je bez parametru: $${rowTex(k)}=${Av[k]}=\\lambda\\cdot${v[k]<0?'('+v[k]+')':v[k]}\\Rightarrow\\lambda=${L}$.`)
+          +st(`Řádek ${i1+1}: $${rowTex(i1)}=${L}\\cdot${v[i1]<0?'('+v[i1]+')':v[i1]}\\Rightarrow a=${A[i1][j1]}$. Řádek ${i2+1}: $${rowTex(i2)}=${L}\\cdot${v[i2]<0?'('+v[i2]+')':v[i2]}\\Rightarrow b=${A[i2][j2]}$.`)
+          +st(`Zbylá vlastní čísla přes stopu a determinant: $\\operatorname{tr}A=${tr}$, $|A|=${dt}$ → $\\lambda_2+\\lambda_3=${tr-L}$, ${L!==0?`$\\lambda_2\\lambda_3=${dt}/${L<0?'('+L+')':L}=${dt/L}$`:'(protože $\\lambda=0$, použij charakteristický polynom)'} → $\\lambda_{2,3}=${rest.join(',\\ ')}$.`),
+        rub:[[2,'$Av$ s parametry'],[2,'$\\lambda$ z řádku bez parametru'],[3,'$a$, $b$'],[3,'zbylá vlastní čísla']]};}
+    return eig();}
+
+  /* 7a LU */
+  function lu(){for(let g=0;g<3000;g++){const L=[[1,0,0],[NZ(-3,3),1,0],[R(-3,3),NZ(-2,2),1]];const U=[[NZ(-2,3),R(-3,3),R(-3,3)],[0,NZ(-3,3),R(-3,3)],[0,0,NZ(-3,3)]];const A=imul(L,U);if(maxAbs(A)>12)continue;
+      const x=[R(-3,3),R(-3,3),R(-3,3)];const b=mv(A,x);const y=mv(U,x);
+      return {_d:{A,L,U,x,b,y},topic:'LU rozklad',kap:10,q:`Najděte LU rozklad matice $${mT(A)}$ a pomocí něj vyřešte soustavu $$${sysTex(A,b,VN)}$$ <span class="muted">Pomůcka: $A=\\begin{pmatrix}1&0&0\\\\a&1&0\\\\b&c&1\\end{pmatrix}\\begin{pmatrix}x&y&z\\\\0&t&u\\\\0&0&v\\end{pmatrix}$.</span>`,
+        sol:st(`1. sloupec: $\\ell_{21}=\\frac{${A[1][0]}}{${A[0][0]}}=${L[1][0]}$, $\\ell_{31}=\\frac{${A[2][0]}}{${A[0][0]}}=${L[2][0]}$; 2. sloupec: $\\ell_{32}=${L[2][1]}$ (do $L$ jde $m$ z úpravy „řádek − $m\\cdot$řádek“).`)
+          +st(`$L=${mT(L)}$, $U=${mT(U)}$. Kontrola $LU=A$ ✓.`)+st(`$Ly=b$ (shora): $y=${vT(y)}^T$.`)+st(`$Ux=y$ (zdola): <b>$x=${vT(x)}^T$</b>. Zkouška v původní soustavě ✓.`),
+        rub:[[3,'$L$'],[3,'$U$'],[2,'$Ly=b$'],[2,'$Ux=y$, výsledek']]};}return lu();}
+
+  /* 7b iterační metoda */
+  function iter(){const gsM=Math.random()<.55;for(let g=0;g<3000;g++){
+      const A=[0,1,2].map(i=>{const r=[0,1,2].map(()=>R(-3,3));const off=r.reduce((s,x,j)=>j===i?s:s+Math.abs(x),0);r[i]=pick([1,-1])*(off+R(1,4));return r;});
+      if(A.some((r,i)=>r.filter((x,j)=>j!==i&&x).length<2))continue;const x0=[R(-2,2),R(-2,2),R(-2,2)],x1=[R(-2,2),R(-2,2),R(-2,2)];
+      const b=[0,1,2].map(i=>A[i][i]*x1[i]+[0,1,2].reduce((s,j)=>j===i?s:s+A[i][j]*(gsM&&j<i?x1[j]:x0[j]),0));
+      let p;do{p=shuffle([0,1,2]);}while(p.every((v,i)=>v===i));const As=p.map(k=>A[k]),bs=p.map(k=>b[k]);const ddOk=As.every((r,i)=>Math.abs(r[i])>r.reduce((s,x,j)=>j===i?s:s+Math.abs(x),0));if(ddOk||maxAbs(A)>12||Math.max(...b.map(Math.abs))>40)continue;
+      const xs=[x1.map(x=>F(x))];const old=xs[0];const nw=old.slice();for(let i=0;i<3;i++){let s=F(b[i]);for(let j=0;j<3;j++)if(j!==i)s=Fsub(s,Fmul(F(A[i][j]),gsM?nw[j]:old[j]));nw[i]=Fdiv(s,F(A[i][i]));}
+      const order=[0,1,2].map(i=>p.indexOf(i)+1);
+      const rel=i=>{let s=String(b[i]);for(let j=0;j<3;j++){if(j===i||!A[i][j])continue;const c=-A[i][j];s+=(c<0?'-':'+')+(Math.abs(c)===1?'':Math.abs(c))+VN[j]+'_{'+(gsM&&j<i?'n+1':'n')+'}';}const a=A[i][i];return `${VN[i]}_{n+1}&=${a<0?'-':''}\\tfrac{1}{${Math.abs(a)}}\\left(${s}\\right)`;};
+      const meth=gsM?'Gauss-Seidelovou':'Jacobiho';
+      return {_d:{A,b,x0,x1,nw:nw.map(fv),gs:gsM,As,bs,p},topic:gsM?'Gauss-Seidel':'Jacobiho metoda',kap:10,q:`Je dána soustava $$${sysTex(As,bs,VN)}$$ Předveďte řešení soustavy ${meth} metodou: je-li potřeba, soustavu nejprve upravte tak, aby byla zaručena konvergence, zapište iterační vztahy a proveďte dva kroky metody z bodu $(${x0.join(',')})$. Můžete počítat ve zlomcích nebo v desetinných číslech.`,
+        sol:st(`<b>Přerovnání:</b> pořadí rovnic ${order.join(', ')} dá ostře řádkově diagonálně dominantní matici $${mT(A)}$ (${A.map((r,i)=>`$\\lvert ${r[i]}\\rvert>${r.reduce((s,x,j)=>j===i?s:s+Math.abs(x),0)}$`).join(', ')}) → konvergence zaručena.`)
+          +st(`$$\\begin{aligned}${[0,1,2].map(rel).join('\\\\')}\\end{aligned}$$`)+st(`<b>1. krok</b> z $(${x0.join(',')})$: $(${x1.join(',\\ ')})$.`)+st(`<b>2. krok</b>: $x_2=${fd(nw[0])}$, $y_2=${fd(nw[1])}$, $z_2=${fd(nw[2])}$.`),
+        rub:[[3,'přerovnání a zdůvodnění dominance'],[3,'konkrétní iterační vztahy'],[2,'1. krok'],[2,'2. krok']]};}return iter();}
+
+  /* 7c nejbližší bod na přímce */
+  function near(){for(let g=0;g<3000;g++){const P=[R(-3,3),R(-3,3),R(-3,3)],s=[NZ(-2,2),R(-2,2),NZ(-2,2)];const t0=NZ(-2,2);const r=[R(-2,2),R(-2,2),R(-2,2)];const n=red(cross(s,r));if(n.every(x=>!x))continue;
+      const X=P.map((x,i)=>x+t0*s[i]);const A=X.map((x,i)=>x+n[i]);const nn=dot(n,n);const rr=Math.round(Math.sqrt(nn));
+      const line=['x','y','z'].map((c,i)=>{const tt=s[i]===0?'':(s[i]<0?'-':(P[i]===0?'':'+'))+(Math.abs(s[i])===1?'':Math.abs(s[i]))+'t';return `${c}=${P[i]===0&&tt?'':P[i]}${tt}`;}).join(',\\ ');
+      return {_d:{P,s,A,X,nn},topic:'Nejbližší bod na přímce',kap:1,q:`Na přímce $p:\\ ${line},\\ t\\in\\mathbb R$ najděte bod, který má minimální vzdálenost od bodu $A=${vT(A)}$. Vypočtěte i tuto vzdálenost.`,
+        sol:st(`Bod přímky $X(t)=${vT(P)}+t${vT(s)}$. Nejbližší bod: $(X(t)-A)\\perp s$, tj. $(X(t)-A)\\cdot s=0$.`)+st(`$X(t)-A=${vT(P.map((x,i)=>x-A[i]))}+t${vT(s)}$; $\\ ${dot(P.map((x,i)=>x-A[i]),s)}+${dot(s,s)}t=0\\Rightarrow t=${t0}$.`)
+          +st(`Bod $X=${vT(X)}$, vzdálenost $\\|X-A\\|=\\|${vT(n.map(x=>-x))}\\|=${rr*rr===nn?rr:'\\sqrt{'+nn+'}'}$.`),
+        rub:[[2,'parametrický bod přímky'],[3,'podmínka kolmosti'],[2,'parametr $t$ a bod'],[3,'vzdálenost']]};}return near();}
+
+  const SLOTS=[[sysParam,sysGauss],[matEq,inv3],[subspace],[linmap,coords],[gs,proj],[eig,eigParam],[lu,iter,near]];
+  function exam(){return SLOTS.map(s=>pick(s)());}
+  return {exam,all:{sysParam,sysGauss,matEq,inv3,subspace,linmap,coords,gs,proj,eig,eigParam,lu,iter,near}};
+})();
+
+const KAP={1:'ILG_01_vektory_primky_roviny',2:'ILG_02_soustavy_rovnic',3:'ILG_03_matice_inverze',4:'ILG_04_determinanty',5:'ILG_05_vektorove_prostory',6:'ILG_06_souradnice_matice_prechodu',7:'ILG_07_skalarni_soucin_gram_schmidt',8:'ILG_08_linearni_zobrazeni',9:'ILG_09_vlastni_cisla',10:'ILG_10_numericke_metody'};
+const KAPN={1:'Vektory, přímky, roviny',2:'Soustavy rovnic',3:'Matice a inverze',4:'Determinanty',5:'Vektorové prostory',6:'Souřadnice a matice přechodu',7:'Skalární součin, G-S',8:'Lineární zobrazení',9:'Vlastní čísla',10:'Numerické metody'};
+const kapLink=k=>`<a class="kap" href="kapitoly/${KAP[k]}.html" target="_blank">→ Kapitola ${k}: ${KAPN[k]}</a>`;
+const num=s=>{const f=parseF(String(s).replace('−','-'));return f?f.n/f.d:NaN;};
+const sqrtVal=s=>{s=String(s).trim().replace(/\s/g,'').replace(',','.');let m=s.match(/^(?:√|sqrt\(?)(\d+(?:\.\d+)?)\)?$/);if(m)return Math.sqrt(+m[1]);m=s.match(/^(-?\d*)(?:√|sqrt\(?)(\d+)\)?$/);if(m)return (m[1]===''?1:m[1]==='-'?-1:+m[1])*Math.sqrt(+m[2]);return num(s);};
+const close=(a,b)=>Math.abs(a-b)<1e-6;
+/* --- answer widgets --- */
+function ansHTML(kind,ans,opts){
+  if(kind==='num')return `<div class="ans"><span class="muted">Odpověď:</span><input type="text" data-i="0"></div>`;
+  if(kind==='sqrt')return `<div class="ans"><span class="muted">Odpověď:</span><input type="text" data-i="0" placeholder="√…"></div>`;
+  if(kind==='vec'){const n=ans.split(',').length;return `<div class="ans"><span class="muted">Odpověď: [</span>${Array.from({length:n},(_,i)=>`<input type="text" data-i="${i}">`).join(',')}<span class="muted">]</span></div>`;}
+  if(kind==='mat'){const R=ans.split(';').map(r=>r.split(','));return `<div class="ans"><span class="muted">Odpověď:</span><div class="mgrid" style="grid-template-columns:repeat(${R[0].length},auto)">${R.flat().map((_,i)=>`<input type="text" data-i="${i}">`).join('')}</div></div>`;}
+  if(kind==='yn')return `<div class="ans"><span class="muted">Odpověď:</span><select data-i="0"><option value="">—</option><option>ano</option><option>ne</option></select></div>`;
+  if(kind==='ch')return `<div class="ans"><span class="muted">Odpověď:</span><select data-i="0"><option value="">—</option>${opts.map((o,i)=>`<option value="${i}">${o}</option>`).join('')}</select></div>`;
+}
+function ansCheck(kind,ans,box){const v=[...box.querySelectorAll('[data-i]')].map(e=>e.value.trim());
+  if(kind==='num')return close(num(v[0]),num(ans));
+  if(kind==='sqrt')return close(sqrtVal(v[0]),+ans)||Math.abs(sqrtVal(v[0])-+ans)<0.006;
+  if(kind==='vec'||kind==='mat'){const a=ans.replace(/;/g,',').split(',');return a.every((x,i)=>close(num(v[i]),num(x)));}
+  if(kind==='yn'||kind==='ch')return v[0]===String(ans);}
+
+/* --- generated exam --- */
+function buildGen(){const G=window._rtGen;const ks=shuffle(Object.keys(G)).slice(0,5);const tq=ks.map(k=>G[k]());const pq=EG.exam();const esc=x=>String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+  $('#exG').innerHTML=tq.map((q,i)=>`<div class="tq" data-kind="${q.kind}" data-ans="${esc(q.ans)}" data-opts="${esc((q.opts||[]).join('|'))}"><span class="n">${i+1}.</span>${q.q}<div class="why">${q.why}</div></div>`).join('')
+    +pq.map((p,i)=>`<div class="pq" data-kap="${p.kap}" data-topic="${esc(p.topic)}"><span class="n">${i+1}.</span>${p.q}<div class="sol">${p.sol}</div><ul class="rub">${p.rub.map(([n,x])=>`<li data-p="${n}">${x}</li>`).join('')}</ul></div>`).join('');}
+window._buildGen=buildGen;
+/* --- exam runner --- */
+(function(){
+  let ex='A',T0=0,dur=0,tick=null,running=false;
+  $$('#setup [data-ex]').forEach(b=>b.onclick=()=>{if(running)return;ex=b.dataset.ex;$$('#setup [data-ex]').forEach(x=>x.classList.toggle('primary',x===b));$('#exName').textContent=ex==='G'?'nová náhodná zkouška':'Zkouška '+ex;});
+  const fmtT=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
+  function upd(){const left=dur-(Date.now()-T0)/1000;const t=$('#timer');t.textContent='⏱ '+fmtT(left);t.classList.toggle('warn',left<600&&left>=120);t.classList.toggle('crit',left<120);if(left<=0)submit(true);}
+  $('#start').onclick=(e,ok)=>{if(running&&!ok){(window.Postup?Postup.ask:(m,f)=>{if(confirm(m))f();})('Spustit znovu? Rozpracovaný pokus se zahodí.',()=>$('#start').onclick(null,1),'Spustit znovu','Pokračovat v pokusu');return;}
+    if(ex==='G')buildGen();
+    const src=$('#ex'+ex);const tq=[...src.querySelectorAll('.tq')],pq=[...src.querySelectorAll('.pq')];
+    $('#runT').innerHTML=tq.map((q,i)=>{const c=q.cloneNode(true);c.querySelector('.why').remove();return `<div class="tq" data-k="${i}">${c.innerHTML}${ansHTML(q.dataset.kind,q.dataset.ans,(q.dataset.opts||'').split('|'))}</div>`;}).join('');
+    $('#runP').innerHTML=pq.map(q=>{const c=q.cloneNode(true);c.querySelector('.sol').remove();c.querySelector('.rub').remove();return `<div class="pq"><span class="pts">10 b</span>${c.innerHTML}</div>`;}).join('');
+    $('#run').classList.remove('hide');$('#res').classList.add('hide');$('#resEmpty').classList.remove('hide');
+    renderMath($('#run'));dur=Math.max(1,+$('#mins').value||120)*60;T0=Date.now();running=true;clearInterval(tick);tick=setInterval(upd,1000);$('#timer').classList.add('on');upd();
+    $('#run').scrollIntoView({behavior:'smooth'});};
+  $('#abort').onclick=(e,ok)=>{if(!ok){(window.Postup?Postup.ask:(m,f)=>{if(confirm(m))f();})('Zrušit pokus?',()=>$('#abort').onclick(null,1),'Zrušit pokus','Pokračovat');return;}running=false;clearInterval(tick);$('#timer').classList.remove('on');$('#run').classList.add('hide');};
+  function submit(auto){if(!running)return;window.Postup&&Postup.newAttempt();running=false;clearInterval(tick);$('#timer').classList.remove('on');
+    const used=Math.min(dur,(Date.now()-T0)/1000);const src=$('#ex'+ex);const tq=[...src.querySelectorAll('.tq')],pq=[...src.querySelectorAll('.pq')];
+    // grade test
+    const runQ=$$('#runT .tq');let html='';
+    tq.forEach((q,i)=>{const ok=ansCheck(q.dataset.kind,q.dataset.ans,runQ[i]);const c=q.cloneNode(true);
+      const given=[...runQ[i].querySelectorAll('[data-i]')].map(e=>e.tagName==='SELECT'?(e.selectedOptions[0]?.text||''):e.value).join(', ');
+      html+=`<div class="tq graded">${c.innerHTML.replace('<div class="why">',`<div class="muted" style="margin-top:8px">Tvoje odpověď: <b>${given.replace(/^[,\s—]*$/,'—')||'—'}</b> <span class="mark ${ok?'ok':'no'}">${ok?'✓':'✗'}</span> · body: <select class="tp"><option ${ok?'':'selected'}>0</option><option>1</option><option ${ok?'selected':''}>2</option></select></div><div class="why">`)}</div>`;});
+    $('#resT').innerHTML=html;
+    $('#resP').innerHTML=pq.map((q,i)=>{const c=q.cloneNode(true);const rub=c.querySelector('.rub');
+      rub.innerHTML=[...rub.querySelectorAll('li')].map(li=>`<li><label><input type="checkbox" data-p="${li.dataset.p}"> <span class="p">${li.dataset.p} b</span>${li.innerHTML}</label></li>`).join('')+`<li class="tot">Body: <span class="ps">0</span> / 10 · ručně: <input type="number" class="pm" min="0" max="10" style="width:64px" placeholder="—"></li>`;
+      return `<div class="pq" data-kap="${q.dataset.kap}" data-topic="${q.dataset.topic}"><span class="pts">10 b</span>${c.innerHTML}${kapLink(q.dataset.kap)}</div>`;}).join('');
+    $('#sTime').textContent=fmtT(used);$('#sTimeL').textContent=auto?'čas vypršel':'použito z '+fmtT(dur);
+    $('#res').classList.remove('hide');$('#resEmpty').classList.add('hide');$('#run').classList.add('hide');
+    $$('#res input, #res select').forEach(e=>e.addEventListener('input',score));$$('#res input[type=checkbox]').forEach(e=>e.addEventListener('change',score));
+    renderMath($('#res'));score();$('#vysledky').scrollIntoView({behavior:'smooth'});}
+  function score(){const t=$$('#resT .tp').reduce((s,e)=>s+ +e.value,0);let p=0;const rows=[];
+    $$('#resP .pq').forEach(q=>{const cb=[...q.querySelectorAll('input[type=checkbox]')].reduce((s,e)=>s+(e.checked?+e.dataset.p:0),0);const man=q.querySelector('.pm').value;const v=man!==''?Math.min(10,Math.max(0,+man)):cb;q.querySelector('.ps').textContent=v;p+=v;rows.push([q.dataset.topic,+q.dataset.kap,v]);});
+    $('#sT').textContent=t;$('#sP').textContent=p;window.Postup&&Postup.exam(t+p,80,t>=7,'test '+t+'/10');$('#sS').textContent=t>=7?t+p:0;
+    const st=$('#sVerdict');if(t<7){st.className='status warn';st.textContent=`Test ${t}/10 je pod minimem 7 b: u skutečné zkoušky by se písemka neopravovala a výsledek by byl 0 b. Trénuj rychlý test níže.`;}
+    else{st.className='status good';st.textContent=`Test splněn (${t}/10). Celkem ${t+p} z 80 bodů.`;}
+    $('#resTab').innerHTML='<tr><th class="l">Příklad</th><th>Body</th><th class="l">Doporučení</th></tr>'+rows.map(([n,k,v],i)=>`<tr><td class="l">${i+1}. ${n}</td><td>${v} / 10</td><td class="l">${v>=8?'<span style="color:var(--postup)">v pořádku</span>':`zopakuj <a href="kapitoly/${KAP[k]}.html" target="_blank">kapitolu ${k}</a>${v<5?' (pasti + řešené příklady)':' (pasti)'}`}</td></tr>`).join('');}
+  $('#submit').onclick=()=>{const go=()=>submit(false);(window.Postup?Postup.ask:(m,f)=>{if(confirm(m))f();})('Odevzdat zkoušku?',go,'Odevzdat','Ještě ne');};
+})();
+
+/* --- quick test generator --- */
+(function(){
+  const r=rnd,nz=rndNZ;const vt=v=>'['+v.join(',')+']';const mT=M=>'\\begin{pmatrix}'+M.map(x=>x.join('&')).join('\\\\')+'\\end{pmatrix}';
+  const dot3=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);const det3=M=>M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])-M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])+M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0]);
+  const G={
+    det2:()=>{const A=[[r(-5,5),r(-5,5)],[r(-5,5),r(-5,5)]];const d=A[0][0]*A[1][1]-A[0][1]*A[1][0];return {q:`Nechť $A=${mT(A)}$. Určete $|A|$.`,kind:'num',ans:String(d),why:`$|A|=${A[0][0]}\\cdot${A[1][1]<0?'('+A[1][1]+')':A[1][1]}-${A[0][1]<0?'('+A[0][1]+')':A[0][1]}\\cdot${A[1][0]<0?'('+A[1][0]+')':A[1][0]}=${d}$.`};},
+    inv2:()=>{const k=nz(-3,3),m=r(-2,2),sg=Math.random()<.5?1:-1;let A=[[1+k*m,k],[m,1]];if(sg<0)A=[A[1],A[0]];const d=A[0][0]*A[1][1]-A[0][1]*A[1][0];const I=[[A[1][1]/d,-A[0][1]/d],[-A[1][0]/d,A[0][0]/d]].map(r=>r.map(x=>x+0));
+      return {q:`Určete inverzní matici k $A=${mT(A)}$.`,kind:'mat',ans:I.map(x=>x.join(',')).join(';'),why:`$|A|=${d}$. $A^{-1}=\\frac1{${d}}\\begin{pmatrix}${A[1][1]}&${-A[0][1]}\\\\${-A[1][0]}&${A[0][0]}\\end{pmatrix}=${mT(I)}$. Zkouška $AA^{-1}=I$.`};},
+    det3:()=>{const A=[[nz(-3,3),0,0],[r(-4,4),nz(-3,3),0],[r(-4,4),r(-4,4),nz(-3,3)]];const T=Math.random()<.5?A:A[0].map((_,j)=>A.map(x=>x[j]));const d=A[0][0]*A[1][1]*A[2][2];
+      return {q:`Nechť $A=${mT(T)}$. Určete $|A|$.`,kind:'num',ans:String(d),why:`Trojúhelníková matice: součin diagonály $${A[0][0]}\\cdot${A[1][1]}\\cdot${A[2][2]}=${d}$.`};},
+    detk:()=>{const A=[[r(-3,3),r(-3,3)],[r(-3,3),r(-3,3)]];const d=A[0][0]*A[1][1]-A[0][1]*A[1][0];const t=r(0,2);
+      if(t===0){const k=nz(-3,3);return {q:`Nechť $A=${mT(A)}$. Určete $|${k}A|$.`,kind:'num',ans:String(k*k*d),why:`$|kA|=k^2|A|$ pro 2×2: $${k*k}\\cdot${d<0?'('+d+')':d}=${k*k*d}$.`};}
+      const B=[[r(-3,3),r(-3,3)],[r(-3,3),r(-3,3)]];const e=B[0][0]*B[1][1]-B[0][1]*B[1][0];
+      return {q:`Nechť $A=${mT(A)}$, $B=${mT(B)}$. Určete $|A\\cdot B${t===2?'^T':''}|$.`,kind:'num',ans:String(d*e),why:`$|AB${t===2?'^T':''}|=|A|\\cdot|B|=${d}\\cdot${e<0?'('+e+')':e}=${d*e}$ (součin nemusíš počítat).`};},
+    abt:()=>{const A=[[r(-2,3),r(-2,3),r(-2,3)],[r(-2,3),r(-2,3),r(-2,3)]],B=[[r(-2,3),r(-2,3),r(-2,3)],[r(-2,3),r(-2,3),r(-2,3)]];const P=A.map(a=>B.map(b=>dot3(a,b)));
+      return {q:`Nechť $A=${mT(A)}$, $B=${mT(B)}$. Určete $A\\cdot B^T$.`,kind:'mat',ans:P.map(x=>x.join(',')).join(';'),why:`Prvek $(i,j)$ = $i$-tý řádek $A$ · $j$-tý řádek $B$: $${mT(P)}$.`};},
+    orth:()=>{const u=[nz(-1,1),r(-3,3),r(-3,3)],v2=r(-3,3),v3=r(-3,3);const x=-(u[1]*v2+u[2]*v3)/u[0];
+      return {q:`Nechť $u=${vt(u)}$. Doplňte $x$ tak, aby $v=[x,${v2},${v3}]$ byl ortogonální k $u$.`,kind:'num',ans:String(x+0),why:`$u\\cdot v=${u[0]}x+${u[1]*v2+u[2]*v3}=0\\Rightarrow x=${x+0}$.`};},
+    flin:()=>{const n=Math.random()<.5?2:3;const fu=Array.from({length:n},()=>r(-3,3)),fv=Array.from({length:n},()=>r(-3,3));const a=nz(-3,3),b=nz(-3,3);const res=fu.map((x,i)=>a*x+b*fv[i]);const cf=(k,v,first)=>(k<0?'-':(first?'':'+'))+(Math.abs(k)===1?'':Math.abs(k))+v;const ex=cf(a,'u',true)+cf(b,'v',false);const exf=cf(a,'f(u)',true)+cf(b,'f(v)',false);
+      return {q:`$f$ je lineární zobrazení, $f(u)=${vt(fu)}^T$, $f(v)=${vt(fv)}^T$. Určete $f(${ex})$.`,kind:'vec',ans:res.join(','),why:`$f(${ex})=${exf}=${vt(res)}^T$.`};},
+    bod:()=>{const P=[r(-3,3),r(-3,3),r(-3,3)],s=[nz(-2,2),nz(-2,2),r(-2,2)],t0=nz(-2,2);const B=P.map((x,i)=>x+t0*s[i]);const yes=Math.random()<.5;if(!yes)B[r(0,2)]+=nz(-1,1);
+      const ln=['x','y','z'].map((c,i)=>`${c}=${P[i]}${s[i]<0?'-':'+'}${Math.abs(s[i])===1?'':Math.abs(s[i])}t`.replace(/\+0t|-0t/,'')).join(',\\ ');
+      return {q:`Leží bod $B=${vt(B)}$ na přímce $p:\\ ${ln}$?`,kind:'yn',ans:yes?'ano':'ne',why:yes?`Ano, pro $t=${t0}$ dostaneme přesně $B$.`:`Ne: hodnota $t$ z jedné souřadnice nesedí v ostatních.`};},
+    komb:()=>{const a=[r(-2,2),r(-2,2),r(-2,2)],b=[r(-2,2),r(-2,2),r(-2,2)];const c=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];if(c.every(x=>x===0))return G.komb();
+      const al=nz(-2,2),be=nz(-2,2);const u=a.map((x,i)=>al*x+be*b[i]);const yes=Math.random()<.5;if(!yes){const k=c.findIndex(x=>x!==0);u[k]+=1;}const ok=dot3(u,c)===0;
+      return {q:`Je vektor $u=${vt(u)}$ lineární kombinací vektorů $${vt(a)}$, $${vt(b)}$?`,kind:'yn',ans:ok?'ano':'ne',why:ok?`Ano: $u=${al}\\cdot${vt(a)}${be<0?'':'+'}${be}\\cdot${vt(b)}$.`:'Ne: soustava $\\alpha a+\\beta b=u$ je sporná (třetí rovnice nesedí), resp. $\\det(a,b,u)\\ne0$.'};},
+    baze:()=>{const u=[r(-2,2),r(-2,2),r(-2,2)],v=[r(-2,2),r(-2,2),r(-2,2)];let w=[r(-2,2),r(-2,2),r(-2,2)];if(Math.random()<.45){const a=nz(-1,2),b=nz(-1,1);w=u.map((x,i)=>a*x+b*v[i]);}const d=det3([u,v,w]);
+      return {q:`Tvoří vektory $${vt(u)}$, $${vt(v)}$, $${vt(w)}$ bázi prostoru $V_3(\\mathbb R)$?`,kind:'yn',ans:d!==0?'ano':'ne',why:`Determinant z vektorů je $${d}$ → ${d!==0?'nezávislé, <b>ano</b>':'závislé, <b>ne</b>'}.`};},
+    soust:()=>{const x=r(-4,4),y=r(-4,4);let A;do{A=[[nz(-3,3),r(-3,3)],[r(-3,3),nz(-3,3)]];}while(A[0][0]*A[1][1]-A[0][1]*A[1][0]===0);const b=A.map(a=>a[0]*x+a[1]*y);
+      const eq=(a,c)=>`${a[0]===1?'':a[0]===-1?'-':a[0]}x${a[1]===0?'':(a[1]<0?'-':'+')+(Math.abs(a[1])===1?'':Math.abs(a[1]))+'y'}&=${c}`;
+      return {q:`Na množině reálných čísel řešte soustavu $\\begin{aligned}${eq(A[0],b[0])}\\\\${eq(A[1],b[1])}\\end{aligned}$ (zapiš $[x,y]$).`,kind:'vec',ans:x+','+y,why:`Jediné řešení ($|A|\\ne0$): $[x,y]=[${x},${y}]$. Ověř dosazením.`};},
+    obj:()=>{const u=[r(-3,3),r(-3,3),r(-3,3)];if(u.every(x=>!x))u[0]=1;let v;const dep=Math.random()<.5;if(dep){const k=[-2,-1,2,3][r(0,3)];v=u.map(x=>k*x);}else{do{v=[r(-3,3),r(-3,3),r(-3,3)];}while([u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]].every(x=>x===0));}
+      return {q:`Jaký geometrický objekt je $\\langle${vt(u)},${vt(v)}\\rangle$?`,kind:'ch',opts:['bod','přímka','rovina','celý prostor V₃'],ans:dep?'1':'2',why:dep?'Vektory jsou násobky, dimenze 1 → <b>přímka</b> počátkem.':'Vektory jsou nezávislé, dimenze 2 → <b>rovina</b> počátkem.'};},
+    tr:()=>{const m=r(2,3),n=m===2?3:2;const A=Array.from({length:m},()=>Array.from({length:n},()=>r(-4,5)));const T=A[0].map((_,j)=>A.map(x=>x[j]));
+      return {q:`Nechť $A=${mT(A)}$. Určete $A^T$.`,kind:'mat',ans:T.map(x=>x.join(',')).join(';'),why:`Řádky se stanou sloupci: $A^T=${mT(T)}$ (typ ${n}×${m}).`};},
+    hom:()=>{const ch=['právě tři','aspoň tři','nejvýše tři','žádné'];return {q:`O čtvercové matici $A$ typu 3×3 víme, že $|A|=0$. Kolik řešení má soustava $A\\cdot[x,y,z]^T=[0,0,0]^T$?`,kind:'ch',opts:ch,ans:'1',why:'Homogenní soustava má vždy $o$; $|A|=0$ → $h(A)<3$ → <b>nekonečně mnoho</b>, tedy „aspoň tři“.'};},
+    pet:()=>{const p=nz(-3,4),q=nz(-3,4),c=r(-6,6),k=[2,3,-2,-1,4][r(0,4)];const swap=Math.random()<.5;
+      return {q:`Doplňte $a,b\\in\\mathbb R$ tak, aby soustava $\\begin{aligned}${p}x${q<0?'':'+'}${q}y&=${c}\\\\${k*p}x+${swap?'b':'a'}y&=${swap?'a':'b'}\\end{aligned}$ měla minimálně pět řešení (zadej $a$, $b$).`,kind:'vec',ans:(swap?[k*c,k*q]:[k*q,k*c]).join(','),
+        why:`Pět a víc řešení = nekonečně mnoho → 2. rovnice musí být ${k}-násobkem 1.: koeficient u $y$ je $${k*q}$, pravá strana $${k*c}$. Tedy $a=${swap?k*c:k*q}$, $b=${swap?k*q:k*c}$.`};},
+    sub:()=>{const u=[r(-3,3),r(-3,3),nz(-3,3)];const k=[2,-1,3,-2][r(0,3)];const v=u.map(x=>k*x);const yes=Math.random()<.5;if(!yes)v[r(0,2)]+=1;
+      return {q:`Nechť $L_1=\\langle${vt(u)}\\rangle$, $L_2=\\langle${vt(v)}\\rangle$. Platí $L_1\\subseteq L_2$?`,kind:'yn',ans:yes?'ano':'ne',why:yes?`$${vt(v)}=${k}\\cdot${vt(u)}$, obě jsou tatáž přímka → <b>ano</b>.`:'Vektory nejsou násobky, $u\\notin L_2$ → <b>ne</b>.'};},
+    norm:()=>{const v=[r(-4,4),r(-4,4),nz(-4,4)];const n2=dot3(v,v);const sq=Math.sqrt(n2);const isInt=Number.isInteger(sq);
+      return {q:`Nechť $v=${vt(v)}$. Určete $\\|v\\|$ vzhledem k obvyklému skalárnímu součinu.`,kind:'sqrt',ans:String(sq),why:`$\\|v\\|=\\sqrt{v\\cdot v}=\\sqrt{${n2}}${isInt?'='+sq:''}$.`};}
+  };
+  const keys=Object.keys(G);let cur=[],tested=0,passed=0;
+  function newTest(){const pick=shuffle(keys.slice()).slice(0,5);cur=pick.map(k=>G[k]());
+    $('#rtBox').innerHTML=cur.map((q,i)=>`<div class="tq" data-k="${i}"><span class="n">${i+1}.</span>${q.q}${ansHTML(q.kind,q.ans,q.opts||[])}<div class="why">${q.why}</div></div>`).join('');$('#rtRes').className='status';$('#rtRes').textContent='';renderMath($('#rtBox'));}
+  $('#rtNew').onclick=newTest;
+  $('#rtCheck').onclick=()=>{let s=0;$$('#rtBox .tq').forEach((b,i)=>{const ok=ansCheck(cur[i].kind,cur[i].ans,b);if(ok)s+=2;b.classList.add('graded');let m=b.querySelector('.mark');if(!m){m=document.createElement('span');b.querySelector('.ans').appendChild(m);}m.className='mark '+(ok?'ok':'no');m.textContent=ok?'✓ 2 b':'✗ 0 b';});
+    tested++;if(s>=7)passed++;const st=$('#rtRes');st.className='status '+(s>=7?'good':'warn');st.textContent=s>=7?`${s}/10: test splněn ✓`:`${s}/10: pod minimem 7 b. Projdi vysvětlení u chybných otázek.`;$('#rtStat').textContent=`splněno ${passed} z ${tested} testů`;};
+  window._rtInit=newTest;window._rtGen=G;
+})();
+
+/* --- bank --- */
+(function(){const items=[...$('#bankData').querySelectorAll('.item')];const types=[...new Set(items.map(i=>i.dataset.type))];let filt=null;
+  const bt=(n,v)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{filt=v;$$('#bkF button').forEach(x=>x.classList.toggle('primary',x===b));show(list());};$('#bkF').appendChild(b);return b;};
+  bt('Vše',null).classList.add('primary');types.forEach(t=>bt(t,t));
+  const list=()=>items.filter(i=>!filt||i.dataset.type===filt);
+  function card(i){return `<div class="item"><div class="muted" style="font-size:13px;margin-bottom:6px">${i.dataset.type}</div>${i.innerHTML.replace(/<div class="res">([\s\S]*?)<\/div>/,'<details class="reveal"><summary>Výsledek</summary><div>$1</div></details>')}${kapLink(i.dataset.kap)}</div>`;}
+  function show(arr){$('#bkOut').innerHTML=arr.map(card).join('');renderMath($('#bkOut'));}
+  $('#bkRand').onclick=()=>{const l=list();show([l[rnd(0,l.length-1)]]);};$('#bkAll').onclick=()=>show(list());
+  window._bkInit=()=>show([items[rnd(0,items.length-1)]]);})();
+
+window.addEventListener('load',()=>{renderMath($('#uvod'));renderMath($('#rtest'));window._rtInit();window._bkInit();onScroll();});
+</script>
+<script src="../postup.js" data-page="ILG/trenazer"></script>
+</body>
+</html>

@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IUS 09 · Architektura a návrh</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#0f1117;--card:#171a23;--card2:#1c202b;--line:#262b38;--text:#e6e8ee;--muted:#9aa3b2;
+  --def:#7aa2f7;--veta:#bb9af7;--postup:#9ece6a;--past:#f7768e;--tip:#e0af68;
+  --r:14px;--sh:0 6px 24px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;}
+code,.mono{font-variant-ligatures:none;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+a{color:var(--def)}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line);background:#0c0e13}
+nav.side .brand{font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+nav.side .ch{font-weight:700;font-size:19px;line-height:1.3;margin-bottom:22px}
+nav.side a{display:block;color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:9px;font-size:15px;border-left:3px solid transparent;transition:all .18s}
+nav.side a:hover{color:var(--text);background:#151821}
+nav.side .pn a{display:inline;padding:0;border:0;font-size:13px;color:var(--def);text-decoration:none}nav.side .pn a:hover{background:none;text-decoration:underline}
+nav.side a.active{color:var(--text);background:#171b26;border-left-color:var(--def)}
+nav.side .progress{height:4px;background:var(--line);border-radius:4px;margin:18px 0 6px;overflow:hidden}
+nav.side .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--veta));transition:width .2s}
+main{padding:40px 28px 120px}
+.wrap{max-width:760px;margin:0 auto}
+.wide{max-width:980px;margin:0 auto}
+section{padding-top:28px;margin-bottom:28px;scroll-margin-top:12px}
+h1{font-size:38px;line-height:1.15;margin:.2em 0 .3em;letter-spacing:-.01em}
+h2{font-size:27px;margin:0 0 .6em;letter-spacing:-.005em}
+h2 .num{color:var(--muted);font-weight:500;margin-right:.35em}
+h3{font-size:20px;margin:1.4em 0 .5em}
+p{margin:.6em 0}
+.muted{color:var(--muted)}
+.badge{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:#1f2430;border:1px solid var(--line);color:var(--muted);margin:0 6px 6px 0;white-space:nowrap}
+.badge.star{color:var(--tip);border-color:#4a3d25}
+.badge.src{color:var(--postup);border-color:#2f4523}
+.hero{background:radial-gradient(1200px 300px at 10% -20%,rgba(122,162,247,.18),transparent),radial-gradient(800px 300px at 100% 0,rgba(187,154,247,.14),transparent),var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--sh)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;box-shadow:var(--sh);margin:16px 0}
+.box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--def);border-radius:var(--r);padding:14px 20px;margin:16px 0;box-shadow:var(--sh)}
+.box>.lbl{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.box.def{border-left-color:var(--def)}.box.def>.lbl{color:var(--def)}
+.box.veta{border-left-color:var(--veta)}.box.veta>.lbl{color:var(--veta)}
+.box.postup{border-left-color:var(--postup)}.box.postup>.lbl{color:var(--postup)}
+.box.past{border-left-color:var(--past)}.box.past>.lbl{color:var(--past)}
+.box.tip{border-left-color:var(--tip)}.box.tip>.lbl{color:var(--tip)}
+.box ol,.box ul{margin:.4em 0;padding-left:1.3em}
+.ex{font-size:.94em;color:var(--muted);margin-top:.4em}
+.ex b{color:var(--text)}
+.ok{color:var(--postup)}.bad{color:var(--past)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid2>*{min-width:0}@media (max-width:700px){.grid2{grid-template-columns:1fr}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.must li{margin:.25em 0}
+.must .badge{margin:0 0 0 6px;font-size:12px;padding:1px 8px}
+/* buttons */
+button,.btn{font:inherit;font-size:15px;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#1f2430;color:var(--text);padding:7px 14px;transition:all .16s}
+button:hover{border-color:#3a4256;background:#252b39}
+button.primary{background:var(--def);color:#0f1117;border-color:var(--def);font-weight:600}
+button.primary:hover{filter:brightness(1.08)}
+button.ghost{background:transparent}
+button:disabled{opacity:.4;cursor:default}
+input[type=text],input[type=number],input.setin{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 10px;width:90px}
+input:focus{outline:none;border-color:var(--def)}
+input[type=range]{accent-color:var(--def);width:100%}
+/* steps */
+.steps{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--postup);border-radius:var(--r);padding:16px 20px;margin:18px 0;box-shadow:var(--sh)}
+.steps .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.steps .title{font-weight:700}
+.steps .task{margin:.5em 0 .8em;padding:10px 14px;background:#12151d;border-radius:10px;border:1px dashed var(--line)}
+.steps .step{display:none;padding:10px 0 10px 42px;position:relative;border-top:1px solid #1f2430;animation:fade .22s ease}
+.steps .step.on{display:block}
+.steps .step::before{content:attr(data-n);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:#1f2a1a;color:var(--postup);font-weight:700;font-size:14px;display:grid;place-items:center}
+.steps .step.final::before{content:"✓";background:var(--postup);color:#0f1117}
+.steps .ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* reveal */
+details.reveal{background:#12151d;border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 14px}
+details.reveal>summary{cursor:pointer;padding:9px 0;color:var(--muted);font-size:15px;list-style:none}
+details.reveal>summary::before{content:"▸ ";transition:.15s}
+details.reveal[open]>summary::before{content:"▾ "}
+details.reveal[open]>summary{color:var(--text)}
+details.reveal>div{padding:0 0 12px}
+.prob{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:14px 0;box-shadow:var(--sh)}
+.prob .q{margin-bottom:6px}
+.lvl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;margin-right:8px}
+.lvl.l1{background:#1d2b1a;color:var(--postup)}.lvl.l2{background:#2e2716;color:var(--tip)}.lvl.l3{background:#2d1820;color:var(--past)}
+/* viz */
+.viz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0;box-shadow:var(--sh)}
+.viz .vgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.viz svg{width:100%;height:auto;background:#0c0e13;border-radius:12px;border:1px solid var(--line);touch-action:none;user-select:none}
+.viz .katex svg{width:100%;height:inherit;background:none;border:0;border-radius:0;touch-action:auto}
+.viz .panel{font-size:15px}
+.readout{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:#12151d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+.readout .k{color:var(--muted)}
+.status{margin-top:10px;padding:8px 12px;border-radius:10px;font-weight:600;font-size:14.5px;background:#1f2430;transition:all .2s}
+.status.good{background:#1d2b1a;color:var(--postup)}
+.status.warn{background:#2e2716;color:var(--tip)}
+.toggles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.toggles label{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;background:#12151d;padding:4px 10px;border-radius:99px;border:1px solid var(--line);cursor:pointer}
+.handle{cursor:grab}
+.handle:active{cursor:grabbing}
+/* quiz */
+.quiz .qitem{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:12px 0}
+.quiz .opts{display:grid;gap:7px;margin-top:8px}
+.quiz .opt{text-align:left;background:#12151d}
+.quiz .opt.right{border-color:var(--postup);background:#1a2617}
+.quiz .opt.wrong{border-color:var(--past);background:#2a1820}
+.quiz .expl{display:none;margin-top:10px;font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.quiz .expl.on{display:block;animation:fade .2s}
+.score{position:sticky;bottom:14px;display:table;margin-left:auto;background:#1f2430;border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-weight:600}
+/* generator */
+.gen .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.gen .typebtn.sel{border-color:var(--def);color:var(--def)}
+.gen .task{font-size:18px;padding:14px 16px;background:#12151d;border-radius:12px;border:1px dashed var(--line);margin:10px 0}
+.gen .fb{margin-top:8px;font-weight:600}
+.streak{color:var(--tip);font-weight:700}
+/* summary */
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sumgrid .box{margin:0}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th .katex{text-transform:none}
+table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.katex{font-size:1.06em}
+.katex-display{margin:.7em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.mobilebar{display:none}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  main{min-width:0;overflow-x:clip}
+  .badge{white-space:normal}
+  table.t{display:block;overflow-x:auto;position:relative}
+  .prob,.box,.steps,.hero li,.card{overflow-x:auto}
+  nav.side{display:none}
+  .mobilebar{display:flex;position:sticky;top:0;z-index:5;background:#0c0e13ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 12px;gap:6px;overflow-x:auto}
+  .mobilebar a{white-space:nowrap;font-size:13px;color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+  .mobilebar a.active{color:var(--text);border-color:var(--def)}
+  main{padding:20px 14px 80px}
+  h1{font-size:30px}
+  .viz .vgrid,.grid2,.grid3,.sumgrid{grid-template-columns:1fr}
+  .hero{padding:22px}
+}
+@media print{
+  :root{--bg:#fff;--card:#fff;--card2:#fff;--line:#ccc;--text:#111;--muted:#444}
+  body{background:#fff;color:#111;font-size:12pt}
+  nav.side,.mobilebar,.steps .ctrl,.gen,.viz .toggles,button{display:none!important}
+  .layout{display:block}
+  .steps .step{display:block!important}
+  .quiz .expl{display:block}
+  .card,.box,.steps,.prob,.viz,.hero,.quiz .qitem{box-shadow:none;background:#fff}
+  section{break-inside:avoid-page}
+}
+/* ---- IUS doplňky ---- */
+.dg{width:100%;height:auto;background:#0c0e13;border-radius:12px;border:1px solid var(--line);display:block}
+.dgwrap{overflow-x:auto;margin:10px 0;-webkit-overflow-scrolling:touch}
+.dgwrap .dg{min-width:var(--minw,0)}
+.dg .bx rect.b{fill:#171b26;stroke:#6b7489;stroke-width:1.4}
+.dg .bx rect.h{fill:#1d2232}
+.dg .bx line{stroke:#6b7489;stroke-width:1}
+.dg .bx text{fill:var(--text);font:13px "JetBrains Mono",ui-monospace,monospace;dominant-baseline:central}
+.dg .bx text.t{font:700 14px Inter,system-ui,sans-serif;text-anchor:middle}
+.dg .bx text.st{font:12px Inter,system-ui,sans-serif;fill:var(--muted);text-anchor:middle}
+.dg .bx tspan.pk{fill:var(--tip);font-size:11.5px}
+.dg .bx tspan.dk{fill:var(--veta);font-size:11.5px}
+.dg .bx.weak rect.b{stroke:var(--veta);stroke-width:2;stroke-dasharray:6 3}
+.dg .bx.obj text.t{text-decoration:underline}
+.dg .bx.attr rect.b{fill:#191d17;stroke:#5d7a45;stroke-dasharray:4 3}
+.dg .lk path,.dg .lk line{stroke:#8a93a8;stroke-width:1.5;fill:none}
+.dg .lk.dash path{stroke-dasharray:6 4}
+.dg .lk text{fill:var(--text);font:12.5px Inter,system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+.dg .lk text.nm{font-weight:600;fill:#c8d3f5}
+.dg .lk text.mu{fill:var(--tip);font:600 12.5px "JetBrains Mono",ui-monospace,monospace}
+.dg .lk text.idf{fill:var(--veta);font-size:11px}
+.dg .lk rect.bg{fill:#0c0e13}
+.dg .lk .mk{fill:#0c0e13;stroke:#8a93a8;stroke-width:1.5}
+.dg .lk .mk.f{fill:#8a93a8}
+.dg .lk .attrln{stroke:#5d7a45;stroke-dasharray:4 3}
+.dg .bad rect.b,.dg .lk.bad path{stroke:var(--past)!important;stroke-width:2.6!important}
+.dg .lk.bad text.nm,.dg .bad text.t{fill:var(--past)}
+.dg .good rect.b,.dg .lk.good path{stroke:var(--postup)!important;stroke-width:2.6!important}
+.dg .mark{fill:var(--past);font:700 13px Inter,system-ui,sans-serif}
+.dg .markc{fill:#2a1820;stroke:var(--past);stroke-width:1.4}
+.dg .ll{stroke:#4b5570;stroke-dasharray:5 4}
+.dg .msg line,.dg .msg path{stroke:#c8d3f5;stroke-width:1.4;fill:none}
+.dg .msg.ret line{stroke-dasharray:5 4;stroke:#8a93a8}
+.dg .msg text{fill:var(--text);font:12.5px "JetBrains Mono",ui-monospace,monospace;text-anchor:middle}
+.dg .msg.cur line,.dg .msg.cur path{stroke:var(--postup);stroke-width:2.4}
+.dg .msg.cur text{fill:var(--postup);font-weight:700}
+.dg .act{fill:#252b3a;stroke:#6b7489}
+.dg .cm text{fill:var(--text);font:12.5px "JetBrains Mono",ui-monospace,monospace}
+.dg .cm text.cur{fill:var(--postup);font-weight:700}
+.dg .cm line.ar{stroke:#c8d3f5;stroke-width:1.4}
+.dg .q text{fill:var(--muted);font:12px Inter,system-ui,sans-serif}
+/* tagger */
+.tagpal{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;position:sticky;top:0;z-index:3;background:var(--card);padding:6px 0}
+.tagpal button{font-size:14px;padding:5px 11px}
+.tagpal button.sel{outline:2px solid currentColor;outline-offset:1px}
+.tagtxt{line-height:2.05;font-size:16px;background:#12151d;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.tg{cursor:pointer;border-radius:6px;padding:2px 3px;border-bottom:2px dotted #4b5570;transition:background .15s}
+.tg:hover{background:#1f2430}
+.c-E{color:#7aa2f7}.c-A{color:#c0caf5}.c-K{color:#e0af68}.c-R{color:#9ece6a}.c-V{color:#73daca}.c-X{color:#9aa3b2}
+.tg.t-E{background:rgba(122,162,247,.22);border-bottom-color:#7aa2f7}
+.tg.t-A{background:rgba(192,202,245,.13);border-bottom-color:#c0caf5}
+.tg.t-K{background:rgba(224,175,104,.22);border-bottom-color:#e0af68}
+.tg.t-R{background:rgba(158,206,106,.2);border-bottom-color:#9ece6a}
+.tg.t-V{background:rgba(115,218,202,.2);border-bottom-color:#73daca}
+.tg.t-X{background:rgba(154,163,178,.16);border-bottom-color:#9aa3b2;text-decoration:line-through}
+.tg.ok{box-shadow:inset 0 -3px 0 var(--postup)}
+.tg.no{box-shadow:inset 0 -3px 0 var(--past);background:rgba(247,118,142,.18)}
+.tg sup{font-size:10px;font-weight:700;margin-left:2px}
+.taglist{font-size:15px;margin:10px 0}
+.taglist li{margin:4px 0}
+/* kartičky */
+.fc{perspective:1000px;margin:12px 0}
+.fc .card3{min-height:170px;background:#12151d;border:1px solid var(--line);border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;transition:border-color .2s}
+.fc .card3:hover{border-color:#3a4256}
+.fc .front{font-size:20px;font-weight:600;text-align:center}
+.fc .back{font-size:16px;color:var(--text);animation:fade .2s}
+.fc .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:6px;gap:8px;flex-wrap:wrap}
+.fc .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+/* odpověď vlastními slovy */
+.ans{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tip);border-radius:var(--r);padding:14px 20px;margin:16px 0;box-shadow:var(--sh)}
+.ans .qq{font-weight:600}
+.ans textarea{width:100%;min-height:110px;font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;margin:10px 0 6px;resize:vertical}
+.ans textarea:focus{outline:none;border-color:var(--tip)}
+.ans .model{display:none;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.ans .model.on{display:block;animation:fade .2s}
+.ans .rub label{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:6px 0;cursor:pointer}
+.ans .rub input{margin-top:5px;accent-color:var(--postup);flex:none}
+.ans .pts{font-weight:700;color:var(--tip)}
+/* výběr z možností v řádcích */
+.choice{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+.choice select{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:5px 8px;max-width:100%}
+.choice .r{grid-column:1/-1;font-size:14px;color:var(--muted);margin:-2px 0 6px}
+.cmpt{width:100%}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
+.kv div{background:#12151d;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--muted)}
+.kv div b{display:block;font-size:20px;color:var(--text)}
+.kv div.good{border-color:var(--postup)}.kv div.good b{color:var(--postup)}
+.kv div.bad{border-color:var(--past)}.kv div.bad b{color:var(--past)}
+pre.code{font-variant-ligatures:none;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;line-height:1.55;background:#0c0e13;border:1px solid var(--line);border-radius:12px;padding:12px 0;overflow-x:auto;margin:10px 0}
+pre.code .ln{display:block;padding:0 14px 0 0;white-space:pre}
+pre.code .ln::before{content:attr(data-n);display:inline-block;width:2.6em;padding-right:.9em;text-align:right;color:#4b5570}
+pre.code .ln.hit{background:rgba(158,206,106,.16)}
+pre.code .ln.miss{background:rgba(247,118,142,.12)}
+pre.code .ln.cur{box-shadow:inset 4px 0 0 var(--tip)}
+.kw{color:#bb9af7}.cm2{color:#6b7385}.nu{color:#ff9e64}.st2{color:#9ece6a}
+.tl{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:8px 0}
+.tl div{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#0f1117;overflow:hidden;white-space:nowrap}
+.tl .up{background:var(--postup)}.tl .dn{background:var(--past)}.tl .sv{background:var(--tip)}
+@media (max-width:900px){.choice{grid-template-columns:1fr}.fc .front{font-size:18px}.tagtxt{font-size:15px}}
+@media print{.dg{background:#fff}.dg .bx rect.b{fill:#fff;stroke:#333}.dg .bx rect.h{fill:#eee}.dg .bx text,.dg .lk text,.dg .msg text,.dg .cm text{fill:#111}.dg .lk path,.dg .msg line{stroke:#333}.ans .model{display:block}.ans textarea,.tagpal{display:none}.fc .back{display:block}}
+main select{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;max-width:100%}
+.dg .bx.abs text.t{font-style:italic}
+
+.ocl{width:100%;border-collapse:collapse;font-size:15px}
+.ocl td,.ocl th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.ocl input{width:70px}
+.oclr{font-variant-ligatures:none;font-family:"JetBrains Mono",monospace;font-size:14px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+.oclr .v{font-weight:700}.oclr .v.t{color:var(--postup)}.oclr .v.f{color:var(--past)}
+.oclr div.muted{font-family:Inter,system-ui,sans-serif}
+
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side" id="side">
+  <div class="brand">IUS · Softwarové inženýrství</div>
+  <div class="ch">9 · Architektura a návrh</div>
+  <a href="#uvod">Co musíš umět</a>
+  <a href="#intuice">Intuice</a>
+  <a href="#teorie">Teorie</a>
+  <a href="#viz">Interaktivně</a>
+  <a href="#pasti">Časté chyby</a>
+  <a href="#odpovedi">Odpověz vlastními slovy</a>
+  <a href="#generator">Generátor úloh</a>
+  <a href="#kviz">Kvíz</a>
+  <a href="#shrnuti">Tahák kapitoly</a>
+  <div class="progress"><i id="prog"></i></div>
+  <div class="muted pn" style="font-size:13px">Předchozí: <a href="IUS_08_spolehlivost_sla.html">8 · Spolehlivost, dostupnost, SLA</a><br>Další: <a href="IUS_10_pravo_kvalita.html">10 · Právo a kvalita</a><br><a href="../IUS_trenazer_zkousky.html">Trenažér</a> · <a href="../IUS_tahak.html">Tahák</a> · <a href="../index.html">Přehled IUS</a></div>
+</nav>
+<main>
+<div class="mobilebar" id="mbar"><a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#pasti">Chyby</a><a href="#odpovedi">Odpovědi</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a><a href="../index.html">↑ Přehled</a></div>
+<section id="uvod" class="wrap" data-nav="Co musíš umět" data-short="Úvod">
+  <div class="hero">
+    <span class="badge">IUS · kapitola 9 z 10</span>
+    <span class="badge star">Priorita ★</span>
+    <span class="badge">≈ 1,5 h studia</span>
+    <span class="badge src">otázka 1–2 (4–6 b)</span>
+    <h1>Architektura a návrh: MVC, principy návrhu, OCL</h1>
+    <p class="muted">Tato témata padla na zkoušce zatím jen jednou (2019/20: ADP, MVC, OCL s triviálním příkladem), proto mají nejnižší prioritu. Princip MVC a Observer ale potřebuješ i k převodům diagramů a dobře se učí z obrázku.</p>
+    <h3 style="margin-top:1em">Co musíš umět ke zkoušce</h3>
+    <ul class="must">
+      <li>MVC: role modelu, pohledu a řadiče, kdy použít, výhody a nevýhody, vazba na Observer <span class="badge src">19-20/2 (6 b)</span></li>
+      <li>Acyclic Dependencies Principle a jak cyklus odstranit pomocí DIP <span class="badge src">19-20/1 (6 b)</span></li>
+      <li>OCL: k čemu je, typy omezení a jednoduchý příklad <span class="badge src">19-20/4</span></li>
+      <li>SOLID a DRY, LSP na příkladu kružnice a elipsy <span class="badge src">přednáška 4</span></li>
+      <li>Vrstvená architektura a klient-server, návrhové vzory a jejich kategorie <span class="badge src">přednášky 5, 6</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="intuice" class="wrap" data-nav="Intuice">
+  <h2><span class="num">01</span>Intuice</h2>
+  <p>Architektura odpovídá na otázku, <b>jak je systém organizovaný</b>: z jakých částí se skládá a jak spolu mluví. Dobrá architektura umožní změnit jednu část bez rozbití ostatních. Proto se v celé kapitole opakuje jedna myšlenka: <b>oddělit, co se mění, od toho, co zůstává</b>, a hlídat směr závislostí.</p>
+  <p>MVC odděluje data (model) od jejich zobrazení (view): tabulka a graf ukazují stejná čísla. ADP říká, že závislosti mezi balíčky nesmí jít v kruhu, jinak změna kdekoli v kruhu zasáhne všechny. OCL je přesný jazyk na podmínky, které do diagramu tříd nenakreslíš („zákazník má aspoň 18 let“).</p>
+</section>
+
+<section id="teorie" class="wrap" data-nav="Teorie">
+  <h2><span class="num">02</span>Teorie z přednášek 4–6</h2>
+  <div class="box def"><div class="lbl">Návrh architektury (přednáška 6)</div>
+    Zaměřuje se na to, <b>jak má být systém organizován</b>; identifikuje komponenty, jejich vztahy a komunikaci. Vytváří se na počátku vývoje (v iterativním vývoji většinou po první iteraci) a spojuje návrh se specifikací požadavků. Základ je <b>dekompozice</b> do komponent či podsystémů.<br>
+    <b>Architektonický vzor</b>: abstraktní popis dobré vyzkoušené praxe, ověřený na různých systémech; má obsahovat vhodnost použití a silné a slabé stránky.
+  </div>
+  <div class="box veta"><div class="lbl">Model-View-Controller</div>
+    <b>Odděluje prezentaci a interakci od systémových dat.</b><br>
+    <b>Model</b>: zapouzdřuje data a stav aplikace, informuje pohledy o změnách stavu. <b>View</b>: zobrazuje model, posílá uživatelské události řadiči. <b>Controller</b>: mění model na základě akcí uživatele, vybírá pohledy.<br>
+    Ve webové aplikaci: Model = databáze a business logika, View = dynamické stránky a formuláře, Controller = zpracování HTTP a validace dat.<br>
+    <b>Kdy použít</b>: více způsobů zobrazení a interakce nad stejným modelem; budoucí požadavky na zobrazení nejsou známé. <b>Výhody</b>: data se mění nezávisle na reprezentaci a naopak, podpora více pohledů. <b>Nevýhody</b>: vyšší režie u jednoduchých modelů a interakcí.<br>
+    <b>Problém</b>: jak aktualizovat pohled, když model o pohledech nic neví? Řešení: <b>návrhový vzor Observer</b>.
+  </div>
+  <div class="box def"><div class="lbl">Observer (vzor chování)</div>
+    Definuje závislost <b>1 ku N</b> mezi objekty: při změně stavu objektu (subjekt, model) jsou automaticky informovány všechny závislé objekty (pozorovatelé, pohledy). Subjekt zná jen abstraktní rozhraní pozorovatele (<code>attach</code>, <code>detach</code>, <code>notify</code> → <code>update</code>), konkrétní klient nemusí znát závislé objekty.
+  </div>
+  <div class="box def"><div class="lbl">Vrstvená architektura a klient-server</div>
+    <b>Vrstvy</b>: každá vrstva poskytuje služby vyšší vrstvě, nejnižší je jádro; vrstvu lze změnit nebo přidat bez úpravy nižších. Výhody: snadnější údržba, znovupoužití i výměna celé vrstvy, práci lze rozdělit mezi týmy. Nevýhody: čisté oddělení je v praxi těžké, opakované zpracování na vrstvách zpomaluje.<br>
+    <b>Klient-server</b>: funkcionalita rozdělena do služeb na nezávislých serverech, klienti k nim přistupují. Hodí se pro sdílená data z mnoha míst a proměnlivou zátěž (replikace). Výhody: distribuce po síti, služby dostupné všem. Nevýhody: server je jeden bod (útoky denial of service), výkon závisí na síti, správa serverů jiné organizace.
+  </div>
+  <div class="box veta"><div class="lbl">Principy OO návrhu (přednáška 4)</div>
+    Proč: špatný návrh = změna vyžaduje úpravy na mnoha místech, rozbije nesouvisející části, znovupoužití je dražší než napsat znovu.<br>
+    <b>SOLID</b> (Robert C. Martin):<br>
+    <b>S</b>RP: třída má jedinou zodpovědnost, jediný důvod ke změně (zodpovědnost ≠ metoda).<br>
+    <b>O</b>CP: třída otevřená pro rozšíření, uzavřená pro modifikace (rozšířit bez změny kódu).<br>
+    <b>L</b>SP: odvozené třídy musí být zaměnitelné za bázové; klient bázové třídy pokračuje bez chyby i s potomkem. Potomek musí dodržet <b>kontrakt</b> (pre- a postconditions) předka.<br>
+    <b>I</b>SP: klient nemá záviset na rozhraní, které nepoužívá (menší specializovaná rozhraní).<br>
+    <b>D</b>IP: závislost na abstraktním, ne na konkrétním; závislosti směřují od konkrétního k abstraktnímu (rozhraní, abstraktní třídy). Důsledek: méně závislostí, implementace jde snadno vyměnit.<br>
+    <b>ADP</b> (Acyclic Dependencies Principle): <b>závislosti mezi balíky nesmí tvořit cykly</b>; minimum závislostí = jednodušší údržba a vydávání verzí (méně závislých balíků k testování). Cyklus ⇒ velký počet závislých balíků. <b>Cyklus se odstraní pomocí DIP</b>: do balíku, který má záviset, se vloží rozhraní, druhý balík ho implementuje, a hrana se otočí.<br>
+    <b>DRY</b> (Don't Repeat Yourself): neopakuj stejný kód; opakovaný kód → metoda, soubor opakujících se metod → obecnější třída.
+  </div>
+  <div class="box past"><div class="lbl">LSP: kružnice a elipsa</div>
+    Kružnice je elipsa se stejnými ohnisky. Když <code>Circle extends Ellipse</code>, kód <code>Ellipse e = new Circle(); e.setFoci(a, b); assert e.getFocusA() == a; assert e.getFocusB() == b;</code> selže: kružnice porušuje kontrakt elipsy, a tak není zastupitelná. Řešení: nemodifikovatelný objekt bez <code>setFoci</code>, jen konstruktory; kružnice je pak elipsa se stejnými ohnisky a samostatnou třídu nepotřebuje.
+  </div>
+  <div class="box def"><div class="lbl">Rozhraní × implementace</div>
+    <b>Signatura</b>: formální podoba operace (název, typy), kontroluje ji překladač. <b>Kontrakt</b>: sémantika a podmínky operace (preconditions…), překladač ji nezkontroluje. <b>Implementace</b>: realizuje signatury a kontrakty a má se skrývat.
+  </div>
+  <div class="box veta"><div class="lbl">OCL (Object Constraint Language, přednáška 5)</div>
+    UML graficky nezachytí všechny závislosti; slovní poznámka je nejednoznačná a komplikuje automatické konverze ⇒ <b>jednoznačný formální jazyk OCL</b>. Je součástí standardu OMG pro UML, <b>deklarativní</b>, <b>není to programovací jazyk</b> a nevyžaduje silný matematický základ. Definuje omezení, podmínky a dotazy nad modely (zpřesňuje modely), umožňuje transformace modelů.<br>
+    <b>Typy omezení</b>: <b>invariant</b> (vždy platí pro všechny instance), <b>precondition</b> (platí před provedením operace), <b>postcondition</b> (platí těsně po ukončení operace), <b>guard</b> (platí před provedením přechodu mezi stavy).<br>
+    <b>Knihovna</b>: typy Boolean, Integer, Real, String; kolekce Collection, Set, OrderedSet, Bag, Sequence; operace and, or, &lt;, size, includes, count, forAll, select…<br>
+    <b>Využití</b>: podmínky pro vykonání metod, invarianty tříd, počáteční hodnoty atributů, tělo operace.
+<pre class="code">context Customer inv: age >= 18
+
+context Salesperson inv:
+  clients-&gt;size() &lt;= 100 and clients-&gt;forAll(c: Customer | c.age &gt;= 40)
+
+context Customer::age : Integer
+  init: 18
+
+context Salesperson::sell(item: Thing): Real
+  pre:  self.sellableItems->includes(item)
+  post: not self.sellableItems->includes(item) and result = item.price
+
+self.clients->select(c: Customer | c.age > 50)</pre>
+  </div>
+  <div class="box def"><div class="lbl">Návrhové vzory (přednáška 5)</div>
+    Vzor je <b>šablona řešení</b> opakujícího se návrhového problému, ne implementace. Prvky: <b>název</b>, <b>problém</b> (kdy použít), <b>řešení</b> (prvky, vztahy, spolupráce, abstraktně), <b>důsledky</b> (kompromisy, náklady a výhody). Zdroj: Gamma a kol. (23 vzorů).<br>
+    <table class="cmpt"><tr><th>Tvořivé</th><th>Strukturální</th><th>Chování</th></tr>
+    <tr><td>Factory Method, Abstract Factory, Singleton, Prototype, Builder</td><td>Adapter, Decorator, Facade, Bridge, Flyweight, Composite, Proxy</td><td>Interpreter, Iterator, Visitor, Memento, Observer, Mediator, Command, Chain of Responsibility, State, Strategy</td></tr></table>
+  </div>
+  <div class="box def"><div class="lbl">Komplexní modelování (přednáška 6)</div>
+    Problémová doména (system-as-is) × doména řešení (system-to-be). Konceptuální modely: <b>doménový model</b> (koncepty domény, diagram analytických tříd, slovníček), <b>model architektury</b> (diagram tříd a balíčků), <b>modely chování</b> (případy užití, aktivity, stavy), <b>modely interakce</b> (sekvenční, komunikace), <b>modely struktury</b> (návrhové třídy), <b>datový model</b> (ERD, odlehčený diagram tříd). Hledání tříd: podstatná jména → třídy a atributy, slovesa → odpovědnosti, <b>CRC štítky</b> (Class, Responsibilities, Collaborators; Beck a Cunningham 1989). Konceptuální třída má 3 až 5 odpovědností a nestojí osamoceně.
+  </div>
+</section>
+
+<section id="viz" class="wide" data-nav="Interaktivně">
+  <h2 class="wrap"><span class="num">03</span>Interaktivně</h2>
+  <div class="viz">
+    <h3 style="margin-top:0">A · MVC s Observerem krok za krokem</h3>
+    <p class="muted" style="margin-top:0">Uživatel změní hodnotu, řadič upraví model a model upozorní oba pohledy. Model o konkrétních pohledech neví, zná jen rozhraní Observer.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="mvPrev">← Zpět</button><button class="primary" id="mvNext">Další krok →</button><button class="ghost" id="mvRs">Od začátku</button></div>
+    <div class="dgwrap" style="--minw:620px;margin-top:10px"><svg id="mvSvg"></svg></div>
+    <div class="panel" id="mvOut"></div>
+  </div>
+  <div class="viz">
+    <h3 style="margin-top:0">B · ADP: najdi a rozbij cyklus závislostí</h3>
+    <p class="muted" style="margin-top:0">Šipka A → B znamená „A závisí na B“. Červené hrany leží v cyklu. Klikni na hranu a „aplikuj DIP“: závislost se otočí (rozhraní se přesune do druhého balíku). Klikni na balík a uvidíš, co všechno musíš otestovat při jeho změně.</p>
+    <div class="dgwrap" style="--minw:560px"><svg id="adSvg" class="dg"></svg></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button id="adRs">Výchozí stav</button><button id="adRnd">Náhodný graf</button></div>
+    <div class="panel" id="adOut"></div>
+  </div>
+  <div class="viz">
+    <h3 style="margin-top:0">C · OCL nad daty</h3>
+    <p class="muted" style="margin-top:0">Obchodník má tyto zákazníky (role <code>clients</code>). Měň věk a sleduj, která omezení platí. Nový zákazník dostane věk podle <code>init: 18</code>.</p>
+    <table class="ocl" id="oclT"></table>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button id="oclAdd">Přidat zákazníka</button><button class="ghost" id="oclRs">Výchozí data</button></div>
+    <div id="oclOut"></div>
+  </div>
+</section>
+
+<section id="pasti" class="wrap" data-nav="Časté chyby" data-short="Chyby">
+  <h2><span class="num">04</span>Časté chyby a pasti</h2>
+  <div class="box past"><div class="lbl">Past · model volá konkrétní pohled</div>V MVC model nezná konkrétní pohledy. Upozorňuje je přes rozhraní Observer (notify → update), pohledy si data samy vyžádají.</div>
+  <div class="box past"><div class="lbl">Past · ADP o třídách</div>ADP mluví o závislostech mezi <b>balíky</b>. A nestačí říct „nesmí být cykly“: dodej proč (cyklus = všechny balíky v něm se musí testovat a vydávat spolu) a jak cyklus odstranit (DIP).</div>
+  <div class="box past"><div class="lbl">Past · OCL je programovací jazyk</div>Není. Je deklarativní, popisuje podmínky nad modelem a nemá vedlejší efekty.</div>
+  <div class="box past"><div class="lbl">Past · LSP = dědičnost je vždy správně</div>„Kružnice je elipsa“ matematicky platí, ale v kódu s <code>setFoci</code> potomek poruší kontrakt předka. Dědičnost má odpovídat chování, ne jen slovníku.</div>
+  <div class="box past"><div class="lbl">Past · prázdný příklad OCL</div>„Triviální příklad“ znamená celý zápis s <code>context</code>, typem omezení (<code>inv</code>, <code>pre</code>, <code>post</code>) a výrazem, např. <code>context Customer inv: age &gt;= 18</code>.</div>
+</section>
+
+<section id="odpovedi" class="wrap" data-nav="Odpověz vlastními slovy" data-short="Odpovědi">
+  <h2><span class="num">05</span>Odpověz vlastními slovy</h2>
+  <div id="answers"></div>
+</section>
+
+<section id="generator" class="wrap" data-nav="Generátor úloh" data-short="Generátor">
+  <h2><span class="num">06</span>Generátor úloh</h2>
+  <div class="card gen" id="gen"></div>
+</section>
+
+<section id="kviz" class="wrap" data-nav="Kvíz">
+  <h2><span class="num">07</span>Rychlý kvíz</h2>
+  <div class="quiz" id="quiz"></div>
+  <div class="score" id="qscore">Skóre: 0 / 0</div>
+</section>
+
+<section id="shrnuti" class="wrap" data-nav="Tahák kapitoly" data-short="Tahák">
+  <h2><span class="num">08</span>Tahák kapitoly</h2>
+  <div class="sumgrid">
+    <div class="box veta"><div class="lbl">MVC</div>Model: data a stav, oznamuje změny<br>View: zobrazuje, posílá události<br>Controller: mění model podle akcí, vybírá view<br>+ více pohledů, nezávislé změny · − režie<br>Observer: 1:N, notify → update</div>
+    <div class="box postup"><div class="lbl">Principy</div>SRP jedna zodpovědnost · OCP rozšiřuj, neupravuj · LSP potomek dodrží kontrakt · ISP malá rozhraní · DIP závisej na abstrakci · ADP bez cyklů mezi balíky (odstraň DIP) · DRY neopakuj kód</div>
+    <div class="box def"><div class="lbl">OCL</div>deklarativní, ne programovací, součást UML (OMG)<br>inv · pre · post · guard<br><code>context Customer inv: age &gt;= 18</code></div>
+    <div class="box tip"><div class="lbl">Vzory</div>tvořivé: Factory, Singleton, Builder…<br>strukturální: Adapter, Facade, Composite…<br>chování: Observer, Strategy, State…<br>prvky: název, problém, řešení, důsledky</div>
+  </div>
+  <p class="muted" style="margin-top:22px">Další krok: kapitola 10 · Právo a kvalita (autorské právo, licence, ISO 9001, CMM).</p>
+</section>
+<div class="wrap muted" style="font-size:14px;border-top:1px solid var(--line);padding-top:14px">Předchozí: <a href="IUS_08_spolehlivost_sla.html">8 · Spolehlivost, dostupnost, SLA</a> · Další: <a href="IUS_10_pravo_kvalita.html">10 · Právo a kvalita</a> · <a href="../IUS_trenazer_zkousky.html">Trenažér</a> · <a href="../IUS_tahak.html">Tahák</a> · <a href="../index.html">Přehled IUS</a></div>
+</main>
+</div>
+<script>
+/* ===== IUS sdílené jádro ===== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function renderMath(node){ if(window.renderMathInElement) renderMathInElement(node||document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false}); }
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function rndNZ(a,b){let x;do{x=rnd(a,b)}while(x===0);return x;}
+function pick(a){return a[rnd(0,a.length-1)];}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a;}
+function lcm(a,b){return a/gcd(a,b)*b;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;}
+function range(a,b){const r=[];for(let i=a;i<=b;i++)r.push(i);return r;}
+function subsets(arr){const out=[];for(let m=0;m<(1<<arr.length);m++)out.push(arr.filter((_,i)=>m>>i&1));return out;}
+function sample(arr,k){return shuffle(arr.slice()).slice(0,k);}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+/* ---- scrollspy + progress ---- */
+const secIds=$$('nav.side a[href^="#"]').map(a=>a.getAttribute('href').slice(1));
+function onScroll(){
+  let cur=secIds[0];
+  for(const id of secIds){const s=document.getElementById(id);if(s&&s.getBoundingClientRect().top<140)cur=id;}
+  $$('nav.side a, #mbar a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+  const h=document.documentElement;const p=$('#prog');if(p)p.style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight||1))+'%';
+}
+document.addEventListener('scroll',onScroll,{passive:true});
+/* ---- krokování ---- */
+function initSteps(root){(root||document).querySelectorAll('.steps').forEach(box=>{
+  if(box.dataset.init)return;box.dataset.init=1;
+  const steps=[...box.querySelectorAll('.step')];let i=0;
+  const ctrl=document.createElement('div');ctrl.className='ctrl';
+  const next=document.createElement('button');next.className='primary';next.textContent='Další krok';
+  const all=document.createElement('button');all.textContent='Ukázat vše';
+  const reset=document.createElement('button');reset.className='ghost';reset.textContent='Od začátku';
+  const cnt=document.createElement('span');cnt.className='muted';cnt.style.cssText='font-size:14px;align-self:center;margin-left:auto';
+  ctrl.append(next,all,reset,cnt);box.appendChild(ctrl);
+  const upd=()=>{steps.forEach((s,k)=>s.classList.toggle('on',k<i));next.disabled=i>=steps.length;cnt.textContent=i+' / '+steps.length;};
+  next.onclick=()=>{i=Math.min(i+1,steps.length);upd();};
+  all.onclick=()=>{i=steps.length;upd();};
+  reset.onclick=()=>{i=0;upd();};
+  upd();
+});}
+window.addEventListener('beforeprint',()=>{$$('details').forEach(d=>d.open=true);});
+/* ---- kvíz ---- */
+function initQuiz(Q){
+  const box=$('#quiz');let score=0,done=0;
+  Q.forEach((it,qi)=>{const d=document.createElement('div');d.className='qitem';
+    d.innerHTML=`<div><b>${qi+1}.</b> ${it.q}</div><div class="opts">${it.o.map((o,k)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+k)}) ${o}</button>`).join('')}</div><div class="expl">${it.e}</div>`;
+    box.appendChild(d);
+    d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;done++;
+      const k=+b.dataset.k;if(k===it.a){b.classList.add('right');score++;}else{b.classList.add('wrong');d.querySelector(`.opt[data-k="${it.a}"]`).classList.add('right');}
+      d.querySelector('.expl').classList.add('on');$('#qscore').textContent=`Skóre: ${score} / ${done}`+(done===Q.length?(score>=Q.length-2?'  · výborně 🎉':'  · zopakuj si pasti'):'');});
+  });
+}
+/* ---- generátor úloh (společný rámec) ----
+   typ: {id,name,gen:()=>úloha}; úloha: {task, sol, label?, ph?, check:(text)=>bool}  nebo  {task, sol, opts:[...], a:index}  nebo {task,sol,multi:[...labels], ans:[bool...]} */
+function initGen(types,startId){
+  const root=$('#gen');if(!root)return;
+  root.innerHTML=`<div class="row" id="gtypes"></div><div class="task" id="gtask"></div><div class="row" id="ginput"></div>
+  <div class="row"><button class="primary" id="gcheck">Zkontrolovat</button><button id="gshow">Ukázat postup</button><button id="gnext">Nová úloha →</button><span class="muted" style="margin-left:auto">série: <span class="streak" id="gstreak">0</span></span></div>
+  <div class="fb" id="gfb"></div><div id="gsol"></div>`;
+  let cur=startId||types[0].id,prob=null,streak=0,answered=false,choice=null;
+  types.forEach(t=>{const b=document.createElement('button');b.className='typebtn';b.textContent=t.name;b.dataset.id=t.id;b.onclick=()=>{cur=t.id;newProb();};$('#gtypes').appendChild(b);});
+  function newProb(){
+    $$('#gtypes button').forEach(b=>b.classList.toggle('sel',b.dataset.id===cur));
+    let g=0;do{try{prob=types.find(t=>t.id===cur).gen();}catch(e){prob=null;console.warn(e);}}while(!prob&&g++<30);
+    answered=false;choice=null;$('#gtask').innerHTML=prob.task;$('#gfb').textContent='';$('#gfb').className='fb';$('#gsol').innerHTML='';
+    const gi=$('#ginput');
+    if(prob.opts){gi.innerHTML='<div class="chips">'+prob.opts.map((o,k)=>`<button class="chip" data-k="${k}">${o}</button>`).join('')+'</div>';
+      gi.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{choice=+b.dataset.k;gi.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));});}
+    else if(prob.multi){gi.innerHTML='<div class="chips">'+prob.multi.map((o,k)=>`<button class="chip" data-k="${k}">${o}: <b>?</b></button>`).join('')+'</div><span class="muted" style="font-size:13px">Klikáním přepínej ? → ano → ne.</span>';
+      choice=prob.multi.map(()=>null);
+      gi.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;choice[k]=choice[k]===null?true:choice[k]===true?false:null;b.querySelector('b').textContent=choice[k]===null?'?':choice[k]?'ano':'ne';b.classList.toggle('on',choice[k]===true);b.classList.toggle('bad',choice[k]===false);});}
+    else{gi.innerHTML=`<label class="muted" style="font-size:14px;flex:1;display:flex;gap:8px;align-items:center;flex-wrap:wrap">${prob.label||'výsledek ='} <input type="text" id="gans" class="setin" placeholder="${esc(prob.ph||'')}" autocomplete="off" spellcheck="false"></label>`;
+      $('#gans').addEventListener('keydown',e=>{if(e.key==='Enter')$('#gcheck').click();});}
+    renderMath(root);
+  }
+  function verdict(ok){const fb=$('#gfb');if(ok){fb.className='fb ok';if(!answered)streak++;fb.textContent='✓ Správně! '+(streak>=3?'Série '+streak+' 🔥':'');}else{fb.className='fb bad';streak=0;fb.textContent='✗ Ještě ne. Zkus to znovu nebo si ukaž postup.';}answered=true;$('#gstreak').textContent=streak;}
+  $('#gcheck').onclick=()=>{
+    if(prob.opts){if(choice===null)return;verdict(choice===prob.a);return;}
+    if(prob.multi){if(choice.some(c=>c===null)){$('#gfb').className='fb';$('#gfb').textContent='Rozhodni u všech vlastností.';return;}verdict(choice.every((c,k)=>c===prob.ans[k]));return;}
+    const v=$('#gans').value;if(!v.trim())return;let ok=false;try{ok=prob.check(v);}catch(e){ok=false;}verdict(ok);};
+  $('#gshow').onclick=()=>{$('#gsol').innerHTML='<div class="box postup" style="margin-top:10px"><div class="lbl">Postup</div>'+prob.sol+'</div>';renderMath($('#gsol'));if(!answered){streak=0;$('#gstreak').textContent=0;}};
+  $('#gnext').onclick=newProb;window._genInit=newProb;
+  /* samotest pro automatickou kontrolu: každý typ 25×, správná odpověď musí projít kontrolou */
+  window._genSelfTest=()=>{const errs=[];types.forEach(t=>{for(let k=0;k<25;k++){let p=null;try{for(let g=0;g<30&&!p;g++)p=t.gen();}catch(e){errs.push(t.id+': výjimka '+e);continue;}
+    if(!p){errs.push(t.id+': null');continue;}
+    if(p.opts){if(!(p.a>=0&&p.a<p.opts.length))errs.push(t.id+': špatný index');}
+    else if(p.multi){if(p.ans.length!==p.multi.length)errs.push(t.id+': multi');}
+    else{if(p.ansText===undefined)errs.push(t.id+': chybí ansText');else if(!p.check(p.ansText))errs.push(t.id+': ansText neprošel: '+p.ansText);
+      if(p.check('xyz123'))errs.push(t.id+': prošel nesmysl');}}});return errs;};
+}
+/* ===== IUS: kreslení diagramů (ER, třídy, objekty) =====
+ M={w,h,nodes:[{id,x,y,w?,t,st?,a:[],m:[],kind:'er'|'class'|'obj'|'attr',weak?,hl?}],
+    links:[{a,b,type:'assoc'|'aggr'|'comp'|'gen'|'real'|'dep',n?,ma?,mb?,ident?,off?,self?,attr?:{x,y,t?,a:[]},hl?,key?,sa?,sb?}],marks?:[{x,y,t}]} */
+const DG={cw:7.8,hh:26,lh:17};
+function txtW(s){return String(s).replace(/<<(PK|D)>>\s*/,'').length*DG.cw+(/<<(PK|D)>>/.test(s)?38:0);}
+function nodeSize(n){const lines=[...(n.a||[]),...(n.m||[])];const w=n.w||Math.max(120,Math.ceil(Math.max(n.t.length*8.4+24,...lines.map(s=>txtW(s)+28))));
+  const hh=DG.hh+(n.st?14:0);const ha=(n.a&&n.a.length)?n.a.length*DG.lh+8:(n.kind==='class'||n.kind==='er'?8:0);const hm=(n.m&&n.m.length)?n.m.length*DG.lh+8:(n.kind==='class'&&n.m?8:0);
+  return {w,h:hh+ha+hm,hh,ha};}
+function clipRect(cx,cy,w,h,dx,dy){/* bod na hraně obdélníku se středem cx,cy ve směru dx,dy */
+  const ax=Math.abs(dx)||1e-9,ay=Math.abs(dy)||1e-9;const s=Math.min((w/2)/ax,(h/2)/ay);return [cx+dx*s,cy+dy*s];}
+function drawDiagram(svg,M){
+  svg.innerHTML='';svg.setAttribute('viewBox',`0 0 ${M.w} ${M.h}`);svg.classList.add('dg');svg.style.maxWidth=(M.w*1.25)+'px';svg.style.marginInline='auto';
+  const N={};const gL=el('g',{},svg),gN=el('g',{},svg),gT=el('g',{class:'lk lt'},svg);
+  M.nodes.forEach(n=>{const s=nodeSize(n);N[n.id]={...n,...s,cx:n.x+s.w/2,cy:n.y+s.h/2};});
+  M.nodes.forEach(n=>{const s=N[n.id];const g=el('g',{class:'bx '+(n.weak?'weak ':'')+(n.kind==='obj'?'obj ':'')+(n.kind==='attr'?'attr ':'')+(n.abs?'abs ':'')+(n.hl||''),'data-key':n.key||n.id},gN);
+    el('rect',{class:'b',x:n.x,y:n.y,width:s.w,height:s.h,rx:4},g);el('rect',{class:'h',x:n.x+1,y:n.y+1,width:s.w-2,height:s.hh-1,rx:3},g);
+    if(n.st){const t=el('text',{class:'st',x:s.cx,y:n.y+11},g);t.textContent=n.st;}
+    const t=el('text',{class:'t',x:s.cx,y:n.y+s.hh-12},g);t.textContent=n.t;
+    if((n.a&&n.a.length)||(n.m)){el('line',{x1:n.x,y1:n.y+s.hh,x2:n.x+s.w,y2:n.y+s.hh},g);}
+    (n.a||[]).forEach((a,i)=>{const tx=el('text',{x:n.x+9,y:n.y+s.hh+4+DG.lh*(i+.5)+1},g);const m=/^<<(PK|D)>>\s*(.*)$/.exec(a);
+      if(m){const p=el('tspan',{class:m[1]==='PK'?'pk':'dk'},tx);p.textContent='<<'+m[1]+'>> ';const r=el('tspan',{},tx);r.textContent=m[2];}else tx.textContent=a;});
+    if(n.m){const y0=n.y+s.hh+s.ha;el('line',{x1:n.x,y1:y0,x2:n.x+s.w,y2:y0},g);n.m.forEach((m,i)=>{const tx=el('text',{x:n.x+9,y:y0+4+DG.lh*(i+.5)+1},g);tx.textContent=m;});}
+  });
+  const label=(x,y,txt,cls,parent)=>{const t=el('text',{class:cls,x,y},parent);t.textContent=txt;const bb=txt.length*(cls==='mu'?7.6:6.9)+8;
+    const r=el('rect',{class:'bg',x:x-bb/2,y:y-9,width:bb,height:18,rx:3});parent.insertBefore(r,t);return t;};
+  (M.links||[]).forEach(L=>{const A=N[L.a],B=N[L.b];const g=el('g',{class:'lk '+((L.type==='dep'||L.type==='real')?'dash ':'')+(L.hl||''),'data-key':L.key||(L.a+'-'+L.b)},gL);
+    let p1,p2,d,mid;
+    if(L.self||L.a===L.b){/* unární vztah: smyčka vpravo nahoře */const side=L.side||'r';
+      const x1=A.x+A.w,y1=A.y+Math.min(16,A.h/3),x2=A.x+A.w-Math.min(30,A.w/3),y2=A.y;const o=L.loop||44;
+      let dpath,mx,my;
+      if(side==='r'){const ya=A.y+A.h*0.3,yb=A.y+A.h*0.7;dpath=`M${x1} ${ya} H${x1+o} V${yb} H${x1}`;mx=x1+o;my=(ya+yb)/2;label(x1+14,ya-10,L.ma||'','mu',gT);label(x1+14,yb+11,L.mb||'','mu',gT);}
+      else if(side==='l'){const xa=A.x,ya=A.y+A.h*0.3,yb=A.y+A.h*0.7;dpath=`M${xa} ${ya} H${xa-o} V${yb} H${xa}`;mx=xa-o;my=(ya+yb)/2;label(xa-14,ya-10,L.ma||'','mu',gT);label(xa-14,yb+11,L.mb||'','mu',gT);}
+      else if(side==='b'){const xa=A.x+A.w*0.3,xb=A.x+A.w*0.7,yb=A.y+A.h;dpath=`M${xa} ${yb} V${yb+o} H${xb} V${yb}`;mx=(xa+xb)/2;my=yb+o;label(xa-16,yb+12,L.ma||'','mu',gT);label(xb+16,yb+12,L.mb||'','mu',gT);}
+      else {const xa=A.x+A.w*0.3,xb=A.x+A.w*0.7,ya=A.y;dpath=`M${xa} ${ya} V${ya-o} H${xb} V${ya}`;mx=(xa+xb)/2;my=ya-o;label(xa-16,ya-12,L.ma||'','mu',gT);label(xb+16,ya-12,L.mb||'','mu',gT);}
+      el('path',{d:dpath},g);if(L.n)label(mx+(side==='r'?0:0),my+(side==='t'?-12:side==='b'?12:0)+(side==='r'||side==='l'?0:0),L.n,'nm',gT);
+      mid=[mx,my];
+    }else{
+      let dx=B.cx-A.cx,dy=B.cy-A.cy;const len=Math.hypot(dx,dy)||1;const ux=dx/len,uy=dy/len;const off=L.off||0;const px=-uy*off,py=ux*off;
+      p1=clipRect(A.cx+px,A.cy+py,A.w,A.h,dx,dy);p2=clipRect(B.cx+px,B.cy+py,B.w,B.h,-dx,-dy);
+      if(L.pts){/* lomená čára přes body */const pts=[p1,...L.pts,p2];
+        const a2=L.pts[0],b2=L.pts[L.pts.length-1];p1=clipRect(A.cx,A.cy,A.w,A.h,a2[0]-A.cx,a2[1]-A.cy);p2=clipRect(B.cx,B.cy,B.w,B.h,b2[0]-B.cx,b2[1]-B.cy);pts[0]=p1;pts[pts.length-1]=p2;
+        el('path',{d:'M'+pts.map(p=>p[0]+' '+p[1]).join(' L')},g);
+        const k=Math.floor((pts.length-1)/2);mid=[(pts[k][0]+pts[k+1][0])/2,(pts[k][1]+pts[k+1][1])/2];
+        const dA=[pts[1][0]-p1[0],pts[1][1]-p1[1]],dB=[pts[pts.length-2][0]-p2[0],pts[pts.length-2][1]-p2[1]];
+        endDecor(g,L,p1,dA,p2,dB,gT,label);
+      }else{
+        el('path',{d:`M${p1[0]} ${p1[1]} L${p2[0]} ${p2[1]}`},g);mid=[(p1[0]+p2[0])/2,(p1[1]+p2[1])/2];
+        endDecor(g,L,p1,[dx,dy],p2,[-dx,-dy],gT,label);
+      }
+      if(L.n){const nx=mid[0]+(L.nx||0),ny=mid[1]+(L.ny||0);label(nx,ny,L.n,'nm',gT);}
+    }
+    if(L.ident){label(mid[0]+(L.nx||0),mid[1]+(L.ny||0)+16,'<<identif>>','idf',gT);}
+    if(L.attr){const at=L.attr;const nd={id:'_'+(L.key||L.a+L.b),x:at.x,y:at.y,t:at.t||L.n||'',a:at.a,kind:'attr'};const s=nodeSize(nd);
+      el('line',{class:'attrln',x1:mid[0],y1:mid[1],x2:at.x+s.w/2,y2:at.y+(at.y>mid[1]?0:s.h)},g);
+      const gg=el('g',{class:'bx attr'},gN);el('rect',{class:'b',x:at.x,y:at.y,width:s.w,height:s.h,rx:4},gg);el('rect',{class:'h',x:at.x+1,y:at.y+1,width:s.w-2,height:s.hh-1,rx:3},gg);
+      const tt=el('text',{class:'t',x:at.x+s.w/2,y:at.y+s.hh-12},gg);tt.textContent=nd.t;el('line',{x1:at.x,y1:at.y+s.hh,x2:at.x+s.w,y2:at.y+s.hh},gg);
+      at.a.forEach((a,i)=>{const tx=el('text',{x:at.x+9,y:at.y+s.hh+4+DG.lh*(i+.5)+1},gg);tx.textContent=a;});}
+  });
+  (M.marks||[]).forEach(m=>{const g=el('g',{},svg);el('circle',{class:'markc',cx:m.x,cy:m.y,r:11},g);const t=el('text',{class:'mark',x:m.x,y:m.y+1,'text-anchor':'middle','dominant-baseline':'central'},g);t.textContent=m.t;});
+  return N;
+}
+function endDecor(g,L,p1,d1,p2,d2,gT,label){
+  const nrm=v=>{const l=Math.hypot(v[0],v[1])||1;return [v[0]/l,v[1]/l];};const u1=nrm(d1),u2=nrm(d2);
+  const poly=(p,u,shape,fill)=>{const px=-u[1],py=u[0];let pts;
+    if(shape==='tri'){pts=[[p[0],p[1]],[p[0]+u[0]*14+px*8,p[1]+u[1]*14+py*8],[p[0]+u[0]*14-px*8,p[1]+u[1]*14-py*8]];}
+    else if(shape==='dia'){pts=[[p[0],p[1]],[p[0]+u[0]*10+px*6,p[1]+u[1]*10+py*6],[p[0]+u[0]*20,p[1]+u[1]*20],[p[0]+u[0]*10-px*6,p[1]+u[1]*10-py*6]];}
+    else {/* otevřená šipka */el('path',{d:`M${p[0]+u[0]*12+px*7} ${p[1]+u[1]*12+py*7} L${p[0]} ${p[1]} L${p[0]+u[0]*12-px*7} ${p[1]+u[1]*12-py*7}`,class:''},g);return;}
+    el('polygon',{class:'mk'+(fill?' f':''),points:pts.map(q=>q.join(',')).join(' ')},g);};
+  if(L.type==='aggr')poly(p1,u1,'dia',false);
+  if(L.type==='comp')poly(p1,u1,'dia',true);
+  if(L.type==='gen'||L.type==='real')poly(p2,u2,'tri',false);
+  if(L.type==='dep'||L.nav)poly(p2,u2,'arr');
+  const lab=(p,u,txt,side)=>{if(!txt)return;const px=-u[1],py=u[0];const s=side||1;const w=txt.length*7.6;const al=14+(w/2)*Math.abs(u[0])+6*Math.abs(u[1]);const pr=12+(w/2-8)*Math.max(0,Math.abs(u[1])-.6);label(p[0]+u[0]*al+px*pr*s,p[1]+u[1]*al+py*pr*s,txt,'mu',gT);};
+  lab(p1,u1,L.ma,L.sa);lab(p2,u2,L.mb,L.sb);
+}
+/* ===== sekvenční diagram: S={objs:[{id,t,cr?}],msgs:[{f,t,l,k:'call'|'create'|'ret'}],w?} ===== */
+function drawSeq(svg,S,cur){
+  svg.innerHTML='';const n=S.objs.length;const colW=S.col||150;const W=S.w||Math.max(360,n*colW+20);const top=16,bh=30,step=36;
+  const H=S.h||(top+bh+30+S.msgs.length*step+30);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.classList.add('dg');svg.style.maxWidth=(W*1.15)+'px';svg.style.marginInline='auto';
+  const X={};S.objs.forEach((o,i)=>X[o.id]=10+colW/2+i*colW);
+  const crY={};S.msgs.forEach((m,i)=>{if(m.k==='create')crY[m.t]=top+bh+28+i*step;});
+  S.objs.forEach(o=>{const x=X[o.id];const y0=crY[o.id]!==undefined?crY[o.id]-bh/2:top;const w=Math.max(84,o.t.length*7.7+18);
+    el('line',{class:'ll',x1:x,y1:y0+bh,x2:x,y2:H-10},svg);const g=el('g',{class:'bx obj'},svg);
+    el('rect',{class:'b',x:x-w/2,y:y0,width:w,height:bh,rx:3},g);const t=el('text',{class:'t',x,y:y0+bh/2+1},g);t.textContent=o.t;});
+  S.msgs.forEach((m,i)=>{const y=top+bh+28+i*step;const x1=X[m.f],x2=X[m.t];const g=el('g',{class:'msg'+(m.k==='ret'?' ret':'')+(cur===i?' cur':'')},svg);
+    const lab=(m.k==='create'?'<<create>>':m.l)+(S.num?'':'');
+    if(m.f===m.t){el('path',{d:`M${x1} ${y-6} h34 v14 h-30`},g);el('path',{d:`M${x1+10} ${y+3} l-6 5 l6 5`},g);const t=el('text',{x:x1+40,y:y-10,'text-anchor':'start'},g);t.textContent=(S.showNum&&m.num?m.num+' ':'')+lab;t.style.textAnchor='start';return;}
+    const dir=x2>x1?1:-1;let xe=x2;if(m.k==='create'){const w=Math.max(84,(S.objs.find(o=>o.id===m.t).t.length)*7.7+18);xe=x2-dir*w/2;}
+    el('line',{x1,y1:y,x2:xe,y2:y},g);
+    if(m.k==='ret')el('path',{d:`M${xe-dir*9} ${y-5} L${xe} ${y} L${xe-dir*9} ${y+5}`},g);
+    else el('path',{d:`M${xe-dir*10} ${y-5} L${xe} ${y} L${xe-dir*10} ${y+5} Z`,style:'fill:#c8d3f5'},g);
+    const t=el('text',{x:(x1+xe)/2,y:y-7},g);t.textContent=(S.showNum&&m.k!=='ret'?(m.num||'')+' ':'')+lab;});
+}
+/* ===== diagram komunikace: C={w,h,objs:[{id,t,x,y}],links:[[a,b]],msgs:[{n,f,t,l}]} ===== */
+function drawComm(svg,C,cur){
+  svg.innerHTML='';svg.setAttribute('viewBox',`0 0 ${C.w} ${C.h}`);svg.classList.add('dg');svg.style.maxWidth=(C.w*1.15)+'px';svg.style.marginInline='auto';const O={};
+  C.objs.forEach(o=>{const w=Math.max(90,o.t.length*7.7+18);O[o.id]={...o,w,h:30,cx:o.x+w/2,cy:o.y+15};});
+  const gl=el('g',{},svg),go=el('g',{},svg),gt=el('g',{class:'cm'},svg);
+  C.links.forEach(([a,b])=>{const A=O[a],B=O[b];const g=el('g',{class:'lk'},gl);
+    if(a===b){el('path',{d:`M${A.x+12} ${A.y+A.h} v22 h34 v-22`},g);
+      const ms=C.msgs.filter(m=>m.f===a&&m.t===a);ms.forEach((m,k)=>{const t=el('text',{x:A.x+6,y:A.y+A.h+20+k*16,'text-anchor':'end'},gt);t.style.textAnchor='end';t.textContent=m.n+': '+(m.l);});return;}
+    const p1=clipRect(A.cx,A.cy,A.w,A.h,B.cx-A.cx,B.cy-A.cy),p2=clipRect(B.cx,B.cy,B.w,B.h,A.cx-B.cx,A.cy-B.cy);
+    el('path',{d:`M${p1[0]} ${p1[1]} L${p2[0]} ${p2[1]}`},g);
+    const mx=(p1[0]+p2[0])/2,my=(p1[1]+p2[1])/2;let dx=p2[0]-p1[0],dy=p2[1]-p1[1];const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;
+    let px=-dy,py=dx;if(py>0||(Math.abs(py)<1e-6&&px<0)){px=-px;py=-py;}/* kolmice směrem nahoru */
+    [[a,b,1],[b,a,-1]].forEach(([f,t,s])=>{const ms=C.msgs.filter(m=>m.f===f&&m.t===t);if(!ms.length)return;
+      const side=s;const ox=mx+px*16*side,oy=my+py*16*side;const ddx=dx*s,ddy=dy*s;
+      el('line',{class:'ar',x1:ox-ddx*16,y1:oy-ddy*16,x2:ox+ddx*16,y2:oy+ddy*16},gt);
+      el('path',{d:`M${ox+ddx*16-ddx*8+(-ddy)*4} ${oy+ddy*16-ddy*8+ddx*4} L${ox+ddx*16} ${oy+ddy*16} L${ox+ddx*16-ddx*8-(-ddy)*4} ${oy+ddy*16-ddy*8-ddx*4}`,style:'stroke:#c8d3f5;fill:none;stroke-width:1.4'},gt);
+      ms.forEach((m,k)=>{const ty=oy+(py*side<0?-10-(ms.length-1-k)*16:14+k*16);const t=el('text',{x:ox,y:ty,'text-anchor':'middle',class:cur!==undefined&&C.msgs.indexOf(m)===cur?'cur':''},gt);t.textContent=m.n+': '+m.l;});});
+  });
+  C.objs.forEach(o=>{const A=O[o.id];const g=el('g',{class:'bx obj'},go);el('rect',{class:'b',x:A.x,y:A.y,width:A.w,height:A.h,rx:3},g);const t=el('text',{class:'t',x:A.cx,y:A.cy+1},g);t.textContent=o.t;});
+}
+function dgBox(id,minw){return `<div class="dgwrap" style="--minw:${Math.min(minw||560,620)}px"><svg id="${id}"></svg></div>`;}
+/* ===== kartičky ===== */
+function initCards(rootId,cards){const root=document.getElementById(rootId);if(!root)return;
+  const tags=[...new Set(cards.map(c=>c.tag).filter(Boolean))];let filt='',order=[],i=0,flip=false,known=new Set();
+  root.innerHTML=`<div class="row" style="display:flex;gap:6px;flex-wrap:wrap">${tags.length>1?`<button data-t="" class="sel">vše</button>`+tags.map(t=>`<button data-t="${esc(t)}">${esc(t)}</button>`).join(''):''}</div>
+  <div class="fc"><div class="meta"><span class="cnt"></span><span class="kn"></span></div><div class="card3" tabindex="0"></div>
+  <div class="row"><button class="primary fl">Otočit</button><button class="ok1">✓ Umím</button><button class="no1">✗ Ještě ne</button><button class="sh ghost">Zamíchat</button></div></div>`;
+  const card=root.querySelector('.card3');
+  function build(){order=shuffle(cards.map((c,k)=>k).filter(k=>!filt||cards[k].tag===filt).filter(k=>!known.has(k)));i=0;flip=false;show();}
+  function show(){const tot=cards.filter(c=>!filt||c.tag===filt).length;root.querySelector('.kn').textContent=`umím ${[...known].filter(k=>!filt||cards[k].tag===filt).length} / ${tot}`;
+    if(!order.length){card.innerHTML='<div class="front">Hotovo, všechny kartičky umíš. 🎉</div><p class="muted" style="text-align:center">Zamíchej pro nové kolo.</p>';root.querySelector('.cnt').textContent='';return;}
+    const c=cards[order[i]];root.querySelector('.cnt').textContent=`${i+1} / ${order.length}${c.tag?' · '+c.tag:''}`;
+    card.innerHTML=flip?`<div class="front" style="font-size:16px;color:var(--muted);margin-bottom:8px">${c.f}</div><div class="back">${c.b}</div>`:`<div class="front">${c.f}</div><p class="muted" style="text-align:center;font-size:14px;margin:8px 0 0">Řekni si odpověď nahlas, pak otoč.</p>`;renderMath(card);}
+  card.onclick=root.querySelector('.fl').onclick=()=>{flip=!flip;show();};
+  card.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip=!flip;show();}};
+  root.querySelector('.ok1').onclick=()=>{if(!order.length)return;known.add(order[i]);order.splice(i,1);if(i>=order.length)i=0;flip=false;show();};
+  root.querySelector('.no1').onclick=()=>{if(!order.length)return;const k=order.splice(i,1)[0];order.push(k);if(i>=order.length)i=0;flip=false;show();};
+  root.querySelector('.sh').onclick=()=>{known.clear();build();};
+  root.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{filt=b.dataset.t;root.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('sel',x===b));build();});
+  build();}
+/* ===== odpověď vlastními slovy + bodovací šablona ===== */
+function initAnswers(rootId,list){const root=document.getElementById(rootId);if(!root)return;
+  root.innerHTML=list.map((q,k)=>`<div class="ans" data-k="${k}"><div class="qq">${q.q} <span class="badge">${q.pts} b</span>${q.src?` <span class="badge src">${q.src}</span>`:''}</div>
+   <textarea placeholder="Napiš odpověď celými větami, jako u zkoušky. Nic se neukládá."></textarea>
+   <button class="primary sm">Ukázat vzorovou odpověď a šablonu</button>
+   <div class="model"><div class="box postup" style="margin:6px 0"><div class="lbl">Vzorová odpověď</div>${q.model}</div>
+   <div class="rub"><div class="muted" style="font-size:14px">Zaškrtni, co ve tvé odpovědi je (bodovací šablona):</div>${q.rubric.map(r=>`<label><input type="checkbox" data-p="${r[0]}"><span><b>${r[0]} b</b> · ${r[1]}</span></label>`).join('')}
+   <div>Tvoje body: <span class="pts">0</span> / ${q.pts}</div>${q.note?`<div class="box past" style="margin-top:8px"><div class="lbl">Za co zkoušející strhával</div>${q.note}</div>`:''}</div></div></div>`).join('');
+  root.querySelectorAll('.ans').forEach(a=>{a.querySelector('button').onclick=()=>{a.querySelector('.model').classList.toggle('on');renderMath(a);};
+    a.querySelectorAll('input').forEach(c=>c.onchange=()=>{const s=[...a.querySelectorAll('input:checked')].reduce((x,i)=>x+parseFloat(i.dataset.p),0);a.querySelector('.pts').textContent=Math.round(s*10)/10;});});}
+/* ===== rozbor zadání: označování frází ===== */
+const TAGC={E:'entitní množina',A:'atribut',K:'klíč / diskriminátor',R:'vztah',V:'atribut vztahu',X:'nemodelovat'};
+function parseTagged(txt){/* [[fráze|KAT|vysvětlení]] */const out=[];let re=/\[\[([^|\]]+)\|([EAKRVX])(?:\|([^\]]*))?\]\]/g,last=0,m;
+  while((m=re.exec(txt))){out.push({s:txt.slice(last,m.index)});out.push({p:m[1],c:m[2],e:m[3]||''});last=re.lastIndex;}out.push({s:txt.slice(last)});return out;}
+function initTagger(rootId,tasks){const root=document.getElementById(rootId);if(!root)return;let ti=0,tool='E';
+  root.innerHTML=`<div class="row" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px" id="${rootId}_tabs">${tasks.map((t,k)=>`<button data-k="${k}">${t.name}</button>`).join('')}</div>
+   <div id="${rootId}_src" class="muted" style="font-size:14px"></div>
+   <div class="tagpal">${Object.entries(TAGC).map(([k,v])=>`<button class="c-${k}" data-c="${k}">${v}</button>`).join('')}<button data-c="0" class="ghost">guma</button></div>
+   <div class="tagtxt" id="${rootId}_txt"></div>
+   <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="primary" id="${rootId}_ev">Vyhodnotit označení</button><button id="${rootId}_hint">Ukázat správné značky</button><button id="${rootId}_sol">Vzorový ER diagram</button><button class="ghost" id="${rootId}_rs">Vymazat</button></div>
+   <div id="${rootId}_fb" class="fb" style="margin-top:8px"></div><ul class="taglist" id="${rootId}_list"></ul><div id="${rootId}_dg"></div>`;
+  const $r=s=>document.getElementById(rootId+s);
+  root.querySelectorAll('.tagpal button').forEach(b=>b.onclick=()=>{tool=b.dataset.c;root.querySelectorAll('.tagpal button').forEach(x=>x.classList.toggle('sel',x===b));});
+  root.querySelector('.tagpal button').classList.add('sel');
+  function load(k){ti=k;const T=tasks[k];root.querySelectorAll(`#${rootId}_tabs button`).forEach(b=>b.classList.toggle('sel',+b.dataset.k===k));
+    $r('_src').innerHTML=T.src||'';const parts=parseTagged(T.text);let n=0;
+    $r('_txt').innerHTML=parts.map(p=>p.p?`<span class="tg" data-i="${n++}" data-c="${p.c}" title="">${esc(p.p)}</span>`:esc(p.s)).join('');
+    T._parts=parts.filter(p=>p.p);$r('_fb').textContent='';$r('_list').innerHTML='';$r('_dg').innerHTML='';
+    $r('_txt').querySelectorAll('.tg').forEach(s=>s.onclick=()=>{s.classList.remove('ok','no');const cur=s.dataset.u;Object.keys(TAGC).forEach(c=>s.classList.remove('t-'+c));
+      if(tool==='0'||cur===tool){delete s.dataset.u;}else{s.dataset.u=tool;s.classList.add('t-'+tool);}});}
+  $r('_ev').onclick=()=>{const sp=[...$r('_txt').querySelectorAll('.tg')];let ok=0,done=0;const wrong=[];
+    sp.forEach((s,i)=>{const want=s.dataset.c,got=s.dataset.u;s.classList.remove('ok','no');if(!got)return;done++;if(got===want){ok++;s.classList.add('ok');}else{s.classList.add('no');wrong.push(i);}});
+    $r('_fb').className='fb '+(ok===sp.length?'ok':'');$r('_fb').innerHTML=`Označeno ${done} z ${sp.length} frází, správně ${ok}. `+(done<sp.length?'Neoznačené fráze se nepočítají, dokonči je.':ok===sp.length?'Výborně, rozbor sedí. 🎉':'Červeně podtržené fráze oprav.');
+    $r('_list').innerHTML=wrong.map(i=>{const p=tasks[ti]._parts[i];return `<li><b>${esc(p.p)}</b>: správně <span class="c-${p.c}">${TAGC[p.c]}</span>. ${p.e}</li>`;}).join('');};
+  $r('_hint').onclick=()=>{const sp=[...$r('_txt').querySelectorAll('.tg')];sp.forEach(s=>{Object.keys(TAGC).forEach(c=>s.classList.remove('t-'+c));s.classList.remove('ok','no');s.dataset.u=s.dataset.c;s.classList.add('t-'+s.dataset.c);});
+    $r('_list').innerHTML=tasks[ti]._parts.filter(p=>p.e).map(p=>`<li><b>${esc(p.p)}</b> → <span class="c-${p.c}">${TAGC[p.c]}</span>. ${p.e}</li>`).join('');$r('_fb').textContent='Správné značky jsou vybarvené, vysvětlení ke sporným frázím je pod textem.';};
+  $r('_sol').onclick=()=>{const T=tasks[ti];$r('_dg').innerHTML=`<h3>Vzorové řešení · ${T.name}</h3>${dgBox(rootId+'_svg',T.minw||760)}${T.notes?`<div class="box tip"><div class="lbl">Proč takhle</div><ul>${T.notes.map(x=>'<li>'+x+'</li>').join('')}</ul></div>`:''}`;drawDiagram(document.getElementById(rootId+'_svg'),T.model);};
+  $r('_rs').onclick=()=>load(ti);
+  root.querySelectorAll(`#${rootId}_tabs button`).forEach(b=>b.onclick=()=>load(+b.dataset.k));
+  load(0);}
+/* drobnosti */
+function codeHTML(lines,opt={}){return '<pre class="code">'+lines.map((l,i)=>`<span class="ln" data-n="${(opt.start||1)+i}" id="${opt.id?opt.id+'_'+(i+1):''}">${hlC(l)}</span>`).join('')+'</pre>';}
+function hlC(s){const i=s.indexOf('//');const code=i>=0?s.slice(0,i):s,cm=i>=0?s.slice(i):'';return esc(code).replace(/\b(if|else|return|for|while|int|boolean|bool|function|void|true|false|then|begin|end|procedure|class|extends|implements|new|public|private|interface|abstract)\b/g,'<span class="kw">$1</span>')+(cm?'<span class="cm2">'+esc(cm)+'</span>':'');}
+function fmt(x,d=2){return (Math.round(x*10**d)/10**d).toString().replace('.',',');}
+
+/* ===== kapitola ===== */
+(function(){
+  const S={objs:[{id:'u',t:':Uživatel'},{id:'c',t:':Controller'},{id:'m',t:':Model'},{id:'v1',t:':TableView'},{id:'v2',t:':ChartView'}],
+    msgs:[{f:'u',t:'c',l:'zadejHodnotu(42)',num:'1'},{f:'c',t:'m',l:'setValue(42)',num:'2'},{f:'m',t:'m',l:'notify()',num:'3'},{f:'m',t:'v1',l:'update()',num:'4'},{f:'v1',t:'m',l:'getState()',num:'5'},{f:'m',t:'v2',l:'update()',num:'6'},{f:'v2',t:'m',l:'getState()',num:'7'}]};
+  const TX=['Uživatel pracuje s pohledem (např. přepíše buňku tabulky); událost zpracuje <b>Controller</b>.','<b>Controller</b> mění <b>Model</b> podle akce uživatele. Pohledy přitom neupravuje přímo.','<b>Model</b> změnil stav a zavolá <code>notify()</code>: projde seznam registrovaných pozorovatelů (attach při vytvoření pohledů).','Model volá <code>update()</code> na prvním pozorovateli. Zná ho jen přes rozhraní Observer, neví, že je to tabulka.','Pohled si sám vyžádá aktuální stav modelu a překreslí se.','Totéž pro druhý pohled. Přidat třetí pohled (např. export) znamená jen ho zaregistrovat; model se nemění.','Graf se překreslí. Data se změnila jednou, zobrazení dvě: to je smysl MVC.'];
+  let k=0;function draw(){drawSeq($('#mvSvg'),{objs:S.objs,msgs:S.msgs.slice(0,k+1),col:140,showNum:true,h:16+30+30+S.msgs.length*36+20},k);$('#mvOut').innerHTML=`<b>Krok ${k+1} / ${S.msgs.length}:</b> ${TX[k]}`;}
+  window._mvInit=()=>{draw();$('#mvNext').onclick=()=>{if(k<S.msgs.length-1){k++;draw();}};$('#mvPrev').onclick=()=>{if(k>0){k--;draw();}};$('#mvRs').onclick=()=>{k=0;draw();};};
+})();
+(function(){
+  const N=['UI','Logic','Data','Util','Report'];const P=[[300,40],[480,150],[410,320],[190,320],[120,150]];
+  const DEF=[[0,1],[1,2],[2,3],[3,1],[4,1],[4,2],[0,4]];let E=[],sel=null;
+  function scc(){const n=N.length,idx=Array(n).fill(-1),low=Array(n).fill(0),on=Array(n).fill(false),st=[],comp=Array(n).fill(-1);let i=0,c=0;
+    const adj=N.map((_,a)=>E.filter(e=>e[0]===a).map(e=>e[1]));
+    function dfs(v){idx[v]=low[v]=i++;st.push(v);on[v]=true;adj[v].forEach(w=>{if(idx[w]<0){dfs(w);low[v]=Math.min(low[v],low[w]);}else if(on[w])low[v]=Math.min(low[v],idx[w]);});
+      if(low[v]===idx[v]){let w;do{w=st.pop();on[w]=false;comp[w]=c;}while(w!==v);c++;}}
+    for(let v=0;v<n;v++)if(idx[v]<0)dfs(v);const size={};comp.forEach(x=>size[x]=(size[x]||0)+1);return {comp,size};}
+  function reach(a){const seen=new Set([a]),q=[a];while(q.length){const v=q.shift();E.filter(e=>e[0]===v).forEach(e=>{if(!seen.has(e[1])){seen.add(e[1]);q.push(e[1]);}});}seen.delete(a);return [...seen];}
+  function dependents(a){return N.map((_,i)=>i).filter(i=>i!==a&&reach(i).includes(a));}
+  function clip(c,t){const dx=t[0]-c[0],dy=t[1]-c[1];const s=Math.min(52/Math.abs(dx||1e-9),20/Math.abs(dy||1e-9));return [c[0]+dx*s,c[1]+dy*s];}
+  function draw(){const s=$('#adSvg');s.innerHTML='';s.setAttribute('viewBox','0 0 600 370');s.style.maxWidth='720px';s.style.marginInline='auto';const {comp,size}=scc();const gN=el('g',{},s),gE=el('g',{},s);
+    E.forEach((e,ei)=>{const a=P[e[0]],b=P[e[1]];const two=E.some(f=>f[0]===e[1]&&f[1]===e[0]);const off=two?8:0;const nx=-(b[1]-a[1]),ny=b[0]-a[0];const L=Math.hypot(nx,ny);const ox=off*nx/L,oy=off*ny/L;
+      const p=clip(a,b),q=clip(b,a);const p1=[p[0]+ox,p[1]+oy],q1=[q[0]+ox,q[1]+oy];const cyc=comp[e[0]]===comp[e[1]]&&size[comp[e[0]]]>1;const col=cyc?'#f7768e':'#8a93a8';
+      const g=el('g',{style:'cursor:pointer'},gE);el('path',{d:`M${p1[0]} ${p1[1]} L${q1[0]} ${q1[1]}`,style:`stroke:${col};stroke-width:${cyc?2.4:1.6};${sel===ei?'stroke-dasharray:6 3;':''}`},g);
+      const ang=Math.atan2(q1[1]-p1[1],q1[0]-p1[0]);el('path',{d:`M${q1[0]-11*Math.cos(ang-0.4)} ${q1[1]-11*Math.sin(ang-0.4)} L${q1[0]} ${q1[1]} L${q1[0]-11*Math.cos(ang+0.4)} ${q1[1]-11*Math.sin(ang+0.4)}`,style:`stroke:${col};stroke-width:1.8;fill:none`},g);
+      el('path',{d:`M${p1[0]} ${p1[1]} L${q1[0]} ${q1[1]}`,style:'stroke:transparent;stroke-width:16'},g);
+      g.onclick=()=>{const was=cyc;E[ei]=[e[1],e[0]];sel=ei;draw();const r=scc();const nowCyc=E.some(f=>r.comp[f[0]]===r.comp[f[1]]&&r.size[r.comp[f[0]]]>1);
+        $('#adOut').innerHTML=`DIP na hraně ${N[e[0]]} → ${N[e[1]]}: do balíku <b>${N[e[0]]}</b> se přidá rozhraní, které <b>${N[e[1]]}</b> implementuje. Teď <b>${N[e[1]]}</b> závisí na <b>${N[e[0]]}</b>. `+(nowCyc?'V grafu ještě je cyklus.':'Graf je bez cyklů, ADP je splněn. ✓')+(was?'':' <span class="muted">(Tahle hrana v cyklu nebyla, otočení nebylo potřeba.)</span>');};});
+    N.forEach((n,i)=>{const [x,y]=P[i];const inC=size[comp[i]]>1;const g=el('g',{class:'bx'+(inC?' bad':''),style:'cursor:pointer'},gN);el('rect',{class:'b',x:x-52,y:y-20,width:104,height:40,rx:6},g);
+      el('path',{d:`M${x-52} ${y-20} h34 v-8 h-30 z`,style:'fill:#171b26;stroke:#6b7489;stroke-width:1.2'},g);const t=el('text',{class:'t',x,y:y+1},g);t.textContent=n;
+      g.onclick=()=>{const r=reach(i),d=dependents(i);$('#adOut').innerHTML=`<b>${n}</b> závisí (i nepřímo) na: ${r.length?r.map(x=>N[x]).join(', '):'ničem'}. Při změně <b>${n}</b> se musí znovu otestovat a vydat: ${d.length?d.map(x=>N[x]).join(', '):'nic dalšího'}.`+(inC?' Balík je v cyklu, takže závisí sám na sobě přes ostatní.':'');};});
+    const cy=E.some(f=>comp[f[0]]===comp[f[1]]&&size[comp[f[0]]]>1);if(!$('#adOut').innerHTML||sel===null)$('#adOut').innerHTML=cy?'V grafu je cyklus (červeně). Najdi hranu, jejímž otočením ho rozbiješ.':'Graf je bez cyklů.';}
+  window._adInit=()=>{E=DEF.map(e=>e.slice());sel=null;$('#adOut').innerHTML='';draw();$('#adRs').onclick=()=>{E=DEF.map(e=>e.slice());sel=null;$('#adOut').innerHTML='';draw();};
+    $('#adRnd').onclick=()=>{const all=[];for(let a=0;a<5;a++)for(let b=0;b<5;b++)if(a<b)all.push(Math.random()<.5?[a,b]:[b,a]);E=shuffle(all).slice(0,rnd(5,7));sel=null;$('#adOut').innerHTML='';draw();};};
+  window._adSCC=(edges,n)=>{const save=E;E=edges;const r=scc();E=save;return r;};
+})();
+(function(){
+  const DEF=[['Adam',45],['Bára',52],['Cyril',39],['Dana',61]];let C=[];
+  function ev(){const rows=C.map(c=>`<tr><td>${esc(c[0])}</td><td><input type="text" class="setin" data-i="${C.indexOf(c)}" value="${c[1]}"></td></tr>`).join('');
+    $('#oclT').innerHTML='<tr><th>Customer</th><th>age</th></tr>'+rows;$$('#oclT input').forEach(x=>x.oninput=()=>{const v=parseInt(x.value);if(!isNaN(v)){C[+x.dataset.i][1]=v;out();}});out();}
+  function out(){const bad18=C.filter(c=>!(c[1]>=18)),bad40=C.filter(c=>!(c[1]>=40));const sz=C.length<=100;const sel=C.filter(c=>c[1]>50).map(c=>c[0]);
+    const V=b=>`<span class="v ${b?'t':'f'}">${b?'true':'false'}</span>`;
+    $('#oclOut').innerHTML=`<div class="oclr">context Customer inv: age &gt;= 18 → ${V(!bad18.length)}<div class="muted">${bad18.length?'porušuje: '+bad18.map(c=>esc(c[0])).join(', '):'platí pro všechny instance (invariant).'}</div></div>`+
+      `<div class="oclr">context Salesperson inv: clients-&gt;size() &lt;= 100 and clients-&gt;forAll(c: Customer | c.age &gt;= 40) → ${V(sz&&!bad40.length)}<div class="muted">size() = ${C.length}${bad40.length?'; forAll selhává kvůli: '+bad40.map(c=>esc(c[0])).join(', '):'; forAll platí.'}</div></div>`+
+      `<div class="oclr">self.clients-&gt;select(c: Customer | c.age &gt; 50) → Set{${sel.map(esc).join(', ')}}<div class="muted">select je dotaz: vrací podmnožinu, nic nemění.</div></div>`;}
+  window._oclInit=()=>{C=DEF.map(x=>x.slice());ev();$('#oclAdd').onclick=()=>{C.push([pick(['Emil','Fanda','Gita','Hana','Ivo'])+' '+(C.length+1),18]);ev();};$('#oclRs').onclick=()=>{C=DEF.map(x=>x.slice());ev();};};
+})();
+const ANS=[
+ {q:'Popište architekturu Model-View-Controller.',pts:6,src:'zkouška 2019/20, 2. termín',
+  model:'MVC <b>odděluje prezentaci a interakci od dat</b>. <b>Model</b> zapouzdřuje data a stav aplikace a informuje pohledy o změnách. <b>View</b> model zobrazuje a uživatelské události posílá řadiči. <b>Controller</b> na základě akcí uživatele mění model a vybírá pohledy. (Web: model = databáze a logika, view = stránky a formuláře, controller = zpracování HTTP a validace.) Použije se, když nad stejnými daty potřebujeme více způsobů zobrazení a interakce nebo budoucí požadavky na zobrazení nejsou známé. Výhody: data i reprezentace se mění nezávisle, snadno přidáme nový pohled. Nevýhoda: režie u jednoduchých aplikací. Aby model nemusel znát pohledy, používá se vzor <b>Observer</b>: model při změně zavolá notify a všichni registrovaní pozorovatelé dostanou update.',
+  rubric:[[1,'oddělení dat od prezentace'],[1,'Model'],[1,'View'],[1,'Controller'],[1,'kdy použít, výhody/nevýhody'],[1,'Observer / aktualizace pohledů']]},
+ {q:'Popište Acyclic Dependencies Principle a vysvětlete, jak odstranit cyklus.',pts:6,src:'zkouška 2019/20, 1. termín',
+  model:'ADP říká, že <b>závislosti mezi balíky nesmí tvořit cykly</b>. Cílem je minimální počet závislostí: když se změní balík, musí se znovu otestovat a vydat všechny balíky, které na něm (i nepřímo) závisí. V cyklu závisí každý balík na všech ostatních v cyklu, takže změna jednoho zasáhne všechny a nelze je vydávat samostatně. Cyklus se odstraní pomocí <b>Dependency Inversion Principle</b>: do balíku A, který potřebuje službu z B, se vloží abstraktní rozhraní; B ho implementuje. Závislost tak vede od konkrétního (B) k abstraktnímu (rozhraní v A) a hrana A → B se otočí. Druhá možnost je vytáhnout společnou část do nového balíku, na kterém závisí oba.',
+  rubric:[[2,'žádné cykly mezi balíky'],[2,'proč: testování, vydávání verzí, počet závislých balíků'],[2,'odstranění pomocí DIP (rozhraní)']]},
+ {q:'Popište jazyk OCL a uveďte triviální příklad.',pts:4,src:'zkouška 2019/20, 4. termín',
+  model:'OCL (Object Constraint Language) je <b>formální deklarativní jazyk</b> standardu OMG pro UML, kterým se zapisují <b>omezení, podmínky a dotazy nad modely</b>, které nejdou zachytit graficky a slovní poznámka by byla nejednoznačná. Není to programovací jazyk. Typy omezení: <b>invariant</b> (vždy platí pro všechny instance), <b>precondition</b> a <b>postcondition</b> operace, <b>guard</b> přechodu. Příklad: <code>context Customer inv: age &gt;= 18</code> (každý zákazník je plnoletý); <code>context Salesperson::sell(item: Thing): Real pre: self.sellableItems-&gt;includes(item)</code>.',
+  rubric:[[1,'formální jazyk pro omezení nad UML modely'],[1,'deklarativní, ne programovací'],[1,'typy omezení'],[1,'správně zapsaný příklad s context']]},
+ {q:'Vysvětlete Liskov Substitution Principle na příkladu kružnice a elipsy.',pts:4,src:'přednáška 4, sl. 51–53',
+  model:'LSP: odvozená třída musí být zaměnitelná za bázovou, klient bázové třídy musí fungovat bez chyb i s potomkem; potomek musí dodržet kontrakt (pre- a postconditions). Kružnice odvozená od elipsy toto porušuje: po <code>e.setFoci(a, b)</code> na objektu Circle nemohou platit obě aserce <code>getFocusA() == a</code> a <code>getFocusB() == b</code>, protože kružnice má ohniska shodná. Řešení: nemodifikovatelná elipsa bez setFoci, s konstruktory; kružnice je pak jen elipsa se stejnými ohnisky.',
+  rubric:[[2,'definice LSP + kontrakt'],[1,'proč kružnice porušuje kontrakt'],[1,'řešení']]}];
+(function(){
+  const PR=[['Třída Faktura počítá cenu, tiskne PDF a odesílá e-mail.','SRP'],['Pro každý nový typ platby musíme přepsat metodu zaplat() v třídě Pokladna.','OCP'],['Třída Pstros dědí od Ptak a metoda letej() vyhazuje výjimku.','LSP'],['Rozhraní Tiskarna má metody tiskni, skenuj, faxuj; jednoduchá tiskárna musí implementovat i faxuj.','ISP'],['Třída Objednavky si v konstruktoru sama vytváří new MySqlDatabaze().','DIP'],['Balík Ui závisí na Logic, Logic na Data a Data na Ui.','ADP'],['Výpočet DPH je zkopírovaný v pěti třídách.','DRY']];
+  const PO=['SRP','OCP','LSP','ISP','DIP','ADP','DRY'];
+  function prin(){const p=pick(PR);const o=shuffle(PO.slice()).filter(x=>x!==p[1]).slice(0,3).concat([p[1]]);const oo=shuffle(o);return {task:'Který princip je porušen?<br><b>'+p[0]+'</b>',opts:oo,a:oo.indexOf(p[1]),sol:`<b>${p[1]}</b>.`};}
+  const OC=[['context Ucet inv: zustatek >= -limit','invariant'],['context Ucet::vyber(c: Real) pre: c > 0','precondition'],['context Ucet::vyber(c: Real) post: zustatek = zustatek@pre - c','postcondition'],['podmínka [zustatek < 0] na přechodu Solventní → Přečerpaný','guard'],['context Osoba inv: self.vek >= 0','invariant'],['context Kosik::pridej(p: Polozka) post: polozky->includes(p)','postcondition'],['context Kosik::odeber(p: Polozka) pre: polozky->includes(p)','precondition']];
+  const OT=['invariant','precondition','postcondition','guard'];
+  function ocl(){const p=pick(OC);return {task:'Jaký typ omezení OCL to je?<br><code>'+esc(p[0])+'</code>',opts:OT,a:OT.indexOf(p[1]),sol:`<b>${p[1]}</b>. Invariant platí vždy, pre před operací, post po operaci, guard před přechodem stavu.`};}
+  const VZ=[['Singleton','tvořivý'],['Factory Method','tvořivý'],['Builder','tvořivý'],['Abstract Factory','tvořivý'],['Prototype','tvořivý'],['Adapter','strukturální'],['Facade','strukturální'],['Composite','strukturální'],['Decorator','strukturální'],['Proxy','strukturální'],['Observer','chování'],['Strategy','chování'],['State','chování'],['Iterator','chování'],['Command','chování'],['Visitor','chování']];
+  const VT=['tvořivý','strukturální','chování'];
+  function vz(){const p=pick(VZ);return {task:'Do které kategorie patří návrhový vzor <b>'+p[0]+'</b>?',opts:VT,a:VT.indexOf(p[1]),sol:`<b>${p[1]}</b>.`};}
+  const MV=[['zapouzdřuje data a stav aplikace','Model'],['zobrazuje data uživateli','View'],['zpracuje HTTP požadavek a validuje vstup','Controller'],['informuje pozorovatele o změně stavu','Model'],['dynamická stránka nebo formulář','View'],['podle akce uživatele změní model a vybere pohled','Controller'],['business logika a databáze','Model']];
+  const MO=['Model','View','Controller'];
+  function mvc(){const p=pick(MV);return {task:'Která část MVC: <b>'+p[0]+'</b>?',opts:MO,a:MO.indexOf(p[1]),sol:`<b>${p[1]}</b>.`};}
+  const NM=['A','B','C','D','E'];
+  function adp(){const n=rnd(4,5);const all=[];for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)all.push(Math.random()<.5?[a,b]:[b,a]);const E=shuffle(all).slice(0,rnd(n,n+2));
+    const r=window._adSCC(E,n);const inC=E.map(e=>r.comp[e[0]]===r.comp[e[1]]&&r.size[r.comp[e[0]]]>1);
+    return {task:`Závislosti balíků (X → Y: X závisí na Y): ${E.map(e=>NM[e[0]]+' → '+NM[e[1]]).join(', ')}. U každé závislosti rozhodni, zda leží v cyklu.`,multi:E.map(e=>NM[e[0]]+' → '+NM[e[1]]),ans:inC,
+      sol:inC.some(x=>x)?`V cyklu: ${E.filter((e,i)=>inC[i]).map(e=>NM[e[0]]+' → '+NM[e[1]]).join(', ')}. ADP je porušen; cyklus rozbiješ otočením jedné z těchto hran pomocí DIP.`:'Žádný cyklus, ADP je splněn.'};}
+  initGen([{id:'prin',name:'porušený princip',gen:prin},{id:'ocl',name:'typ omezení OCL',gen:ocl},{id:'vz',name:'kategorie vzoru',gen:vz},{id:'mvc',name:'MVC role',gen:mvc},{id:'adp',name:'cykly (ADP)',gen:adp}],'prin');
+})();
+initQuiz([
+  {q:'Jak se model v MVC dozví, které pohledy má informovat?',o:['zná je přímo jménem','přes registrované pozorovatele (Observer)','neinformuje je nikdy'],a:1,e:'notify → update.'},
+  {q:'Observer definuje závislost…',o:['1 ku 1','1 ku N','M ku N'],a:1,e:'Vzor chování.'},
+  {q:'ADP se týká závislostí mezi…',o:['metodami','balíky','atributy'],a:1,e:'Acyclic Dependencies Principle.'},
+  {q:'Cyklus závislostí odstraníme pomocí…',o:['DRY','DIP (rozhraní otočí závislost)','SRP'],a:1,e:'Přednáška 4, sl. 49.'},
+  {q:'OCL je…',o:['programovací jazyk','formální deklarativní jazyk pro omezení nad UML','databázový dotazovací jazyk'],a:1,e:'Součást standardu OMG.'},
+  {q:'Omezení, které platí těsně po skončení operace, je…',o:['invariant','precondition','postcondition'],a:2,e:'Guard platí před přechodem stavu.'},
+  {q:'Kružnice odvozená od elipsy se setFoci porušuje…',o:['OCP','LSP','ISP'],a:1,e:'Porušuje kontrakt elipsy.'},
+  {q:'Nevýhoda vrstvené architektury:',o:['nelze vyměnit vrstvu','čisté oddělení vrstev je v praxi těžké, zpomalení','nejde rozdělit práci mezi týmy'],a:1,e:'Přednáška 6.'}
+]);
+window._vizInit=()=>{window._mvInit();window._adInit();window._oclInit();initAnswers('answers',ANS);};
+window.addEventListener('load',()=>{renderMath(document.body);initSteps();if(window._vizInit)window._vizInit();if(window._genInit)window._genInit();onScroll();});
+</script>
+<script src="../../postup.js" data-page="IUS/09"></script>
+</body>
+</html>

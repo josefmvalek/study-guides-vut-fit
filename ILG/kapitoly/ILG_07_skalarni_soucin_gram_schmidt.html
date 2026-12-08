@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ILG 7 · Skalární součin, Gram-Schmidt, průmět</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#0f1117;--card:#171a23;--card2:#1c202b;--line:#262b38;--text:#e6e8ee;--muted:#9aa3b2;
+  --def:#7aa2f7;--veta:#bb9af7;--postup:#9ece6a;--past:#f7768e;--tip:#e0af68;
+  --r:14px;--sh:0 6px 24px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+a{color:var(--def)}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line);background:#0c0e13}
+nav.side .brand{font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+nav.side .ch{font-weight:700;font-size:19px;line-height:1.3;margin-bottom:22px}
+nav.side a{display:block;color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:9px;font-size:15px;border-left:3px solid transparent;transition:all .18s}
+nav.side a:hover{color:var(--text);background:#151821}
+nav.side .pn a{display:inline;padding:0;border:0;font-size:13px;color:var(--def);text-decoration:none}nav.side .pn a:hover{background:none;text-decoration:underline}
+nav.side a.active{color:var(--text);background:#171b26;border-left-color:var(--def)}
+nav.side .progress{height:4px;background:var(--line);border-radius:4px;margin:18px 0 6px;overflow:hidden}
+nav.side .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--veta));transition:width .2s}
+main{padding:40px 28px 120px}
+.wrap{max-width:760px;margin:0 auto}
+.wide{max-width:980px;margin:0 auto}
+section{padding-top:28px;margin-bottom:28px;scroll-margin-top:12px}
+h1{font-size:38px;line-height:1.15;margin:.2em 0 .3em;letter-spacing:-.01em}
+h2{font-size:27px;margin:0 0 .6em;letter-spacing:-.005em}
+h2 .num{color:var(--muted);font-weight:500;margin-right:.35em}
+h3{font-size:20px;margin:1.4em 0 .5em}
+p{margin:.6em 0}
+.muted{color:var(--muted)}
+.badge{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:#1f2430;border:1px solid var(--line);color:var(--muted);margin:0 6px 6px 0;white-space:nowrap}
+.badge.star{color:var(--tip);border-color:#4a3d25}
+.badge.src{color:var(--postup);border-color:#2f4523}
+.hero{background:radial-gradient(1200px 300px at 10% -20%,rgba(122,162,247,.18),transparent),radial-gradient(800px 300px at 100% 0,rgba(187,154,247,.14),transparent),var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--sh)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;box-shadow:var(--sh);margin:16px 0}
+.box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--def);border-radius:var(--r);padding:14px 20px;margin:16px 0;box-shadow:var(--sh)}
+.box>.lbl{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.box.def{border-left-color:var(--def)}.box.def>.lbl{color:var(--def)}
+.box.veta{border-left-color:var(--veta)}.box.veta>.lbl{color:var(--veta)}
+.box.postup{border-left-color:var(--postup)}.box.postup>.lbl{color:var(--postup)}
+.box.past{border-left-color:var(--past)}.box.past>.lbl{color:var(--past)}
+.box.tip{border-left-color:var(--tip)}.box.tip>.lbl{color:var(--tip)}
+.box ol,.box ul{margin:.4em 0;padding-left:1.3em}
+.ex{font-size:.94em;color:var(--muted);margin-top:.4em}
+.ex b{color:var(--text)}
+.ok{color:var(--postup)}.bad{color:var(--past)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.must li{margin:.25em 0}
+.must .badge{margin:0 0 0 6px;font-size:12px;padding:1px 8px}
+/* buttons */
+button,.btn{font:inherit;font-size:15px;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#1f2430;color:var(--text);padding:7px 14px;transition:all .16s}
+button:hover{border-color:#3a4256;background:#252b39}
+button.primary{background:var(--def);color:#0f1117;border-color:var(--def);font-weight:600}
+button.primary:hover{filter:brightness(1.08)}
+button.ghost{background:transparent}
+button:disabled{opacity:.4;cursor:default}
+input[type=text],input[type=number]{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 10px;width:90px}
+input:focus{outline:none;border-color:var(--def)}
+input[type=range]{accent-color:var(--def);width:100%}
+/* steps */
+.steps{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--postup);border-radius:var(--r);padding:16px 20px;margin:18px 0;box-shadow:var(--sh)}
+.steps .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.steps .title{font-weight:700}
+.steps .task{margin:.5em 0 .8em;padding:10px 14px;background:#12151d;border-radius:10px;border:1px dashed var(--line)}
+.steps .step{display:none;padding:10px 0 10px 42px;position:relative;border-top:1px solid #1f2430;animation:fade .22s ease}
+.steps .step.on{display:block}
+.steps .step::before{content:attr(data-n);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:#1f2a1a;color:var(--postup);font-weight:700;font-size:14px;display:grid;place-items:center}
+.steps .step.final::before{content:"✓";background:var(--postup);color:#0f1117}
+.steps .ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* reveal */
+details.reveal{background:#12151d;border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 14px}
+details.reveal>summary{cursor:pointer;padding:9px 0;color:var(--muted);font-size:15px;list-style:none}
+details.reveal>summary::before{content:"▸ ";transition:.15s}
+details.reveal[open]>summary::before{content:"▾ "}
+details.reveal[open]>summary{color:var(--text)}
+details.reveal>div{padding:0 0 12px}
+.prob{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:14px 0;box-shadow:var(--sh)}
+.prob .q{margin-bottom:6px}
+.lvl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;margin-right:8px}
+.lvl.l1{background:#1d2b1a;color:var(--postup)}.lvl.l2{background:#2e2716;color:var(--tip)}.lvl.l3{background:#2d1820;color:var(--past)}
+/* viz */
+.viz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0;box-shadow:var(--sh)}
+.viz .vgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.viz svg{width:100%;height:auto;background:#0c0e13;border-radius:12px;border:1px solid var(--line);touch-action:none;user-select:none}
+.viz .katex svg{width:100%;height:inherit;background:none;border:0;border-radius:0;touch-action:auto}
+.viz .panel{font-size:15px}
+.readout{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:#12151d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+.readout .k{color:var(--muted)}
+.status{margin-top:10px;padding:8px 12px;border-radius:10px;font-weight:600;font-size:14.5px;background:#1f2430;transition:all .2s}
+.status.good{background:#1d2b1a;color:var(--postup)}
+.status.warn{background:#2e2716;color:var(--tip)}
+.toggles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.toggles label{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;background:#12151d;padding:4px 10px;border-radius:99px;border:1px solid var(--line);cursor:pointer}
+.handle{cursor:grab}
+.handle:active{cursor:grabbing}
+/* quiz */
+.quiz .qitem{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:12px 0}
+.quiz .opts{display:grid;gap:7px;margin-top:8px}
+.quiz .opt{text-align:left;background:#12151d}
+.quiz .opt.right{border-color:var(--postup);background:#1a2617}
+.quiz .opt.wrong{border-color:var(--past);background:#2a1820}
+.quiz .expl{display:none;margin-top:10px;font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.quiz .expl.on{display:block;animation:fade .2s}
+.score{position:sticky;bottom:14px;display:table;margin-left:auto;background:#1f2430;border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-weight:600}
+/* generator */
+.gen .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.gen .typebtn.sel{border-color:var(--def);color:var(--def)}
+.gen .task{font-size:18px;padding:14px 16px;background:#12151d;border-radius:12px;border:1px dashed var(--line);margin:10px 0}
+.gen .fb{margin-top:8px;font-weight:600}
+.streak{color:var(--tip);font-weight:700}
+/* summary */
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sumgrid .box{margin:0}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.katex{font-size:1.06em}
+.katex-display{margin:.7em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.mobilebar{display:none}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  main{min-width:0;overflow-x:clip}
+  .badge{white-space:normal}
+  table.t{display:block;overflow-x:auto;position:relative}
+  .prob,.box,.steps,.hero li,.card{overflow-x:auto}
+  nav.side{display:none}
+  .mobilebar{display:flex;position:sticky;top:0;z-index:5;background:#0c0e13ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 12px;gap:6px;overflow-x:auto}
+  .mobilebar a{white-space:nowrap;font-size:13px;color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+  .mobilebar a.active{color:var(--text);border-color:var(--def)}
+  main{padding:20px 14px 80px}
+  h1{font-size:30px}
+  .viz .vgrid,.grid2,.grid3,.sumgrid{grid-template-columns:1fr}
+  .hero{padding:22px}
+}
+@media print{
+  :root{--bg:#fff;--card:#fff;--card2:#fff;--line:#ccc;--text:#111;--muted:#444}
+  body{background:#fff;color:#111;font-size:12pt}
+  nav.side,.mobilebar,.steps .ctrl,.gen,.viz .toggles,button{display:none!important}
+  .layout{display:block}
+  .steps .step{display:block!important}
+  .quiz .expl{display:block}
+  .card,.box,.steps,.prob,.viz,.hero,.quiz .qitem{box-shadow:none;background:#fff}
+  section{break-inside:avoid-page}
+}
+
+/* matrices */
+.matwrap{display:inline-block;position:relative;padding:4px 10px;margin:6px 0}
+.matwrap::before,.matwrap::after{content:"";position:absolute;top:0;bottom:0;width:9px;border:2px solid #6b7489}
+.matwrap::before{left:0;border-right:none;border-radius:10px 0 0 10px}
+.matwrap::after{right:0;border-left:none;border-radius:0 10px 10px 0}
+table.mat{border-collapse:separate;border-spacing:0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:16px}
+table.mat td{padding:6px 11px;text-align:right;min-width:46px;transition:background .25s}
+table.mat th{color:var(--muted);font-weight:500;font-size:12px;padding:0 8px 0 0;text-align:right}
+table.mat td.rhs{border-left:2px solid #6b7489}
+table.mat td.piv{color:var(--tip);font-weight:700;background:rgba(224,175,104,.12);border-radius:8px}
+table.mat tr.chg td{animation:flash .7s ease}
+@keyframes flash{0%{background:rgba(158,206,106,.35)}100%{background:transparent}}
+.oplog{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;color:var(--muted);max-height:180px;overflow:auto;background:#12151d;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.oplog div{padding:2px 0}
+.oplog b{color:var(--postup);font-weight:600}
+.opsbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.opsbar select,.opsbar input{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:5px 8px}
+.opsbar input{width:64px}
+.opsbar .grp{display:flex;gap:6px;align-items:center;background:#12151d;border:1px solid var(--line);border-radius:10px;padding:5px 8px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.chain .lab{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;color:var(--postup);text-align:center;line-height:1.3}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.verdict div{background:#12151d;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center;font-size:14px;color:var(--muted);transition:all .2s}
+.verdict div b{display:block;font-size:22px;color:var(--text)}
+.verdict div.on{border-color:var(--postup);background:#1a2617;color:var(--text)}
+@media (max-width:900px){.verdict{grid-template-columns:1fr}}
+table.mat.in td{padding:3px}
+table.mat.in input{width:62px;text-align:center;padding:5px 4px;font-family:"JetBrains Mono",ui-monospace,monospace}
+.mm{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.mm .op{font-size:22px;color:var(--muted)}
+table.mat td.hl{background:rgba(122,162,247,.18)}
+table.mat td.hl2{background:rgba(187,154,247,.22)}
+table.mat td.hot{background:rgba(158,206,106,.28);color:var(--text);font-weight:700}
+table.mat.click td{cursor:pointer}
+.dims{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)}
+.dims select{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:3px 6px}
+
+.vecin{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.vecin input{width:150px}
+.vecin .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+#pj .handle{cursor:grab}
+.gsstep{background:#12151d;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;overflow-x:auto;animation:fade .25s}
+.gsstep .h{font-weight:600;color:var(--postup);margin-bottom:4px}
+.dtab{border-collapse:collapse;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;margin:6px 0}
+.dtab td,.dtab th{border:1px solid var(--line);padding:4px 10px;text-align:center}
+.dtab th{color:var(--muted);font-weight:500}
+.dtab td.z{color:var(--postup)}
+.dtab td.nz{color:var(--past)}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side" id="side">
+  <div class="brand">ILG · Lineární algebra</div>
+  <div class="ch">7 · Skalární součin, Gram-Schmidt, průmět</div>
+  <a href="#uvod">Co musíš umět</a>
+  <a href="#intuice">Intuice</a>
+  <a href="#teorie">Teorie</a>
+  <a href="#viz">Interaktivně</a>
+  <a href="#priklady">Řešené příklady</a>
+  <a href="#pasti">Časté chyby</a>
+  <a href="#procvic">Procvičování</a>
+  <a href="#generator">Generátor úloh</a>
+  <a href="#kviz">Kvíz</a>
+  <a href="#shrnuti">Tahák kapitoly</a>
+  <div class="progress"><i id="prog"></i></div>
+  <div class="muted pn" style="font-size:13px">Předchozí: <a href="ILG_06_souradnice_matice_prechodu.html">6 · Souřadnice a matice přechodu</a><br>Další: <a href="ILG_08_linearni_zobrazeni.html">8 · Lineární zobrazení</a><br><a href="../ILG_trenazer_zkousky.html">Trenažér</a> · <a href="../ILG_tahak.html">Tahák</a> · <a href="../index.html">Přehled ILG</a></div>
+</nav>
+<main>
+<div class="mobilebar" id="mbar">
+  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
+</div>
+
+<section id="uvod" class="wrap">
+  <div class="hero">
+    <span class="badge">ILG · kapitola 7 z 10</span>
+    <span class="badge star">Priorita ★★★</span>
+    <span class="badge">≈ 3 h studia</span>
+    <h1>Skalární součin, ortogonalita, Gram-Schmidt, ortogonální průmět</h1>
+    <p class="muted">Písemka #6 byla <b>v 6 ze 7 zkoušek</b> buď Gram-Schmidt (2024 předt., 2024 3. t., 2025/26 1. t.), nebo ortogonální průmět do roviny (2024 2. t., 2025/26 2. t.). K tomu skoro v každém testu otázka na normu nebo kolmost. Je to čistá mechanika: kdo umí vzorec a kontrolu, má 10 bodů jisté.</p>
+    <h3 style="margin-top:1em">Co musíš umět ke zkoušce</h3>
+    <ul class="must">
+      <li>Norma vektoru, kolmost, doplnit souřadnici tak, aby $u\perp v$ <span class="badge src">test 2024 předt., 2. t., 2025/26 1. t.</span></li>
+      <li>Rozhodnout, zda vektory tvoří ortogonální bázi <span class="badge src">test 2024 3. t.</span></li>
+      <li>Gram-Schmidt: ortogonální báze <b>s kontrolními výpočty</b> <span class="badge src">písemka 2024 3. t. #6, 2025/26 1. t. #6</span></li>
+      <li>Gram-Schmidt + normování na <b>ortonormální</b> bázi <span class="badge src">písemka 2024 předt. #6</span></li>
+      <li>Ortogonální průmět vektoru do $W=\langle a,b\rangle$ <span class="badge src">písemka 2024 2. t. #6, 2025/26 2. t. #6</span></li>
+      <li>Úhel vektorů, ověřit, že předpis je skalární součin <span class="badge src">cvičení 6</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="intuice" class="wrap">
+  <h2><span class="num">01</span>Intuice</h2>
+  <p><b>Skalární součin</b> $u\cdot v$ měří, „jak moc míří stejným směrem“. Kladný = ostrý úhel, nula = kolmé, záporný = tupý úhel. Pro jednotkové $a$ je $u\cdot a$ délka stínu $u$ na přímku $a$.</p>
+  <p><b>Ortogonální průmět</b> je stín vektoru při světle kolmo na přímku (rovinu). Rozdíl $u-p$ je kolmý na přímku. Proto je $p$ ze všech bodů přímky nejblíž ke konci $u$.</p>
+  <p><b>Gram-Schmidt</b> je opakované „odečti stín“. Od každého dalšího vektoru odečteš jeho průmět do toho, co už máš. Zbytek je kolmý na všechno předchozí.</p>
+  <div class="box tip"><div class="lbl">Klíčová myšlenka kapitoly</div>Všechno je jeden vzorec: <b>průmět $u$ do přímky $\langle b\rangle$ je $\dfrac{u\cdot b}{b\cdot b}\,b$</b>. Gram-Schmidt ho odečítá, průmět do roviny ho skládá (když je báze roviny kolmá), jinak řeší malou soustavu.</div>
+</section>
+
+<section id="teorie" class="wrap">
+  <h2><span class="num">02</span>Teorie</h2>
+  <div class="box def"><div class="lbl">Definice · standardní skalární součin, norma</div>
+    $$u\cdot v=u_1v_1+\dots+u_nv_n,\qquad \|u\|=\sqrt{u\cdot u}=\sqrt{u_1^2+\dots+u_n^2}.$$
+    Vektor je <b>jednotkový</b>, když $\|u\|=1$. <b>Normování:</b> $u^0=\frac1{\|u\|}u$. Např. $\|[-1,3,-2]\|=\sqrt{1+9+4}=\sqrt{14}$.</div>
+  <div class="box veta"><div class="lbl">Věta · úhel a kolmost</div>Pro nenulové $u,v$: $\ u\cdot v=\|u\|\,\|v\|\cos\varphi$, $\varphi\in\langle0,\pi\rangle$.
+    $$u\perp v\iff u\cdot v=0.$$
+    $u$ je kolmý na podprostor $L=\langle a_1,\dots,a_k\rangle$, právě když je kolmý na všechny generátory $a_i$.</div>
+  <div class="box def"><div class="lbl">Definice · obecný skalární součin</div>Zobrazení $V\times V\to\mathbb R$ je skalární součin, když pro všechna $u,v,w$ a $\alpha$:
+    (1) $u\cdot u>0$ pro $u\ne o$; (2) $u\cdot v=v\cdot u$; (3) $(\alpha u)\cdot v=\alpha(u\cdot v)$; (4) $u\cdot(v+w)=u\cdot v+u\cdot w$.<br>
+    <span class="muted">U předpisů typu $k u_1v_1+l(u_1v_2+u_2v_1)+n u_2v_2$ platí (2)–(4) vždy. Rozhoduje (1): doplň $u\cdot u$ na čtverec. Např. $u_1^2-2u_1u_2+4u_2^2=(u_1-u_2)^2+3u_2^2>0$ ✓, ale $u_1v_1-u_2v_2$ dá pro $u=[1,2]$ hodnotu $-3$ ✗.</span></div>
+  <div class="box def"><div class="lbl">Definice · ortogonální průmět</div>Průmět $u$ do podprostoru $L$ je vektor $p$, pro který $\ p\in L\ $ a $\ (u-p)\perp L$. Je to bod $L$ nejbližší k $u$: $\|u-p\|=\min_{w\in L}\|u-w\|$ (vzdálenost $u$ od $L$).</div>
+  <div class="box postup"><div class="lbl">Postup · průmět do přímky $\langle a\rangle$</div>
+    $$p=\alpha a,\qquad \alpha=\frac{u\cdot a}{a\cdot a}.$$
+    Kontrola: $(u-p)\cdot a=0$. <span class="muted">„Bod přímky nejblíž k bodu $A$“ z kapitoly 1 je přesně tohle: průmět vektoru $A-P$ do směru přímky.</span></div>
+  <div class="box postup"><div class="lbl">Postup · průmět do $W=\langle a_1,a_2\rangle$ (zkouškový typ)</div>
+    Hledáme $p=\alpha_1a_1+\alpha_2a_2$. Podmínky $(u-p)\cdot a_1=0$, $(u-p)\cdot a_2=0$ dají <b>soustavu s Gramovou maticí</b>:
+    $$\begin{aligned}(a_1\cdot a_1)\,\alpha_1+(a_2\cdot a_1)\,\alpha_2&=u\cdot a_1\\(a_1\cdot a_2)\,\alpha_1+(a_2\cdot a_2)\,\alpha_2&=u\cdot a_2\end{aligned}$$
+    Matice je vždy <b>symetrická</b>. Pak $p=\alpha_1a_1+\alpha_2a_2$ a <b>kontrola</b>: $(u-p)\cdot a_1=0$ a $(u-p)\cdot a_2=0$.<br>
+    Jsou-li $a_1\perp a_2$, soustava se rozpadne: $\alpha_i=\dfrac{u\cdot a_i}{a_i\cdot a_i}$.</div>
+  <div class="box def"><div class="lbl">Definice · ortogonální a ortonormální báze</div>Báze je <b>ortogonální</b>, jsou-li vektory navzájem kolmé ($b_i\cdot b_j=0$ pro $i\ne j$). <b>Ortonormální</b> navíc $\|b_i\|=1$. Nenulové navzájem kolmé vektory jsou vždy lineárně nezávislé.</div>
+  <div class="box postup"><div class="lbl">Postup · Gram-Schmidtův ortogonalizační proces</div>
+    Z báze $a_1,\dots,a_n$:
+    $$\begin{aligned}b_1&=a_1\\ b_2&=a_2+\beta_{21}b_1,&\beta_{21}&=-\tfrac{a_2\cdot b_1}{b_1\cdot b_1}\\ b_3&=a_3+\beta_{31}b_1+\beta_{32}b_2,&\beta_{3j}&=-\tfrac{a_3\cdot b_j}{b_j\cdot b_j}\end{aligned}$$
+    Pozor: v čitateli je <b>$a_k$</b>, ve jmenovateli <b>$b_j$</b> (už ortogonalizované vektory).<br>
+    <b>Ortonormální báze:</b> $h_i=\frac1{\|b_i\|}b_i$.<br>
+    <b>Kontrola</b> (zadání ji výslovně chce): spočítej všechna $b_i\cdot b_j$ pro $i\lt j$ a ukaž nuly.</div>
+  <div class="box tip"><div class="lbl">Tip · zlomky a nulový vektor</div>Vyjde-li $b_k$ se zlomky, smíš ho vynásobit libovolným nenulovým číslem (kolmost se nezmění) a dál počítat s celočíselným násobkem. Vyjde-li $b_k=o$, byl $a_k$ lineární kombinací předchozích: vynech ho, dimenze je menší (cvičení 6 #16).</div>
+</section>
+
+<section id="viz" class="wide">
+  <div class="wrap"><h2><span class="num">03</span>Interaktivně</h2>
+  <p class="muted">A: průmět do přímky v rovině (táhni konce $u$ a $a$). B: Gram-Schmidt krok za krokem, s kontrolní tabulkou. C: průmět do roviny v prostoru (otáčej tažením).</p></div>
+  <div class="viz" id="v1">
+    <h3 style="margin-top:0">A · Stín vektoru na přímku</h3>
+    <div class="vgrid">
+      <svg id="pj" viewBox="0 0 520 520"></svg>
+      <div class="panel">
+        <div class="readout" id="pjR"></div>
+        <div class="ktx" id="pjK" style="margin-top:10px;background:#12151d;border:1px solid var(--line);border-radius:12px;padding:10px 14px;overflow-x:auto"></div>
+        <div class="status" id="pjS"></div>
+        <div class="toggles" id="pjP"><button data-p="0">přednáška: u=[−5,−5], y=x/3</button><button data-p="1">kolmé</button><button data-p="2">tupý úhel</button><button data-p="3">u leží na přímce</button></div>
+        <p class="muted" style="font-size:13px"><span style="color:#f7768e">u</span> · <span style="color:#7aa2f7">a</span> (směr přímky) · <span style="color:#9ece6a">p</span> průmět · <span style="color:#e0af68">u − p</span> kolmice</p>
+      </div>
+    </div>
+  </div>
+  <div class="viz" id="gsv">
+    <h3 style="margin-top:0">B · Gram-Schmidt krok za krokem</h3>
+    <div class="vgrid">
+      <div>
+        <textarea id="gsIn" rows="4" style="width:100%;font:15px 'JetBrains Mono',monospace;background:#0f1117;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px">1, -1, 2, 0
+0, 4, -7, 1
+0, 0, 6, -6</textarea>
+        <div class="toggles"><button class="primary" id="gsNext">Další krok</button><button id="gsAll">Ukázat vše</button><button id="gsReset">Od začátku</button><label><input type="checkbox" id="gsScale" checked> zlomky převést na celé násobky</label></div>
+        <div class="toggles"><button data-q="0">2025/26 1. t. #6</button><button data-q="1">2024 předt. #6</button><button data-q="2">2024 3. t. #6</button><button data-q="3">cvičení 6 #16 (závislé)</button><button data-q="4">přednáška R⁴</button></div>
+      </div>
+      <div class="panel"><div id="gsOut"></div></div>
+    </div>
+  </div>
+  <div class="viz" id="v3">
+    <h3 style="margin-top:0">C · Průmět do roviny $W=\langle a,b\rangle$</h3>
+    <div class="vgrid">
+      <svg id="s3" viewBox="0 0 440 440" style="cursor:grab"></svg>
+      <div class="panel">
+        <div class="vecin"><span class="sw" style="background:#f7768e"></span>$v$<input type="text" id="p3v" value="2, 9, 2"></div>
+        <div class="vecin"><span class="sw" style="background:#7aa2f7"></span>$a$<input type="text" id="p3a" value="3, 0, -1"></div>
+        <div class="vecin"><span class="sw" style="background:#bb9af7"></span>$b$<input type="text" id="p3b" value="0, 1, 2"></div>
+        <div id="p3Out"></div>
+        <div class="toggles"><button data-p="0">2024 2. t. (A)</button><button data-p="1">2024 2. t. (B)</button><button data-p="2">2025/26 2. t.</button><button data-p="3">cvičení 6 #6</button><button data-p="4">přednáška</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="priklady" class="wrap">
+  <h2><span class="num">04</span>Řešené příklady</h2>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 1 · Gram-Schmidt s kontrolou</div><span class="badge src">zkouška 2025/26 1. termín, př. 6</span></div>
+    <p>Najděte ortogonální bázi $V\subseteq\mathbb R^4$ generovaného $a_1=[1,-1,2,0]$, $a_2=[0,4,-7,1]$, $a_3=[0,0,6,-6]$. Ověřte ortogonalitu, kontrolní výpočty zapište.</p>
+    <div class="step" data-n="1">$b_1=a_1=[1,-1,2,0]$, $\ b_1\cdot b_1=1+1+4+0=6$.</div>
+    <div class="step" data-n="2">$a_2\cdot b_1=0-4-14+0=-18$, $\ \beta_{21}=-\frac{-18}{6}=3$.<br>$b_2=a_2+3b_1=[0,4,-7,1]+[3,-3,6,0]=[3,1,-1,1]$, $\ b_2\cdot b_2=12$.</div>
+    <div class="step" data-n="3">$a_3\cdot b_1=0+0+12+0=12\Rightarrow\beta_{31}=-\frac{12}6=-2$; $\ a_3\cdot b_2=0+0-6-6=-12\Rightarrow\beta_{32}=-\frac{-12}{12}=1$.</div>
+    <div class="step" data-n="4">$b_3=a_3-2b_1+b_2=[0,0,6,-6]+[-2,2,-4,0]+[3,1,-1,1]=[1,3,1,-5]$.</div>
+    <div class="step" data-n="5"><b>Kontrola:</b> $b_1\cdot b_2=3-1-2+0=0$ ✓, $\ b_1\cdot b_3=1-3+2+0=0$ ✓, $\ b_2\cdot b_3=3+3-1-5=0$ ✓.</div>
+    <div class="step final" data-n="6"><b>Výsledek:</b> ortogonální báze $\{[1,-1,2,0],\ [3,1,-1,1],\ [1,3,1,-5]\}$. <span class="muted">Var. B ($[1,0,1,-1],[0,1,-3,3],[0,0,-9,12]$): $[1,0,1,-1],[2,1,-1,1],[1,-3,1,2]$.</span></div>
+  </div>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 2 · ortonormální báze</div><span class="badge src">zkouška 2024 předtermín, př. 6</span></div>
+    <p>Ortonormální báze prostoru generovaného $[1,-1,2,0]$, $[0,2,-5,1]$, $[0,0,9,-3]$.</p>
+    <div class="step" data-n="1">$b_1=[1,-1,2,0]$, $b_1\cdot b_1=6$. $\ a_2\cdot b_1=-2-10=-12\Rightarrow\beta_{21}=2$, $\ b_2=[0,2,-5,1]+2[1,-1,2,0]=[2,0,-1,1]$, $b_2\cdot b_2=6$.</div>
+    <div class="step" data-n="2">$a_3\cdot b_1=18\Rightarrow\beta_{31}=-3$; $\ a_3\cdot b_2=-9-3=-12\Rightarrow\beta_{32}=2$.<br>$b_3=[0,0,9,-3]-3[1,-1,2,0]+2[2,0,-1,1]=[1,3,1,-1]$, $b_3\cdot b_3=12$.</div>
+    <div class="step" data-n="3">Kontrola: $b_1\cdot b_2=2+0-2+0=0$, $b_1\cdot b_3=1-3+2+0=0$, $b_2\cdot b_3=2+0-1-1=0$ ✓.</div>
+    <div class="step" data-n="4">Normy: $\|b_1\|=\sqrt6$, $\|b_2\|=\sqrt6$, $\|b_3\|=\sqrt{12}=2\sqrt3$.</div>
+    <div class="step final" data-n="5"><b>Výsledek:</b> $h_1=\frac1{\sqrt6}[1,-1,2,0]$, $h_2=\frac1{\sqrt6}[2,0,-1,1]$, $h_3=\frac1{2\sqrt3}[1,3,1,-1]$.</div>
+  </div>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 3 · průmět do roviny</div><span class="badge src">zkouška 2024 2. termín, př. 6 (var. A)</span></div>
+    <p>Ortogonální průmět $v=[2,9,2]$ do $W=\langle a,b\rangle$, $a=[3,0,-1]$, $b=[0,1,2]$.</p>
+    <div class="step" data-n="1">Skalární součiny: $a\cdot a=10$, $a\cdot b=0+0-2=-2$, $b\cdot b=5$, $v\cdot a=6+0-2=4$, $v\cdot b=0+9+4=13$.</div>
+    <div class="step" data-n="2">Soustava $p=\alpha_1a+\alpha_2b$, $(v-p)\perp a,b$: $$\begin{aligned}10\alpha_1-2\alpha_2&=4\\-2\alpha_1+5\alpha_2&=13\end{aligned}$$</div>
+    <div class="step" data-n="3">Z první $\alpha_1=\frac{4+2\alpha_2}{10}$; dosazení (nebo $\mathrm{I}+5\cdot\mathrm{II}$: $23\alpha_2=69$) dá $\alpha_2=3$, $\alpha_1=1$.</div>
+    <div class="step" data-n="4">$p=1\cdot[3,0,-1]+3\cdot[0,1,2]=[3,3,5]$.</div>
+    <div class="step" data-n="5"><b>Kontrola:</b> $v-p=[-1,6,-3]$; $(v-p)\cdot a=-3+0+3=0$ ✓, $(v-p)\cdot b=0+6-6=0$ ✓.</div>
+    <div class="step final" data-n="6"><b>Výsledek:</b> $p=[3,3,5]$ (vzdálenost $v$ od $W$ je $\|v-p\|=\sqrt{46}$). <span class="muted">Var. B: $v=[4,3,10]$, $a=[1,2,-1]$, $b=[0,5,-2]$ → $p=[2,-1,0]$.</span></div>
+  </div>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 4 · průmět, když generátory nejsou kolmé</div><span class="badge src">zkouška 2025/26 2. termín, př. 6</span></div>
+    <p>Průmět $v=[-4,7,9]$ do $W=\langle a,b\rangle$, $a=[2,-1,1]$, $b=[3,-4,2]$.</p>
+    <div class="step" data-n="1">$a\cdot a=6$, $a\cdot b=6+4+2=12$, $b\cdot b=29$, $v\cdot a=-8-7+9=-6$, $v\cdot b=-12-28+18=-22$.</div>
+    <div class="step" data-n="2">$$\left(\begin{array}{cc|c}6&12&-6\\12&29&-22\end{array}\right)\sim\left(\begin{array}{cc|c}1&2&-1\\12&29&-22\end{array}\right)\sim\left(\begin{array}{cc|c}1&2&-1\\0&5&-10\end{array}\right)$$ ($\mathrm I:6$, pak $\mathrm{II}-12\,\mathrm I$) → $\alpha_2=-2$, $\alpha_1=-1-2\alpha_2=3$.</div>
+    <div class="step" data-n="3">$p=3[2,-1,1]-2[3,-4,2]=[0,5,-1]$.</div>
+    <div class="step" data-n="4"><b>Kontrola:</b> $v-p=[-4,2,10]$; $\cdot a=-8-2+10=0$ ✓; $\cdot b=-12-8+20=0$ ✓.</div>
+    <div class="step final" data-n="5"><b>Výsledek:</b> $p=[0,5,-1]$.</div>
+  </div>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 5 · testové otázky (1 bod za kus)</div><span class="badge src">testy 2024 předt., 2. t., 3. t., 2025/26 1. t.</span></div>
+    <div class="step" data-n="1">$\|[-1,3,-2]\|=\sqrt{1+9+4}=\sqrt{14}$.</div>
+    <div class="step" data-n="2">$u=[1,2,5]$, $v=[-2,-1,1]$: $u\cdot v=-2-2+5=1\ne0$ → <b>nejsou</b> ortogonální. (Var. $[1,2,4]$: $-2-2+4=0$ → jsou.)</div>
+    <div class="step" data-n="3">$u=[1,2]$, $v=[-2,-1]$: $u\cdot v=-4\ne0$ → <b>netvoří</b> ortogonální bázi (bázi ano, ale ne ortogonální).</div>
+    <div class="step final" data-n="4">$u=[1,2,3]$, $v=[x,2,-2]$: $x+4-6=0\Rightarrow x=2$. (Var. $u=[-3,2,1]$, $v=[2,2,z]$: $-6+4+z=0\Rightarrow z=2$.)</div>
+  </div>
+</section>
+
+<section id="pasti" class="wrap">
+  <h2><span class="num">05</span>Časté chyby</h2>
+  <div class="box past"><div class="lbl">Past · $a_k$ místo $b_j$ ve jmenovateli</div>$\beta_{kj}=-\dfrac{a_k\cdot b_j}{b_j\cdot b_j}$. Ve jmenovateli je už ortogonalizovaný $b_j$, ne původní $a_j$. A násobí se $b_j$, ne $a_j$.</div>
+  <div class="box past"><div class="lbl">Past · zapomenuté znaménko</div>$b_k=a_k+\beta b_j$ s $\beta=-\frac{\cdots}{\cdots}$, nebo ekvivalentně $b_k=a_k-\frac{a_k\cdot b_j}{b_j\cdot b_j}b_j$. Míchat oba zápisy je nejčastější zdroj chyby ve znaménku.</div>
+  <div class="box past"><div class="lbl">Past · chybějící kontrola</div>Zadání 2024 3. t. a 2025/26 1. t.: „kontrolní výpočty zapište!“. Bez tabulky $b_i\cdot b_j=0$ přijdeš o body, i když je výsledek správně.</div>
+  <div class="box past"><div class="lbl">Past · průmět jako součet stínů u nekolmých generátorů</div>$p=\frac{v\cdot a}{a\cdot a}a+\frac{v\cdot b}{b\cdot b}b$ platí <b>jen když $a\perp b$</b>. V příkladu 4 ($a\cdot b=12$) by dal špatný výsledek. Obecně řeš soustavu s Gramovou maticí.</div>
+  <div class="box past"><div class="lbl">Past · ortonormální = jen kolmá</div>Když zadání chce <b>ortonormální</b> bázi, musíš na konci normovat. $\|[1,3,1,-1]\|=\sqrt{12}=2\sqrt3$, ne $12$.</div>
+  <div class="box tip"><div class="lbl">Tip · zkouška má „hezká“ čísla</div>Ve všech zkouškových zadáních G-S vyšla celá $\beta$. Vyjde-li ti ošklivý zlomek, nejspíš máš chybu v $a_k\cdot b_j$.</div>
+</section>
+
+<section id="procvic" class="wrap">
+  <h2><span class="num">06</span>Procvičování</h2>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Úhel mezi $u=[1,0,1]$ a $v=[0,1,1]$. <span class="badge src">cvičení 6, #2</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$\cos\varphi=\frac{1}{\sqrt2\sqrt2}=\frac12$ → $\varphi=60^\circ$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Určete $c$, aby $a=[-2,3,c]\perp b=[5,c,-8]$. <span class="badge src">cvičení 6, #4</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$-10+3c-8c=0\Rightarrow c=-2$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Je $u\cdot v=u_1v_1-2u_1v_2-2u_2v_1+3u_2v_2$ skalární součin na $\mathbb R^2$? <span class="badge src">cvičení 6, #11c</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>Ne. $u\cdot u=u_1^2-4u_1u_2+3u_2^2=(u_1-u_2)(u_1-3u_2)$; pro $u=[2,1]$ je to $1\cdot(-1)=-1<0$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>G-S: ortogonální báze z $[1,2,-3,0]$, $[0,-2,8,1]$, $[0,0,28,9]$, s kontrolou. <span class="badge src">zkouška 2024 3. t., př. 6</span></div>
+    <details class="reveal"><summary>Nápověda</summary><div>$b_1\cdot b_1=14$, $\beta_{21}=2$, $b_2\cdot b_2=13$.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$b_1=[1,2,-3,0]$, $b_2=[2,2,2,1]$, $b_3=a_3+6b_1-5b_2=[-4,2,0,4]$ (nebo násobek $[-2,1,0,2]$). Kontrola: $b_1\cdot b_2=2+4-6=0$, $b_1\cdot b_3=-4+4+0=0$, $b_2\cdot b_3=-8+4+0+4=0$ ✓.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Ortonormální báze z $[1,-1,0,2]$, $[0,-2,-1,5]$, $[0,0,3,-9]$. <span class="badge src">zkouška 2024 předt., př. 6, var. B</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$b_1=[1,-1,0,2]$, $b_2=a_2-2b_1=[-2,0,-1,1]$, $b_3=a_3+3b_1+2b_2=[-1,-3,1,-1]$; normy $\sqrt6,\sqrt6,2\sqrt3$. $h_1=\frac1{\sqrt6}[1,-1,0,2]$, $h_2=\frac1{\sqrt6}[-2,0,-1,1]$, $h_3=\frac1{2\sqrt3}[-1,-3,1,-1]$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Průmět $v=[1,3,2]$ do $W=\langle[-1,1,1],[1,1,1]\rangle$. <span class="badge src">cvičení 6, #6</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>Soustava $3\alpha_1+\alpha_2=4$, $\alpha_1+3\alpha_2=6$ → $\alpha_1=\frac34$, $\alpha_2=\frac74$; $p=[1,\frac52,\frac52]$. Kontrola: $v-p=[0,\frac12,-\frac12]$ je kolmý na oba.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>G-S na $[1,0,1,0]$, $[2,-1,0,1]$, $[0,1,2,-1]$. Co je „divně“ a jaká je dimenze? <span class="badge src">cvičení 6, #16</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$b_2=a_2-b_1=[1,-1,-1,1]$, $b_3=a_3-b_1+b_2=o$. Třetí vektor je kombinací prvních dvou ($a_3=2a_1-a_2$), $\dim V=2$. Ortonormální báze $\frac1{\sqrt2}[1,0,1,0]$, $\frac12[1,-1,-1,1]$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Najděte ortogonální bázi $\mathbb R^3$ obsahující $[1,2,-1]$. <span class="badge src">cvičení 6, #17</span></div>
+    <details class="reveal"><summary>Nápověda</summary><div>Najdi jeden kolmý vektor (vyřeš $x+2y-z=0$), třetí jako vektorový součin prvních dvou.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>Např. $[1,2,-1]$, $[1,0,1]$, $[-1,1,1]$. Řešení je nekonečně mnoho.</div></details></div>
+</section>
+
+<section id="generator" class="wrap">
+  <h2><span class="num">07</span>Generátor úloh</h2>
+  <div class="card gen" id="gen">
+    <div class="row" id="gtypes"></div>
+    <div class="task" id="gtask"></div>
+    <div class="row" id="ginput"></div>
+    <div class="row"><button class="primary" id="gcheck">Zkontrolovat</button><button id="gshow">Ukázat postup</button><button id="gnext">Nová úloha →</button><span class="muted" style="margin-left:auto">série: <span class="streak" id="gstreak">0</span></span></div>
+    <div class="fb" id="gfb"></div>
+    <div id="gsol"></div>
+  </div>
+</section>
+
+<section id="kviz" class="wrap">
+  <h2><span class="num">08</span>Rychlý kvíz</h2>
+  <div class="quiz" id="quiz"></div>
+  <div class="score" id="qscore">Skóre: 0 / 0</div>
+</section>
+
+<section id="shrnuti" class="wrap">
+  <h2><span class="num">09</span>Tahák kapitoly</h2>
+  <div class="sumgrid">
+    <div class="box def"><div class="lbl">Základ</div>$u\cdot v=\sum u_iv_i$, $\ \|u\|=\sqrt{u\cdot u}$<br>$\cos\varphi=\frac{u\cdot v}{\|u\|\|v\|}$, $\ u\perp v\iff u\cdot v=0$</div>
+    <div class="box postup"><div class="lbl">Průmět do přímky</div>$p=\dfrac{u\cdot a}{a\cdot a}\,a$<br>kontrola $(u-p)\cdot a=0$</div>
+    <div class="box postup"><div class="lbl">Průmět do $\langle a_1,a_2\rangle$</div>Gramova soustava:<br>$\begin{pmatrix}a_1\cdot a_1&a_2\cdot a_1\\a_1\cdot a_2&a_2\cdot a_2\end{pmatrix}\begin{pmatrix}\alpha_1\\\alpha_2\end{pmatrix}=\begin{pmatrix}u\cdot a_1\\u\cdot a_2\end{pmatrix}$</div>
+    <div class="box postup"><div class="lbl">Gram-Schmidt</div>$b_1=a_1$<br>$b_k=a_k-\sum_{j\lt k}\frac{a_k\cdot b_j}{b_j\cdot b_j}b_j$<br>$h_i=b_i/\|b_i\|$</div>
+    <div class="box veta"><div class="lbl">Skalární součin?</div>(2)–(4) platí pro symetrické bilineární předpisy<br>rozhoduje $u\cdot u>0$: doplň na čtverec</div>
+    <div class="box past"><div class="lbl">Pasti</div>ve jmenovateli $b_j$, ne $a_j$<br>kontrolní tabulka $b_i\cdot b_j=0$<br>ortonormální = ještě normovat</div>
+  </div>
+  <p class="muted" style="margin-top:22px">Další krok: kapitola 8 · Lineární zobrazení (★★).</p>
+</section>
+</main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0), norm=a=>Math.sqrt(dot(a,a));
+const fmt=x=>{const r=Math.round(x*100)/100;return (Object.is(r,-0)?0:r).toString().replace('.',',');};
+function renderMath(node){ if(window.renderMathInElement) renderMathInElement(node||document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false}); }
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function rndNZ(a,b){let x;do{x=rnd(a,b)}while(x===0);return x;}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;}
+/* scrollspy + progress (sections = nav links) */
+const secIds=$$('nav.side a[href^="#"]').map(a=>a.getAttribute('href').slice(1));
+function onScroll(){
+  let cur=secIds[0];
+  for(const id of secIds){const s=document.getElementById(id);if(s&&s.getBoundingClientRect().top<140)cur=id;}
+  $$('nav.side a, #mbar a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+  const h=document.documentElement;$('#prog').style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight||1))+'%';
+}
+document.addEventListener('scroll',onScroll,{passive:true});
+/* steps */
+function initSteps(root){(root||document).querySelectorAll('.steps').forEach(box=>{
+  if(box.dataset.init)return;box.dataset.init=1;
+  const steps=[...box.querySelectorAll('.step')];let i=0;
+  const ctrl=document.createElement('div');ctrl.className='ctrl';
+  const next=document.createElement('button');next.className='primary';next.textContent='Další krok';
+  const all=document.createElement('button');all.textContent='Ukázat vše';
+  const reset=document.createElement('button');reset.className='ghost';reset.textContent='Od začátku';
+  const cnt=document.createElement('span');cnt.className='muted';cnt.style.cssText='font-size:14px;align-self:center;margin-left:auto';
+  ctrl.append(next,all,reset,cnt);box.appendChild(ctrl);
+  const upd=()=>{steps.forEach((s,k)=>s.classList.toggle('on',k<i));next.disabled=i>=steps.length;cnt.textContent=i+' / '+steps.length;};
+  next.onclick=()=>{i=Math.min(i+1,steps.length);upd();};
+  all.onclick=()=>{i=steps.length;upd();};
+  reset.onclick=()=>{i=0;upd();};
+  upd();
+});}
+initSteps();
+window.addEventListener('beforeprint',()=>$$('details').forEach(d=>d.open=true));
+/* quiz */
+function initQuiz(Q){
+  const box=$('#quiz');let score=0,done=0;
+  Q.forEach((it,qi)=>{const d=document.createElement('div');d.className='qitem';
+    d.innerHTML=`<div><b>${qi+1}.</b> ${it.q}</div><div class="opts">${it.o.map((o,k)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+k)}) ${o}</button>`).join('')}</div><div class="expl">${it.e}</div>`;
+    box.appendChild(d);
+    d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;done++;
+      const k=+b.dataset.k;if(k===it.a){b.classList.add('right');score++;}else{b.classList.add('wrong');d.querySelector(`.opt[data-k="${it.a}"]`).classList.add('right');}
+      d.querySelector('.expl').classList.add('on');$('#qscore').textContent=`Skóre: ${score} / ${done}`+(done===Q.length?(score>=Q.length-2?'  · výborně 🎉':'  · zopakuj si pasti'):'');});
+  });
+}
+/* fractions */
+function F(n,d=1){if(d<0){n=-n;d=-d;}const g=gcd(n,d)||1;return {n:n/g+0,d:d/g};}
+const Fz=a=>a.n===0, Fadd=(a,b)=>F(a.n*b.d+b.n*a.d,a.d*b.d), Fsub=(a,b)=>F(a.n*b.d-b.n*a.d,a.d*b.d), Fmul=(a,b)=>F(a.n*b.n,a.d*b.d), Fdiv=(a,b)=>F(a.n*b.d,a.d*b.n), Fneg=a=>F(-a.n,a.d), Feq=(a,b)=>a.n===b.n&&a.d===b.d;
+const Fstr=a=>a.d===1?String(a.n):a.n+'/'+a.d;
+const Ftex=a=>a.d===1?String(a.n):(a.n<0?'-':'')+'\\tfrac{'+Math.abs(a.n)+'}{'+a.d+'}';
+function parseF(s){s=String(s).trim().replace(',','.').replace(/\s/g,'').replace('−','-');if(!s)return null;
+  let m=s.match(/^(-?\d+)\/(-?\d+)$/);if(m){if(+m[2]===0)return null;return F(+m[1],+m[2]);}
+  m=s.match(/^-?\d+(\.\d+)?$/);if(m){const p=(s.split('.')[1]||'').length;return F(Math.round(parseFloat(s)*10**p),10**p);}return null;}
+const ROM=['I','II','III','IV','V','VI'];
+
+/* ---- linalg helpers (fractions) ---- */
+const toF=M=>M.map(r=>r.map(x=>typeof x==='object'?x:F(x)));
+const cloneM=M=>M.map(r=>r.map(x=>({n:x.n,d:x.d})));
+const isIntRow=r=>r.every(x=>x.d===1);
+const rowZero=(r,upTo)=>r.slice(0,upTo??r.length).every(Fz);
+function pivotCols(M){return M.map(r=>{const k=r.findIndex(x=>!Fz(x));return k;});}
+function isEchelon(M){let last=-1,seenZero=false;for(const r of M){const k=r.findIndex(x=>!Fz(x));if(k<0){seenZero=true;continue;}if(seenZero||k<=last)return false;last=k;}return true;}
+function rankOf(M,cols){return M.filter(r=>!rowZero(r,cols)).length;}
+/* label "R − k·P" with tidy signs */
+function combLbl(r,k,p){const neg=k.n<0,a=F(Math.abs(k.n),k.d);const co=(a.n===1&&a.d===1)?'':Fstr(a)+'·';return ROM[r]+(neg?' + ':' − ')+co+ROM[p];}
+const divLbl=(r,pv)=>ROM[r]+' : '+(pv.d===1&&pv.n>0?Fstr(pv):'('+Fstr(pv)+')');
+/* one Gauss step, integer friendly. returns {M,label,note} or null when echelon */
+function gaussStep(M){
+  const m=M.length,N=M[0].length;let pr=0;
+  for(let col=0;col<N&&pr<m;col++){
+    // rows from pr with nonzero in col
+    let nz=[];for(let r=pr;r<m;r++)if(!Fz(M[r][col]))nz.push(r);
+    if(!nz.length)continue;
+    // scale rows with common factor (integer rows)
+    for(const r of nz){const row=M[r];if(isIntRow(row)){const g=row.reduce((g,x)=>gcd(g,x.n),0);if(g>1){const M2=cloneM(M);M2[r]=row.map(x=>F(x.n/g));return {M:M2,label:ROM[r]+' : '+g,note:`Řádek ${ROM[r]} vydělíme ${g}, ať se počítá s menšími čísly.`,row:r,kind:'scale',k:g};}}}
+    // choose pivot row
+    let best=nz[0];
+    if(!Fz(M[pr][col]))best=pr;
+    if(Math.abs(M[best][col].n)!==1||M[best][col].d!==1){const one=nz.find(r=>M[r][col].d===1&&Math.abs(M[r][col].n)===1);if(one!==undefined)best=one;}
+    if(best!==pr){const M2=cloneM(M);[M2[pr],M2[best]]=[M2[best],M2[pr]];return {M:M2,label:ROM[pr]+' ↔ '+ROM[best],note:Fz(M[pr][col])?`V řádku ${ROM[pr]} chybí pivot ve sloupci ${col+1}, prohodíme s řádkem ${ROM[best]}.`:`Prohodíme řádky, aby byl pivot $\\pm1$ (pohodlnější počítání).`,row:pr,row2:best,kind:'swap'};}
+    const p=M[pr][col];
+    const below=nz.filter(r=>r>pr);
+    if(below.length){
+      const r=below[0],a=M[r][col];const M2=cloneM(M);
+      if(isIntRow(M[pr])&&isIntRow(M[r])){
+        const g=gcd(p.n,a.n),kp=p.n/g,ka=a.n/g;let s=kp<0?-1:1;const cr=kp*s,cp=ka*s; // new = cr*R_r - cp*R_pr
+        M2[r]=M[r].map((x,j)=>F(cr*x.n-cp*M[pr][j].n));
+        const lbl=(cr===1?'':cr+'·')+ROM[r]+(cp>0?' − ':' + ')+(Math.abs(cp)===1?'':Math.abs(cp)+'·')+ROM[pr];
+        return {M:M2,label:lbl,note:`Vynulujeme prvek pod pivotem $${p.n}$ ve sloupci ${col+1}.`,row:r,kind:'comb',k:cr};
+      }else{
+        const k=Fdiv(a,p);M2[r]=M[r].map((x,j)=>Fsub(x,Fmul(k,M[pr][j])));
+        return {M:M2,label:combLbl(r,k,pr),note:`Vynulujeme prvek pod pivotem ve sloupci ${col+1}.`,row:r,kind:'comb',k:1};
+      }
+    }
+    pr++;
+  }
+  return null;
+}
+function gaussAll(M){const out=[];let cur=toF(M),s,guard=0;while((s=gaussStep(cur))&&guard++<40){out.push(s);cur=s.M;}return {steps:out,M:cur};}
+/* solution set from echelon (augmented) */
+const VARN=n=>n<=3?['x','y','z'].slice(0,n):Array.from({length:n},(_,i)=>'x_'+(i+1));
+const PAR=['t','s','r','u','v'];
+function linTex(c0,terms){let s='';const z=!Fz(c0);if(z)s=Ftex(c0);
+  for(const [c,p] of terms){if(Fz(c))continue;const neg=c.n<0,ab=F(Math.abs(c.n),c.d);const co=(ab.n===1&&ab.d===1)?'':Ftex(ab);
+    s+=(s?(neg?' - ':' + '):(neg?'-':''))+co+p;}
+  return s||'0';}
+function solveAug(M){ // M echelon or not; returns {type:'none'|'one'|'inf', tex, hA, hAb, free}
+  const m=M.length,N=M[0].length,n=N-1;let R=cloneM(toF(M));
+  // RREF
+  let pr=0;const piv=[];
+  for(let col=0;col<n&&pr<m;col++){let r=pr;while(r<m&&Fz(R[r][col]))r++;if(r===m)continue;[R[pr],R[r]]=[R[r],R[pr]];
+    const p=R[pr][col];R[pr]=R[pr].map(x=>Fdiv(x,p));
+    for(let i=0;i<m;i++)if(i!==pr&&!Fz(R[i][col])){const k=R[i][col];R[i]=R[i].map((x,j)=>Fsub(x,Fmul(k,R[pr][j])));}
+    piv.push(col);pr++;}
+  const hA=pr;const hAb=hA+(R.slice(pr).some(r=>!Fz(r[n]))?1:0);
+  if(hAb>hA)return {type:'none',tex:'\\emptyset',hA,hAb,n};
+  const free=[];for(let j=0;j<n;j++)if(!piv.includes(j))free.push(j);
+  const pname={};free.forEach((j,k)=>pname[j]=PAR[k]);
+  const vals=[];
+  for(let j=0;j<n;j++){if(free.includes(j)){vals.push(pname[j]);continue;}
+    const row=R[piv.indexOf(j)];vals.push(linTex(row[n],free.map(f=>[Fneg(row[f]),pname[f]])));}
+  const vec='\\left['+vals.join(',\\ ')+'\\right]';
+  if(!free.length)return {type:'one',tex:vec,hA,hAb,n,vals};
+  return {type:'inf',tex:'\\left\\{'+vec+';\\ '+free.map(f=>pname[f]).join(',')+'\\in\\mathbb R\\right\\}',hA,hAb,n,free:free.length};
+}
+function augTex(M,aug=true){const N=M[0].length;const spec=aug?'c'.repeat(N-1)+'|c':'c'.repeat(N);
+  return '\\left(\\begin{array}{'+spec+'}'+M.map(r=>r.map(Ftex).join('&')).join('\\\\')+'\\end{array}\\right)';}
+function sysTex(M){const n=M[0].length-1,v=VARN(n);
+  return '\\begin{aligned}'+M.map(r=>{let s='';r.slice(0,n).forEach((c,j)=>{if(Fz(c))return;const neg=c.n<0,ab=F(Math.abs(c.n),c.d);const co=(ab.n===1&&ab.d===1)?'':Ftex(ab);s+=(s?(neg?' - ':' + '):(neg?'-':''))+co+v[j];});return (s||'0')+'&='+Ftex(r[n]);}).join('\\\\')+'\\end{aligned}';}
+function matHTML(M,{aug=true,changed=-1,changed2=-1}={}){
+  const N=M[0].length;const pc=pivotCols(M);
+  return '<table class="mat">'+M.map((r,i)=>'<tr class="'+(i===changed||i===changed2?'chg':'')+'"><th>'+ROM[i]+'</th>'+r.map((x,j)=>`<td class="${pc[i]===j?'piv':''}${aug&&j===N-1?' rhs':''}">${Fstr(x)}</td>`).join('')+'</tr>').join('')+'</table>';
+}
+/* ---- matrix ops ---- */
+const ident=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>F(i===j?1:0)));
+function mmul(A,B){A=toF(A);B=toF(B);return A.map(r=>B[0].map((_,j)=>r.reduce((s,x,k)=>Fadd(s,Fmul(x,B[k][j])),F(0))));}
+const transpose=A=>A[0].map((_,j)=>A.map(r=>r[j]));
+function matTex(M){return '\\begin{pmatrix}'+toF(M).map(r=>r.map(Ftex).join('&')).join('\\\\')+'\\end{pmatrix}';}
+/* Gauss-Jordan step on (A|I); n = size of A */
+function gjStep(M,n){
+  const s=gaussStep(M);if(s)return s;
+  const m=M.length;
+  // singular?
+  for(let r=0;r<m;r++){if(rowZero(M[r],n))return {singular:true};}
+  // eliminate above pivots, from bottom row up
+  for(let p=m-1;p>=0;p--){const col=M[p].findIndex(x=>!Fz(x));
+    for(let r=p-1;r>=0;r--){if(Fz(M[r][col]))continue;const a=M[r][col],pv=M[p][col];const M2=cloneM(M);
+      if(isIntRow(M[r])&&isIntRow(M[p])){const g=gcd(pv.n,a.n);let cr=pv.n/g,cp=a.n/g;if(cr<0){cr=-cr;cp=-cp;}
+        M2[r]=M[r].map((x,j)=>F(cr*x.n-cp*M[p][j].n));
+        return {M:M2,label:(cr===1?'':cr+'·')+ROM[r]+(cp>0?' − ':' + ')+(Math.abs(cp)===1?'':Math.abs(cp)+'·')+ROM[p],note:`Zpětná fáze: nulujeme prvek <b>nad</b> pivotem v řádku ${ROM[p]}.`,row:r};}
+      const k=Fdiv(a,pv);M2[r]=M[r].map((x,j)=>Fsub(x,Fmul(k,M[p][j])));return {M:M2,label:combLbl(r,k,p),note:'Zpětná fáze: nulujeme nad pivotem.',row:r};}}
+  // normalize pivots to 1
+  for(let r=0;r<m;r++){const col=M[r].findIndex(x=>!Fz(x));const pv=M[r][col];if(!(pv.n===1&&pv.d===1)){const M2=cloneM(M);M2[r]=M[r].map(x=>Fdiv(x,pv));
+    return {M:M2,label:divLbl(r,pv),note:`Vydělíme řádek ${ROM[r]} pivotem ${Fstr(pv)}, aby vlevo vznikla jednotková matice.`,row:r};}}
+  return null;
+}
+function gjAll(A){const n=A.length;let M=toF(A).map((r,i)=>[...r,...ident(n)[i]]);const steps=[];let s,g=0;while((s=gjStep(M,n))&&!s.singular&&g++<60){steps.push(s);M=s.M;}
+  return {steps,M,singular:!!(s&&s.singular),inv:(s&&s.singular)?null:M.map(r=>r.slice(n))};}
+function gjTex(M,n){const N=M[0].length;return '\\left(\\begin{array}{'+'c'.repeat(n)+'|'+'c'.repeat(N-n)+'}'+M.map(r=>r.map(Ftex).join('&')).join('\\\\')+'\\end{array}\\right)';}
+function matInputs(id,r,c){return `<div class="matwrap"><table class="mat in" id="${id}">`+Array.from({length:r},(_,i)=>'<tr>'+Array.from({length:c},(_,j)=>`<td><input type="text" data-i="${i}" data-j="${j}"></td>`).join('')+'</tr>').join('')+'</table></div>';}
+function readMat(id){const t=document.getElementById(id);const rows=[...t.querySelectorAll('tr')];return rows.map(tr=>[...tr.querySelectorAll('input')].map(i=>parseF(i.value)));}
+/* determinant via fraction elimination */
+function detF(M){let R=cloneM(toF(M));const n=R.length;let d=F(1);
+  for(let c=0;c<n;c++){let p=c;while(p<n&&Fz(R[p][c]))p++;if(p===n)return F(0);if(p!==c){[R[p],R[c]]=[R[c],R[p]];d=Fneg(d);}
+    d=Fmul(d,R[c][c]);for(let r=c+1;r<n;r++){const k=Fdiv(R[r][c],R[c][c]);R[r]=R[r].map((x,j)=>Fsub(x,Fmul(k,R[c][j])));}}return d;}
+/* RREF with fractions; returns {R,piv} */
+function rrefF(M){let R=cloneM(toF(M));const m=R.length,n=R[0].length;let pr=0;const piv=[];
+  for(let c=0;c<n&&pr<m;c++){let r=pr;while(r<m&&Fz(R[r][c]))r++;if(r===m)continue;[R[pr],R[r]]=[R[r],R[pr]];const p=R[pr][c];R[pr]=R[pr].map(x=>Fdiv(x,p));
+    for(let i=0;i<m;i++)if(i!==pr&&!Fz(R[i][c])){const k=R[i][c];R[i]=R[i].map((x,j)=>Fsub(x,Fmul(k,R[pr][j])));}piv.push(c);pr++;}
+  return {R,piv};}
+/* integer basis of the null space of M (homogeneous system Mx=o) */
+function nullBasis(M){const {R,piv}=rrefF(M);const n=R[0].length;const free=[...Array(n).keys()].filter(j=>!piv.includes(j));
+  return free.map(f=>{const v=Array(n).fill(null).map(()=>F(0));v[f]=F(1);piv.forEach((c,i)=>{v[c]=Fneg(R[i][f]);});
+    const L=v.reduce((l,x)=>l*x.d/gcd(l,x.d),1);let w=v.map(x=>x.n*L/x.d);const g=w.reduce((a,b)=>gcd(a,Math.abs(b)),0)||1;w=w.map(x=>x/g);return w;});}
+
+const parseVec=s=>s.split(/[,;\s]+/).filter(Boolean).map(parseF);
+const lcT=(cs,names)=>{let t='';cs.forEach((x,i)=>{if(Fz(x))return;const ab=F(Math.abs(x.n),x.d);t+=(x.n<0?'-':(t?'+':''))+(ab.n===1&&ab.d===1?'':Ftex(ab)+'\\,')+names[i];});return t||'o';};
+const pq=x=>x<0?"("+x+")":String(x);
+const dotF=(u,v)=>u.reduce((s,x,i)=>Fadd(s,Fmul(x,v[i])),F(0));
+const vF=v=>'['+v.map(Ftex).join(',')+']';
+const axpy=(a,x,y)=>y.map((t,i)=>Fadd(t,Fmul(a,x[i]))); // y + a x
+const lcmD=v=>v.reduce((l,x)=>l*x.d/gcd(l,x.d),1);
+function intScale(v){const L=lcmD(v);let w=v.map(x=>x.n*L/x.d);const g=w.reduce((a,b)=>gcd(a,Math.abs(b)),0)||1;w=w.map(x=>x/g);return {w:w.map(x=>F(x)),k:F(L,g)};}
+/* sqrt of integer N as tex: k\sqrt m */
+function sqrtTex(N){if(N===0)return '0';let k=1,m=N;for(let f=2;f*f<=m;f++){while(m%(f*f)===0){m/=f*f;k*=f;}}return m===1?String(k):(k===1?'':k)+'\\sqrt{'+m+'}';}
+
+/* ---- A: projection onto a line (2D) ---- */
+(function(){
+  const svg=$('#pj');const S=34,O=260,R=7;const st={u:[-5,-5],a:[3,1]};
+  const presets=[{u:[-5,-5],a:[3,1]},{u:[-2,4],a:[2,1]},{u:[-5,1],a:[3,2]},{u:[4,2],a:[2,1]}];
+  const P=([x,y])=>[O+x*S,O-y*S];
+  const defs=el('defs',{},svg);[['u','#f7768e'],['a','#7aa2f7'],['p','#9ece6a'],['r','#e0af68']].forEach(([k,c])=>{const m=el('marker',{id:'pjm'+k,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:5,markerHeight:5,orient:'auto'},defs);el('path',{d:'M0,0 L10,5 L0,10 z',fill:c},m);});
+  const g=el('g',{},svg);
+  const L=(p,q,at)=>{const a=P(p),b=P(q);return el('line',Object.assign({x1:a[0],y1:a[1],x2:b[0],y2:b[1]},at),g);};
+  function draw(){g.innerHTML='';
+    for(let k=-R;k<=R;k++){L([k,-R-1],[k,R+1],{stroke:'#1b2030'});L([-R-1,k],[R+1,k],{stroke:'#1b2030'});}
+    L([-R-1,0],[R+1,0],{stroke:'#3a4256'});L([0,-R-1],[0,R+1],{stroke:'#3a4256'});
+    const {u,a}=st;const aa=a[0]*a[0]+a[1]*a[1],ua=u[0]*a[0]+u[1]*a[1];const al=F(ua,aa);const alv=ua/aa;const p=[alv*a[0],alv*a[1]];const r=[u[0]-p[0],u[1]-p[1]];
+    const n=Math.hypot(...a);L([-12*a[0]/n,-12*a[1]/n],[12*a[0]/n,12*a[1]/n],{stroke:'#7aa2f7','stroke-opacity':.3,'stroke-width':6});
+    // right angle mark
+    const rn=Math.hypot(...r);if(rn>1e-9&&Math.hypot(...p)>1e-9){const e1=a.map(x=>x/n*0.35*(alv<0?1:-1)),e2=r.map(x=>x/rn*0.35);const q1=[p[0]+e1[0],p[1]+e1[1]],q2=[q1[0]+e2[0],q1[1]+e2[1]],q3=[p[0]+e2[0],p[1]+e2[1]];
+      el('polyline',{points:[q1,q2,q3].map(P).map(c=>c.join(',')).join(' '),fill:'none',stroke:'#e0af68','stroke-width':1.5},g);}
+    L([0,0],a,{stroke:'#7aa2f7','stroke-width':3,'marker-end':'url(#pjma)'});
+    if(Math.hypot(...p)>1e-9)L([0,0],p,{stroke:'#9ece6a','stroke-width':4,'marker-end':'url(#pjmp)'});
+    if(rn>1e-9)L(p,u,{stroke:'#e0af68','stroke-width':2.5,'stroke-dasharray':'7 5'});
+    L([0,0],u,{stroke:'#f7768e','stroke-width':3,'marker-end':'url(#pjmu)'});
+    const lab=(v,t,c,dx=8,dy=-8)=>{const q=P(v);const tx=el('text',{x:q[0]+dx,y:q[1]+dy,fill:c,'font-size':15,'font-weight':600},g);tx.textContent=t;};
+    lab(u,'u','#f7768e');lab(a,'a','#7aa2f7');if(Math.hypot(...p)>1e-9)lab(p,'p','#9ece6a',8,18);
+    [['u','#f7768e'],['a','#7aa2f7']].forEach(([k,c])=>{const q=P(st[k]);el('circle',{cx:q[0],cy:q[1],r:11,fill:c,'fill-opacity':.18,stroke:c,'stroke-width':1.5,class:'handle','data-k':k},g);});
+    const uu=u[0]*u[0]+u[1]*u[1];const pF=a.map(x=>Fmul(al,F(x)));const rF=u.map((x,i)=>Fsub(F(x),pF[i]));
+    const cos=uu&&aa?ua/Math.sqrt(uu*aa):NaN;const ang=Math.acos(Math.max(-1,Math.min(1,cos)))*180/Math.PI;
+    $('#pjR').innerHTML=`<span class="k">u · a</span><span>${pq(u[0])}·${pq(a[0])} + ${pq(u[1])}·${pq(a[1])} = <b>${ua}</b></span><span class="k">a · a</span><span>${aa}</span><span class="k">α</span><span>${ua}/${aa} = <b>${Fstr(al)}</b></span><span class="k">p = αa</span><span style="color:#9ece6a"><b>[${pF.map(Fstr).join(', ')}]</b></span><span class="k">u − p</span><span style="color:#e0af68">[${rF.map(Fstr).join(', ')}]</span><span class="k">(u−p)·a</span><span>${Fstr(dotF(rF,a.map(x=>F(x))))} ✓</span><span class="k">úhel φ</span><span>${isNaN(ang)?'—':fmt(ang)+'°'}</span>`;
+    const dist2=Fsub(F(uu),Fmul(al,F(ua)));// |u-p|^2 = u·u - (u·a)^2/(a·a)
+    let tex=`p=\\frac{u\\cdot a}{a\\cdot a}\\,a=\\frac{${ua}}{${aa}}\\,a,\\qquad \\|u-p\\|=\\sqrt{${Ftex(dist2)}}`;
+    if(dist2.d===1)tex+='='+sqrtTex(dist2.n);
+    if(window.katex)katex.render(tex,$('#pjK'),{throwOnError:false});
+    const s=$('#pjS');if(ua===0){s.className='status warn';s.textContent='u · a = 0: vektory jsou kolmé, průmět je nulový vektor.';}else if(rn<1e-9){s.className='status good';s.textContent='u leží na přímce: průmět je u sám, vzdálenost 0.';}else{s.className='status '+(ua>0?'good':'');s.textContent=ua>0?'u · a > 0: ostrý úhel, průmět míří stejně jako a.':'u · a < 0: tupý úhel, průmět míří proti a (α < 0).';}
+  }
+  let drag=null,raf=0;const toXY=e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());return [Math.max(-R,Math.min(R,Math.round((q.x-O)/S))),Math.max(-R,Math.min(R,Math.round((O-q.y)/S)))];};
+  svg.addEventListener('pointerdown',e=>{const h=e.target.closest('.handle');if(!h)return;drag=h.dataset.k;svg.setPointerCapture(e.pointerId);});
+  svg.addEventListener('pointermove',e=>{if(!drag)return;const [x,y]=toXY(e);if(drag==='a'&&x===0&&y===0)return;if(st[drag][0]===x&&st[drag][1]===y)return;st[drag]=[x,y];if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw();});});
+  svg.addEventListener('pointerup',()=>drag=null);
+  $$('#pjP button').forEach(b=>b.onclick=()=>{const p=presets[+b.dataset.p];st.u=p.u.slice();st.a=p.a.slice();draw();});
+  window._pjInit=draw;
+})();
+
+/* ---- B: Gram-Schmidt stepper ---- */
+(function(){
+  const ex=['1, -1, 2, 0\n0, 4, -7, 1\n0, 0, 6, -6','1, -1, 2, 0\n0, 2, -5, 1\n0, 0, 9, -3','1, 2, -3, 0\n0, -2, 8, 1\n0, 0, 28, 9','1, 0, 1, 0\n2, -1, 0, 1\n0, 1, 2, -1','-1, 0, 1, 2\n0, -1, 2, 5\n-13, 4, 5, 0'];
+  let blocks=[],shown=0;
+  function build(){
+    const A=$('#gsIn').value.split('\n').map(parseVec).filter(v=>v.length&&v.every(x=>x));const out=[];
+    if(!A.length||A.some(a=>a.length!==A[0].length)){blocks=['<div class="status warn">Zadej vektory stejné délky, jeden na řádek.</div>'];return;}
+    const scale=$('#gsScale').checked;const B=[];const names=[];
+    A.forEach((a,k)=>{const nm=`a_{${k+1}}`;let h=`<div class="gsstep"><div class="h">Krok ${k+1}: vektor $${nm}=${vF(a)}$</div>`;
+      if(!B.length){B.push(a);names.push(k+1);h+=`$b_1=a_1=${vF(a)}$, $\\ b_1\\cdot b_1=${Ftex(dotF(a,a))}$</div>`;out.push(h);return;}
+      let b=a.slice();const terms=[];
+      B.forEach((bj,j)=>{const num=dotF(a,bj),den=dotF(bj,bj);const beta=Fneg(Fdiv(num,den));terms.push({j,num,den,beta});b=axpy(beta,bj,b);});
+      const idx=B.length+1;
+      h+=terms.map(t=>`$a_{${k+1}}\\cdot b_{${t.j+1}}=${Ftex(t.num)}$, $\\ b_{${t.j+1}}\\cdot b_{${t.j+1}}=${Ftex(t.den)}$ → $\\beta_{${idx}${t.j+1}}=-\\dfrac{${Ftex(t.num)}}{${Ftex(t.den)}}=${Ftex(t.beta)}$`).join('<br>');
+      const lin=`a_{${k+1}}`+terms.map(t=>Fz(t.beta)?'':((t.beta.n<0?'-':'+')+((Math.abs(t.beta.n)===1&&t.beta.d===1)?'':Ftex(F(Math.abs(t.beta.n),t.beta.d)))+`b_{${t.j+1}}`)).join('');
+      if(b.every(Fz)){h+=`<br>$${lin}=o$ → <b>nulový vektor</b>: $a_{${k+1}}$ je lineární kombinací předchozích, vynecháme ho.</div>`;out.push(h);return;}
+      h+=`<br>$b_{${idx}}=${lin}=${vF(b)}$`;
+      if(scale&&b.some(x=>x.d!==1)){const s=intScale(b);h+=`<br><span class="muted">zlomky: použijeme násobek</span> $b_{${idx}}:=${Ftex(s.k)}\\cdot b_{${idx}}=${vF(s.w)}$ <span class="muted">(kolmost se násobením nezmění)</span>`;b=s.w;}
+      h+=`, $\\ b_{${idx}}\\cdot b_{${idx}}=${Ftex(dotF(b,b))}$</div>`;B.push(b);out.push(h);});
+    // check table
+    let t='<div class="gsstep"><div class="h">Kontrola ortogonality</div><table class="dtab"><tr><th></th>'+B.map((_,i)=>`<th>b${i+1}</th>`).join('')+'</tr>';
+    B.forEach((bi,i)=>{t+=`<tr><th>b${i+1}</th>`+B.map((bj,j)=>{const d=dotF(bi,bj);return j===i?`<td>${Fstr(d)}</td>`:`<td class="${Fz(d)?'z':'nz'}">${Fstr(d)}</td>`;}).join('')+'</tr>';});
+    t+='</table>';const pairs=[];for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++)pairs.push(`b_${i+1}\\cdot b_${j+1}=${Ftex(dotF(B[i],B[j]))}`);
+    t+=(pairs.length?'$'+pairs.join(',\\ ')+'$ ✓':'')+'</div>';out.push(t);
+    // orthonormal
+    let o='<div class="gsstep"><div class="h">Ortogonální a ortonormální báze</div>$'+B.map((b,i)=>`b_${i+1}=${vF(b)}`).join(',\\ ')+'$<br>';
+    o+=B.map((b,i)=>{const s=intScale(b);const N=dotF(s.w,s.w).n;const kk=Fdiv(F(1),s.k);// b = (1/k) w
+      return `$h_${i+1}=\\dfrac{1}{${sqrtTex(N)}}${vF(s.w)}$`;}).join(', ')+`<br><span class="muted">dimenze prostoru: ${B.length}</span></div>`;out.push(o);
+    blocks=out;
+  }
+  function render(){$('#gsOut').innerHTML=blocks.slice(0,shown).join('')||'<p class="muted">Klikni na „Další krok“.</p>';renderMath($('#gsOut'));}
+  $('#gsNext').onclick=()=>{if(shown<blocks.length)shown++;render();};
+  $('#gsAll').onclick=()=>{shown=blocks.length;render();};
+  $('#gsReset').onclick=()=>{build();shown=0;render();};
+  $('#gsScale').onchange=()=>{build();render();};
+  $('#gsIn').addEventListener('input',()=>{build();shown=0;render();});
+  $$('#gsv .toggles button[data-q]').forEach(b=>b.onclick=()=>{$('#gsIn').value=ex[+b.dataset.q];build();shown=blocks.length;render();});
+  window._gsInit=()=>{build();shown=1;render();};
+})();
+
+/* ---- C: 3D projection onto plane ---- */
+(function(){
+  const svg=$('#s3');let yaw=-0.6,pitch=0.4;const C=220;let S=24;
+  const presets=[['2, 9, 2','3, 0, -1','0, 1, 2'],['4, 3, 10','1, 2, -1','0, 5, -2'],['-4, 7, 9','2, -1, 1','3, -4, 2'],['1, 3, 2','-1, 1, 1','1, 1, 1'],['3, 11, -4','2, 0, -1','0, 6, 5']];
+  function proj(p){const [x,y,z]=p;const cx=Math.cos(yaw),sx=Math.sin(yaw);const x1=x*cx-y*sx,y1=x*sx+y*cx;const cp=Math.cos(pitch),sp=Math.sin(pitch);const y2=y1*cp-z*sp,z2=y1*sp+z*cp;return [C+x1*S,C-z2*S,y2];}
+  const defs=el('defs',{},svg);['#f7768e','#7aa2f7','#bb9af7','#9ece6a'].forEach((c,i)=>{const m=el('marker',{id:'q3'+i,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:6,markerHeight:6,orient:'auto'},defs);el('path',{d:'M0,0 L10,5 L0,10 z',fill:c},m);});
+  const layer=el('g',{},svg);
+  const line=(a,b,at)=>{const p=proj(a),q=proj(b);return el('line',Object.assign({x1:p[0],y1:p[1],x2:q[0],y2:q[1]},at),layer);};
+  let res=null;
+  function compute(){
+    const v=parseVec($('#p3v').value),a=parseVec($('#p3a').value),b=parseVec($('#p3b').value);
+    if([v,a,b].some(x=>x.length!==3||!x.every(y=>y))){$('#p3Out').innerHTML='<div class="status warn">Zadej tři vektory po 3 složkách.</div>';res=null;return;}
+    const aa=dotF(a,a),ab=dotF(a,b),bb=dotF(b,b),va=dotF(v,a),vb=dotF(v,b);const D=Fsub(Fmul(aa,bb),Fmul(ab,ab));
+    if(Fz(D)){$('#p3Out').innerHTML='<div class="status warn">a, b jsou závislé: W je jen přímka. Použij průmět do přímky.</div>';res=null;return;}
+    const a1=Fdiv(Fsub(Fmul(va,bb),Fmul(vb,ab)),D),a2=Fdiv(Fsub(Fmul(aa,vb),Fmul(ab,va)),D);
+    const p=a.map((x,i)=>Fadd(Fmul(a1,x),Fmul(a2,b[i])));const r=v.map((x,i)=>Fsub(x,p[i]));
+    res={v,a,b,p,r};
+    const n2=dotF(r,r);
+    let h=`<div class="readout" style="margin-top:8px"><span class="k">a·a, a·b, b·b</span><span>${Fstr(aa)}, ${Fstr(ab)}, ${Fstr(bb)}</span><span class="k">v·a, v·b</span><span>${Fstr(va)}, ${Fstr(vb)}</span><span class="k">α₁, α₂</span><span><b>${Fstr(a1)}, ${Fstr(a2)}</b></span><span class="k">p</span><span style="color:#9ece6a"><b>[${p.map(Fstr).join(', ')}]</b></span><span class="k">v − p</span><span>[${r.map(Fstr).join(', ')}]</span><span class="k">kontrola</span><span>(v−p)·a = ${Fstr(dotF(r,a))}, (v−p)·b = ${Fstr(dotF(r,b))} ✓</span></div>`;
+    h+=`<div style="margin-top:8px;overflow-x:auto">$\\left(\\begin{array}{cc|c}${Ftex(aa)}&${Ftex(ab)}&${Ftex(va)}\\\\${Ftex(ab)}&${Ftex(bb)}&${Ftex(vb)}\\end{array}\\right)$ → $p=${lcT([a1,a2],['a','b'])}$, $\\ \\|v-p\\|=${n2.d===1?sqrtTex(n2.n):'\\sqrt{'+Ftex(n2)+'}'}$</div>`;
+    if(Fz(ab))h+='<div class="status good">a ⊥ b: soustava je diagonální, α_i = v·a_i / a_i·a_i.</div>';
+    $('#p3Out').innerHTML=h;renderMath($('#p3Out'));
+  }
+  function draw(){layer.innerHTML='';
+    [[[-6,0,0],[6,0,0],'x'],[[0,-6,0],[0,6,0],'y'],[[0,0,-6],[0,0,6],'z']].forEach(([a,b,n])=>{line(a,b,{stroke:'#3a4256'});const p=proj(b);const t=el('text',{x:p[0]+4,y:p[1],fill:'#6b7489','font-size':13},layer);t.textContent=n;});
+    if(!res)return;const N=x=>x.map(y=>y.n/y.d);const v=N(res.v),a=N(res.a),b=N(res.b),p=N(res.p);
+    const m=Math.max(...[v,a,b,p].map(x=>Math.hypot(...x)));S=Math.min(30,150/Math.max(m,1));
+    const e1=a.map(x=>x/Math.hypot(...a));const w=b.map((x,i)=>x-dot(b,e1)*e1[i]);const e2=w.map(x=>x/Math.hypot(...w));const R=Math.max(m,3)*1.05;
+    const pt=(s,t)=>e1.map((x,i)=>s*x+t*e2[i]);const cs=[pt(-R,-R),pt(R,-R),pt(R,R),pt(-R,R)].map(proj);
+    el('polygon',{points:cs.map(c=>c[0]+','+c[1]).join(' '),fill:'rgba(122,162,247,.10)',stroke:'#7aa2f7','stroke-opacity':.35},layer);
+    for(let k=-2;k<=2;k++){const s=k*R/2;line(pt(s,-R),pt(s,R),{stroke:'#7aa2f7','stroke-opacity':.12});line(pt(-R,s),pt(R,s),{stroke:'#7aa2f7','stroke-opacity':.12});}
+    line([0,0,0],a,{stroke:'#7aa2f7','stroke-width':3,'marker-end':'url(#q31)'});line([0,0,0],b,{stroke:'#bb9af7','stroke-width':3,'marker-end':'url(#q32)'});
+    line([0,0,0],p,{stroke:'#9ece6a','stroke-width':3.5,'marker-end':'url(#q33)'});line(p,v,{stroke:'#e0af68','stroke-width':2.5,'stroke-dasharray':'6 4'});
+    line([0,0,0],v,{stroke:'#f7768e','stroke-width':3,'marker-end':'url(#q30)'});
+    [[v,'v','#f7768e'],[a,'a','#7aa2f7'],[b,'b','#bb9af7'],[p,'p','#9ece6a']].forEach(([q,t,c])=>{const s=proj(q);const tx=el('text',{x:s[0]+6,y:s[1]-6,fill:c,'font-size':14,'font-weight':600},layer);tx.textContent=t;});
+  }
+  let drag=null;svg.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,yaw,pitch];svg.setPointerCapture(e.pointerId);});
+  svg.addEventListener('pointermove',e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*0.01;pitch=Math.max(-1.4,Math.min(1.4,drag[3]+(e.clientY-drag[1])*0.01));draw();});
+  svg.addEventListener('pointerup',()=>drag=null);
+  ['#p3v','#p3a','#p3b'].forEach(s=>$(s).addEventListener('input',()=>{compute();draw();}));
+  $$('#v3 .toggles button').forEach(b=>b.onclick=()=>{const p=presets[+b.dataset.p];['#p3v','#p3a','#p3b'].forEach((s,i)=>$(s).value=p[i]);compute();draw();});
+  window._p3Init=()=>{compute();draw();};
+})();
+
+/* ---- generator ---- */
+(function(){
+  const types=[{id:'perp',name:'Kolmost / parametr'},{id:'norm',name:'Norma'},{id:'line',name:'Průmět do přímky'},{id:'plane',name:'Průmět do roviny'},{id:'gs',name:'Gram-Schmidt'}];
+  let cur='plane',prob=null,streak=0,answered=false;
+  types.forEach(t=>{const b=document.createElement('button');b.className='typebtn';b.textContent=t.name;b.dataset.id=t.id;b.onclick=()=>{cur=t.id;newProb();};$('#gtypes').appendChild(b);});
+  const rv=(n,a=-3,b=3)=>Array.from({length:n},()=>rnd(a,b));
+  const vt=v=>'['+v.join(',')+']';
+  const idot=(u,v)=>u.reduce((s,x,i)=>s+x*v[i],0);
+  const dsum=(u,v)=>u.map((x,i)=>`${i?(x*v[i]<0?'-':'+'):(x*v[i]<0?'-':'')}${Math.abs(x*v[i])}`).join('');
+  const chk=ans=>a=>a.every((x,i)=>{const f=parseF(x);return f&&Feq(f,ans[i]);});
+  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const red=v=>{const g=v.reduce((a,b)=>gcd(a,Math.abs(b)),0)||1;return v.map(x=>x/g);};
+  function parseSqrt(s){s=String(s).replace(/\s/g,'').replace('√','sqrt').replace(',','.');let m=s.match(/^(\d*)\*?sqrt\(?(\d+)\)?$/);if(m)return (m[1]?+m[1]:1)*Math.sqrt(+m[2]);const f=parseF(s);return f?f.n/f.d:NaN;}
+  function gen(){
+    if(cur==='perp'){const u=rv(3,-4,4);if(u.every(x=>!x))return gen();const k=[0,1,2].filter(i=>u[i]!==0)[rnd(0,[0,1,2].filter(i=>u[i]!==0).length-1)];let v=rv(3,-4,4);const rest=idot(u,v)-u[k]*v[k];if(rest%u[k]!==0)return gen();const x=-rest/u[k];v[k]=x;const vs=v.map((y,i)=>i===k?'x':y);
+      return {task:`$u=${vt(u)}$. Doplňte souřadnici $x$ vektoru $v=[${vs.join(',')}]$ tak, aby $v\\perp u$ (obvyklý skalární součin).`,in:['x ='],check:chk([F(x)]),
+        sol:`$u\\cdot v=${u.map((y,i)=>i===k?`${y}x`:`${y}\\cdot(${v[i]})`).join('+')}=${u[k]}x${rest<0?'':'+'}${rest}=0\\Rightarrow x=${x}$.`};}
+    if(cur==='norm'){const n=rnd(3,5);const v=rv(n,-4,4);const N=idot(v,v);if(!N)return gen();
+      return {task:`Určete $\\|v\\|$ pro $v=${vt(v)}$ (obvyklý skalární součin). Odmocninu piš jako <code>sqrt(14)</code>, <code>3sqrt(2)</code> nebo číslem.`,in:['‖v‖ ='],check:a=>Math.abs(parseSqrt(a[0])-Math.sqrt(N))<1e-6,
+        sol:`$\\|v\\|=\\sqrt{${v.map(x=>x<0?`(${x})^2`:`${x}^2`).join('+')}}=\\sqrt{${N}}${sqrtTex(N)!=='\\sqrt{'+N+'}'?'='+sqrtTex(N):''}$.`};}
+    if(cur==='line'){const n=Math.random()<.5?2:3;let a=rv(n,-3,3);if(a.every(x=>!x))return gen();const u=rv(n,-5,5);const ua=idot(u,a),aa=idot(a,a);const al=F(ua,aa);const p=a.map(x=>Fmul(al,F(x)));
+      return {task:`Najděte ortogonální průmět $u=${vt(u)}$ do přímky $\\langle a\\rangle$, $a=${vt(a)}$.`,in:Array.from({length:n},(_,i)=>`p${'₁₂₃'[i]} =`),check:chk(p),
+        sol:`$u\\cdot a=${dsum(u,a)}=${ua}$, $\\ a\\cdot a=${aa}$, $\\ \\alpha=\\frac{${ua}}{${aa}}${al.d===aa&&al.n===ua?'':'='+Ftex(al)}$.<br>$p=\\alpha a=${vF(p)}$. Kontrola: $(u-p)\\cdot a=${Ftex(dotF(u.map((x,i)=>Fsub(F(x),p[i])),a.map(x=>F(x))))}$ ✓`};}
+    if(cur==='plane'){let a,b,nn;do{a=rv(3,-3,3);b=rv(3,-3,3);nn=red(cross(a,b));}while(nn.every(x=>!x)||Math.max(...nn.map(Math.abs))>6);
+      const al=[rnd(-3,3),rnd(-3,3)],k=rndNZ(-2,2);const p=a.map((x,i)=>al[0]*x+al[1]*b[i]);const v=p.map((x,i)=>x+k*nn[i]);
+      const aa=idot(a,a),ab=idot(a,b),bb=idot(b,b),va=idot(v,a),vb=idot(v,b);const M=[[aa,ab,va],[ab,bb,vb]];const {steps}=gaussAll(M);
+      return {task:`Najděte ortogonální průmět $v=${vt(v)}$ do $W=\\langle a,b\\rangle$, $a=${vt(a)}$, $b=${vt(b)}$.`,in:['p₁ =','p₂ =','p₃ ='],check:chk(p.map(x=>F(x))),
+        sol:`$a\\cdot a=${aa}$, $a\\cdot b=${ab}$, $b\\cdot b=${bb}$, $v\\cdot a=${va}$, $v\\cdot b=${vb}$.<br>Gramova soustava:<div class="chain"><span>$${augTex(toF(M))}$</span>${steps.map(s=>`<span class="lab">∼<br>${s.label}</span><span>$${augTex(s.M)}$</span>`).join('')}</div>$\\alpha_1=${al[0]}$, $\\alpha_2=${al[1]}$, $p=${al[0]}a${al[1]<0?'':'+'}${al[1]}b=${vt(p)}$.<br>Kontrola: $v-p=${vt(v.map((x,i)=>x-p[i]))}$, $(v-p)\\cdot a=0$, $(v-p)\\cdot b=0$ ✓`};}
+    // Gram-Schmidt with integer betas
+    let b1,b2,b3,tries=0;
+    do{b1=rv(4,-2,2);b2=rv(4,-3,3);b3=rv(4,-3,3);const d11=idot(b1,b1);if(!d11){continue;}
+      b2=red(b2.map((x,i)=>d11*x-idot(b2,b1)*b1[i]));const d22=idot(b2,b2);if(!d22)continue;
+      b3=b3.map((x,i)=>d11*d22*x-d22*idot(b3,b1)*b1[i]-d11*idot(b3,b2)*b2[i]);b3=red(b3);}
+    while((tries++<200)&&(!idot(b1,b1)||!idot(b2,b2)||!idot(b3,b3)||[...b2,...b3].some(x=>Math.abs(x)>6)));
+    if(!idot(b3,b3))return gen();
+    const c=rndNZ(-2,2),d=rnd(-2,2),e=rndNZ(-2,2);const a1=b1,a2=b2.map((x,i)=>x+c*b1[i]),a3=b3.map((x,i)=>x+d*b1[i]+e*b2[i]);
+    const ans=[F(-c),F(-d),F(-e)];
+    return {task:`Gram-Schmidt pro $a_1=${vt(a1)}$, $a_2=${vt(a2)}$, $a_3=${vt(a3)}$. Najděte koeficienty $\\beta_{21},\\beta_{31},\\beta_{32}$ ($b_2=a_2+\\beta_{21}b_1$, $b_3=a_3+\\beta_{31}b_1+\\beta_{32}b_2$).`,in:['β₂₁ =','β₃₁ =','β₃₂ ='],check:chk(ans),
+      sol:`$b_1=a_1$, $b_1\\cdot b_1=${idot(b1,b1)}$. $\\ a_2\\cdot b_1=${idot(a2,b1)}$ → $\\beta_{21}=${-c}$, $b_2=${vt(b2)}$, $b_2\\cdot b_2=${idot(b2,b2)}$.<br>$a_3\\cdot b_1=${idot(a3,b1)}$ → $\\beta_{31}=${-d}$; $\\ a_3\\cdot b_2=${idot(a3,b2)}$ → $\\beta_{32}=${-e}$.<br>$b_3=${vt(b3)}$. Kontrola: $b_1\\cdot b_2=b_1\\cdot b_3=b_2\\cdot b_3=0$ ✓ <span class="muted">(celý postup: vlož vektory do vizualizace B)</span>`};
+  }
+  function newProb(){$$('#gtypes button').forEach(b=>b.classList.toggle('sel',b.dataset.id===cur));prob=gen();answered=false;$('#gtask').innerHTML=prob.task;$('#gfb').textContent='';$('#gsol').innerHTML='';
+    $('#ginput').innerHTML=prob.in.map(l=>`<label class="muted" style="font-size:14px">${l} <input type="text" style="width:${cur==='norm'?120:70}px"></label>`).join('');$$('#ginput input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')$('#gcheck').click();}));
+    renderMath($('#gen'));}
+  function verdict(ok){const fb=$('#gfb');if(ok){fb.className='fb ok';if(!answered)streak++;fb.textContent='✓ Správně! '+(streak>=3?'Série '+streak+' 🔥':'');}else{fb.className='fb bad';streak=0;fb.textContent='✗ Ještě ne. Zkus to znovu nebo si ukaž postup. (Zlomky piš jako 3/2.)';}answered=true;$('#gstreak').textContent=streak;}
+  $('#gcheck').onclick=()=>{const v=$$('#ginput input').map(i=>i.value);if(v.some(x=>!x.trim()))return;verdict(prob.check(v));};
+  $('#gshow').onclick=()=>{$('#gsol').innerHTML='<div class="box postup" style="margin-top:10px;overflow-x:auto"><div class="lbl">Postup</div>'+prob.sol+'</div>';renderMath($('#gsol'));if(!answered){streak=0;$('#gstreak').textContent=0;}};
+  $('#gnext').onclick=newProb;window._genInit=newProb;
+})();
+
+initQuiz([
+  {q:'$u\\cdot v<0$ znamená, že $u$ a $v$ svírají…',o:['ostrý úhel','pravý úhel','tupý úhel'],a:2,e:'$\\cos\\varphi<0$ → $\\varphi>90^\\circ$.'},
+  {q:'$\\|[2,-1,0,2]\\|=$',o:['3','9','$\\sqrt3$','5'],a:0,e:'$\\sqrt{4+1+0+4}=\\sqrt9=3$.'},
+  {q:'V Gram-Schmidtovi je $\\beta_{32}=$',o:['$-\\frac{a_3\\cdot a_2}{a_2\\cdot a_2}$','$-\\frac{a_3\\cdot b_2}{b_2\\cdot b_2}$','$-\\frac{b_3\\cdot b_2}{b_2\\cdot b_2}$','$-\\frac{a_2\\cdot b_3}{b_3\\cdot b_3}$'],a:1,e:'Čitatel: nový vektor $a_3$, jmenovatel: už hotový $b_2$.'},
+  {q:'Při G-S vyšel $b_3=o$. Co to znamená?',o:['chybu ve výpočtu','$a_3$ je kombinací $a_1,a_2$, dimenze je menší','$a_3\\perp a_1$'],a:1,e:'Průmět $a_3$ do $\\langle b_1,b_2\\rangle$ je $a_3$ sám.'},
+  {q:'Průmět $p$ vektoru $u$ do $W$ splňuje…',o:['$p\\perp W$','$u-p\\perp W$','$u\\perp W$','$\\|p\\|=\\|u\\|$'],a:1,e:'$p\\in W$ a zbytek $u-p$ je kolmý na $W$.'},
+  {q:'Kdy smíš průmět do $\\langle a,b\\rangle$ počítat jako $\\frac{u\\cdot a}{a\\cdot a}a+\\frac{u\\cdot b}{b\\cdot b}b$?',o:['vždy','jen když $a\\perp b$','jen když $\\|a\\|=\\|b\\|=1$'],a:1,e:'Jinak je Gramova matice nediagonální a musíš řešit soustavu.'},
+  {q:'$b_2=[1,\\frac12,-1]$ vyšlo se zlomkem. Smím dál počítat s $[2,1,-2]$?',o:['ano','ne'],a:0,e:'Násobek kolmého vektoru je pořád kolmý a leží ve stejném prostoru.'},
+  {q:'Je $u\\cdot v=u_1v_1-u_2v_2$ skalární součin na $\\mathbb R^2$?',o:['ano','ne'],a:1,e:'$[0,1]\\cdot[0,1]=-1<0$, porušena kladnost.'}
+]);
+window.addEventListener('load',()=>{renderMath(document.body);window._pjInit();window._gsInit();window._p3Init();window._genInit();onScroll();});
+</script>
+<script src="../../postup.js" data-page="ILG/07"></script>
+</body>
+</html>

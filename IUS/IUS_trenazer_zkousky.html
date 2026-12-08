@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IUS · Trenažér zkoušky</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#0f1117;--card:#171a23;--card2:#1c202b;--line:#262b38;--text:#e6e8ee;--muted:#9aa3b2;
+  --def:#7aa2f7;--veta:#bb9af7;--postup:#9ece6a;--past:#f7768e;--tip:#e0af68;
+  --r:14px;--sh:0 6px 24px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;}
+code,.mono{font-variant-ligatures:none;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+a{color:var(--def)}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line);background:#0c0e13}
+nav.side .brand{font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+nav.side .ch{font-weight:700;font-size:19px;line-height:1.3;margin-bottom:22px}
+nav.side a{display:block;color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:9px;font-size:15px;border-left:3px solid transparent;transition:all .18s}
+nav.side a:hover{color:var(--text);background:#151821}
+nav.side .pn a{display:inline;padding:0;border:0;font-size:13px;color:var(--def);text-decoration:none}nav.side .pn a:hover{background:none;text-decoration:underline}
+nav.side a.active{color:var(--text);background:#171b26;border-left-color:var(--def)}
+nav.side .progress{height:4px;background:var(--line);border-radius:4px;margin:18px 0 6px;overflow:hidden}
+nav.side .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--veta));transition:width .2s}
+main{padding:40px 28px 120px}
+.wrap{max-width:760px;margin:0 auto}
+.wide{max-width:980px;margin:0 auto}
+section{padding-top:28px;margin-bottom:28px;scroll-margin-top:12px}
+h1{font-size:38px;line-height:1.15;margin:.2em 0 .3em;letter-spacing:-.01em}
+h2{font-size:27px;margin:0 0 .6em;letter-spacing:-.005em}
+h2 .num{color:var(--muted);font-weight:500;margin-right:.35em}
+h3{font-size:20px;margin:1.4em 0 .5em}
+p{margin:.6em 0}
+.muted{color:var(--muted)}
+.badge{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:#1f2430;border:1px solid var(--line);color:var(--muted);margin:0 6px 6px 0;white-space:nowrap}
+.badge.star{color:var(--tip);border-color:#4a3d25}
+.badge.src{color:var(--postup);border-color:#2f4523}
+.hero{background:radial-gradient(1200px 300px at 10% -20%,rgba(122,162,247,.18),transparent),radial-gradient(800px 300px at 100% 0,rgba(187,154,247,.14),transparent),var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--sh)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;box-shadow:var(--sh);margin:16px 0}
+.box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--def);border-radius:var(--r);padding:14px 20px;margin:16px 0;box-shadow:var(--sh)}
+.box>.lbl{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.box.def{border-left-color:var(--def)}.box.def>.lbl{color:var(--def)}
+.box.veta{border-left-color:var(--veta)}.box.veta>.lbl{color:var(--veta)}
+.box.postup{border-left-color:var(--postup)}.box.postup>.lbl{color:var(--postup)}
+.box.past{border-left-color:var(--past)}.box.past>.lbl{color:var(--past)}
+.box.tip{border-left-color:var(--tip)}.box.tip>.lbl{color:var(--tip)}
+.box ol,.box ul{margin:.4em 0;padding-left:1.3em}
+.ex{font-size:.94em;color:var(--muted);margin-top:.4em}
+.ex b{color:var(--text)}
+.ok{color:var(--postup)}.bad{color:var(--past)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.must li{margin:.25em 0}
+.must .badge{margin:0 0 0 6px;font-size:12px;padding:1px 8px}
+/* buttons */
+button,.btn{font:inherit;font-size:15px;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#1f2430;color:var(--text);padding:7px 14px;transition:all .16s}
+button:hover{border-color:#3a4256;background:#252b39}
+button.primary{background:var(--def);color:#0f1117;border-color:var(--def);font-weight:600}
+button.primary:hover{filter:brightness(1.08)}
+button.ghost{background:transparent}
+button:disabled{opacity:.4;cursor:default}
+input[type=text],input[type=number],input.setin{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 10px;width:90px}
+input:focus{outline:none;border-color:var(--def)}
+input[type=range]{accent-color:var(--def);width:100%}
+/* steps */
+.steps{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--postup);border-radius:var(--r);padding:16px 20px;margin:18px 0;box-shadow:var(--sh)}
+.steps .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.steps .title{font-weight:700}
+.steps .task{margin:.5em 0 .8em;padding:10px 14px;background:#12151d;border-radius:10px;border:1px dashed var(--line)}
+.steps .step{display:none;padding:10px 0 10px 42px;position:relative;border-top:1px solid #1f2430;animation:fade .22s ease}
+.steps .step.on{display:block}
+.steps .step::before{content:attr(data-n);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:#1f2a1a;color:var(--postup);font-weight:700;font-size:14px;display:grid;place-items:center}
+.steps .step.final::before{content:"✓";background:var(--postup);color:#0f1117}
+.steps .ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* reveal */
+details.reveal{background:#12151d;border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 14px}
+details.reveal>summary{cursor:pointer;padding:9px 0;color:var(--muted);font-size:15px;list-style:none}
+details.reveal>summary::before{content:"▸ ";transition:.15s}
+details.reveal[open]>summary::before{content:"▾ "}
+details.reveal[open]>summary{color:var(--text)}
+details.reveal>div{padding:0 0 12px}
+.prob{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:14px 0;box-shadow:var(--sh)}
+.prob .q{margin-bottom:6px}
+.lvl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;margin-right:8px}
+.lvl.l1{background:#1d2b1a;color:var(--postup)}.lvl.l2{background:#2e2716;color:var(--tip)}.lvl.l3{background:#2d1820;color:var(--past)}
+/* viz */
+.viz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0;box-shadow:var(--sh)}
+.viz .vgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.viz svg{width:100%;height:auto;background:#0c0e13;border-radius:12px;border:1px solid var(--line);touch-action:none;user-select:none}
+.viz .katex svg{width:100%;height:inherit;background:none;border:0;border-radius:0;touch-action:auto}
+.viz .panel{font-size:15px}
+.readout{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:#12151d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+.readout .k{color:var(--muted)}
+.status{margin-top:10px;padding:8px 12px;border-radius:10px;font-weight:600;font-size:14.5px;background:#1f2430;transition:all .2s}
+.status.good{background:#1d2b1a;color:var(--postup)}
+.status.warn{background:#2e2716;color:var(--tip)}
+.toggles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.toggles label{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;background:#12151d;padding:4px 10px;border-radius:99px;border:1px solid var(--line);cursor:pointer}
+.handle{cursor:grab}
+.handle:active{cursor:grabbing}
+/* quiz */
+.quiz .qitem{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:12px 0}
+.quiz .opts{display:grid;gap:7px;margin-top:8px}
+.quiz .opt{text-align:left;background:#12151d}
+.quiz .opt.right{border-color:var(--postup);background:#1a2617}
+.quiz .opt.wrong{border-color:var(--past);background:#2a1820}
+.quiz .expl{display:none;margin-top:10px;font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.quiz .expl.on{display:block;animation:fade .2s}
+.score{position:sticky;bottom:14px;display:table;margin-left:auto;background:#1f2430;border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-weight:600}
+/* generator */
+.gen .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.gen .typebtn.sel{border-color:var(--def);color:var(--def)}
+.gen .task{font-size:18px;padding:14px 16px;background:#12151d;border-radius:12px;border:1px dashed var(--line);margin:10px 0}
+.gen .fb{margin-top:8px;font-weight:600}
+.streak{color:var(--tip);font-weight:700}
+/* summary */
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sumgrid .box{margin:0}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th .katex{text-transform:none}
+table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.katex{font-size:1.06em}
+.katex-display{margin:.7em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.mobilebar{display:none}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  main{min-width:0;overflow-x:clip}
+  .badge{white-space:normal}
+  table.t{display:block;overflow-x:auto;position:relative}
+  .prob,.box,.steps,.hero li,.card{overflow-x:auto}
+  nav.side{display:none}
+  .mobilebar{display:flex;position:sticky;top:0;z-index:5;background:#0c0e13ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 12px;gap:6px;overflow-x:auto}
+  .mobilebar a{white-space:nowrap;font-size:13px;color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+  .mobilebar a.active{color:var(--text);border-color:var(--def)}
+  main{padding:20px 14px 80px}
+  h1{font-size:30px}
+  .viz .vgrid,.grid2,.grid3,.sumgrid{grid-template-columns:1fr}
+  .hero{padding:22px}
+}
+@media print{
+  :root{--bg:#fff;--card:#fff;--card2:#fff;--line:#ccc;--text:#111;--muted:#444}
+  body{background:#fff;color:#111;font-size:12pt}
+  nav.side,.mobilebar,.steps .ctrl,.gen,.viz .toggles,button{display:none!important}
+  .layout{display:block}
+  .steps .step{display:block!important}
+  .quiz .expl{display:block}
+  .card,.box,.steps,.prob,.viz,.hero,.quiz .qitem{box-shadow:none;background:#fff}
+  section{break-inside:avoid-page}
+}
+/* ---- IUS doplňky ---- */
+.dg{width:100%;height:auto;background:#0c0e13;border-radius:12px;border:1px solid var(--line);display:block}
+.dgwrap{overflow-x:auto;margin:10px 0;-webkit-overflow-scrolling:touch}
+.dgwrap .dg{min-width:var(--minw,0)}
+.dg .bx rect.b{fill:#171b26;stroke:#6b7489;stroke-width:1.4}
+.dg .bx rect.h{fill:#1d2232}
+.dg .bx line{stroke:#6b7489;stroke-width:1}
+.dg .bx text{fill:var(--text);font:13px "JetBrains Mono",ui-monospace,monospace;dominant-baseline:central}
+.dg .bx text.t{font:700 14px Inter,system-ui,sans-serif;text-anchor:middle}
+.dg .bx text.st{font:12px Inter,system-ui,sans-serif;fill:var(--muted);text-anchor:middle}
+.dg .bx tspan.pk{fill:var(--tip);font-size:11.5px}
+.dg .bx tspan.dk{fill:var(--veta);font-size:11.5px}
+.dg .bx.weak rect.b{stroke:var(--veta);stroke-width:2;stroke-dasharray:6 3}
+.dg .bx.obj text.t{text-decoration:underline}
+.dg .bx.attr rect.b{fill:#191d17;stroke:#5d7a45;stroke-dasharray:4 3}
+.dg .lk path,.dg .lk line{stroke:#8a93a8;stroke-width:1.5;fill:none}
+.dg .lk.dash path{stroke-dasharray:6 4}
+.dg .lk text{fill:var(--text);font:12.5px Inter,system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+.dg .lk text.nm{font-weight:600;fill:#c8d3f5}
+.dg .lk text.mu{fill:var(--tip);font:600 12.5px "JetBrains Mono",ui-monospace,monospace}
+.dg .lk text.idf{fill:var(--veta);font-size:11px}
+.dg .lk rect.bg{fill:#0c0e13}
+.dg .lk .mk{fill:#0c0e13;stroke:#8a93a8;stroke-width:1.5}
+.dg .lk .mk.f{fill:#8a93a8}
+.dg .lk .attrln{stroke:#5d7a45;stroke-dasharray:4 3}
+.dg .bad rect.b,.dg .lk.bad path{stroke:var(--past)!important;stroke-width:2.6!important}
+.dg .lk.bad text.nm,.dg .bad text.t{fill:var(--past)}
+.dg .good rect.b,.dg .lk.good path{stroke:var(--postup)!important;stroke-width:2.6!important}
+.dg .mark{fill:var(--past);font:700 13px Inter,system-ui,sans-serif}
+.dg .markc{fill:#2a1820;stroke:var(--past);stroke-width:1.4}
+.dg .ll{stroke:#4b5570;stroke-dasharray:5 4}
+.dg .msg line,.dg .msg path{stroke:#c8d3f5;stroke-width:1.4;fill:none}
+.dg .msg.ret line{stroke-dasharray:5 4;stroke:#8a93a8}
+.dg .msg text{fill:var(--text);font:12.5px "JetBrains Mono",ui-monospace,monospace;text-anchor:middle}
+.dg .msg.cur line,.dg .msg.cur path{stroke:var(--postup);stroke-width:2.4}
+.dg .msg.cur text{fill:var(--postup);font-weight:700}
+.dg .act{fill:#252b3a;stroke:#6b7489}
+.dg .cm text{fill:var(--text);font:12.5px "JetBrains Mono",ui-monospace,monospace}
+.dg .cm text.cur{fill:var(--postup);font-weight:700}
+.dg .cm line.ar{stroke:#c8d3f5;stroke-width:1.4}
+.dg .q text{fill:var(--muted);font:12px Inter,system-ui,sans-serif}
+/* tagger */
+.tagpal{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;position:sticky;top:0;z-index:3;background:var(--card);padding:6px 0}
+.tagpal button{font-size:14px;padding:5px 11px}
+.tagpal button.sel{outline:2px solid currentColor;outline-offset:1px}
+.tagtxt{line-height:2.05;font-size:16px;background:#12151d;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.tg{cursor:pointer;border-radius:6px;padding:2px 3px;border-bottom:2px dotted #4b5570;transition:background .15s}
+.tg:hover{background:#1f2430}
+.c-E{color:#7aa2f7}.c-A{color:#c0caf5}.c-K{color:#e0af68}.c-R{color:#9ece6a}.c-V{color:#73daca}.c-X{color:#9aa3b2}
+.tg.t-E{background:rgba(122,162,247,.22);border-bottom-color:#7aa2f7}
+.tg.t-A{background:rgba(192,202,245,.13);border-bottom-color:#c0caf5}
+.tg.t-K{background:rgba(224,175,104,.22);border-bottom-color:#e0af68}
+.tg.t-R{background:rgba(158,206,106,.2);border-bottom-color:#9ece6a}
+.tg.t-V{background:rgba(115,218,202,.2);border-bottom-color:#73daca}
+.tg.t-X{background:rgba(154,163,178,.16);border-bottom-color:#9aa3b2;text-decoration:line-through}
+.tg.ok{box-shadow:inset 0 -3px 0 var(--postup)}
+.tg.no{box-shadow:inset 0 -3px 0 var(--past);background:rgba(247,118,142,.18)}
+.tg sup{font-size:10px;font-weight:700;margin-left:2px}
+.taglist{font-size:15px;margin:10px 0}
+.taglist li{margin:4px 0}
+/* kartičky */
+.fc{perspective:1000px;margin:12px 0}
+.fc .card3{min-height:170px;background:#12151d;border:1px solid var(--line);border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;transition:border-color .2s}
+.fc .card3:hover{border-color:#3a4256}
+.fc .front{font-size:20px;font-weight:600;text-align:center}
+.fc .back{font-size:16px;color:var(--text);animation:fade .2s}
+.fc .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:6px;gap:8px;flex-wrap:wrap}
+.fc .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+/* odpověď vlastními slovy */
+.ans{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tip);border-radius:var(--r);padding:14px 20px;margin:16px 0;box-shadow:var(--sh)}
+.ans .qq{font-weight:600}
+.ans textarea{width:100%;min-height:110px;font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;margin:10px 0 6px;resize:vertical}
+.ans textarea:focus{outline:none;border-color:var(--tip)}
+.ans .model{display:none;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.ans .model.on{display:block;animation:fade .2s}
+.ans .rub label{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:6px 0;cursor:pointer}
+.ans .rub input{margin-top:5px;accent-color:var(--postup);flex:none}
+.ans .pts{font-weight:700;color:var(--tip)}
+/* výběr z možností v řádcích */
+.choice{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+.choice select{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:5px 8px;max-width:100%}
+.choice .r{grid-column:1/-1;font-size:14px;color:var(--muted);margin:-2px 0 6px}
+.cmpt{width:100%}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
+.kv div{background:#12151d;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--muted)}
+.kv div b{display:block;font-size:20px;color:var(--text)}
+.kv div.good{border-color:var(--postup)}.kv div.good b{color:var(--postup)}
+.kv div.bad{border-color:var(--past)}.kv div.bad b{color:var(--past)}
+pre.code{font-variant-ligatures:none;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;line-height:1.55;background:#0c0e13;border:1px solid var(--line);border-radius:12px;padding:12px 0;overflow-x:auto;margin:10px 0}
+pre.code .ln{display:block;padding:0 14px 0 0;white-space:pre}
+pre.code .ln::before{content:attr(data-n);display:inline-block;width:2.6em;padding-right:.9em;text-align:right;color:#4b5570}
+pre.code .ln.hit{background:rgba(158,206,106,.16)}
+pre.code .ln.miss{background:rgba(247,118,142,.12)}
+pre.code .ln.cur{box-shadow:inset 4px 0 0 var(--tip)}
+.kw{color:#bb9af7}.cm2{color:#6b7385}.nu{color:#ff9e64}.st2{color:#9ece6a}
+.tl{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:8px 0}
+.tl div{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#0f1117;overflow:hidden;white-space:nowrap}
+.tl .up{background:var(--postup)}.tl .dn{background:var(--past)}.tl .sv{background:var(--tip)}
+@media (max-width:900px){.choice{grid-template-columns:1fr}.fc .front{font-size:18px}.tagtxt{font-size:15px}}
+@media print{.dg{background:#fff}.dg .bx rect.b{fill:#fff;stroke:#333}.dg .bx rect.h{fill:#eee}.dg .bx text,.dg .lk text,.dg .msg text,.dg .cm text{fill:#111}.dg .lk path,.dg .msg line{stroke:#333}.ans .model{display:block}.ans textarea,.tagpal{display:none}.fc .back{display:block}}
+main select{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;max-width:100%}
+.dg .bx.abs text.t{font-style:italic}
+
+body{overflow-x:clip}
+.tw{max-width:980px;margin:0 auto;padding:28px max(4vw,14px) 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top a{color:var(--muted);text-decoration:none;font-size:15px}.top a:hover{color:var(--text)}
+h1{font-size:clamp(28px,4.4vw,42px);margin:10px 0 6px;letter-spacing:-.02em}
+h1 span{color:var(--def)}
+.fmt{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.fmt div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:14px;color:var(--muted)}
+.fmt b{color:var(--text)}
+.ctl{position:sticky;top:0;z-index:5;background:rgba(15,17,23,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl .timer{font:700 22px "JetBrains Mono",monospace;color:var(--tip);min-width:92px}
+.ctl .timer.low{color:var(--past)}
+.ctl label{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.ctl input{width:64px}
+.ctl .sp{flex:1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 14px}
+.tabs button.on{background:var(--def);color:#0f1117;border-color:var(--def)}
+.q .task{margin:8px 0 4px}
+.q .given{margin:10px 0}
+.q .chl{font-size:14px;margin-top:8px}
+.q .qhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.q .qn{font:800 22px Inter,sans-serif;color:var(--def)}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:18px 0;display:none}
+.sum.on{display:block}
+.sum .big{font:800 34px Inter,sans-serif;color:var(--tip)}
+.sum table td{padding:3px 10px 3px 0}
+.hint{font-size:14px;color:var(--muted)}
+pre.code{white-space:pre}
+</style>
+</head>
+<body>
+<div class="tw">
+  <div class="top"><a href="index.html">← Přehled IUS</a><a href="IUS_tahak.html">Tahák →</a></div>
+  <h1><span>IUS</span> Trenažér zkoušky</h1>
+  <div class="fmt">
+    <div><b>106 min</b> čistého času (přednáška 11, sl. 46)</div>
+    <div><b>60 b</b> · minimum <b>30 b</b></div>
+    <div><b>6 otázek</b>: 4 + 4 + ~10 + ~12 + 10 + 20 b</div>
+    <div>Povoleno: propiska, pití, hodinky</div>
+  </div>
+  <p class="hint">Zkouška se píše na papír. Tady si odpovědi piš do polí nebo na papír vedle, diagramy kresli na papír. Po odevzdání se u každé otázky ukáže vzorové řešení a bodovací šablona; body si zaškrtáš sám. Nic se neukládá.</p>
+  <div class="tabs" id="mode"><button data-m="rnd" class="on">Nová náhodná zkouška</button><button data-m="A">Zkouška 2. 1. 2025</button><button data-m="B">Zkouška 9. 1. 2026</button><button data-m="one">Trénink jedné otázky</button></div>
+  <div id="oneBar" class="tabs" style="display:none"><button data-t="t">Otázka 1–2 · teorie</button><button data-t="3">Otázka 3 · testování / výpočet</button><button data-t="4">Otázka 4 · model / metodika</button><button data-t="5">Otázka 5 · převod diagramů</button><button data-t="6">Otázka 6 · ER diagram</button></div>
+  <div class="ctl" id="ctl"><span class="timer" id="tm">106:00</span><button class="primary" id="tStart">Spustit čas</button><label>minut <input type="text" class="setin" id="tMin" value="106"></label><span class="sp"></span><button id="submit" class="primary">Odevzdat a ukázat řešení</button></div>
+  <div id="exam"></div>
+  <div class="sum" id="sum"></div>
+  <p class="hint" style="margin-top:30px">Zdroje otázek: zadání a komentáře zkoušejícího 2024/25 a 2025/26, starší termíny podle studentských zápisů, přednášky 2026/27. U rekonstruovaných zadání je to uvedeno.</p>
+</div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function renderMath(node){ if(window.renderMathInElement) renderMathInElement(node||document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false}); }
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function rndNZ(a,b){let x;do{x=rnd(a,b)}while(x===0);return x;}
+function pick(a){return a[rnd(0,a.length-1)];}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a;}
+function lcm(a,b){return a/gcd(a,b)*b;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;}
+function range(a,b){const r=[];for(let i=a;i<=b;i++)r.push(i);return r;}
+function subsets(arr){const out=[];for(let m=0;m<(1<<arr.length);m++)out.push(arr.filter((_,i)=>m>>i&1));return out;}
+function sample(arr,k){return shuffle(arr.slice()).slice(0,k);}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+/* ---- scrollspy + progress ---- */
+const secIds=$$('nav.side a[href^="#"]').map(a=>a.getAttribute('href').slice(1));
+function onScroll(){
+  let cur=secIds[0];
+  for(const id of secIds){const s=document.getElementById(id);if(s&&s.getBoundingClientRect().top<140)cur=id;}
+  $$('nav.side a, #mbar a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+  const h=document.documentElement;const p=$('#prog');if(p)p.style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight||1))+'%';
+}
+document.addEventListener('scroll',onScroll,{passive:true});
+/* ---- krokování ---- */
+function initSteps(root){(root||document).querySelectorAll('.steps').forEach(box=>{
+  if(box.dataset.init)return;box.dataset.init=1;
+  const steps=[...box.querySelectorAll('.step')];let i=0;
+  const ctrl=document.createElement('div');ctrl.className='ctrl';
+  const next=document.createElement('button');next.className='primary';next.textContent='Další krok';
+  const all=document.createElement('button');all.textContent='Ukázat vše';
+  const reset=document.createElement('button');reset.className='ghost';reset.textContent='Od začátku';
+  const cnt=document.createElement('span');cnt.className='muted';cnt.style.cssText='font-size:14px;align-self:center;margin-left:auto';
+  ctrl.append(next,all,reset,cnt);box.appendChild(ctrl);
+  const upd=()=>{steps.forEach((s,k)=>s.classList.toggle('on',k<i));next.disabled=i>=steps.length;cnt.textContent=i+' / '+steps.length;};
+  next.onclick=()=>{i=Math.min(i+1,steps.length);upd();};
+  all.onclick=()=>{i=steps.length;upd();};
+  reset.onclick=()=>{i=0;upd();};
+  upd();
+});}
+window.addEventListener('beforeprint',()=>{$$('details').forEach(d=>d.open=true);});
+/* ---- kvíz ---- */
+function initQuiz(Q){
+  const box=$('#quiz');let score=0,done=0;
+  Q.forEach((it,qi)=>{const d=document.createElement('div');d.className='qitem';
+    d.innerHTML=`<div><b>${qi+1}.</b> ${it.q}</div><div class="opts">${it.o.map((o,k)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+k)}) ${o}</button>`).join('')}</div><div class="expl">${it.e}</div>`;
+    box.appendChild(d);
+    d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;done++;
+      const k=+b.dataset.k;if(k===it.a){b.classList.add('right');score++;}else{b.classList.add('wrong');d.querySelector(`.opt[data-k="${it.a}"]`).classList.add('right');}
+      d.querySelector('.expl').classList.add('on');$('#qscore').textContent=`Skóre: ${score} / ${done}`+(done===Q.length?(score>=Q.length-2?'  · výborně 🎉':'  · zopakuj si pasti'):'');});
+  });
+}
+/* ---- generátor úloh (společný rámec) ----
+   typ: {id,name,gen:()=>úloha}; úloha: {task, sol, label?, ph?, check:(text)=>bool}  nebo  {task, sol, opts:[...], a:index}  nebo {task,sol,multi:[...labels], ans:[bool...]} */
+function initGen(types,startId){
+  const root=$('#gen');if(!root)return;
+  root.innerHTML=`<div class="row" id="gtypes"></div><div class="task" id="gtask"></div><div class="row" id="ginput"></div>
+  <div class="row"><button class="primary" id="gcheck">Zkontrolovat</button><button id="gshow">Ukázat postup</button><button id="gnext">Nová úloha →</button><span class="muted" style="margin-left:auto">série: <span class="streak" id="gstreak">0</span></span></div>
+  <div class="fb" id="gfb"></div><div id="gsol"></div>`;
+  let cur=startId||types[0].id,prob=null,streak=0,answered=false,choice=null;
+  types.forEach(t=>{const b=document.createElement('button');b.className='typebtn';b.textContent=t.name;b.dataset.id=t.id;b.onclick=()=>{cur=t.id;newProb();};$('#gtypes').appendChild(b);});
+  function newProb(){
+    $$('#gtypes button').forEach(b=>b.classList.toggle('sel',b.dataset.id===cur));
+    let g=0;do{try{prob=types.find(t=>t.id===cur).gen();}catch(e){prob=null;console.warn(e);}}while(!prob&&g++<30);
+    answered=false;choice=null;$('#gtask').innerHTML=prob.task;$('#gfb').textContent='';$('#gfb').className='fb';$('#gsol').innerHTML='';
+    const gi=$('#ginput');
+    if(prob.opts){gi.innerHTML='<div class="chips">'+prob.opts.map((o,k)=>`<button class="chip" data-k="${k}">${o}</button>`).join('')+'</div>';
+      gi.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{choice=+b.dataset.k;gi.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));});}
+    else if(prob.multi){gi.innerHTML='<div class="chips">'+prob.multi.map((o,k)=>`<button class="chip" data-k="${k}">${o}: <b>?</b></button>`).join('')+'</div><span class="muted" style="font-size:13px">Klikáním přepínej ? → ano → ne.</span>';
+      choice=prob.multi.map(()=>null);
+      gi.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;choice[k]=choice[k]===null?true:choice[k]===true?false:null;b.querySelector('b').textContent=choice[k]===null?'?':choice[k]?'ano':'ne';b.classList.toggle('on',choice[k]===true);b.classList.toggle('bad',choice[k]===false);});}
+    else{gi.innerHTML=`<label class="muted" style="font-size:14px;flex:1;display:flex;gap:8px;align-items:center;flex-wrap:wrap">${prob.label||'výsledek ='} <input type="text" id="gans" class="setin" placeholder="${esc(prob.ph||'')}" autocomplete="off" spellcheck="false"></label>`;
+      $('#gans').addEventListener('keydown',e=>{if(e.key==='Enter')$('#gcheck').click();});}
+    renderMath(root);
+  }
+  function verdict(ok){const fb=$('#gfb');if(ok){fb.className='fb ok';if(!answered)streak++;fb.textContent='✓ Správně! '+(streak>=3?'Série '+streak+' 🔥':'');}else{fb.className='fb bad';streak=0;fb.textContent='✗ Ještě ne. Zkus to znovu nebo si ukaž postup.';}answered=true;$('#gstreak').textContent=streak;}
+  $('#gcheck').onclick=()=>{
+    if(prob.opts){if(choice===null)return;verdict(choice===prob.a);return;}
+    if(prob.multi){if(choice.some(c=>c===null)){$('#gfb').className='fb';$('#gfb').textContent='Rozhodni u všech vlastností.';return;}verdict(choice.every((c,k)=>c===prob.ans[k]));return;}
+    const v=$('#gans').value;if(!v.trim())return;let ok=false;try{ok=prob.check(v);}catch(e){ok=false;}verdict(ok);};
+  $('#gshow').onclick=()=>{$('#gsol').innerHTML='<div class="box postup" style="margin-top:10px"><div class="lbl">Postup</div>'+prob.sol+'</div>';renderMath($('#gsol'));if(!answered){streak=0;$('#gstreak').textContent=0;}};
+  $('#gnext').onclick=newProb;window._genInit=newProb;
+  /* samotest pro automatickou kontrolu: každý typ 25×, správná odpověď musí projít kontrolou */
+  window._genSelfTest=()=>{const errs=[];types.forEach(t=>{for(let k=0;k<25;k++){let p=null;try{for(let g=0;g<30&&!p;g++)p=t.gen();}catch(e){errs.push(t.id+': výjimka '+e);continue;}
+    if(!p){errs.push(t.id+': null');continue;}
+    if(p.opts){if(!(p.a>=0&&p.a<p.opts.length))errs.push(t.id+': špatný index');}
+    else if(p.multi){if(p.ans.length!==p.multi.length)errs.push(t.id+': multi');}
+    else{if(p.ansText===undefined)errs.push(t.id+': chybí ansText');else if(!p.check(p.ansText))errs.push(t.id+': ansText neprošel: '+p.ansText);
+      if(p.check('xyz123'))errs.push(t.id+': prošel nesmysl');}}});return errs;};
+}
+/* ===== IUS: kreslení diagramů (ER, třídy, objekty) =====
+ M={w,h,nodes:[{id,x,y,w?,t,st?,a:[],m:[],kind:'er'|'class'|'obj'|'attr',weak?,hl?}],
+    links:[{a,b,type:'assoc'|'aggr'|'comp'|'gen'|'real'|'dep',n?,ma?,mb?,ident?,off?,self?,attr?:{x,y,t?,a:[]},hl?,key?,sa?,sb?}],marks?:[{x,y,t}]} */
+const DG={cw:7.8,hh:26,lh:17};
+function txtW(s){return String(s).replace(/<<(PK|D)>>\s*/,'').length*DG.cw+(/<<(PK|D)>>/.test(s)?38:0);}
+function nodeSize(n){const lines=[...(n.a||[]),...(n.m||[])];const w=n.w||Math.max(120,Math.ceil(Math.max(n.t.length*8.4+24,...lines.map(s=>txtW(s)+28))));
+  const hh=DG.hh+(n.st?14:0);const ha=(n.a&&n.a.length)?n.a.length*DG.lh+8:(n.kind==='class'||n.kind==='er'?8:0);const hm=(n.m&&n.m.length)?n.m.length*DG.lh+8:(n.kind==='class'&&n.m?8:0);
+  return {w,h:hh+ha+hm,hh,ha};}
+function clipRect(cx,cy,w,h,dx,dy){/* bod na hraně obdélníku se středem cx,cy ve směru dx,dy */
+  const ax=Math.abs(dx)||1e-9,ay=Math.abs(dy)||1e-9;const s=Math.min((w/2)/ax,(h/2)/ay);return [cx+dx*s,cy+dy*s];}
+function drawDiagram(svg,M){
+  svg.innerHTML='';svg.setAttribute('viewBox',`0 0 ${M.w} ${M.h}`);svg.classList.add('dg');svg.style.maxWidth=(M.w*1.25)+'px';svg.style.marginInline='auto';
+  const N={};const gL=el('g',{},svg),gN=el('g',{},svg),gT=el('g',{class:'lk lt'},svg);
+  M.nodes.forEach(n=>{const s=nodeSize(n);N[n.id]={...n,...s,cx:n.x+s.w/2,cy:n.y+s.h/2};});
+  M.nodes.forEach(n=>{const s=N[n.id];const g=el('g',{class:'bx '+(n.weak?'weak ':'')+(n.kind==='obj'?'obj ':'')+(n.kind==='attr'?'attr ':'')+(n.abs?'abs ':'')+(n.hl||''),'data-key':n.key||n.id},gN);
+    el('rect',{class:'b',x:n.x,y:n.y,width:s.w,height:s.h,rx:4},g);el('rect',{class:'h',x:n.x+1,y:n.y+1,width:s.w-2,height:s.hh-1,rx:3},g);
+    if(n.st){const t=el('text',{class:'st',x:s.cx,y:n.y+11},g);t.textContent=n.st;}
+    const t=el('text',{class:'t',x:s.cx,y:n.y+s.hh-12},g);t.textContent=n.t;
+    if((n.a&&n.a.length)||(n.m)){el('line',{x1:n.x,y1:n.y+s.hh,x2:n.x+s.w,y2:n.y+s.hh},g);}
+    (n.a||[]).forEach((a,i)=>{const tx=el('text',{x:n.x+9,y:n.y+s.hh+4+DG.lh*(i+.5)+1},g);const m=/^<<(PK|D)>>\s*(.*)$/.exec(a);
+      if(m){const p=el('tspan',{class:m[1]==='PK'?'pk':'dk'},tx);p.textContent='<<'+m[1]+'>> ';const r=el('tspan',{},tx);r.textContent=m[2];}else tx.textContent=a;});
+    if(n.m){const y0=n.y+s.hh+s.ha;el('line',{x1:n.x,y1:y0,x2:n.x+s.w,y2:y0},g);n.m.forEach((m,i)=>{const tx=el('text',{x:n.x+9,y:y0+4+DG.lh*(i+.5)+1},g);tx.textContent=m;});}
+  });
+  const label=(x,y,txt,cls,parent)=>{const t=el('text',{class:cls,x,y},parent);t.textContent=txt;const bb=txt.length*(cls==='mu'?7.6:6.9)+8;
+    const r=el('rect',{class:'bg',x:x-bb/2,y:y-9,width:bb,height:18,rx:3});parent.insertBefore(r,t);return t;};
+  (M.links||[]).forEach(L=>{const A=N[L.a],B=N[L.b];const g=el('g',{class:'lk '+((L.type==='dep'||L.type==='real')?'dash ':'')+(L.hl||''),'data-key':L.key||(L.a+'-'+L.b)},gL);
+    let p1,p2,d,mid;
+    if(L.self||L.a===L.b){/* unární vztah: smyčka vpravo nahoře */const side=L.side||'r';
+      const x1=A.x+A.w,y1=A.y+Math.min(16,A.h/3),x2=A.x+A.w-Math.min(30,A.w/3),y2=A.y;const o=L.loop||44;
+      let dpath,mx,my;
+      if(side==='r'){const ya=A.y+A.h*0.3,yb=A.y+A.h*0.7;dpath=`M${x1} ${ya} H${x1+o} V${yb} H${x1}`;mx=x1+o;my=(ya+yb)/2;label(x1+14,ya-10,L.ma||'','mu',gT);label(x1+14,yb+11,L.mb||'','mu',gT);}
+      else if(side==='l'){const xa=A.x,ya=A.y+A.h*0.3,yb=A.y+A.h*0.7;dpath=`M${xa} ${ya} H${xa-o} V${yb} H${xa}`;mx=xa-o;my=(ya+yb)/2;label(xa-14,ya-10,L.ma||'','mu',gT);label(xa-14,yb+11,L.mb||'','mu',gT);}
+      else if(side==='b'){const xa=A.x+A.w*0.3,xb=A.x+A.w*0.7,yb=A.y+A.h;dpath=`M${xa} ${yb} V${yb+o} H${xb} V${yb}`;mx=(xa+xb)/2;my=yb+o;label(xa-16,yb+12,L.ma||'','mu',gT);label(xb+16,yb+12,L.mb||'','mu',gT);}
+      else {const xa=A.x+A.w*0.3,xb=A.x+A.w*0.7,ya=A.y;dpath=`M${xa} ${ya} V${ya-o} H${xb} V${ya}`;mx=(xa+xb)/2;my=ya-o;label(xa-16,ya-12,L.ma||'','mu',gT);label(xb+16,ya-12,L.mb||'','mu',gT);}
+      el('path',{d:dpath},g);if(L.n)label(mx+(side==='r'?0:0),my+(side==='t'?-12:side==='b'?12:0)+(side==='r'||side==='l'?0:0),L.n,'nm',gT);
+      mid=[mx,my];
+    }else{
+      let dx=B.cx-A.cx,dy=B.cy-A.cy;const len=Math.hypot(dx,dy)||1;const ux=dx/len,uy=dy/len;const off=L.off||0;const px=-uy*off,py=ux*off;
+      p1=clipRect(A.cx+px,A.cy+py,A.w,A.h,dx,dy);p2=clipRect(B.cx+px,B.cy+py,B.w,B.h,-dx,-dy);
+      if(L.pts){/* lomená čára přes body */const pts=[p1,...L.pts,p2];
+        const a2=L.pts[0],b2=L.pts[L.pts.length-1];p1=clipRect(A.cx,A.cy,A.w,A.h,a2[0]-A.cx,a2[1]-A.cy);p2=clipRect(B.cx,B.cy,B.w,B.h,b2[0]-B.cx,b2[1]-B.cy);pts[0]=p1;pts[pts.length-1]=p2;
+        el('path',{d:'M'+pts.map(p=>p[0]+' '+p[1]).join(' L')},g);
+        const k=Math.floor((pts.length-1)/2);mid=[(pts[k][0]+pts[k+1][0])/2,(pts[k][1]+pts[k+1][1])/2];
+        const dA=[pts[1][0]-p1[0],pts[1][1]-p1[1]],dB=[pts[pts.length-2][0]-p2[0],pts[pts.length-2][1]-p2[1]];
+        endDecor(g,L,p1,dA,p2,dB,gT,label);
+      }else{
+        el('path',{d:`M${p1[0]} ${p1[1]} L${p2[0]} ${p2[1]}`},g);mid=[(p1[0]+p2[0])/2,(p1[1]+p2[1])/2];
+        endDecor(g,L,p1,[dx,dy],p2,[-dx,-dy],gT,label);
+      }
+      if(L.n){const nx=mid[0]+(L.nx||0),ny=mid[1]+(L.ny||0);label(nx,ny,L.n,'nm',gT);}
+    }
+    if(L.ident){label(mid[0]+(L.nx||0),mid[1]+(L.ny||0)+16,'<<identif>>','idf',gT);}
+    if(L.attr){const at=L.attr;const nd={id:'_'+(L.key||L.a+L.b),x:at.x,y:at.y,t:at.t||L.n||'',a:at.a,kind:'attr'};const s=nodeSize(nd);
+      el('line',{class:'attrln',x1:mid[0],y1:mid[1],x2:at.x+s.w/2,y2:at.y+(at.y>mid[1]?0:s.h)},g);
+      const gg=el('g',{class:'bx attr'},gN);el('rect',{class:'b',x:at.x,y:at.y,width:s.w,height:s.h,rx:4},gg);el('rect',{class:'h',x:at.x+1,y:at.y+1,width:s.w-2,height:s.hh-1,rx:3},gg);
+      const tt=el('text',{class:'t',x:at.x+s.w/2,y:at.y+s.hh-12},gg);tt.textContent=nd.t;el('line',{x1:at.x,y1:at.y+s.hh,x2:at.x+s.w,y2:at.y+s.hh},gg);
+      at.a.forEach((a,i)=>{const tx=el('text',{x:at.x+9,y:at.y+s.hh+4+DG.lh*(i+.5)+1},gg);tx.textContent=a;});}
+  });
+  (M.marks||[]).forEach(m=>{const g=el('g',{},svg);el('circle',{class:'markc',cx:m.x,cy:m.y,r:11},g);const t=el('text',{class:'mark',x:m.x,y:m.y+1,'text-anchor':'middle','dominant-baseline':'central'},g);t.textContent=m.t;});
+  return N;
+}
+function endDecor(g,L,p1,d1,p2,d2,gT,label){
+  const nrm=v=>{const l=Math.hypot(v[0],v[1])||1;return [v[0]/l,v[1]/l];};const u1=nrm(d1),u2=nrm(d2);
+  const poly=(p,u,shape,fill)=>{const px=-u[1],py=u[0];let pts;
+    if(shape==='tri'){pts=[[p[0],p[1]],[p[0]+u[0]*14+px*8,p[1]+u[1]*14+py*8],[p[0]+u[0]*14-px*8,p[1]+u[1]*14-py*8]];}
+    else if(shape==='dia'){pts=[[p[0],p[1]],[p[0]+u[0]*10+px*6,p[1]+u[1]*10+py*6],[p[0]+u[0]*20,p[1]+u[1]*20],[p[0]+u[0]*10-px*6,p[1]+u[1]*10-py*6]];}
+    else {/* otevřená šipka */el('path',{d:`M${p[0]+u[0]*12+px*7} ${p[1]+u[1]*12+py*7} L${p[0]} ${p[1]} L${p[0]+u[0]*12-px*7} ${p[1]+u[1]*12-py*7}`,class:''},g);return;}
+    el('polygon',{class:'mk'+(fill?' f':''),points:pts.map(q=>q.join(',')).join(' ')},g);};
+  if(L.type==='aggr')poly(p1,u1,'dia',false);
+  if(L.type==='comp')poly(p1,u1,'dia',true);
+  if(L.type==='gen'||L.type==='real')poly(p2,u2,'tri',false);
+  if(L.type==='dep'||L.nav)poly(p2,u2,'arr');
+  const lab=(p,u,txt,side)=>{if(!txt)return;const px=-u[1],py=u[0];const s=side||1;const w=txt.length*7.6;const al=14+(w/2)*Math.abs(u[0])+6*Math.abs(u[1]);const pr=12+(w/2-8)*Math.max(0,Math.abs(u[1])-.6);label(p[0]+u[0]*al+px*pr*s,p[1]+u[1]*al+py*pr*s,txt,'mu',gT);};
+  lab(p1,u1,L.ma,L.sa);lab(p2,u2,L.mb,L.sb);
+}
+/* ===== sekvenční diagram: S={objs:[{id,t,cr?}],msgs:[{f,t,l,k:'call'|'create'|'ret'}],w?} ===== */
+function drawSeq(svg,S,cur){
+  svg.innerHTML='';const n=S.objs.length;const colW=S.col||150;const W=S.w||Math.max(360,n*colW+20);const top=16,bh=30,step=36;
+  const H=S.h||(top+bh+30+S.msgs.length*step+30);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.classList.add('dg');svg.style.maxWidth=(W*1.15)+'px';svg.style.marginInline='auto';
+  const X={};S.objs.forEach((o,i)=>X[o.id]=10+colW/2+i*colW);
+  const crY={};S.msgs.forEach((m,i)=>{if(m.k==='create')crY[m.t]=top+bh+28+i*step;});
+  S.objs.forEach(o=>{const x=X[o.id];const y0=crY[o.id]!==undefined?crY[o.id]-bh/2:top;const w=Math.max(84,o.t.length*7.7+18);
+    el('line',{class:'ll',x1:x,y1:y0+bh,x2:x,y2:H-10},svg);const g=el('g',{class:'bx obj'},svg);
+    el('rect',{class:'b',x:x-w/2,y:y0,width:w,height:bh,rx:3},g);const t=el('text',{class:'t',x,y:y0+bh/2+1},g);t.textContent=o.t;});
+  S.msgs.forEach((m,i)=>{const y=top+bh+28+i*step;const x1=X[m.f],x2=X[m.t];const g=el('g',{class:'msg'+(m.k==='ret'?' ret':'')+(cur===i?' cur':'')},svg);
+    const lab=(m.k==='create'?'<<create>>':m.l)+(S.num?'':'');
+    if(m.f===m.t){el('path',{d:`M${x1} ${y-6} h34 v14 h-30`},g);el('path',{d:`M${x1+10} ${y+3} l-6 5 l6 5`},g);const t=el('text',{x:x1+40,y:y-10,'text-anchor':'start'},g);t.textContent=(S.showNum&&m.num?m.num+' ':'')+lab;t.style.textAnchor='start';return;}
+    const dir=x2>x1?1:-1;let xe=x2;if(m.k==='create'){const w=Math.max(84,(S.objs.find(o=>o.id===m.t).t.length)*7.7+18);xe=x2-dir*w/2;}
+    el('line',{x1,y1:y,x2:xe,y2:y},g);
+    if(m.k==='ret')el('path',{d:`M${xe-dir*9} ${y-5} L${xe} ${y} L${xe-dir*9} ${y+5}`},g);
+    else el('path',{d:`M${xe-dir*10} ${y-5} L${xe} ${y} L${xe-dir*10} ${y+5} Z`,style:'fill:#c8d3f5'},g);
+    const t=el('text',{x:(x1+xe)/2,y:y-7},g);t.textContent=(S.showNum&&m.k!=='ret'?(m.num||'')+' ':'')+lab;});
+}
+/* ===== diagram komunikace: C={w,h,objs:[{id,t,x,y}],links:[[a,b]],msgs:[{n,f,t,l}]} ===== */
+function drawComm(svg,C,cur){
+  svg.innerHTML='';svg.setAttribute('viewBox',`0 0 ${C.w} ${C.h}`);svg.classList.add('dg');svg.style.maxWidth=(C.w*1.15)+'px';svg.style.marginInline='auto';const O={};
+  C.objs.forEach(o=>{const w=Math.max(90,o.t.length*7.7+18);O[o.id]={...o,w,h:30,cx:o.x+w/2,cy:o.y+15};});
+  const gl=el('g',{},svg),go=el('g',{},svg),gt=el('g',{class:'cm'},svg);
+  C.links.forEach(([a,b])=>{const A=O[a],B=O[b];const g=el('g',{class:'lk'},gl);
+    if(a===b){el('path',{d:`M${A.x+12} ${A.y+A.h} v22 h34 v-22`},g);
+      const ms=C.msgs.filter(m=>m.f===a&&m.t===a);ms.forEach((m,k)=>{const t=el('text',{x:A.x+6,y:A.y+A.h+20+k*16,'text-anchor':'end'},gt);t.style.textAnchor='end';t.textContent=m.n+': '+(m.l);});return;}
+    const p1=clipRect(A.cx,A.cy,A.w,A.h,B.cx-A.cx,B.cy-A.cy),p2=clipRect(B.cx,B.cy,B.w,B.h,A.cx-B.cx,A.cy-B.cy);
+    el('path',{d:`M${p1[0]} ${p1[1]} L${p2[0]} ${p2[1]}`},g);
+    const mx=(p1[0]+p2[0])/2,my=(p1[1]+p2[1])/2;let dx=p2[0]-p1[0],dy=p2[1]-p1[1];const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;
+    let px=-dy,py=dx;if(py>0||(Math.abs(py)<1e-6&&px<0)){px=-px;py=-py;}/* kolmice směrem nahoru */
+    [[a,b,1],[b,a,-1]].forEach(([f,t,s])=>{const ms=C.msgs.filter(m=>m.f===f&&m.t===t);if(!ms.length)return;
+      const side=s;const ox=mx+px*16*side,oy=my+py*16*side;const ddx=dx*s,ddy=dy*s;
+      el('line',{class:'ar',x1:ox-ddx*16,y1:oy-ddy*16,x2:ox+ddx*16,y2:oy+ddy*16},gt);
+      el('path',{d:`M${ox+ddx*16-ddx*8+(-ddy)*4} ${oy+ddy*16-ddy*8+ddx*4} L${ox+ddx*16} ${oy+ddy*16} L${ox+ddx*16-ddx*8-(-ddy)*4} ${oy+ddy*16-ddy*8-ddx*4}`,style:'stroke:#c8d3f5;fill:none;stroke-width:1.4'},gt);
+      ms.forEach((m,k)=>{const ty=oy+(py*side<0?-10-(ms.length-1-k)*16:14+k*16);const t=el('text',{x:ox,y:ty,'text-anchor':'middle',class:cur!==undefined&&C.msgs.indexOf(m)===cur?'cur':''},gt);t.textContent=m.n+': '+m.l;});});
+  });
+  C.objs.forEach(o=>{const A=O[o.id];const g=el('g',{class:'bx obj'},go);el('rect',{class:'b',x:A.x,y:A.y,width:A.w,height:A.h,rx:3},g);const t=el('text',{class:'t',x:A.cx,y:A.cy+1},g);t.textContent=o.t;});
+}
+function dgBox(id,minw){return `<div class="dgwrap" style="--minw:${Math.min(minw||560,620)}px"><svg id="${id}"></svg></div>`;}
+/* ===== kartičky ===== */
+function initCards(rootId,cards){const root=document.getElementById(rootId);if(!root)return;
+  const tags=[...new Set(cards.map(c=>c.tag).filter(Boolean))];let filt='',order=[],i=0,flip=false,known=new Set();
+  root.innerHTML=`<div class="row" style="display:flex;gap:6px;flex-wrap:wrap">${tags.length>1?`<button data-t="" class="sel">vše</button>`+tags.map(t=>`<button data-t="${esc(t)}">${esc(t)}</button>`).join(''):''}</div>
+  <div class="fc"><div class="meta"><span class="cnt"></span><span class="kn"></span></div><div class="card3" tabindex="0"></div>
+  <div class="row"><button class="primary fl">Otočit</button><button class="ok1">✓ Umím</button><button class="no1">✗ Ještě ne</button><button class="sh ghost">Zamíchat</button></div></div>`;
+  const card=root.querySelector('.card3');
+  function build(){order=shuffle(cards.map((c,k)=>k).filter(k=>!filt||cards[k].tag===filt).filter(k=>!known.has(k)));i=0;flip=false;show();}
+  function show(){const tot=cards.filter(c=>!filt||c.tag===filt).length;root.querySelector('.kn').textContent=`umím ${[...known].filter(k=>!filt||cards[k].tag===filt).length} / ${tot}`;
+    if(!order.length){card.innerHTML='<div class="front">Hotovo, všechny kartičky umíš. 🎉</div><p class="muted" style="text-align:center">Zamíchej pro nové kolo.</p>';root.querySelector('.cnt').textContent='';return;}
+    const c=cards[order[i]];root.querySelector('.cnt').textContent=`${i+1} / ${order.length}${c.tag?' · '+c.tag:''}`;
+    card.innerHTML=flip?`<div class="front" style="font-size:16px;color:var(--muted);margin-bottom:8px">${c.f}</div><div class="back">${c.b}</div>`:`<div class="front">${c.f}</div><p class="muted" style="text-align:center;font-size:14px;margin:8px 0 0">Řekni si odpověď nahlas, pak otoč.</p>`;renderMath(card);}
+  card.onclick=root.querySelector('.fl').onclick=()=>{flip=!flip;show();};
+  card.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip=!flip;show();}};
+  root.querySelector('.ok1').onclick=()=>{if(!order.length)return;known.add(order[i]);order.splice(i,1);if(i>=order.length)i=0;flip=false;show();};
+  root.querySelector('.no1').onclick=()=>{if(!order.length)return;const k=order.splice(i,1)[0];order.push(k);if(i>=order.length)i=0;flip=false;show();};
+  root.querySelector('.sh').onclick=()=>{known.clear();build();};
+  root.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{filt=b.dataset.t;root.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('sel',x===b));build();});
+  build();}
+/* ===== odpověď vlastními slovy + bodovací šablona ===== */
+function initAnswers(rootId,list){const root=document.getElementById(rootId);if(!root)return;
+  root.innerHTML=list.map((q,k)=>`<div class="ans" data-k="${k}"><div class="qq">${q.q} <span class="badge">${q.pts} b</span>${q.src?` <span class="badge src">${q.src}</span>`:''}</div>
+   <textarea placeholder="Napiš odpověď celými větami, jako u zkoušky. Nic se neukládá."></textarea>
+   <button class="primary sm">Ukázat vzorovou odpověď a šablonu</button>
+   <div class="model"><div class="box postup" style="margin:6px 0"><div class="lbl">Vzorová odpověď</div>${q.model}</div>
+   <div class="rub"><div class="muted" style="font-size:14px">Zaškrtni, co ve tvé odpovědi je (bodovací šablona):</div>${q.rubric.map(r=>`<label><input type="checkbox" data-p="${r[0]}"><span><b>${r[0]} b</b> · ${r[1]}</span></label>`).join('')}
+   <div>Tvoje body: <span class="pts">0</span> / ${q.pts}</div>${q.note?`<div class="box past" style="margin-top:8px"><div class="lbl">Za co zkoušející strhával</div>${q.note}</div>`:''}</div></div></div>`).join('');
+  root.querySelectorAll('.ans').forEach(a=>{a.querySelector('button').onclick=()=>{a.querySelector('.model').classList.toggle('on');renderMath(a);};
+    a.querySelectorAll('input').forEach(c=>c.onchange=()=>{const s=[...a.querySelectorAll('input:checked')].reduce((x,i)=>x+parseFloat(i.dataset.p),0);a.querySelector('.pts').textContent=Math.round(s*10)/10;});});}
+/* ===== rozbor zadání: označování frází ===== */
+const TAGC={E:'entitní množina',A:'atribut',K:'klíč / diskriminátor',R:'vztah',V:'atribut vztahu',X:'nemodelovat'};
+function parseTagged(txt){/* [[fráze|KAT|vysvětlení]] */const out=[];let re=/\[\[([^|\]]+)\|([EAKRVX])(?:\|([^\]]*))?\]\]/g,last=0,m;
+  while((m=re.exec(txt))){out.push({s:txt.slice(last,m.index)});out.push({p:m[1],c:m[2],e:m[3]||''});last=re.lastIndex;}out.push({s:txt.slice(last)});return out;}
+function initTagger(rootId,tasks){const root=document.getElementById(rootId);if(!root)return;let ti=0,tool='E';
+  root.innerHTML=`<div class="row" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px" id="${rootId}_tabs">${tasks.map((t,k)=>`<button data-k="${k}">${t.name}</button>`).join('')}</div>
+   <div id="${rootId}_src" class="muted" style="font-size:14px"></div>
+   <div class="tagpal">${Object.entries(TAGC).map(([k,v])=>`<button class="c-${k}" data-c="${k}">${v}</button>`).join('')}<button data-c="0" class="ghost">guma</button></div>
+   <div class="tagtxt" id="${rootId}_txt"></div>
+   <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="primary" id="${rootId}_ev">Vyhodnotit označení</button><button id="${rootId}_hint">Ukázat správné značky</button><button id="${rootId}_sol">Vzorový ER diagram</button><button class="ghost" id="${rootId}_rs">Vymazat</button></div>
+   <div id="${rootId}_fb" class="fb" style="margin-top:8px"></div><ul class="taglist" id="${rootId}_list"></ul><div id="${rootId}_dg"></div>`;
+  const $r=s=>document.getElementById(rootId+s);
+  root.querySelectorAll('.tagpal button').forEach(b=>b.onclick=()=>{tool=b.dataset.c;root.querySelectorAll('.tagpal button').forEach(x=>x.classList.toggle('sel',x===b));});
+  root.querySelector('.tagpal button').classList.add('sel');
+  function load(k){ti=k;const T=tasks[k];root.querySelectorAll(`#${rootId}_tabs button`).forEach(b=>b.classList.toggle('sel',+b.dataset.k===k));
+    $r('_src').innerHTML=T.src||'';const parts=parseTagged(T.text);let n=0;
+    $r('_txt').innerHTML=parts.map(p=>p.p?`<span class="tg" data-i="${n++}" data-c="${p.c}" title="">${esc(p.p)}</span>`:esc(p.s)).join('');
+    T._parts=parts.filter(p=>p.p);$r('_fb').textContent='';$r('_list').innerHTML='';$r('_dg').innerHTML='';
+    $r('_txt').querySelectorAll('.tg').forEach(s=>s.onclick=()=>{s.classList.remove('ok','no');const cur=s.dataset.u;Object.keys(TAGC).forEach(c=>s.classList.remove('t-'+c));
+      if(tool==='0'||cur===tool){delete s.dataset.u;}else{s.dataset.u=tool;s.classList.add('t-'+tool);}});}
+  $r('_ev').onclick=()=>{const sp=[...$r('_txt').querySelectorAll('.tg')];let ok=0,done=0;const wrong=[];
+    sp.forEach((s,i)=>{const want=s.dataset.c,got=s.dataset.u;s.classList.remove('ok','no');if(!got)return;done++;if(got===want){ok++;s.classList.add('ok');}else{s.classList.add('no');wrong.push(i);}});
+    $r('_fb').className='fb '+(ok===sp.length?'ok':'');$r('_fb').innerHTML=`Označeno ${done} z ${sp.length} frází, správně ${ok}. `+(done<sp.length?'Neoznačené fráze se nepočítají, dokonči je.':ok===sp.length?'Výborně, rozbor sedí. 🎉':'Červeně podtržené fráze oprav.');
+    $r('_list').innerHTML=wrong.map(i=>{const p=tasks[ti]._parts[i];return `<li><b>${esc(p.p)}</b>: správně <span class="c-${p.c}">${TAGC[p.c]}</span>. ${p.e}</li>`;}).join('');};
+  $r('_hint').onclick=()=>{const sp=[...$r('_txt').querySelectorAll('.tg')];sp.forEach(s=>{Object.keys(TAGC).forEach(c=>s.classList.remove('t-'+c));s.classList.remove('ok','no');s.dataset.u=s.dataset.c;s.classList.add('t-'+s.dataset.c);});
+    $r('_list').innerHTML=tasks[ti]._parts.filter(p=>p.e).map(p=>`<li><b>${esc(p.p)}</b> → <span class="c-${p.c}">${TAGC[p.c]}</span>. ${p.e}</li>`).join('');$r('_fb').textContent='Správné značky jsou vybarvené, vysvětlení ke sporným frázím je pod textem.';};
+  $r('_sol').onclick=()=>{const T=tasks[ti];$r('_dg').innerHTML=`<h3>Vzorové řešení · ${T.name}</h3>${dgBox(rootId+'_svg',T.minw||760)}${T.notes?`<div class="box tip"><div class="lbl">Proč takhle</div><ul>${T.notes.map(x=>'<li>'+x+'</li>').join('')}</ul></div>`:''}`;drawDiagram(document.getElementById(rootId+'_svg'),T.model);};
+  $r('_rs').onclick=()=>load(ti);
+  root.querySelectorAll(`#${rootId}_tabs button`).forEach(b=>b.onclick=()=>load(+b.dataset.k));
+  load(0);}
+/* drobnosti */
+function codeHTML(lines,opt={}){return '<pre class="code">'+lines.map((l,i)=>`<span class="ln" data-n="${(opt.start||1)+i}" id="${opt.id?opt.id+'_'+(i+1):''}">${hlC(l)}</span>`).join('')+'</pre>';}
+function hlC(s){const i=s.indexOf('//');const code=i>=0?s.slice(0,i):s,cm=i>=0?s.slice(i):'';return esc(code).replace(/\b(if|else|return|for|while|int|boolean|bool|function|void|true|false|then|begin|end|procedure|class|extends|implements|new|public|private|interface|abstract)\b/g,'<span class="kw">$1</span>')+(cm?'<span class="cm2">'+esc(cm)+'</span>':'');}
+function fmt(x,d=2){return (Math.round(x*10**d)/10**d).toString().replace('.',',');}
+
+const CHF=[[1, "ER diagramy", "IUS_01_er_diagramy"], [2, "Diagram tříd a objektů", "IUS_02_diagram_trid"], [3, "Interakce a převody diagramů", "IUS_03_interakce_prevody"], [4, "Testování a ověřování", "IUS_04_testovani"], [5, "Modely životního cyklu", "IUS_05_modely_zivotniho_cyklu"], [6, "Agilní metodiky", "IUS_06_agilni_metodiky"], [7, "Požadavky", "IUS_07_pozadavky"], [8, "Spolehlivost, dostupnost, SLA", "IUS_08_spolehlivost_sla"], [9, "Architektura a návrh", "IUS_09_architektura_navrh"], [10, "Právo a kvalita", "IUS_10_pravo_kvalita"]];
+const BANK={};
+BANK[2]=[
+ {q:'Popište, co je v diagramu tříd agregace a kompozice, v čem se liší, a uveďte příklad každé.',pts:4,src:'zkouška 2019/20, 3. termín',
+  model:'Obě jsou zvláštní případy asociace typu <b>celek–část</b> („má“), kreslí se kosočtvercem u celku a obvykle nemají název. <b>Agregace</b> (prázdný kosočtverec) je volné seskupení: celek může existovat bez částí, část může patřit do více celků a při zrušení celku zůstává (Společnost ◇ zaměstnanci, Playlist ◇ skladby). <b>Kompozice</b> (plný kosočtverec) je silné složení: část patří nejvýše jednomu celku, implicitní násobnost u celku je 1 a při zrušení celku se zruší i části (Polygon ◆ body, Objednávka ◆ položky). Agregace bývá homeometrická (části jedné třídy), kompozice heterometrická.',
+  rubric:[[1,'obě jsou vztah celek–část, kosočtverec u celku'],[1,'agregace: část existuje bez celku / ve více celcích'],[1,'kompozice: část nejvýš v jednom celku a zaniká s ním'],[1,'správný příklad ke každé (a správný kosočtverec prázdný/plný)']],
+  note:'Jen obrázek bez vysvětlení nestačí. Pozor na prohozené kosočtverce.'},
+ {q:'Vysvětlete rozdíl mezi diagramem tříd a diagramem objektů. K čemu slouží diagram objektů?',pts:4,src:'typ otázky 19-20/1, 21-22/1',
+  model:'<b>Diagram tříd</b> zobrazuje třídy (šablony objektů s atributy a operacemi) a <b>statické</b> vztahy mezi nimi (asociace s násobnostmi, generalizace, realizace, závislost). Platí po celou dobu běhu systému. <b>Diagram objektů</b> zobrazuje konkrétní objekty (instance tříd) s konkrétními hodnotami atributů a <b>spojení</b> (instance asociací) v <b>jednom okamžiku</b>; spojení jsou dynamická. Objekt se kreslí jako obdélník s podtrženým <code>jméno:Třída</code>. Slouží k ilustraci a ověření diagramu tříd na příkladu (zda násobnosti dávají smysl) a k popisu konkrétní situace, např. stavu před a po operaci.',
+  rubric:[[1,'diagram tříd: třídy a statické vztahy, obecně platné'],[1,'diagram objektů: instance s hodnotami v určitém čase'],[1,'spojení = instance asociace, notace jméno:Třída podtržené'],[1,'k čemu slouží (příklad, ověření modelu)']]},
+ {q:'Vysvětlete pojmy zapouzdření, dědičnost a polymorfismus.',pts:4,src:'přednáška 4, sl. 5–10',
+  model:'<b>Zapouzdření</b>: data a operace, které spolu souvisí, jsou v jedné jednotce (třídě); stav objektu je dostupný a měnitelný jen přes rozhraní (sadu operací), implementační detaily jsou skryté. <b>Dědičnost</b>: nová třída vzniká z existující, sdílí její atributy a chování bez reimplementace a může je rozšířit nebo upravit; vzniká hierarchie (strom). <b>Polymorfismus</b>: stejná operace se stejným názvem má víc implementací v různých třídách (kreslit() u Kruhu a Čtverce), volající nemusí znát konkrétní třídu.',
+  rubric:[[1.5,'zapouzdření: data + operace v jednotce, přístup jen přes rozhraní'],[1.5,'dědičnost: sdílení a rozšíření chování, hierarchie'],[1,'polymorfismus: jedna operace, více implementací']]}];
+BANK[3]=[
+ {q:'Stručně popište diagramy interakce jazyka UML a jejich účel.',pts:4,src:'zkouška 2019/20, 5. termín',
+  model:'Diagramy interakce popisují <b>spolupráci objektů</b> pomocí zasílání zpráv, typicky modelují chování (realizaci) jednoho <b>případu užití</b>. <b>Sekvenční diagram</b> zdůrazňuje časovou posloupnost zpráv: objekty mají čáry života, zprávy jdou shora dolů, je přehledný a dobře ukazuje vytváření a rušení objektů. <b>Diagram komunikace</b> zdůrazňuje strukturální vztahy: objekty jsou spojeny linkami, zprávy jsou nad linkami očíslované (hierarchicky 1, 1.1…), hodí se pro rychlý přehled, kdo s kým komunikuje. Dále diagram <b>přehledu interakcí</b> (tok mezi interakcemi) a diagram <b>časování</b>.',
+  rubric:[[1,'účel: spolupráce objektů / zasílání zpráv, chování případu užití'],[1.5,'sekvenční: čas, čáry života, pořadí shora dolů'],[1,'komunikace: struktura, linky, číslované zprávy'],[0.5,'zmínka o přehledu interakcí / časování']]},
+ {q:'Jaký je účel diagramu komunikace? Čím se liší od sekvenčního diagramu?',pts:4,src:'zkouška 2021/22, 2. termín',
+  model:'Diagram komunikace zachycuje interakci objektů s důrazem na jejich <b>strukturální vztahy</b>: kdo s kým komunikuje (linky = instance asociací). Pořadí zpráv je dáno jejich <b>číslováním</b> (prostým nebo hierarchickým), mezi dvojicí objektů je jedna linka, nad ní všechny zprávy. Sekvenční diagram nese stejnou informaci o zprávách, ale zdůrazňuje <b>čas</b>: zprávy jdou shora dolů po čarách života, je přehlednější pro čtení scénáře a lépe ukazuje vytvoření a zánik objektů. Diagram komunikace je výhodný pro rychlý přehled spolupráce a jako podklad pro asociace v diagramu tříd.',
+  rubric:[[1.5,'účel: strukturální vztahy, kdo s kým komunikuje'],[1,'pořadí čísly, jedna linka na dvojici'],[1.5,'rozdíl: sekvenční zdůrazňuje čas, stejná informace']]},
+ {q:'Podle jakého pravidla přiřadíte při převodu sekvenčního diagramu na diagram tříd metody třídám? Jak se projeví zpráva <<create>> a zpráva mezi dvěma objekty téže třídy?',pts:3,src:'komentáře zkoušejícího 2025/26',
+  model:'Metodu implementuje <b>příjemce zprávy</b>: každá zpráva, která do objektu přichází, je metodou jeho třídy (opakovaná zpráva jen jednou). Třída, která zprávy jen posílá, z diagramu žádnou metodu nemá. Zpráva <b>&lt;&lt;create&gt;&gt;</b> metodu nevytváří (tvorbu instancí není třeba zachycovat), mezi třídami nanejvýš vznikne závislost &lt;&lt;use&gt;&gt;. Zpráva mezi dvěma <b>různými objekty téže třídy</b> (d1 → d2) znamená <b>unární asociaci</b> nad touto třídou; zpráva objektu sama sobě žádnou asociaci nedává.',
+  rubric:[[1.5,'metoda u třídy příjemce'],[0.5,'create metodu nedává'],[1,'d1 → d2 = unární asociace']]}];
+BANK[4]=[
+ {q:'Vysvětlete dynamické a statické ověřování a pro každé uveďte jednu metodu.',pts:4,src:'zkouška 16. 12. 2025, otázka 3a',
+  model:'<b>Statické ověřování</b> nevyžaduje běh systému, dá se provádět kdykoli během vývoje a na libovolném dokumentu (specifikace, návrh, zdrojový kód). Metoda: <b>prohlídka dokumentu</b> (code review, inspekce, párové programování, gumová kachnička) nebo <b>formální verifikace</b> (matematický důkaz vlastností nad formálním modelem). <b>Dynamické ověřování</b> odvozuje vlastnosti produktu z <b>běhu</b> programu s vybranými vstupy; hlavní cíl je zvolit testovací vstupy, pro které je pravděpodobnost odhalení chyby velká. Metoda: <b>funkcionální testování</b> (černá skříňka, třídy ekvivalence ze specifikace), strukturální (bílá skříňka) nebo náhodné.',
+  rubric:[[1.5,'statické: bez běhu, kdykoli, jakýkoli dokument'],[0.5,'metoda statického (prohlídka / formální verifikace)'],[1.5,'dynamické: z běhu programu, výběr vstupů s velkou šancí odhalit chybu'],[0.5,'metoda dynamického (funkcionální / strukturální / náhodné)']]},
+ {q:'Vysvětlete rozdíl mezi funkcionálním a strukturálním testováním.',pts:4,src:'zkouška 9. 1. 2026, otázka 3a',
+  model:'<b>Funkcionální</b> (černá skříňka) ověřuje, zda vstupně-výstupní chování vyhovuje specifikaci; testovací vstupy se odvozují přímo ze specifikace a vnitřní struktura se neuvažuje. Úplné funkcionální testování je prakticky nemožné, proto se vstupy dělí do tříd ekvivalence. <b>Strukturální</b> (bílá skříňka) volí testovací data podle struktury implementace a zvoleného kritéria pokrytí (příkazů, větví, podmínek), aby se systematicky provedly různé části programu.',
+  rubric:[[2,'funkcionální: ze specifikace, vstup–výstup, bez znalosti kódu'],[2,'strukturální: z kódu, kritérium pokrytí (příkazy/větve/podmínky)']]},
+ {q:'Popište mutační testování. K čemu slouží?',pts:4,src:'zkouška 2019/20, 5. termín',
+  model:'Do programu se <b>úmyslně zanese chyba</b> (vznikne mutant, např. <code>x &gt; 0</code> → <code>x &lt; 0</code>) a spustí se existující testy. Pokud testy <b>selžou</b>, chyba byla odhalena (mutant zabit) a testy jsou dobré. Pokud <b>projdou</b>, testy chybu neodhalily, jsou nedostatečné a je třeba je upravit. Slouží tedy ke <b>kontrole kvality testů</b> a odhalení slepých míst. Používá se hlavně u strukturálního testování, lze i u funkcionálního. Nevýhodou je náročnost (mnoho mutantů, opakované spouštění) a mutanti, kteří nemění chování.',
+  rubric:[[1.5,'úmyslné zavedení chyby (mutant) a spuštění testů'],[1.5,'selžou → testy dobré; projdou → testy upravit'],[1,'účel: kvalita testů, slepá místa']]},
+ {q:'Vysvětlete pojmy verifikace a validace a ukažte rozdíl na příkladu.',pts:4,src:'zkouška 2019/20, 4. termín',
+  model:'<b>Verifikace</b> odpovídá na otázku „Vytváříme výrobek správně?“: ověřuje, zda výrobek odpovídá specifikaci a požadavkům. <b>Validace</b> odpovídá na „Vytváříme správný výrobek?“: zda jsou splněny skutečné potřeby uživatele a zda jim odpovídá samotná specifikace. Příklad: specifikace SORT říká jen, že výstupní pole je vzestupně seřazené. Program, který do výstupu zapíše samé nuly, projde verifikací, ale neprojde validací, protože uživatel chtěl seřadit svá data; chyba je ve specifikaci (chybí, že výstup je permutací vstupu).',
+  rubric:[[1.5,'verifikace: shoda se specifikací'],[1.5,'validace: potřeby uživatele, správnost specifikace'],[1,'příklad, kde se liší']]}];
+BANK[5]=[
+ {q:'(a) Vysvětlete základní princip spirálového modelu životního cyklu. (b) Popište jeho jednotlivé cykly: jejich význam a činnosti prováděné v jednotlivých kvadrantech.',pts:12,src:'zkouška 19. 1. 2026 a 2. 1. 2025, otázka 4',
+  model:'Spirálový model (Boehm, 1986) rozděluje vývoj na <b>cykly</b>, každý se věnuje ucelené části vývoje. Je <b>řízený riziky</b>: kombinuje analýzu rizik a prototypování, aby se nevhodná řešení vyloučila včas; vyžaduje spolupráci se zákazníkem. Každý cyklus je rozdělen na čtyři <b>kvadranty</b>, jejichž činnosti se opakují ve všech cyklech: <b>Q1</b> stanovení cílů cyklu, alternativ a omezení (cena, plán); <b>Q2</b> vyhodnocení alternativ, analýza rizik, prototypy, simulace; <b>Q3</b> realizace cílů cyklu; <b>Q4</b> plánování dalšího cyklu. Pokud výsledek cyklu nestačí, cyklus se zopakuje s upraveným plánem. <b>Cykly</b>: 1. globální rizika, základní koncept, volba metod a nástrojů; 2. vytvoření a ověření specifikace požadavků; 3. vytvoření a ověření návrhu; 4. implementace, testování a integrace. Software je k dispozici až po posledním cyklu, po cyklu nevzniká inkrement.',
+  rubric:[[2,'princip: cykly, každý ucelená část vývoje'],[1.5,'řízení riziky / analýza rizik, prototypy'],[1,'kvadranty se opakují v každém cyklu, cyklus lze zopakovat'],[3,'popis 4 kvadrantů (Q1 cíle, Q2 rizika, Q3 realizace, Q4 plán)'],[3,'popis 4 cyklů (koncept, požadavky, návrh, implementace)'],[1.5,'produkt až na konci, nejde o inkrementy']],
+  note:'Obrázek bez popisu nestačí. Milníky a vlastnosti nejsou potřeba, pokud se neptají.'},
+ {q:'Popište lineární model životního cyklu a porovnejte vodopád, V-model a W-model.',pts:10,src:'zkouška 16. 12. 2025, otázka 4',
+  model:'Lineární (sekvenční) model prochází etapy postupně od první do poslední (požadavky, návrh, implementace, testování, provoz); další etapa začne po skončení předchozí, návrat je možný. Je jednoduchý na řízení a při stabilních požadavcích dává dobrou strukturu; zákazník ale vidí software až na konci, takže chyby ve specifikaci se odhalí pozdě a změny jsou drahé. Všechny tři modely jsou lineární. <b>Vodopád</b> je typický představitel. <b>V-model</b> uspořádá etapy do tvaru V a zdůrazňuje horizontální vazbu mezi návrhovou etapou, ve které se <b>plánují</b> testy, a testovací etapou, kde se provádí (požadavky ↔ akceptační testy, architektura ↔ systémové testy, podrobný návrh ↔ testy součástí). <b>W-model</b> přidává druhé souběžné V: ověřování výstupů každé etapy (specifikace, návrhu) a plánování testů, a na pravé straně ladění a změny kódu přímo při testování, bez návratu do implementace.',
+  rubric:[[2,'lineární model: etapy postupně, typicky vodopád'],[2,'vlastnosti / výhody a nevýhody'],[3,'V: vazba návrh ↔ testy, plánování vlevo, provádění vpravo'],[3,'W: druhé V, ověřování výstupů etap, ladění']]},
+ {q:'Vysvětlete model jednoho vývojového cyklu metodiky RUP.',pts:12,src:'zkouška 26. 1. 2026, otázka 4',
+  model:'RUP je iterativní, objektově orientovaná metodika řízená případy užití. První cyklus vede k funkčnímu produktu, další cykly přináší nové verze. Cyklus je rozdělen na <b>4 fáze</b>: <b>zahájení</b> (asi 10 %, rozsah, náklady, základní rizika a případy užití), <b>projektování</b> (30 %, plánování, specifikace požadavků, architektura, analýza rizik), <b>realizace</b> (50 %, dokončení návrhu, implementace, hodnocení) a <b>předání</b> (10 %, dodání, školení, podpora zavádění). Každá fáze má iterace (2–6 týdnů), po každé je aspoň částečně funkční systém pro validaci. <b>Pracovní procesy</b> (obdoba etap): 6 klíčových (business modeling, požadavky, analýza a návrh, implementace, testování, nasazení) a 3 pomocné (řízení projektu, konfigurace, prostředí) probíhají <b>souběžně přes všechny fáze</b> s různou intenzitou (požadavky hlavně na začátku, implementace v realizaci). Fáze uzavírají milníky LCO, LCA, IOC a Product Release.',
+  rubric:[[2,'iterativní cyklus, první cyklus → funkční produkt, další verze'],[4,'4 fáze s náplní (a poměry)'],[2,'iterace, po iteraci funkční systém'],[3,'pracovní procesy souběžně přes fáze s různou intenzitou'],[1,'milníky nebo 6+3 procesy']]},
+ {q:'Popište W-model a na něm etapy životního cyklu.',pts:10,src:'zkouška 2019/20, 1. termín',
+  model:'W-model vychází z V-modelu a je lineární. Levá strana: etapy vývoje (analýza požadavků, specifikace, architektonický a podrobný návrh) a k nim souběžně druhé V: <b>ověření</b> výstupu každé etapy (ověření požadavků, dokumentace, architektury, návrhu) a <b>plánování testů</b> (akceptačních, systémových, integračních, jednotkových). Dole implementace. Pravá strana: provádění testů podle plánů (jednotkové, integrační, systémové, akceptační) a souběžně <b>ladění a změny</b> kódu a regresní testování. Testování a ověřování je tak na stejné úrovni jako návrh a chyby se opravují hned.',
+  rubric:[[2,'vychází z V, lineární'],[3,'etapy vlevo a ověřování výstupů etap'],[2,'plánování testů vlevo, provádění vpravo'],[3,'druhé V: ladění a změny, regresní testy']]}];
+BANK[6]=[
+ {q:'Charakterizujte pojmy párové programování a refaktorizace.',pts:4,src:'zkouška 2. 1. 2025 a 26. 1. 2026, otázka 1',
+  model:'<b>Párové programování</b> je technika XP založená na komunikaci: na jednom problému pracují dva programátoři u jednoho počítače, píše jen jeden. Ten se soustředí na nejlepší implementaci (správnost zápisu), druhý sleduje problém z globálnějšího pohledu (bude to fungovat, jaké další testy, dá se to zjednodušit). Role a páry se střídají; zlepšuje kvalitu kódu a šíří znalosti v týmu. <b>Refaktorizace</b> je úprava existujícího kódu s cílem ho zpřehlednit, zjednodušit, zefektivnit nebo upravit architekturu, a to po malých krocích; <b>funkcionalita se nemění</b>, což hlídají automatické testy.',
+  rubric:[[1,'párové: dva na jednom problému, píše jeden'],[1,'role: implementace × globální pohled / koncepce'],[1,'refaktorizace: zlepšení struktury kódu'],[1,'nemění funkcionalitu']]},
+ {q:'Vysvětlete, co je průběžná integrace, a popište její vlastnosti.',pts:4,src:'zkouška 26. 1. 2026, otázka 2',
+  model:'Průběžná integrace průběžně začleňuje i malé změny kódu do celého systému, aby se zabránilo velkým problémům s integrací na konci vývoje. Zahrnuje <b>integraci zdrojového kódu</b> do sdíleného repozitáře, <b>automatizované a reprodukovatelné sestavování</b> (build) několikrát denně, při každé změně nebo v plánovaný čas, a <b>automatizované testování</b> nové verze, která musí projít všemi testy. Vývojář je o výsledku hned informován, takže chyby se najdou brzy a v malé změně.',
+  rubric:[[1.5,'průběžné začleňování malých změn, cíl: méně problémů s integrací'],[1,'repozitář / integrace kódu'],[1,'automatický build'],[0.5,'automatické testy']]},
+ {q:'Popište průběh vývoje metodikou Scrum (ne její vlastnosti).',pts:10,src:'zkouška 2019/20, 4. termín; 2021/22, 5. termín',
+  model:'Scrum má tři fáze. <b>Pre-game</b>: vytvoří se Product Backlog (požadavky seřazené podle priorit), analyzují se rizika, odhadne čas a zdroje, sestaví týmy po 5–10 lidech a určí Scrum Master; následuje architektonický návrh (doménové modely, prototypy, architektura) a úprava backlogu. <b>Development</b> probíhá ve sprintech (1–4 týdny, stejná délka). Každý sprint začne <b>Sprint Planningem</b>, kde se stanoví cíl a Sprint Backlog; během vývoje se tým každý den schází na 15minutový <b>Scrum Meeting</b> (co jsem udělal, jaké jsou překážky, co udělám); na konci je <b>Sprint Review</b>, kde se předvede inkrement, porovná s cílem a upraví Product Backlog (hotové, opravy, nové požadavky) a procesy. <b>Post-game</b>: integrace inkrementů, testování celého systému, dokumentace, školení a akceptační testy.',
+  rubric:[[2,'pre-game: Product Backlog, týmy, Scrum Master, architektura'],[2,'sprint: iterace 1–4 týdny, výsledek inkrement'],[2,'Sprint Planning + Sprint Backlog'],[1.5,'denní Scrum Meeting a jeho otázky'],[1.5,'Sprint Review, úprava backlogu'],[1,'post-game']]},
+ {q:'Popište proces vývoje XP. Co patří do Development Engine a co je jeho výsledkem?',pts:10,src:'zkouška 2019/20, 5. termín',
+  model:'XP má fáze <b>Exploration</b> (tým, počáteční user stories s akceptačními testy, systémová metafora, prototypy/spikes), <b>Development Engine</b> a <b>Death</b> (uzavření projektu, ukončení závazků, závěrečná dokumentace a vyhodnocení). Development Engine je iterativní proces vývoje i údržby: <b>Planning</b> (odhad času stories, priority od zákazníka, výběr stories pro verzi, datum, délka iterace 1–3 týdny), <b>Iterations to Release</b> (v každé iteraci výběr stories, rozdělení na úlohy po 1–3 dnech a realizace technikami XP), <b>Productionizing</b> (testování verze, regresní a akceptační testy, nasazení) a <b>Maintenance</b> (nové požadavky jako stories znovu přes engine). Výsledkem jednoho běhu je <b>verze produktu (inkrement)</b>; další běhy realizují zbývající nebo nové stories.',
+  rubric:[[2,'Exploration a její náplň'],[4,'části Development Engine (planning, iterace, productionizing, maintenance)'],[2,'výsledek: verze / inkrement, opakované běhy'],[2,'Death']]}];
+BANK[7]=[
+ {q:'Vysvětlete dva typy požadavků a uveďte, kterými diagramy UML se modelují.',pts:4,src:'zkouška 9. 1. 2026, otázka 2',
+  model:'<b>Uživatelské požadavky</b> popisují úlohy, které uživatel se systémem provádí, tedy co je možné se systémem dělat (chemik zjistí dostupnost chemikálie). Modelují se <b>diagramem případů užití</b> se specifikacemi případů užití. <b>Funkční požadavky</b> popisují chování systému v různých podmínkách, co musí být realizováno, aby šly uživatelské úlohy vykonat a splnily se obchodní požadavky. Modelují se <b>diagramem aktivit</b>, případně sekvenčním nebo stavovým diagramem. Obchodní a nefunkční požadavky se v UML obvykle nemodelují.',
+  rubric:[[1,'první typ správně vysvětlen'],[1,'jeho UML diagram'],[1,'druhý typ správně vysvětlen'],[1,'jeho UML diagram']],note:'Komentář zkoušejícího: obchodní (proč), uživatelské (use case diagram), funkční (diagram aktivit, sekvenční), nefunkční; obchodní a nefunkční obvykle nemodelujeme v UML.'},
+ {q:'Vysvětlete pojem prototypování.',pts:4,src:'zkouška 16. 12. 2025, otázka 2',
+  model:'Prototyp je <b>částečná implementace</b> produktu vytvořená <b>rychle</b>, aby ukázala rozhraní nebo chování systému; na kvalitu návrhu a kódu se nehledí. Prototypování slouží k <b>validaci specifikace požadavků</b>: uživatelé lépe formulují požadavky v reakci na „reálný“ produkt, a tak se snižuje riziko špatného pochopení. Dělá se <b>při analýze požadavků</b> (u spirály v kvadrantu analýzy rizik). Prototyp je špatně udržovatelný, a proto se po vyjasnění specifikace <b>dál nepoužívá</b>; výjimkou je RAD, kde se prototypy dělají plnohodnotně.',
+  rubric:[[1,'účel: validace požadavků'],[1,'rychlý, neúplný (částečná implementace)'],[1,'dál se nepoužívá (výjimka RAD)'],[1,'kdy: při analýze/specifikaci požadavků']]},
+ {q:'Vysvětlete pojmy studie vhodnosti a prototypování.',pts:4,src:'zkouška 19. 1. 2026, otázka 1',
+  model:'<b>Studie vhodnosti</b> odhaduje, zda je reálné vytvořit systém s danými vlastnostmi za daných podmínek zákazníka (cena, termín, naše kapacity a technologie). Dělá se <b>na začátku</b>, v rámci analýzy požadavků, a musí být <b>rychlá a levná</b>; výsledkem je rozhodnutí, zda pokračovat. <b>Prototypování</b>: rychlá částečná implementace pro <b>validaci požadavků</b>, po vyjasnění specifikace se zahodí (kromě RAD).',
+  rubric:[[1,'studie: zda to zvládneme za daných podmínek'],[1,'studie: na začátku, rychle a levně'],[1,'prototyp: rychlý, neúplný, validace požadavků'],[1,'prototyp: dál se nepoužívá']]},
+ {q:'Popište funkční a nefunkční požadavky a uživatelské a obchodní požadavky.',pts:4,src:'zkouška 2020/21, 1. termín',
+  model:'<b>Obchodní</b>: proč zákazník systém potřebuje, obchodní cíle (úspora nákladů, času). <b>Uživatelské</b>: úlohy, které uživatel se systémem provádí (use cases). <b>Funkční</b>: chování systému v různých podmínkách, co musí být realizováno, aby šly úlohy vykonat. <b>Nefunkční</b>: vlastnosti, charakteristiky a omezení: na provoz (statické, dynamické), na výsledný systém, na vývojový proces, na rozhraní, externí; mají být měřitelné.',
+  rubric:[[1,'obchodní'],[1,'uživatelské'],[1,'funkční'],[1,'nefunkční + druhy nebo příklad']]},
+ {q:'Popište tři metody (úrovně) specifikace dat.',pts:4,src:'zkouška 2021/22, 1. termín',
+  model:'<b>Konceptuální model</b> vyjadřuje podstatu systému, co budeme sledovat, ne jak to realizujeme; sémantický model dat, typicky <b>ER diagram</b> nebo diagram tříd, doplněný <b>datovým slovníkem</b>. <b>Logický model</b> určuje, jak bude konceptuální struktura implementována (relační, síťový, objektový model). <b>Fyzický model</b> popisuje fyzické uspořádání dat (soubory, indexy).',
+  rubric:[[1.5,'konceptuální + příklad (ERD)'],[1.5,'logický'],[1,'fyzický']],note:'Oficiální vzorová odpověď k této otázce není k dispozici. Tento výklad vychází z přednášky 3, sl. 3–4.'}];
+BANK[8]=[
+ {q:'Vysvětlete pojem SLA.',pts:4,src:'zkouška 16. 12. 2025, otázka 1',
+  model:'<b>SLA</b> (Service Level Agreement) je dohoda o úrovni služeb spojených s provozem IT systému mezi poskytovatelem a zákazníkem. Obsahuje <b>parametry služby</b> a <b>sankce za jejich neplnění</b>. Klíčovým parametrem je <b>dostupnost</b>, pravděpodobnost, že systém funguje správně, když ho chci použít. Počítá se jako MTTF / MTBF (MTTF střední doba do výpadku, MTTR střední doba opravy, MTBF = MTTF + MTTR), nebo za sledované období jako (celkový čas − doba výpadků + omluvitelné plánované odstávky) / celkový čas, např. pro měsíc (43 200 − downtime + excusable downtime) / 43 200. Vyhodnocuje se za každé období zvlášť.',
+  rubric:[[1,'dohoda o službách provozu, parametry'],[1,'sankce za neplnění'],[1,'dostupnost jako pravděpodobnost'],[1,'vzorec s vysvětlením proměnných']],note:'Komentář zkoušejícího: dostupnost = pravděpodobnost, že systém funguje správně; výpočet MTTF/MTBF nebo (time − downtime + exc. downtime)/time; důležité je vysvětlení proměnných.'},
+ {q:'Vysvětlete, co je dostupnost softwaru, MTBF, MTTF a MTTR.',pts:4,src:'zkouška 19. 1. 2026, otázka 3a',
+  model:'<b>MTTF</b> je střední (průměrná) doba do výpadku, <b>MTTR</b> střední doba opravy, <b>MTBF</b> střední doba mezi výpadky, MTBF = MTTF + MTTR; MTBF vyjadřuje spolehlivost. <b>Dostupnost</b> je pravděpodobnost, že v daném čase program pracuje správně: dostupnost = MTTF / MTBF · 100 %.',
+  rubric:[[1,'MTTF'],[1,'MTTR'],[1,'MTBF = MTTF + MTTR, spolehlivost'],[1,'dostupnost = pravděpodobnost, MTTF/MTBF']]},
+ {q:'SLA garantuje 95 % v období 30 dní. Výpadky 10 + 14 + 8 h, plánovaná údržba 6 h. Bylo SLA splněno?',pts:2,src:'obdoba zkoušky 26. 1. 2026, otázka 3b',
+  model:'Období 30 · 24 = 720 h. Povolený výpadek 5 % z 720 = 36 h. Neplánované výpadky 10 + 14 + 8 = 32 h, plánovaná údržba se nezapočítává. 32 ≤ 36, SLA bylo splněno; dostupnost (720 − 32) / 720 ≈ 95,56 %.',
+  rubric:[[0.5,'720 h a povolených 36 h'],[0.5,'součet 32 h bez plánované údržby'],[1,'závěr s komentářem']]},
+ {q:'Vysvětlete OLA a jeho vztah k SLA.',pts:4,src:'zkouška 2020/21, 1. termín',
+  model:'<b>OLA</b> (Operational Level Agreement) je <b>interní dohoda</b> mezi poskytovatelem IT služby a jinou částí téže organizace (interní podpůrné týmy: databáze, síť, servis). Stanoví, co a jak rychle tyto týmy dodají. OLA <b>podpírá SLA</b>: parametry slíbené zákazníkovi v SLA jde dodržet jen tehdy, když interní týmy plní své OLA (jejich lhůty musí být kratší). SLA je dohoda se <b>zákazníkem</b> včetně sankcí.',
+  rubric:[[2,'interní dohoda uvnitř organizace'],[1,'podpírá SLA'],[1,'rozdíl proti SLA (zákazník, sankce)']],note:'Podle rámce ITIL; přednáška o provozu IT nebyla k dispozici.'}];
+BANK[9]=[
+ {q:'Popište architekturu Model-View-Controller.',pts:6,src:'zkouška 2019/20, 2. termín',
+  model:'MVC <b>odděluje prezentaci a interakci od dat</b>. <b>Model</b> zapouzdřuje data a stav aplikace a informuje pohledy o změnách. <b>View</b> model zobrazuje a uživatelské události posílá řadiči. <b>Controller</b> na základě akcí uživatele mění model a vybírá pohledy. (Web: model = databáze a logika, view = stránky a formuláře, controller = zpracování HTTP a validace.) Použije se, když nad stejnými daty potřebujeme více způsobů zobrazení a interakce nebo budoucí požadavky na zobrazení nejsou známé. Výhody: data i reprezentace se mění nezávisle, snadno přidáme nový pohled. Nevýhoda: režie u jednoduchých aplikací. Aby model nemusel znát pohledy, používá se vzor <b>Observer</b>: model při změně zavolá notify a všichni registrovaní pozorovatelé dostanou update.',
+  rubric:[[1,'oddělení dat od prezentace'],[1,'Model'],[1,'View'],[1,'Controller'],[1,'kdy použít, výhody/nevýhody'],[1,'Observer / aktualizace pohledů']]},
+ {q:'Popište Acyclic Dependencies Principle a vysvětlete, jak odstranit cyklus.',pts:6,src:'zkouška 2019/20, 1. termín',
+  model:'ADP říká, že <b>závislosti mezi balíky nesmí tvořit cykly</b>. Cílem je minimální počet závislostí: když se změní balík, musí se znovu otestovat a vydat všechny balíky, které na něm (i nepřímo) závisí. V cyklu závisí každý balík na všech ostatních v cyklu, takže změna jednoho zasáhne všechny a nelze je vydávat samostatně. Cyklus se odstraní pomocí <b>Dependency Inversion Principle</b>: do balíku A, který potřebuje službu z B, se vloží abstraktní rozhraní; B ho implementuje. Závislost tak vede od konkrétního (B) k abstraktnímu (rozhraní v A) a hrana A → B se otočí. Druhá možnost je vytáhnout společnou část do nového balíku, na kterém závisí oba.',
+  rubric:[[2,'žádné cykly mezi balíky'],[2,'proč: testování, vydávání verzí, počet závislých balíků'],[2,'odstranění pomocí DIP (rozhraní)']]},
+ {q:'Popište jazyk OCL a uveďte triviální příklad.',pts:4,src:'zkouška 2019/20, 4. termín',
+  model:'OCL (Object Constraint Language) je <b>formální deklarativní jazyk</b> standardu OMG pro UML, kterým se zapisují <b>omezení, podmínky a dotazy nad modely</b>, které nejdou zachytit graficky a slovní poznámka by byla nejednoznačná. Není to programovací jazyk. Typy omezení: <b>invariant</b> (vždy platí pro všechny instance), <b>precondition</b> a <b>postcondition</b> operace, <b>guard</b> přechodu. Příklad: <code>context Customer inv: age &gt;= 18</code> (každý zákazník je plnoletý); <code>context Salesperson::sell(item: Thing): Real pre: self.sellableItems-&gt;includes(item)</code>.',
+  rubric:[[1,'formální jazyk pro omezení nad UML modely'],[1,'deklarativní, ne programovací'],[1,'typy omezení'],[1,'správně zapsaný příklad s context']]},
+ {q:'Vysvětlete Liskov Substitution Principle na příkladu kružnice a elipsy.',pts:4,src:'přednáška 4, sl. 51–53',
+  model:'LSP: odvozená třída musí být zaměnitelná za bázovou, klient bázové třídy musí fungovat bez chyb i s potomkem; potomek musí dodržet kontrakt (pre- a postconditions). Kružnice odvozená od elipsy toto porušuje: po <code>e.setFoci(a, b)</code> na objektu Circle nemohou platit obě aserce <code>getFocusA() == a</code> a <code>getFocusB() == b</code>, protože kružnice má ohniska shodná. Řešení: nemodifikovatelná elipsa bez setFoci, s konstruktory; kružnice je pak jen elipsa se stejnými ohnisky.',
+  rubric:[[2,'definice LSP + kontrakt'],[1,'proč kružnice porušuje kontrakt'],[1,'řešení']]}];
+BANK[10]=[
+ {q:'Uvažujte autorské právo a právní prostředí ČR. Vysvětlete pojem zaměstnanecké dílo.',pts:4,src:'zkouška 2. 1. 2025, otázka 2',
+  model:'Autorské právo zahrnuje výlučná <b>osobnostní</b> a výlučná <b>majetková</b> práva; obě jsou nepřevoditelná a autor se jich nemůže vzdát. <b>Zaměstnanecké dílo</b> vytvoří autor ke splnění povinností z pracovněprávního nebo služebního vztahu. Pokud není sjednáno jinak, <b>zaměstnavatel vykonává majetková práva</b> autora svým jménem a na svůj účet: dílo užívá a poskytuje licence. Autor práva neztrácí, ze zákona přechází jen <b>výkon</b> majetkových práv. Třetí osobě smí zaměstnavatel výkon postoupit jen se svolením autora (kromě převodu závodu); zanikne-li bez nástupce, výkon získá autor. Programy a databáze jsou zaměstnaneckým dílem i na objednávku.',
+  rubric:[[1,'rozlišení osobnostních a majetkových práv'],[1,'definice zaměstnaneckého díla'],[1.5,'výkon majetkových práv přechází, práva zůstávají autorovi'],[0.5,'detail (3. osoba / objednávka / zánik)']],note:'Komentář zkoušejícího: „Autorské právo rozlišuje výlučná osobnostní a majetková práva a výkon těchto práv. Při zaměstnaneckém díle zůstávají práva autorům, ale výkon majetkových práv přechází na zaměstnavatele.“'},
+ {q:'Vysvětlete, co je svobodný software, freeware a open source software.',pts:4,src:'zkouška 19. 1. 2026, otázka 1',
+  model:'<b>Svobodný software</b> dává uživateli svobodu program <b>spouštět</b> za jakýmkoli účelem, <b>studovat</b> a <b>přizpůsobit</b>, <b>redistribuovat</b> a <b>vylepšovat a zveřejňovat</b> úpravy; předpokladem je přístup ke zdrojovému kódu. Konkrétní podmínky dává licence (copyleft jako GPL, BSD-style jako MIT). S cenou to nesouvisí a autor se autorských práv nevzdává. <b>Open source</b> je jiný, praktičtější přístup ke stejné myšlence s podobnými závěry, s důrazem na otevřený kód. <b>Freeware</b> je software zdarma, ale obvykle proprietární: bez zdrojového kódu a bez práva upravovat.',
+  rubric:[[1.5,'svobody: spouštět, studovat, upravit, šířit'],[1,'přístup ke zdrojům, nesouvisí s cenou, autor se práv nevzdává'],[0.5,'open source'],[1,'freeware: zdarma, ne svobodný']],note:'Komentář zkoušejícího: „S cenou to nesouvisí (‚je zdarma‘ apod.), autor se také nevzdává autorských práv.“'},
+ {q:'Popište standardy ISO 9001 a CMM a porovnejte je.',pts:4,src:'zkouška 9. 1. 2026, otázka 1',
+  model:'Obě normy definují požadavky na <b>procesy</b> tvorby produktu; výchozí předpoklad je, že <b>kvalitní procesy vedou ke kvalitnímu výsledku</b>. <b>ISO 9000</b> je soustava norem pro řízení a zajištění kvality, vznikla pro <b>hromadnou výrobu</b>, ale je obecně použitelná; organizace je certifikována nezávislou třetí stranou. Plus: základ fungující výroby, důvěra zákazníka; minus: zaměření na proces místo kvality, byrokracie, cena. <b>CMM</b> je přizpůsobené <b>tvorbě softwaru</b> a hodnotí <b>úroveň zralosti</b> procesů 0–5 (Initial, Repeatable, Defined, Managed, Optimizing).',
+  rubric:[[1,'společný předpoklad: kvalitní proces ⇒ kvalitní výrobek'],[1,'ISO 9000: hromadná výroba, obecné, certifikace'],[1,'CMM: software, úrovně zralosti'],[1,'porovnání']]},
+ {q:'Popište majetková práva autora.',pts:4,src:'zkouška 2021/22, 4. termín',
+  model:'Majetková práva [§ 12–27] jsou <b>výlučná</b>: autor má právo dílo <b>užít</b> (rozmnožovat, rozšiřovat, pronajímat, půjčovat, sdělovat veřejnosti) a <b>udělit jiné osobě licenci</b>; jiná osoba smí dílo užít jen s oprávněním nebo v případech daných zákonem. Autor se jich <b>nemůže vzdát</b>, jsou <b>nepřevoditelná</b>, ale jsou <b>předmětem dědictví</b> a trvají po dobu života autora a <b>70 let po smrti</b>; potom je dílo volné. U zaměstnaneckého díla je vykonává zaměstnavatel.',
+  rubric:[[1.5,'obsah: užít, licence'],[1,'nelze se vzdát, nepřevoditelná, dědí se'],[1,'70 let po smrti'],[0.5,'výlučnost / zaměstnanecké dílo']]},
+ {q:'Vysvětlete pojem výlučná práva v autorském právu.',pts:4,src:'zkouška 2021/22, 3. termín',
+  model:'Autorské právo [§ 10] zahrnuje <b>výlučná práva osobnostní</b> a <b>výlučná práva majetková</b>. Výlučné znamená, že o dané věci rozhoduje <b>pouze autor</b>; ostatní mohou dílo užít jen s jeho oprávněním (licencí) nebo v případech stanovených zákonem (citace, osobní potřeba mimo software). Osobnostní: zveřejnění, autorství, nedotknutelnost; nepřevoditelná, zanikají smrtí. Majetková: užití díla a udělení licence; dědí se, trvají 70 let po smrti.',
+  rubric:[[1,'dvě skupiny výlučných práv'],[1,'význam „výlučné“'],[1,'osobnostní + vlastnosti'],[1,'majetková + vlastnosti']]},
+ {q:'Popište softwarové licence: rozdíl mezi proprietární a svobodnou licencí, výhradní a nevýhradní licence.',pts:6,src:'zkouška 2019/20, 2. a 4. termín',
+  model:'Softwarová licence je smlouva mezi vykonavatelem majetkových práv a uživatelem, která určuje podmínky užívání. <b>Proprietární</b>: výrobce dodá spustitelný program, uživatel nesmí studovat ani měnit kód (OEM, na počítač, na uživatele, serverové licence). <b>Svobodná</b>: spouštět, studovat, upravit, šířit, se zdrojovým kódem; copyleft (GPL, odvozené dílo zůstane svobodné), BSD-style (jen formální podmínky), public domain. <b>Výhradní licence</b>: poskytovatel nesmí poskytnout tutéž licenci třetí osobě a sám se výkonu zdrží, není-li ujednáno jinak. <b>Nevýhradní</b>: poskytovatel může právo vykonávat sám i licencovat dalším.',
+  rubric:[[1,'co je licence'],[1.5,'proprietární'],[1.5,'svobodná + směry'],[2,'výhradní × nevýhradní']]}];
+const DG_PAM={w:900,h:600,nodes:[
+  {id:'p',x:16,y:16,t:'Památka',a:['<<PK>> kód','název','typ','adresa','obec','kraj','e-mail','web'],kind:'er'},
+  {id:'o',x:330,y:16,t:'Prohlídkový okruh',st:'<<weak>>',weak:1,a:['<<D>> číslo okruhu','název','popis','omezení','s průvodcem'],kind:'er'},
+  {id:'h',x:664,y:16,t:'Prohlídka',st:'<<weak>>',weak:1,a:['<<D>> datum a čas začátku','jazyk výkladu','kapacita'],kind:'er'},
+  {id:'c',x:330,y:268,t:'Cena',st:'<<weak>>',weak:1,a:['<<D>> platí od','platí do','částka'],kind:'er'},
+  {id:'v',x:664,y:268,t:'Vstupenka',a:['<<PK>> číslo vstupenky','datum vystavení','způsob úhrady','způsob doručení','e-mail'],kind:'er'},
+  {id:'k',x:16,y:420,t:'Kategorie vstupného',a:['<<PK>> kód kategorie','název','podmínky přiznání'],kind:'er'}],
+ links:[{a:'p',b:'o',n:'má',ma:'1',mb:'0..*',ident:1},{a:'o',b:'h',n:'koná se',ma:'1',mb:'0..*',ident:1},
+  {a:'h',b:'v',n:'na',ma:'1',mb:'0..*'},{a:'o',b:'c',n:'cena okruhu',ma:'1',mb:'0..*',ident:1,nx:44},{a:'k',b:'c',n:'cena kategorie',ma:'1',mb:'0..*',ident:1,ny:-14},
+  {a:'v',b:'k',n:'pro osoby',ma:'0..*',mb:'1..*',pts:[[760,560],[290,560]],attr:{x:450,y:470,t:'pro osoby',a:['počet osob']}}]};
+const DG_CHERT={w:1000,h:700,nodes:[
+  {id:'ch',x:16,y:16,t:'Chemikálie',a:['<<PK>> IČO výrobce','<<PK>> katalogové číslo','název','sumární vzorec','čistota','molekulová hmotnost','skupenství','forma','účel','množství','měrná jednotka','hořlavina','výbušnina','jed'],kind:'er'},
+  {id:'n',x:370,y:40,t:'Nádoba',a:['<<PK>> evidenční číslo','datum pořízení','cena','datum vyřazení'],kind:'er'},
+  {id:'u',x:370,y:300,t:'Uložení',st:'<<weak>>',weak:1,a:['<<D>> datum a čas uložení','popis umístění','datum a čas vyzvednutí'],kind:'er'},
+  {id:'m',x:740,y:300,t:'Místnost',a:['<<PK>> kód budovy','<<PK>> patro','<<PK>> číslo místnosti','název','hořlaviny','výbušniny','jedy','laboratoř'],kind:'er'},
+  {id:'pr',x:300,y:540,t:'Pracovník',a:['<<PK>> osobní číslo','jméno','příjmení','telefon','e-mail'],kind:'er'},
+  {id:'po',x:740,y:16,t:'Pokus',a:['<<PK>> datum','<<PK>> číslo pokusu','popis','začátek','konec'],kind:'er'}],
+ links:[{a:'ch',b:'n',n:'v nádobě',ma:'1',mb:'0..*'},{a:'n',b:'u',n:'uložena',ma:'1',mb:'0..*',ident:1},{a:'u',b:'m',n:'do',ma:'0..*',mb:'1'},
+  {a:'pr',b:'u',n:'uložil',ma:'1',mb:'0..*',off:-22,nx:-30},{a:'pr',b:'u',n:'vyzvedl',ma:'0..1',mb:'0..*',off:22,nx:30},
+  {a:'pr',b:'po',n:'vede',ma:'1',mb:'0..*',pts:[[960,600],[960,200]]},{a:'po',b:'m',n:'probíhá v',ma:'0..*',mb:'1',nx:30},
+  {a:'n',b:'po',n:'spotřeba',ma:'0..*',mb:'0..*',ny:-12,attr:{x:560,y:150,t:'spotřeba',a:['datum a čas','množství']}}]};
+const DG_UTULEK={w:900,h:470,nodes:[
+  {id:'pes',x:300,y:16,t:'Pes',a:['<<PK>> číslo psa','jméno','plemeno','pohlaví','rok narození','čas přijetí','způsob identifikace','identifikační číslo','datum očkování','adopční poplatek','čas vyzvednutí','uhrazená částka'],kind:'er'},
+  {id:'os',x:660,y:16,t:'Osoba',a:['<<PK>> RČ','jméno','příjmení','titul','typ dokladu','číslo dokladu','adresa','telefon','e-mail'],kind:'er'},
+  {id:'vy',x:16,y:16,t:'Výdaj',a:['<<PK>> číslo výdaje','typ','datum','číslo dokladu','částka'],kind:'er'},
+  {id:'ko',x:300,y:340,t:'Kontrola',st:'<<weak>>',weak:1,a:['<<D>> datum','hodnocení','popis'],kind:'er'}],
+ links:[{a:'pes',b:'os',n:'přivedla',ma:'0..*',mb:'1',off:-30},{a:'pes',b:'os',n:'majitel',ma:'0..*',mb:'0..1',off:30},{a:'vy',b:'pes',n:'souvisí s',ma:'0..*',mb:'0..1'},{a:'pes',b:'ko',n:'provedena',ma:'1',mb:'0..*',ident:1,nx:44}]};
+const DG_RSRO={w:960,h:560,nodes:[
+  {id:'us',x:16,y:16,t:'Uživatel',a:['<<PK>> e-mail','jméno','příjmení','titul','telefon','název firmy','IČO'],kind:'er'},
+  {id:'re',x:16,y:290,t:'Rezervace pobytu',a:['<<PK>> číslo rezervace','od','do','počet osob','datum a čas vytvoření','datum a čas potvrzení','datum a čas zrušení','stav'],kind:'er'},
+  {id:'ad',x:400,y:16,t:'Adresa',a:['<<PK>> PSČ','<<PK>> číslo popisné','název obce','ulice','číslo orientační'],kind:'er'},
+  {id:'ro',x:400,y:290,t:'Rekreační objekt',a:['<<PK>> kód objektu','název','typ','GPS souřadnice','kapacita','popis','WWW'],kind:'er'},
+  {id:'ce',x:740,y:60,t:'Ceník',st:'<<weak>>',weak:1,a:['<<D>> číslo sazby','popis sazby','částka','typ sazby','platnost od','platnost do'],kind:'er'},
+  {id:'vb',x:740,y:330,t:'Vybavení',a:['<<PK>> kód vybavení','název'],kind:'er'}],
+ links:[{a:'us',b:'re',n:'vytvořil',ma:'1',mb:'0..*'},{a:'us',b:'ad',n:'pobývá na',ma:'0..*',mb:'1'},{a:'us',b:'ro',n:'vlastní',ma:'1',mb:'0..*'},
+  {a:'re',b:'ro',n:'pro',ma:'0..*',mb:'1'},{a:'ro',b:'ad',n:'má',ma:'0..1',mb:'1',nx:-24},{a:'ro',b:'ce',n:'sazba',ma:'1',mb:'1..*',ident:1},
+  {a:'ro',b:'vb',n:'na',ma:'0..*',mb:'0..*',ny:-12,attr:{x:620,y:440,t:'na',a:['popis','množství','jednotka']}}]};
+const TASKS=[
+{name:'Památky (2025)',src:'Zkouška 2. 1. 2025, 1. termín, otázka 6 (20 b). Text podle zápisu studentů, kousek popisu okruhu chybí.',model:DG_PAM,minw:760,
+ notes:['Cena je samostatná EM s klíčem z okruhu, kategorie a data „platí od“: atribut vztahu by unesl jen jednu cenu.','Počet osob je atribut vztahu Vstupenka–Kategorie (M:N).','Okruh i Prohlídka jsou slabé EM, čas začátku je jen diskriminátor.','Návštěvníci, správci ani NPÚ se nemodelují.'],
+ text:`[[Národní památkový ústav (NPÚ)|X|Objednatel systému do ERD nepatří („celkový systém by neměl být zahrnut do ERD“).]] Vás požádal o návrh systému pro prodej vstupenek na památky (MONEY). [[Národní památka|E]] má svůj [[jednoznačný kód|K]] a dále v MONEY bude vložen její [[název|A]], [[typ (zámek, hrad, ostatní)|A|Výčet hodnot stačí jako atribut, nikdo k typu další údaje nechce.]], [[poštovní adresa|A|Pokud zadání nic neříká, stačí jeden textový atribut.]], [[obec|A]], [[kraj|A|Kraj je v zadání výslovně kvůli filtrování; číselník obcí by byl bonus, ne povinnost.]], [[e-mail|A]], [[web|A]] a [[prohlídkové okruhy|E|Okruh má vlastní údaje a je jich víc → EM (slabá).]], které je možné navštívit. Ty jsou pro danou památku [[postupně očíslovány|K|Číslo jednoznačné jen v rámci památky → diskriminátor slabé EM.]], přičemž každý okruh má svůj [[název|A]], [[popis|A]], [[případná omezení|A]] (např. je vhodný jen pro fyzicky zdatné návštěvníky), je uvedeno, [[zda je přístupný s průvodcem|A]], …
+
+[[Návštěvníci|X|EM Návštěvník zkoušející vnímal negativně: zdržuje prodej a naráží na GDPR.]] si budou moci zakoupit [[vstupenku|E]] na jednotlivé [[prohlídky|E]], které budou [[správci památek|X|Správce jen zadává data, údaje o něm zadání nechce.]] pro jednotlivé okruhy [[předem do MONEY zadávat|X|Činnost, ne data.]]. Prohlídka [[se vztahuje vždy na jeden prohlídkový okruh|R|Okruh 1 — 0..* Prohlídka, identifikující vztah.]] a bude u ní uvedeno [[datum a čas jejího začátku|K|Ve stejný čas začínají prohlídky jiných okruhů → jen diskriminátor, ne PK.]] (ve stejný čas na daném okruhu nemůže začít více prohlídek současně), [[jazyk výkladu|A]] a její [[kapacita|A]]. Vstupenka je [[vystavená na jednu prohlídku|R|Prohlídka 1 — 0..* Vstupenka.]], ale může být pro více osob. MONEY každé vstupence přidělí [[unikátní číslo|K]] a zaznamená [[datum jejího vystavení|A]], [[způsob úhrady|A]], [[způsob doručení|A]], u elektronických vstupenek [[e-mail|A]] na který má být vstupenka zaslána a [[počet osob v jednotlivých kategoriích vstupného|V|Patří dvojici vstupenka–kategorie (M:N) → atribut vztahu.]] (základní, rodinné, pro seniory, pro mládež, pro děti atd.). Správci památek sami [[určují, které kategorie vstupného pro určitý prohlídkový okruh budou nabízet a za jakou cenu|R|Vazba okruh–kategorie se vyjádří přes EM Cena (dva identifikující vztahy).]]. V MONEY ale musí být uchována [[kompletní historie cen (od kdy do kdy byla která cena platná)|E|Historie → samostatná EM Cena s „platí od“ v klíči.]], protože se z nich [[vypočítává celková cena za vstupenku|X|Odvoditelný údaj se neukládá.]]. Kromě samotné [[kategorie vstupného|E|Kategorie je společná pro všechny památky; nemá identifikátor → přidej kód.]] bude v MONEY zaznamenán i její [[název|A]] a [[podmínky pro přiznání|A]].`},
+{name:'Chemická laboratoř (2026)',src:'Zkouška 9. 1. 2026 ve 12:00, otázka 6 (20 b), text z přednášky 3.',model:DG_CHERT,minw:820,
+ notes:['Uložení je EM (slabá na Nádobě), protože nádoba jde do téže místnosti opakovaně.','Kdo uložil a kdo vyzvedl: dva vztahy k Pracovníkovi, ne atributy.','Spotřeba je M:N Pokus–Nádoba s časem a množstvím.','Hořlavina, výbušnina, jed: tři booleovské atributy; u Místnosti čtyři.','Pokus má složený PK datum + číslo v rámci dne a atribut popis.'],
+ text:`Podařilo se nám od [[Gerharda|X|Zdroj zadání, ne data.]] získat specifikaci informačního systému pro chemickou laboratoř (IS CHERT). Chemická laboratoř nakupuje [[chemikálie|E]] od různých [[výrobců|X|Stačí IČO jako součást klíče Chemikálie. EM Výrobce s jedním atributem nebyla chyba, ale není nutná.]], přičemž výrobci používají pro chemikálie vlastní [[katalogová čísla|K|Katalogové číslo je jednoznačné jen u výrobce → složený PK IČO + katalogové číslo.]]. Kromě výrobce ([[stačí jeho IČO|K]]) a katalogového čísla je třeba v IS CHERT mít [[název chemikálie|A]], [[sumární vzorec|A]], [[čistotu|A]], [[molekulovou hmotnost|A]], [[skupenství|A]] (u pevných látek i [[formu|A]]), [[účel|A]], [[množství (vč. měrné jednotky)|A|Dva atributy: množství a měrná jednotka.]] a [[zda se jedná o hořlavinu, výbušninu či jed|A|Tři booleovské atributy, látka může být hořlavá i jedovatá.]]. Každé [[nádobě s chemikálií|E]] IS CHERT vygeneruje [[unikátní evidenční číslo|K]] a zaznamená, [[kdy|A]] a [[za kolik|A]] byla pořízena, [[kdy a kde byla uložena|E|Uložení se opakuje → samostatná EM Uložení.]], [[kdy a pro jaké pokusy byla použita|R|M:N Nádoba–Pokus (spotřeba).]] a [[kdy byla případně vyřazena|A]].
+
+Chemikálie mohou být skladovány jen ve vhodných [[místnostech|E]] (IS CHERT bude [[kontrolovat správné umístění|X|Kontrola je činnost systému; data pro ni jsou booleovské atributy.]] hořlavin, výbušnin a jedů a také, [[zda se pokusy konají pouze v laboratořích|A|Atribut Místnosti „je laboratoř“ (plus tři „smí skladovat …“).]]). Každá místnost je označena [[kódem budovy, číslem patra a číslem místnosti na patře|K|Složený PK ze tří atributů.]] a může mít svůj [[název|A]]. Do IS CHERT se bude zapisovat, [[kdy přesně|K|Datum a čas uložení = diskriminátor Uložení.]] a [[kým|R|Vztah Pracovník uložil Uložení, ne atribut.]] byla nádoba s chemikálií [[do místnosti uložena|R|Uložení — do — Místnost.]] (do téže místnosti může být uložena i opakovaně), [[bližší popis jejího umístění v místnosti|A]] a [[kdy přesně|A]] a [[kým z ní byla vyzvednuta|R|Druhá role Pracovníka → druhý vztah.]]. Musí být také jasný [[čas spotřeby chemikálie|V]] (včetně [[odebraného množství|V|Patří dvojici nádoba–pokus.]] z jednotlivých nádob) pro určitý [[pokus|E]]. Pokusy jsou [[v rámci dne postupně očíslovány|K|Složený PK datum + číslo pokusu.]] a [[pracovník|E]] vedoucí pokus (pracovníci chemické laboratoře mají svá [[osobní čísla|K]] a v IS CHERT stačí vést jejich [[jméno|A]] a [[příjmení|A]], [[telefon|A]] a [[e-mail|A]]) [[pokus popíše|A|Popis pokusu je atribut, často se přehlédl.]] a dále uvede, [[ve které místnosti probíhal|R]] a kdy přesně [[začal|A]] a [[skončil|A]] (pokus může trvat i více dnů).`},
+{name:'Útulek pro psy (2012)',src:'Zkouška 9. 1. 2012, 8:00, varianta A. Vzorové řešení FIT.',model:DG_UTULEK,minw:760,
+ notes:['Jedna EM Osoba pro obě role (přivedla, majitel) a dva vztahy.','Kontrola je slabá EM, datum stačí jako diskriminátor (mezi kontrolami je aspoň týden).','Výdaj může, ale nemusí souviset se psem: 0..1.','Pohovor ani rozhodnutí o pokračování kontrol se neukládají.'],
+ text:`Vytvořte co nejjednodušší ER diagram, který bude základem informačního systému (IS) útulku pro psy (ÚpP). Útulek přijímá opuštěné a ztracené psy. Pro jednoduchost předpokládejte, že jeden pes se do útulku nedostane opakovaně. Každému [[psovi|E]] při jeho přijetí do útulku IS přidělí [[unikátní číslo|K]] a [[ošetřovatel|X|Ošetřovatel jen zapisuje, údaje o něm zadání nechce.]] určí jeho [[jméno|A]] a zaznamená [[plemeno|A]], [[pohlaví|A]], [[přibližný rok narození|A]], [[čas přijetí|A]], [[kdo psa do útulku přivedl|R|Vztah k Osobě, ne atribut.]] a případné [[identifikační číslo|A]] a použitý [[způsob identifikace|A]] (tetování nebo mikročip). Po přijetí je pes umístěn do karantény a naočkován proti vzteklině ([[datum posledního očkování|A]] musí být evidováno v IS ÚpP). Pokud se o psa přihlásí jeho původní majitel, je povinen uhradit veškeré vzniklé náklady. V IS proto budou uchovány informace o [[výdajích|E]] ([[typ|A]], [[datum|A]], [[číslo účetního dokladu|A]], [[částka|A]]) [[přímo souvisejících s daným psem|R|Výdaj 0..* — 0..1 Pes.]] i o ostatních výdajích útulku. Pro všechny výdaje bude v IS ÚpP vedena [[jedna číselná řada|K|Číslo výdaje je PK.]]. Pro psy, které si nevyzvedl původní majitel, se útulek snaží najít vhodné nové majitele. Vhodnost nového majitele je [[prověřena pohovorem|X|Pohovor je činnost.]], přičemž pro každého psa je útulkem stanoven tzv. [[adopční poplatek|A]]. [[Majitel|R|Role Osoby → vztah majitel.]] (nový nebo původní) se při převzetí psa musí prokázat občanským průkazem nebo pasem a jeho identifikační údaje ([[jméno|A]], [[příjmení|A]], [[titul|A]], [[rodné číslo|K]], [[typ a číslo identifikačního dokladu|A]], [[adresa|A]], [[telefonní číslo|A]] a [[e-mail|A]]) budou zaneseny do IS ÚpP. Stejné údaje jsou zaznamenány i o [[osobě|E|Jedna EM Osoba pro majitele i toho, kdo psa přivedl.]], která psa do útulku přivedla. Rodné číslo osoby lze pro potřeby IS ÚpP považovat za unikátní. IS bude dále evidovat [[čas vyzvednutí psa|A]] z útulku a majitelem [[uhrazený poplatek|A]]. Po umístění psa k novému majiteli provádí ošetřovatelé útulku [[kontroly|E|Kontrola je slabá EM závislá na psovi.]] u majitele psa. Mezi dvěma kontrolami daného psa je alespoň týden přestávka. V IS lze nalézt [[datum kontroly|K|Díky týdenní přestávce stačí datum jako diskriminátor.]], [[číselné hodnocení|A]] a její [[stručný popis|A]]. Podle výsledku kontroly [[se stanoví, zda budou kontroly daného psa pokračovat|X|Rozhodnutí, ne uložený údaj.]].`},
+{name:'Rekreační objekty (2018)',src:'Zkouška 2. 2. 2018, 9:00. Vzorové řešení a komentáře FIT.',model:DG_RSRO,minw:800,
+ notes:['Adresa je EM, potřebuje ji uživatel i objekt; klíč PSČ + číslo popisné.','Vybavení je silná EM (objekty ho sdílejí), Ceník (sazba) slabá na objektu.','Majitel a klient jsou role téhož Uživatele.','Potvrzení a zrušení jsou atributy Rezervace; kdo zrušil se pozná podle stavu.','„Vybírá vybavení“ a „zadává sazby“ jsou činnosti, ne vztahy.'],
+ text:`Vytvořte ER diagram pro rezervační systém rekreačních objektů (RSRO), pomocí kterého budou [[majitelé nabízet své objekty|R|Vztah Uživatel vlastní Rekreační objekt (snadno se přehlédne).]] k rekreaci ostatním uživatelům. Objekty mohou nabízet a rezervovat pouze registrovaní [[uživatelé|E|Jedna EM pro majitele i klienty.]], kteří se budou do RSRO přihlašovat pomocí [[e-mailové adresy|K]]. Dále je třeba znát jejich [[jméno|A]], [[příjmení|A]], [[titul|A]], [[telefon|A]], [[adresu pobytu|R|Adresa je EM, proto vztah Uživatel pobývá na Adrese.]] a, pokud jednají za firmu, i [[název a IČO této firmy|A|Dva atributy Uživatele stačí; EM Firma nebyla chyba.]]. RSRO bude pracovat pouze s [[adresami|E|Podrobná struktura a sdílení uživatelem i objektem → EM.]] v ČR, které se skládají z [[názvu obce|A]], [[poštovního směrovacího čísla (PSČ)|K]], [[ulice|A]], [[čísla popisného|K]], případně [[čísla orientačního|A]]. Dvojice PSČ a číslo popisné jednoznačně určuje adresu.
+
+Každému [[rekreačnímu objektu|E]] (RO) je v RSRO přidělen [[unikátní kód|K]]. RO má v RSRO uveden svůj [[název|A]], [[typ|A]] (chata, apartmán, penzion, rekreační středisko, atd.), [[adresu|R]], [[GPS souřadnice|A]], [[kapacitu|A]], [[dostupné vybavení|E|Vybavení sdílené objekty → silná EM a vztah M:N.]], [[doplňující popis|A]], [[odkaz na webovou stránku|A]] a [[ceník|E|Sazby se vztahují k jednomu objektu → slabá EM.]]. Majitelé mohou při popisu svého RO buď [[vybírat z vybavení, které je již v systému vloženo|X|Činnost, ne vztah.]], nebo mohou vložit i vybavení nové. Některé vybavení u RO k dispozici je nebo není, jiné potřebuje ke svému názvu ještě [[doplňující popis|V|Popis vybavení konkrétního objektu → atribut vztahu RO–Vybavení.]] a další vybavení je třeba doplnit [[množstvím|V]] a [[jednotkou|V]] (např. restaurace 500 m). Na rozdíl od vybavení musí ceny majitel zadat pro každý RO zvlášť, přičemž jednotlivé sazby budou pro daný RO [[postupně očíslovány|K|Diskriminátor slabé EM Ceník.]], každá sazba bude mít svůj [[popis|A]], [[částku|A]], [[typ|A]] a [[období platnosti|A|Dva atributy: platnost od, platnost do.]].
+
+Každé [[rezervaci|E]] RSRO přidělí [[unikátní číslo|K]], přičemž se zaznamená [[termín pobytu|A|Dva atributy od, do.]], [[počet osob|A]], [[kdo|R|Uživatel vytvořil Rezervaci.]] a [[kdy ji vytvořil|A]] (datum a čas) a [[kdy ji majitel RO potvrdil|A|Atribut Rezervace; potvrzuje jen majitel, žádný další vztah není potřeba.]]. RSRO sice neumožní rezervaci, když je [[kapacita RO v termínu rezervace již vyčerpaná|X|Odvoditelné z rezervací, kontrola systému.]], ale rezervace se považuje za platnou až po potvrzení majitelem RO. Uživatel může nepotvrzenou i potvrzenou rezervaci zrušit (v takovém případě se zaznamená [[datum a čas zrušení|A]] rezervace). [[Která strana rezervaci zrušila|X|Pozná se podle stavu, žádný vztah.]], se v takovém případě pozná podle [[stavu rezervace|A]]. Pokud uživatel chce rezervovat více rekreačních objektů ve stejném termínu, musí udělat [[rezervaci pro každý RO zvlášť|R|Rezervace 0..* — pro — 1 Rekreační objekt.]].`}
+];
+/* ---------- odvození: z objektů a zpráv ---------- */
+function clsOf(o){return o.t.split(':')[1].trim();}
+function derive(S,upto){const O={};S.objs.forEach(o=>O[o.id]=o);const cls=[...new Set(S.objs.map(clsOf))];const meth={};cls.forEach(c=>meth[c]=[]);
+  const assoc=new Map(),uses=new Map();const links=new Map();
+  S.msgs.slice(0,upto).forEach(m=>{const cf=clsOf(O[m.f]),ct=clsOf(O[m.t]);
+    if(m.f!==m.t){const k=[m.f,m.t].sort().join('|');links.set(k,[m.f,m.t]);}
+    if(m.k==='create'){const k=[cf,ct].sort().join('|');if(!assoc.has(k))uses.set(k,[cf,ct]);return;}
+    const nm=m.l.replace(/\(.*$/,'')+'()';if(!meth[ct].includes(nm))meth[ct].push(nm);
+    if(m.f!==m.t){const k=cf<=ct?cf+'|'+ct:ct+'|'+cf;assoc.set(k,[cf,ct]);uses.delete(k);}});
+  return {cls,meth,assoc:[...assoc.values()],uses:[...uses.values()],links:[...links.values()]};}
+function classModel(D,pos){const nodes=D.cls.map((c,i)=>({id:c,x:pos&&pos[c]?pos[c][0]:20+i*220,y:pos&&pos[c]?pos[c][1]:30,t:c,m:D.meth[c].length?D.meth[c].map(x=>'+ '+x):[],kind:'class'}));
+  const links=[];D.assoc.forEach(([a,b])=>{if(a===b)links.push({a,b,self:1,side:'r'});else links.push({a,b});});
+  D.uses.forEach(([a,b])=>{if(a!==b)links.push({a,b,type:'dep',n:'<<use>>',ny:-10});});
+  const W=Math.max(640,...nodes.map(n=>n.x+240));const H=Math.max(150,...nodes.map(n=>n.y+60+(n.m.length)*17));return {w:W,h:H,nodes,links};}
+function commModel(S,pos,cur){const msgs=S.msgs.filter(m=>m.k!=='ret').map((m,i)=>({n:m.num||String(i+1),f:m.f,t:m.t,l:m.k==='create'?'<<create>>':m.l}));
+  const pairs=new Map();S.msgs.forEach(m=>{const k=m.f===m.t?m.f+'|'+m.f:[m.f,m.t].sort().join('|');pairs.set(k,m.f===m.t?[m.f,m.f]:[m.f,m.t]);});
+  return {w:pos.w,h:pos.h,objs:S.objs.map(o=>({id:o.id,t:o.t,x:pos[o.id][0],y:pos[o.id][1]})),links:[...pairs.values()],msgs};}
+/* ---------- scénáře ---------- */
+const SCN=[
+ {name:'Company, Department, Person (zkouška 19. 1. a 26. 1. 2026)',src:'Výchozí diagram komunikace ze zkoušky; v UML příkladech FIT je tentýž scénář jako sekvenční diagram.',
+  objs:[{id:'c1',t:'c1:Company'},{id:'p1',t:'p1:Person'},{id:'d1',t:'d1:Department'},{id:'d2',t:'d2:Department'},{id:'p2',t:'p2:Person'}],
+  msgs:[{f:'c1',t:'p1',k:'create',num:'1.1'},{f:'c1',t:'d1',l:'addPerson(p1)',num:'1.2'},{f:'c1',t:'d1',l:'findPerson(name)',num:'2.1'},{f:'d1',t:'p1',l:'getName()',num:'2.2'},{f:'d1',t:'d2',l:'findPerson(name)',num:'2.3'},{f:'d2',t:'p2',l:'getName()',num:'2.4'}],
+  com:{w:760,h:300,c1:[10,40],d1:[280,40],d2:[560,40],p1:[280,220],p2:[560,220]},cpos:{Company:[20,40],Department:[300,40],Person:[300,190]}},
+ {name:'Cashier, Register, Sale, Catalog (zkouška 16. 12. 2025)',src:'Rekonstrukce z komentáře zkoušejícího k 1. termínu 2025/26.',
+  objs:[{id:'ca',t:':Cashier'},{id:'re',t:':Register'},{id:'sa',t:':Sale'},{id:'ct',t:':Catalog'}],
+  msgs:[{f:'ca',t:'re',l:'newSale()',num:'1'},{f:'re',t:'sa',k:'create',num:'1.1'},{f:'ca',t:'re',l:'item(id)',num:'2'},{f:'re',t:'ct',l:'getItem(id)',num:'2.1'},{f:'re',t:'sa',l:'add(item)',num:'2.2'}],
+  com:{w:760,h:280,ca:[10,40],re:[300,40],sa:[580,40],ct:[300,210]},cpos:{Cashier:[20,40],Register:[260,40],Sale:[520,40],Catalog:[260,170]}},
+ {name:'Cashier, Register, dvě Sale (zkouška 9. 1. 2026)',src:'Výchozí diagram komunikace ze zkoušky 9. 1. 2026 (podle vzorového řešení).',
+  objs:[{id:'o1',t:'o1:Cashier'},{id:'o2',t:'o2:Register'},{id:'o5',t:'o5:Catalog'},{id:'o3',t:'o3:Sale'},{id:'o4',t:'o4:Sale'}],
+  msgs:[{f:'o1',t:'o2',l:'item(id)',num:'1'},{f:'o2',t:'o5',l:'getItem(id)',num:'1.1'},{f:'o2',t:'o3',l:'add(item)',num:'1.2'},{f:'o1',t:'o2',l:'newSale()',num:'2'},{f:'o2',t:'o4',k:'create',num:'2.1'}],
+  com:{w:760,h:300,o1:[10,40],o2:[300,40],o5:[580,40],o3:[60,220],o4:[540,220]},cpos:{Cashier:[20,40],Register:[260,40],Catalog:[520,40],Sale:[260,180]}},
+ {name:'Player, Board, Scene (zkouška 2. 1. 2025, otázka 5b)',src:'Výchozí sekvenční diagram z fotky zadání.',
+  objs:[{id:'pl',t:':Player'},{id:'bo',t:':Board'},{id:'sc',t:':Scene'}],
+  msgs:[{f:'pl',t:'bo',l:'change()',num:'1'},{f:'bo',t:'bo',l:'notify()',num:'1.1'},{f:'bo',t:'sc',l:'update()',num:'1.2'},{f:'sc',t:'bo',l:'get()',num:'1.2.1'}],
+  com:{w:720,h:200,pl:[10,60],bo:[280,60],sc:[540,60]},cpos:{Player:[20,40],Board:[260,40],Scene:[500,40]}},
+ {name:'Garant, Správce přednášek (přednáška 5)',src:'Přednáška 5, sl. 9–10.',
+  objs:[{id:'g',t:':Garant'},{id:'s',t:':SpravcePrednasek'},{id:'u',t:'uml:Prednaska'},{id:'o',t:'omt:Prednaska'}],
+  msgs:[{f:'g',t:'s',l:'pridatPrednasku("UML")',num:'1'},{f:'s',t:'u',k:'create',num:'1.1'},{f:'g',t:'s',l:'pridatPrednasku("OMT")',num:'2'},{f:'s',t:'o',k:'create',num:'2.1'}],
+  com:{w:760,h:280,g:[10,40],s:[300,40],u:[560,40],o:[560,200]},cpos:{Garant:[20,40],SpravcePrednasek:[280,40],Prednaska:[560,40]}}];
+const chLink=n=>{const c=CHF.find(x=>x[0]===n);return c?`<a href="kapitoly/${c[2]}.html">Kapitola ${n} · ${c[1]}</a>`:'';};
+/* ---------- otázka 3: testování nebo výpočet ---------- */
+const Q3=[
+ {id:'bb',ch:4,pts:10,src:'zkouška 2. 1. 2025, otázka 3',
+  q:`(a) Vysvětlete třídy ekvivalence (co to je, k čemu a proč). (b) Pro uvedený příklad zvolte funkcionální testování (black box), navrhněte třídy ekvivalence, demonstrujte návrh testovacích dat (z každé třídy postačí jeden vzorek) a proveďte testy s vyhodnocením.<br><b>Specifikace:</b> funkce f vrací true, je-li datum správné, jinak false. Ověřuje jen měsíce srpen až prosinec (8 až 12). Správný rozsah dní je 1 až 30 v září a listopadu a 1 až 31 v srpnu, říjnu a prosinci.`,
+  code:['boolean f(int m, int d) {','  if (m < 8 || m > 12) return false;','  if (d < 1 || d > 31) return false;','  int p = m % 2;','  if (p == 0 && d == 31) return false;','  return true;','}'],
+  model:'<b>(a)</b> Třída ekvivalence je množina vstupů, pro které se program chová stejně; stačí otestovat jednoho zástupce, protože chybu odhalenou jedním vstupem by odhalil i jiný z téže třídy. Úplné testování všech vstupů je nemožné. <b>(b)</b> Třídy <b>ze specifikace</b>: m &lt; 8, m &gt; 12, m ∈ {9, 11} (30 dní), m ∈ {8, 10, 12} (31 dní); d &lt; 1, 1 ≤ d ≤ 30, d = 31, d &gt; 31. Testy (m, d, očekáváno, skutečně): (3, 10, F, F), (14, 10, F, F), (9, 15, T, T), <b>(11, 31, F, T) ✗</b>, (10, 5, T, T), <b>(8, 31, T, F) ✗</b>, (10, 0, F, F), (12, 40, F, F). <b>Vyhodnocení:</b> dva testy odhalily chybu: kód odmítá 31. den v sudých měsících, ale 31denní jsou právě sudé 8, 10, 12; správně má být <code>p == 1</code>.',
+  rubric:[[2,'třídy ekvivalence: co, k čemu, proč'],[3,'třídy odvozené ze specifikace, i neplatné'],[2,'vzorek z každé třídy s očekávaným výsledkem'],[2,'provedení testu: skutečný výsledek'],[1,'vyhodnocení, zda a proč byla odhalena chyba']],
+  note:'Komentář zkoušejícího: netřeba popisovat, co je funkcionální testování; stačí navrhnout třídy, z každé vybrat vzorek (den, měsíc, výsledek) a provést test s vyhodnocením, zda očekávaný výsledek odpovídá skutečnému.'},
+ {id:'wb',ch:4,pts:10,src:'zkouška 9. 1. 2026, otázka 3',
+  q:`(a) Vysvětlete rozdíl mezi funkcionálním a strukturálním testováním. (b) Na uvedené funkci předveďte strukturální testování (white box): zvolte kritérium, navrhněte testovací data a vyhodnoťte testy.<br><b>Specifikace:</b> funkce vrací true, je-li nejmenší z a, b, c menší než th.`,
+  code:['boolean f(int th, int a, int b, int c) {','  int min = a;','  if (b < min) min = b;','  if (c < min)','    min = b;','  return min < th;','}'],
+  model:'<b>(a)</b> <b>Funkcionální</b>: ověřuje, zda vstupně-výstupní chování vyhovuje specifikaci; data se odvozují ze specifikace; úplné funkcionální testování je prakticky nemožné. <b>Strukturální</b>: výběr dat je dán strukturou implementace a kritériem (pokrytí příkazů, větví, podmínek). <b>(b)</b> Kritérium <b>pokrytí příkazů</b>: data volím tak, aby se postupně vykonaly všechny příkazy. Např. (th, a, b, c) = (10, 20, 15, 12): provedou se řádky 2–6, min = 15 (řádek 5 dosadí b místo c), výsledek false, očekáváno min(20, 15, 12) = 12 &lt; 10 → false: shoda, chyba neodhalena. Test (14, 20, 15, 12): skutečně min = 15 → false, očekáváno 12 &lt; 14 → true: <b>chyba odhalena</b> na řádku 5 (má být <code>min = c</code>).',
+  rubric:[[2,'funkcionální: ze specifikace, vstup–výstup'],[2,'strukturální: ze struktury kódu, kritérium pokrytí'],[2,'zvolené kritérium a data, která ho splní'],[2,'očekávaný vs. skutečný výsledek'],[2,'systematický postup a vyhodnocení']],
+  note:'Komentář zkoušejícího: „Není důležité, zda jste chybu odhalili či ne, ale zaznamenání systematického postupu.“'},
+ {id:'sd',ch:4,pts:10,src:'zkouška 16. 12. 2025, otázka 3',
+  q:`(a) Vysvětlete statické a dynamické ověřování a pro každé uveďte jednu metodu. (b) Jednu z dynamických technik předveďte na funkci: navrhněte testovací data, ukažte je a vyhodnoťte test.<br><b>Specifikace:</b> sleva 50 (vrací 50) pro studenty do 26 let včetně, jinak 0; student je 1 nebo 0.`,
+  code:['int sleva(int vek, int student) {','  int s = 0;','  if (vek < 26 && student == 1)','    s = 50;','  return s;','}'],
+  model:'<b>(a)</b> <b>Statické</b> ověřování nevyžaduje běh systému, lze ho provádět kdykoli a na libovolném dokumentu (specifikace, návrh, kód); metoda: <b>prohlídka dokumentu</b> (code review, inspekce) nebo formální verifikace. <b>Dynamické</b> odvozuje vlastnosti z běhu programu; cílem je zvolit vstupy s velkou pravděpodobností odhalení chyby; metody: náhodné, funkcionální, strukturální testování. <b>(b)</b> Např. funkcionální testování, třídy ze specifikace: student = 0; student = 1 a věk &lt; 26; student = 1 a věk = 26 (hranice); student = 1 a věk &gt; 26. Testy (věk, student, očekáváno, skutečně): (30, 0, 0, 0), (20, 1, 50, 50), <b>(26, 1, 50, 0) ✗</b>, (40, 1, 0, 0). Hraniční test odhalil chybu: podmínka má být <code>vek &lt;= 26</code>.',
+  rubric:[[2,'statické: bez běhu, kdykoli, jakýkoli dokument + metoda'],[2,'dynamické: z běhu programu + metoda'],[2,'návrh dat (způsob volby)'],[2,'ukázka dat s očekávaným výsledkem'],[2,'vyhodnocení testu']],
+  note:'Komentář zkoušejícího: důležité bylo popsat způsob volby testovacích dat, ukázku dat a způsob vyhodnocení. Někteří místo testování provedli prohlídku dokumentu.'},
+ {id:'mut',ch:4,pts:8,src:'starší termíny (mutační testování 3×)',
+  q:`Popište mutační testování a předveďte ho na funkci abs: navrhněte dva mutanty, sadu testů a vyhodnoťte, které mutanty sada „zabije“.`,
+  code:['int abs(int x) {','  int y;','  if (x > 0)','    y = x;','  else','    y = -x;','  return y;','}'],
+  model:'Mutační testování hodnotí <b>kvalitu sady testů</b>: do programu se vnesou malé změny (mutanty, např. změna operátoru) a sada se spustí na každém mutantu. Mutant je <b>zabit</b>, když některý test dá jiný výsledek než originál. Skóre = zabití / (všichni − ekvivalentní). <b>Ekvivalentní mutant</b> se chová stejně jako originál a zabít nejde. Příklad: M1 <code>x &lt; 0</code> místo <code>x &gt; 0</code>: test x = 5 → mutant vrátí −5, zabit. M2 <code>x &gt;= 0</code>: pro x = 0 vrátí 0 stejně jako originál, je <b>ekvivalentní</b>. M3 <code>y = x</code> v else: test x = −3 → mutant −3 místo 3, zabit. Sada {5, −3} zabije M1 i M3, M2 nezabije nikdo (ekvivalentní).',
+  rubric:[[2,'princip: mutanty, hodnocení sady testů'],[2,'zabití mutantu, skóre'],[1,'ekvivalentní mutant'],[3,'ukázka mutantů a testů s vyhodnocením']]},
+ {id:'mtbf',ch:8,pts:10,src:'zkouška 19. 1. 2026, otázka 3',
+  q:`(a) Vysvětlete, co je dostupnost softwaru, MTBF, MTTF a MTTR. (b) Ve třech sledovaných obdobích po 30 dnech byly naměřeny hodnoty MTTF / MTBF: 189 / 210 h, 162 / 180 h a 171 / 180 h. Jakou nejvyšší dostupnost lze garantovat po celé smluvní období? <span class="hint">(čísla podle komentáře zkoušejícího)</span>`,
+  model:'<b>(a)</b> MTTF = střední doba do výpadku, MTTR = střední doba opravy, MTBF = MTTF + MTTR = střední doba mezi výpadky (spolehlivost). Dostupnost = pravděpodobnost, že systém v daném čase funguje = MTTF / MTBF · 100 %. <b>(b)</b> Každé období zvlášť: 189/210 = 90 %, 162/180 = 90 %, 171/180 = 95 %. Garance musí platit v každém období: <b>90 %</b>. Průměr se nepoužívá.',
+  rubric:[[1,'MTTF'],[1,'MTTR'],[2,'MTBF = MTTF + MTTR, spolehlivost'],[2,'dostupnost jako pravděpodobnost, vzorec'],[2,'výpočet po obdobích'],[2,'závěr: minimum 90 %, ne průměr']]},
+ {id:'sla',ch:8,pts:10,src:'zkouška 26. 1. 2026, otázka 3',
+  q:`(a) Vysvětlete SLA a dostupnost. (b) SLA garantuje dostupnost 90 % ve sledovaných obdobích po 30 dnech. Neplánované výpadky: 1. období 20, 40 a 12 h; 2. období 8, 26, 18 a 20 h; 3. období 29 a 32 h. Bylo SLA dodrženo? Postup komentujte.`,
+  model:'<b>(a)</b> SLA je dohoda o službách spojených s provozem IT systému; obsahuje parametry služeb a pokuty za neplnění. Parametr dostupnost = pravděpodobnost, že systém bude v čase k dispozici a funkční: MTTF / MTBF, nebo (celkový čas − výpadky + plánované odstávky) / celkový čas. <b>(b)</b> Období 30 · 24 = 720 h; 10 % = <b>72 h</b> povoleného výpadku. 1.: 20 + 40 + 12 = 72 ≤ 72 ✓. 2.: 8 + 26 + 18 + 20 = 72 ≤ 72 ✓. 3.: 29 + 32 = 61 ≤ 72 ✓. SLA bylo dodrženo; plánované výpadky by se nezapočítaly.',
+  rubric:[[2,'SLA: dohoda, parametry, sankce'],[2,'dostupnost + vzorec s vysvětlením'],[2,'720 h a povolených 72 h'],[3,'každé období zvlášť'],[1,'komentovaný závěr']],
+  note:'Komentář zkoušejícího: „Součástí musí být i komentovaný postup řešení, pouze výpočty (mnohdy chaotické) nejsou dostatečné.“'}];
+/* ---------- otázka 4 doplněná o modely, které v kapitolách nejsou jako odpovědi ---------- */
+const Q4X=[
+ {ch:5,pts:12,src:'zkouška 2. 1. 2025 a 19. 1. 2026, otázka 4',q:'Vysvětlete základní princip spirálového modelu životního cyklu. Popište jednotlivé cykly: jejich význam a činnosti prováděné v jednotlivých kvadrantech.',
+  model:'<b>Princip:</b> vývoj je rozdělen do <b>cyklů</b>, každý se věnuje ucelené části vývoje; vývoj je řízen <b>riziky</b> a kombinuje prototypování s analýzou rizik. V každém cyklu se opakují <b>4 kvadranty</b>: Q1 stanovení cílů, alternativ a omezení; Q2 vyhodnocení alternativ, <b>analýza rizik</b>, prototypování; Q3 <b>realizace</b> obsahu cyklu (tvorba a ověření); Q4 vyhodnocení a <b>plánování</b> dalšího cyklu. Neuspokojivý cyklus lze zopakovat. <b>Cykly:</b> 1. základní koncept, globální rizika, volba metod; 2. specifikace požadavků a její ověření; 3. návrh a jeho ověření; 4. implementace, testování, integrace. Produkt je až <b>na konci</b>, po cyklu nevzniká inkrement.',
+  rubric:[[3,'princip: cykly, řízení rizik'],[4,'kvadranty a jejich činnosti'],[4,'čtyři cykly a jejich význam'],[1,'produkt až na konci, ne inkrement']],
+  note:'Komentář zkoušejícího: obrázek nestačí, je i zbytečný; popis milníků a vlastností je nadbytečný; „Po cyklu nevzniká inkrement!“'},
+ {ch:5,pts:12,src:'zkouška 9. 1. 2026, otázka 4',q:'Popište principy iterativních modelů, jejich výhody a nevýhody. Jaký je rozdíl mezi inkrementálním a spirálovým modelem?',
+  model:'Základní sekvence etap se opakuje v <b>iteracích</b>. Po každé iteraci je reálný výsledek, na kterém zákazník <b>validuje a ujasňuje požadavky</b>; změny jdou do další iterace. Nevýhody: náročnější řízení, horší struktura produktu vlivem opakovaných zásahů. <b>Inkrementální</b> model stanoví na začátku části (moduly), které se vyvíjejí v samostatných iteracích a lze je předávat a integrovat postupně; moduly jsou dřív než celý systém; vyžaduje plánování a dobře definovaná rozhraní. <b>Spirálový</b> dělí vývoj na cykly podle částí vývojového procesu (koncept, požadavky, návrh, implementace), v každém se opakují analýza rizik, prototypování, vyhodnocení, plánování; produkt je až na konci.',
+  rubric:[[3,'princip iterací, validace požadavků'],[3,'výhody a nevýhody'],[3,'inkrementální model'],[3,'spirálový model a rozdíl']]}];
+/* ---------- sestavení otázek ---------- */
+function theoryPool(){const P=[];for(const n of Object.keys(BANK))BANK[n].forEach(a=>{if(a.pts===4)P.push({...a,ch:+n});});return P;}
+function q4Pool(){const P=[...Q4X];[5,6].forEach(n=>BANK[n].forEach(a=>{if(a.pts>=10)P.push({...a,ch:n});}));return P;}
+function mkTheory(not){const P=theoryPool().filter(a=>!not.includes(a.ch));const late=P.filter(a=>a.ch>=6);return pick(Math.random()<0.8&&late.length?late:P);}
+function mkConv(si,dir){const S=SCN[si];dir=dir||pick(['seq','comm']);const other=dir==='seq'?'diagram komunikace':'sekvenční diagram';
+  return {kind:'conv',ch:3,pts:10,S,dir,src:S.name,q:`Je dán ${dir==='seq'?'sekvenční diagram':'diagram komunikace'}. (a) Nakreslete odpovídající diagram tříd (s metodami a vztahy). (b) Převeďte zadaný diagram na ${other}.`,
+    rubric:[[3,'třídy, metody u příjemce zprávy'],[2,'vztahy mezi třídami (i třída bez metod)'],[3,dir==='seq'?'diagram komunikace: objekty, jedno spojení na dvojici, zprávy nad spojením':'sekvenční diagram: objekty, čáry života, zprávy v pořadí'],[2,'správné pořadí a číslování zpráv, «create»']],
+    note:'Komentář zkoušejícího: metody implementuje příjemce zprávy; v diagramu komunikace je mezi dvojicí objektů jedno spojení, nad kterým jsou všechny zprávy s pořadovými čísly (počet spojení ≠ počet zpráv). Tvorbu instancí v diagramu tříd netřeba zachycovat.'};}
+function mkErd(ti){const T=TASKS[ti];return {kind:'erd',ch:1,pts:20,T,src:T.src,q:'Navrhněte ER diagram podle zadání. Uveďte primární klíče, atributy plynoucí přímo ze specifikace, názvy vztahů, kardinalitu a členství (0..1, 1..N, 0..*).',
+  rubric:[[5,'všechny potřebné entitní množiny (chybějící EM je nejdražší chyba)'],[4,'všechny vztahy, pojmenované'],[3,'primární klíče; slabé EM s diskriminátorem'],[3,'atributy ze zadání; atributy vztahů u M:N'],[2,'kardinalita a členství'],[3,'nic navíc: bez cizích klíčů, bez nadbytečných EM a vztahů']]};}
+function exam(m){const Q=[];
+  if(m==='A'){const f=(c,re)=>({...BANK[c].find(a=>re.test(a.q)),ch:c});Q.push(f(6,/párové/));Q.push({ch:10,...BANK[10].find(a=>/[Zz]aměstnaneck/.test(a.q))}||mkTheory([6]));Q.push(Q3[0]);Q.push(Q4X[0]);Q.push(mkConv(3,'seq'));Q.push(mkErd(0));}
+  else if(m==='B'){const f=(c,re)=>({...BANK[c].find(a=>re.test(a.q)),ch:c});Q.push(f(10,/ISO/));Q.push(f(7,/dva typy/));Q.push(Q3[1]);Q.push(Q4X[1]);Q.push(mkConv(2,'comm'));Q.push(mkErd(1));}
+  else{const a=mkTheory([]);const b=mkTheory([a.ch]);Q.push(a,b);Q.push(Math.random()<0.65?pick(Q3.filter(x=>x.ch===4)):pick(Q3.filter(x=>x.ch===8)));Q.push(pick(q4Pool()));Q.push(mkConv(rnd(0,SCN.length-1)));Q.push(mkErd(rnd(0,TASKS.length-1)));}
+  return Q;}
+/* ---------- vykreslení ---------- */
+let CUR=[],submitted=false;
+function plainTask(T){return parseTagged(T.text).map(p=>esc(p.p!==undefined?p.p:p.s)).join('');}
+function card(q,i,single){const id='q'+i;
+  let given='';
+  if(q.code)given=codeHTML(q.code,{id:id+'c'});
+  if(q.kind==='conv')given=`<div class="given">${dgBox(id+'g',560)}</div>`;
+  if(q.kind==='erd')given=`<div class="box def" style="font-size:16px"><div class="lbl">Zadání · ${esc(q.T.name)}</div>${plainTask(q.T)}</div>`;
+  return `<div class="ans q" data-i="${i}"><div class="qhead"><span class="qn">${single?'':(i+1)+'.'}</span><span class="badge">${q.pts} b</span>${q.src?`<span class="badge src">${q.src}</span>`:''}</div>
+   <div class="task">${q.q}</div>${given}
+   <textarea placeholder="Odpověz celými větami. Diagram kresli na papír."></textarea>
+   ${single?'<button class="primary sm reveal1">Ukázat vzorové řešení</button>':''}
+   <div class="model"><div class="box postup" style="margin:6px 0"><div class="lbl">Vzorové řešení</div>${q.model||''}<div class="mdg"></div></div>
+   <div class="rub"><div class="hint">Zaškrtni, co máš (bodovací šablona):</div>${q.rubric.map(r=>`<label><input type="checkbox" data-p="${r[0]}"><span><b>${r[0]} b</b> · ${r[1]}</span></label>`).join('')}
+   <div>Body: <span class="pts">0</span> / ${q.pts}</div>${q.note?`<div class="box past" style="margin-top:8px"><div class="lbl">Na co si dát pozor</div>${q.note}</div>`:''}
+   <div class="chl">Zopakuj si: ${chLink(q.ch)}</div></div></div></div>`;}
+function drawGiven(q,i){if(q.kind==='conv'){const S=q.S;if(q.dir==='seq')drawSeq(document.getElementById('q'+i+'g'),{objs:S.objs,msgs:S.msgs,col:150,showNum:true});else drawComm(document.getElementById('q'+i+'g'),commModel(S,S.com));}}
+function drawModel(q,el){const box=el.querySelector('.mdg');if(!box||box.dataset.done)return;box.dataset.done=1;const i=el.dataset.i;
+  if(q.kind==='conv'){const S=q.S;box.innerHTML=`<p><b>(a) Diagram tříd</b></p>${dgBox('m'+i+'c',520)}<p><b>(b) ${q.dir==='seq'?'Diagram komunikace':'Sekvenční diagram'}</b></p>${dgBox('m'+i+'o',560)}`;
+    drawDiagram(document.getElementById('m'+i+'c'),classModel(derive(S,99),S.cpos));
+    if(q.dir==='seq')drawComm(document.getElementById('m'+i+'o'),commModel(S,S.com));else drawSeq(document.getElementById('m'+i+'o'),{objs:S.objs,msgs:S.msgs,col:150,showNum:true});}
+  if(q.kind==='erd'){const T=q.T;box.innerHTML=`${dgBox('m'+i+'e',T.minw||760)}${T.notes?`<ul>${T.notes.map(x=>'<li>'+x+'</li>').join('')}</ul>`:''}`;drawDiagram(document.getElementById('m'+i+'e'),T.model);}}
+function wire(root,list,single){root.querySelectorAll('.q').forEach(el=>{const q=list[+el.dataset.i];
+  el.querySelectorAll('.rub input').forEach(c=>c.onchange=()=>{const s=[...el.querySelectorAll('.rub input:checked')].reduce((x,i)=>x+parseFloat(i.dataset.p),0);el.querySelector('.pts').textContent=Math.round(s*10)/10;score();});
+  const b=el.querySelector('.reveal1');if(b)b.onclick=()=>{el.querySelector('.model').classList.toggle('on');drawModel(q,el);renderMath(el);};});
+  list.forEach((q,i)=>drawGiven(q,i));renderMath(root);}
+function score(){if(!submitted)return;const qs=[...document.querySelectorAll('#exam .q')];let s=0,t=0;const rows=qs.map((el,i)=>{const p=parseFloat(el.querySelector('.pts').textContent);s+=p;t+=CUR[i].pts;return `<tr><td>${i+1}.</td><td>${p} / ${CUR[i].pts} b</td><td>${chLink(CUR[i].ch)}</td></tr>`;});
+  if(CUR.length>1)window.Postup&&Postup.exam(s,t,s>=30);$('#sum').innerHTML=`<div class="big">${Math.round(s*10)/10} / ${t} b</div><div class="hint">${s>=30?'Nad hranicí 30 b.':'Pod hranicí 30 b.'} Hranice úspěchu je 30 b z 60. ER diagram (20 b) rozhoduje: řešení za 10–14 b „by zkoušející s klidným svědomím nechal projít“.</div><table>${rows.join('')}</table>`;}
+function render(m){submitted=false;clearInterval(tid);tid=null;left=null;$('#tStart').textContent='Spustit čas';setT();$('#sum').classList.remove('on');$('#ctl').style.display='';$('#oneBar').style.display='none';
+  CUR=exam(m);$('#exam').innerHTML=CUR.map((q,i)=>card(q,i,false)).join('');wire($('#exam'),CUR,false);}
+function renderOne(t){submitted=false;$('#sum').classList.remove('on');$('#ctl').style.display='none';
+  let q;if(t==='t')q=mkTheory([]);else if(t==='3')q=pick(Q3);else if(t==='4')q=pick(q4Pool());else if(t==='5')q=mkConv(rnd(0,SCN.length-1));else q=mkErd(rnd(0,TASKS.length-1));
+  CUR=[q];$('#exam').innerHTML=card(q,0,true)+'<button id="again">Další otázka tohoto typu</button>';wire($('#exam'),CUR,true);$('#again').onclick=()=>renderOne(t);}
+/* ---------- čas ---------- */
+let tid=null,left=null;
+function mins(){const v=parseInt($('#tMin').value);return isNaN(v)||v<1?106:Math.min(v,300);}
+function setT(){const s=left===null?mins()*60:left;const m=Math.floor(s/60),x=s%60;$('#tm').textContent=`${m}:${String(x).padStart(2,'0')}`;$('#tm').classList.toggle('low',left!==null&&left<600);}
+$('#tMin').oninput=()=>{if(left===null)setT();};
+$('#tStart').onclick=()=>{if(tid){clearInterval(tid);tid=null;$('#tStart').textContent='Pokračovat';return;}if(left===null)left=mins()*60;$('#tStart').textContent='Pozastavit';
+  tid=setInterval(()=>{left--;setT();if(left<=0){clearInterval(tid);tid=null;$('#tm').textContent='Čas!';$('#tStart').textContent='Spustit čas';left=null;}},1000);};
+$('#submit').onclick=()=>{submitted=true;window.Postup&&Postup.newAttempt();clearInterval(tid);tid=null;$('#tStart').textContent='Pokračovat';document.querySelectorAll('#exam .q').forEach(el=>{el.querySelector('.model').classList.add('on');drawModel(CUR[+el.dataset.i],el);});renderMath($('#exam'));$('#sum').classList.add('on');score();$('#sum').scrollIntoView({behavior:'smooth',block:'center'});};
+$$('#mode button').forEach(b=>b.onclick=()=>{$$('#mode button').forEach(x=>x.classList.toggle('on',x===b));const m=b.dataset.m;if(m==='one'){$('#oneBar').style.display='';renderOne('t');$$('#oneBar button').forEach((x,i)=>x.classList.toggle('on',i===0));}else render(m);});
+$$('#oneBar button').forEach(b=>b.onclick=()=>{$$('#oneBar button').forEach(x=>x.classList.toggle('on',x===b));renderOne(b.dataset.t);});
+/* samotest pro automatickou kontrolu: 40 náhodných zkoušek a obě modelové */
+window._genSelfTest=()=>{const e=[];try{for(let k=0;k<40;k++){const Q=exam('rnd');if(Q.length!==6)e.push('počet');Q.forEach((q,i)=>{if(!q||!q.q||!q.rubric)e.push('otázka '+(i+1)+' chybí');});if(Q[0].ch===Q[1].ch)e.push('stejná kapitola');}
+  ['A','B'].forEach(m=>{const Q=exam(m);Q.forEach((q,i)=>{if(!q||!q.q)e.push(m+' otázka '+(i+1));});});}catch(x){e.push('výjimka '+x);}return e;};
+window.addEventListener('load',()=>{render('rnd');});
+</script>
+<script src="../postup.js" data-page="IUS/trenazer"></script>
+</body>
+</html>

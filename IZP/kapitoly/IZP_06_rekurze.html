@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IZP 6 · Rekurze</title>
+<meta name="claude:search" content="Kapitola 6 studijního průvodce Základy programování (IZP), VUT FIT: rekurze v C: ukončovací podmínka, rekurzivní krok, pořadí výpisu před a po volání, zásobník volání, závorky ((())), posloupnost 0 až n, střídání závorek ([{}]), Fibonacci a jeho problém s velkým n. Krokovač zásobníku, strom volání, psaní rekurzivních funkcí s testy, generátor.">
+<style>
+:root{
+  --bg:#0f1117;--card:#171a23;--card2:#1c202b;--line:#262b38;--text:#e6e8ee;--muted:#9aa3b2;
+  --def:#7aa2f7;--veta:#bb9af7;--postup:#9ece6a;--past:#f7768e;--tip:#e0af68;
+  --r:14px;--sh:0 6px 24px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+a{color:var(--def)}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line);background:#0c0e13}
+nav.side .brand{font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+nav.side .ch{font-weight:700;font-size:19px;line-height:1.3;margin-bottom:22px}
+nav.side a{display:block;color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:9px;font-size:15px;border-left:3px solid transparent;transition:all .18s}
+nav.side a:hover{color:var(--text);background:#151821}
+nav.side .pn a{display:inline;padding:0;border:0;font-size:13px;color:var(--def);text-decoration:none}nav.side .pn a:hover{background:none;text-decoration:underline}
+nav.side a.active{color:var(--text);background:#171b26;border-left-color:var(--def)}
+nav.side .progress{height:4px;background:var(--line);border-radius:4px;margin:18px 0 6px;overflow:hidden}
+nav.side .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--veta));transition:width .2s}
+main{padding:40px 28px 120px}
+.wrap{max-width:760px;margin:0 auto}
+.wide{max-width:980px;margin:0 auto}
+section{padding-top:28px;margin-bottom:28px;scroll-margin-top:12px}
+h1{font-size:38px;line-height:1.15;margin:.2em 0 .3em;letter-spacing:-.01em}
+h2{font-size:27px;margin:0 0 .6em;letter-spacing:-.005em}
+h2 .num{color:var(--muted);font-weight:500;margin-right:.35em}
+h3{font-size:20px;margin:1.4em 0 .5em}
+p{margin:.6em 0}
+.muted{color:var(--muted)}
+.badge{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:#1f2430;border:1px solid var(--line);color:var(--muted);margin:0 6px 6px 0;white-space:nowrap}
+.badge.star{color:var(--tip);border-color:#4a3d25}
+.badge.src{color:var(--postup);border-color:#2f4523}
+.hero{background:radial-gradient(1200px 300px at 10% -20%,rgba(122,162,247,.18),transparent),radial-gradient(800px 300px at 100% 0,rgba(187,154,247,.14),transparent),var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--sh)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;box-shadow:var(--sh);margin:16px 0}
+.box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--def);border-radius:var(--r);padding:14px 20px;margin:16px 0;box-shadow:var(--sh)}
+.box>.lbl{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.box.def{border-left-color:var(--def)}.box.def>.lbl{color:var(--def)}
+.box.veta{border-left-color:var(--veta)}.box.veta>.lbl{color:var(--veta)}
+.box.postup{border-left-color:var(--postup)}.box.postup>.lbl{color:var(--postup)}
+.box.past{border-left-color:var(--past)}.box.past>.lbl{color:var(--past)}
+.box.tip{border-left-color:var(--tip)}.box.tip>.lbl{color:var(--tip)}
+.box ol,.box ul{margin:.4em 0;padding-left:1.3em}
+.ex{font-size:.94em;color:var(--muted);margin-top:.4em}
+.ex b{color:var(--text)}
+.ok{color:var(--postup)}.bad{color:var(--past)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.must li{margin:.25em 0}
+.must .badge{margin:0 0 0 6px;font-size:12px;padding:1px 8px}
+/* buttons */
+button,.btn{font:inherit;font-size:15px;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#1f2430;color:var(--text);padding:7px 14px;transition:all .16s}
+button:hover{border-color:#3a4256;background:#252b39}
+button.primary{background:var(--def);color:#0f1117;border-color:var(--def);font-weight:600}
+button.primary:hover{filter:brightness(1.08)}
+button.ghost{background:transparent}
+button:disabled{opacity:.4;cursor:default}
+input[type=text],input[type=number]{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 10px;width:90px}
+input:focus{outline:none;border-color:var(--def)}
+input[type=range]{accent-color:var(--def);width:100%}
+/* steps */
+.steps{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--postup);border-radius:var(--r);padding:16px 20px;margin:18px 0;box-shadow:var(--sh)}
+.steps .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.steps .title{font-weight:700}
+.steps .task{margin:.5em 0 .8em;padding:10px 14px;background:#12151d;border-radius:10px;border:1px dashed var(--line)}
+.steps .step{display:none;padding:10px 0 10px 42px;position:relative;border-top:1px solid #1f2430;animation:fade .22s ease}
+.steps .step.on{display:block}
+.steps .step::before{content:attr(data-n);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:#1f2a1a;color:var(--postup);font-weight:700;font-size:14px;display:grid;place-items:center}
+.steps .step.final::before{content:"✓";background:var(--postup);color:#0f1117}
+.steps .ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* reveal */
+details.reveal{background:#12151d;border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 14px}
+details.reveal>summary{cursor:pointer;padding:9px 0;color:var(--muted);font-size:15px;list-style:none}
+details.reveal>summary::before{content:"▸ ";transition:.15s}
+details.reveal[open]>summary::before{content:"▾ "}
+details.reveal[open]>summary{color:var(--text)}
+details.reveal>div{padding:0 0 12px}
+.prob{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:14px 0;box-shadow:var(--sh)}
+.prob .q{margin-bottom:6px}
+.lvl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;margin-right:8px}
+.lvl.l1{background:#1d2b1a;color:var(--postup)}.lvl.l2{background:#2e2716;color:var(--tip)}.lvl.l3{background:#2d1820;color:var(--past)}
+/* viz */
+.viz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0;box-shadow:var(--sh)}
+.viz .vgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.viz svg{width:100%;height:auto;background:#0c0e13;border-radius:12px;border:1px solid var(--line);touch-action:none;user-select:none}
+.viz .panel{font-size:15px}
+.readout{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:#12151d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+.readout .k{color:var(--muted)}
+.status{margin-top:10px;padding:8px 12px;border-radius:10px;font-weight:600;font-size:14.5px;background:#1f2430;transition:all .2s}
+.status.good{background:#1d2b1a;color:var(--postup)}
+.status.warn{background:#2e2716;color:var(--tip)}
+.toggles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.toggles label{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;background:#12151d;padding:4px 10px;border-radius:99px;border:1px solid var(--line);cursor:pointer}
+.handle{cursor:grab}
+.handle:active{cursor:grabbing}
+/* quiz */
+.quiz .qitem{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:12px 0}
+.quiz .opts{display:grid;gap:7px;margin-top:8px}
+.quiz .opt{text-align:left;background:#12151d}
+.quiz .opt.right{border-color:var(--postup);background:#1a2617}
+.quiz .opt.wrong{border-color:var(--past);background:#2a1820}
+.quiz .expl{display:none;margin-top:10px;font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.quiz .expl.on{display:block;animation:fade .2s}
+.score{position:sticky;bottom:14px;display:inline-block;background:#1f2430;border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-weight:600}
+/* generator */
+.gen .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.gen .typebtn.sel{border-color:var(--def);color:var(--def)}
+.gen .task{font-size:18px;padding:14px 16px;background:#12151d;border-radius:12px;border:1px dashed var(--line);margin:10px 0}
+.gen .fb{margin-top:8px;font-weight:600}
+.streak{color:var(--tip);font-weight:700}
+/* summary */
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sumgrid .box{margin:0}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.katex{font-size:1.06em}
+.katex-display{margin:.7em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.mobilebar{display:none}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  main{min-width:0;overflow-x:clip}
+  .badge{white-space:normal}
+  table.t{display:block;overflow-x:auto;position:relative}
+  .prob,.box,.steps,.hero li,.card{overflow-x:auto}
+  nav.side{display:none}
+  .mobilebar{display:flex;position:sticky;top:0;z-index:5;background:#0c0e13ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 12px;gap:6px;overflow-x:auto}
+  .mobilebar a{white-space:nowrap;font-size:13px;color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+  .mobilebar a.active{color:var(--text);border-color:var(--def)}
+  main{padding:20px 14px 80px}
+  h1{font-size:30px}
+  .viz .vgrid,.grid2,.grid3,.sumgrid{grid-template-columns:1fr}
+  .hero{padding:22px}
+}
+@media print{
+  :root{--bg:#fff;--card:#fff;--card2:#fff;--line:#ccc;--text:#111;--muted:#444}
+  body{background:#fff;color:#111;font-size:12pt}
+  nav.side,.mobilebar,.steps .ctrl,.gen,.viz .toggles,button{display:none!important}
+  .layout{display:block}
+  .steps .step{display:block!important}
+  .quiz .expl{display:block}
+  .card,.box,.steps,.prob,.viz,.hero,.quiz .qitem{box-shadow:none;background:#fff}
+  section{break-inside:avoid-page}
+}
+
+/* ---- IZP: kód, doplňování, krokovač ---- */
+pre.code{background:#0c0e13;border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow-x:auto;font:14.5px/1.55 "JetBrains Mono",ui-monospace,Consolas,monospace;margin:12px 0;position:relative;tab-size:4;white-space:pre}
+pre.code code{font:inherit;font-size:inherit}
+pre.code .ctitle{position:absolute;top:6px;right:10px;font-size:11.5px;color:var(--muted);font-family:Inter,system-ui,sans-serif;letter-spacing:.04em}
+pre.code.bad{border-color:#5a2a35}pre.code.good{border-color:#2f4523}
+.hk{color:#bb9af7}.ht{color:#7aa2f7}.hn{color:#e0af68}.hs{color:#9ece6a}.hc{color:#6b7385;font-style:italic}.hf{color:#7dcfff}.hp{color:#f7768e}
+:not(pre)>code{background:#1a1e29;border:1px solid #232838;border-radius:6px;padding:1px 6px;font-size:.86em}
+.fill{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tip);border-radius:var(--r);padding:14px 18px;margin:18px 0;box-shadow:var(--sh)}
+.fhead{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-bottom:4px}
+.fhead .badge{margin:0}
+.ftask{margin:6px 0 4px}
+.fill .ctrl,.tracer .ctrl{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+input.blank{font:inherit;font-size:14px;background:#191d10;border:1px dashed var(--tip);color:#f3e6c8;border-radius:5px;padding:0 4px;margin:0 1px;height:1.45em;vertical-align:baseline;max-width:100%}
+input.blank:focus,textarea.blank:focus{outline:none;border-style:solid;background:#22281a}
+textarea.blank{display:block;width:100%;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;background:#151a0f;border:1px dashed var(--tip);color:#f3e6c8;border-radius:8px;padding:8px 10px;margin:4px 0;resize:vertical;white-space:pre;tab-size:4}
+pre.fillcode{white-space:pre-wrap;word-break:break-word}
+.tres{margin-top:10px;padding:8px 12px;border-radius:10px;font-weight:600;font-size:15px;background:#1f2430}
+.tres.good{background:#1d2b1a;color:var(--postup)}.tres.bad{background:#2d1820;color:var(--past)}.tres.warn{background:#2e2716;color:var(--tip)}
+ul.tlist{list-style:none;padding:0;margin:8px 0 0;font-size:14.5px;font-family:"JetBrains Mono",ui-monospace,monospace}
+ul.tlist li{padding:3px 0;border-bottom:1px solid #1f2430;overflow-wrap:anywhere}
+ul.tlist li.ok{color:#b7d99a}ul.tlist li.bad{color:#f5a3b2}
+.fsol mark{background:rgba(158,206,106,.16);color:inherit;border-radius:4px;padding:0 2px;outline:1px solid rgba(158,206,106,.35)}
+.fexpl{font-size:15px;color:var(--muted);margin:6px 0}
+.fhint{margin-top:8px;padding:8px 12px;background:#2e2716;border-radius:10px;font-size:15px}
+/* krokovač */
+.tracer{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:18px 0;box-shadow:var(--sh)}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start}
+pre.tcode{max-height:460px;overflow:auto;padding:8px 0;margin:0;white-space:pre}
+pre.tcode .ln{display:block;padding:0 12px 0 0;border-left:3px solid transparent;transition:background .15s}
+pre.tcode .ln i{display:inline-block;width:3.2ch;text-align:right;margin-right:12px;color:#4a5163;font-style:normal;user-select:none}
+pre.tcode .ln.cur{background:rgba(224,175,104,.14);border-left-color:var(--tip)}
+.lbl2{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:2px 0 6px}
+.stack{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.frame{background:#12151d;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px}
+.frame.top{border-color:var(--def)}
+.frame .fn{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700;color:var(--def);font-size:13.5px;margin-bottom:4px}
+.frame:not(.top){opacity:.75}
+.frame table{border-collapse:collapse;width:100%;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px}
+.frame td{padding:3px 6px;border-top:1px solid #1d2230;vertical-align:middle}
+.frame td:first-child{color:var(--muted);width:1%;white-space:nowrap}
+.frame tr.chg td:last-child{background:rgba(224,175,104,.16);border-radius:4px}
+.frame tr.new td:first-child{color:var(--postup)}
+.unk{color:#6b7385}.ptr{color:#7dcfff}
+.cells{display:inline-flex;flex-wrap:wrap;gap:3px}
+.cell{display:inline-flex;flex-direction:column;align-items:center;min-width:2.4em}
+.cell i{font-size:10.5px;color:#4a5163;font-style:normal}
+.cell b{display:block;min-width:2.2em;text-align:center;padding:2px 5px;background:#1a1e29;border:1px solid #2b3142;border-radius:5px;font-weight:500}
+.cell u{text-decoration:none;font-size:11px;color:#7dcfff;font-weight:700}
+.cell.end b{background:transparent;border-style:dashed}
+table.mtx{border-collapse:collapse}table.mtx td,table.mtx th{border:1px solid #2b3142;padding:1px 7px;text-align:center;font-weight:500}table.mtx th{color:#4a5163;font-size:11px;border:0}
+.heap{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.heap .lbl2{width:100%;margin:0}
+.heap .node{background:#141a26;border:1px solid #2c3a55;border-radius:10px;padding:6px 10px;font:13px/1.5 "JetBrains Mono",ui-monospace,monospace;display:flex;flex-direction:column}
+.heap .node b{color:#7dcfff}.heap .node.freed{opacity:.45;border-style:dashed}
+pre.tout{background:#0c0e13;border:1px solid var(--line);border-radius:8px;min-height:2.2em;margin:0 0 8px;padding:6px 10px;font:13.5px/1.5 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap;color:#c8d3a8}
+.tnote{font-size:14.5px}.tnotebox{background:#2e2716;border-radius:8px;padding:6px 10px}
+.tracer input[type=range]{flex:1;min-width:120px}
+/* generátor */
+.gen .task{font-size:16.5px}
+.gen .ans{display:flex;flex-wrap:wrap;gap:10px 18px;margin:8px 0}
+.gen .ans label{display:flex;gap:8px;align-items:center;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14.5px}
+.gen .ans input{width:auto;font-family:"JetBrains Mono",ui-monospace,monospace}
+input.okin{border-color:var(--postup)!important}input.badin{border-color:var(--past)!important}
+.gen .gsol{margin-top:10px;padding:10px 14px;background:#12151d;border-radius:10px;border:1px solid var(--line)}
+/* řazení aktivit */
+.order .olist{display:grid;gap:6px;margin:10px 0}
+.oitem{display:flex;gap:12px;align-items:center;text-align:left;background:#12151d}
+.oitem .onum{min-width:2.4em;height:1.9em;border-radius:7px;border:1px dashed #3a4256;display:grid;place-items:center;font-weight:700;color:var(--tip);font-size:14px}
+.oitem.on{border-color:var(--tip)}.oitem.on .onum{border-style:solid;border-color:var(--tip)}
+ol.omodel{margin:8px 0;padding-left:1.4em}ol.omodel li{margin:3px 0}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cmp>div>.lbl2{margin-top:6px}
+@media (max-width:900px){.tgrid,.cmp{grid-template-columns:minmax(0,1fr)}pre.tcode{max-height:300px}pre.code{font-size:13px}.fill,.tracer{padding:12px}}
+@media print{.fill .ctrl,.tracer .ctrl,.order .row{display:none!important}.fsol{display:block!important}pre.code{background:#f6f6f6;border-color:#ccc}.hk,.ht,.hn,.hs,.hc,.hf,.hp{color:#111}}
+
+pre,code,pre *,input,textarea,.tlist,.frame,.heap,.cells,.gen .ans{font-variant-ligatures:none!important;font-feature-settings:'liga' 0,'calt' 0,'dlig' 0!important}
+
+.pnbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;margin-top:40px;font-size:15px}
+.pnbar a{text-decoration:none}
+</style>
+<script>
+/* ===== MiniC: malý interpret podmnožiny jazyka C pro kontrolu cvičení a krokování ===== */
+const MiniC=(()=>{
+class CErr extends Error{constructor(m,line){super(m);this.cline=line;}}
+class Dbl{constructor(v,f){this.v=f?Math.fround(v):v;this.f=!!f;}}
+class Ptr{constructor(base,key,off){this.base=base;this.key=key;this.off=off||0;}}
+const isD=x=>x instanceof Dbl, isP=x=>x instanceof Ptr;
+const isStruct=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&!isD(x)&&!isP(x);
+const num=x=>{if(isD(x))return x.v;if(typeof x==='number')return x;if(x===true)return 1;if(x===false)return 0;if(x===null)return 0;throw new CErr('očekávalo se číslo, je tu '+show(x));};
+const truthy=x=>{if(x===null||x===undefined)return false;if(isD(x))return x.v!==0;if(typeof x==='number')return x!==0;return true;};
+const BASET=['int','unsigned','signed','char','short','long','float','double','void','bool','_Bool','size_t','uint64_t','int64_t','uint32_t','int32_t','uint8_t','FILE'];
+const QUAL=['const','static','volatile','register','extern','inline'];
+const KW=new Set(['if','else','while','for','do','return','break','continue','struct','enum','typedef','sizeof','switch','case','default',...BASET,...QUAL]);
+const OPS=['<<=','>>=','...','->','++','--','<<','>>','<=','>=','==','!=','&&','||','+=','-=','*=','/=','%=','&=','|=','^=','+','-','*','/','%','<','>','=','!','~','&','|','^','?',':','(',')','[',']','{','}',',',';','.'];
+function lex(src){
+  const T=[];let i=0,line=1;const macros={};const n=src.length;
+  while(i<n){const c=src[i];
+    if(c==='\n'){line++;i++;continue;}
+    if(/\s/.test(c)){i++;continue;}
+    if(c==='/'&&src[i+1]==='/'){while(i<n&&src[i]!=='\n')i++;continue;}
+    if(c==='/'&&src[i+1]==='*'){i+=2;while(i<n&&!(src[i]==='*'&&src[i+1]==='/')){if(src[i]==='\n')line++;i++;}i+=2;continue;}
+    if(c==='#'){let j=i;while(j<n&&src[j]!=='\n')j++;const d=src.slice(i,j).match(/^#\s*define\s+([A-Za-z_]\w*)\s+(.*)$/);if(d){macros[d[1]]=lex(d[2]).filter(t=>t.t!=='eof').map(t=>({...t,line}));}i=j;continue;}
+    if(/[0-9]/.test(c)||(c==='.'&&/[0-9]/.test(src[i+1]))){
+      let m=src.slice(i).match(/^(0[xX][0-9a-fA-F]+|[0-9]*\.[0-9]+(?:[eE][-+]?[0-9]+)?|[0-9]+\.(?:[eE][-+]?[0-9]+)?|[0-9]+[eE][-+]?[0-9]+|[0-9]+)([uUlLfF]*)/);
+      const s=m[1];const fl=/[.eE]/.test(s)&&!/^0[xX]/.test(s);
+      T.push({t:'num',v:fl?parseFloat(s):parseInt(s),fl,fsuf:/f/i.test(m[2]),line});i+=m[0].length;continue;}
+    if(c==="'"){let j=i+1,v;if(src[j]==='\\'){const e=src[j+1];v={n:10,t:9,'0':0,'\\':92,"'":39,'"':34,r:13}[e];if(v===undefined)v=e.charCodeAt(0);j+=2;}else{v=src.charCodeAt(j);j++;}
+      if(src[j]!=="'")throw new CErr('neukončený znakový literál',line);T.push({t:'num',v,ch:true,line});i=j+1;continue;}
+    if(c==='"'){let j=i+1,s='';while(j<n&&src[j]!=='"'){if(src[j]==='\\'){const e=src[j+1];s+={n:'\n',t:'\t','0':'\0','\\':'\\','"':'"',"'":"'"}[e]??e;j+=2;}else{if(src[j]==='\n')throw new CErr('neukončený řetězec',line);s+=src[j++];}}
+      T.push({t:'str',v:s,line});i=j+1;continue;}
+    if(/[A-Za-z_]/.test(c)){let j=i;while(j<n&&/\w/.test(src[j]))j++;const w=src.slice(i,j);
+      if(macros[w])T.push(...macros[w].map(t=>({...t,line})));else T.push({t:KW.has(w)?'kw':'id',v:w,line});i=j;continue;}
+    let op=OPS.find(o=>src.startsWith(o,i));if(!op)throw new CErr('neznámý znak „'+c+'“',line);
+    T.push({t:'op',v:op,line});i+=op.length;}
+  T.push({t:'eof',v:'konec kódu',line});return T;
+}
+/* ---------------- parser ---------------- */
+function parse(src,opt={}){
+  const T=lex(src);let p=0;const types=new Set(opt.types||[]);const enums=Object.assign({},opt.enums||{});const funcs={};const globals=[];
+  const peek=(k=0)=>T[p+k],nx=()=>T[p++];
+  const is=(v,k=0)=>{const t=T[p+k];return t&&(t.t==='op'||t.t==='kw')&&t.v===v;};
+  const eat=v=>{if(is(v)){p++;return true;}return false;};
+  const need=v=>{if(!eat(v)){const t=peek();throw new CErr('čekal jsem „'+v+'“, ale je tu „'+t.v+'“',t.line);}};
+  const isTypeAt=k=>{const t=T[p+k];if(!t)return false;if(t.t==='kw'&&(BASET.includes(t.v)||QUAL.includes(t.v)||t.v==='struct'||t.v==='enum'))return true;return t.t==='id'&&types.has(t.v);};
+  function parseBase(){let name=null,uns=false,ptrish=false;let any=false;
+    for(;;){const t=peek();
+      if(t.t==='kw'&&QUAL.includes(t.v)){p++;continue;}
+      if(t.t==='kw'&&(t.v==='struct'||t.v==='enum')){p++;const kind=t.v;let tag=null;if(peek().t==='id'){tag=nx().v;types.add(tag);}
+        if(is('{')){if(kind==='enum')parseEnumBody();else skipBraces();}name=kind==='enum'?'int':'struct';any=true;continue;}
+      if(t.t==='kw'&&BASET.includes(t.v)){p++;any=true;if(t.v==='unsigned'||t.v==='size_t'||t.v==='uint32_t'||t.v==='uint8_t')uns=true;
+        if(['float','double','char','bool','_Bool','void','FILE'].includes(t.v))name=t.v==='_Bool'?'bool':t.v;else if(['long','uint64_t','int64_t','size_t'].includes(t.v))name='long';else if(!name||name==='int')name='int';continue;}
+      if(!any&&t.t==='id'&&types.has(t.v)){p++;any=true;name='struct';continue;}
+      break;}
+    if(!any)throw new CErr('čekal jsem datový typ, je tu „'+peek().v+'“',peek().line);
+    if(name==='int'&&uns)name='unsigned';if(name==='long'&&uns)name='ulong';return name;}
+  function skipBraces(){need('{');let d=1;while(d>0){const t=nx();if(t.t==='eof')throw new CErr('chybí }',t.line);if(t.t==='op'&&t.v==='{')d++;if(t.t==='op'&&t.v==='}')d--;}}
+  function parseEnumBody(){need('{');let v=0;while(!eat('}')){const id=nx();if(id.t!=='id')throw new CErr('chyba v enum',id.line);if(eat('=')){const e=parseAssign();v=num(constEval(e));}enums[id.v]=v++;eat(',');}}
+  function constEval(e){const M=new Machine({funcs:{},enums,globals:[]});return M.ev(e,M.globalScope);}
+  function parseDeclarator(base){let ptr=0;while(eat('*')){ptr++;while(peek().t==='kw'&&QUAL.includes(peek().v))p++;}
+    let fnptr=false;const t=nx();if(t.t!=='id')throw new CErr('čekal jsem jméno proměnné, je tu „'+t.v+'“',t.line);
+    const dims=[];while(eat('[')){if(is(']')){p++;dims.push(null);}else{dims.push(parseExpr());need(']');}}
+    return {name:t.v,ptr,dims,base,line:t.line};}
+  function typeMeta(d){if(d.dims.length)return {t:'array',et:d.ptr?'ptr':d.base,dims:d.dims};if(d.ptr)return {t:'ptr',to:d.base};return {t:d.base};}
+  function parseInit(){if(is('{')){p++;const items=[];while(!eat('}')){items.push(parseInit());if(!eat(',')){need('}');break;}}return {k:'init',items};}return parseAssign();}
+  function parseDecl(){const line=peek().line;const base=parseBase();const ds=[];
+    if(is(';')){p++;return {k:'empty',line};}
+    do{const d=parseDeclarator(base);let init=null;if(eat('='))init=parseInit();ds.push({...d,meta:typeMeta(d),init});}while(eat(','));
+    return {k:'decl',ds,line};}
+  // ---- expressions
+  const BIN={'||':4,'&&':5,'|':6,'^':7,'&':8,'==':9,'!=':9,'<':10,'>':10,'<=':10,'>=':10,'<<':11,'>>':11,'+':12,'-':12,'*':13,'/':13,'%':13};
+  const ASG=new Set(['=','+=','-=','*=','/=','%=','<<=','>>=','&=','|=','^=']);
+  function parseExpr(){let e=parseAssign();while(is(',')){const line=nx().line;e={k:'comma',a:e,b:parseAssign(),line};}return e;}
+  function parseAssign(){const l=parseCond();const t=peek();if(t.t==='op'&&ASG.has(t.v)){p++;return {k:'asg',op:t.v,l,r:parseAssign(),line:t.line};}return l;}
+  function parseCond(){const c=parseBin(4);if(is('?')){const line=nx().line;const a=parseExpr();need(':');const b=parseCond();return {k:'cond',c,a,b,line};}return c;}
+  function parseBin(minP){let l=parseUnary();for(;;){const t=peek();const pr=t.t==='op'?BIN[t.v]:undefined;if(pr===undefined||pr<minP)return l;p++;const r=parseBin(pr+1);l={k:'bin',op:t.v,l,r,line:t.line};}}
+  function parseUnary(){const t=peek();
+    if(t.t==='op'&&['-','+','!','~','*','&'].includes(t.v)){p++;return {k:'un',op:t.v,e:parseUnary(),line:t.line};}
+    if(t.t==='op'&&(t.v==='++'||t.v==='--')){p++;return {k:'pre',op:t.v,e:parseUnary(),line:t.line};}
+    if(t.t==='kw'&&t.v==='sizeof'){p++;if(is('(')&&isTypeAt(1)){p++;parseBase();while(eat('*'));while(eat('[')){parseExpr();need(']');}need(')');}else parseUnary();return {k:'num',v:1,line:t.line};}
+    if(is('(')&&isTypeAt(1)){p++;const base=parseBase();let ptr=0;while(eat('*'))ptr++;need(')');return {k:'cast',to:ptr?'ptr':base,e:parseUnary(),line:t.line};}
+    return parsePost();}
+  function parsePost(){let e=parsePrim();for(;;){const t=peek();
+    if(is('[')){p++;const i=parseExpr();need(']');e={k:'idx',a:e,i,line:t.line};continue;}
+    if(is('(')){p++;const args=[];if(!is(')')){do{args.push(parseAssign());}while(eat(','));}need(')');e={k:'call',f:e,args,line:t.line};continue;}
+    if(is('.')||is('->')){p++;const id=nx();if(id.t!=='id')throw new CErr('čekal jsem jméno položky struktury',id.line);e={k:t.v==='.'?'dot':'arrow',a:e,f:id.v,line:t.line};continue;}
+    if(is('++')||is('--')){p++;e={k:'post',op:t.v,e,line:t.line};continue;}
+    return e;}}
+  function parsePrim(){const t=nx();
+    if(t.t==='num')return {k:'num',v:t.v,fl:t.fl,fsuf:t.fsuf,line:t.line};
+    if(t.t==='str'){let s=t.v;while(peek().t==='str')s+=nx().v;return {k:'str',v:s,line:t.line};}
+    if(t.t==='id'){if(t.v==='NULL')return {k:'null',line:t.line};if(t.v==='true')return {k:'num',v:1,line:t.line};if(t.v==='false')return {k:'num',v:0,line:t.line};
+      if(t.v in enums)return {k:'num',v:enums[t.v],line:t.line};return {k:'var',n:t.v,line:t.line};}
+    if(t.t==='op'&&t.v==='('){const e=parseExpr();need(')');return e;}
+    throw new CErr(t.t==='eof'?'kód náhle končí (chybí výraz nebo středník?)':'nečekaný symbol „'+t.v+'“',t.line);}
+  // ---- statements
+  function parseStmt(){const t=peek();
+    if(is('{'))return parseBlock();
+    if(is(';')){p++;return {k:'empty',line:t.line};}
+    if(t.t==='kw'){
+      if(t.v==='if'){p++;need('(');const c=parseExpr();need(')');const a=parseStmt();let b=null;if(eat('else'))b=parseStmt();return {k:'if',c,a,b,line:t.line};}
+      if(t.v==='while'){p++;need('(');const c=parseExpr();need(')');return {k:'while',c,body:parseStmt(),line:t.line};}
+      if(t.v==='do'){p++;const body=parseStmt();need('while');need('(');const c=parseExpr();need(')');need(';');return {k:'do',c,body,line:t.line};}
+      if(t.v==='for'){p++;need('(');let init=null;if(!is(';')){init=isTypeAt(0)?parseDecl():{k:'expr',e:parseExpr(),line:t.line};}need(';');const c=is(';')?null:parseExpr();need(';');const s=is(')')?null:parseExpr();need(')');return {k:'for',init,c,s,body:parseStmt(),line:t.line};}
+      if(t.v==='return'){p++;const e=is(';')?null:parseExpr();need(';');return {k:'ret',e,line:t.line};}
+      if(t.v==='break'){p++;need(';');return {k:'brk',line:t.line};}
+      if(t.v==='continue'){p++;need(';');return {k:'cnt',line:t.line};}
+      if(t.v==='switch')throw new CErr('switch tento kontrolor neumí, přepiš na if/else',t.line);
+    }
+    if(isTypeAt(0)&&!(peek().t==='id'&&peek(1).t==='op'&&['=','.','->','[','(','++','--',')',';',',','+=','-='].includes(peek(1).v))){const d=parseDecl();need(';');return d;}
+    const e=parseExpr();need(';');return {k:'expr',e,line:t.line};}
+  function parseBlock(){const line=peek().line;need('{');const body=[];while(!is('}')){if(peek().t==='eof')throw new CErr('chybí uzavírací závorka }',peek().line);body.push(parseStmt());}const eline=nx().line;return {k:'block',body,line,eline};}
+  // ---- top level
+  while(peek().t!=='eof'){
+    if(is(';')){p++;continue;}
+    if(is('typedef')){p++;let d=0;let last=null;while(true){const t=nx();if(t.t==='eof')throw new CErr('neukončený typedef',t.line);
+        if(t.t==='kw'&&t.v==='enum'&&(is('{')||(peek().t==='id'&&is('{',1)))){if(peek().t==='id')p++;parseEnumBody();continue;}
+        if(t.t==='kw'&&t.v==='struct'&&peek().t==='id'){types.add(peek().v);}
+        if(t.t==='op'&&t.v==='{')d++;else if(t.t==='op'&&t.v==='}')d--;else if(t.t==='op'&&t.v===';'&&d===0)break;else if(t.t==='id'&&d===0)last=t.v;}
+      if(last)types.add(last);continue;}
+    const line=peek().line;const base=parseBase();if(eat(';'))continue;
+    const d=parseDeclarator(base);
+    if(is('(')){p++;const params=[];if(!is(')')){if(is('void')&&is(')',1))p++;else do{const pb=parseBase();if(is(',')||is(')')){params.push({name:'_'+params.length,meta:{t:pb}});continue;}const pd=parseDeclarator(pb);params.push({name:pd.name,meta:pd.dims.length?{t:'ptr',to:pb}:typeMeta(pd)});}while(eat(','));}need(')');
+      const rmeta=d.ptr?{t:'ptr',to:base}:{t:base};
+      if(eat(';'))continue;const body=parseBlock();funcs[d.name]={name:d.name,params,body,rmeta,line};continue;}
+    let init=null;if(eat('='))init=parseInit();globals.push({k:'decl',ds:[{...d,meta:typeMeta(d),init}],line});
+    while(eat(',')){const d2=parseDeclarator(base);let i2=null;if(eat('='))i2=parseInit();globals.push({k:'decl',ds:[{...d2,meta:typeMeta(d2),init:i2}],line});}
+    need(';');}
+  return {funcs,enums,globals,types};
+}
+/* ---------------- runtime ---------------- */
+const RET={},BRK={k:'brk'},CNT={k:'cnt'};
+class Scope{constructor(parent,fn){this.vals={};this.meta={};this.parent=parent;this.fn=fn;}}
+let OBJID=new WeakMap(),objN=0;
+function oid(o){if(!OBJID.has(o))OBJID.set(o,++objN);return OBJID.get(o);}
+function fmtD(x){const v=isD(x)?x.v:x;if(isD(x)&&x.f){return String(parseFloat(v.toPrecision(9)));}return String(parseFloat(v.toPrecision(12)));}
+function show(v,depth=0){if(v===undefined)return '?';if(v===null)return 'NULL';if(isD(v))return fmtD(v);if(typeof v==='number')return String(v);if(typeof v==='string')return '"'+v.replace(/\0[\s\S]*$/,'')+'"';
+  if(isP(v)){if(Array.isArray(v.base))return '→ '+(v.base.__n||'')+'['+v.key+']';return '→ '+(v.base.__n?v.base.__n+'.':'')+v.key+(v.off?(v.off>0?' + ':' − ')+Math.abs(v.off):'');}
+  if(Array.isArray(v)){if(depth>1)return '[…]';return '{'+v.map(x=>show(x,depth+1)).join(', ')+'}';}
+  if(typeof v==='object'){const o=v.__ref||v;if(depth>0)return '→ #'+oid(o);return '#'+oid(o)+' {'+Object.keys(v).filter(k=>k[0]!=='_').map(k=>k+': '+show(v[k],1)).join(', ')+'}';}
+  return String(v);}
+function conv(v,m){if(!m||v===undefined)return v;switch(m.t){
+  case 'int':if(isD(v))return Math.trunc(v.v)|0;if(typeof v==='number')return v|0;return v;
+  case 'unsigned':if(isD(v))return Math.trunc(v.v)>>>0;if(typeof v==='number')return v>>>0;return v;
+  case 'char':if(typeof v==='number'||isD(v)){const x=Math.trunc(num(v));return (x<<24)>>24;}return v;
+  case 'bool':return truthy(v)?1:0;
+  case 'long':if(isD(v))return Math.trunc(v.v);return v;
+  case 'ulong':if(isD(v))return Math.trunc(v.v);if(typeof v==='number'&&v<0)return v+18446744073709551616;return v;
+  case 'float':return new Dbl(num(v),true);
+  case 'double':return new Dbl(num(v),false);
+  case 'struct':if(isStruct(v))return Object.assign({},v);return v;
+  default:return v;}}
+const BUILTIN_NAMES=['printf','fprintf','putchar','puts','strcmp','strlen','isdigit','isupper','islower','isalpha','isalnum','isspace','toupper','tolower','abs','malloc','calloc','free','realloc','assert','exit','strcpy','strncmp','fabs','sqrt','pow','swap_builtin'];
+class Machine{
+  constructor(prog,opt={}){this.prog=prog;this.out='';this.err='';this.steps=0;this.limit=opt.limit||300000;this.depth=0;this.trace=opt.trace?[]:null;this.frames=[];this.calls=0;this.freed=new WeakSet();this.allocs=0;this.frees=0;
+    this.globalScope=new Scope(null,'(globální)');this.globalScope.vals.__n='';this.globalScope.vals.__meta=this.globalScope.meta;this.curScope=[];for(const g of prog.globals||[])this.exec(g,this.globalScope,true);this.ext=opt.ext||{};}
+  fail(m,line){throw new CErr(m,line);}
+  lookup(n,sc,line){for(let s=sc;s;s=s.parent){if(n in s.vals)return s;}if(n in this.globalScope.vals)return this.globalScope;this.fail('neznámá proměnná „'+n+'“',line);}
+  // ---- references (lvalues)
+  ref(e,sc){const M=this;switch(e.k){
+    case 'var':{const s=this.lookup(e.n,sc,e.line);return {get(){const v=s.vals[e.n];if(v===undefined)M.fail('proměnná „'+e.n+'“ nemá přiřazenou hodnotu (neinicializovaná)',e.line);return v;},set(v){s.vals[e.n]=conv(v,s.meta[e.n]);return s.vals[e.n];},meta:s.meta[e.n],obj:s.vals,key:e.n};}
+    case 'idx':{const a=this.ev(e.a,sc),i=num(this.ev(e.i,sc));return this.elemRef(a,i,e.line,e.a.k==='var'?e.a.n:null);}
+    case 'dot':case 'arrow':{const o=e.k==='dot'?this.ref(e.a,sc).get():this.ev(e.a,sc);
+      if(o===null)this.fail('přístup '+(e.k==='arrow'?'->':'.')+e.f+' přes NULL ukazatel (segmentation fault)',e.line);
+      if(o===undefined)this.fail('ukazatel nemá hodnotu (neinicializovaný)',e.line);
+      if(isP(o)){const r=this.derefRef(o,e.line);const so=r.get();return this.memberRef(so,e.f,e.line);}
+      if(typeof o!=='object')this.fail('„'+e.f+'“: tohle není struktura',e.line);
+      if(this.freed.has(o))this.fail('přístup do už uvolněné paměti (use after free)',e.line);
+      return this.memberRef(o,e.f,e.line);}
+    case 'un':if(e.op==='*'){const v=this.ev(e.e,sc);return this.derefRef(v,e.line);}break;
+  }
+  this.fail('tady musí být proměnná nebo prvek pole (l-hodnota)',e.line);}
+  memberRef(o,f,line){const M=this;return {get(){if(!(f in o)||o[f]===undefined)M.fail(o.__blk?'položka „'+f+'“ nemá hodnotu (paměť z malloc není inicializovaná)':'struktura nemá položku „'+f+'“ (nebo nemá hodnotu)',line);return o[f];},set(v){o[f]=v;return v;},obj:o,key:f};}
+  elemRef(a,i,line,nm0){const M=this;
+    if(isP(a)){if(!Array.isArray(a.base)){if(a.off+i===0)return this.derefRef(a,line);this.fail('ukazatel neukazuje do pole, index ['+i+'] je mimo platnou paměť',line);}return this.elemRef(a.base,a.key+i,line);}
+    if(typeof a==='string'){return {get(){if(i<0||i>a.length)M.fail('index '+i+' mimo řetězec délky '+a.length,line);return i===a.length?0:a.charCodeAt(i);},set(){M.fail('do řetězcového literálu nelze zapisovat',line);}};}
+    if(a===null)this.fail('indexování NULL ukazatele',line);
+    if(a&&a.__blk&&i===0)return this.memberRef(a,'0',line);
+    if(!Array.isArray(a))this.fail('indexovat [ ] jde jen pole nebo ukazatel',line);
+    if(this.freed.has(a))this.fail('přístup do uvolněné paměti (use after free)',line);
+    const nm=nm0||a.__n||'pole';
+    return {get(){if(!Number.isInteger(i)||i<0||i>=a.length)M.fail('čtení mimo meze pole: '+nm+'['+i+'], platné indexy jsou 0 až '+(a.length-1),line);const v=a[i];if(v===undefined)M.fail('čtení neinicializovaného prvku '+nm+'['+i+']',line);return v;},
+      set(v){if(!Number.isInteger(i)||i<0||i>=a.length)M.fail('zápis mimo meze pole: '+nm+'['+i+'], platné indexy jsou 0 až '+(a.length-1),line);a[i]=a.et?conv(v,{t:a.et}):v;return a[i];},obj:a,key:i,meta:a.et?{t:a.et}:null};}
+  derefRef(v,line){const M=this;
+    if(v===null)this.fail('dereference NULL ukazatele (segmentation fault)',line);
+    if(v===undefined)this.fail('dereference neinicializovaného ukazatele',line);
+    if(isP(v)){if(Array.isArray(v.base))return this.elemRef(v.base,v.key,line);if(v.off)this.fail('ukazatel byl posunut mimo proměnnou „'+v.key+'“: dereference je nedefinované chování',line);
+      const b=v.base;return {get(){return b[v.key];},set(x){const m=b.__meta&&b.__meta[v.key];b[v.key]=conv(x,m);return b[v.key];},obj:b,key:v.key,meta:b.__meta&&b.__meta[v.key]};}
+    if(Array.isArray(v))return this.elemRef(v,0,line);
+    if(typeof v==='object'){return {get(){return v;},set(x){Object.assign(v,x);return v;}};}
+    this.fail('dereference (*) jde jen u ukazatele',line);}
+  // ---- expressions
+  ev(e,sc){switch(e.k){
+    case 'num':return e.fl?new Dbl(e.v,e.fsuf):e.v;
+    case 'str':return e.v;
+    case 'null':return null;
+    case 'var':{if(this.prog.funcs[e.n]||BUILTIN_NAMES.includes(e.n)){const s=(()=>{for(let s=sc;s;s=s.parent)if(e.n in s.vals)return s;return null;})();if(!s)return {fn:e.n};}return this.ref(e,sc).get();}
+    case 'idx':case 'dot':case 'arrow':return this.ref(e,sc).get();
+    case 'comma':this.ev(e.a,sc);return this.ev(e.b,sc);
+    case 'cond':return truthy(this.ev(e.c,sc))?this.ev(e.a,sc):this.ev(e.b,sc);
+    case 'cast':{const v=this.ev(e.e,sc);if(e.to==='ptr'||e.to==='struct'||e.to==='void')return v;return conv(v,{t:e.to});}
+    case 'asg':{const r=this.ref(e.l,sc);let v=this.ev(e.r,sc);if(e.op!=='='){v=this.bin(e.op.slice(0,-1),r.get(),v,e.line);}
+      if(r.meta&&r.meta.t==='array')this.fail('do celého pole nelze přiřadit',e.line);return r.set(v);}
+    case 'un':{if(e.op==='&'){if(e.e.k==='var'&&this.prog.funcs[e.e.n])return {fn:e.e.n};const r=this.ref(e.e,sc);if(!r.obj)this.fail('adresu (&) tady nejde získat',e.line);
+        if(Array.isArray(r.obj))return new Ptr(r.obj,r.key);const v=r.obj[r.key];if(isStruct(v))return v;return new Ptr(r.obj,r.key);}
+      if(e.op==='*')return this.derefRef(this.ev(e.e,sc),e.line).get();
+      const v=this.ev(e.e,sc);
+      if(e.op==='!')return truthy(v)?0:1;
+      if(e.op==='-'){if(isD(v))return new Dbl(-v.v,v.f);return -num(v);}
+      if(e.op==='+')return v;
+      if(e.op==='~')return ~num(v);}
+    case 'pre':case 'post':{const r=this.ref(e.e,sc);const old=r.get();const nv=this.bin(e.op==='++'?'+':'-',old,1,e.line);r.set(nv);return e.k==='pre'?r.get():old;}
+    case 'bin':{if(e.op==='&&')return truthy(this.ev(e.l,sc))&&truthy(this.ev(e.r,sc))?1:0;if(e.op==='||')return truthy(this.ev(e.l,sc))||truthy(this.ev(e.r,sc))?1:0;
+      let a=this.ev(e.l,sc),b=this.ev(e.r,sc);
+      if(['<','>','<=','>=','==','!=','+','-','*'].includes(e.op)&&typeof a==='number'&&typeof b==='number'&&(this.isU(e.l,sc)||this.isU(e.r,sc))){
+        if(['+','-','*'].includes(e.op)){const r=this.bin(e.op,a,b,e.line);return r<0?r+4294967296:r;}
+        if(a<0)a+=4294967296;if(b<0)b+=4294967296;}
+      return this.bin(e.op,a,b,e.line);}
+    case 'call':return this.call(e,sc);
+    case 'init':return e.items.map(x=>this.ev(x,sc));
+  } this.fail('neznámý výraz',e.line);}
+  isU(e,sc){switch(e.k){case 'var':{for(let s=sc;s;s=s.parent)if(e.n in s.vals){const m=s.meta[e.n];return !!m&&(m.t==='unsigned'||m.t==='ulong');}const m=this.globalScope.meta[e.n];return !!m&&(m.t==='unsigned');}
+    case 'cast':return e.to==='unsigned'||e.to==='ulong';case 'bin':return ['+','-','*','/','%'].includes(e.op)&&(this.isU(e.l,sc)||this.isU(e.r,sc));
+    case 'call':return e.f.k==='var'&&e.f.n==='strlen';case 'post':case 'pre':return this.isU(e.e,sc);default:return false;}}
+  bin(op,a,b,line){
+    const pa=isP(a)||Array.isArray(a),pb=isP(b)||Array.isArray(b);
+    const toP=x=>Array.isArray(x)?new Ptr(x,0):x;
+    if(op==='=='||op==='!='){let eq;
+      if(pa||pb||a===null||b===null||typeof a==='object'||typeof b==='object'){const A=toP(a),B=toP(b);
+        if(isP(A)&&isP(B))eq=A.base===B.base&&A.key===B.key&&A.off===B.off;else if((A===null&&B===0)||(A===0&&B===null))eq=true;else eq=A===B;}
+      else eq=num(a)===num(b);return (op==='==')===eq?1:0;}
+    if(pa||pb){const A=toP(a),B=toP(b);
+      if((op==='+'||op==='-')&&isP(A)&&!isP(B)){const n=num(B)*(op==='-'?-1:1);return Array.isArray(A.base)?new Ptr(A.base,A.key+n):new Ptr(A.base,A.key,A.off+n);}
+      if(op==='+'&&isP(B)&&!isP(A)){const n=num(A);return Array.isArray(B.base)?new Ptr(B.base,B.key+n):new Ptr(B.base,B.key,B.off+n);}
+      if(isP(A)&&isP(B)&&A.base===B.base){const d=(A.key-B.key)+(A.off-B.off);if(op==='-')return d;if(['<','>','<=','>='].includes(op))return this.bin(op,d,0,line);}
+      this.fail('tuhle operaci s ukazatelem nelze provést ('+op+')',line);}
+    if(typeof a==='string'||typeof b==='string')this.fail('řetězce se v C nedají porovnat ani sčítat operátorem '+op+' (použij strcmp)',line);
+    if(a&&typeof a==='object'&&!isD(a)||b&&typeof b==='object'&&!isD(b))this.fail('operátor '+op+' nejde použít na strukturu',line);
+    const fl=isD(a)||isD(b);const x=num(a),y=num(b);
+    if(fl){const f=(isD(a)?a.f:true)&&(isD(b)?b.f:true);
+      switch(op){case '+':return new Dbl(x+y,f);case '-':return new Dbl(x-y,f);case '*':return new Dbl(x*y,f);case '/':return new Dbl(x/y,f);
+        case '<':return x<y?1:0;case '>':return x>y?1:0;case '<=':return x<=y?1:0;case '>=':return x>=y?1:0;
+        case '%':case '<<':case '>>':case '&':case '|':case '^':this.fail('operátor '+op+' nejde použít na desetinné číslo',line);}}
+    switch(op){case '+':return x+y;case '-':return x-y;case '*':return x*y;
+      case '/':if(y===0)this.fail('dělení nulou',line);return Math.trunc(x/y);
+      case '%':if(y===0)this.fail('modulo nulou',line);return x%y;
+      case '<<':return x<<y;case '>>':return x>>y;case '&':return x&y;case '|':return x|y;case '^':return x^y;
+      case '<':return x<y?1:0;case '>':return x>y?1:0;case '<=':return x<=y?1:0;case '>=':return x>=y?1:0;}
+    this.fail('neznámý operátor '+op,line);}
+  call(e,sc){let fname;if(e.f.k==='var'){fname=e.f.n;let s=null;for(let x=sc;x;x=x.parent)if(e.f.n in x.vals){s=x;break;}if(s){const v=s.vals[e.f.n];if(v&&v.fn)fname=v.fn;}}else{const v=this.ev(e.f,sc);if(v&&v.fn)fname=v.fn;else this.fail('volání něčeho, co není funkce',e.line);}
+    const args=e.args.map(a=>this.ev(a,sc));
+    if(this.ext[fname])return this.ext[fname](args,this,e.line);
+    const f=this.prog.funcs[fname];if(f)return this.invoke(f,args,e.line);
+    return this.builtin(fname,args,e.line);}
+  invoke(f,args,line){if(args.length!==f.params.length)this.fail('funkce '+f.name+' čeká '+f.params.length+' argumentů, dostala '+args.length,line);
+    if(++this.depth>700)this.fail('příliš hluboká rekurze (stack overflow): chybí nebo se nikdy nesplní ukončovací podmínka?',line);
+    this.calls++;
+    const s=new Scope(null,f.name);s.vals.__n='';s.fid=++this.callId||(this.callId=1);f.params.forEach((pp,i)=>{s.meta[pp.name]=pp.meta;s.vals[pp.name]=conv(args[i],pp.meta);});s.vals.__meta=s.meta;
+    this.frames.push(s);let r;
+    try{r=this.exec(f.body,s);if(this.trace&&this.trace.length<1500){this.curScope[this.frames.length-1]=s.bodyScope||s;const sn=this.snap(f.body.eline);sn.end=true;if(r&&r.k==='ret')sn.ret=r.v;this.trace.push(sn);}}catch(x){if(x instanceof RangeError)this.fail('příliš hluboká rekurze (stack overflow): chybí nebo se nikdy nesplní ukončovací podmínka?',line);throw x;}finally{this.frames.pop();this.depth--;}
+    if(r&&r.k==='ret'){if(f.rmeta.t==='void')return undefined;return conv(r.v,f.rmeta);}
+    if(f.rmeta.t!=='void'&&f.name!=='main'&&this.strictReturn)this.fail('funkce '+f.name+' skončila bez return',line);
+    return f.name==='main'?0:undefined;}
+  builtin(n,a,line){const M=this;const str=v=>{if(typeof v==='string')return v.replace(/\0[\s\S]*$/,'');if(Array.isArray(v))return v.slice(0,v.indexOf(0)<0?v.length:v.indexOf(0)).map(c=>String.fromCharCode(num(c))).join('');if(isP(v)&&Array.isArray(v.base))return str(v.base.slice(v.key));if(v===null)M.fail('NULL místo řetězce',line);return String(v);};
+    const ch=v=>num(v);
+    switch(n){
+      case 'printf':return this.out+=this.fmt(str(a[0]),a.slice(1),line),0;
+      case 'fprintf':{const t=this.fmt(str(a[1]),a.slice(2),line);if(a[0]==='stdout')this.out+=t;else this.err+=t;return 0;}
+      case 'putchar':this.out+=String.fromCharCode(num(a[0]));return a[0];
+      case 'puts':this.out+=str(a[0])+'\n';return 0;
+      case 'strcmp':{const x=str(a[0]),y=str(a[1]);return x<y?-1:x>y?1:0;}
+      case 'strncmp':{const x=str(a[0]).slice(0,num(a[2])),y=str(a[1]).slice(0,num(a[2]));return x<y?-1:x>y?1:0;}
+      case 'strlen':return str(a[0]).length;
+      case 'isdigit':return ch(a[0])>=48&&ch(a[0])<=57?1:0;
+      case 'isupper':return ch(a[0])>=65&&ch(a[0])<=90?1:0;
+      case 'islower':return ch(a[0])>=97&&ch(a[0])<=122?1:0;
+      case 'isalpha':return /[A-Za-z]/.test(String.fromCharCode(ch(a[0])))?1:0;
+      case 'isalnum':return /[A-Za-z0-9]/.test(String.fromCharCode(ch(a[0])))?1:0;
+      case 'isspace':return [32,9,10,13,11,12].includes(ch(a[0]))?1:0;
+      case 'toupper':{const c=ch(a[0]);return c>=97&&c<=122?c-32:c;}
+      case 'tolower':{const c=ch(a[0]);return c>=65&&c<=90?c+32:c;}
+      case 'abs':return Math.abs(num(a[0]));
+      case 'fabs':return new Dbl(Math.abs(num(a[0])));
+      case 'sqrt':return new Dbl(Math.sqrt(num(a[0])));
+      case 'pow':return new Dbl(Math.pow(num(a[0]),num(a[1])));
+      case 'malloc':{const k=num(a[0]);if(k<=0)return null;this.allocs++;if(k===1)return {__blk:1};const b=new Array(k);return b;}
+      case 'calloc':{const k=num(a[0])*num(a[1]);this.allocs++;if(k===1)return {__blk:1,0:0};return new Array(k).fill(0);}
+      case 'realloc':{const k=num(a[1]);if(a[0]===null){this.allocs++;return new Array(k);}const b=new Array(k);for(let i=0;i<Math.min(k,a[0].length);i++)b[i]=a[0][i];this.freed.add(a[0]);this.allocs++;this.frees++;return b;}
+      case 'free':{if(a[0]===null)return;if(isP(a[0]))this.fail('free() jde volat jen na ukazatel vrácený z malloc',line);if(typeof a[0]==='object'){if(this.freed.has(a[0]))this.fail('dvojí uvolnění stejné paměti (double free)',line);this.freed.add(a[0]);this.frees++;}return;}
+      case 'assert':if(!truthy(a[0]))this.fail('assert selhal',line);return;
+      case 'exit':throw {exit:num(a[0])};
+    }
+    this.fail('neznámá funkce „'+n+'“',line);}
+  fmt(f,args,line){let i=0;return f.replace(/%([-+ 0#]*)(\d*)(?:\.(\d+))?(hh|h|ll|l|z)?([diucsfgxXp%])/g,(m,fl,w,pr,len,c)=>{if(c==='%')return '%';if(i>=args.length)this.fail('printf: chybí argument pro '+m,line);const v=args[i++];let s;
+    switch(c){case 'd':case 'i':s=String(Math.trunc(num(v)));break;case 'u':s=String(num(v)>>>0);break;case 'c':s=String.fromCharCode(num(v));break;
+      case 's':s=typeof v==='string'?v.replace(/\0[\s\S]*$/,''):String(v);if(pr)s=s.slice(0,+pr);break;case 'f':s=num(v).toFixed(pr===undefined?6:+pr);break;case 'g':s=String(parseFloat(num(v).toPrecision(6)));break;
+      case 'x':s=(num(v)>>>0).toString(16);break;case 'X':s=(num(v)>>>0).toString(16).toUpperCase();break;case 'p':s='0x…';break;}
+    if(w&&s.length<+w)s=(fl.includes('-')?s.padEnd(+w):s.padStart(+w,fl.includes('0')&&c!=='s'?'0':' '));return s;});}
+  tick(line,sc){if(++this.steps>this.limit)this.fail('příliš mnoho kroků: nekonečný cyklus nebo rekurze bez konce?',line);
+    if(this.trace&&this.trace.length<1500)this.trace.push(this.snap(line));}
+  snap(line){const fr=this.frames.map(s=>{const vars=[];const sc=[];for(let x=this.curScope[this.frames.indexOf(s)]||s;x;x=x.parent)sc.unshift(x);
+      for(const x of sc)for(const k of Object.keys(x.vals))if(k[0]!=='_')vars.push([k,snapVal(x.vals[k]),x.meta[k]]);return {fn:s.fn,vars};});
+    const heap=[],seen=new Set(),q=[];
+    for(const f of fr)for(const [n,v,m] of f.vars){const o=v&&v.__ref&&!Array.isArray(v.__ref)?v.__ref:null;if(o&&!(m&&m.t==='struct'))q.push(o);if(o&&m&&m.t==='struct')for(const k of Object.keys(o))if(isStruct(o[k]))q.push(o[k]);if(Array.isArray(v))for(const x of v){if(x&&x.__ref&&!Array.isArray(x.__ref))q.push(x.__ref);}}
+    while(q.length){const o=q.shift();if(seen.has(o))continue;seen.add(o);const fields=[];for(const k of Object.keys(o)){if(k[0]==='_')continue;const x=o[k];
+      if(isStruct(x)){fields.push([k,'→ #'+oid(x)]);q.push(x);}else fields.push([k,show(x,1)]);}heap.push({id:oid(o),fields,freed:this.freed.has(o)});}
+    return {line,frames:fr,out:this.out,heap};}
+  // ---- statements
+  exec(s,sc,glob){switch(s.k){
+    case 'block':{const b=new Scope(sc,sc.fn);b.vals.__n='';b.vals.__meta=b.meta;const fi=this.frames.length-1;const prev=this.curScope[fi];this.curScope[fi]=b;if(sc===this.frames[fi])sc.bodyScope=b;
+      try{for(const x of s.body){const r=this.exec(x,b);if(r)return r;}}finally{this.curScope[fi]=prev;}return;}
+    case 'empty':return;
+    case 'decl':{if(!glob)this.tick(s.line,sc);for(const d of s.ds){let v;
+        if(d.meta.t==='array'){const dims=d.dims.map(x=>x?num(this.ev(x,sc)):null);const mk=(k,init)=>{
+            if(typeof init==='string'&&k===dims.length-1){const L=dims[k]??init.length+1;const a=new Array(L).fill(0);for(let i=0;i<init.length&&i<L;i++)a[i]=init.charCodeAt(i);a.et='char';a.__n=d.name;return a;}
+            const L=dims[k]??(init?init.length:0);const a=new Array(L);a.et=k===dims.length-1?d.meta.et:null;a.__n=d.name;
+            for(let i=0;i<L;i++){if(k<dims.length-1)a[i]=mk(k+1,init?init[i]:undefined);else a[i]=init?(i<init.length?conv(init[i],{t:d.meta.et}):0):(glob?0:undefined);}return a;};
+          const init=d.init?(d.init.k==='str'?d.init.v:this.ev(d.init,sc)):null;v=mk(0,init);}
+        else if(d.meta.t==='struct'){v=d.init?Object.assign({},this.ev(d.init,sc)):{};if(Array.isArray(v))v={};}
+        else v=d.init?conv(this.ev(d.init,sc),d.meta):(glob?0:undefined);
+        sc.meta[d.name]=d.meta;sc.vals[d.name]=v;}return;}
+    case 'expr':this.tick(s.line,sc);this.ev(s.e,sc);return;
+    case 'if':this.tick(s.line,sc);if(truthy(this.ev(s.c,sc)))return this.exec(s.a,sc);else if(s.b)return this.exec(s.b,sc);return;
+    case 'while':for(;;){this.tick(s.line,sc);if(!truthy(this.ev(s.c,sc)))return;const r=this.exec(s.body,sc);if(r===BRK)return;if(r&&r.k==='ret')return r;}
+    case 'do':for(;;){const r=this.exec(s.body,sc);if(r===BRK)return;if(r&&r.k==='ret')return r;this.tick(s.line,sc);if(!truthy(this.ev(s.c,sc)))return;}
+    case 'for':{const f=new Scope(sc,sc.fn);f.vals.__n='';f.vals.__meta=f.meta;const fi=this.frames.length-1;const prev=this.curScope[fi];this.curScope[fi]=f;
+      try{if(s.init){if(s.init.k==='decl')this.exec(s.init,f);else{this.tick(s.line,f);this.ev(s.init.e,f);}}
+        for(;;){this.tick(s.line,f);if(s.c&&!truthy(this.ev(s.c,f)))return;const r=this.exec(s.body,f);if(r===BRK)return;if(r&&r.k==='ret')return r;if(s.s)this.ev(s.s,f);}}
+      finally{this.curScope[fi]=prev;}}
+    case 'ret':this.tick(s.line,sc);return {k:'ret',v:s.e?this.ev(s.e,sc):undefined};
+    case 'brk':return BRK;
+    case 'cnt':return CNT;
+  } this.fail('neznámý příkaz',s.line);}
+}
+function snapVal(v){if(v===undefined||v===null||typeof v!=='object')return v;if(isD(v)||isP(v))return v;if(Array.isArray(v)){const c=v.map(snapVal);c.__n=v.__n;c.__ref=v;return c;}const o={};for(const k of Object.keys(v))o[k]=v[k];o.__ref=v;return o;}
+Machine.prototype.curScope=null;
+function compile(src,opt){return parse(src,opt);}
+function run(src,opt={}){const prog=typeof src==='string'?parse(src,opt):src;const M=new Machine(prog,opt);M.curScope=[];return M;}
+function machine(prog,opt={}){const M=new Machine(prog,opt);M.curScope=[];return M;}
+// zavolá funkci programu s JS argumenty
+Machine.prototype.callFn=function(name,args){const f=this.prog.funcs[name];if(!f)this.fail('v kódu chybí funkce '+name);return this.invoke(f,args,f.line);};
+// rozdělí blank „hlavička for“ na části
+return {CErr,Dbl,Ptr,isD,isP,lex,parse,compile,run,machine,show,num,truthy,oid,resetIds(){OBJID=new WeakMap();objN=0;}};
+})();
+if(typeof module!=='undefined')module.exports=MiniC;
+
+/* ===== IZP studijní jádro: navigace, krokování, kvíz, zvýraznění C, doplňování kódu, krokovač, generátor ===== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function pick(a){return a[rnd(0,a.length-1)];}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const showArr=a=>'{'+a.join(', ')+'}';
+const eqArr=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+
+/* ---------- zvýraznění C ---------- */
+const C_KW=new Set('if else while for do return break continue switch case default sizeof typedef struct enum const static goto'.split(' '));
+const C_TY=new Set('int unsigned signed char short long float double void bool _Bool size_t uint64_t int64_t uint32_t FILE titem tlist tdata Matrix Item List Object tnode'.split(' '));
+function hlC(src){const re=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(^[ \t]*#[^\n]*)|(\b\d+(?:\.\d+)?[uUlLfF]*\b|\b0x[0-9a-fA-F]+\b)|([A-Za-z_]\w*)(\s*\()?|([\s\S])/gm;
+  let out='',m;while((m=re.exec(src))){
+    if(m[1])out+='<span class="hc">'+esc(m[1])+'</span>';
+    else if(m[2])out+='<span class="hs">'+esc(m[2])+'</span>';
+    else if(m[3])out+='<span class="hp">'+esc(m[3])+'</span>';
+    else if(m[4])out+='<span class="hn">'+esc(m[4])+'</span>';
+    else if(m[5]){const w=m[5];const cls=C_KW.has(w)?'hk':C_TY.has(w)?'ht':(w==='NULL'||w==='true'||w==='false'||/^[A-Z][A-Z_0-9]+$/.test(w))?'hn':m[6]?'hf':'';out+=(cls?'<span class="'+cls+'">'+esc(w)+'</span>':esc(w))+(m[6]?esc(m[6]):'');}
+    else out+=esc(m[7]);}
+  return out;}
+function codeBlock(src,opt={}){const lines=src.replace(/^\n+|\s+$/g,'').split('\n');const html=hlC(lines.join('\n'));
+  return '<pre class="code'+(opt.cls?' '+opt.cls:'')+'">'+(opt.title?'<span class="ctitle">'+esc(opt.title)+'</span>':'')+'<code>'+html+'</code></pre>';}
+function initCode(root){(root||document).querySelectorAll('script[type="text/x-c"]').forEach(s=>{const d=document.createElement('div');d.innerHTML=codeBlock(s.textContent,{title:s.dataset.title,cls:s.dataset.cls});s.replaceWith(d.firstChild);});}
+
+/* ---------- navigace ---------- */
+function initNav(){const ids=$$('nav.side a[href^="#"]').map(a=>a.getAttribute('href').slice(1));
+  function onScroll(){let cur=ids[0];for(const id of ids){const s=document.getElementById(id);if(s&&s.getBoundingClientRect().top<140)cur=id;}
+    $$('nav.side a, #mbar a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+    const h=document.documentElement,pr=$('#prog');if(pr)pr.style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight||1))+'%';}
+  document.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  window.addEventListener('beforeprint',()=>$$('details').forEach(d=>d.open=true));}
+
+/* ---------- řešené příklady po krocích ---------- */
+function initSteps(root){(root||document).querySelectorAll('.steps').forEach(box=>{if(box.dataset.ok)return;box.dataset.ok=1;
+  const steps=[...box.querySelectorAll('.step')];let i=0;steps.forEach((s,k)=>s.dataset.n=k+1);if(steps.length)steps[steps.length-1].classList.add('final');
+  const ctrl=document.createElement('div');ctrl.className='ctrl';
+  const next=document.createElement('button');next.className='primary';next.textContent='Další krok';
+  const all=document.createElement('button');all.textContent='Ukázat vše';
+  const reset=document.createElement('button');reset.className='ghost';reset.textContent='Od začátku';
+  const cnt=document.createElement('span');cnt.className='muted';cnt.style.cssText='font-size:14px;align-self:center;margin-left:auto';
+  ctrl.append(next,all,reset,cnt);box.appendChild(ctrl);
+  const upd=()=>{steps.forEach((s,k)=>s.classList.toggle('on',k<i));next.disabled=i>=steps.length;cnt.textContent=i+' / '+steps.length;};
+  next.onclick=()=>{i=Math.min(i+1,steps.length);upd();};all.onclick=()=>{i=steps.length;upd();};reset.onclick=()=>{i=0;upd();};upd();});}
+
+/* ---------- kvíz ---------- */
+function initQuiz(box,Q,scoreEl){let score=0,done=0;
+  box.innerHTML=Q.map((q,i)=>`<div class="qitem"><div><b>${i+1}.</b> ${q.q}</div>${q.code?codeBlock(q.code):''}<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-q="${i}" data-j="${j}">${o}</button>`).join('')}</div><div class="expl">${q.e}</div></div>`).join('');
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const q=Q[+b.dataset.q],it=b.closest('.qitem');if(it.dataset.done)return;it.dataset.done=1;done++;
+    const ok=+b.dataset.j===q.a;if(ok)score++;b.classList.add(ok?'right':'wrong');it.querySelectorAll('.opt')[q.a].classList.add('right');it.querySelector('.expl').classList.add('on');
+    if(scoreEl)scoreEl.textContent='Skóre: '+score+' / '+done+(done===Q.length?(score===Q.length?' · výborně!':' · chyby si projdi v sekci Časté chyby'):'');});
+  if(scoreEl)scoreEl.textContent='Skóre: 0 / 0';}
+
+/* ---------- doplňování kódu (kontrola spuštěním v MiniC) ---------- */
+let FILLN=0;
+function Fill(host,spec){const id='f'+(++FILLN);const B=spec.blanks||[];
+  const parts=spec.code.replace(/^\n+|\s+$/g,'').split(/⟦(\d+)⟧/);
+  let html='';for(let i=0;i<parts.length;i++){if(i%2===0){html+=hlC(parts[i]);continue;}const k=+parts[i],b=B[k];
+    if(b.area)html+=`<textarea class="blank area" data-b="${k}" rows="${b.rows||5}" spellcheck="false" placeholder="${esc(b.ph||'// sem napiš kód')}">${esc(b.init||'')}</textarea>`;
+    else{const w=Math.max(b.w||0,(b.sol||'').length+2,4);html+=`<input class="blank" data-b="${k}" spellcheck="false" autocomplete="off" style="width:${w+1}ch" placeholder="${esc(b.ph||'')}">`;}}
+  const head=`<div class="fhead">${spec.lvl?`<span class="lvl l${spec.lvl}">${['','základ','zkouška','těžší'][spec.lvl]}</span>`:''}<b>${spec.title||'Doplň kód'}</b>${spec.pts?` <span class="badge">${spec.pts} b</span>`:''}${spec.src?` <span class="badge src">${spec.src}</span>`:''}</div>`;
+  host.classList.add('fill');
+  host.innerHTML=head+(spec.task?`<div class="ftask">${spec.task}</div>`:'')+`<pre class="code fillcode"><code>${html}</code></pre>
+   <div class="ctrl"><button class="primary" data-a="check">Zkontrolovat (spustit testy)</button>${spec.hint?'<button data-a="hint">Nápověda</button>':''}<button data-a="sol">Ukázat řešení</button><button class="ghost" data-a="clr">Vymazat</button></div>
+   <div class="fres"></div><div class="fhint" hidden>${spec.hint||''}</div><div class="fsol" hidden></div>`;
+  const res=host.querySelector('.fres');
+  host.querySelectorAll('textarea.blank').forEach(t=>t.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const s=t.selectionStart;t.value=t.value.slice(0,s)+'    '+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=s+4;}}));
+  host.querySelectorAll('input.blank').forEach(t=>t.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check();}}));
+  function values(){return [...host.querySelectorAll('.blank')].sort((a,b)=>a.dataset.b-b.dataset.b).map(x=>x.value);}
+  function clean(v,k){let s=v.trim();const before=(parts[2*k]||'').trimEnd();const w=(before.match(/(\w+)$/)||[])[1];
+    if(!B[k].area){s=s.replace(/;\s*$/,'');if(w==='return')s=s.replace(/^return\s+/,'');}return s;}
+  function build(vals){let s='';for(let i=0;i<parts.length;i++)s+=i%2===0?parts[i]:vals[+parts[i]];return s;}
+  function check(){const raw=values();const vals=raw.map(clean);
+    const empty=vals.map((v,i)=>v===''?i:-1).filter(i=>i>=0);
+    if(empty.length){res.innerHTML=`<div class="tres warn">Vyplň všechna pole (${empty.length} ${empty.length===1?'zbývá':'zbývají'}).</div>`;return;}
+    for(const [tok,why] of Object.entries(spec.forbid||{})){const re=/^\w+$/.test(tok)?new RegExp('\\b'+tok+'\\b'):new RegExp(tok.replace(/[?*+()[\]{}.|^$\\]/g,'\\$&'));
+      if(vals.some(v=>re.test(v.replace(/"(?:\\.|[^"\\])*"/g,'""')))){res.innerHTML=`<div class="tres bad">Zadání zakazuje ${why}. Přepiš řešení bez něj.</div>`;return;}}
+    const pre=spec.prelude?spec.prelude.replace(/\s+$/,'')+'\n':'';const off=pre?pre.split('\n').length-1:0;
+    let R;try{const prog=MiniC.parse(pre+build(vals),{types:spec.types||[]});
+      R={prog,user:build(vals),pre,types:spec.types||[],call(name,args,o={}){const M=MiniC.machine(prog,o);let r,err=null;try{r=M.callFn(name,args);}catch(e){if(e.exit!==undefined)r=undefined;else if(e instanceof MiniC.CErr)err=e.message+(e.cline?` (řádek ${e.cline-off})`:'');else throw e;}return {r,out:M.out,err:M.err,error:err,M};}};}
+    catch(e){if(!(e instanceof MiniC.CErr))throw e;res.innerHTML=`<div class="tres bad"><b>Kód nejde přeložit:</b> ${esc(e.message)}${e.cline?` (řádek ${e.cline-off})`:''}.<div class="muted" style="font-weight:400;font-size:14px;margin-top:4px">Kontrolu provádí zjednodušený interpret C. Pokud jsi přesvědčený, že je zápis správně, porovnej ho s tlačítkem „Ukázat řešení“.</div></div>`;return;}
+    const out=[];let ok=0;
+    for(const t of spec.tests){let r;try{r=t(R);}catch(e){r=[false,'chyba testu: '+esc(e.message)];}
+      if(!Array.isArray(r))r=[r.ok,r.msg];out.push(r);if(r[0])ok++;}
+    const all=ok===out.length;
+    res.innerHTML=`<div class="tres ${all?'good':'bad'}">${all?'✓ Všechny testy prošly ('+ok+'/'+out.length+')':'Prošlo '+ok+' z '+out.length+' testů'}</div><ul class="tlist">${out.map(r=>`<li class="${r[0]?'ok':'bad'}">${r[0]?'✓':'✗'} ${r[1]}</li>`).join('')}</ul>${all&&spec.after?`<div class="box tip"><div class="lbl">Ke zkoušce</div>${spec.after}</div>`:''}`;
+    if(spec.onResult)spec.onResult(all,ok,out.length);}
+  function showSol(){const box=host.querySelector('.fsol');if(!box.hidden){box.hidden=true;return;}
+    let s='';for(let i=0;i<parts.length;i++)s+=i%2===0?hlC(parts[i]):'<mark>'+hlC(B[+parts[i]].sol)+'</mark>';
+    box.innerHTML=`<div class="lbl" style="color:var(--postup);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 4px">Vzorové řešení</div><pre class="code"><code>${s}</code></pre>${spec.expl?`<div class="fexpl">${spec.expl}</div>`:''}<button class="ghost" data-a="ins">Vložit řešení do polí</button>`;box.hidden=false;
+    box.querySelector('[data-a=ins]').onclick=()=>{host.querySelectorAll('.blank').forEach(x=>x.value=B[+x.dataset.b].sol);};}
+  host.querySelector('.ctrl').onclick=e=>{const a=e.target.dataset.a;if(a==='check')check();else if(a==='sol')showSol();else if(a==='hint'){const h=host.querySelector('.fhint');h.hidden=!h.hidden;}else if(a==='clr'){host.querySelectorAll('.blank').forEach(x=>x.value=B[+x.dataset.b].init||'');res.innerHTML='';}};
+  return {check,values,host};}
+const FILLS={};
+function initFills(){(window.FILL_SPECS||[]).forEach(s=>{const h=document.getElementById(s.id);if(h)FILLS[s.id]=Fill(h,s);});}
+
+/* ---------- testovací pomocníci ---------- */
+const T={
+  arr(fn,args,idx,expect,label){return R=>{const a=args.map(x=>Array.isArray(x)?x.slice():x);const r=R.call(fn,a);if(r.error)return [false,label+' → běhová chyba: '+esc(r.error)];
+    const got=a[idx].slice(0,expect.length);return [eqArr(got,expect),label+' → '+(eqArr(got,expect)?esc(showArr(got)):'dostal jsem '+esc(showArr(got))+', čekal jsem '+esc(showArr(expect)))];};},
+  ret(fn,args,expect,label,show){return R=>{const r=R.call(fn,args.map(x=>Array.isArray(x)?x.slice():x));if(r.error)return [false,label+' → běhová chyba: '+esc(r.error)];
+    const v=MiniC.isD(r.r)?r.r.v:r.r;const ok=typeof expect==='function'?expect(v):v===expect;const sh=show||(x=>x===null?'NULL':x===undefined?'nic (chybí return?)':String(x));
+    return [ok,label+' → '+(ok?esc(sh(v)):'vrátila '+esc(sh(v))+', správně je '+esc(typeof expect==='function'?'jinak':sh(expect)))];};},
+  out(fn,args,expect,label){return R=>{const r=R.call(fn,args);if(r.error)return [false,label+' → běhová chyba: '+esc(r.error)+(r.out?' (dosavadní výstup „'+esc(r.out)+'“)':'')];
+    const norm=s=>s.replace(/[ \t]+\n/g,'\n').replace(/\s+$/,'');const ok=norm(r.out)===norm(expect);
+    return [ok,label+' → '+(ok?'vypsala „'+esc(r.out.trim())+'“':'vypsala „'+esc(r.out)+'“, správně je „'+esc(expect)+'“')];};},
+};
+
+/* ---------- krokovač kódu (zásobník, pole, ukazatele, halda) ---------- */
+function Tracer(host,spec){
+  const src=spec.code.replace(/^\n+|\s+$/g,'');const lines=src.split('\n');
+  let snaps=[],err=null,ret;
+  try{const prog=MiniC.parse(src,{types:spec.types||[]});const M=MiniC.machine(prog,{trace:true});MiniC.resetIds();
+    try{ret=M.callFn(spec.fn||'main',spec.args?spec.args():[]);}catch(e){if(!(e instanceof MiniC.CErr))throw e;err=e;const last=M.trace[M.trace.length-1];M.trace.push({line:e.cline,frames:last?last.frames:[],out:M.out,err:e.message});}
+    snaps=M.trace.map(s=>render(s));}
+  catch(e){host.innerHTML='<div class="tres bad">Chyba v ukázce: '+esc(e.message)+'</div>';return;}
+  function valHTML(v,meta,name,snap,allVars){
+    if(v===undefined)return '<span class="unk">? (neinicializováno)</span>';
+    if(Array.isArray(v)){if(v.length&&Array.isArray(v[0]))return '<table class="mtx">'+v.map((r,i)=>'<tr><th>['+i+']</th>'+r.map(x=>'<td>'+esc(MiniC.show(x))+'</td>').join('')+'</tr>').join('')+'</table>';
+      const tags={};for(const [n2,v2] of allVars){if(MiniC.isP(v2)&&v2.base===v.__ref){(tags[v2.key]=tags[v2.key]||[]).push(n2);}}
+      if(spec.idx&&spec.idx[name])for(const [n2,v2] of allVars){if(spec.idx[name].includes(n2)&&typeof v2==='number'){(tags[v2]=tags[v2]||[]).push(n2);}}
+      const hp=meta&&meta.t==='ptr';
+      return (hp?'<span class="muted" style="font-size:12px">→ '+(v.__n&&v.__n!==name?'pole '+esc(v.__n):'blok paměti')+': </span>':'')+'<span class="cells">'+[...v.keys()].map(i=>'<span class="cell"><i>'+i+'</i><b>'+(v[i]===undefined?'?':esc(MiniC.show(v[i])))+'</b>'+(tags[i]?'<u>'+tags[i].join(', ')+'</u>':'')+'</span>').join('')+Object.keys(tags).filter(k=>+k<0||+k>=v.length).map(k=>'<span class="cell end"><i>'+k+'</i><b>·</b><u>'+tags[k].join(', ')+'</u></span>').join('')+'</span>';}
+    if(v&&typeof v==='object'&&!MiniC.isD(v)&&!MiniC.isP(v)){const o=v.__ref||v;if(meta&&meta.t==='struct')return esc(MiniC.show(v).replace(/^#\d+ /,''));return '<span class="ptr">→ #'+MiniC.oid(o)+'</span>';}
+    return esc(MiniC.show(v));}
+  function render(s){
+    const heap=s.heap||[];
+    const fr=s.frames.map((f,i)=>`<div class="frame${i===s.frames.length-1?' top':''}"><div class="fn">${esc(f.fn)}()</div>${f.vars.length?'<table>'+f.vars.map(([n,v,m])=>`<tr data-v="${esc(f.fn+i+n)}"><td>${esc(n)}</td><td>${valHTML(v,m,n,s,f.vars)}</td></tr>`).join('')+'</table>':'<div class="muted" style="font-size:13px">zatím žádné proměnné</div>'}</div>`).reverse().join('');
+    const hp=heap.length?`<div class="heap"><div class="lbl2">Halda (struktury)</div>${heap.map(h=>`<div class="node${h.freed?' freed':''}"><b>#${h.id}${h.freed?' (uvolněno)':''}</b>${h.fields.map(([k,v])=>`<span>${esc(k)}: ${esc(v)}</span>`).join('')}</div>`).join('')}</div>`:'';
+    return {line:s.line,html:fr,hp,out:s.out,err:s.err,end:s.end,ret:s.ret};}
+  const N=snaps.length;let i=0;
+  host.classList.add('tracer');
+  host.innerHTML=`${spec.title?`<div class="fhead"><b>${spec.title}</b></div>`:''}${spec.task?`<div class="ftask">${spec.task}</div>`:''}
+  <div class="tgrid"><pre class="code tcode"><code>${lines.map((l,k)=>`<span class="ln" data-l="${k+1}"><i>${k+1}</i>${hlC(l)||' '}</span>`).join('')}</code></pre>
+  <div class="tside"><div class="lbl2">Zásobník (nahoře právě běžící funkce)</div><div class="stack"></div><div class="heapw"></div><div class="lbl2">Výstup programu</div><pre class="tout"></pre><div class="tnote"></div></div></div>
+  <div class="ctrl"><button data-a="first">⏮</button><button data-a="prev">◀ Zpět</button><button class="primary" data-a="next">Krok ▶</button><button data-a="last">⏭</button><input type="range" min="0" max="${Math.max(0,N-1)}" value="0" aria-label="Krok"><span class="muted tcount"></span></div>`;
+  const stack=host.querySelector('.stack'),heapw=host.querySelector('.heapw'),out=host.querySelector('.tout'),note=host.querySelector('.tnote'),rng=host.querySelector('input[type=range]'),cnt=host.querySelector('.tcount');
+  function show(){const s=snaps[i];if(!s)return;host.querySelectorAll('.ln').forEach(l=>l.classList.toggle('cur',+l.dataset.l===s.line));
+    stack.innerHTML=s.html;heapw.innerHTML=s.hp;out.textContent=s.out||'';
+    if(i>0){const prev=snaps[i-1];const pm={};const d=document.createElement('div');d.innerHTML=prev.html;d.querySelectorAll('tr[data-v]').forEach(r=>pm[r.dataset.v]=r.children[1].innerHTML);
+      stack.querySelectorAll('tr[data-v]').forEach(r=>{if(r.dataset.v in pm&&pm[r.dataset.v]!==r.children[1].innerHTML)r.classList.add('chg');if(!(r.dataset.v in pm))r.classList.add('new');});}
+    note.innerHTML=s.err?`<div class="tres bad">Program spadl na řádku ${s.line}: ${esc(s.err)}</div>`:s.end?`<span class="muted">Konec funkce${s.ret!==undefined?', vrací <b>'+esc(MiniC.show(s.ret))+'</b>':''}.</span>`:(spec.notes&&spec.notes[s.line]?`<div class="tnotebox">${spec.notes[s.line]}</div>`:'<span class="muted">Zvýrazněný řádek se provede při dalším kroku.</span>');
+    rng.value=i;cnt.textContent='krok '+(i+1)+' / '+N;
+    const cur=host.querySelector('.ln.cur');if(cur){const pre=host.querySelector('.tcode');const t=cur.offsetTop-pre.clientHeight/2;if(cur.offsetTop<pre.scrollTop||cur.offsetTop>pre.scrollTop+pre.clientHeight-30)pre.scrollTop=t;}}
+  host.querySelector('.ctrl').onclick=e=>{const a=e.target.dataset.a;if(!a)return;if(a==='next')i=Math.min(N-1,i+1);if(a==='prev')i=Math.max(0,i-1);if(a==='first')i=0;if(a==='last')i=N-1;show();};
+  rng.oninput=()=>{i=+rng.value;show();};show();}
+function initTracers(){(window.TRACE_SPECS||[]).forEach(s=>{const h=document.getElementById(s.id);if(h)Tracer(h,s);});}
+
+/* ---------- generátor úloh ---------- */
+function Gen(host,types){let cur=null,streak=0,sel=null;
+  host.classList.add('gen');
+  host.innerHTML=`<div class="row gtypes"><button class="typebtn sel" data-t="">Náhodně</button>${types.map((t,i)=>`<button class="typebtn" data-t="${i}">${t.name}</button>`).join('')}</div>
+    <div class="gbody"></div><div class="row"><button id="" class="primary" data-a="new">Nová úloha →</button><span class="muted" style="margin-left:auto">série správně: <span class="streak">0</span></span></div>`;
+  const body=host.querySelector('.gbody'),st=host.querySelector('.streak');
+  host.querySelector('.gtypes').onclick=e=>{const b=e.target.closest('.typebtn');if(!b)return;host.querySelectorAll('.typebtn').forEach(x=>x.classList.toggle('sel',x===b));sel=b.dataset.t===''?null:+b.dataset.t;make();};
+  host.querySelector('[data-a=new]').onclick=make;
+  function done(ok){if(ok)streak++;else streak=0;st.textContent=streak;}
+  function make(){const t=sel===null?pick(types):types[sel];cur=t.make();
+    body.innerHTML=`<div class="muted" style="font-size:13px;margin:6px 0">${t.name}</div>`;
+    if(cur.fill){const d=document.createElement('div');body.appendChild(d);let first=true;Fill(d,Object.assign({},cur.fill,{onResult(all){if(first){first=false;done(all);}}}));return;}
+    if(cur.trace){const d=document.createElement('div');body.appendChild(d);Tracer(d,cur.trace);}
+    const box=document.createElement('div');box.innerHTML=`<div class="task">${cur.html}</div>${cur.code?codeBlock(cur.code):''}
+      <div class="ans">${cur.answers.map((a,i)=>`<label>${a.label} <input type="text" data-i="${i}" spellcheck="false" autocomplete="off" style="width:${a.w||10}ch"></label>`).join('')}</div>
+      <div class="row"><button class="primary" data-a="chk">Zkontrolovat</button><button data-a="sol">Ukázat postup</button></div><div class="fb"></div><div class="gsol" hidden>${cur.sol||''}</div>`;
+    body.appendChild(box);let first=true;
+    box.querySelectorAll('input').forEach(x=>x.addEventListener('keydown',e=>{if(e.key==='Enter')chk();}));
+    function chk(){const res=cur.answers.map((a,i)=>{const v=box.querySelector(`input[data-i="${i}"]`).value;const n=normAns(v);const ok=a.check?a.check(v,n):a.accept.map(normAns).includes(n);return ok;});
+      const all=res.every(x=>x);box.querySelector('.fb').innerHTML=all?'<span class="ok">✓ Správně</span>':`<span class="bad">✗ ${res.filter(x=>!x).length===res.length?'Nesprávně':'Některé odpovědi nesedí: '+res.map((x,i)=>x?'':cur.answers[i].label).filter(Boolean).join(', ')}</span>`;
+      box.querySelectorAll('input').forEach((x,i)=>{x.classList.toggle('okin',res[i]);x.classList.toggle('badin',!res[i]);});
+      if(first){first=false;done(all);}if(!all&&cur.showOnFail!==false){}}
+    box.querySelector('[data-a=chk]').onclick=chk;box.querySelector('[data-a=sol]').onclick=()=>{const g=box.querySelector('.gsol');g.hidden=!g.hidden;if(first){first=false;done(false);}};
+    initCode(box);}
+  make();}
+function normAns(s){return String(s).trim().toLowerCase().replace(/^["'„“]|["'„“]$/g,'').replace(/\s+/g,' ').replace(/\s*([,;{}()\[\]])\s*/g,'$1').replace(/;$/,'');}
+
+/* ---------- seřazení kroků (ladění) ---------- */
+function Order(host,spec){let seq=[];host.classList.add('order');
+  host.innerHTML=`${spec.task?`<div class="ftask">${spec.task}</div>`:''}<div class="olist">${spec.items.map((t,i)=>`<button class="oitem" data-i="${i}"><span class="onum"></span><span>${t}</span></button>`).join('')}</div>
+   <div class="row"><button class="primary" data-a="eval">Porovnat se vzorem</button><button class="ghost" data-a="clr">Vymazat</button></div><div class="ores"></div>`;
+  const upd=()=>{host.querySelectorAll('.oitem').forEach(b=>{const i=+b.dataset.i;const ks=seq.map((x,k)=>x===i?k+1:0).filter(Boolean);b.querySelector('.onum').textContent=ks.join(', ');b.classList.toggle('on',ks.length>0);});};
+  host.querySelector('.olist').onclick=e=>{const b=e.target.closest('.oitem');if(!b)return;const i=+b.dataset.i;
+    if(spec.multi&&e.shiftKey){seq.push(i);}else if(seq.includes(i)){if(spec.multi&&seq[seq.length-1]!==i){seq.push(i);}else seq.splice(seq.lastIndexOf(i),1);}else seq.push(i);upd();};
+  host.querySelector('[data-a=clr]').onclick=()=>{seq=[];upd();host.querySelector('.ores').innerHTML='';};
+  host.querySelector('[data-a=eval]').onclick=()=>{const m=spec.model;const used=new Set(m);
+    const extra=[...new Set(seq)].filter(i=>!used.has(i)),missing=[...used].filter(i=>!seq.includes(i));
+    host.querySelector('.ores').innerHTML=`<div class="tres ${!extra.length&&!missing.length?'good':'warn'}">${!extra.length&&!missing.length?'Vybral jsi správnou sadu aktivit. Porovnej ještě pořadí:':'Ve výběru jsou rozdíly: '+(extra.length?'navíc „'+extra.map(i=>spec.items[i]).join('“, „')+'“. ':'')+(missing.length?'chybí „'+missing.map(i=>spec.items[i]).join('“, „')+'“.':'')}</div>
+      <ol class="omodel">${m.map(i=>`<li>${spec.items[i]}</li>`).join('')}</ol>${spec.expl?`<div class="fexpl">${spec.expl}</div>`:''}`;};
+  upd();return {seq:()=>seq.slice(),evaluate:()=>host.querySelector('[data-a=eval]').click(),spec};}
+function initOrders(){(window.ORDER_SPECS||[]).forEach(s=>{const h=document.getElementById(s.id);if(h)Order(h,s);});}
+
+function initAll(){initCode();initNav();initSteps();initFills();initTracers();initOrders();if(window.QUIZ)initQuiz($('#quiz'),window.QUIZ,$('#qscore'));if(window.GEN_TYPES)Gen($('#gen'),window.GEN_TYPES);if(window.PAGE_INIT)window.PAGE_INIT();}
+document.addEventListener('DOMContentLoaded',initAll);
+
+</script>
+</head>
+<body>
+<div class="layout">
+<nav class="side" id="side">
+  <div class="brand">IZP · Základy programování</div>
+  <div class="ch">6 · Rekurze</div>
+  <a href="#uvod">Co musíš umět</a>
+  <a href="#intuice">Intuice</a>
+  <a href="#teorie">Teorie</a>
+  <a href="#viz">Interaktivně</a>
+  <a href="#priklady">Řešené příklady</a>
+  <a href="#pasti">Časté chyby</a>
+  <a href="#procvic">Doplň kód</a>
+  <a href="#generator">Generátor úloh</a>
+  <a href="#kviz">Kvíz</a>
+  <a href="#shrnuti">Tahák kapitoly</a>
+  <div class="progress"><i id="prog"></i></div>
+  <div class="muted pn" style="font-size:13px">Předchozí: <a href="IZP_05_struktury_matice.html">5 · Struktury a matice</a><br>Další: <a href="IZP_07_seznam.html">7 · Dynamická paměť a vázaný seznam</a><br><a href="../IZP_trenazer_zkousky.html">Trenažér</a> · <a href="../IZP_tahak.html">Tahák</a> · <a href="../index.html">Přehled IZP</a></div>
+</nav>
+<main>
+<div class="mobilebar" id="mbar"><a href="../index.html">IZP</a><a href="#uvod">Co musíš umět</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Řešené</a><a href="#pasti">Časté chyby</a><a href="#procvic">Doplň kód</a><a href="#generator">Generátor úloh</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák kapitoly</a></div>
+<section id="uvod" class="wrap">
+  <div class="hero">
+    <span class="badge">IZP · kapitola 6 z 10</span>
+    <span class="badge star">Priorita ★★★</span>
+    <span class="badge">≈ 3 h studia</span>
+    <h1>Rekurze</h1>
+    <p class="muted">Úloha 3 (6 bodů): buď napíšeš krátkou rekurzivní funkci, která něco vypíše (závorky, posloupnost čísel), nebo vysvětlíš daný rekurzivní kód (Fibonacci). Řešení mají 3–5 řádků, ale musí sedět pořadí výpisu a ukončovací podmínka.</p>
+    <h3 style="margin-top:1em">Co musíš umět ke zkoušce</h3>
+    <ul class="must">
+      <li>Napsat rekurzivní funkci, která vypíše <code>((()))</code> pro n = 3 <span class="badge src">zkouška 24/25 1. t. úl. 3</span></li>
+      <li>Napsat rekurzivní výpis <code>0 1 2 … n</code> <span class="badge src">zkouška 25/26 1. t. úl. 3</span></li>
+      <li>Střídat typy závorek <code>([{}])</code> pomocí parametru <span class="badge src">zkouška 24/25 2. t. úl. 4</span></li>
+      <li>Vysvětlit význam podmínek a problém s velkým n u Fibonacciho <span class="badge src">ukázka 2025 úl. 3</span></li>
+      <li>Určit, co rekurzivní funkce vypíše a kolikrát se zavolá <span class="badge src">půlsemestrálky, generátor</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="intuice" class="wrap">
+  <h2><span class="num">01</span>Intuice: delegování menšího úkolu</h2>
+  <p>Rekurzivní funkce řeší úlohu tak, že <b>sama udělá malý kousek a zbytek (stejnou, ale menší úlohu) předá svojí kopii</b>. Kopie udělá další kousek a předá dál… až úloha zmenší na triviální případ, který už nikomu nepředává. To je <b>ukončovací podmínka</b>.</p>
+  <p>Závorky ((())) pro n = 3: „vypíšu <code>(</code>, nechám někoho vypsat závorky pro n = 2, pak vypíšu <code>)</code>“. Kopie pro n = 2 udělá totéž s n = 1, ta s n = 0, a kopie pro n = 0 nedělá nic. Výsledek <code>( ( ( ) ) )</code>: otevírací se vypíšou cestou dolů, zavírací cestou zpátky nahoru.</p>
+  <div class="box tip"><div class="lbl">Klíčové pravidlo pořadí</div>Co je v těle <b>před</b> rekurzivním voláním, provede se v pořadí n, n−1, …, 1 (cestou dolů). Co je <b>za</b> voláním, provede se v pořadí 1, 2, …, n (cestou zpátky). Proto <code>posloupnost(n)</code> vypisuje číslo až <b>po</b> volání, aby šla 0 1 2 … n.</div>
+  <p>Každé volání má na <b>zásobníku</b> vlastní rámec se svými proměnnými. Kopie pro n = 2 a n = 3 mají každá svoje <code>n</code>. Krokovač v sekci Interaktivně ty rámce ukazuje.</p>
+</section>
+
+<section id="teorie" class="wrap">
+  <h2><span class="num">02</span>Teorie</h2>
+  <div class="box def"><div class="lbl">Definice · rekurzivní funkce</div>Funkce je <b>přímo rekurzivní</b>, když volá sama sebe; <b>nepřímo</b>, když se volá přes jinou funkci (f volá g, g volá f). Správná rekurze má:
+    <ol><li><b>ukončovací podmínku</b> (bázi): případ, který se vyřeší bez dalšího volání;</li><li><b>rekurzivní krok</b>, který volá funkci s „menším“ argumentem, takže se k bázi vždy dojde.</li></ol>
+    <div class="ex"><b>Protipříklad:</b> <code>int f(int n) { return n * f(n - 1); }</code> nemá bázi → volá se donekonečna, dokud nepřeteče zásobník (stack overflow).</div></div>
+  <div class="box postup"><div class="lbl">Postup · napsat rekurzivní funkci</div>
+    <ol><li>Najdi nejmenší případ a co pro něj funkce dělá (n = 0 → nic, nebo vypíše „0“).</li>
+    <li>Představ si, že funkce pro n − 1 už <b>funguje</b>. Jak z jejího výsledku/výpisu dostaneš výsledek pro n?</li>
+    <li>Rozhodni, co patří před volání a co za něj (pořadí výpisu).</li>
+    <li>Ověř na n = 0, 1, 2 ručně.</li></ol></div>
+  <div class="box veta"><div class="lbl">Tři šablony, které pokryjí zkoušky 2024–2026</div>
+<script type="text/x-c">
+void zavorky(int n)            // ((( ))) : obal kolem menšího
+{
+    if (n > 0) {
+        printf("(");
+        zavorky(n - 1);
+        printf(")");
+    }
+}
+
+void posloupnost(unsigned n)   // 0 1 2 ... n : nejdřív menší, pak já
+{
+    if (n > 0)
+        posloupnost(n - 1);
+    printf("%u ", n);
+}
+
+void odpocet(unsigned n)       // n ... 2 1 0 : nejdřív já, pak menší
+{
+    printf("%u ", n);
+    if (n > 0)
+        odpocet(n - 1);
+}
+</script></div>
+  <div class="box veta"><div class="lbl">Fibonacci a jeho problém</div>
+<script type="text/x-c">
+int rekfoo(int n) {
+    if (n == 0) return 0;       // báze 1
+    else if (n == 1) return 1;  // báze 2
+    else return rekfoo(n - 1) + rekfoo(n - 2);
+}
+</script>
+    <b>Význam podmínek:</b> jsou to ukončovací podmínky (báze) rekurze: pro n = 0 a n = 1 vrací hodnotu přímo a zastavují další volání. Jsou dvě, protože krok sahá o 1 i o 2 zpět.<br>
+    <b>Problém s vysokým n:</b> každé volání se větví na dvě a stejné hodnoty se počítají znovu a znovu (fib(n−2) se spočítá jednou v rámci fib(n−1) a jednou přímo). Počet volání roste exponenciálně (≈ 1,618ⁿ), pro n = 40 je to přes 300 milionů volání. Navíc výsledek pro n &gt; 46 přeteče <code>int</code> a pro záporné n rekurze nikdy neskončí (přetečení zásobníku). Řešení: iterace nebo pamatování mezivýsledků (memoizace).</div>
+  <div class="box def"><div class="lbl">Rekurze vs. iterace</div>Každou rekurzi lze přepsat cyklem (případně s vlastním zásobníkem). Rekurze je často čitelnější (stromy, rozděl a panuj), ale stojí paměť zásobníku na každé volání. Koncová rekurze (volání je poslední operace) jde přímočaře převést na cyklus.</div>
+</section>
+
+<section id="viz" class="wide">
+  <h2><span class="num">03</span>Zásobník volání a strom volání</h2>
+  <h3>1 · zavorky(3): rámce na zásobníku</h3>
+  <p class="muted">Každé volání přidá rámec nahoru. Otevírací závorky se vypíšou při zanořování, zavírací při vynořování.</p>
+  <div id="tr1"></div>
+  <h3>2 · posloupnost(3): výpis až po návratu</h3>
+  <div id="tr2"></div>
+  <h3>3 · Strom volání Fibonacciho</h3>
+  <div class="viz" id="fibviz">
+    <label class="muted" style="font-size:14px">n = <b id="fnv">5</b> <input type="range" id="fn" min="1" max="7" value="5"></label>
+    <div id="ftree" style="overflow-x:auto"></div>
+    <div class="status" id="fstat"></div>
+  </div>
+</section>
+
+<section id="priklady" class="wrap">
+  <h2><span class="num">04</span>Řešené příklady</h2>
+  <div class="steps"><div class="head"><span class="title">Příklad 1 · Závorky</span><span class="badge src">zkouška 24/25 1. t. úl. 3</span></div>
+    <div class="task">Napiš rekurzivní <code>void zavorky(int n)</code>: n otevíracích a pak n zavíracích závorek. n = 3 → <code>((()))</code>, n = 0 → nic.</div>
+    <div class="step">Báze: n = 0 (nebo záporné) → nedělej nic.</div>
+    <div class="step">Krok: výsledek pro n je <code>(</code> + výsledek pro n − 1 + <code>)</code>.</div>
+    <div class="step"><code>if (n &gt; 0) { printf("("); zavorky(n - 1); printf(")"); }</code></div>
+    <div class="step">Ověření: n = 1: ( zavorky(0) ) = () ✓; n = 2: ( () ) ✓.</div>
+  </div>
+  <div class="steps"><div class="head"><span class="title">Příklad 2 · Posloupnost 0 až n</span><span class="badge src">zkouška 25/26 1. t. úl. 3</span></div>
+    <div class="task"><code>void posloupnost(unsigned n)</code>: pro 3 vypíše <code>0 1 2 3</code>, pro 0 vypíše <code>0</code>.</div>
+    <div class="step">Báze: n = 0 → vypiš „0“. (Pozor, tady báze něco vypisuje.)</div>
+    <div class="step">Krok: nejdřív musí být vypsané 0 … n−1, a pak n. Tedy <b>nejdřív volání</b>, pak výpis.</div>
+    <div class="step"><code>if (n &gt; 0) posloupnost(n - 1); printf("%u ", n);</code> Výpis za podmínkou proběhne i pro n = 0, takže báze je pokrytá.</div>
+    <div class="step">Proč ne <code>posloupnost(n - 1)</code> bez podmínky? n je unsigned: 0 − 1 = 4 294 967 295 → nekonečná rekurze.</div>
+  </div>
+  <div class="steps"><div class="head"><span class="title">Příklad 3 · Střídání závorek ([{}])</span><span class="badge src">zkouška 24/25 2. t. úl. 4</span></div>
+    <div class="task">Přímou rekurzí <code>rekzav(unsigned n, int typ)</code> vypiš páry závorek, typ se střídá ( [ { ( … ; <code>zavorky(n)</code> volá <code>rekzav(n, 0)</code>. n = 3 → <code>([{}])</code>, n = 6 → <code>([{([{}])}])</code>.</div>
+    <div class="step">Stejná kostra jako u závorek, jen znak závisí na <code>typ</code>: <code>"([{"[typ]</code> a <code>")]}"[typ]</code>.</div>
+    <div class="step">Další úroveň má další typ: <code>(typ + 1) % 3</code>.</div>
+    <div class="step"><script type="text/x-c">
+void rekzav(unsigned n, int typ)
+{
+    const char otev[] = "([{";
+    const char zav[] = ")]}";
+    if (n == 0)
+        return;
+    putchar(otev[typ]);
+    rekzav(n - 1, (typ + 1) % 3);
+    putchar(zav[typ]);
+}</script></div>
+  </div>
+</section>
+
+<section id="pasti" class="wrap">
+  <h2><span class="num">05</span>Časté chyby a pasti</h2>
+  <div class="box past"><div class="lbl">Chybí nebo nikdy nenastane báze</div><code>f(n - 1)</code> bez <code>if</code>, nebo podmínka <code>n == 0</code> u záporného či lichého kroku (<code>f(n - 2)</code> z lichého n přeskočí nulu). Výsledek: stack overflow.</div>
+  <div class="box past"><div class="lbl">unsigned n - 1</div>Pro unsigned n = 0 je n − 1 obrovské číslo. Volej rekurzi jen pro <code>n &gt; 0</code>.</div>
+  <div class="box past"><div class="lbl">Výpis na špatné straně volání</div>Před voláním → sestupné pořadí n … 0, za voláním → vzestupné 0 … n. Ověř na n = 2.</div>
+  <div class="box past"><div class="lbl">Cyklus místo rekurze</div>Zadání „použijte rekurzi“: řešení s for-cyklem nedostane body, i když funguje.</div>
+  <div class="box past"><div class="lbl">Ztracená návratová hodnota</div><code>int sum(int n) { if (n == 0) return 0; sum(n - 1) + n; }</code> výsledek zahodí. Musí být <code>return sum(n - 1) + n;</code>.</div>
+  <div class="box past"><div class="lbl">Fibonacci: „pomalé, protože rekurze“</div>Odpověď za plné body zmíní <b>exponenciální počet volání kvůli opakovanému počítání stejných hodnot</b>, případně hloubku zásobníku a přetečení int.</div>
+</section>
+
+<section id="procvic" class="wrap">
+  <h2><span class="num">06</span>Napiš rekurzivní funkci</h2>
+  <p class="muted">Testy kontrolují výstup i to, že funkce opravdu volá sama sebe (řešení cyklem neprojde).</p>
+  <div id="f1"></div><div id="f2"></div><div id="f3"></div><div id="f4"></div><div id="f5"></div><div id="f6"></div><div id="f7"></div>
+  <h3>Bez kontroly: vysvětli kód</h3>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Ukázka 2025, úl. 3 (6 b): u funkce <code>rekfoo</code> výše odpověz: a) Jaký je význam podmíněných výrazů? b) Jaký je problém při volání s vysokou hodnotou parametru?</div>
+    <details class="reveal"><summary>Vzorová odpověď</summary><div>a) Podmínky <code>n == 0</code> a <code>n == 1</code> jsou <b>ukončovací podmínky rekurze</b>: pro tyto hodnoty funkce vrací výsledek přímo (0 a 1) a dál se nevolá. Bez nich by rekurze nikdy neskončila. Jsou dvě, protože rekurzivní krok potřebuje dvě předchozí hodnoty.<br>b) Funkce se v každém kroku volá dvakrát a stejné hodnoty počítá opakovaně, počet volání roste <b>exponenciálně</b> (pro n = 40 stovky milionů volání) → výpočet trvá extrémně dlouho. Dále výsledek pro n &gt; 46 přeteče rozsah <code>int</code> a záporné n vede k nekonečné rekurzi a přetečení zásobníku.</div></details></div>
+</section>
+
+<section id="generator" class="wrap">
+  <h2><span class="num">07</span>Generátor úloh</h2>
+  <div class="card" id="gen"></div>
+</section>
+
+<section id="kviz" class="wrap">
+  <h2><span class="num">08</span>Rychlý kvíz</h2>
+  <div class="quiz" id="quiz"></div>
+  <div class="score" id="qscore"></div>
+</section>
+
+<section id="shrnuti" class="wrap">
+  <h2><span class="num">09</span>Tahák kapitoly</h2>
+  <div class="sumgrid">
+    <div class="box veta"><div class="lbl">Šablony</div>obal: <code>if (n &gt; 0) { A; f(n-1); B; }</code><br>vzestupně: <code>if (n &gt; 0) f(n-1); print(n);</code><br>sestupně: <code>print(n); if (n &gt; 0) f(n-1);</code><br>střídání: parametr <code>typ</code>, další <code>(typ+1) % 3</code></div>
+    <div class="box def"><div class="lbl">Pravidla</div>báze první · krok se k bázi blíží · před voláním = cestou dolů (n…1) · za voláním = cestou nahoru (1…n) · každé volání má vlastní rámec</div>
+    <div class="box postup"><div class="lbl">Fibonacci</div>podmínky = ukončovací podmínky (báze) · problém: exponenciálně mnoho volání (opakovaný výpočet), hloubka zásobníku, přetečení int · lék: iterace / memoizace</div>
+    <div class="box past"><div class="lbl">Pasti</div>chybí báze · unsigned 0 − 1 · <code>f(n-2)</code> přeskočí nulu · chybí <code>return</code> u výsledku rekurze · cyklus místo rekurze = 0 b</div>
+  </div>
+</section>
+
+<script>
+const recCheck=(fn)=>R=>{const r=R.call(fn,[3]);const ok=r.M&&r.M.calls>1;return [ok,ok?'funkce je rekurzivní ('+r.M.calls+' volání pro n = 3)':'funkce sama sebe nevolá: zadání chce rekurzi'];};
+const zavExp=n=>'('.repeat(n)+')'.repeat(n);
+const rekzavExp=n=>{let o='',c='';for(let i=0;i<n;i++){o+='([{'[i%3];c=')]}'[i%3]+c;}return o+c;};
+window.FILL_SPECS=[
+ {id:'f1',lvl:1,title:'zavorky',src:'zkouška 24/25 1. t. úl. 3',pts:6,task:'Vypiš n otevíracích a n zavíracích závorek. Použij rekurzi.',
+  code:String.raw`void zavorky(int n)
+{
+⟦0⟧
+}`,blanks:[{area:true,rows:6,sol:'    if (n > 0) {\n        printf("(");\n        zavorky(n - 1);\n        printf(")");\n    }'}],
+  tests:[...[0,1,2,3,5].map(n=>T.out('zavorky',[n],zavExp(n),'zavorky('+n+')')),recCheck('zavorky')]},
+ {id:'f2',lvl:1,title:'posloupnost 0 až n',src:'zkouška 25/26 1. t. úl. 3',pts:6,task:'Vypiš <code>0 1 … n</code> (čísla oddělená mezerou). Použij rekurzi.',
+  code:String.raw`void posloupnost(unsigned n)
+{
+⟦0⟧
+}`,blanks:[{area:true,rows:4,sol:'    if (n > 0)\n        posloupnost(n - 1);\n    printf("%u ", n);'}],
+  tests:[...[0,1,3,6].map(n=>T.out('posloupnost',[n],Array.from({length:n+1},(_,i)=>i).join(' ')+' ','posloupnost('+n+')')),recCheck('posloupnost')]},
+ {id:'f3',lvl:1,title:'Odpočet n až 0',task:'Vypiš <code>n … 1 0</code>. Použij rekurzi.',
+  code:String.raw`void odpocet(unsigned n)
+{
+⟦0⟧
+}`,blanks:[{area:true,rows:4,sol:'    printf("%u ", n);\n    if (n > 0)\n        odpocet(n - 1);'}],
+  tests:[...[0,1,4].map(n=>T.out('odpocet',[n],Array.from({length:n+1},(_,i)=>n-i).join(' ')+' ','odpocet('+n+')')),recCheck('odpocet')]},
+ {id:'f4',lvl:2,title:'Střídání závorek ([{}])',src:'zkouška 24/25 2. t. úl. 4',pts:6,task:'Přímou rekurzí vypiš páry závorek, typ se střídá ( [ { ( … n = 3 → <code>([{}])</code>, n = 6 → <code>([{([{}])}])</code>.',
+  code:String.raw`void rekzav(unsigned n, int typ)
+{
+    const char otev[] = "([{";
+    const char zav[] = ")]}";
+⟦0⟧
+}
+
+void zavorky(unsigned n)
+{
+    rekzav(n, 0);
+}`,blanks:[{area:true,rows:6,sol:'    if (n == 0)\n        return;\n    putchar(otev[typ]);\n    rekzav(n - 1, (typ + 1) % 3);\n    putchar(zav[typ]);'}],
+  tests:[0,1,2,3,4,6].map(n=>T.out('zavorky',[n],rekzavExp(n),'zavorky('+n+')'))},
+ {id:'f5',lvl:2,title:'Ciferný součet',task:'Vrať součet číslic nezáporného čísla n rekurzivně. 472 → 13.',
+  code:String.raw`int cifsoucet(int n)
+{
+    if (⟦0⟧)
+        return ⟦1⟧;
+    return ⟦2⟧;
+}`,blanks:[{sol:'n < 10',w:8},{sol:'n',w:4},{sol:'n % 10 + cifsoucet(n / 10)',w:28}],
+  tests:[[0,0],[7,7],[472,13],[1000,1],[99999,45]].map(([n,e])=>T.ret('cifsoucet',[n],e,`cifsoucet(${n})`))},
+ {id:'f6',lvl:2,title:'Mocnina rozdělením na polovinu',task:'Spočítej xⁿ (n ≥ 0) rekurzivně s využitím x²ᵏ = (xᵏ)². Proměnná <code>h</code> je x na polovinu n.',
+  code:String.raw`long mocnina(long x, unsigned n)
+{
+    if (n == 0)
+        return ⟦0⟧;
+    long h = mocnina(x, ⟦1⟧);
+    if (n % 2 == 0)
+        return ⟦2⟧;
+    return ⟦3⟧;
+}`,blanks:[{sol:'1',w:4},{sol:'n / 2',w:6},{sol:'h * h',w:8},{sol:'h * h * x',w:10}],
+  tests:[[2,0,1],[2,10,1024],[3,5,243],[-2,3,-8],[5,1,5]].map(([x,n,e])=>T.ret('mocnina',[x,n],e,`mocnina(${x}, ${n})`))},
+ {id:'f7',lvl:3,title:'Výpis pole pozpátku rekurzí',task:'Vypiš prvky pole od posledního k prvnímu, bez cyklu.',
+  code:String.raw`void tiskPozpatku(const int arr[], int len)
+{
+⟦0⟧
+}`,blanks:[{area:true,rows:5,sol:'    if (len <= 0)\n        return;\n    printf("%d ", arr[len - 1]);\n    tiskPozpatku(arr, len - 1);'}],
+  tests:[[[1,2,3],'3 2 1 '],[[],''],[[9],'9 '],[[5,4,3,2,1],'1 2 3 4 5 ']].map(([a,e])=>T.out('tiskPozpatku',[a,a.length],e,'tiskPozpatku('+showArr(a)+')'))},
+];
+window.TRACE_SPECS=[
+ {id:'tr1',fn:'main',code:String.raw`void zavorky(int n)
+{
+    if (n > 0) {
+        printf("(");
+        zavorky(n - 1);
+        printf(")");
+    }
+}
+
+int main()
+{
+    zavorky(3);
+    return 0;
+}`},
+ {id:'tr2',fn:'main',code:String.raw`void posloupnost(unsigned n)
+{
+    if (n > 0)
+        posloupnost(n - 1);
+    printf("%u ", n);
+}
+
+int main()
+{
+    posloupnost(3);
+    return 0;
+}`},
+];
+window.PAGE_INIT=function(){
+  function tree(n){let id=0;const nodes=[];function go(k,d,par){const me=id++;nodes.push({k,d,par,me});if(k>=2){go(k-1,d+1,me);go(k-2,d+1,me);}}go(n,0,-1);return nodes;}
+  function upd(){const n=+$('#fn').value;$('#fnv').textContent=n;const N=tree(n);const leaves=[];const kids={};N.forEach(x=>{(kids[x.par]=kids[x.par]||[]).push(x);});
+    let col=0;const pos={};function place(x){const ch=kids[x.me]||[];if(!ch.length){pos[x.me]=col++;}else{ch.forEach(place);pos[x.me]=(pos[ch[0].me]+pos[ch[ch.length-1].me])/2;}}place(N[0]);
+    const W=Math.max(col*46,200),H=(Math.max(...N.map(x=>x.d))+1)*56+20;const X=i=>pos[i]*46+23,Y=d=>d*56+24;const cnt={};N.forEach(x=>cnt[x.k]=(cnt[x.k]||0)+1);
+    let s=`<svg viewBox="0 0 ${W} ${H}" style="width:${W}px;max-width:none;height:auto;display:block" role="img" aria-label="Strom volání fib(${n})">`;
+    N.forEach(x=>{if(x.par>=0){const p=N[x.par];s+=`<line x1="${X(p.me)}" y1="${Y(p.d)}" x2="${X(x.me)}" y2="${Y(x.d)}" stroke="#3a4256"/>`;}});
+    N.forEach(x=>{const rep=cnt[x.k]>1&&x.k>=2;s+=`<circle cx="${X(x.me)}" cy="${Y(x.d)}" r="17" fill="${x.k<2?'#1d2b1a':rep?'#2d1820':'#1c202b'}" stroke="${x.k<2?'#9ece6a':rep?'#f7768e':'#7aa2f7'}"/><text x="${X(x.me)}" y="${Y(x.d)+5}" text-anchor="middle" font-size="13" fill="#e6e8ee" font-family="JetBrains Mono,monospace">f${x.k}</text>`;});
+    $('#ftree').innerHTML=s+'</svg>';const fib=[0,1];for(let i=2;i<=45;i++)fib[i]=fib[i-1]+fib[i-2];const calls=k=>2*fib[k+1]-1;
+    $('#fstat').className='status warn';$('#fstat').innerHTML=`fib(${n}) = ${fib[n]}: <b>${N.length} volání</b>. Červené uzly počítají znovu něco, co už se počítalo jinde. Pro n = 20 by to bylo ${calls(20).toLocaleString('cs')} volání, pro n = 40 ${calls(40).toLocaleString('cs')}.`;}
+  $('#fn').oninput=upd;upd();};
+
+window.GEN_TYPES=[
+ {name:'Co vypíše rekurze',make(){const step=pick([1,1,2]);const pre=Math.random()<.6,post=Math.random()<.6||!pre;const base=pick(['n > 0','n >= 1','n > 1']);const n0=rnd(2,5);
+   const pfx=pick(['"%d "','"<%d"','"%d "']),sfx=pick(['"%d "','">"','"%d "']);
+   const code=`void f(int n)\n{\n    if (${base}) {\n${pre?`        printf(${pfx}, n);\n`:''}        f(n - ${step});\n${post?`        printf(${sfx}${sfx.includes('%d')?', n':''});\n`:''}    }\n}`;
+   const prog=MiniC.parse(code.replace('printf(">")','printf(">")'));const M=MiniC.machine(prog);M.callFn('f',[n0]);const out=M.out;
+   return {html:`Co vypíše volání <code>f(${n0})</code>? (mezery piš tak, jak je ve formátu)`,code,answers:[{label:'výstup',w:28,check:v=>v.replace(/\s+/g,' ').trim()===out.replace(/\s+/g,' ').trim()}],sol:`<code>${esc(out)}</code>. Část před voláním se provede při zanořování (n, n−${step}, …), část za voláním při vynořování v opačném pořadí.`};}},
+ {name:'Co vrátí rekurze',make(){const forms=[
+   [`int g(int n)\n{\n    if (n <= 1)\n        return 1;\n    return n * g(n - 1);\n}`,()=>rnd(1,6)],
+   [`int g(int n)\n{\n    if (n == 0)\n        return 0;\n    return n % 10 + g(n / 10);\n}`,()=>rnd(10,9999)],
+   [`int g(int n)\n{\n    if (n < 2)\n        return n;\n    return g(n - 1) + g(n - 2);\n}`,()=>rnd(2,9)],
+   [`int g(int n)\n{\n    if (n <= 0)\n        return 0;\n    return g(n - 2) + n;\n}`,()=>rnd(3,9)],
+   [`int g(int a, int b)\n{\n    if (b == 0)\n        return a;\n    return g(b, a % b);\n}`,null],
+   [`int g(int n)\n{\n    if (n == 1)\n        return 0;\n    if (n % 2 == 0)\n        return 1 + g(n / 2);\n    return 1 + g(3 * n + 1);\n}`,()=>rnd(2,12)]];
+   const [code,arg]=pick(forms);const args=arg?[arg()]:[rnd(12,90),rnd(6,40)];const M=MiniC.machine(MiniC.parse(code));const r=M.callFn('g',args);
+   return {html:`Co vrátí <code>g(${args.join(', ')})</code> a kolikrát se celkem zavolá funkce g (včetně prvního volání)?`,code,answers:[{label:'výsledek',w:8,accept:[String(r)]},{label:'počet volání',w:6,accept:[String(M.calls)]}],sol:`g(${args.join(', ')}) = <b>${r}</b>, počet volání <b>${M.calls}</b>.`};}},
+ {name:'Napiš rekurzi (výpis)',make(){const t=rnd(0,3);
+   const T0=[
+    {d:'vypíše n hvězdiček a za nimi n vykřičníků, např. n = 2 → <code>**!!</code>',sol:'    if (n > 0) {\n        putchar(\'*\');\n        f(n - 1);\n        putchar(\'!\');\n    }',e:n=>'*'.repeat(n)+'!'.repeat(n)},
+    {d:'vypíše sudá čísla od 0 do n vzestupně (n je sudé), např. 4 → <code>0 2 4 </code>',sol:'    if (n >= 2)\n        f(n - 2);\n    printf("%d ", n);',e:n=>Array.from({length:n/2+1},(_,i)=>2*i).join(' ')+' ',even:true},
+    {d:'vypíše n, n−1, …, 1, a pak zase 1, …, n, např. 3 → <code>3 2 1 1 2 3 </code>',sol:'    if (n > 0) {\n        printf("%d ", n);\n        f(n - 1);\n        printf("%d ", n);\n    }',e:n=>{const a=Array.from({length:n},(_,i)=>n-i);return a.concat(a.slice().reverse()).map(x=>x+' ').join('');}},
+    {d:'vypíše n v dvojkové soustavě (n ≥ 1), např. 6 → <code>110</code>',sol:'    if (n > 1)\n        f(n / 2);\n    printf("%d", n % 2);',e:n=>n.toString(2),pos:true}][t];
+   const ns=T0.even?[0,2,4,8]:T0.pos?[1,2,6,13,32]:[0,1,2,4];
+   return {fill:{title:'Rekurzivní výpis',task:`Napiš rekurzivní funkci <code>f(int n)</code>, která ${T0.d}.`,code:'void f(int n)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:5,sol:T0.sol}],
+     tests:[...ns.map(n=>T.out('f',[n],T0.e(n),'f('+n+')')),R=>{const r=R.call('f',[ns[ns.length-1]]);return [r.M&&r.M.calls>1,r.M&&r.M.calls>1?'rekurzivní ✓':'funkce sama sebe nevolá'];}]}};}},
+];
+window.QUIZ=[
+ {q:'Co vypíše <code>void f(int n) { if (n &gt; 0) { f(n - 1); printf("%d", n); } }</code> pro f(3)?',o:['321','123','3210','0123'],a:1,e:'Výpis je za voláním, provádí se při vynořování: 1, 2, 3.'},
+ {q:'Co vypíše <code>void f(int n) { if (n &gt; 0) { printf("%d", n); f(n - 1); } }</code> pro f(3)?',o:['321','123','3210','nic'],a:0,e:'Výpis je před voláním: 3, 2, 1, pak f(0) nic.'},
+ {q:'Jaký je význam podmínek <code>n == 0</code> a <code>n == 1</code> ve Fibonaccim?',o:['zrychlují výpočet','jsou to ukončovací podmínky (báze) rekurze','ošetřují záporné n','kontrolují přetečení'],a:1,e:'Bez nich by se rekurze nikdy nezastavila.'},
+ {q:'Proč je rekurzivní Fibonacci pro velké n extrémně pomalý?',o:['rekurze je v C pomalá','počet volání roste exponenciálně, stejné hodnoty se počítají znovu','int je malý','zásobník je pomalý'],a:1,e:'fib(n) volá fib(n−1) i fib(n−2) a obě větve znovu počítají stejné podproblémy.'},
+ {q:'<code>void f(unsigned n) { printf("%u ", n); f(n - 1); }</code> Co se stane při f(2)?',o:['vypíše 2 1 0','vypíše 2 1 0 a skončí chybou','nekonečná rekurze, nakonec přetečení zásobníku','chyba překladu'],a:2,e:'Chybí báze. Po 0 přijde 4 294 967 295 a tak dál, dokud nedojde zásobník.'},
+ {q:'Kolikrát se zavolá <code>fib(4)</code> (včetně prvního volání) u naivní rekurze?',o:['4','5','9','16'],a:2,e:'fib(4) → fib(3), fib(2); fib(3) → fib(2), fib(1); … celkem 9 = 2·F(5) − 1.'},
+ {q:'Co platí o proměnné <code>n</code> v různých úrovních rekurze?',o:['je jedna společná','každé volání má vlastní kopii na zásobníku','je globální','přepisuje se'],a:1,e:'Každé volání má vlastní rámec s parametry a lokálními proměnnými.'},
+];
+</script>
+
+<div class="pnbar wrap"><a href="IZP_05_struktury_matice.html">← 5 · Struktury a matice</a><a href="../index.html">Přehled IZP</a><a href="IZP_07_seznam.html">7 · Dynamická paměť a vázaný seznam →</a></div>
+</main>
+</div>
+<script src="../../postup.js" data-page="IZP/06"></script>
+</body>
+</html>

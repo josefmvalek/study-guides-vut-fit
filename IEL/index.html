@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IEL · Elektronika pro informační technologie</title>
+<meta name="claude:search" content="Přehled studijního průvodce Elektronika pro informační technologie (IEL) pro VUT FIT. Obsahuje formát zkoušky, studijní plán jedenácti kapitol jako pás podle hodin a priority, odkazy na kapitoly, trenažér zkoušky a tahák. Tmavý vzhled.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: věcný studijní plán. IDEA: rozvrh přípravy, jedenáct kapitol na jedné časové ose.
+   PICTURE: pás 30,5 hodiny rozdělený na kapitoly, barva podle priority, klikací.
+   COLOUR and TYPE: tmavé pozadí průvodce, modrá IEL, zelená/oranžová/šedá priority; Inter.
+   LAYOUT: zpět, titulek a formát zkoušky, pás plánu, dvě velké akce, seznam kapitol, pořadí při nedostatku času. */
+:root{color-scheme:dark;--bg:#0f1117;--card:#171a23;--card2:#1c202b;--line:#262b38;--ink:#e6e8ee;--muted:#9aa3b2;
+  --def:#7aa2f7;--veta:#bb9af7;--postup:#9ece6a;--tip:#e0af68;--past:#f7768e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--def)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.back{font-size:15px;text-decoration:none;color:var(--muted)}.back:hover{color:var(--ink)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:14px 0 12px;text-wrap:balance;letter-spacing:-.02em}
+h1 span{color:var(--def)}
+h2{font-size:24px;margin:0 0 16px}
+.fmt{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.fmt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px;color:var(--muted)}
+.fmt b{color:var(--ink);font-size:17px}
+.plan{margin-top:30px}
+.bar{display:flex;gap:4px;height:84px}
+.bar a{flex:var(--h) 1 0;border-radius:10px;text-decoration:none;color:#0f1117;display:flex;flex-direction:column;justify-content:space-between;padding:8px 9px;font-weight:700;background:var(--pc);transition:filter .2s,transform .2s;overflow:hidden}
+.bar a small{font-weight:600;font-size:13px;opacity:.85;white-space:nowrap}
+.bar a:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.bar a:focus-visible,.btn:focus-visible,.row:focus-visible{outline:3px solid var(--def);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.act{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:8px;border-top:5px solid var(--ac)}
+.act:hover{border-color:var(--ac)}
+.act h3{margin:0;font-size:21px}.act p{margin:0;color:var(--muted);font-size:15px}
+.act .go{margin-top:auto;color:var(--ac);font-weight:600}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--ink)}
+.row:hover{border-color:var(--def);background:var(--card2)}
+.row .n{font-size:28px;font-weight:800;color:var(--pc);text-align:center;line-height:1}
+.row .t{font-weight:600;font-size:17px}
+.row .d{color:var(--muted);font-size:14px}
+.row .m{text-align:right;font-size:14px;color:var(--muted);white-space:nowrap}
+.row .m b{display:block;color:var(--pc);font-size:15px;letter-spacing:.1em}
+.order{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.order a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:11px;background:var(--card2);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700}
+.order a:hover{border-color:var(--def)}
+.order span{color:var(--muted)}
+.muted{color:var(--muted);font-size:15px}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:700px){.bar{height:auto;flex-wrap:wrap}.bar a{flex:1 1 calc(20% - 4px);min-height:56px}.bar a small{display:none}.row{grid-template-columns:40px minmax(0,1fr)}.row .m{grid-column:2;text-align:left}.row .m b{display:inline;margin-right:8px}}
+@media(prefers-reduced-motion:reduce){.bar a{transition:none}.bar a:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <a class="back" href="../index.html">← Všechny předměty</a>
+  <h1><span>IEL</span> Elektronika pro informační technologie</h1>
+  <div class="fmt">
+    <div><b>Zkouška 55 b</b> · 5 příkladů až po 11 b, minimum 27 b</div>
+    <div>Výsledky se píšou do <b>odpovědní tabulky</b></div>
+    <div>Půlsemestrálka 15 b · laby 18 b · projekt 12 b</div>
+  </div>
+  <div class="plan">
+    <h2 style="font-size:18px;margin-bottom:10px">Studijní plán: <span id="tot"></span> h, šířka dílku = čas na kapitolu</h2>
+    <nav class="bar" id="bar" aria-label="Kapitoly podle času"></nav>
+    <div class="legend"><span><i style="background:var(--postup)"></i>★★★ téměř v každé zkoušce</span><span><i style="background:var(--tip)"></i>★★ často</span><span><i style="background:var(--muted)"></i>★ občas</span></div>
+  </div>
+</header>
+<main>
+<section class="band" style="padding-top:0">
+  <div class="acts">
+    <a class="act" style="--ac:var(--def)" href="IEL_trenazer_zkousky.html"><h3>Trenažér zkoušky</h3><p>Tři modelové zkoušky podle skutečných zadání (1/2023, 2/2023, 2025) a tlačítko „Nová náhodná“: pokaždé jiné hodnoty a zapojení, odpovědní tabulka, časomíra, vzorové řešení a bodování 55 b. K tomu trénink jednotlivých typů příkladů a banka 25 úloh ze zkoušek 2020–2025.</p><span class="go">Otevřít trenažér →</span></a>
+    <a class="act" style="--ac:var(--veta)" href="IEL_tahak.html"><h3>Tahák</h3><p>Celý předmět na dvou stránkách A4, seřazený podle toho, co přináší nejvíc bodů. Seznam „Poslední večer“ a 10 nejčastějších chyb. Dá se vytisknout.</p><span class="go">Otevřít tahák →</span></a>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <h2>Kapitoly</h2>
+  <div class="list" id="list"></div>
+</section>
+<section class="band" style="padding-top:0">
+  <h2>Když je málo času</h2>
+  <p class="muted" style="margin-top:-6px">Kapitola 1 je mezikrok skoro každého příkladu. Kapitoly 10, 7, 8 a 5 (OZ, dioda, tranzistor, přechodové jevy) pokryly ve zkouškách 2023–2025 tři až čtyři z pěti příkladů. Pořadí:</p>
+  <div class="order" id="order"></div>
+</section>
+</main>
+<footer class="band">Osobní studijní materiál, ne oficiální materiál fakulty. Údaje, které se nepodařilo ověřit, jsou v kapitolách označené jako <i>neověřeno</i>.</footer>
+<script>
+{
+const K=[
+ [1,'Základy obvodů: Ohm, Kirchhoff, děliče','IEL_01_zaklady_obvodu','šipky, dělič napětí a proudu, smyčka s úbytkem diody',3,3],
+ [2,'Metody řešení: Thévenin, smyčky, uzly','IEL_02_metody_reseni','Théveninův zdroj před grafickou metodou, MSP, MUN',2,3],
+ [3,'Měření: voltmetr, ampérmetr, děliče','IEL_03_mereni','dělič pro přístroj se vstupním odporem (zk. 2025 #1)',2,1.5],
+ [4,'Kondenzátor a cívka','IEL_04_kondenzator_civka','chování při sepnutí a v ustáleném stavu, energie',2,2],
+ [5,'Přechodové jevy RC a RL','IEL_05_prechodove_jevy','rovnice obvodu, τ, průběh při impulzech',3,3],
+ [6,'Střídavý proud: fázory a impedance','IEL_06_stridavy_proud','komplexní impedance, fázorový diagram, rezonance',2,3],
+ [7,'Polovodiče a dioda','IEL_07_dioda','grafická metoda, usměrňovač, omezovač, diodová logika',3,4],
+ [8,'Bipolární tranzistor','IEL_08_bipolarni_tranzistor','pracovní bod z charakteristik, hradlo NOR, spínač',3,4],
+ [9,'Unipolární tranzistor a CMOS','IEL_09_unipolarni_cmos','funkce hradla CMOS z dolní a horní sítě',2,2],
+ [10,'Operační zesilovač a převodníky','IEL_10_operacni_zesilovac','invertor, sčítačka, kaskáda, D/A R-2R',3,4],
+ [11,'Zdroje: skutečný zdroj, stabilizátory, měniče','IEL_11_zdroje','přizpůsobení, síťový zdroj, měniče',1,1],
+];
+const pc=p=>p===3?'var(--postup)':p===2?'var(--tip)':'var(--muted)';const href=f=>'kapitoly/'+f+'.html';
+document.getElementById('tot').textContent=String(K.reduce((s,k)=>s+k[5],0)).replace('.',',');
+document.getElementById('bar').innerHTML=K.map(k=>`<a href="${href(k[2])}" style="--h:${k[5]};--pc:${pc(k[4])}" title="${k[0]} · ${k[1]} (${String(k[5]).replace('.',',')} h)"><span>${k[0]}</span><small>${String(k[5]).replace('.',',')} h</small></a>`).join('');
+document.getElementById('list').innerHTML=K.map(k=>`<a class="row" href="${href(k[2])}" style="--pc:${pc(k[4])}"><span class="n">${k[0]}</span><span><span class="t">${k[1]}</span><br><span class="d">${k[3]}</span></span><span class="m"><b>${'★'.repeat(k[4])}</b>${String(k[5]).replace('.',',')} h</span></a>`).join('');
+const O=[1,10,7,8,5,6,3,2,9,4,11];
+document.getElementById('order').innerHTML=O.map((n,i)=>`<a href="${href(K[n-1][2])}" title="${K[n-1][1]}">${n}</a>${i<O.length-1?'<span>→</span>':''}`).join('');
+}
+</script>
+<script src="../postup.js" data-page="IEL"></script>
+</body>
+</html>

@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IUS 04 · Testování a ověřování</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#0f1117;--card:#171a23;--card2:#1c202b;--line:#262b38;--text:#e6e8ee;--muted:#9aa3b2;
+  --def:#7aa2f7;--veta:#bb9af7;--postup:#9ece6a;--past:#f7768e;--tip:#e0af68;
+  --r:14px;--sh:0 6px 24px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;}
+code,.mono{font-variant-ligatures:none;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+a{color:var(--def)}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line);background:#0c0e13}
+nav.side .brand{font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+nav.side .ch{font-weight:700;font-size:19px;line-height:1.3;margin-bottom:22px}
+nav.side a{display:block;color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:9px;font-size:15px;border-left:3px solid transparent;transition:all .18s}
+nav.side a:hover{color:var(--text);background:#151821}
+nav.side .pn a{display:inline;padding:0;border:0;font-size:13px;color:var(--def);text-decoration:none}nav.side .pn a:hover{background:none;text-decoration:underline}
+nav.side a.active{color:var(--text);background:#171b26;border-left-color:var(--def)}
+nav.side .progress{height:4px;background:var(--line);border-radius:4px;margin:18px 0 6px;overflow:hidden}
+nav.side .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--veta));transition:width .2s}
+main{padding:40px 28px 120px}
+.wrap{max-width:760px;margin:0 auto}
+.wide{max-width:980px;margin:0 auto}
+section{padding-top:28px;margin-bottom:28px;scroll-margin-top:12px}
+h1{font-size:38px;line-height:1.15;margin:.2em 0 .3em;letter-spacing:-.01em}
+h2{font-size:27px;margin:0 0 .6em;letter-spacing:-.005em}
+h2 .num{color:var(--muted);font-weight:500;margin-right:.35em}
+h3{font-size:20px;margin:1.4em 0 .5em}
+p{margin:.6em 0}
+.muted{color:var(--muted)}
+.badge{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:#1f2430;border:1px solid var(--line);color:var(--muted);margin:0 6px 6px 0;white-space:nowrap}
+.badge.star{color:var(--tip);border-color:#4a3d25}
+.badge.src{color:var(--postup);border-color:#2f4523}
+.hero{background:radial-gradient(1200px 300px at 10% -20%,rgba(122,162,247,.18),transparent),radial-gradient(800px 300px at 100% 0,rgba(187,154,247,.14),transparent),var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--sh)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;box-shadow:var(--sh);margin:16px 0}
+.box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--def);border-radius:var(--r);padding:14px 20px;margin:16px 0;box-shadow:var(--sh)}
+.box>.lbl{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.box.def{border-left-color:var(--def)}.box.def>.lbl{color:var(--def)}
+.box.veta{border-left-color:var(--veta)}.box.veta>.lbl{color:var(--veta)}
+.box.postup{border-left-color:var(--postup)}.box.postup>.lbl{color:var(--postup)}
+.box.past{border-left-color:var(--past)}.box.past>.lbl{color:var(--past)}
+.box.tip{border-left-color:var(--tip)}.box.tip>.lbl{color:var(--tip)}
+.box ol,.box ul{margin:.4em 0;padding-left:1.3em}
+.ex{font-size:.94em;color:var(--muted);margin-top:.4em}
+.ex b{color:var(--text)}
+.ok{color:var(--postup)}.bad{color:var(--past)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid2>*{min-width:0}@media (max-width:700px){.grid2{grid-template-columns:1fr}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.must li{margin:.25em 0}
+.must .badge{margin:0 0 0 6px;font-size:12px;padding:1px 8px}
+/* buttons */
+button,.btn{font:inherit;font-size:15px;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#1f2430;color:var(--text);padding:7px 14px;transition:all .16s}
+button:hover{border-color:#3a4256;background:#252b39}
+button.primary{background:var(--def);color:#0f1117;border-color:var(--def);font-weight:600}
+button.primary:hover{filter:brightness(1.08)}
+button.ghost{background:transparent}
+button:disabled{opacity:.4;cursor:default}
+input[type=text],input[type=number],input.setin{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 10px;width:90px}
+input:focus{outline:none;border-color:var(--def)}
+input[type=range]{accent-color:var(--def);width:100%}
+/* steps */
+.steps{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--postup);border-radius:var(--r);padding:16px 20px;margin:18px 0;box-shadow:var(--sh)}
+.steps .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.steps .title{font-weight:700}
+.steps .task{margin:.5em 0 .8em;padding:10px 14px;background:#12151d;border-radius:10px;border:1px dashed var(--line)}
+.steps .step{display:none;padding:10px 0 10px 42px;position:relative;border-top:1px solid #1f2430;animation:fade .22s ease}
+.steps .step.on{display:block}
+.steps .step::before{content:attr(data-n);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:#1f2a1a;color:var(--postup);font-weight:700;font-size:14px;display:grid;place-items:center}
+.steps .step.final::before{content:"✓";background:var(--postup);color:#0f1117}
+.steps .ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* reveal */
+details.reveal{background:#12151d;border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 14px}
+details.reveal>summary{cursor:pointer;padding:9px 0;color:var(--muted);font-size:15px;list-style:none}
+details.reveal>summary::before{content:"▸ ";transition:.15s}
+details.reveal[open]>summary::before{content:"▾ "}
+details.reveal[open]>summary{color:var(--text)}
+details.reveal>div{padding:0 0 12px}
+.prob{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:14px 0;box-shadow:var(--sh)}
+.prob .q{margin-bottom:6px}
+.lvl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;margin-right:8px}
+.lvl.l1{background:#1d2b1a;color:var(--postup)}.lvl.l2{background:#2e2716;color:var(--tip)}.lvl.l3{background:#2d1820;color:var(--past)}
+/* viz */
+.viz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0;box-shadow:var(--sh)}
+.viz .vgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.viz svg{width:100%;height:auto;background:#0c0e13;border-radius:12px;border:1px solid var(--line);touch-action:none;user-select:none}
+.viz .katex svg{width:100%;height:inherit;background:none;border:0;border-radius:0;touch-action:auto}
+.viz .panel{font-size:15px}
+.readout{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:#12151d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+.readout .k{color:var(--muted)}
+.status{margin-top:10px;padding:8px 12px;border-radius:10px;font-weight:600;font-size:14.5px;background:#1f2430;transition:all .2s}
+.status.good{background:#1d2b1a;color:var(--postup)}
+.status.warn{background:#2e2716;color:var(--tip)}
+.toggles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.toggles label{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;background:#12151d;padding:4px 10px;border-radius:99px;border:1px solid var(--line);cursor:pointer}
+.handle{cursor:grab}
+.handle:active{cursor:grabbing}
+/* quiz */
+.quiz .qitem{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:12px 0}
+.quiz .opts{display:grid;gap:7px;margin-top:8px}
+.quiz .opt{text-align:left;background:#12151d}
+.quiz .opt.right{border-color:var(--postup);background:#1a2617}
+.quiz .opt.wrong{border-color:var(--past);background:#2a1820}
+.quiz .expl{display:none;margin-top:10px;font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.quiz .expl.on{display:block;animation:fade .2s}
+.score{position:sticky;bottom:14px;display:table;margin-left:auto;background:#1f2430;border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-weight:600}
+/* generator */
+.gen .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.gen .typebtn.sel{border-color:var(--def);color:var(--def)}
+.gen .task{font-size:18px;padding:14px 16px;background:#12151d;border-radius:12px;border:1px dashed var(--line);margin:10px 0}
+.gen .fb{margin-top:8px;font-weight:600}
+.streak{color:var(--tip);font-weight:700}
+/* summary */
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sumgrid .box{margin:0}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th .katex{text-transform:none}
+table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.katex{font-size:1.06em}
+.katex-display{margin:.7em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.mobilebar{display:none}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  main{min-width:0;overflow-x:clip}
+  .badge{white-space:normal}
+  table.t{display:block;overflow-x:auto;position:relative}
+  .prob,.box,.steps,.hero li,.card{overflow-x:auto}
+  nav.side{display:none}
+  .mobilebar{display:flex;position:sticky;top:0;z-index:5;background:#0c0e13ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 12px;gap:6px;overflow-x:auto}
+  .mobilebar a{white-space:nowrap;font-size:13px;color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+  .mobilebar a.active{color:var(--text);border-color:var(--def)}
+  main{padding:20px 14px 80px}
+  h1{font-size:30px}
+  .viz .vgrid,.grid2,.grid3,.sumgrid{grid-template-columns:1fr}
+  .hero{padding:22px}
+}
+@media print{
+  :root{--bg:#fff;--card:#fff;--card2:#fff;--line:#ccc;--text:#111;--muted:#444}
+  body{background:#fff;color:#111;font-size:12pt}
+  nav.side,.mobilebar,.steps .ctrl,.gen,.viz .toggles,button{display:none!important}
+  .layout{display:block}
+  .steps .step{display:block!important}
+  .quiz .expl{display:block}
+  .card,.box,.steps,.prob,.viz,.hero,.quiz .qitem{box-shadow:none;background:#fff}
+  section{break-inside:avoid-page}
+}
+/* ---- IUS doplňky ---- */
+.dg{width:100%;height:auto;background:#0c0e13;border-radius:12px;border:1px solid var(--line);display:block}
+.dgwrap{overflow-x:auto;margin:10px 0;-webkit-overflow-scrolling:touch}
+.dgwrap .dg{min-width:var(--minw,0)}
+.dg .bx rect.b{fill:#171b26;stroke:#6b7489;stroke-width:1.4}
+.dg .bx rect.h{fill:#1d2232}
+.dg .bx line{stroke:#6b7489;stroke-width:1}
+.dg .bx text{fill:var(--text);font:13px "JetBrains Mono",ui-monospace,monospace;dominant-baseline:central}
+.dg .bx text.t{font:700 14px Inter,system-ui,sans-serif;text-anchor:middle}
+.dg .bx text.st{font:12px Inter,system-ui,sans-serif;fill:var(--muted);text-anchor:middle}
+.dg .bx tspan.pk{fill:var(--tip);font-size:11.5px}
+.dg .bx tspan.dk{fill:var(--veta);font-size:11.5px}
+.dg .bx.weak rect.b{stroke:var(--veta);stroke-width:2;stroke-dasharray:6 3}
+.dg .bx.obj text.t{text-decoration:underline}
+.dg .bx.attr rect.b{fill:#191d17;stroke:#5d7a45;stroke-dasharray:4 3}
+.dg .lk path,.dg .lk line{stroke:#8a93a8;stroke-width:1.5;fill:none}
+.dg .lk.dash path{stroke-dasharray:6 4}
+.dg .lk text{fill:var(--text);font:12.5px Inter,system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+.dg .lk text.nm{font-weight:600;fill:#c8d3f5}
+.dg .lk text.mu{fill:var(--tip);font:600 12.5px "JetBrains Mono",ui-monospace,monospace}
+.dg .lk text.idf{fill:var(--veta);font-size:11px}
+.dg .lk rect.bg{fill:#0c0e13}
+.dg .lk .mk{fill:#0c0e13;stroke:#8a93a8;stroke-width:1.5}
+.dg .lk .mk.f{fill:#8a93a8}
+.dg .lk .attrln{stroke:#5d7a45;stroke-dasharray:4 3}
+.dg .bad rect.b,.dg .lk.bad path{stroke:var(--past)!important;stroke-width:2.6!important}
+.dg .lk.bad text.nm,.dg .bad text.t{fill:var(--past)}
+.dg .good rect.b,.dg .lk.good path{stroke:var(--postup)!important;stroke-width:2.6!important}
+.dg .mark{fill:var(--past);font:700 13px Inter,system-ui,sans-serif}
+.dg .markc{fill:#2a1820;stroke:var(--past);stroke-width:1.4}
+.dg .ll{stroke:#4b5570;stroke-dasharray:5 4}
+.dg .msg line,.dg .msg path{stroke:#c8d3f5;stroke-width:1.4;fill:none}
+.dg .msg.ret line{stroke-dasharray:5 4;stroke:#8a93a8}
+.dg .msg text{fill:var(--text);font:12.5px "JetBrains Mono",ui-monospace,monospace;text-anchor:middle}
+.dg .msg.cur line,.dg .msg.cur path{stroke:var(--postup);stroke-width:2.4}
+.dg .msg.cur text{fill:var(--postup);font-weight:700}
+.dg .act{fill:#252b3a;stroke:#6b7489}
+.dg .cm text{fill:var(--text);font:12.5px "JetBrains Mono",ui-monospace,monospace}
+.dg .cm text.cur{fill:var(--postup);font-weight:700}
+.dg .cm line.ar{stroke:#c8d3f5;stroke-width:1.4}
+.dg .q text{fill:var(--muted);font:12px Inter,system-ui,sans-serif}
+/* tagger */
+.tagpal{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;position:sticky;top:0;z-index:3;background:var(--card);padding:6px 0}
+.tagpal button{font-size:14px;padding:5px 11px}
+.tagpal button.sel{outline:2px solid currentColor;outline-offset:1px}
+.tagtxt{line-height:2.05;font-size:16px;background:#12151d;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.tg{cursor:pointer;border-radius:6px;padding:2px 3px;border-bottom:2px dotted #4b5570;transition:background .15s}
+.tg:hover{background:#1f2430}
+.c-E{color:#7aa2f7}.c-A{color:#c0caf5}.c-K{color:#e0af68}.c-R{color:#9ece6a}.c-V{color:#73daca}.c-X{color:#9aa3b2}
+.tg.t-E{background:rgba(122,162,247,.22);border-bottom-color:#7aa2f7}
+.tg.t-A{background:rgba(192,202,245,.13);border-bottom-color:#c0caf5}
+.tg.t-K{background:rgba(224,175,104,.22);border-bottom-color:#e0af68}
+.tg.t-R{background:rgba(158,206,106,.2);border-bottom-color:#9ece6a}
+.tg.t-V{background:rgba(115,218,202,.2);border-bottom-color:#73daca}
+.tg.t-X{background:rgba(154,163,178,.16);border-bottom-color:#9aa3b2;text-decoration:line-through}
+.tg.ok{box-shadow:inset 0 -3px 0 var(--postup)}
+.tg.no{box-shadow:inset 0 -3px 0 var(--past);background:rgba(247,118,142,.18)}
+.tg sup{font-size:10px;font-weight:700;margin-left:2px}
+.taglist{font-size:15px;margin:10px 0}
+.taglist li{margin:4px 0}
+/* kartičky */
+.fc{perspective:1000px;margin:12px 0}
+.fc .card3{min-height:170px;background:#12151d;border:1px solid var(--line);border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;transition:border-color .2s}
+.fc .card3:hover{border-color:#3a4256}
+.fc .front{font-size:20px;font-weight:600;text-align:center}
+.fc .back{font-size:16px;color:var(--text);animation:fade .2s}
+.fc .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:6px;gap:8px;flex-wrap:wrap}
+.fc .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+/* odpověď vlastními slovy */
+.ans{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tip);border-radius:var(--r);padding:14px 20px;margin:16px 0;box-shadow:var(--sh)}
+.ans .qq{font-weight:600}
+.ans textarea{width:100%;min-height:110px;font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;margin:10px 0 6px;resize:vertical}
+.ans textarea:focus{outline:none;border-color:var(--tip)}
+.ans .model{display:none;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.ans .model.on{display:block;animation:fade .2s}
+.ans .rub label{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:6px 0;cursor:pointer}
+.ans .rub input{margin-top:5px;accent-color:var(--postup);flex:none}
+.ans .pts{font-weight:700;color:var(--tip)}
+/* výběr z možností v řádcích */
+.choice{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+.choice select{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:5px 8px;max-width:100%}
+.choice .r{grid-column:1/-1;font-size:14px;color:var(--muted);margin:-2px 0 6px}
+.cmpt{width:100%}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
+.kv div{background:#12151d;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--muted)}
+.kv div b{display:block;font-size:20px;color:var(--text)}
+.kv div.good{border-color:var(--postup)}.kv div.good b{color:var(--postup)}
+.kv div.bad{border-color:var(--past)}.kv div.bad b{color:var(--past)}
+pre.code{font-variant-ligatures:none;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;line-height:1.55;background:#0c0e13;border:1px solid var(--line);border-radius:12px;padding:12px 0;overflow-x:auto;margin:10px 0}
+pre.code .ln{display:block;padding:0 14px 0 0;white-space:pre}
+pre.code .ln::before{content:attr(data-n);display:inline-block;width:2.6em;padding-right:.9em;text-align:right;color:#4b5570}
+pre.code .ln.hit{background:rgba(158,206,106,.16)}
+pre.code .ln.miss{background:rgba(247,118,142,.12)}
+pre.code .ln.cur{box-shadow:inset 4px 0 0 var(--tip)}
+.kw{color:#bb9af7}.cm2{color:#6b7385}.nu{color:#ff9e64}.st2{color:#9ece6a}
+.tl{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:8px 0}
+.tl div{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#0f1117;overflow:hidden;white-space:nowrap}
+.tl .up{background:var(--postup)}.tl .dn{background:var(--past)}.tl .sv{background:var(--tip)}
+@media (max-width:900px){.choice{grid-template-columns:1fr}.fc .front{font-size:18px}.tagtxt{font-size:15px}}
+@media print{.dg{background:#fff}.dg .bx rect.b{fill:#fff;stroke:#333}.dg .bx rect.h{fill:#eee}.dg .bx text,.dg .lk text,.dg .msg text,.dg .cm text{fill:#111}.dg .lk path,.dg .msg line{stroke:#333}.ans .model{display:block}.ans textarea,.tagpal{display:none}.fc .back{display:block}}
+main select{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;max-width:100%}
+.dg .bx.abs text.t{font-style:italic}
+
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side" id="side">
+  <div class="brand">IUS · Softwarové inženýrství</div>
+  <div class="ch">4 · Testování a ověřování</div>
+  <a href="#uvod">Co musíš umět</a>
+  <a href="#intuice">Intuice</a>
+  <a href="#teorie">Teorie</a>
+  <a href="#viz">Interaktivně</a>
+  <a href="#priklady">Řešené příklady</a>
+  <a href="#pasti">Časté chyby</a>
+  <a href="#procvic">Procvičování</a>
+  <a href="#odpovedi">Odpověz vlastními slovy</a>
+  <a href="#generator">Generátor úloh</a>
+  <a href="#kviz">Kvíz</a>
+  <a href="#shrnuti">Tahák kapitoly</a>
+  <div class="progress"><i id="prog"></i></div>
+  <div class="muted pn" style="font-size:13px">Předchozí: <a href="IUS_03_interakce_prevody.html">3 · Interakce a převody diagramů</a><br>Další: <a href="IUS_05_modely_zivotniho_cyklu.html">5 · Modely životního cyklu</a><br><a href="../IUS_trenazer_zkousky.html">Trenažér</a> · <a href="../IUS_tahak.html">Tahák</a> · <a href="../index.html">Přehled IUS</a></div>
+</nav>
+<main>
+<div class="mobilebar" id="mbar"><a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#odpovedi">Odpovědi</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a><a href="../index.html">↑ Přehled</a></div>
+<section id="uvod" class="wrap" data-nav="Co musíš umět" data-short="Úvod">
+  <div class="hero">
+    <span class="badge">IUS · kapitola 4 z 10</span>
+    <span class="badge star">Priorita ★★★</span>
+    <span class="badge">≈ 4 h studia</span>
+    <span class="badge src">otázka 3 · 8–10 b</span>
+    <h1>Testování: třídy ekvivalence, černá a bílá skříňka</h1>
+    <p class="muted">Otázka 3 má skoro vždy dvě části: (a) vysvětli pojem (třídy ekvivalence, statické × dynamické, funkcionální × strukturální, mutační testování) a (b) <b>předveď</b> ho na krátkém kódu. Zkoušející boduje <b>postup</b>, ne to, jestli chybu najdeš: „Nebylo důležité, zda jste odhalili chybu, ale postup, jakým jste k závěru došli.“</p>
+    <h3 style="margin-top:1em">Co musíš umět ke zkoušce</h3>
+    <ul class="must">
+      <li>Verifikace × validace a statické × dynamické ověřování, ke každému metodu <span class="badge src">25-26/1, 19-20/4</span></li>
+      <li>Funkcionální (black box) × strukturální (white box) testování <span class="badge src">25-26/2</span></li>
+      <li>Navrhnout <b>třídy ekvivalence</b>, z každé vybrat vzorek, určit očekávaný výsledek, provést test, vyhodnotit <span class="badge src">24-25/1 f(m,d), 21-22/2</span></li>
+      <li>Strukturální test s kritériem pokrytí příkazů / větví / podmínek <span class="badge src">25-26/2</span></li>
+      <li>Mutační testování: popsat a předvést <span class="badge src">19-20/5, 21-22/5</span></li>
+      <li>Strategie testování (zdola-nahoru, shora-dolů, sendvič, big-bang), akceptační, alfa, beta <span class="badge src">přednáška 7</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="intuice" class="wrap" data-nav="Intuice">
+  <h2><span class="num">01</span>Intuice</h2>
+  <p>Program, který bere den a měsíc, má miliony možných vstupů. Všechny vyzkoušet nejde. <b>Třídy ekvivalence</b> řeší, co zkusit: rozdělíš vstupy do skupin, ve kterých se program „chová stejně“ (všechny 30denní měsíce s platným dnem), a z každé skupiny stačí jeden zástupce. Když zástupce chybu ukáže, ukáže ji celá třída; když ne, nejspíš ji nemá ani zbytek třídy.</p>
+  <p><b>Černá skříňka</b>: díváš se jen na zadání (specifikaci), třídy odvozuješ z něj. <b>Bílá skříňka</b>: díváš se do kódu a vybíráš vstupy tak, aby se provedly všechny příkazy nebo obě větve každého <code>if</code>. Test, který nic neodhalí, je podle přednášky <b>neúspěšný</b>.</p>
+  <div class="box tip"><div class="lbl">Dijkstra (přednáška 7)</div>„Testování nemůže prokázat, že v programu nejsou chyby. Může pouze ukázat, že tam chyby jsou!“</div>
+</section>
+
+<section id="teorie" class="wrap" data-nav="Teorie">
+  <h2><span class="num">02</span>Teorie z přednášky 7</h2>
+  <div class="box def"><div class="lbl">Verifikace × validace</div>
+    Zjišťujeme, zda software odpovídá specifikaci a splňuje potřeby uživatele.<br>
+    <b>Verifikace</b>: <i>Vytváříme výrobek správně?</i> (podle požadavků, specifikace). <b>Validace</b>: <i>Vytváříme správný výrobek?</i> (jsou splněny potřeby uživatele, odpovídá jim specifikace?).
+    <div class="ex"><b>Příklad SORT z přednášky:</b> specifikace říká jen „výstup B je vzestupně seřazený“. Implementace <code>for i := 1 to N do B[i] := 0</code> projde <b>verifikací</b> ✓ (nuly jsou seřazené), ale ne <b>validací</b> ✗ (uživatel chtěl seřadit svoje čísla). Chyba je ve specifikaci: chybí „a prvky B jsou permutací prvků A“. Správnost výrobku nestačí.</div>
+  </div>
+  <div class="box def"><div class="lbl">Statické × dynamické ověřování</div>
+    <b>Statické</b> ověřování nevyžaduje běh programu, lze ho dělat v libovolné etapě a na libovolném dokumentu (specifikace, návrh, zdrojový kód). Techniky: <b>prohlídka dokumentu</b> (formální inspekce, neformální walkthrough, přes rameno, párové programování, gumová kachnička; code review 200–400 LOC, do 60 minut), <b>formální verifikace</b> (matematický důkaz nad modelem: automaty, Petriho sítě; model checking najde protipříklad), statická analýza (neinicializované proměnné, NULL, dělení nulou; hlásí falešné chyby).<br>
+    <b>Dynamické</b> ověřování odvozuje vlastnosti z <b>běhu</b> programu s vybranými vstupy. Cíl: vybrat vstupy s vysokou pravděpodobností odhalení chyby. Techniky: <b>náhodné</b>, <b>funkcionální</b>, <b>strukturální</b> testování, testování rozhraní; dynamická analýza (Valgrind, profiling, pokrytí).
+  </div>
+  <div class="box def"><div class="lbl">Testovací kritérium</div>
+    Určuje podmínky, které musí splňovat množina testovacích vstupů (např. pokrytí všech příkazů). Jedno kritérium může splňovat víc množin. <b>Spolehlivé</b> kritérium: všechny množiny, které ho splňují, odhalí tytéž chyby. <b>Platné</b> kritérium: pro každou chybu existuje množina splňující kritérium, která ji odhalí. Spolehlivé + platné + nic neodhalí ⇒ program je bez chyb. <b>Ale</b>: neexistuje algoritmus, který pro libovolný program určí platné kritérium.
+  </div>
+  <div class="box veta"><div class="lbl">Funkcionální × strukturální</div>
+    <table class="cmpt"><tr><th></th><th>Funkcionální (černá skříňka)</th><th>Strukturální (bílá skříňka)</th></tr>
+    <tr><td>vstupy odvozené z</td><td>specifikace (vstupy, výstupy)</td><td>vnitřní struktury programu</td></tr>
+    <tr><td>ověřuje</td><td>zda vstupně-výstupní chování vyhovuje specifikaci</td><td>pokrytí struktur podle kritéria</td></tr>
+    <tr><td>jiné názvy</td><td>black box, data driven, input/output driven, closed box</td><td>white box, glass box, logic driven, path oriented, open box</td></tr>
+    <tr><td>slabina</td><td>úplné testování v praxi nemožné, velká množina vstupů</td><td>nenajde chybějící funkci (co v kódu není)</td></tr></table>
+  </div>
+  <div class="box def"><div class="lbl">Třídy ekvivalence</div>
+    Každý možný vstup/výstup patří do <b>právě jedné</b> třídy ekvivalence, pro kterou je chování systému identické. Když se pro jeden vstup třídy zjistí chyba, stejnou chybu by odhalil i jiný vstup této třídy. Granularita třídy: rozsah, hodnota, podmnožina. Výběr dat z třídy: průměr/medián, <b>hranice</b> třídy (s okolními hodnotami), náhodně.
+    <div class="ex"><b>ABS(x):</b> třídy (−∞, 0), {0}, (0, ∞); vzorky (−16384 → 16384), (0 → 0), (1 → 1).</div>
+  </div>
+  <div class="box def"><div class="lbl">Kritéria strukturálního testování</div>
+    <b>Pokrytí příkazů</b>: každý příkaz se vykoná aspoň jednou. <b>Pokrytí rozhodovacích bloků (větví)</b>: každá podmínka <code>if</code> se vyhodnotí jako true i false; <code>if (A and B)</code> se bere jako celek. <b>Pokrytí podmínek</b>: každá dílčí podmínka zvlášť; v <code>if (A and B)</code> se A i B vyhodnotí jako true i false.
+  </div>
+  <div class="box def"><div class="lbl">Mutační testování</div>
+    Většinou pro strukturální testování, lze i pro funkcionální. Do programu se <b>úmyslně zavede chyba</b> (vznikne <b>mutant</b>) a spustí se existující testy. <b>Testy selžou</b> → chyba odhalena, mutant „zabit“, testy jsou dobré. <b>Testy projdou</b> → chyba neodhalena, testy nejsou dobré, je třeba je upravit. Účel: <b>kontrola kvality testů</b>, odhalí slepá místa. Nevýhoda: náročnější (opakované spouštění, mutant může neměnit chování).
+    <div class="ex"><b>Přednáška:</b> <code>if x &gt; 0</code> → mutant <code>if x &lt; 0</code>. Testy (1 → 1), (−1 → 1) na mutantu dají (1 → −1), (−1 → −1): chyba odhalena, testy OK.</div>
+  </div>
+  <div class="box veta"><div class="lbl">Strategie a druhy testování</div>
+    <b>Zdola-nahoru</b>: testují se komponenty nižší úrovně, pak se integrují a znovu testují (vhodné, když je většina modulů jedné úrovně hotová; potřeba „ovladačů“). <b>Shora-dolů</b>: nejdřív integrované moduly nejvyšší úrovně, nižší se simulují. <b>Sendvičové</b>: logické moduly top-down, funkční bottom-up. <b>Big-bang</b> (jednofázové): moduly samostatně, pak naráz integrovat, těžko se hledá místo chyby. <b>Porovnáváním</b> (back-to-back): víc verzí systému (prototyp, N-verzí), stejné výsledky pravděpodobně znamenají správnost.<br>
+    Účely: funkčnost, robustnost, <b>stress</b> (hraniční podmínky), objem dat, <b>regresní</b> (dřív hotové funkce stále fungují), splnění mezí (odezva, paměť, bezpečnost), zotavení, dokumentace.<br>
+    <b>Akceptační</b>: na reálných datech u uživatele, uživatel rozhodne, zda produkt splňuje zadání (zakázkový software); další změny jsou už údržba. <b>Alfa</b>: u vývojáře, testuje uživatel, vývojáři sledují. <b>Beta</b>: uživatelé u sebe, v neznámém prostředí (generický software).
+  </div>
+  <div class="box postup"><div class="lbl">Postup · otázka 3b u zkoušky (black box)</div>
+    <ol>
+      <li>Ze <b>specifikace</b> (ne z kódu) vypiš třídy ekvivalence pro každý vstup i kombinace, které mění výsledek. Neplatné vstupy jsou také třídy.</li>
+      <li>Z každé třídy vyber <b>jeden vzorek</b> (zadání: „postačí jeden vzorek“).</li>
+      <li>Pro každý vzorek urči <b>očekávaný</b> výsledek ze specifikace.</li>
+      <li>„Proveď“ test: projdi kód a urči <b>skutečný</b> výsledek.</li>
+      <li>Vyhodnoť: shoda = test chybu neodhalil, rozdíl = <b>chyba nalezena</b>. Napiš to slovy.</li>
+    </ol>
+    Netřeba popisovat, co je funkcionální testování, když se to neptá („stačí navrhnout třídy, z každé vybrat jeden vzorek a provést test“, komentář 2025).
+  </div>
+</section>
+
+<section id="viz" class="wide" data-nav="Interaktivně">
+  <h2 class="wrap"><span class="num">03</span>Interaktivně</h2>
+  <div class="viz">
+    <h3 style="margin-top:0">A · Laboratoř černé skříňky: f(m, d) ze zkoušky 2025</h3>
+    <p class="muted" style="margin-top:0"><b>Specifikace:</b> f vrací <code>true</code>, je-li datum správné, jinak <code>false</code>. Ověřuje jen měsíce srpen až prosinec (8 až 12). Správný rozsah dní je 1 až 30 v září a listopadu a 1 až 31 v srpnu, říjnu a prosinci. Cokoli mimo je chybné. Kód vidíš, ale třídy odvozuj ze specifikace. Klikni na třídu, vlož vlastní vzorek a sleduj, co test udělá.</p>
+    <div id="bbCode"></div>
+    <div class="chips" id="bbCls"></div>
+    <div class="opsbar" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0">m = <input class="setin" id="bbM" style="width:70px" value="9"> d = <input class="setin" id="bbD" style="width:70px" value="15"><button class="primary" id="bbRun">Provést test</button><button class="ghost" id="bbClr">Vymazat tabulku</button></div>
+    <div class="dgwrap"><table class="cmpt" id="bbTab"><tr><th>#</th><th>třída</th><th>m</th><th>d</th><th>očekáváno (spec.)</th><th>skutečně (kód)</th><th>vyhodnocení</th></tr></table></div>
+    <div class="panel" id="bbOut"></div>
+  </div>
+  <div class="viz">
+    <h3 style="margin-top:0">B · Laboratoř bílé skříňky: pokrytí příkazů a větví</h3>
+    <p class="muted" style="margin-top:0">Vyber program, zadej vstupy a spusť. Zelené řádky se provedly, šedé ještě ne. Pod kódem je počítadlo pokrytí příkazů a větví pro všechny dosud spuštěné testy a porovnání se specifikací.</p>
+    <div class="opsbar" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="wbPre"></select></div>
+    <div class="panel" id="wbSpec"></div>
+    <div id="wbCode"></div>
+    <div class="opsbar" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0" id="wbIn"></div>
+    <div class="kv" id="wbKv"></div>
+    <div class="dgwrap"><table class="cmpt" id="wbTab"></table></div>
+  </div>
+  <div class="viz">
+    <h3 style="margin-top:0">C · Mutační testování: zabij mutanty</h3>
+    <p class="muted" style="margin-top:0">Původní funkce ABS z přednášky a pět mutantů. Napiš testovací sadu (dvojice vstup → očekávaný výstup), spusť ji na všech verzích. Mutant je „zabitý“, když aspoň jeden test na něm selže. Přežívající mutant = slepé místo tvých testů.</p>
+    <div class="grid2"><div id="muCode"></div><div><label class="muted" style="font-size:14px">Testy, jeden na řádek ve tvaru <code>x → očekáváno</code>:</label><textarea id="muTests" class="setin" style="width:100%;min-height:120px;font-family:JetBrains Mono,monospace">1 → 1
+-1 → 1</textarea><div class="row" style="display:flex;gap:8px;margin-top:6px"><button class="primary" id="muRun">Spustit na mutantech</button></div></div></div>
+    <div class="dgwrap"><table class="cmpt" id="muTab"></table></div>
+    <div class="fb" id="muFb"></div>
+  </div>
+</section>
+
+<section id="priklady" class="wrap" data-nav="Řešené příklady" data-short="Příklady">
+  <h2><span class="num">04</span>Řešené příklady</h2>
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 1 · Třídy ekvivalence pro f(m, d)</div><span class="badge src">zkouška 2. 1. 2025, otázka 3 (8–10 b)</span></div>
+    <div class="task">Vysvětlete třídy ekvivalence (co to je, k čemu a proč). Pro uvedený příklad zvolte funkcionální testování (black-box), navrhněte třídy ekvivalence, demonstrujte návrh testovacích dat (z každé třídy postačí jeden vzorek) a proveďte testy s vyhodnocením. Specifikace a kód jsou v laboratoři A.</div>
+    <div class="step" data-n="1"><b>(a) Pojem:</b> třída ekvivalence je množina vstupů, pro které se systém chová stejně; každý vstup patří do právě jedné třídy. Stačí otestovat jednoho zástupce každé třídy, protože chybu odhalenou jedním vstupem by odhalil i jiný vstup téže třídy. Používá se, protože úplné testování všech vstupů je nemožné.</div>
+    <div class="step" data-n="2"><b>Třídy pro m:</b> M1: m &lt; 8 (neplatné), M2: m &gt; 12 (neplatné), M3: m ∈ {9, 11} (30 dní), M4: m ∈ {8, 10, 12} (31 dní). <b>Pro d:</b> D1: d &lt; 1, D2: 1 ≤ d ≤ 30, D3: d = 31, D4: d &gt; 31.</div>
+    <div class="step" data-n="3"><b>Kombinace, které mění výsledek</b> (ze specifikace): T1 m &lt; 8 → false; T2 m &gt; 12 → false; T3 m 30denní, d 1..30 → true; T4 m 30denní, d = 31 → false; T5 m 31denní, d 1..30 → true; T6 m 31denní, d = 31 → true; T7 d &lt; 1 → false; T8 d &gt; 31 → false.</div>
+    <div class="step" data-n="4"><b>Vzorky a testy</b> (m, d, očekáváno, skutečně): T1 (3, 10, F, F) · T2 (14, 10, F, F) · T3 (9, 15, T, T) · <b>T4 (11, 31, F, T) ✗</b> · T5 (10, 5, T, T) · <b>T6 (8, 31, T, F) ✗</b> · T7 (10, 0, F, F) · T8 (12, 40, F, F).</div>
+    <div class="step final" data-n="5"><b>Vyhodnocení:</b> testy T4 a T6 odhalily chybu. Kód dělá <code>p = m % 2</code> a pro <b>sudý</b> měsíc s d = 31 vrací false, ale 31denní měsíce v rozsahu jsou právě sudé 8, 10, 12; liché 9 a 11 s 31 dny projdou. Podmínka má být <code>p == 1</code>. Ostatní testy chybu neodhalily (shoda očekávaného a skutečného).</div>
+  </div>
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 2 · Strukturální test s pokrytím příkazů</div><span class="badge src">typ zkoušky 9. 1. 2026, otázka 3b; kód sestaven podle komentáře, originál neověřen</span></div>
+    <div class="task">Specifikace: f(th, a, b, c) vrací <code>true</code>, je-li nejmenší z čísel a, b, c menší než práh th. Proveď strukturální testování s kritériem pokrytí příkazů. Kód je v laboratoři B (program „minimum pod prahem“).</div>
+    <div class="step" data-n="1"><b>Kritérium:</b> každý příkaz se musí provést aspoň jednou. Řádky 2, 3, 4 a 6 se provedou vždy (na řádcích 3 a 4 se vyhodnotí podmínka). Přiřazení <code>min = b</code> na řádku 3 se provede jen když b &lt; min, řádek 5 jen když c &lt; min. Jeden test tedy musí splnit obě podmínky.</div>
+    <div class="step" data-n="2"><b>Test 1</b> (th, a, b, c) = (10, 20, 15, 12): min = 20 → b &lt; 20 → min = 15 (ř. 3) → c = 12 &lt; 15 → ř. 5 provede <code>min = b</code> = 15 → 15 &lt; 10 = <b>false</b>. Očekáváno: min(20,15,12) = 12 &lt; 10 = <b>false</b>. Shoda, chyba neodhalena, ale všechny příkazy jsou pokryté jediným testem.</div>
+    <div class="step" data-n="3"><b>Test 2</b> (14, 20, 15, 12): skutečně min = 15 → 15 &lt; 14 = false, očekáváno 12 &lt; 14 = <b>true</b>. <b>Chyba nalezena</b>: na řádku 5 má být <code>min = c</code>.</div>
+    <div class="step final" data-n="4"><b>Poučení pro odpověď:</b> splněné kritérium (100 % příkazů) chybu odhalit nemusí. Zkoušející chce vidět systematický postup: jaké kritérium, proč tyhle vstupy, očekávaný a skutečný výsledek a závěr.</div>
+  </div>
+</section>
+
+<section id="pasti" class="wrap" data-nav="Časté chyby" data-short="Chyby">
+  <h2><span class="num">05</span>Časté chyby a pasti</h2>
+  <div class="box past"><div class="lbl">Past · třídy odvozené z kódu</div>U černé skříňky se třídy odvozují ze <b>specifikace</b>. Kód říká „m % 2“, specifikace „30 a 31denní měsíce“: kdybys dělil podle parity z kódu, chybu nenajdeš.</div>
+  <div class="box past"><div class="lbl">Past · chybí očekávaný výsledek nebo vyhodnocení</div>„Provést test, tj. vyhodnotit, zda očekávaný výsledek odpovídá skutečnému.“ Tabulka vstupů bez sloupce očekáváno/skutečně a bez závěru ztrácí body.</div>
+  <div class="box past"><div class="lbl">Past · místo testování prohlídka kódu</div>„Někteří jste místo testování provedli prohlídku dokumentu.“ Najít chybu očima není dynamické testování.</div>
+  <div class="box past"><div class="lbl">Past · zapomenuté neplatné třídy</div>m &lt; 8, m &gt; 12, d &lt; 1, d &gt; 31 jsou samostatné třídy. Bez nich nemáš úplný rozklad.</div>
+  <div class="box past"><div class="lbl">Past · obecná omáčka místo odpovědi</div>„Netřeba tedy popisovat, co je funkcionální testování.“ Odpovídej na konkrétní otázku.</div>
+  <div class="box past"><div class="lbl">Past · mutant = chyba v programu</div>Mutant zavádí chybu <b>úmyslně</b>, aby se otestovaly <b>testy</b>. Přežitý mutant znamená špatné testy, ne špatný program.</div>
+  <div class="box tip"><div class="lbl">Tip ke zkoušce</div>Kresli tabulku: <b>třída · vzorek · očekáváno · skutečně · výsledek</b>. Je přehledná a obsahuje přesně to, co zkoušející hledá.</div>
+</section>
+
+<section id="procvic" class="wrap" data-nav="Procvičování">
+  <h2><span class="num">06</span>Procvičování</h2>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Funkce <code>znamka(body)</code> vrací A pro 90–100, B 80–89, C 70–79, D 60–69, E 50–59, F 0–49, jinak „chyba“. Navrhni třídy ekvivalence a vzorky včetně hraničních hodnot. <span class="badge src">vlastní, podle přednášky 7</span></div>
+    <details class="reveal"><summary>Řešení</summary><div>Třídy: body &lt; 0 (chyba), 0–49 F, 50–59 E, 60–69 D, 70–79 C, 80–89 B, 90–100 A, &gt; 100 (chyba). Celkem <b>8 tříd</b>. Vzorky z prostředku: −5, 25, 55, 65, 75, 85, 95, 120; hraniční: −1, 0, 49, 50, 59, 60, …, 100, 101.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Vysvětlete statické a dynamické ověřování a pro každé uveďte jednu metodu. Pro funkci ABS předveďte jednu techniku dynamického ověřování. <span class="badge src">zkouška 16. 12. 2025, otázka 3</span></div>
+    <details class="reveal"><summary>Řešení</summary><div>Statické: bez běhu, na libovolném dokumentu, kdykoli (prohlídka kódu, formální verifikace). Dynamické: z běhu programu se vstupy, cílem je zvolit vstupy s vysokou šancí odhalit chybu (náhodné, funkcionální, strukturální). Ukázka: funkcionální, třídy (−∞,0), {0}, (0,∞), vzorky −5 → 5, 0 → 0, 7 → 7, porovnat s výsledky programu a vyhodnotit.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Kód: <code>if (a &gt; 0 &amp;&amp; b &gt; 0) r = a; else r = b;</code> Navrhni minimální sadu testů pro (1) pokrytí příkazů, (2) pokrytí větví, (3) pokrytí podmínek. <span class="badge src">vlastní, přednáška 7, sl. 37</span></div>
+    <details class="reveal"><summary>Řešení</summary><div>(1) Příkazy: (1, 1) provede r = a, (−1, 1) provede r = b → 2 testy. (2) Větve: tytéž 2 testy (celá podmínka true a false). (3) Podmínky: a &gt; 0 i b &gt; 0 musí být zvlášť true i false: (1, −1) a (−1, 1) stačí (a: T,F; b: F,T), ačkoli celé rozhodnutí je v obou false, takže pokrytí větví nesplní. Pokrytí podmínek tedy neimplikuje pokrytí větví. Pozor: v C a Javě se <code>&amp;&amp;</code> vyhodnocuje zkráceně, u (−1, 1) se b &gt; 0 vůbec nevyhodnotí. Kdo s tím počítá, potřebuje 3 testy: (1, 1), (1, −1), (−1, 1); ty splní i pokrytí větví. Na zkoušce stačí napsat, kterou variantu uvažuješ.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Popiš mutační testování a předveď ho na funkci f(m, d) z příkladu 1 (opravené verze, kde je <code>p == 1</code>). <span class="badge src">zkouška 2021/22, 5. termín, otázka 2.2</span></div>
+    <details class="reveal"><summary>Řešení</summary><div>Mutant např. změní <code>m &gt; 12</code> na <code>m &gt;= 12</code>. Sada T1–T8 z příkladu 1 obsahuje T8 (12, 40) a T2 (14, 10), ale žádný test s m = 12 a platným dnem → mutant přežije (pro (12, 40) obě verze vrátí false). Testy je třeba doplnit o (12, 15) s očekáváním true; na mutantu vrátí false → mutant zabit. Závěr: mutační testování odhalilo, že chybí hraniční hodnoty.</div></details></div>
+</section>
+
+<section id="odpovedi" class="wrap" data-nav="Odpověz vlastními slovy" data-short="Odpovědi">
+  <h2><span class="num">07</span>Odpověz vlastními slovy</h2>
+  <div id="answers"></div>
+</section>
+
+<section id="generator" class="wrap" data-nav="Generátor úloh" data-short="Generátor">
+  <h2><span class="num">08</span>Generátor úloh</h2>
+  <p class="muted" style="margin-top:-6px">Náhodné programy a specifikace. Pokrytí a výsledky mutantů počítá stránka simulací, ne z tabulky.</p>
+  <div class="card gen" id="gen"></div>
+</section>
+
+<section id="kviz" class="wrap" data-nav="Kvíz">
+  <h2><span class="num">09</span>Rychlý kvíz</h2>
+  <div class="quiz" id="quiz"></div>
+  <div class="score" id="qscore">Skóre: 0 / 0</div>
+</section>
+
+<section id="shrnuti" class="wrap" data-nav="Tahák kapitoly" data-short="Tahák">
+  <h2><span class="num">10</span>Tahák kapitoly</h2>
+  <div class="sumgrid">
+    <div class="box def"><div class="lbl">Pojmy</div>verifikace: výrobek správně (dle specifikace)<br>validace: správný výrobek (potřeby uživatele)<br>statické: bez běhu (prohlídka, formální verifikace)<br>dynamické: běh (náhodné, funkcionální, strukturální)</div>
+    <div class="box postup"><div class="lbl">Black box za 5 kroků</div>třídy ze specifikace (i neplatné)<br>1 vzorek z třídy<br>očekáváno ze specifikace<br>skutečně z kódu<br>vyhodnocení slovy</div>
+    <div class="box veta"><div class="lbl">White box</div>příkazy: každý řádek aspoň jednou<br>větve: každý if true i false (celek)<br>podmínky: každá dílčí podmínka T i F<br>splněné kritérium ≠ bez chyb</div>
+    <div class="box tip"><div class="lbl">Mutace a strategie</div>mutant = úmyslná chyba; testy selžou → dobré testy<br>zdola-nahoru, shora-dolů, sendvič, big-bang, back-to-back<br>akceptační (u zákazníka), alfa (u vývojáře), beta (u uživatelů)</div>
+  </div>
+  <p class="muted" style="margin-top:22px">Další krok: kapitola 5 · Modely životního cyklu (spirála, RUP, V a W model, 10–12 b).</p>
+</section>
+<div class="wrap muted" style="font-size:14px;border-top:1px solid var(--line);padding-top:14px">Předchozí: <a href="IUS_03_interakce_prevody.html">3 · Interakce a převody diagramů</a> · Další: <a href="IUS_05_modely_zivotniho_cyklu.html">5 · Modely životního cyklu</a> · <a href="../IUS_trenazer_zkousky.html">Trenažér</a> · <a href="../IUS_tahak.html">Tahák</a> · <a href="../index.html">Přehled IUS</a></div>
+</main>
+</div>
+<script>
+/* ===== IUS sdílené jádro ===== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function renderMath(node){ if(window.renderMathInElement) renderMathInElement(node||document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false}); }
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function rndNZ(a,b){let x;do{x=rnd(a,b)}while(x===0);return x;}
+function pick(a){return a[rnd(0,a.length-1)];}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a;}
+function lcm(a,b){return a/gcd(a,b)*b;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;}
+function range(a,b){const r=[];for(let i=a;i<=b;i++)r.push(i);return r;}
+function subsets(arr){const out=[];for(let m=0;m<(1<<arr.length);m++)out.push(arr.filter((_,i)=>m>>i&1));return out;}
+function sample(arr,k){return shuffle(arr.slice()).slice(0,k);}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+/* ---- scrollspy + progress ---- */
+const secIds=$$('nav.side a[href^="#"]').map(a=>a.getAttribute('href').slice(1));
+function onScroll(){
+  let cur=secIds[0];
+  for(const id of secIds){const s=document.getElementById(id);if(s&&s.getBoundingClientRect().top<140)cur=id;}
+  $$('nav.side a, #mbar a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+  const h=document.documentElement;const p=$('#prog');if(p)p.style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight||1))+'%';
+}
+document.addEventListener('scroll',onScroll,{passive:true});
+/* ---- krokování ---- */
+function initSteps(root){(root||document).querySelectorAll('.steps').forEach(box=>{
+  if(box.dataset.init)return;box.dataset.init=1;
+  const steps=[...box.querySelectorAll('.step')];let i=0;
+  const ctrl=document.createElement('div');ctrl.className='ctrl';
+  const next=document.createElement('button');next.className='primary';next.textContent='Další krok';
+  const all=document.createElement('button');all.textContent='Ukázat vše';
+  const reset=document.createElement('button');reset.className='ghost';reset.textContent='Od začátku';
+  const cnt=document.createElement('span');cnt.className='muted';cnt.style.cssText='font-size:14px;align-self:center;margin-left:auto';
+  ctrl.append(next,all,reset,cnt);box.appendChild(ctrl);
+  const upd=()=>{steps.forEach((s,k)=>s.classList.toggle('on',k<i));next.disabled=i>=steps.length;cnt.textContent=i+' / '+steps.length;};
+  next.onclick=()=>{i=Math.min(i+1,steps.length);upd();};
+  all.onclick=()=>{i=steps.length;upd();};
+  reset.onclick=()=>{i=0;upd();};
+  upd();
+});}
+window.addEventListener('beforeprint',()=>{$$('details').forEach(d=>d.open=true);});
+/* ---- kvíz ---- */
+function initQuiz(Q){
+  const box=$('#quiz');let score=0,done=0;
+  Q.forEach((it,qi)=>{const d=document.createElement('div');d.className='qitem';
+    d.innerHTML=`<div><b>${qi+1}.</b> ${it.q}</div><div class="opts">${it.o.map((o,k)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+k)}) ${o}</button>`).join('')}</div><div class="expl">${it.e}</div>`;
+    box.appendChild(d);
+    d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;done++;
+      const k=+b.dataset.k;if(k===it.a){b.classList.add('right');score++;}else{b.classList.add('wrong');d.querySelector(`.opt[data-k="${it.a}"]`).classList.add('right');}
+      d.querySelector('.expl').classList.add('on');$('#qscore').textContent=`Skóre: ${score} / ${done}`+(done===Q.length?(score>=Q.length-2?'  · výborně 🎉':'  · zopakuj si pasti'):'');});
+  });
+}
+/* ---- generátor úloh (společný rámec) ----
+   typ: {id,name,gen:()=>úloha}; úloha: {task, sol, label?, ph?, check:(text)=>bool}  nebo  {task, sol, opts:[...], a:index}  nebo {task,sol,multi:[...labels], ans:[bool...]} */
+function initGen(types,startId){
+  const root=$('#gen');if(!root)return;
+  root.innerHTML=`<div class="row" id="gtypes"></div><div class="task" id="gtask"></div><div class="row" id="ginput"></div>
+  <div class="row"><button class="primary" id="gcheck">Zkontrolovat</button><button id="gshow">Ukázat postup</button><button id="gnext">Nová úloha →</button><span class="muted" style="margin-left:auto">série: <span class="streak" id="gstreak">0</span></span></div>
+  <div class="fb" id="gfb"></div><div id="gsol"></div>`;
+  let cur=startId||types[0].id,prob=null,streak=0,answered=false,choice=null;
+  types.forEach(t=>{const b=document.createElement('button');b.className='typebtn';b.textContent=t.name;b.dataset.id=t.id;b.onclick=()=>{cur=t.id;newProb();};$('#gtypes').appendChild(b);});
+  function newProb(){
+    $$('#gtypes button').forEach(b=>b.classList.toggle('sel',b.dataset.id===cur));
+    let g=0;do{try{prob=types.find(t=>t.id===cur).gen();}catch(e){prob=null;console.warn(e);}}while(!prob&&g++<30);
+    answered=false;choice=null;$('#gtask').innerHTML=prob.task;$('#gfb').textContent='';$('#gfb').className='fb';$('#gsol').innerHTML='';
+    const gi=$('#ginput');
+    if(prob.opts){gi.innerHTML='<div class="chips">'+prob.opts.map((o,k)=>`<button class="chip" data-k="${k}">${o}</button>`).join('')+'</div>';
+      gi.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{choice=+b.dataset.k;gi.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));});}
+    else if(prob.multi){gi.innerHTML='<div class="chips">'+prob.multi.map((o,k)=>`<button class="chip" data-k="${k}">${o}: <b>?</b></button>`).join('')+'</div><span class="muted" style="font-size:13px">Klikáním přepínej ? → ano → ne.</span>';
+      choice=prob.multi.map(()=>null);
+      gi.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;choice[k]=choice[k]===null?true:choice[k]===true?false:null;b.querySelector('b').textContent=choice[k]===null?'?':choice[k]?'ano':'ne';b.classList.toggle('on',choice[k]===true);b.classList.toggle('bad',choice[k]===false);});}
+    else{gi.innerHTML=`<label class="muted" style="font-size:14px;flex:1;display:flex;gap:8px;align-items:center;flex-wrap:wrap">${prob.label||'výsledek ='} <input type="text" id="gans" class="setin" placeholder="${esc(prob.ph||'')}" autocomplete="off" spellcheck="false"></label>`;
+      $('#gans').addEventListener('keydown',e=>{if(e.key==='Enter')$('#gcheck').click();});}
+    renderMath(root);
+  }
+  function verdict(ok){const fb=$('#gfb');if(ok){fb.className='fb ok';if(!answered)streak++;fb.textContent='✓ Správně! '+(streak>=3?'Série '+streak+' 🔥':'');}else{fb.className='fb bad';streak=0;fb.textContent='✗ Ještě ne. Zkus to znovu nebo si ukaž postup.';}answered=true;$('#gstreak').textContent=streak;}
+  $('#gcheck').onclick=()=>{
+    if(prob.opts){if(choice===null)return;verdict(choice===prob.a);return;}
+    if(prob.multi){if(choice.some(c=>c===null)){$('#gfb').className='fb';$('#gfb').textContent='Rozhodni u všech vlastností.';return;}verdict(choice.every((c,k)=>c===prob.ans[k]));return;}
+    const v=$('#gans').value;if(!v.trim())return;let ok=false;try{ok=prob.check(v);}catch(e){ok=false;}verdict(ok);};
+  $('#gshow').onclick=()=>{$('#gsol').innerHTML='<div class="box postup" style="margin-top:10px"><div class="lbl">Postup</div>'+prob.sol+'</div>';renderMath($('#gsol'));if(!answered){streak=0;$('#gstreak').textContent=0;}};
+  $('#gnext').onclick=newProb;window._genInit=newProb;
+  /* samotest pro automatickou kontrolu: každý typ 25×, správná odpověď musí projít kontrolou */
+  window._genSelfTest=()=>{const errs=[];types.forEach(t=>{for(let k=0;k<25;k++){let p=null;try{for(let g=0;g<30&&!p;g++)p=t.gen();}catch(e){errs.push(t.id+': výjimka '+e);continue;}
+    if(!p){errs.push(t.id+': null');continue;}
+    if(p.opts){if(!(p.a>=0&&p.a<p.opts.length))errs.push(t.id+': špatný index');}
+    else if(p.multi){if(p.ans.length!==p.multi.length)errs.push(t.id+': multi');}
+    else{if(p.ansText===undefined)errs.push(t.id+': chybí ansText');else if(!p.check(p.ansText))errs.push(t.id+': ansText neprošel: '+p.ansText);
+      if(p.check('xyz123'))errs.push(t.id+': prošel nesmysl');}}});return errs;};
+}
+/* ===== IUS: kreslení diagramů (ER, třídy, objekty) =====
+ M={w,h,nodes:[{id,x,y,w?,t,st?,a:[],m:[],kind:'er'|'class'|'obj'|'attr',weak?,hl?}],
+    links:[{a,b,type:'assoc'|'aggr'|'comp'|'gen'|'real'|'dep',n?,ma?,mb?,ident?,off?,self?,attr?:{x,y,t?,a:[]},hl?,key?,sa?,sb?}],marks?:[{x,y,t}]} */
+const DG={cw:7.8,hh:26,lh:17};
+function txtW(s){return String(s).replace(/<<(PK|D)>>\s*/,'').length*DG.cw+(/<<(PK|D)>>/.test(s)?38:0);}
+function nodeSize(n){const lines=[...(n.a||[]),...(n.m||[])];const w=n.w||Math.max(120,Math.ceil(Math.max(n.t.length*8.4+24,...lines.map(s=>txtW(s)+28))));
+  const hh=DG.hh+(n.st?14:0);const ha=(n.a&&n.a.length)?n.a.length*DG.lh+8:(n.kind==='class'||n.kind==='er'?8:0);const hm=(n.m&&n.m.length)?n.m.length*DG.lh+8:(n.kind==='class'&&n.m?8:0);
+  return {w,h:hh+ha+hm,hh,ha};}
+function clipRect(cx,cy,w,h,dx,dy){/* bod na hraně obdélníku se středem cx,cy ve směru dx,dy */
+  const ax=Math.abs(dx)||1e-9,ay=Math.abs(dy)||1e-9;const s=Math.min((w/2)/ax,(h/2)/ay);return [cx+dx*s,cy+dy*s];}
+function drawDiagram(svg,M){
+  svg.innerHTML='';svg.setAttribute('viewBox',`0 0 ${M.w} ${M.h}`);svg.classList.add('dg');svg.style.maxWidth=(M.w*1.25)+'px';svg.style.marginInline='auto';
+  const N={};const gL=el('g',{},svg),gN=el('g',{},svg),gT=el('g',{class:'lk lt'},svg);
+  M.nodes.forEach(n=>{const s=nodeSize(n);N[n.id]={...n,...s,cx:n.x+s.w/2,cy:n.y+s.h/2};});
+  M.nodes.forEach(n=>{const s=N[n.id];const g=el('g',{class:'bx '+(n.weak?'weak ':'')+(n.kind==='obj'?'obj ':'')+(n.kind==='attr'?'attr ':'')+(n.abs?'abs ':'')+(n.hl||''),'data-key':n.key||n.id},gN);
+    el('rect',{class:'b',x:n.x,y:n.y,width:s.w,height:s.h,rx:4},g);el('rect',{class:'h',x:n.x+1,y:n.y+1,width:s.w-2,height:s.hh-1,rx:3},g);
+    if(n.st){const t=el('text',{class:'st',x:s.cx,y:n.y+11},g);t.textContent=n.st;}
+    const t=el('text',{class:'t',x:s.cx,y:n.y+s.hh-12},g);t.textContent=n.t;
+    if((n.a&&n.a.length)||(n.m)){el('line',{x1:n.x,y1:n.y+s.hh,x2:n.x+s.w,y2:n.y+s.hh},g);}
+    (n.a||[]).forEach((a,i)=>{const tx=el('text',{x:n.x+9,y:n.y+s.hh+4+DG.lh*(i+.5)+1},g);const m=/^<<(PK|D)>>\s*(.*)$/.exec(a);
+      if(m){const p=el('tspan',{class:m[1]==='PK'?'pk':'dk'},tx);p.textContent='<<'+m[1]+'>> ';const r=el('tspan',{},tx);r.textContent=m[2];}else tx.textContent=a;});
+    if(n.m){const y0=n.y+s.hh+s.ha;el('line',{x1:n.x,y1:y0,x2:n.x+s.w,y2:y0},g);n.m.forEach((m,i)=>{const tx=el('text',{x:n.x+9,y:y0+4+DG.lh*(i+.5)+1},g);tx.textContent=m;});}
+  });
+  const label=(x,y,txt,cls,parent)=>{const t=el('text',{class:cls,x,y},parent);t.textContent=txt;const bb=txt.length*(cls==='mu'?7.6:6.9)+8;
+    const r=el('rect',{class:'bg',x:x-bb/2,y:y-9,width:bb,height:18,rx:3});parent.insertBefore(r,t);return t;};
+  (M.links||[]).forEach(L=>{const A=N[L.a],B=N[L.b];const g=el('g',{class:'lk '+((L.type==='dep'||L.type==='real')?'dash ':'')+(L.hl||''),'data-key':L.key||(L.a+'-'+L.b)},gL);
+    let p1,p2,d,mid;
+    if(L.self||L.a===L.b){/* unární vztah: smyčka vpravo nahoře */const side=L.side||'r';
+      const x1=A.x+A.w,y1=A.y+Math.min(16,A.h/3),x2=A.x+A.w-Math.min(30,A.w/3),y2=A.y;const o=L.loop||44;
+      let dpath,mx,my;
+      if(side==='r'){const ya=A.y+A.h*0.3,yb=A.y+A.h*0.7;dpath=`M${x1} ${ya} H${x1+o} V${yb} H${x1}`;mx=x1+o;my=(ya+yb)/2;label(x1+14,ya-10,L.ma||'','mu',gT);label(x1+14,yb+11,L.mb||'','mu',gT);}
+      else if(side==='l'){const xa=A.x,ya=A.y+A.h*0.3,yb=A.y+A.h*0.7;dpath=`M${xa} ${ya} H${xa-o} V${yb} H${xa}`;mx=xa-o;my=(ya+yb)/2;label(xa-14,ya-10,L.ma||'','mu',gT);label(xa-14,yb+11,L.mb||'','mu',gT);}
+      else if(side==='b'){const xa=A.x+A.w*0.3,xb=A.x+A.w*0.7,yb=A.y+A.h;dpath=`M${xa} ${yb} V${yb+o} H${xb} V${yb}`;mx=(xa+xb)/2;my=yb+o;label(xa-16,yb+12,L.ma||'','mu',gT);label(xb+16,yb+12,L.mb||'','mu',gT);}
+      else {const xa=A.x+A.w*0.3,xb=A.x+A.w*0.7,ya=A.y;dpath=`M${xa} ${ya} V${ya-o} H${xb} V${ya}`;mx=(xa+xb)/2;my=ya-o;label(xa-16,ya-12,L.ma||'','mu',gT);label(xb+16,ya-12,L.mb||'','mu',gT);}
+      el('path',{d:dpath},g);if(L.n)label(mx+(side==='r'?0:0),my+(side==='t'?-12:side==='b'?12:0)+(side==='r'||side==='l'?0:0),L.n,'nm',gT);
+      mid=[mx,my];
+    }else{
+      let dx=B.cx-A.cx,dy=B.cy-A.cy;const len=Math.hypot(dx,dy)||1;const ux=dx/len,uy=dy/len;const off=L.off||0;const px=-uy*off,py=ux*off;
+      p1=clipRect(A.cx+px,A.cy+py,A.w,A.h,dx,dy);p2=clipRect(B.cx+px,B.cy+py,B.w,B.h,-dx,-dy);
+      if(L.pts){/* lomená čára přes body */const pts=[p1,...L.pts,p2];
+        const a2=L.pts[0],b2=L.pts[L.pts.length-1];p1=clipRect(A.cx,A.cy,A.w,A.h,a2[0]-A.cx,a2[1]-A.cy);p2=clipRect(B.cx,B.cy,B.w,B.h,b2[0]-B.cx,b2[1]-B.cy);pts[0]=p1;pts[pts.length-1]=p2;
+        el('path',{d:'M'+pts.map(p=>p[0]+' '+p[1]).join(' L')},g);
+        const k=Math.floor((pts.length-1)/2);mid=[(pts[k][0]+pts[k+1][0])/2,(pts[k][1]+pts[k+1][1])/2];
+        const dA=[pts[1][0]-p1[0],pts[1][1]-p1[1]],dB=[pts[pts.length-2][0]-p2[0],pts[pts.length-2][1]-p2[1]];
+        endDecor(g,L,p1,dA,p2,dB,gT,label);
+      }else{
+        el('path',{d:`M${p1[0]} ${p1[1]} L${p2[0]} ${p2[1]}`},g);mid=[(p1[0]+p2[0])/2,(p1[1]+p2[1])/2];
+        endDecor(g,L,p1,[dx,dy],p2,[-dx,-dy],gT,label);
+      }
+      if(L.n){const nx=mid[0]+(L.nx||0),ny=mid[1]+(L.ny||0);label(nx,ny,L.n,'nm',gT);}
+    }
+    if(L.ident){label(mid[0]+(L.nx||0),mid[1]+(L.ny||0)+16,'<<identif>>','idf',gT);}
+    if(L.attr){const at=L.attr;const nd={id:'_'+(L.key||L.a+L.b),x:at.x,y:at.y,t:at.t||L.n||'',a:at.a,kind:'attr'};const s=nodeSize(nd);
+      el('line',{class:'attrln',x1:mid[0],y1:mid[1],x2:at.x+s.w/2,y2:at.y+(at.y>mid[1]?0:s.h)},g);
+      const gg=el('g',{class:'bx attr'},gN);el('rect',{class:'b',x:at.x,y:at.y,width:s.w,height:s.h,rx:4},gg);el('rect',{class:'h',x:at.x+1,y:at.y+1,width:s.w-2,height:s.hh-1,rx:3},gg);
+      const tt=el('text',{class:'t',x:at.x+s.w/2,y:at.y+s.hh-12},gg);tt.textContent=nd.t;el('line',{x1:at.x,y1:at.y+s.hh,x2:at.x+s.w,y2:at.y+s.hh},gg);
+      at.a.forEach((a,i)=>{const tx=el('text',{x:at.x+9,y:at.y+s.hh+4+DG.lh*(i+.5)+1},gg);tx.textContent=a;});}
+  });
+  (M.marks||[]).forEach(m=>{const g=el('g',{},svg);el('circle',{class:'markc',cx:m.x,cy:m.y,r:11},g);const t=el('text',{class:'mark',x:m.x,y:m.y+1,'text-anchor':'middle','dominant-baseline':'central'},g);t.textContent=m.t;});
+  return N;
+}
+function endDecor(g,L,p1,d1,p2,d2,gT,label){
+  const nrm=v=>{const l=Math.hypot(v[0],v[1])||1;return [v[0]/l,v[1]/l];};const u1=nrm(d1),u2=nrm(d2);
+  const poly=(p,u,shape,fill)=>{const px=-u[1],py=u[0];let pts;
+    if(shape==='tri'){pts=[[p[0],p[1]],[p[0]+u[0]*14+px*8,p[1]+u[1]*14+py*8],[p[0]+u[0]*14-px*8,p[1]+u[1]*14-py*8]];}
+    else if(shape==='dia'){pts=[[p[0],p[1]],[p[0]+u[0]*10+px*6,p[1]+u[1]*10+py*6],[p[0]+u[0]*20,p[1]+u[1]*20],[p[0]+u[0]*10-px*6,p[1]+u[1]*10-py*6]];}
+    else {/* otevřená šipka */el('path',{d:`M${p[0]+u[0]*12+px*7} ${p[1]+u[1]*12+py*7} L${p[0]} ${p[1]} L${p[0]+u[0]*12-px*7} ${p[1]+u[1]*12-py*7}`,class:''},g);return;}
+    el('polygon',{class:'mk'+(fill?' f':''),points:pts.map(q=>q.join(',')).join(' ')},g);};
+  if(L.type==='aggr')poly(p1,u1,'dia',false);
+  if(L.type==='comp')poly(p1,u1,'dia',true);
+  if(L.type==='gen'||L.type==='real')poly(p2,u2,'tri',false);
+  if(L.type==='dep'||L.nav)poly(p2,u2,'arr');
+  const lab=(p,u,txt,side)=>{if(!txt)return;const px=-u[1],py=u[0];const s=side||1;const w=txt.length*7.6;const al=14+(w/2)*Math.abs(u[0])+6*Math.abs(u[1]);const pr=12+(w/2-8)*Math.max(0,Math.abs(u[1])-.6);label(p[0]+u[0]*al+px*pr*s,p[1]+u[1]*al+py*pr*s,txt,'mu',gT);};
+  lab(p1,u1,L.ma,L.sa);lab(p2,u2,L.mb,L.sb);
+}
+/* ===== sekvenční diagram: S={objs:[{id,t,cr?}],msgs:[{f,t,l,k:'call'|'create'|'ret'}],w?} ===== */
+function drawSeq(svg,S,cur){
+  svg.innerHTML='';const n=S.objs.length;const colW=S.col||150;const W=S.w||Math.max(360,n*colW+20);const top=16,bh=30,step=36;
+  const H=S.h||(top+bh+30+S.msgs.length*step+30);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.classList.add('dg');svg.style.maxWidth=(W*1.15)+'px';svg.style.marginInline='auto';
+  const X={};S.objs.forEach((o,i)=>X[o.id]=10+colW/2+i*colW);
+  const crY={};S.msgs.forEach((m,i)=>{if(m.k==='create')crY[m.t]=top+bh+28+i*step;});
+  S.objs.forEach(o=>{const x=X[o.id];const y0=crY[o.id]!==undefined?crY[o.id]-bh/2:top;const w=Math.max(84,o.t.length*7.7+18);
+    el('line',{class:'ll',x1:x,y1:y0+bh,x2:x,y2:H-10},svg);const g=el('g',{class:'bx obj'},svg);
+    el('rect',{class:'b',x:x-w/2,y:y0,width:w,height:bh,rx:3},g);const t=el('text',{class:'t',x,y:y0+bh/2+1},g);t.textContent=o.t;});
+  S.msgs.forEach((m,i)=>{const y=top+bh+28+i*step;const x1=X[m.f],x2=X[m.t];const g=el('g',{class:'msg'+(m.k==='ret'?' ret':'')+(cur===i?' cur':'')},svg);
+    const lab=(m.k==='create'?'<<create>>':m.l)+(S.num?'':'');
+    if(m.f===m.t){el('path',{d:`M${x1} ${y-6} h34 v14 h-30`},g);el('path',{d:`M${x1+10} ${y+3} l-6 5 l6 5`},g);const t=el('text',{x:x1+40,y:y-10,'text-anchor':'start'},g);t.textContent=(S.showNum&&m.num?m.num+' ':'')+lab;t.style.textAnchor='start';return;}
+    const dir=x2>x1?1:-1;let xe=x2;if(m.k==='create'){const w=Math.max(84,(S.objs.find(o=>o.id===m.t).t.length)*7.7+18);xe=x2-dir*w/2;}
+    el('line',{x1,y1:y,x2:xe,y2:y},g);
+    if(m.k==='ret')el('path',{d:`M${xe-dir*9} ${y-5} L${xe} ${y} L${xe-dir*9} ${y+5}`},g);
+    else el('path',{d:`M${xe-dir*10} ${y-5} L${xe} ${y} L${xe-dir*10} ${y+5} Z`,style:'fill:#c8d3f5'},g);
+    const t=el('text',{x:(x1+xe)/2,y:y-7},g);t.textContent=(S.showNum&&m.k!=='ret'?(m.num||'')+' ':'')+lab;});
+}
+/* ===== diagram komunikace: C={w,h,objs:[{id,t,x,y}],links:[[a,b]],msgs:[{n,f,t,l}]} ===== */
+function drawComm(svg,C,cur){
+  svg.innerHTML='';svg.setAttribute('viewBox',`0 0 ${C.w} ${C.h}`);svg.classList.add('dg');svg.style.maxWidth=(C.w*1.15)+'px';svg.style.marginInline='auto';const O={};
+  C.objs.forEach(o=>{const w=Math.max(90,o.t.length*7.7+18);O[o.id]={...o,w,h:30,cx:o.x+w/2,cy:o.y+15};});
+  const gl=el('g',{},svg),go=el('g',{},svg),gt=el('g',{class:'cm'},svg);
+  C.links.forEach(([a,b])=>{const A=O[a],B=O[b];const g=el('g',{class:'lk'},gl);
+    if(a===b){el('path',{d:`M${A.x+12} ${A.y+A.h} v22 h34 v-22`},g);
+      const ms=C.msgs.filter(m=>m.f===a&&m.t===a);ms.forEach((m,k)=>{const t=el('text',{x:A.x+6,y:A.y+A.h+20+k*16,'text-anchor':'end'},gt);t.style.textAnchor='end';t.textContent=m.n+': '+(m.l);});return;}
+    const p1=clipRect(A.cx,A.cy,A.w,A.h,B.cx-A.cx,B.cy-A.cy),p2=clipRect(B.cx,B.cy,B.w,B.h,A.cx-B.cx,A.cy-B.cy);
+    el('path',{d:`M${p1[0]} ${p1[1]} L${p2[0]} ${p2[1]}`},g);
+    const mx=(p1[0]+p2[0])/2,my=(p1[1]+p2[1])/2;let dx=p2[0]-p1[0],dy=p2[1]-p1[1];const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;
+    let px=-dy,py=dx;if(py>0||(Math.abs(py)<1e-6&&px<0)){px=-px;py=-py;}/* kolmice směrem nahoru */
+    [[a,b,1],[b,a,-1]].forEach(([f,t,s])=>{const ms=C.msgs.filter(m=>m.f===f&&m.t===t);if(!ms.length)return;
+      const side=s;const ox=mx+px*16*side,oy=my+py*16*side;const ddx=dx*s,ddy=dy*s;
+      el('line',{class:'ar',x1:ox-ddx*16,y1:oy-ddy*16,x2:ox+ddx*16,y2:oy+ddy*16},gt);
+      el('path',{d:`M${ox+ddx*16-ddx*8+(-ddy)*4} ${oy+ddy*16-ddy*8+ddx*4} L${ox+ddx*16} ${oy+ddy*16} L${ox+ddx*16-ddx*8-(-ddy)*4} ${oy+ddy*16-ddy*8-ddx*4}`,style:'stroke:#c8d3f5;fill:none;stroke-width:1.4'},gt);
+      ms.forEach((m,k)=>{const ty=oy+(py*side<0?-10-(ms.length-1-k)*16:14+k*16);const t=el('text',{x:ox,y:ty,'text-anchor':'middle',class:cur!==undefined&&C.msgs.indexOf(m)===cur?'cur':''},gt);t.textContent=m.n+': '+m.l;});});
+  });
+  C.objs.forEach(o=>{const A=O[o.id];const g=el('g',{class:'bx obj'},go);el('rect',{class:'b',x:A.x,y:A.y,width:A.w,height:A.h,rx:3},g);const t=el('text',{class:'t',x:A.cx,y:A.cy+1},g);t.textContent=o.t;});
+}
+function dgBox(id,minw){return `<div class="dgwrap" style="--minw:${Math.min(minw||560,620)}px"><svg id="${id}"></svg></div>`;}
+/* ===== kartičky ===== */
+function initCards(rootId,cards){const root=document.getElementById(rootId);if(!root)return;
+  const tags=[...new Set(cards.map(c=>c.tag).filter(Boolean))];let filt='',order=[],i=0,flip=false,known=new Set();
+  root.innerHTML=`<div class="row" style="display:flex;gap:6px;flex-wrap:wrap">${tags.length>1?`<button data-t="" class="sel">vše</button>`+tags.map(t=>`<button data-t="${esc(t)}">${esc(t)}</button>`).join(''):''}</div>
+  <div class="fc"><div class="meta"><span class="cnt"></span><span class="kn"></span></div><div class="card3" tabindex="0"></div>
+  <div class="row"><button class="primary fl">Otočit</button><button class="ok1">✓ Umím</button><button class="no1">✗ Ještě ne</button><button class="sh ghost">Zamíchat</button></div></div>`;
+  const card=root.querySelector('.card3');
+  function build(){order=shuffle(cards.map((c,k)=>k).filter(k=>!filt||cards[k].tag===filt).filter(k=>!known.has(k)));i=0;flip=false;show();}
+  function show(){const tot=cards.filter(c=>!filt||c.tag===filt).length;root.querySelector('.kn').textContent=`umím ${[...known].filter(k=>!filt||cards[k].tag===filt).length} / ${tot}`;
+    if(!order.length){card.innerHTML='<div class="front">Hotovo, všechny kartičky umíš. 🎉</div><p class="muted" style="text-align:center">Zamíchej pro nové kolo.</p>';root.querySelector('.cnt').textContent='';return;}
+    const c=cards[order[i]];root.querySelector('.cnt').textContent=`${i+1} / ${order.length}${c.tag?' · '+c.tag:''}`;
+    card.innerHTML=flip?`<div class="front" style="font-size:16px;color:var(--muted);margin-bottom:8px">${c.f}</div><div class="back">${c.b}</div>`:`<div class="front">${c.f}</div><p class="muted" style="text-align:center;font-size:14px;margin:8px 0 0">Řekni si odpověď nahlas, pak otoč.</p>`;renderMath(card);}
+  card.onclick=root.querySelector('.fl').onclick=()=>{flip=!flip;show();};
+  card.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip=!flip;show();}};
+  root.querySelector('.ok1').onclick=()=>{if(!order.length)return;known.add(order[i]);order.splice(i,1);if(i>=order.length)i=0;flip=false;show();};
+  root.querySelector('.no1').onclick=()=>{if(!order.length)return;const k=order.splice(i,1)[0];order.push(k);if(i>=order.length)i=0;flip=false;show();};
+  root.querySelector('.sh').onclick=()=>{known.clear();build();};
+  root.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{filt=b.dataset.t;root.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('sel',x===b));build();});
+  build();}
+/* ===== odpověď vlastními slovy + bodovací šablona ===== */
+function initAnswers(rootId,list){const root=document.getElementById(rootId);if(!root)return;
+  root.innerHTML=list.map((q,k)=>`<div class="ans" data-k="${k}"><div class="qq">${q.q} <span class="badge">${q.pts} b</span>${q.src?` <span class="badge src">${q.src}</span>`:''}</div>
+   <textarea placeholder="Napiš odpověď celými větami, jako u zkoušky. Nic se neukládá."></textarea>
+   <button class="primary sm">Ukázat vzorovou odpověď a šablonu</button>
+   <div class="model"><div class="box postup" style="margin:6px 0"><div class="lbl">Vzorová odpověď</div>${q.model}</div>
+   <div class="rub"><div class="muted" style="font-size:14px">Zaškrtni, co ve tvé odpovědi je (bodovací šablona):</div>${q.rubric.map(r=>`<label><input type="checkbox" data-p="${r[0]}"><span><b>${r[0]} b</b> · ${r[1]}</span></label>`).join('')}
+   <div>Tvoje body: <span class="pts">0</span> / ${q.pts}</div>${q.note?`<div class="box past" style="margin-top:8px"><div class="lbl">Za co zkoušející strhával</div>${q.note}</div>`:''}</div></div></div>`).join('');
+  root.querySelectorAll('.ans').forEach(a=>{a.querySelector('button').onclick=()=>{a.querySelector('.model').classList.toggle('on');renderMath(a);};
+    a.querySelectorAll('input').forEach(c=>c.onchange=()=>{const s=[...a.querySelectorAll('input:checked')].reduce((x,i)=>x+parseFloat(i.dataset.p),0);a.querySelector('.pts').textContent=Math.round(s*10)/10;});});}
+/* ===== rozbor zadání: označování frází ===== */
+const TAGC={E:'entitní množina',A:'atribut',K:'klíč / diskriminátor',R:'vztah',V:'atribut vztahu',X:'nemodelovat'};
+function parseTagged(txt){/* [[fráze|KAT|vysvětlení]] */const out=[];let re=/\[\[([^|\]]+)\|([EAKRVX])(?:\|([^\]]*))?\]\]/g,last=0,m;
+  while((m=re.exec(txt))){out.push({s:txt.slice(last,m.index)});out.push({p:m[1],c:m[2],e:m[3]||''});last=re.lastIndex;}out.push({s:txt.slice(last)});return out;}
+function initTagger(rootId,tasks){const root=document.getElementById(rootId);if(!root)return;let ti=0,tool='E';
+  root.innerHTML=`<div class="row" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px" id="${rootId}_tabs">${tasks.map((t,k)=>`<button data-k="${k}">${t.name}</button>`).join('')}</div>
+   <div id="${rootId}_src" class="muted" style="font-size:14px"></div>
+   <div class="tagpal">${Object.entries(TAGC).map(([k,v])=>`<button class="c-${k}" data-c="${k}">${v}</button>`).join('')}<button data-c="0" class="ghost">guma</button></div>
+   <div class="tagtxt" id="${rootId}_txt"></div>
+   <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="primary" id="${rootId}_ev">Vyhodnotit označení</button><button id="${rootId}_hint">Ukázat správné značky</button><button id="${rootId}_sol">Vzorový ER diagram</button><button class="ghost" id="${rootId}_rs">Vymazat</button></div>
+   <div id="${rootId}_fb" class="fb" style="margin-top:8px"></div><ul class="taglist" id="${rootId}_list"></ul><div id="${rootId}_dg"></div>`;
+  const $r=s=>document.getElementById(rootId+s);
+  root.querySelectorAll('.tagpal button').forEach(b=>b.onclick=()=>{tool=b.dataset.c;root.querySelectorAll('.tagpal button').forEach(x=>x.classList.toggle('sel',x===b));});
+  root.querySelector('.tagpal button').classList.add('sel');
+  function load(k){ti=k;const T=tasks[k];root.querySelectorAll(`#${rootId}_tabs button`).forEach(b=>b.classList.toggle('sel',+b.dataset.k===k));
+    $r('_src').innerHTML=T.src||'';const parts=parseTagged(T.text);let n=0;
+    $r('_txt').innerHTML=parts.map(p=>p.p?`<span class="tg" data-i="${n++}" data-c="${p.c}" title="">${esc(p.p)}</span>`:esc(p.s)).join('');
+    T._parts=parts.filter(p=>p.p);$r('_fb').textContent='';$r('_list').innerHTML='';$r('_dg').innerHTML='';
+    $r('_txt').querySelectorAll('.tg').forEach(s=>s.onclick=()=>{s.classList.remove('ok','no');const cur=s.dataset.u;Object.keys(TAGC).forEach(c=>s.classList.remove('t-'+c));
+      if(tool==='0'||cur===tool){delete s.dataset.u;}else{s.dataset.u=tool;s.classList.add('t-'+tool);}});}
+  $r('_ev').onclick=()=>{const sp=[...$r('_txt').querySelectorAll('.tg')];let ok=0,done=0;const wrong=[];
+    sp.forEach((s,i)=>{const want=s.dataset.c,got=s.dataset.u;s.classList.remove('ok','no');if(!got)return;done++;if(got===want){ok++;s.classList.add('ok');}else{s.classList.add('no');wrong.push(i);}});
+    $r('_fb').className='fb '+(ok===sp.length?'ok':'');$r('_fb').innerHTML=`Označeno ${done} z ${sp.length} frází, správně ${ok}. `+(done<sp.length?'Neoznačené fráze se nepočítají, dokonči je.':ok===sp.length?'Výborně, rozbor sedí. 🎉':'Červeně podtržené fráze oprav.');
+    $r('_list').innerHTML=wrong.map(i=>{const p=tasks[ti]._parts[i];return `<li><b>${esc(p.p)}</b>: správně <span class="c-${p.c}">${TAGC[p.c]}</span>. ${p.e}</li>`;}).join('');};
+  $r('_hint').onclick=()=>{const sp=[...$r('_txt').querySelectorAll('.tg')];sp.forEach(s=>{Object.keys(TAGC).forEach(c=>s.classList.remove('t-'+c));s.classList.remove('ok','no');s.dataset.u=s.dataset.c;s.classList.add('t-'+s.dataset.c);});
+    $r('_list').innerHTML=tasks[ti]._parts.filter(p=>p.e).map(p=>`<li><b>${esc(p.p)}</b> → <span class="c-${p.c}">${TAGC[p.c]}</span>. ${p.e}</li>`).join('');$r('_fb').textContent='Správné značky jsou vybarvené, vysvětlení ke sporným frázím je pod textem.';};
+  $r('_sol').onclick=()=>{const T=tasks[ti];$r('_dg').innerHTML=`<h3>Vzorové řešení · ${T.name}</h3>${dgBox(rootId+'_svg',T.minw||760)}${T.notes?`<div class="box tip"><div class="lbl">Proč takhle</div><ul>${T.notes.map(x=>'<li>'+x+'</li>').join('')}</ul></div>`:''}`;drawDiagram(document.getElementById(rootId+'_svg'),T.model);};
+  $r('_rs').onclick=()=>load(ti);
+  root.querySelectorAll(`#${rootId}_tabs button`).forEach(b=>b.onclick=()=>load(+b.dataset.k));
+  load(0);}
+/* drobnosti */
+function codeHTML(lines,opt={}){return '<pre class="code">'+lines.map((l,i)=>`<span class="ln" data-n="${(opt.start||1)+i}" id="${opt.id?opt.id+'_'+(i+1):''}">${hlC(l)}</span>`).join('')+'</pre>';}
+function hlC(s){const i=s.indexOf('//');const code=i>=0?s.slice(0,i):s,cm=i>=0?s.slice(i):'';return esc(code).replace(/\b(if|else|return|for|while|int|boolean|bool|function|void|true|false|then|begin|end|procedure|class|extends|implements|new|public|private|interface|abstract)\b/g,'<span class="kw">$1</span>')+(cm?'<span class="cm2">'+esc(cm)+'</span>':'');}
+function fmt(x,d=2){return (Math.round(x*10**d)/10**d).toString().replace('.',',');}
+
+/* ===== kapitola ===== */
+/* ---------- A: f(m,d) ---------- */
+(function(){
+  const CODE=['function boolean f(int m, int d) {','  if (m < 8 || m > 12) return false;','  if (d < 1 || d > 31) return false;','  // % je zbytek po dělení (modulo)','  int p = m % 2;','  if (p == 0 && d == 31) return false;','  return true;','}'];
+  const spec=(m,d)=>m>=8&&m<=12&&((d>=1&&d<=30)||(d===31&&[8,10,12].includes(m)));
+  function impl(m,d){const hit=[2];if(m<8||m>12)return [false,hit];hit.push(3);if(d<1||d>31)return [false,hit];hit.push(5);const p=m%2;hit.push(6);if(p===0&&d===31)return [false,hit];hit.push(7);return [true,hit];}
+  const CL=[['T1 m < 8',3,10],['T2 m > 12',14,10],['T3 30denní, d 1..30',9,15],['T4 30denní, d = 31',11,31],['T5 31denní, d 1..30',10,5],['T6 31denní, d = 31',8,31],['T7 d < 1',10,0],['T8 d > 31',12,40]];
+  function clsOf(m,d){if(m<8)return 'T1 m < 8';if(m>12)return 'T2 m > 12';if(d<1)return 'T7 d < 1';if(d>31)return 'T8 d > 31';const t=[9,11].includes(m);return d===31?(t?'T4 30denní, d = 31':'T6 31denní, d = 31'):(t?'T3 30denní, d 1..30':'T5 31denní, d 1..30');}
+  let n=0;const seen=new Set();
+  function run(){const m=parseInt($('#bbM').value),d=parseInt($('#bbD').value);if(isNaN(m)||isNaN(d)){$('#bbOut').textContent='Zadej celá čísla.';return;}
+    const e=spec(m,d);const [a,hit]=impl(m,d);const c=clsOf(m,d);seen.add(c);n++;
+    $('#bbCode').innerHTML=codeHTML(CODE);hit.forEach(i=>{const x=$('#bbCode').querySelectorAll('.ln')[i-1];if(x)x.classList.add(a===e?'hit':'miss');});
+    const tr=document.createElement('tr');tr.innerHTML=`<td>${n}</td><td>${c}</td><td>${m}</td><td>${d}</td><td>${e}</td><td>${a}</td><td class="${a===e?'':'bad'}">${a===e?'shoda, chyba neodhalena':'<b>chyba nalezena</b>'}</td>`;$('#bbTab').appendChild(tr);
+    $('#bbOut').innerHTML=`Pokryto tříd: <b>${seen.size} / 8</b>. `+(seen.size===8?'Máš úplnou sadu. Najdi v tabulce řádky s nalezenou chybou a vysvětli, který řádek kódu je špatně.':'Chybí: '+CL.filter(x=>!seen.has(x[0])).map(x=>x[0]).join(', ')+'.');}
+  window._bbInit=()=>{$('#bbCode').innerHTML=codeHTML(CODE);$('#bbCls').innerHTML=CL.map((c,i)=>`<button class="chip" data-i="${i}">${c[0]}</button>`).join('');
+    $$('#bbCls .chip').forEach(b=>b.onclick=()=>{const c=CL[+b.dataset.i];$('#bbM').value=c[1];$('#bbD').value=c[2];run();});
+    $('#bbRun').onclick=run;$('#bbClr').onclick=()=>{$$('#bbTab tr').forEach((r,i)=>{if(i)r.remove();});n=0;seen.clear();$('#bbOut').textContent='';$('#bbCode').innerHTML=codeHTML(CODE);};};
+})();
+/* ---------- B: bílá skříňka ---------- */
+(function(){
+  /* každý program: lines, stmts = řádky příkazů, br = [[řádek, true?]], run(args) → {hit:[...], br:[[ř,bool]], r}, spec(args) */
+  const P=[
+   {name:'minimum pod prahem (typ zkoušky 2026)',args:['th','a','b','c'],def:[10,20,15,12],spec:'Vrací true, je-li nejmenší z a, b, c menší než th.',
+    lines:['function boolean f(int th, int a, int b, int c) {','  int min = a;','  if (b < min) min = b;','  if (c < min)','    min = b;','  return min < th;','}'],stmts:[2,3,4,5,6],
+    run:([th,a,b,c])=>{const hit=[2],br=[];let min=a;hit.push(3);br.push([3,b<min]);if(b<min)min=b;hit.push(4);br.push([4,c<min]);if(c<min){hit.push(5);min=b;}hit.push(6);return {hit,br,r:min<th};},
+    exp:([th,a,b,c])=>Math.min(a,b,c)<th},
+   {name:'ABS z přednášky',args:['x'],def:[5],spec:'Vrací absolutní hodnotu x.',
+    lines:['function int abs(int x) {','  int y;','  if (x > 0)','    y = x;','  else','    y = -x;','  return y;','}'],stmts:[3,4,6,7],
+    run:([x])=>{const hit=[3],br=[[3,x>0]];if(x>0)hit.push(4);else hit.push(6);hit.push(7);return {hit,br,r:x>0?x:-x};},exp:([x])=>Math.abs(x)},
+   {name:'sleva (podmínka s &&)',args:['vek','student'],def:[20,1],spec:'Sleva 50 % (vrací 50) pro studenty do 26 let včetně, jinak 0. student je 1 nebo 0.',
+    lines:['function int sleva(int vek, int student) {','  int s = 0;','  if (vek < 26 && student == 1)','    s = 50;','  return s;','}'],stmts:[2,3,4,5],cond:true,
+    run:([v,s])=>{const hit=[2,3],br=[[3,v<26&&s===1]];const cd=[['vek < 26',v<26],['student == 1',s===1]];let r=0;if(v<26&&s===1){hit.push(4);r=50;}hit.push(5);return {hit,br,cd,r};},
+    exp:([v,s])=>v<=26&&s===1?50:0}];
+  let cur=0,tests=[];
+  function render(){const pr=P[cur];$('#wbSpec').innerHTML='<b>Specifikace:</b> '+pr.spec;
+    $('#wbIn').innerHTML=pr.args.map((a,i)=>`${a} = <input class="setin" style="width:70px" data-i="${i}" value="${pr.def[i]}">`).join(' ')+' <button class="primary" id="wbRun">Spustit test</button><button class="ghost" id="wbRs">Nová sada</button>';
+    $('#wbRun').onclick=()=>{const v=[...$$('#wbIn input')].map(x=>parseInt(x.value));if(v.some(isNaN))return;const o=pr.run(v);tests.push({v,o,e:pr.exp(v)});show();};
+    $('#wbRs').onclick=()=>{tests=[];show();};show();}
+  function show(){const pr=P[cur];$('#wbCode').innerHTML=codeHTML(pr.lines);const lns=$('#wbCode').querySelectorAll('.ln');
+    const H=new Set();const B=new Set();const C=new Set();tests.forEach(t=>{t.o.hit.forEach(h=>H.add(h));t.o.br.forEach(([l,b])=>B.add(l+':'+b));(t.o.cd||[]).forEach(([n,b])=>C.add(n+':'+b));});
+    pr.stmts.forEach(s=>{if(H.has(s))lns[s-1].classList.add('hit');});if(tests.length)tests[tests.length-1].o.hit.forEach(h=>lns[h-1].classList.add('cur'));
+    const brs=[...new Set(pr.lines.map((l,i)=>/^\s*if/.test(l)?i+1:0).filter(Boolean))];const allB=brs.length*2;
+    const sc=pr.stmts.filter(s=>H.has(s)).length;const bc=B.size;
+    $('#wbKv').innerHTML=`<div class="${sc===pr.stmts.length?'good':''}"><b>${sc} / ${pr.stmts.length}</b>pokrytí příkazů</div><div class="${bc===allB?'good':''}"><b>${bc} / ${allB}</b>pokrytí větví (každý if T i F)</div>`+(pr.cond?`<div class="${C.size===4?'good':''}"><b>${C.size} / 4</b>pokrytí podmínek</div>`:'')+`<div class="${tests.some(t=>t.o.r!==t.e)?'bad':''}"><b>${tests.filter(t=>t.o.r!==t.e).length}</b>testů odhalilo chybu</div>`;
+    $('#wbTab').innerHTML=`<tr><th>#</th><th>${pr.args.join(', ')}</th><th>očekáváno</th><th>skutečně</th><th>vyhodnocení</th></tr>`+tests.map((t,i)=>`<tr><td>${i+1}</td><td>(${t.v.join(', ')})</td><td>${t.e}</td><td>${t.o.r}</td><td class="${t.o.r===t.e?'':'bad'}">${t.o.r===t.e?'shoda':'<b>chyba nalezena</b>'}</td></tr>`).join('');}
+  window._wbInit=()=>{$('#wbPre').innerHTML=P.map((p,i)=>`<option value="${i}">${p.name}</option>`).join('');$('#wbPre').onchange=e=>{cur=+e.target.value;tests=[];render();};render();};
+})();
+/* ---------- C: mutanty ---------- */
+(function(){
+  const M=[['původní','if (x > 0) y = x; else y = -x;',x=>x>0?x:-x],['M1','if (x < 0) y = x; else y = -x;',x=>x<0?x:-x],['M2','if (x >= 0) y = x; else y = -x;',x=>x>=0?x:-x],
+    ['M3','if (x > 1) y = x; else y = -x;',x=>x>1?x:-x],['M4','if (x > 0) y = x; else y = x;',x=>x],['M5','if (x > 0) y = -x; else y = -x;',x=>-x]];
+  window._muInit=()=>{$('#muCode').innerHTML=codeHTML(M.map(m=>(m[0]+':').padEnd(9)+' '+m[1]));
+    $('#muRun').onclick=()=>{const T=$('#muTests').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split(/→|->|=>|,|;/).map(s=>parseInt(s));return p;}).filter(p=>p.length===2&&!p.some(isNaN));
+      if(!T.length){$('#muFb').textContent='Napiš aspoň jeden test ve tvaru 3 → 3.';return;}
+      let kill=0;const rows=M.map((m,i)=>{const res=T.map(([x,e])=>m[2](x)===e);const dead=res.some(r=>!r);if(i&&dead)kill++;
+        return `<tr><td>${m[0]}</td>${T.map(([x],k)=>`<td class="${res[k]?'':'bad'}">${m[2](x)} ${res[k]?'✓':'✗'}</td>`).join('')}<td>${i===0?(dead?'<b class="bad">tvůj test má špatné očekávání</b>':'originál projde'):dead?'<b>zabit</b>':'<span class="bad">přežil</span>'}</td></tr>`;});
+      $('#muTab').innerHTML=`<tr><th>verze</th>${T.map(([x,e])=>`<th>${x} → ${e}</th>`).join('')}<th>stav</th></tr>`+rows.join('');
+      const alive=M.slice(1).filter(m=>T.every(([x,e])=>m[2](x)===e)).map(m=>m[0]);
+      $('#muFb').className='fb '+(kill===5?'ok':'');$('#muFb').innerHTML=`Zabito ${kill} z 5 mutantů. `+(alive.length?`Přežil ${alive.join(', ')}: přidej test, na kterém se liší od originálu`+(alive.includes('M2')?' (M2 se od originálu neliší nikdy: pro x = 0 dá 0 i −0 = 0. Je to <b>ekvivalentní mutant</b>, žádný test ho nezabije.)':'.'):'Výborně.');};};
+})();
+/* ---------- odpovědi ---------- */
+const ANS=[
+ {q:'Vysvětlete dynamické a statické ověřování a pro každé uveďte jednu metodu.',pts:4,src:'zkouška 16. 12. 2025, otázka 3a',
+  model:'<b>Statické ověřování</b> nevyžaduje běh systému, dá se provádět kdykoli během vývoje a na libovolném dokumentu (specifikace, návrh, zdrojový kód). Metoda: <b>prohlídka dokumentu</b> (code review, inspekce, párové programování, gumová kachnička) nebo <b>formální verifikace</b> (matematický důkaz vlastností nad formálním modelem). <b>Dynamické ověřování</b> odvozuje vlastnosti produktu z <b>běhu</b> programu s vybranými vstupy; hlavní cíl je zvolit testovací vstupy, pro které je pravděpodobnost odhalení chyby velká. Metoda: <b>funkcionální testování</b> (černá skříňka, třídy ekvivalence ze specifikace), strukturální (bílá skříňka) nebo náhodné.',
+  rubric:[[1.5,'statické: bez běhu, kdykoli, jakýkoli dokument'],[0.5,'metoda statického (prohlídka / formální verifikace)'],[1.5,'dynamické: z běhu programu, výběr vstupů s velkou šancí odhalit chybu'],[0.5,'metoda dynamického (funkcionální / strukturální / náhodné)']]},
+ {q:'Vysvětlete rozdíl mezi funkcionálním a strukturálním testováním.',pts:4,src:'zkouška 9. 1. 2026, otázka 3a',
+  model:'<b>Funkcionální</b> (černá skříňka) ověřuje, zda vstupně-výstupní chování vyhovuje specifikaci; testovací vstupy se odvozují přímo ze specifikace a vnitřní struktura se neuvažuje. Úplné funkcionální testování je prakticky nemožné, proto se vstupy dělí do tříd ekvivalence. <b>Strukturální</b> (bílá skříňka) volí testovací data podle struktury implementace a zvoleného kritéria pokrytí (příkazů, větví, podmínek), aby se systematicky provedly různé části programu.',
+  rubric:[[2,'funkcionální: ze specifikace, vstup–výstup, bez znalosti kódu'],[2,'strukturální: z kódu, kritérium pokrytí (příkazy/větve/podmínky)']]},
+ {q:'Popište mutační testování. K čemu slouží?',pts:4,src:'zkouška 2019/20, 5. termín',
+  model:'Do programu se <b>úmyslně zanese chyba</b> (vznikne mutant, např. <code>x &gt; 0</code> → <code>x &lt; 0</code>) a spustí se existující testy. Pokud testy <b>selžou</b>, chyba byla odhalena (mutant zabit) a testy jsou dobré. Pokud <b>projdou</b>, testy chybu neodhalily, jsou nedostatečné a je třeba je upravit. Slouží tedy ke <b>kontrole kvality testů</b> a odhalení slepých míst. Používá se hlavně u strukturálního testování, lze i u funkcionálního. Nevýhodou je náročnost (mnoho mutantů, opakované spouštění) a mutanti, kteří nemění chování.',
+  rubric:[[1.5,'úmyslné zavedení chyby (mutant) a spuštění testů'],[1.5,'selžou → testy dobré; projdou → testy upravit'],[1,'účel: kvalita testů, slepá místa']]},
+ {q:'Vysvětlete pojmy verifikace a validace a ukažte rozdíl na příkladu.',pts:4,src:'zkouška 2019/20, 4. termín',
+  model:'<b>Verifikace</b> odpovídá na otázku „Vytváříme výrobek správně?“: ověřuje, zda výrobek odpovídá specifikaci a požadavkům. <b>Validace</b> odpovídá na „Vytváříme správný výrobek?“: zda jsou splněny skutečné potřeby uživatele a zda jim odpovídá samotná specifikace. Příklad: specifikace SORT říká jen, že výstupní pole je vzestupně seřazené. Program, který do výstupu zapíše samé nuly, projde verifikací, ale neprojde validací, protože uživatel chtěl seřadit svá data; chyba je ve specifikaci (chybí, že výstup je permutací vstupu).',
+  rubric:[[1.5,'verifikace: shoda se specifikací'],[1.5,'validace: potřeby uživatele, správnost specifikace'],[1,'příklad, kde se liší']]}];
+/* ---------- generátor ---------- */
+(function(){
+  function tridy(){const lo=rnd(1,20),hi=lo+rnd(5,40);const nm=pick(['věk','počet kusů','teplota','skóre','délka hesla']);const v=pick([lo-rnd(1,9),lo,rnd(lo+1,hi-1),hi,hi+rnd(1,9)]);
+    const opts=[`${nm} < ${lo} (neplatné)`,`${lo} ≤ ${nm} ≤ ${hi} (platné)`,`${nm} > ${hi} (neplatné)`];const a=v<lo?0:v>hi?2:1;
+    return {task:`Specifikace: funkce přijme ${nm} v rozsahu ${lo} až ${hi} včetně, jinak vrací chybu.<br>Do které třídy ekvivalence patří vstup <b>${v}</b>?`,opts,a,sol:`Třídy jsou tři: pod rozsahem, v rozsahu, nad rozsahem. ${v} ${a===0?'< '+lo:a===2?'> '+hi:'leží v ['+lo+', '+hi+']'} → <b>${opts[a]}</b>.`+(v===lo||v===hi?' Je to hraniční hodnota, ty se testují přednostně.':'')};}
+  function prog(){const A=rnd(-3,5),B=rnd(1,6),C=rnd(0,8);
+    const lines=[`if (x > ${A})`,`  y = x - ${B};`,`else`,`  y = ${B} - x;`,`if (y > ${C})`,`  r = 1;`];
+    const run=x=>{const st=new Set();const br=new Set();let y;br.add('1:'+(x>A));if(x>A){st.add(2);y=x-B;}else{st.add(4);y=B-x;}br.add('5:'+(y>C));if(y>C)st.add(6);return {st,br};};
+    return {lines,run,A,B,C};}
+  function pokr(){const P=prog();const k=rnd(1,3);const xs=[];for(let i=0;i<k;i++)xs.push(rnd(-10,14));
+    const st=new Set(),br=new Set();xs.forEach(x=>{const o=P.run(x);o.st.forEach(s=>st.add(s));o.br.forEach(b=>br.add(b));});
+    const sOk=[2,4,6].every(s=>st.has(s)),bOk=br.size===4;
+    return {task:'Program (r je na začátku 0):<pre class="code" style="padding:10px 14px">'+P.lines.map(esc).join('\n')+'</pre>Testovací vstupy x: <b>'+xs.join(', ')+'</b>. Splňuje sada kritérium…',multi:['pokrytí příkazů','pokrytí větví'],ans:[sOk,bOk],
+      sol:'Projdi každý vstup: '+xs.map(x=>{const o=P.run(x);return `x = ${x}: ř. ${[...o.st].sort().join(', ')}, větve ${[...o.br].map(b=>b.replace('1:','if1=').replace('5:','if2=')).join(', ')}`;}).join('; ')+`. Příkazy 2, 4, 6 pokryty: <b>${sOk?'ano':'ne'}</b>. Větve (if1 T/F, if2 T/F, celkem 4): pokryto ${br.size} → <b>${bOk?'ano':'ne'}</b>.`};}
+  const MUT=[['x > 0','x < 0'],['x > 0','x >= 0'],['x > 0','x > 1'],['x > 0','x > -1']];
+  function mut(){const [o,m]=pick(MUT);const f0=x=>x>0?x:-x;const fm={'x < 0':x=>x<0?x:-x,'x >= 0':x=>x>=0?x:-x,'x > 1':x=>x>1?x:-x,'x > -1':x=>x>-1?x:-x}[m];
+    const xs=shuffle([-5,-1,0,1,2,7]).slice(0,rnd(1,3));const killed=xs.some(x=>fm(x)!==f0(x));const opts=['mutant zabit (testy ho odhalí)','mutant přežije'];
+    return {task:`ABS: <code>if (${o}) y = x; else y = -x;</code><br>Mutant: <code>if (${m}) y = x; else y = -x;</code><br>Testy s očekáváním podle ABS: x = <b>${xs.join(', ')}</b>. Co se stane?`,opts,a:killed?0:1,
+      sol:xs.map(x=>`x = ${x}: originál ${f0(x)}, mutant ${fm(x)}${fm(x)!==f0(x)?' ✗':''}`).join('; ')+'. '+(killed?'Aspoň jeden test selže → mutant zabit.':'Všechny testy projdou → mutant přežil, sada je slabá.'+((m==='x >= 0'||m==='x > -1')?' (Tento mutant je ekvivalentní, nezabije ho žádný test.)':''))};}
+  const VV=[['Zákazník si na prototypu ověří, že aplikace dělá, co potřebuje.',1],['Kontrola, že výstup funkce odpovídá postcondition ve specifikaci.',0],['Akceptační testy u zákazníka na reálných datech.',1],['Code review proti návrhovému dokumentu.',0],['Beta testeři hlásí, že funkce je k ničemu, i když funguje podle zadání.',1],['Model checking dokáže, že systém neuvázne, jak požaduje specifikace.',0]];
+  function vv(){const it=pick(VV);const opts=['verifikace (výrobek správně)','validace (správný výrobek)'];return {task:'Jde spíš o verifikaci, nebo validaci?<br><b>'+it[0]+'</b>',opts,a:it[1],sol:`<b>${opts[it[1]]}</b>. Verifikace porovnává se specifikací, validace s potřebami uživatele.`};}
+  const SD=[['prohlídka zdrojového kódu kolegou',0],['formální verifikace modelu',0],['spuštění programu s třídami ekvivalence',1],['statická analýza (hledá dělení nulou)',0],['Valgrind během běhu',1],['testování pokrytí větví',1],['párové programování',0]];
+  function sd(){const it=pick(SD);const opts=['statické ověřování','dynamické ověřování'];return {task:'Statické, nebo dynamické?<br><b>'+it[0]+'</b>',opts,a:it[1],sol:`<b>${opts[it[1]]}</b>: ${it[1]?'vyžaduje běh programu.':'nevyžaduje běh programu.'}`};}
+  initGen([{id:'tridy',name:'třída ekvivalence',gen:tridy},{id:'pokr',name:'pokrytí',gen:pokr},{id:'mut',name:'mutant',gen:mut},{id:'vv',name:'verifikace / validace',gen:vv},{id:'sd',name:'statické / dynamické',gen:sd}],'tridy');
+})();
+initQuiz([
+  {q:'„Vytváříme správný výrobek?“ je otázka…',o:['verifikace','validace','regresního testování'],a:1,e:'Validace = potřeby uživatele.'},
+  {q:'Test, který neodhalí nesprávné chování systému, je podle přednášky…',o:['úspěšný','neúspěšný','neplatný'],a:1,e:'Cíl testu je odhalit chybu.'},
+  {q:'Kolik vzorků stačí u zkoušky z jedné třídy ekvivalence?',o:['jeden','dva hraniční','všechny'],a:0,e:'„Z každé třídy postačí jeden vzorek.“'},
+  {q:'Pokrytí větví u if (A and B) znamená…',o:['A i B zvlášť true i false','celou podmínku jednou true a jednou false','projít jen true větev'],a:1,e:'Rozhodovací blok jako celek.'},
+  {q:'Mutant přežil všechny testy. Co to znamená?',o:['program je správně','testy jsou nedostatečné','mutant je správnější než originál'],a:1,e:'Testy je třeba upravit.'},
+  {q:'Které ověřování nevyžaduje běh programu?',o:['statické','dynamické','beta testování'],a:0,e:'Prohlídka, formální verifikace.'},
+  {q:'Beta testování probíhá…',o:['u vývojáře pod dohledem','u uživatelů v jejich prostředí','na prototypu při specifikaci'],a:1,e:'Alfa je u vývojáře.'},
+  {q:'Testování shora-dolů potřebuje…',o:['simulační moduly nižších úrovní','hotové všechny moduly','dvě verze systému'],a:0,e:'Nižší úrovně se simulují.'},
+  {q:'Kritérium je platné, když…',o:['všechny sady splňující kritérium najdou stejné chyby','pro každou chybu existuje sada splňující kritérium, která ji najde','pokrývá všechny příkazy'],a:1,e:'První možnost je spolehlivost.'}
+]);
+window._vizInit=()=>{window._bbInit();window._wbInit();window._muInit();initAnswers('answers',ANS);};
+window.addEventListener('load',()=>{renderMath(document.body);initSteps();if(window._vizInit)window._vizInit();if(window._genInit)window._genInit();onScroll();});
+</script>
+<script src="../../postup.js" data-page="IUS/04"></script>
+</body>
+</html>

@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDM 1 · Výroková a predikátová logika</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#0f1117;--card:#171a23;--card2:#1c202b;--line:#262b38;--text:#e6e8ee;--muted:#9aa3b2;
+  --def:#7aa2f7;--veta:#bb9af7;--postup:#9ece6a;--past:#f7768e;--tip:#e0af68;
+  --r:14px;--sh:0 6px 24px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+a{color:var(--def)}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line);background:#0c0e13}
+nav.side .brand{font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+nav.side .ch{font-weight:700;font-size:19px;line-height:1.3;margin-bottom:22px}
+nav.side a{display:block;color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:9px;font-size:15px;border-left:3px solid transparent;transition:all .18s}
+nav.side a:hover{color:var(--text);background:#151821}
+nav.side .pn a{display:inline;padding:0;border:0;font-size:13px;color:var(--def);text-decoration:none}nav.side .pn a:hover{background:none;text-decoration:underline}
+nav.side a.active{color:var(--text);background:#171b26;border-left-color:var(--def)}
+nav.side .progress{height:4px;background:var(--line);border-radius:4px;margin:18px 0 6px;overflow:hidden}
+nav.side .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--veta));transition:width .2s}
+main{padding:40px 28px 120px}
+.wrap{max-width:760px;margin:0 auto}
+.wide{max-width:980px;margin:0 auto}
+section{padding-top:28px;margin-bottom:28px;scroll-margin-top:12px}
+h1{font-size:38px;line-height:1.15;margin:.2em 0 .3em;letter-spacing:-.01em}
+h2{font-size:27px;margin:0 0 .6em;letter-spacing:-.005em}
+h2 .num{color:var(--muted);font-weight:500;margin-right:.35em}
+h3{font-size:20px;margin:1.4em 0 .5em}
+p{margin:.6em 0}
+.muted{color:var(--muted)}
+.badge{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:#1f2430;border:1px solid var(--line);color:var(--muted);margin:0 6px 6px 0;white-space:nowrap}
+.badge.star{color:var(--tip);border-color:#4a3d25}
+.badge.src{color:var(--postup);border-color:#2f4523}
+.hero{background:radial-gradient(1200px 300px at 10% -20%,rgba(122,162,247,.18),transparent),radial-gradient(800px 300px at 100% 0,rgba(187,154,247,.14),transparent),var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--sh)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;box-shadow:var(--sh);margin:16px 0}
+.box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--def);border-radius:var(--r);padding:14px 20px;margin:16px 0;box-shadow:var(--sh)}
+.box>.lbl{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.box.def{border-left-color:var(--def)}.box.def>.lbl{color:var(--def)}
+.box.veta{border-left-color:var(--veta)}.box.veta>.lbl{color:var(--veta)}
+.box.postup{border-left-color:var(--postup)}.box.postup>.lbl{color:var(--postup)}
+.box.past{border-left-color:var(--past)}.box.past>.lbl{color:var(--past)}
+.box.tip{border-left-color:var(--tip)}.box.tip>.lbl{color:var(--tip)}
+.box ol,.box ul{margin:.4em 0;padding-left:1.3em}
+.ex{font-size:.94em;color:var(--muted);margin-top:.4em}
+.ex b{color:var(--text)}
+.ok{color:var(--postup)}.bad{color:var(--past)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.must li{margin:.25em 0}
+.must .badge{margin:0 0 0 6px;font-size:12px;padding:1px 8px}
+/* buttons */
+button,.btn{font:inherit;font-size:15px;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#1f2430;color:var(--text);padding:7px 14px;transition:all .16s}
+button:hover{border-color:#3a4256;background:#252b39}
+button.primary{background:var(--def);color:#0f1117;border-color:var(--def);font-weight:600}
+button.primary:hover{filter:brightness(1.08)}
+button.ghost{background:transparent}
+button:disabled{opacity:.4;cursor:default}
+input[type=text],input[type=number]{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 10px;width:90px}
+input:focus{outline:none;border-color:var(--def)}
+input[type=range]{accent-color:var(--def);width:100%}
+/* steps */
+.steps{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--postup);border-radius:var(--r);padding:16px 20px;margin:18px 0;box-shadow:var(--sh)}
+.steps .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.steps .title{font-weight:700}
+.steps .task{margin:.5em 0 .8em;padding:10px 14px;background:#12151d;border-radius:10px;border:1px dashed var(--line)}
+.steps .step{display:none;padding:10px 0 10px 42px;position:relative;border-top:1px solid #1f2430;animation:fade .22s ease}
+.steps .step.on{display:block}
+.steps .step::before{content:attr(data-n);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:#1f2a1a;color:var(--postup);font-weight:700;font-size:14px;display:grid;place-items:center}
+.steps .step.final::before{content:"✓";background:var(--postup);color:#0f1117}
+.steps .ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* reveal */
+details.reveal{background:#12151d;border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 14px}
+details.reveal>summary{cursor:pointer;padding:9px 0;color:var(--muted);font-size:15px;list-style:none}
+details.reveal>summary::before{content:"▸ ";transition:.15s}
+details.reveal[open]>summary::before{content:"▾ "}
+details.reveal[open]>summary{color:var(--text)}
+details.reveal>div{padding:0 0 12px}
+.prob{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:14px 0;box-shadow:var(--sh)}
+.prob .q{margin-bottom:6px}
+.lvl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;margin-right:8px}
+.lvl.l1{background:#1d2b1a;color:var(--postup)}.lvl.l2{background:#2e2716;color:var(--tip)}.lvl.l3{background:#2d1820;color:var(--past)}
+/* viz */
+.viz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0;box-shadow:var(--sh)}
+.viz .vgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.viz svg{width:100%;height:auto;background:#0c0e13;border-radius:12px;border:1px solid var(--line);touch-action:none;user-select:none}
+.viz .katex svg{width:100%;height:inherit;background:none;border:0;border-radius:0;touch-action:auto}
+.viz .panel{font-size:15px}
+.readout{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:#12151d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+.readout .k{color:var(--muted)}
+.status{margin-top:10px;padding:8px 12px;border-radius:10px;font-weight:600;font-size:14.5px;background:#1f2430;transition:all .2s}
+.status.good{background:#1d2b1a;color:var(--postup)}
+.status.warn{background:#2e2716;color:var(--tip)}
+.toggles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.toggles label{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;background:#12151d;padding:4px 10px;border-radius:99px;border:1px solid var(--line);cursor:pointer}
+.handle{cursor:grab}
+.handle:active{cursor:grabbing}
+/* quiz */
+.quiz .qitem{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:12px 0}
+.quiz .opts{display:grid;gap:7px;margin-top:8px}
+.quiz .opt{text-align:left;background:#12151d}
+.quiz .opt.right{border-color:var(--postup);background:#1a2617}
+.quiz .opt.wrong{border-color:var(--past);background:#2a1820}
+.quiz .expl{display:none;margin-top:10px;font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.quiz .expl.on{display:block;animation:fade .2s}
+.score{position:sticky;bottom:14px;display:table;margin-left:auto;background:#1f2430;border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-weight:600}
+/* generator */
+.gen .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.gen .typebtn.sel{border-color:var(--def);color:var(--def)}
+.gen .task{font-size:18px;padding:14px 16px;background:#12151d;border-radius:12px;border:1px dashed var(--line);margin:10px 0}
+.gen .fb{margin-top:8px;font-weight:600}
+.streak{color:var(--tip);font-weight:700}
+/* summary */
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sumgrid .box{margin:0}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.katex{font-size:1.06em}
+.katex-display{margin:.7em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.mobilebar{display:none}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  main{min-width:0;overflow-x:clip}
+  .badge{white-space:normal}
+  table.t{display:block;overflow-x:auto;position:relative}
+  .prob,.box,.steps,.hero li,.card{overflow-x:auto}
+  nav.side{display:none}
+  .mobilebar{display:flex;position:sticky;top:0;z-index:5;background:#0c0e13ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 12px;gap:6px;overflow-x:auto}
+  .mobilebar a{white-space:nowrap;font-size:13px;color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+  .mobilebar a.active{color:var(--text);border-color:var(--def)}
+  main{padding:20px 14px 80px}
+  h1{font-size:30px}
+  .viz .vgrid,.grid2,.grid3,.sumgrid{grid-template-columns:minmax(0,1fr)}
+  .viz .vgrid>*,.viz .panel{min-width:0}.viz .panel{overflow-x:auto}
+  .katex-display{overflow-x:auto;overflow-y:hidden}
+  .hero{padding:22px}
+}
+@media print{
+  :root{--bg:#fff;--card:#fff;--card2:#fff;--line:#ccc;--text:#111;--muted:#444}
+  body{background:#fff;color:#111;font-size:12pt}
+  nav.side,.mobilebar,.steps .ctrl,.gen,.viz .toggles,button{display:none!important}
+  .layout{display:block}
+  .steps .step{display:block!important}
+  .quiz .expl{display:block}
+  .card,.box,.steps,.prob,.viz,.hero,.quiz .qitem{box-shadow:none;background:#fff}
+  section{break-inside:avoid-page}
+}
+/* ---- IDM doplňky ---- */
+.setin{font-family:"JetBrains Mono",ui-monospace,monospace;width:100%!important;max-width:520px}
+table.op{border-collapse:separate;border-spacing:0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:15px;margin:8px 0}
+table.op td,table.op th{width:38px;height:34px;text-align:center;border:1px solid var(--line);padding:0}
+table.op th{color:var(--muted);background:#12151d;font-weight:600}
+table.op td.hl{background:rgba(122,162,247,.2)}
+table.op td.bad{background:rgba(247,118,142,.28);color:var(--text);font-weight:700}
+table.op td.good{background:rgba(158,206,106,.22)}
+table.op td.dim{color:#4b5570}
+table.op input{width:34px;height:30px;border:0;background:transparent;color:var(--text);text-align:center;font:inherit;padding:0}
+table.op input:focus{outline:2px solid var(--def)}
+table.op.click td{cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;background:#12151d;border:1px solid var(--line);border-radius:99px;padding:3px 11px;cursor:pointer;transition:all .15s;color:var(--text)}
+.chip.on{border-color:var(--postup);background:#1a2617}
+.chip.off{opacity:.45}
+.chip.bad{border-color:var(--past);background:#2a1820}
+.props{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.props div{background:#12151d;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;color:var(--muted)}
+.props div b{display:block;font-size:16px;color:var(--text)}
+.props div.yes{border-color:var(--postup)}.props div.yes b{color:var(--postup)}
+.props div.no{border-color:var(--past)}.props div.no b{color:var(--past)}
+.svgbox{width:100%;height:auto;background:#0c0e13;border-radius:12px;border:1px solid var(--line)}
+.vertex circle{fill:#1f2430;stroke:#6b7489;stroke-width:1.6}
+.vertex text{fill:var(--text);font:600 14px Inter,system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.vertex.on circle{fill:#1a2617;stroke:var(--postup);stroke-width:2.4}
+.vertex.cur circle{fill:#2e2716;stroke:var(--tip);stroke-width:2.6}
+.vertex.sel circle{fill:#171b26;stroke:var(--def);stroke-width:2.6}
+.edge line{stroke:#4b5570;stroke-width:1.6}
+.edge.on line{stroke:var(--postup);stroke-width:3.4}
+.edge.cand line{stroke:var(--tip);stroke-width:2.6;stroke-dasharray:6 4}
+.edge.off line{stroke:#2a2f3c}
+.edge text{fill:var(--muted);font:600 13px Inter,system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+.edge.on text{fill:var(--postup)}
+.edge rect{fill:#0c0e13}
+.tagv{font:600 12px Inter,system-ui,sans-serif;fill:var(--tip);text-anchor:middle}
+.kbd{font-family:"JetBrains Mono",ui-monospace,monospace;background:#12151d;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.88em}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow .s{background:#12151d;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14px}
+.flow .a{color:var(--muted)}
+@media (max-width:900px){table.op td,table.op th{width:32px;height:30px}.props{grid-template-columns:repeat(2,minmax(0,1fr))}.props>div{min-width:0;overflow-x:auto}}
+@media print{.svgbox{background:#fff}.vertex circle{fill:#fff;stroke:#333}.vertex text,.edge text{fill:#111}.edge line{stroke:#555}}
+.oplog{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;color:var(--muted);max-height:180px;overflow:auto;background:#12151d;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.oplog div{padding:2px 0}
+.oplog b{color:var(--postup);font-weight:600}
+.opsbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.opsbar select,.opsbar input{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:5px 8px}
+.opsbar input{width:64px}
+.opsbar .grp{display:flex;gap:6px;align-items:center;background:#12151d;border:1px solid var(--line);border-radius:10px;padding:5px 8px}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.verdict div{background:#12151d;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center;font-size:14px;color:var(--muted);transition:all .2s}
+.verdict div b{display:block;font-size:22px;color:var(--text)}
+.verdict div.on{border-color:var(--postup);background:#1a2617;color:var(--text)}
+@media (max-width:900px){.verdict{grid-template-columns:1fr}}
+.dims{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)}
+.dims select{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:3px 6px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tabs button.sel{border-color:var(--def);color:var(--def)}
+.opsbar select{max-width:100%}
+
+.tt td.t{color:var(--postup);font-weight:700}.tt td.f{color:var(--past)}
+.tt tr.hit td{background:rgba(247,118,142,.12)}
+.qgrid{display:grid;gap:3px;margin:8px 0}
+.qgrid div{background:#12151d;border-radius:6px;text-align:center;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;padding:5px 0;color:var(--muted)}
+.qgrid div.y{background:#1a2617;color:var(--postup);font-weight:700}
+.qgrid div.h{color:var(--text);background:transparent;font-weight:700}
+.qgrid div.w{outline:2px solid var(--tip)}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side" id="side">
+  <div class="brand">IDM · Diskrétní matematika</div>
+  <div class="ch">1 · Výroková a predikátová logika</div>
+  <a href="#uvod">Co musíš umět</a>
+  <a href="#intuice">Intuice</a>
+  <a href="#teorie">Teorie</a>
+  <a href="#viz">Interaktivně</a>
+  <a href="#priklady">Řešené příklady</a>
+  <a href="#pasti">Časté chyby</a>
+  <a href="#procvic">Procvičování</a>
+  <a href="#generator">Generátor úloh</a>
+  <a href="#kviz">Kvíz</a>
+  <a href="#shrnuti">Tahák kapitoly</a>
+  <div class="progress"><i id="prog"></i></div>
+  <div class="muted pn" style="font-size:13px">Další: <a href="IDM_02_mnoziny.html">2 · Množiny</a><br><a href="../IDM_trenazer_zkousky.html">Trenažér</a> · <a href="../IDM_tahak.html">Tahák</a> · <a href="../index.html">Přehled IDM</a></div>
+</nav>
+<main>
+<div class="mobilebar" id="mbar"><a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a><a href="../index.html">↑ Přehled</a></div>
+<section id="uvod" class="wrap" data-nav="Co musíš umět" data-short="Úvod">
+  <div class="hero">
+    <span class="badge">IDM · kapitola 1 z 12</span>
+    <span class="badge star">Priorita ★★ (každý test)</span>
+    <span class="badge">≈ 2 h studia</span>
+    <h1>Výroková a predikátová logika</h1>
+    <p class="muted">Logika je jazyk celé diskrétní matematiky. Písemka ji přímo nezkouší, ale v testu (5 otázek, minimum 7 z 10 bodů) chodí skoro pokaždé: znegovat výrok, určit jeho pravdivostní hodnotu, rozhodnout, jestli tvrzení „pro všechny množiny“ platí. Jedna chyba tady může stát celou zkoušku.</p>
+    <h3 style="margin-top:1em">Co musíš umět ke zkoušce</h3>
+    <ul class="must">
+      <li>Znegovat výrok s kvantifikátory a implikací, i zadaný slovně <span class="badge src">test 24-1/1, 24-2/1, 24-3/1, 26-0/1</span></li>
+      <li>Určit pravdivostní hodnotu výroku s ∈, ⊆ a implikací <span class="badge src">test 25-2/1</span></li>
+      <li>Vyhodnotit formuli $\forall a,b,c\in M$ na konečné množině a najít protipříklad <span class="badge src">test 24-1/2, 24-2/2</span></li>
+      <li>Rozhodnout „platí pro všechny množiny?“: buď krátké zdůvodnění, nebo protipříklad <span class="badge src">test 24-1/4, 25-1/2</span></li>
+      <li>Ověřit tautologii tabulkou nebo úpravou <span class="badge src">cvičení 1, př. 1</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="intuice" class="wrap" data-nav="Intuice">
+  <h2><span class="num">01</span>Intuice</h2>
+  <p><b>Výrok</b> je tvrzení, o kterém má smysl říct, že je pravdivé (1), nebo nepravdivé (0). „$2\in\mathbb N$“ je výrok, „$x>3$“ není (záleží na $x$, je to <b>výroková forma</b>). Z výroků skládáme složitější pomocí spojek a o pravdivosti celku rozhoduje jen pravdivost částí.</p>
+  <p>Nejzrádnější je <b>implikace</b> $A\Rightarrow B$. Ber ji jako slib: „Když bude pršet ($A$), vezmu si deštník ($B$).“ Slib porušíš jen jedním způsobem: prší a deštník nemáš. Když neprší, slib platí, ať deštník máš, nebo ne.</p>
+  <svg viewBox="0 0 640 150" class="svgbox" role="img" aria-label="Implikace je nepravdivá jen v případě 1 ⇒ 0">
+    <g font-family="Inter,system-ui" font-size="15">
+      <text x="20" y="30" fill="#9aa3b2">A ⇒ B je nepravdivá jen v jediném řádku:</text>
+      <g transform="translate(20,48)">
+        <rect width="140" height="80" rx="12" fill="#1a2617" stroke="#9ece6a"/><text x="70" y="34" fill="#9ece6a" text-anchor="middle" font-weight="700">1 ⇒ 1</text><text x="70" y="58" fill="#9aa3b2" text-anchor="middle">pravda</text>
+      </g>
+      <g transform="translate(170,48)">
+        <rect width="140" height="80" rx="12" fill="#2a1820" stroke="#f7768e"/><text x="70" y="34" fill="#f7768e" text-anchor="middle" font-weight="700">1 ⇒ 0</text><text x="70" y="58" fill="#f7768e" text-anchor="middle">NEPRAVDA</text>
+      </g>
+      <g transform="translate(320,48)">
+        <rect width="140" height="80" rx="12" fill="#1a2617" stroke="#9ece6a"/><text x="70" y="34" fill="#9ece6a" text-anchor="middle" font-weight="700">0 ⇒ 1</text><text x="70" y="58" fill="#9aa3b2" text-anchor="middle">pravda</text>
+      </g>
+      <g transform="translate(470,48)">
+        <rect width="140" height="80" rx="12" fill="#1a2617" stroke="#9ece6a"/><text x="70" y="34" fill="#9ece6a" text-anchor="middle" font-weight="700">0 ⇒ 0</text><text x="70" y="58" fill="#9aa3b2" text-anchor="middle">pravda</text>
+      </g>
+    </g>
+  </svg>
+  <p><b>Kvantifikátory</b> mluví o celé množině: $\forall$ („pro každé“) je obří konjunkce, $\exists$ („existuje“) obří disjunkce. Proto se při negaci prohodí, stejně jako se v De Morganově zákoně prohodí $\wedge$ a $\vee$: „Ne všichni přišli“ znamená „Někdo nepřišel“.</p>
+</section>
+
+<section id="teorie" class="wrap" data-nav="Teorie">
+  <h2><span class="num">02</span>Teorie</h2>
+  <div class="box def"><div class="lbl">Definice · logické spojky</div>
+    <table class="t"><tr><th>$A$</th><th>$B$</th><th>$\neg A$</th><th>$A\wedge B$</th><th>$A\vee B$</th><th>$A\Rightarrow B$</th><th>$A\Leftrightarrow B$</th></tr>
+    <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+    <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td><b class="bad">0</b></td><td>0</td></tr>
+    <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+    <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr></table>
+    <div class="ex"><b>Tautologie</b> = formule pravdivá při každém ohodnocení (např. $A\vee\neg A$). <b>Kontradikce</b> = vždy nepravdivá ($A\wedge\neg A$). Dvě formule jsou <b>ekvivalentní</b>, když mají stejnou tabulku, tj. když $F\Leftrightarrow G$ je tautologie.</div>
+  </div>
+  <div class="box veta"><div class="lbl">Základní ekvivalence (fitcheats)</div>
+    $$\neg(A\wedge B)\Leftrightarrow\neg A\vee\neg B\qquad \neg(A\vee B)\Leftrightarrow\neg A\wedge\neg B\qquad\text{(De Morgan)}$$
+    $$A\Rightarrow B\ \Leftrightarrow\ \neg A\vee B\qquad \neg(A\Rightarrow B)\ \Leftrightarrow\ A\wedge\neg B\qquad A\Rightarrow B\ \Leftrightarrow\ \neg B\Rightarrow\neg A$$
+    $$A\Leftrightarrow B\ \Leftrightarrow\ (A\Rightarrow B)\wedge(B\Rightarrow A)\qquad \neg(A\Leftrightarrow B)\ \Leftrightarrow\ (A\wedge\neg B)\vee(\neg A\wedge B)$$
+    <div class="ex">Dále asociativita a distributivita $\wedge,\vee$, dvojitá negace $\neg\neg A\Leftrightarrow A$, idempotence $A\vee A\Leftrightarrow A$.</div>
+  </div>
+  <div class="box def"><div class="lbl">Definice · kvantifikátory</div>
+    $\forall x\in M: V(x)$ je pravdivý, když $V(x)$ platí pro <b>každé</b> $x\in M$. Vyvrátí ho jediný protipříklad.<br>
+    $\exists x\in M: V(x)$ je pravdivý, když $V(x)$ platí aspoň pro jedno $x$. Potvrdí ho jediný svědek.
+    <div class="ex"><b>Pořadí kvantifikátorů je důležité.</b> $\forall x\in\mathbb R\ \exists y\in\mathbb R: x+y=0$ platí ($y=-x$), ale $\exists x\ \forall y: x+y=0$ neplatí (jedno $x$ by muselo fungovat pro všechna $y$). Cvičení 1, př. 6.</div>
+  </div>
+  <div class="box postup"><div class="lbl">Postup · negace výroku</div>
+    <ol>
+      <li>$\forall\to\exists$ a $\exists\to\forall$; obor ($x\in M$) zůstává stejný.</li>
+      <li>Negaci posuň dovnitř: $\neg(A\wedge B)=\neg A\vee\neg B$, $\neg(A\vee B)=\neg A\wedge\neg B$.</li>
+      <li><b>Implikace</b>: $\neg(A\Rightarrow B)=A\wedge\neg B$. Výsledek negace implikace není implikace!</li>
+      <li>Relace otoč: $=\ \to\ \ne$, $\lt\ \to\ \ge$, $\gt\ \to\ \le$, $\in\ \to\ \notin$, $\subseteq\ \to\ \not\subseteq$.</li>
+      <li>Počty: „alespoň $k$“ $\leftrightarrow$ „nejvýše $k-1$“, „právě jeden“ $\to$ „žádný nebo aspoň dva“.</li>
+    </ol>
+  </div>
+  <div class="box tip"><div class="lbl">Tip · slovní negace v testu</div>
+    „Alespoň dvě relace nejsou reflexivní.“ (test 24-1/1) → <b>„Nejvýše jedna relace není reflexivní.“</b> Ne „alespoň dvě relace jsou reflexivní“: negujeme počet, vnitřní vlastnost zůstane.
+  </div>
+  <div class="box def"><div class="lbl">Definice · výrok vs. výroková forma vs. term</div>
+    <b>Term</b> je výraz, který označuje hodnotu ($3x-y$). <b>Výroková forma</b> obsahuje volnou proměnnou ($3x>y$, $\forall x: x-y\lt y$, kde $y$ je volná). <b>Výrok</b> nemá volné proměnné ($\exists x\forall y: x+y=0$). Cvičení 1, př. 5.
+  </div>
+</section>
+
+<section id="viz" class="wide" data-nav="Interaktivně">
+  <h2 class="wrap"><span class="num">03</span>Interaktivně</h2>
+  <div class="viz">
+    <h3 style="margin-top:0">A · Pravdivostní tabulka a test tautologie</h3>
+    <p class="muted" style="margin-top:0">Piš formuli s proměnnými A, B, C (D). Spojky: <span class="kbd">!</span> nebo ¬, <span class="kbd">&amp;</span> nebo ∧, <span class="kbd">|</span> nebo ∨, <span class="kbd">=&gt;</span>, <span class="kbd">&lt;=&gt;</span>. Řádky, kde formule neplatí, se zvýrazní.</p>
+    <div class="opsbar"><input type="text" id="ttIn" class="setin" value="(A <=> B) => (!A <=> !B)"><select id="ttPre"></select></div>
+    <div id="ttOut"></div>
+  </div>
+  <div class="viz">
+    <h3 style="margin-top:0">B · Kvantifikátory na konečné množině</h3>
+    <p class="muted" style="margin-top:0">Typ testu 26-0/1: $A=\{1,\dots,n\}$, výrok $\exists a\,\forall b: a+b\gt k$. Zelená políčka jsou dvojice $[a,b]$, pro které podmínka platí. Řádek odpovídá jednomu $a$.</p>
+    <div class="opsbar">
+      <span class="grp">n = <input type="number" id="qN" value="4" min="2" max="7"></span>
+      <span class="grp">podmínka <select id="qP"><option value="sum">a + b &gt; k</option><option value="div">a | b</option><option value="lt">a &lt; b</option><option value="prod">a·b je sudé</option><option value="eq">a + b = k</option></select></span>
+      <span class="grp">k = <input type="number" id="qK" value="5"></span>
+    </div>
+    <div class="vgrid"><div id="qGrid"></div><div class="panel" id="qOut"></div></div>
+  </div>
+</section>
+
+<section id="priklady" class="wrap" data-nav="Řešené příklady" data-short="Příklady">
+  <h2><span class="num">04</span>Řešené příklady</h2>
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 1 · pravdivostní hodnota a negace</div><span class="badge src">zkouška 26-0, test 1</span></div>
+    <div class="task">$A=\{1,2,3,4\}$. Určete pravdivostní hodnotu výroku a napište jeho negaci: $\exists a\in A\ \forall b\in A: a+b\gt 5$.</div>
+    <div class="step" data-n="1">Hledáme jedno $a$, které funguje pro všechna $b$. Nejlepší šance má největší $a=4$.</div>
+    <div class="step" data-n="2">Pro $a=4$ a $b=1$: $4+1=5$, a $5\gt5$ neplatí. Menší $a$ dopadnou ještě hůř (vždy selže $b=1$).</div>
+    <div class="step" data-n="3">Výrok je <b>nepravdivý</b>.</div>
+    <div class="step final" data-n="4">Negace: $\forall a\in A\ \exists b\in A: a+b\le 5$. (Ta je pravdivá: vždy stačí $b=1$.) <span class="muted">Kontrola: výrok a jeho negace mají vždy opačnou hodnotu.</span></div>
+  </div>
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 2 · negace implikace s kvantifikátory</div><span class="badge src">zkouška 24-3, test 1</span></div>
+    <div class="task">Znegujte: $\forall a,b\in\mathbb R: a\ne b\Rightarrow(a\lt b\vee a\gt b)$.</div>
+    <div class="step" data-n="1">$\forall a,b$ se změní na $\exists a,b$ (obor $\mathbb R$ zůstává).</div>
+    <div class="step" data-n="2">$\neg(P\Rightarrow Q)=P\wedge\neg Q$: dostaneme $a\ne b\wedge\neg(a\lt b\vee a\gt b)$.</div>
+    <div class="step" data-n="3">De Morgan: $\neg(a\lt b\vee a\gt b)=a\ge b\wedge a\le b$.</div>
+    <div class="step final" data-n="4">$$\exists a,b\in\mathbb R: a\ne b\wedge a\ge b\wedge a\le b.$$ <span class="muted">(Je nepravdivá, protože původní výrok platí.)</span></div>
+  </div>
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 3 · slovní negace</div><span class="badge src">zkouška 24-2, test 1</span></div>
+    <div class="task">Znegujte: „Jestliže je množina nekonečná, pak je spočetná nebo nespočetná.“</div>
+    <div class="step" data-n="1">Struktura: $N\Rightarrow(S\vee\neg S)$, kde $N$ = „množina je nekonečná“, $S$ = „je spočetná“. Implicitně jde o každou množinu.</div>
+    <div class="step" data-n="2">$\neg(N\Rightarrow Q)=N\wedge\neg Q$ a $\neg(S\vee T)=\neg S\wedge\neg T$.</div>
+    <div class="step final" data-n="3"><b>„Existuje množina, která je nekonečná a není spočetná ani nespočetná.“</b> (Stačí i „Množina je nekonečná a není spočetná a není nespočetná.“) <span class="muted">Žádné „jestliže … pak“ v negaci!</span></div>
+  </div>
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 4 · formule na konečné množině</div><span class="badge src">zkouška 24-2, test 2</span></div>
+    <div class="task">$M=\{1,2,3,4\}$, $R=\{[1,2],\allowbreak [1,3]\}$. Platí $\forall a,b,c\in M: [a,b]\in R\wedge[a,c]\in R\Rightarrow b=c$?</div>
+    <div class="step" data-n="1">Implikace může selhat jen tam, kde platí předpoklad: potřebujeme dvě dvojice v $R$ se stejnou první složkou $a$.</div>
+    <div class="step" data-n="2">$a=1$, $b=2$, $c=3$: $[1,2]\in R$ i $[1,3]\in R$, ale $2\ne3$.</div>
+    <div class="step final" data-n="3"><b>Neplatí</b>, protipříklad $a=1,b=2,c=3$. <span class="muted">(Formule říká „R je zobrazení“, viz kapitola 7.)</span></div>
+  </div>
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 5 · past s implikací</div><span class="badge src">zkouška 24-1, test 3</span></div>
+    <div class="task">Najděte alespoň jednu dvojici přirozených čísel $m,n$, pro kterou platí: $m=n\Rightarrow m-3=n-2$.</div>
+    <div class="step" data-n="1">Pro $m=n$ je závěr $m-3=m-2$ nepravdivý, takže $1\Rightarrow0$ = nepravda.</div>
+    <div class="step final" data-n="2">Implikace platí, když je předpoklad nepravdivý: stačí <b>$m\ne n$</b>, např. $m=1,n=2$ (pak $0\Rightarrow\dots$ = pravda).</div>
+  </div>
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 6 · „platí pro všechny množiny?“</div><span class="badge src">zkouška 24-1, test 4</span></div>
+    <div class="task">Rozhodněte, zda platí: $\forall A,B: 1\in A\cup B\Rightarrow1\in A$.</div>
+    <div class="step" data-n="1">Hledáme protipříklad: $1\in A\cup B$, ale $1\notin A$. Tedy $1$ musí být jen v $B$.</div>
+    <div class="step final" data-n="2"><b>Neplatí</b>: $A=\emptyset$, $B=\{1\}$. Pak $1\in A\cup B$, ale $1\notin A$.</div>
+  </div>
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 7 · tautologie úpravou</div><span class="badge src">cvičení 1, př. 1 (vi)</span></div>
+    <div class="task">Je $(A\Rightarrow B)\Leftrightarrow(\neg A\vee B)$ tautologie?</div>
+    <div class="step" data-n="1">Tabulka $A\Rightarrow B$: $1,0,1,1$ (řádky $11,10,01,00$).</div>
+    <div class="step" data-n="2">Tabulka $\neg A\vee B$: řádek $11$: $0\vee1=1$; $10$: $0\vee0=0$; $01$: $1$; $00$: $1$.</div>
+    <div class="step final" data-n="3">Sloupce jsou shodné, ekvivalence je ve všech řádcích pravdivá → <b>tautologie</b>. Ověř si v tabulce A nahoře.</div>
+  </div>
+</section>
+
+<section id="pasti" class="wrap" data-nav="Časté chyby" data-short="Chyby">
+  <h2><span class="num">05</span>Časté chyby a pasti</h2>
+  <div class="box past"><div class="lbl">Past · negace implikace jako implikace</div>$\neg(A\Rightarrow B)$ <b>není</b> $\neg A\Rightarrow\neg B$ ani $A\Rightarrow\neg B$. Správně $A\wedge\neg B$.</div>
+  <div class="box past"><div class="lbl">Past · zapomenutý kvantifikátor nebo obor</div>Negace $\forall x\in\mathbb N: x\gt0$ je $\exists x\in\mathbb N: x\le 0$, ne $\exists x\notin\mathbb N$… Obor kvantifikátoru se neneguje.</div>
+  <div class="box past"><div class="lbl">Past · „alespoň dvě“</div>Negace „alespoň dvě X nejsou Y“ je „nejvýše jedno X není Y“. Ne „alespoň dvě X jsou Y“.</div>
+  <div class="box past"><div class="lbl">Past · $\{1\}\in\{1\}$</div>Prvkem množiny $\{1\}$ je číslo $1$, ne množina $\{1\}$. Takže $\{1\}\in\{1\}$ je nepravda, ale $\{1\}\subseteq\{1\}$ pravda. Pořádně v kapitole 2.</div>
+  <div class="box tip"><div class="lbl">Tip ke zkoušce · kontrola negace</div>Ověř hodnotu původního výroku i negace. Musí vyjít opačně. Když vyjdou stejně, je v negaci chyba.</div>
+  <div class="box tip"><div class="lbl">Tip · „Rozhodněte, zda platí“ = 2 body jen se zdůvodněním</div>U „neplatí“ napiš konkrétní protipříklad (konkrétní množiny / čísla). U „platí“ jednu větu proč (např. „$C\subseteq A\cap B\subseteq B$“).</div>
+</section>
+
+<section id="procvic" class="wrap" data-nav="Procvičování">
+  <h2><span class="num">06</span>Procvičování</h2>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Znegujte $\forall x\in\mathbb R\ \exists y\in\mathbb R: y\gt x$ a rozhodněte, co platí. <span class="badge src">cvičení 1, př. 6e</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$\exists x\in\mathbb R\ \forall y\in\mathbb R: y\le x$ („existuje největší reálné číslo“). Platí původní výrok, negace je nepravdivá.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Rozhodněte: $\forall A,B,C: C\subseteq A\cap B\Rightarrow C\subseteq B$. <span class="badge src">zkouška 25-1, test 2</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>Platí: $A\cap B\subseteq B$, a inkluze je tranzitivní, takže $C\subseteq A\cap B\subseteq B$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Zapište formulí: „Rovnice $x^2+1=0$ nemá na $\mathbb R$ řešení.“ a „Neexistuje největší reálné číslo.“ <span class="badge src">cvičení 1, př. 7</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$\forall x\in\mathbb R: x^2+1\ne0$; $\ \forall x\in\mathbb R\ \exists y\in\mathbb R: y\gt x$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Určete pravdivostní hodnotu a napište negaci: $\{\tfrac12\}\subseteq\mathbb Q\Rightarrow(\{1\}\in\{1\}\vee\{1,2\}\subseteq\{2,1\})$. <span class="badge src">zkouška 25-2, test 1</span></div>
+    <details class="reveal"><summary>Postup</summary><div>$\{\tfrac12\}\subseteq\mathbb Q$: 1. $\{1\}\in\{1\}$: 0. $\{1,2\}\subseteq\{2,1\}$: 1. Celkem $1\Rightarrow(0\vee1)=1\Rightarrow1=1$.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>Pravdivý. Negace: $\{\tfrac12\}\subseteq\mathbb Q\wedge\{1\}\notin\{1\}\wedge\{1,2\}\not\subseteq\{2,1\}$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>$M=\{1,2,3,4\}$, $R=\{[1,2],\allowbreak [2,3],\allowbreak [3,1]\}$. Platí $\forall a,b,c\in M: [a,b]\in R\wedge[b,c]\in R\Rightarrow[c,a]\in R$? <span class="badge src">zkouška 24-1, test 2</span></div>
+    <details class="reveal"><summary>Nápověda</summary><div>Stačí projít všechny „cesty“ $a\to b\to c$ v $R$. Je jich jen tolik, kolik je navazujících dvojic.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>Cesty: $1\to2\to3$ ($[3,1]\in R$ ✓), $2\to3\to1$ ($[1,2]$ ✓), $3\to1\to2$ ($[2,3]$ ✓). Jinde je předpoklad nepravdivý. <b>Platí.</b></div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Znegujte: „Alespoň dvě relace nejsou reflexivní.“ <span class="badge src">zkouška 24-1, test 1</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>„Nejvýše jedna relace není reflexivní.“ (ekvivalentně „Všechny relace kromě nejvýše jedné jsou reflexivní.“)</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Zakroužkujte pravdivá tvrzení: $\sqrt2\in\mathbb Q$, $\tfrac12\in\mathbb Q$, $\{\tfrac12\}\in\mathbb Q$, $\sqrt2\in\mathbb R$, $\{1,2\}=\{2,1\}$. <span class="badge src">zkouška 25-1, test 1</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>Pravdivá: $\tfrac12\in\mathbb Q$, $\sqrt2\in\mathbb R$, $\{1,2\}=\{2,1\}$. ($\{\tfrac12\}$ je množina, ne číslo, takže $\notin\mathbb Q$; ale $\{\tfrac12\}\subseteq\mathbb Q$.)</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Tři stroje: když pracuje 1., pracuje i 2.; když nepracuje 1., nepracuje ani 3. Jaké jsou možnosti? <span class="badge src">cvičení 1, př. 2</span></div>
+    <details class="reveal"><summary>Postup</summary><div>$(S_1\Rightarrow S_2)\wedge(\neg S_1\Rightarrow\neg S_3)$. Projdi 8 řádků tabulky (nebo použij tabulku A s formulí <span class="kbd">(A=&gt;B)&amp;(!A=&gt;!C)</span>).</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>Pracují všechny tři, nebo žádný, nebo jen 2., nebo 1. a 2.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Které z formulí jsou tautologie: (a) $(A\Leftrightarrow B)\Rightarrow(B\Rightarrow A)$, (b) $(A\vee B)\Leftrightarrow\neg(\neg A\vee\neg B)$, (c) $((A\wedge\neg A)\vee B)\Leftrightarrow A$? <span class="badge src">cvičení 1, př. 1 (iv), (v), (xi)</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>(a) ano; (b) ne (pravá strana je $A\wedge B$); (c) ne (levá strana je $B$).</div></details></div>
+</section>
+
+<section id="generator" class="wrap" data-nav="Generátor úloh" data-short="Generátor">
+  <h2><span class="num">07</span>Generátor úloh</h2>
+  <p class="muted">Nekonečný trénink testových otázek. Vyber odpověď a zkontroluj.</p>
+  <div class="card gen" id="gen"></div>
+</section>
+
+<section id="kviz" class="wrap" data-nav="Kvíz">
+  <h2><span class="num">08</span>Rychlý kvíz</h2>
+  <div class="quiz" id="quiz"></div>
+  <div class="score" id="qscore">Skóre: 0 / 0</div>
+</section>
+
+<section id="shrnuti" class="wrap" data-nav="Tahák kapitoly" data-short="Tahák">
+  <h2><span class="num">09</span>Tahák kapitoly</h2>
+  <div class="sumgrid">
+    <div class="box def"><div class="lbl">Implikace</div>$A\Rightarrow B$ je 0 jen pro $1\Rightarrow0$<br>$A\Rightarrow B\equiv\neg A\vee B\equiv\neg B\Rightarrow\neg A$</div>
+    <div class="box postup"><div class="lbl">Negace</div>$\neg\forall x\,V\equiv\exists x\,\neg V$, $\ \neg\exists x\,V\equiv\forall x\,\neg V$<br>$\neg(A\wedge B)\equiv\neg A\vee\neg B$<br>$\neg(A\Rightarrow B)\equiv A\wedge\neg B$</div>
+    <div class="box veta"><div class="lbl">Otočení relací</div>$=\ \leftrightarrow\ \ne$, $\lt\ \leftrightarrow\ \ge$, $\gt\ \leftrightarrow\ \le$<br>$\in\leftrightarrow\notin$, $\subseteq\leftrightarrow\not\subseteq$<br>alespoň $k$ ↔ nejvýše $k-1$</div>
+    <div class="box tip"><div class="lbl">Test</div>∀ vyvrátíš protipříkladem, ∃ dokážeš svědkem<br>Vždy napiš zdůvodnění nebo protipříklad<br>Hodnota negace = opak hodnoty výroku</div>
+  </div>
+  <p class="muted" style="margin-top:22px">Další krok: kapitola 2 · Množiny (★★★).</p>
+</section>
+</main>
+</div>
+<script>
+/* ===== IDM sdílené jádro ===== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function renderMath(node){ if(window.renderMathInElement) renderMathInElement(node||document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false}); }
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function rndNZ(a,b){let x;do{x=rnd(a,b)}while(x===0);return x;}
+function pick(a){return a[rnd(0,a.length-1)];}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a;}
+function lcm(a,b){return a/gcd(a,b)*b;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;}
+function range(a,b){const r=[];for(let i=a;i<=b;i++)r.push(i);return r;}
+function subsets(arr){const out=[];for(let m=0;m<(1<<arr.length);m++)out.push(arr.filter((_,i)=>m>>i&1));return out;}
+function sample(arr,k){return shuffle(arr.slice()).slice(0,k);}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+/* ---- scrollspy + progress ---- */
+const secIds=$$('nav.side a[href^="#"]').map(a=>a.getAttribute('href').slice(1));
+function onScroll(){
+  let cur=secIds[0];
+  for(const id of secIds){const s=document.getElementById(id);if(s&&s.getBoundingClientRect().top<140)cur=id;}
+  $$('nav.side a, #mbar a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+  const h=document.documentElement;const p=$('#prog');if(p)p.style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight||1))+'%';
+}
+document.addEventListener('scroll',onScroll,{passive:true});
+/* ---- krokování ---- */
+function initSteps(root){(root||document).querySelectorAll('.steps').forEach(box=>{
+  if(box.dataset.init)return;box.dataset.init=1;
+  const steps=[...box.querySelectorAll('.step')];let i=0;
+  const ctrl=document.createElement('div');ctrl.className='ctrl';
+  const next=document.createElement('button');next.className='primary';next.textContent='Další krok';
+  const all=document.createElement('button');all.textContent='Ukázat vše';
+  const reset=document.createElement('button');reset.className='ghost';reset.textContent='Od začátku';
+  const cnt=document.createElement('span');cnt.className='muted';cnt.style.cssText='font-size:14px;align-self:center;margin-left:auto';
+  ctrl.append(next,all,reset,cnt);box.appendChild(ctrl);
+  const upd=()=>{steps.forEach((s,k)=>s.classList.toggle('on',k<i));next.disabled=i>=steps.length;cnt.textContent=i+' / '+steps.length;};
+  next.onclick=()=>{i=Math.min(i+1,steps.length);upd();};
+  all.onclick=()=>{i=steps.length;upd();};
+  reset.onclick=()=>{i=0;upd();};
+  upd();
+});}
+window.addEventListener('beforeprint',()=>{$$('details').forEach(d=>d.open=true);});
+/* ---- kvíz ---- */
+function initQuiz(Q){
+  const box=$('#quiz');let score=0,done=0;
+  Q.forEach((it,qi)=>{const d=document.createElement('div');d.className='qitem';
+    d.innerHTML=`<div><b>${qi+1}.</b> ${it.q}</div><div class="opts">${it.o.map((o,k)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+k)}) ${o}</button>`).join('')}</div><div class="expl">${it.e}</div>`;
+    box.appendChild(d);
+    d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;done++;
+      const k=+b.dataset.k;if(k===it.a){b.classList.add('right');score++;}else{b.classList.add('wrong');d.querySelector(`.opt[data-k="${it.a}"]`).classList.add('right');}
+      d.querySelector('.expl').classList.add('on');$('#qscore').textContent=`Skóre: ${score} / ${done}`+(done===Q.length?(score>=Q.length-2?'  · výborně 🎉':'  · zopakuj si pasti'):'');});
+  });
+}
+/* ---- generátor úloh (společný rámec) ----
+   typ: {id,name,gen:()=>úloha}; úloha: {task, sol, label?, ph?, check:(text)=>bool}  nebo  {task, sol, opts:[...], a:index}  nebo {task,sol,multi:[...labels], ans:[bool...]} */
+function initGen(types,startId){
+  const root=$('#gen');if(!root)return;
+  root.innerHTML=`<div class="row" id="gtypes"></div><div class="task" id="gtask"></div><div class="row" id="ginput"></div>
+  <div class="row"><button class="primary" id="gcheck">Zkontrolovat</button><button id="gshow">Ukázat postup</button><button id="gnext">Nová úloha →</button><span class="muted" style="margin-left:auto">série: <span class="streak" id="gstreak">0</span></span></div>
+  <div class="fb" id="gfb"></div><div id="gsol"></div>`;
+  let cur=startId||types[0].id,prob=null,streak=0,answered=false,choice=null;
+  types.forEach(t=>{const b=document.createElement('button');b.className='typebtn';b.textContent=t.name;b.dataset.id=t.id;b.onclick=()=>{cur=t.id;newProb();};$('#gtypes').appendChild(b);});
+  function newProb(){
+    $$('#gtypes button').forEach(b=>b.classList.toggle('sel',b.dataset.id===cur));
+    let g=0;do{try{prob=types.find(t=>t.id===cur).gen();}catch(e){prob=null;console.warn(e);}}while(!prob&&g++<30);
+    answered=false;choice=null;$('#gtask').innerHTML=prob.task;$('#gfb').textContent='';$('#gfb').className='fb';$('#gsol').innerHTML='';
+    const gi=$('#ginput');
+    if(prob.opts){gi.innerHTML='<div class="chips">'+prob.opts.map((o,k)=>`<button class="chip" data-k="${k}">${o}</button>`).join('')+'</div>';
+      gi.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{choice=+b.dataset.k;gi.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));});}
+    else if(prob.multi){gi.innerHTML='<div class="chips">'+prob.multi.map((o,k)=>`<button class="chip" data-k="${k}">${o}: <b>?</b></button>`).join('')+'</div><span class="muted" style="font-size:13px">Klikáním přepínej ? → ano → ne.</span>';
+      choice=prob.multi.map(()=>null);
+      gi.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;choice[k]=choice[k]===null?true:choice[k]===true?false:null;b.querySelector('b').textContent=choice[k]===null?'?':choice[k]?'ano':'ne';b.classList.toggle('on',choice[k]===true);b.classList.toggle('bad',choice[k]===false);});}
+    else{gi.innerHTML=`<label class="muted" style="font-size:14px;flex:1;display:flex;gap:8px;align-items:center;flex-wrap:wrap">${prob.label||'výsledek ='} <input type="text" id="gans" class="setin" placeholder="${esc(prob.ph||'')}" autocomplete="off" spellcheck="false"></label>`;
+      $('#gans').addEventListener('keydown',e=>{if(e.key==='Enter')$('#gcheck').click();});}
+    renderMath(root);
+  }
+  function verdict(ok){const fb=$('#gfb');if(ok){fb.className='fb ok';if(!answered)streak++;fb.textContent='✓ Správně! '+(streak>=3?'Série '+streak+' 🔥':'');}else{fb.className='fb bad';streak=0;fb.textContent='✗ Ještě ne. Zkus to znovu nebo si ukaž postup.';}answered=true;$('#gstreak').textContent=streak;}
+  $('#gcheck').onclick=()=>{
+    if(prob.opts){if(choice===null)return;verdict(choice===prob.a);return;}
+    if(prob.multi){if(choice.some(c=>c===null)){$('#gfb').className='fb';$('#gfb').textContent='Rozhodni u všech vlastností.';return;}verdict(choice.every((c,k)=>c===prob.ans[k]));return;}
+    const v=$('#gans').value;if(!v.trim())return;let ok=false;try{ok=prob.check(v);}catch(e){ok=false;}verdict(ok);};
+  $('#gshow').onclick=()=>{$('#gsol').innerHTML='<div class="box postup" style="margin-top:10px"><div class="lbl">Postup</div>'+prob.sol+'</div>';renderMath($('#gsol'));if(!answered){streak=0;$('#gstreak').textContent=0;}};
+  $('#gnext').onclick=newProb;window._genInit=newProb;
+  /* samotest pro automatickou kontrolu: každý typ 25×, správná odpověď musí projít kontrolou */
+  window._genSelfTest=()=>{const errs=[];types.forEach(t=>{for(let k=0;k<25;k++){let p=null;try{for(let g=0;g<30&&!p;g++)p=t.gen();}catch(e){errs.push(t.id+': výjimka '+e);continue;}
+    if(!p){errs.push(t.id+': null');continue;}
+    if(p.opts){if(!(p.a>=0&&p.a<p.opts.length))errs.push(t.id+': špatný index');}
+    else if(p.multi){if(p.ans.length!==p.multi.length)errs.push(t.id+': multi');}
+    else{if(p.ansText===undefined)errs.push(t.id+': chybí ansText');else if(!p.check(p.ansText))errs.push(t.id+': ansText neprošel: '+p.ansText);
+      if(p.check('xyz123'))errs.push(t.id+': prošel nesmysl');}}});return errs;};
+}
+/* ===== MNOŽINY: hodnoty = číslo | řetězec | {t:'S',v:[...]} (množina) | {t:'T',v:[a,b]} (uspořádaná dvojice) ===== */
+const S=(...v)=>normS(v), T=(a,b)=>({t:'T',v:[a,b]});
+function key(x){if(typeof x==='number')return 'n'+x;if(typeof x==='string')return 's'+x;if(x.t==='T')return 'T('+key(x.v[0])+','+key(x.v[1])+')';return 'S{'+x.v.map(key).join(',')+'}';}
+function cmpV(a,b){const ta=typeof a==='number'?0:typeof a==='string'?1:a.t==='S'?2:3, tb=typeof b==='number'?0:typeof b==='string'?1:b.t==='S'?2:3;
+  if(ta!==tb)return ta-tb;if(ta===0)return a-b;if(ta===1)return a<b?-1:a>b?1:0;const ka=key(a),kb=key(b);return ta===2&&a.v.length!==b.v.length?a.v.length-b.v.length:(ka<kb?-1:ka>kb?1:0);}
+function normS(arr){const m=new Map();arr.forEach(x=>m.set(key(x),x));return {t:'S',v:[...m.values()].sort(cmpV)};}
+const eqV=(a,b)=>key(a)===key(b);
+const has=(A,x)=>A.v.some(y=>eqV(x,y));
+const isSet=x=>x&&x.t==='S';
+const sUnion=(A,B)=>normS([...A.v,...B.v]), sInter=(A,B)=>normS(A.v.filter(x=>has(B,x))), sDiff=(A,B)=>normS(A.v.filter(x=>!has(B,x)));
+const sSym=(A,B)=>sUnion(sDiff(A,B),sDiff(B,A));
+const sProd=(A,B)=>normS(A.v.flatMap(a=>B.v.map(b=>T(a,b))));
+const sPow=A=>normS(subsets(A.v).map(s=>normS(s)));
+const sSub=(A,B)=>A.v.every(x=>has(B,x));
+const sEq=(A,B)=>key(A)===key(B);
+function vTex(x){if(typeof x==='number')return String(x);if(typeof x==='string')return x;if(x.t==='T')return '['+vTex(x.v[0])+','+vTex(x.v[1])+']';return x.v.length?'\\{'+x.v.map(vTex).join(',\\allowbreak ')+'\\}':'\\emptyset';}
+function vTxt(x){if(typeof x==='number')return String(x);if(typeof x==='string')return x;if(x.t==='T')return '['+vTxt(x.v[0])+','+vTxt(x.v[1])+']';return x.v.length?'{'+x.v.map(vTxt).join(',')+'}':'∅';}
+/* parser: {1,{2},[1,2]}, (a,b) = dvojice, ∅ / {} / prázdná, čísla i písmena */
+function parseVal(str){
+  let s=String(str).replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/⟨/g,'[').replace(/⟩/g,']');let i=0;
+  function val(){const c=s[i];
+    if(c==='{'){i++;const items=[];if(s[i]==='}'){i++;return {t:'S',v:[]};}
+      for(;;){items.push(val());if(s[i]===','){i++;continue;}if(s[i]==='}'){i++;break;}throw 'syntax';}return normS(items);}
+    if(c==='['||c==='('){const close=c==='['?']':')';i++;const a=val();if(s[i]!==',')throw 'syntax';i++;const b=val();if(s[i]!==close)throw 'syntax';i++;return T(a,b);}
+    if(c==='∅'||c==='Ø'||c==='ø'){i++;return {t:'S',v:[]};}
+    const m=s.slice(i).match(/^-?\d+|^[A-Za-zÁ-ž]\w*/);if(!m)throw 'syntax';i+=m[0].length;return /^-?\d/.test(m[0])?+m[0]:m[0];}
+  if(s===''||s==='∅'||s==='{}')return {t:'S',v:[]};
+  if(s[0]!=='{')s='{'+s+'}';
+  const r=val();if(i!==s.length)throw 'syntax';return r;}
+function parseSetOrNull(str){try{return parseVal(str);}catch(e){return null;}}
+function checkSet(want){return t=>{const g=parseSetOrNull(t);return !!g&&sEq(g,want);};}
+/* ===== RELACE: množina dvojic (pole [a,b]) ===== */
+const rKey=p=>p[0]+'\u0001'+p[1];
+function rNorm(R){const m=new Map();R.forEach(p=>m.set(rKey(p),p));return [...m.values()].sort((p,q)=>cmpV(p[0],q[0])||cmpV(p[1],q[1]));}
+const rHas=(R,a,b)=>R.some(p=>p[0]===a&&p[1]===b);
+const rInv=R=>rNorm(R.map(([a,b])=>[b,a]));
+/* R∘S = {[a,c]: ∃b [a,b]∈S ∧ [b,c]∈R}  — nejdřív S, pak R (konvence přednášky) */
+const rComp=(R,S)=>rNorm(S.flatMap(([a,b])=>R.filter(p=>p[0]===b).map(p=>[a,p[1]])));
+function rPlus(R){let C=rNorm(R);for(;;){const N=rNorm([...C,...rComp(R,C)]);if(N.length===C.length)return C;C=N;}}
+const rRefl=(R,M)=>rNorm([...R,...M.map(x=>[x,x])]);
+const rStar=(R,M)=>rRefl(rPlus(R),M);
+const rSym=R=>rNorm([...R,...rInv(R)]);
+const rTex=R=>R.length?'\\{'+R.map(p=>'['+p[0]+','+p[1]+']').join(',\\allowbreak ')+'\\}':'\\emptyset';
+function rProps(R,M){const h=(a,b)=>rHas(R,a,b);const res={};
+  let w=M.find(a=>!h(a,a));res.refl=w===undefined?{ok:true}:{ok:false,w:`$[${w},${w}]\\notin R$`};
+  w=M.find(a=>h(a,a));res.irefl=w===undefined?{ok:true}:{ok:false,w:`$[${w},${w}]\\in R$`};
+  let p=R.find(([a,b])=>!h(b,a));res.sym=!p?{ok:true}:{ok:false,w:`$[${p[0]},${p[1]}]\\in R$, ale $[${p[1]},${p[0]}]\\notin R$`};
+  p=R.find(([a,b])=>a!==b&&h(b,a));res.anti=!p?{ok:true}:{ok:false,w:`$[${p[0]},${p[1]}]$ i $[${p[1]},${p[0]}]\\in R$, ale $${p[0]}\\ne ${p[1]}$`};
+  let t=null;for(const [a,b] of R){for(const [b2,c] of R){if(b2===b&&!h(a,c)){t=[a,b,c];break;}}if(t)break;}
+  res.trans=!t?{ok:true}:{ok:false,w:`$[${t[0]},${t[1]}],[${t[1]},${t[2]}]\\in R$, ale $[${t[0]},${t[2]}]\\notin R$`};
+  return res;}
+function relInput(str){/* vstup relace: {[1,2],[2,3]} */const v=parseVal(str);if(!isSet(v)||!v.v.every(x=>x&&x.t==='T'))throw 'rel';return rNorm(v.v.map(p=>p.v));}
+function checkRel(want){return t=>{try{const g=relInput(t);return g.length===want.length&&g.every((p,i)=>eqV(p[0],want[i][0])&&eqV(p[1],want[i][1]));}catch(e){return false;}};}
+/* ===== USPOŘÁDÁNÍ A SVAZY ===== */
+/* P = {E:[prvky], le:(a,b)=>bool} */
+function poset(E,le){const P={E,le};
+  P.lt=(a,b)=>a!==b&&le(a,b);
+  P.covers=[];E.forEach(a=>E.forEach(b=>{if(P.lt(a,b)&&!E.some(c=>P.lt(a,c)&&P.lt(c,b)))P.covers.push([a,b]);}));
+  P.up=S=>E.filter(x=>S.every(s=>le(s,x)));P.down=S=>E.filter(x=>S.every(s=>le(x,s)));
+  P.sup=(a,b)=>{const U=P.up([a,b]);const m=U.filter(x=>U.every(y=>le(x,y)));return m.length?m[0]:null;};
+  P.inf=(a,b)=>{const D=P.down([a,b]);const m=D.filter(x=>D.every(y=>le(y,x)));return m.length?m[0]:null;};
+  P.min=E.filter(a=>!E.some(b=>P.lt(b,a)));P.max=E.filter(a=>!E.some(b=>P.lt(a,b)));
+  P.bottom=P.min.length===1&&E.every(x=>le(P.min[0],x))?P.min[0]:null;P.top=P.max.length===1&&E.every(x=>le(x,P.max[0]))?P.max[0]:null;
+  return P;}
+function latticeInfo(P){const E=P.E;const r={};
+  r.badPair=null;for(const a of E)for(const b of E){if(a===b)continue;if(P.sup(a,b)===null){r.badPair=[a,b,'sup'];break;}if(P.inf(a,b)===null){r.badPair=[a,b,'inf'];break;}}
+  r.lattice=!r.badPair;if(!r.lattice)return r;
+  const J=P.sup,M=P.inf;
+  r.distW=null;outer:for(const x of E)for(const y of E)for(const z of E){if(J(x,M(y,z))!==M(J(x,y),J(x,z))){r.distW=[x,y,z];break outer;}}
+  r.distributive=!r.distW;
+  r.modW=null;outer2:for(const x of E)for(const y of E)for(const z of E){if(P.le(x,z)&&J(x,M(y,z))!==M(J(x,y),z)){r.modW=[x,y,z];break outer2;}}
+  r.modular=!r.modW;
+  r.comp={};E.forEach(x=>{r.comp[x]=E.filter(y=>M(x,y)===P.bottom&&J(x,y)===P.top);});
+  r.complemented=E.every(x=>r.comp[x].length>0);
+  r.boolean=r.distributive&&r.complemented;
+  /* hledání podsvazu N5 / M3 */
+  r.sub=null;if(!r.distributive){for(const S5 of combos(E,5)){const Q=poset(S5,P.le);if(Q.bottom===null||Q.top===null)continue;
+    const closed=S5.every(a=>S5.every(b=>S5.includes(J(a,b))&&S5.includes(M(a,b))));if(!closed)continue;
+    const mid=S5.filter(x=>x!==Q.bottom&&x!==Q.top);const comp=(a,b)=>P.le(a,b)||P.le(b,a);
+    const chains=mid.filter(a=>mid.some(b=>b!==a&&comp(a,b))).length;
+    if(chains===0){r.sub={type:'M3',els:S5,bot:Q.bottom,top:Q.top};break;}
+    if(chains===2){r.sub={type:'N5',els:S5,bot:Q.bottom,top:Q.top};break;}}}
+  return r;}
+function combos(arr,k){const out=[];(function rec(st,c){if(c.length===k){out.push(c.slice());return;}for(let i=st;i<arr.length;i++){c.push(arr[i]);rec(i+1,c);c.pop();}})(0,[]);return out;}
+/* vrstvy hasseovského diagramu (podle přednášky: minimální prvky dole) */
+function hasseLayers(P){const lvl={};const E=P.E;const rest=new Set(E);let L=0;const layers=[];
+  while(rest.size){const cur=[...rest].filter(x=>!E.some(y=>rest.has(y)&&P.lt(y,x)));cur.forEach(x=>{lvl[x]=L;rest.delete(x);});layers.push(cur);L++;}
+  /* jednoduché vylepšení: pořadí ve vrstvě podle průměru sousedů ve vrstvě pod */
+  for(let i=1;i<layers.length;i++){const prevPos={};layers[i-1].forEach((x,k)=>prevPos[x]=k);
+    layers[i].sort((a,b)=>{const f=v=>{const d=P.covers.filter(c=>c[1]===v&&prevPos[c[0]]!==undefined).map(c=>prevPos[c[0]]);return d.length?d.reduce((s,q)=>s+q,0)/d.length:0;};return f(a)-f(b);});}
+  return layers;}
+function drawHasse(svg,P,opt={}){svg.innerHTML='';const W=opt.W||420,H=opt.H||Math.max(200,90*hasseLayers(P).length);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const layers=hasseLayers(P);const pos={};const pad=36;
+  layers.forEach((Lr,i)=>{const y=H-pad-(layers.length>1?i*(H-2*pad)/(layers.length-1):0);Lr.forEach((x,k)=>{pos[x]=[W/2+(k-(Lr.length-1)/2)*Math.min(110,(W-60)/Math.max(1,Lr.length-1||1)),y];});});
+  if(opt.pos)Object.assign(pos,opt.pos);
+  const hl=opt.hl||{};
+  P.covers.forEach(([a,b])=>{const g=el('g',{class:'edge'+((hl.edges||[]).some(e=>e[0]===a&&e[1]===b)?' on':'')},svg);el('line',{x1:pos[a][0],y1:pos[a][1],x2:pos[b][0],y2:pos[b][1]},g);});
+  P.E.forEach(x=>{const cls=(hl.on||[]).includes(x)?' on':(hl.cur||[]).includes(x)?' cur':(hl.sel||[]).includes(x)?' sel':'';
+    const g=el('g',{class:'vertex'+cls,'data-v':x},svg);const lab=String(opt.label?opt.label(x):x);el('circle',{cx:pos[x][0],cy:pos[x][1],r:Math.max(16,6+lab.length*4.6)},g);const t=el('text',{x:pos[x][0],y:pos[x][1]},g);t.textContent=lab;});
+  return pos;}
+/* ===== GRAFY ===== */
+/* G={V:[{id,x,y}], E:[{u,v,w}]} */
+function drawGraph(svg,G,opt={}){svg.innerHTML='';svg.setAttribute('viewBox',opt.vb||'0 0 640 420');const P={};G.V.forEach(v=>P[v.id]=v);
+  const hl=opt.hl||{};const ek=e=>e.u+'-'+e.v;
+  G.E.forEach(e=>{const st=(hl.on||[]).includes(ek(e))?' on':(hl.cand||[]).includes(ek(e))?' cand':(hl.off||[]).includes(ek(e))?' off':'';
+    const g=el('g',{class:'edge'+st},svg);const a=P[e.u],b=P[e.v];el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y},g);
+    if(e.w!==undefined&&!opt.noW){const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;el('rect',{x:mx-9,y:my-9,width:18,height:18,rx:5},g);const t=el('text',{x:mx,y:my},g);t.textContent=e.w;}});
+  G.V.forEach(v=>{const cls=(hl.von||[]).includes(v.id)?' on':(hl.vcur||[]).includes(v.id)?' cur':(hl.vsel||[]).includes(v.id)?' sel':'';
+    const g=el('g',{class:'vertex'+cls},svg);el('circle',{cx:v.x,cy:v.y,r:opt.r||15},g);const t=el('text',{x:v.x,y:v.y},g);t.textContent=v.id;
+    if(opt.tags&&opt.tags[v.id]!==undefined){const tt=el('text',{x:v.x,y:v.y-(opt.r||15)-7,class:'tagv'},svg);tt.textContent=opt.tags[v.id];}});}
+function dijkstra(G,s){const d={},prev={},done=new Set(),log=[];G.V.forEach(v=>d[v.id]=Infinity);d[s]=0;
+  const nb=u=>G.E.filter(e=>e.u===u||e.v===u).map(e=>({to:e.u===u?e.v:e.u,w:e.w,e}));
+  while(done.size<G.V.length){let u=null;G.V.forEach(v=>{if(!done.has(v.id)&&(u===null||d[v.id]<d[u]))u=v.id;});if(u===null||d[u]===Infinity)break;
+    done.add(u);const upd=[];nb(u).forEach(({to,w,e})=>{if(!done.has(to)&&d[u]+w<d[to]){d[to]=d[u]+w;prev[to]={v:u,e};upd.push(to);}});
+    log.push({u,d:{...d},done:[...done],upd});}
+  return {d,prev,log};}
+function pathTo(res,t){const p=[t];const es=[];let c=t;while(res.prev[c]){es.push(res.prev[c].e);c=res.prev[c].v;p.unshift(c);}return {p,es};}
+function jarnik(G,s){const inT=new Set([s]),T=[],log=[];while(inT.size<G.V.length){let best=null;G.E.forEach(e=>{const a=inT.has(e.u),b=inT.has(e.v);if(a!==b&&(!best||e.w<best.w))best=e;});if(!best)break;T.push(best);inT.add(best.u);inT.add(best.v);log.push({e:best,inT:[...inT]});}return {T,log,w:T.reduce((s,e)=>s+e.w,0)};}
+function kruskal(G){const par={};G.V.forEach(v=>par[v.id]=v.id);const f=x=>par[x]===x?x:(par[x]=f(par[x]));const Es=G.E.slice().sort((a,b)=>a.w-b.w);const T=[],log=[];
+  Es.forEach(e=>{const a=f(e.u),b=f(e.v);if(a!==b){par[a]=b;T.push(e);log.push({e,take:true});}else log.push({e,take:false});});return {T,log,w:T.reduce((s,e)=>s+e.w,0)};}
+/* Věta 1.4 z přednášky (Havel–Hakimi): odeber největší d, od d předchozích odečti 1 */
+function degSeqSteps(seq){let s=seq.slice().sort((a,b)=>a-b);const steps=[s.slice()];
+  for(let g=0;g<50;g++){if(s.some(x=>x<0))return {ok:false,steps,why:'záporný stupeň'};if(s.every(x=>x===0))return {ok:true,steps};
+    const d=s.pop();if(d>s.length)return {ok:false,steps,why:`stupeň ${d} je větší než počet ostatních vrcholů (${s.length})`};
+    for(let i=s.length-d;i<s.length;i++)s[i]--;s.sort((a,b)=>a-b);steps.push(s.slice());}
+  return {ok:false,steps};}
+/* ===== OPERACE (grupoidy) ===== */
+/* O = {E:[...], op:(a,b)=>v}  (v nemusí být v E → neuzavřenost) */
+function opTable(E,f){const t={};E.forEach(a=>{t[a]={};E.forEach(b=>t[a][b]=f(a,b));});return t;}
+function opInfo(E,t){const r={};const inE=x=>E.some(y=>String(y)===String(x));const o=(a,b)=>t[a][b];
+  r.closedW=null;for(const a of E)for(const b of E)if(!inE(o(a,b))){r.closedW=[a,b];break;}r.closed=!r.closedW;
+  r.commW=null;for(const a of E)for(const b of E)if(String(o(a,b))!==String(o(b,a))){r.commW=[a,b];break;}r.comm=!r.commW;
+  r.assocW=null;if(r.closed){outer:for(const a of E)for(const b of E)for(const c of E){if(String(o(o(a,b),c))!==String(o(a,o(b,c)))){r.assocW=[a,b,c];break outer;}}}r.assoc=r.closed&&!r.assocW;
+  r.e=r.closed?E.find(e=>E.every(a=>String(o(e,a))===String(a)&&String(o(a,e))===String(a))):undefined;
+  r.inv={};if(r.e!==undefined)E.forEach(a=>{r.inv[a]=E.filter(b=>String(o(a,b))===String(r.e)&&String(o(b,a))===String(r.e));});
+  r.allInv=r.e!==undefined&&E.every(a=>r.inv[a].length>0);
+  r.sub=r.closed?subsets(E).filter(s=>s.length&&s.every(a=>s.every(b=>s.some(x=>String(x)===String(o(a,b)))))):[];
+  r.kind=!r.closed?'není grupoid (operace není uzavřená)':!r.assoc?'grupoid (ne pologrupa)':r.e===undefined?'pologrupa (ne monoid)':!r.allInv?'monoid (ne grupa)':(r.comm?'komutativní grupa':'grupa');
+  return r;}
+function opTableHTML(E,t,opt={}){const sym=opt.sym||'\\circ';const cls=opt.cls||(()=> '');
+  return `<table class="op"><tr><th>$${sym}$</th>${E.map(b=>`<th>${b}</th>`).join('')}</tr>`+E.map(a=>`<tr><th>${a}</th>${E.map(b=>`<td class="${cls(a,b)}">${t[a][b]}</td>`).join('')}</tr>`).join('')+'</table>';}
+function opTex(E,t,sym='\\circ'){return '\\begin{array}{c|'+'c'.repeat(E.length)+'}'+sym+'&'+E.join('&')+'\\\\\\hline '+E.map(a=>a+'&'+E.map(b=>t[a][b]).join('&')).join('\\\\')+'\\end{array}';}
+function perms(arr){if(arr.length<=1)return [arr.slice()];const out=[];arr.forEach((x,i)=>{perms(arr.filter((_,j)=>j!==i)).forEach(p=>out.push([x,...p]));});return out;}
+function findIso(E1,t1,E2,t2){for(const p of perms(E2)){const f={};E1.forEach((x,i)=>f[x]=p[i]);if(E1.every(a=>E1.every(b=>String(f[t1[a][b]])===String(t2[f[a]][f[b]]))))return f;}return null;}
+/* ===== kontrola čísel a seznamů ===== */
+function parseNum(s){s=String(s).trim().replace(',','.').replace(/[−–]/g,'-').replace(/\s/g,'');if(!s)return null;if(/^-?\d+\/\d+$/.test(s)){const [a,b]=s.split('/');return +a/+b;}const x=Number(s);return isNaN(x)?null:x;}
+const checkNum=want=>t=>{const x=parseNum(t);return x!==null&&Math.abs(x-want)<1e-9;};
+const yesNo=t=>/^(a|ano|y|yes|1|true|platí|plati)$/i.test(t.trim())?true:/^(n|ne|no|0|false|neplatí|neplati)$/i.test(t.trim())?false:null;
+
+/* ---- A: pravdivostní tabulka ---- */
+(function(){
+  const PRE=[['(A <=> B) => (!A <=> !B)','cv. 1 (iii)'],['(A => B) <=> (!A | B)','cv. 1 (vi)'],['(A <=> B) => ((A & C) <=> (C & B))','cv. 1 (ii)'],['(A | B) <=> !(!A | !B)','cv. 1 (v)'],['((A & !A) | B) <=> A','cv. 1 (xi)'],['(A <=> C) => ((B <=> C) => (A <=> B))','cv. 1 (i)'],['(A & (B & C)) <=> ((A & B) | (A & C))','cv. 1 (xii)'],['(A => B) & (!A => !C)','cv. 1 př. 2 (stroje)'],['!(A => B) <=> (A & !B)','negace implikace']];
+  const sel=$('#ttPre');sel.innerHTML='<option value="">předvolby…</option>'+PRE.map((p,i)=>`<option value="${i}">${esc(p[0])} · ${p[1]}</option>`).join('');
+  sel.onchange=()=>{if(sel.value!==''){$('#ttIn').value=PRE[+sel.value][0];run();}};
+  function tok(s){s=s.replace(/¬|~/g,'!').replace(/∧/g,'&').replace(/∨/g,'|').replace(/⇔|<->|↔/g,'<=>').replace(/⇒|->|→/g,'=>');const t=[];let i=0;
+    while(i<s.length){const c=s[i];if(/\s/.test(c)){i++;continue;}if(s.startsWith('<=>',i)){t.push('<=>');i+=3;continue;}if(s.startsWith('=>',i)){t.push('=>');i+=2;continue;}
+      if('!&|()'.includes(c)){t.push(c);i++;continue;}if(/[A-Da-d01]/.test(c)){t.push(c.toUpperCase());i++;continue;}throw 'Neznámý znak „'+c+'“';}return t;}
+  function parse(t){let i=0;const peek=()=>t[i],eat=x=>{if(t[i]!==x)throw 'Čekal jsem „'+x+'“';i++;};
+    function eqv(){let a=imp();while(peek()==='<=>'){i++;const b=imp();a={op:'<=>',a,b};}return a;}
+    function imp(){const a=or();if(peek()==='=>'){i++;return {op:'=>',a,b:imp()};}return a;}
+    function or(){let a=and();while(peek()==='|'){i++;a={op:'|',a,b:and()};}return a;}
+    function and(){let a=un();while(peek()==='&'){i++;a={op:'&',a,b:un()};}return a;}
+    function un(){if(peek()==='!'){i++;return {op:'!',a:un()};}if(peek()==='('){i++;const e=eqv();eat(')');return e;}const v=t[i++];if(!v||!/^[A-D01]$/.test(v))throw 'Chybí proměnná';return {v};}
+    const e=eqv();if(i<t.length)throw 'Přebytečné „'+t[i]+'“';return e;}
+  function ev(e,s){if(e.v!==undefined)return e.v==='1'?1:e.v==='0'?0:s[e.v];const a=ev(e.a,s);if(e.op==='!')return 1-a;const b=ev(e.b,s);
+    return e.op==='&'?a&b:e.op==='|'?a|b:e.op==='=>'?((1-a)|b):(a===b?1:0);}
+  function vars(e,set=new Set()){if(e.v!==undefined){if(/[A-D]/.test(e.v))set.add(e.v);}else{vars(e.a,set);if(e.b)vars(e.b,set);}return [...set].sort();}
+  function subs(e,arr=[]){if(e.v===undefined){if(e.a)subs(e.a,arr);if(e.b)subs(e.b,arr);arr.push(e);}return arr;}
+  function tex(e,top=true){if(e.v!==undefined)return e.v;if(e.op==='!')return '\\neg '+tex(e.a,false);const o={'&':'\\wedge','|':'\\vee','=>':'\\Rightarrow','<=>':'\\Leftrightarrow'}[e.op];const s=tex(e.a,false)+' '+o+' '+tex(e.b,false);return top?s:'('+s+')';}
+  function run(){const out=$('#ttOut');let e;try{e=parse(tok($('#ttIn').value));}catch(err){out.innerHTML='<div class="status warn">'+esc(err)+'</div>';return;}
+    const V=vars(e);const S=subs(e).filter((x,i,a)=>a.indexOf(x)===i);const rows=[];
+    for(let m=(1<<V.length)-1;m>=0;m--){const s={};V.forEach((v,k)=>s[v]=m>>(V.length-1-k)&1);rows.push({s,vals:S.map(x=>ev(x,s))});}
+    const last=S.length-1;const ones=rows.filter(r=>r.vals[last]).length;
+    let h='<div style="overflow-x:auto"><table class="t tt"><tr>'+V.map(v=>`<th>$${v}$</th>`).join('')+S.map((x,k)=>`<th>$${tex(x)}$</th>`).join('')+'</tr>';
+    rows.forEach(r=>{h+=`<tr class="${r.vals[last]?'':'hit'}">`+V.map(v=>`<td>${r.s[v]}</td>`).join('')+r.vals.map((x,k)=>`<td class="${k===last?(x?'t':'f'):''}">${x}</td>`).join('')+'</tr>';});
+    h+='</table></div>';
+    const verdict=ones===rows.length?'<div class="status good">✓ Tautologie: pravdivá ve všech '+rows.length+' řádcích.</div>':ones===0?'<div class="status warn">Kontradikce: nepravdivá vždy.</div>':`<div class="status warn">Není tautologie: nepravdivá v ${rows.length-ones} z ${rows.length} řádků (zvýrazněné). Každý takový řádek je protipříklad.</div>`;
+    out.innerHTML=h+verdict;renderMath(out);}
+  $('#ttIn').addEventListener('input',run);window._ttRun=run;
+})();
+/* ---- B: kvantifikátory ---- */
+(function(){
+  const P={sum:(a,b,k)=>a+b>k,div:(a,b)=>b%a===0,lt:(a,b)=>a<b,prod:(a,b)=>a*b%2===0,eq:(a,b,k)=>a+b===k};
+  const TX={sum:k=>`a+b\\gt ${k}`,div:()=>'a\\mid b',lt:()=>'a\\lt b',prod:()=>'a\\cdot b\\text{ je sudé}',eq:k=>`a+b=${k}`};
+  function run(){const n=Math.max(2,Math.min(7,+$('#qN').value||4)),k=+$('#qK').value||0,p=$('#qP').value,f=(a,b)=>P[p](a,b,k);const A=range(1,n);
+    $('#qK').parentElement.style.display=(p==='sum'||p==='eq')?'':'none';
+    let g=`<div class="qgrid" style="grid-template-columns:repeat(${n+1},minmax(0,1fr))"><div class="h">a\\b</div>`+A.map(b=>`<div class="h">${b}</div>`).join('');
+    const rowAll=A.filter(a=>A.every(b=>f(a,b))),rowAny=A.filter(a=>A.some(b=>f(a,b)));
+    A.forEach(a=>{g+=`<div class="h${rowAll.includes(a)?' w':''}">${a}</div>`+A.map(b=>`<div class="${f(a,b)?'y':''}">${f(a,b)?'1':'0'}</div>`).join('');});g+='</div>';
+    $('#qGrid').innerHTML=g;
+    const ea=rowAll.length>0,ae=rowAny.length===n,aa=A.every(a=>A.every(b=>f(a,b))),ee=rowAny.length>0;
+    const cell=(ok,txt,why)=>`<div class="${ok?'yes':'no'}"><b>${ok?'pravda':'nepravda'}</b>${txt}<br><span style="font-size:13px">${why}</span></div>`;
+    const t=TX[p](k);const bad=A.find(a=>!A.some(b=>f(a,b)));
+    let fa=null;for(const a of A){for(const b of A)if(!f(a,b)){fa=[a,b];break;}if(fa)break;}
+    let fe=null;for(const a of A){for(const b of A)if(f(a,b)){fe=[a,b];break;}if(fe)break;}
+    $('#qOut').innerHTML=`<div class="props" style="grid-template-columns:1fr">`+
+      cell(ea,`$\\ \\exists a\\,\\forall b: ${t}$`,ea?`svědek $a=${rowAll[0]}$ (celý řádek zelený)`:'žádný řádek není celý zelený')+
+      cell(ae,`$\\ \\forall a\\,\\exists b: ${t}$`,ae?'v každém řádku je aspoň jedna 1':`řádek $a=${bad}$ je celý 0`)+
+      cell(aa,`$\\ \\forall a\\,\\forall b: ${t}$`,aa?'všude 1':`protipříklad $a=${fa[0]},b=${fa[1]}$`)+
+      cell(ee,`$\\ \\exists a\\,\\exists b: ${t}$`,ee?`svědek $a=${fe[0]},b=${fe[1]}$`:'nikde 1')+'</div>';
+    renderMath($('#qOut'));renderMath($('#qGrid'));}
+  ['qN','qK','qP'].forEach(id=>$('#'+id).addEventListener('input',run));window._qRun=run;
+})();
+window._vizInit=()=>{window._ttRun();window._qRun();};
+/* ---- generátor ---- */
+(function(){
+  const REL=[['=','\\ne'],['\\lt','\\ge'],['\\gt','\\le'],['\\le','\\gt'],['\\ge','\\lt'],['\\ne','=']];
+  const SETS=['\\mathbb N','\\mathbb Z','\\mathbb R'];
+  function atom(v1,v2){const r=pick(REL);const c=rnd(0,5);const f=pick([[`${v1}+${v2}`,c],[`${v1}`,v2],[`${v1}\\cdot ${v2}`,c],[`2${v1}`,v2]]);return {p:`${f[0]}${r[0]} ${f[1]}`,n:`${f[0]}${r[1]} ${f[1]}`};}
+  function negGen(){const Q1=pick(['\\forall','\\exists']),Q2=pick(['\\forall','\\exists']);const D=pick(SETS);const NQ=q=>q==='\\forall'?'\\exists':'\\forall';
+    const a=atom('x','y'),b=atom('y','x');const shape=pick(['imp','and','or']);
+    const op={imp:'\\Rightarrow',and:'\\wedge',or:'\\vee'}[shape];
+    const body=`${a.p}${op}${b.p}`;
+    const right=shape==='imp'?`${a.p}\\wedge ${b.n}`:shape==='and'?`${a.n}\\vee ${b.n}`:`${a.n}\\wedge ${b.n}`;
+    const pre=`${NQ(Q1)} x\\in ${D}\\ ${NQ(Q2)} y\\in ${D}: `;
+    const wrong=[
+      `${pre}${shape==='imp'?`${a.n}\\Rightarrow ${b.n}`:shape==='and'?`${a.n}\\wedge ${b.n}`:`${a.n}\\vee ${b.n}`}`,
+      `${Q1} x\\in ${D}\\ ${Q2} y\\in ${D}: ${right}`,
+      `${NQ(Q1)} x\\notin ${D}\\ ${NQ(Q2)} y\\notin ${D}: ${right}`,
+      `${pre}${shape==='imp'?`${a.p}\\Rightarrow ${b.n}`:shape==='and'?`${a.n}\\wedge ${b.p}`:`${a.n}\\vee ${b.n}`}`];
+    const opts=shuffle([...new Set([`${pre}${right}`,...wrong])].slice(0,4)).map(o=>'$'+o+'$');const ai=opts.indexOf(`$${pre}${right}$`);
+    return {task:`Znegujte: $${Q1} x\\in ${D}\\ ${Q2} y\\in ${D}: ${body}$`,opts,a:ai,
+      sol:`1. Kvantifikátory: $${Q1}\\to ${NQ(Q1)}$, $${Q2}\\to ${NQ(Q2)}$, obor $${D}$ zůstává.<br>2. ${shape==='imp'?'$\\neg(P\\Rightarrow Q)=P\\wedge\\neg Q$':shape==='and'?'De Morgan: $\\neg(P\\wedge Q)=\\neg P\\vee\\neg Q$':'De Morgan: $\\neg(P\\vee Q)=\\neg P\\wedge\\neg Q$'}.<br>Výsledek: $${pre}${right}$`};}
+  function tvGen(){const n=rnd(3,5),A=range(1,n);const kinds=[
+      ['a+b\\gt k',(a,b,k)=>a+b>k,()=>rnd(n,2*n-1)],['a+b\\lt k',(a,b,k)=>a+b<k,()=>rnd(3,n+2)],['a\\mid b',(a,b)=>b%a===0,()=>0],['a\\cdot b\\ge k',(a,b,k)=>a*b>=k,()=>rnd(2,n+1)],['a\\ne b',(a,b)=>a!==b,()=>0],['a\\le b',(a,b)=>a<=b,()=>0]];
+    const [tx,f0,kg]=pick(kinds);const k=kg();const f=(a,b)=>f0(a,b,k);const t=tx.replace('k',k);
+    const Q=pick(['EA','AE','AA','EE']);let val,why;
+    if(Q==='EA'){const w=A.find(a=>A.every(b=>f(a,b)));val=w!==undefined;if(val)why=`svědek $a=${w}$: pro každé $b$ platí $${t.replace(/a/g,w)}$.`;else{why='Pro každé $a$ existuje $b$, kde podmínka neplatí: '+A.map(a=>{const b=A.find(b=>!f(a,b));return `$a=${a}$: $b=${b}$`;}).join(', ')+'.';}}
+    else if(Q==='AE'){const bad=A.find(a=>!A.some(b=>f(a,b)));val=bad===undefined;why=val?'Ke každému $a$ najdeme $b$: '+A.map(a=>`$${a}\\to${A.find(b=>f(a,b))}$`).join(', ')+'.':`Pro $a=${bad}$ neexistuje žádné vhodné $b$.`;}
+    else if(Q==='AA'){let c=null;for(const a of A){const b=A.find(b=>!f(a,b));if(b!==undefined){c=[a,b];break;}}val=!c;why=val?'Podmínka platí pro všechny dvojice.':`Protipříklad $a=${c[0]},b=${c[1]}$.`;}
+    else{let c=null;for(const a of A){const b=A.find(b=>f(a,b));if(b!==undefined){c=[a,b];break;}}val=!!c;why=val?`Svědek $a=${c[0]},b=${c[1]}$.`:'Podmínka neplatí pro žádnou dvojici.';}
+    const qt={EA:'\\exists a\\in A\\ \\forall b\\in A',AE:'\\forall a\\in A\\ \\exists b\\in A',AA:'\\forall a,b\\in A',EE:'\\exists a,b\\in A'}[Q];
+    return {task:`$A=\\{${A.join(',')}\\}$. Určete pravdivostní hodnotu: $${qt}: ${t}$`,opts:['pravda','nepravda'],a:val?0:1,sol:why};}
+  function tautGen(){const F=[
+      ['(A\\Rightarrow B)\\Leftrightarrow(\\neg B\\Rightarrow\\neg A)',1,'obměna implikace'],['(A\\Rightarrow B)\\Leftrightarrow(B\\Rightarrow A)',0,'$A=1,B=0$: vlevo 0, vpravo 1'],
+      ['\\neg(A\\wedge B)\\Leftrightarrow(\\neg A\\vee\\neg B)',1,'De Morgan'],['\\neg(A\\vee B)\\Leftrightarrow(\\neg A\\vee\\neg B)',0,'$A=1,B=0$: vlevo 0, vpravo 1'],
+      ['\\neg(A\\Rightarrow B)\\Leftrightarrow(A\\wedge\\neg B)',1,'negace implikace'],['\\neg(A\\Rightarrow B)\\Leftrightarrow(\\neg A\\Rightarrow\\neg B)',0,'$A=B=1$: vlevo 0, vpravo 1'],
+      ['A\\Rightarrow(A\\vee B)',1,'je-li $A=1$, je i $A\\vee B=1$'],['(A\\vee B)\\Rightarrow A',0,'$A=0,B=1$'],['(A\\wedge B)\\Rightarrow A',1,'je-li $A\\wedge B=1$, je $A=1$'],
+      ['(A\\Rightarrow B)\\wedge A\\Rightarrow B',1,'modus ponens'],['(A\\Rightarrow B)\\wedge B\\Rightarrow A',0,'$A=0,B=1$'],['((A\\wedge\\neg A)\\vee B)\\Leftrightarrow A',0,'levá strana je $B$; $A=1,B=0$'],
+      ['(A\\Leftrightarrow B)\\Rightarrow(\\neg A\\Leftrightarrow\\neg B)',1,'cv. 1 (iii)'],['(A\\Rightarrow B)\\Rightarrow(\\neg A\\Rightarrow\\neg B)',0,'$A=0,B=1$: $1\\Rightarrow0$'],
+      ['A\\wedge(B\\vee C)\\Leftrightarrow(A\\wedge B)\\vee(A\\wedge C)',1,'distributivita'],['A\\vee(B\\wedge C)\\Leftrightarrow(A\\vee B)\\wedge C',0,'$A=1,C=0$']];
+    const [f,t,w]=pick(F);return {task:`Je formule $${f}$ tautologie?`,opts:['ano','ne'],a:t?0:1,sol:t?`Ano (${w}). Ověř tabulkou: všechny řádky 1.`:`Ne. Protipříklad: ${w}.`};}
+  function setTv(){const items=[
+      ['\\{1\\}\\in\\{1\\}',0],['\\{1\\}\\subseteq\\{1\\}',1],['1\\in\\{\\{1\\}\\}',0],['\\{1\\}\\in\\{\\{1\\}\\}',1],['\\{1\\}\\subseteq\\{\\{1\\}\\}',0],['\\emptyset\\subseteq\\{1\\}',1],['\\emptyset\\in\\{1\\}',0],['\\emptyset\\in\\{\\emptyset\\}',1],
+      ['\\{1,2\\}\\subseteq\\{2,1\\}',1],['\\{\\tfrac12\\}\\subseteq\\mathbb Q',1],['\\{\\tfrac12\\}\\in\\mathbb Q',0],['\\sqrt2\\in\\mathbb Q',0],['0\\in\\mathbb N',0],['-1\\in\\mathbb Z',1],['\\{2\\}\\subseteq\\{1,\\{2\\}\\}',0],['\\{2\\}\\in\\{1,\\{2\\}\\}',1]];
+    const [p,q,r]=sample(items,3);const sh=pick(['imp1','imp2','and','or']);
+    let tx,val;if(sh==='imp1'){tx=`${p[0]}\\Rightarrow(${q[0]}\\vee ${r[0]})`;val=!p[1]||q[1]||r[1];}else if(sh==='imp2'){tx=`(${p[0]}\\wedge ${q[0]})\\Rightarrow ${r[0]}`;val=!(p[1]&&q[1])||r[1];}
+    else if(sh==='and'){tx=`${p[0]}\\wedge(${q[0]}\\Rightarrow ${r[0]})`;val=p[1]&&(!q[1]||r[1]);}else{tx=`\\neg ${p[0]}\\vee(${q[0]}\\wedge ${r[0]})`;val=!p[1]||(q[1]&&r[1]);}
+    return {task:`Určete pravdivostní hodnotu: $${tx}$`,opts:['pravda','nepravda'],a:val?0:1,sol:`Části: $${p[0]}$: ${p[1]}, $${q[0]}$: ${q[1]}, $${r[0]}$: ${r[1]}. Dosaď do spojek → ${val?'pravda (1)':'nepravda (0)'}.`};}
+  initGen([{id:'neg',name:'Negace s kvantifikátory',gen:negGen},{id:'tv',name:'Hodnota na konečné množině',gen:tvGen},{id:'set',name:'Hodnota výroku s ∈, ⊆',gen:setTv},{id:'taut',name:'Tautologie?',gen:tautGen}],'neg');
+})();
+initQuiz([
+  {q:'Kdy je $A\\Rightarrow B$ nepravdivá?',o:['$A=0,B=1$','$A=1,B=0$','$A=0,B=0$','vždy, když $A=0$'],a:1,e:'Jen v řádku $1\\Rightarrow0$.'},
+  {q:'Negace $\\forall x\\in M: P(x)$ je…',o:['$\\forall x\\in M:\\neg P(x)$','$\\exists x\\notin M: P(x)$','$\\exists x\\in M:\\neg P(x)$','$\\neg\\exists x\\in M: P(x)$'],a:2,e:'Kvantifikátor se prohodí, obor zůstane, predikát se neguje.'},
+  {q:'$\\neg(A\\Rightarrow B)$ je ekvivalentní s…',o:['$\\neg A\\Rightarrow\\neg B$','$A\\wedge\\neg B$','$\\neg A\\vee B$','$A\\Rightarrow\\neg B$'],a:1,e:'$A\\Rightarrow B\\equiv\\neg A\\vee B$, negace přes De Morgana: $A\\wedge\\neg B$.'},
+  {q:'Negace „Alespoň dvě relace nejsou reflexivní“:',o:['Alespoň dvě relace jsou reflexivní.','Nejvýše jedna relace není reflexivní.','Žádná relace není reflexivní.','Nejvýše jedna relace je reflexivní.'],a:1,e:'„alespoň 2“ ↔ „nejvýše 1“, vnitřek („není reflexivní“) zůstane.'},
+  {q:'$\\forall x\\in\\mathbb R\\ \\exists y\\in\\mathbb R: x+y=0$ je…',o:['pravdivý','nepravdivý'],a:0,e:'$y=-x$. (Obrácené pořadí $\\exists y\\forall x$ by bylo nepravdivé.)'},
+  {q:'Pro $m=1$, $n=2$ je $m=n\\Rightarrow m-3=n-2$…',o:['pravdivá','nepravdivá'],a:0,e:'Předpoklad $1=2$ je nepravdivý, implikace z nepravdy je pravdivá.'},
+  {q:'Který zápis je <b>výroková forma</b> (ne výrok)?',o:['$\\exists x\\forall y: x+y=0$','$3x\\gt y$','$\\forall x\\exists y: x+y=0$','$2\\in\\mathbb N$'],a:1,e:'$3x\\gt y$ má volné proměnné.'},
+  {q:'Je $(A\\vee B)\\Rightarrow A$ tautologie?',o:['ano','ne'],a:1,e:'$A=0,B=1$ dá $1\\Rightarrow0$.'}
+]);
+window.addEventListener('load',()=>{renderMath(document.body);initSteps();if(window._vizInit)window._vizInit();if(window._genInit)window._genInit();onScroll();});
+</script>
+<script src="../../postup.js" data-page="IDM/01"></script>
+</body>
+</html>

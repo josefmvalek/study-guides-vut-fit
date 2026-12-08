@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ILG 1 · Vektory, přímky a roviny</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#0f1117;--card:#171a23;--card2:#1c202b;--line:#262b38;--text:#e6e8ee;--muted:#9aa3b2;
+  --def:#7aa2f7;--veta:#bb9af7;--postup:#9ece6a;--past:#f7768e;--tip:#e0af68;
+  --r:14px;--sh:0 6px 24px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+a{color:var(--def)}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line);background:#0c0e13}
+nav.side .brand{font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+nav.side .ch{font-weight:700;font-size:19px;line-height:1.3;margin-bottom:22px}
+nav.side a{display:block;color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:9px;font-size:15px;border-left:3px solid transparent;transition:all .18s}
+nav.side a:hover{color:var(--text);background:#151821}
+nav.side .pn a{display:inline;padding:0;border:0;font-size:13px;color:var(--def);text-decoration:none}nav.side .pn a:hover{background:none;text-decoration:underline}
+nav.side a.active{color:var(--text);background:#171b26;border-left-color:var(--def)}
+nav.side .progress{height:4px;background:var(--line);border-radius:4px;margin:18px 0 6px;overflow:hidden}
+nav.side .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--veta));transition:width .2s}
+main{padding:40px 28px 120px}
+.wrap{max-width:760px;margin:0 auto}
+.wide{max-width:980px;margin:0 auto}
+section{padding-top:28px;margin-bottom:28px;scroll-margin-top:12px}
+h1{font-size:38px;line-height:1.15;margin:.2em 0 .3em;letter-spacing:-.01em}
+h2{font-size:27px;margin:0 0 .6em;letter-spacing:-.005em}
+h2 .num{color:var(--muted);font-weight:500;margin-right:.35em}
+h3{font-size:20px;margin:1.4em 0 .5em}
+p{margin:.6em 0}
+.muted{color:var(--muted)}
+.badge{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:#1f2430;border:1px solid var(--line);color:var(--muted);margin:0 6px 6px 0;white-space:nowrap}
+.badge.star{color:var(--tip);border-color:#4a3d25}
+.badge.src{color:var(--postup);border-color:#2f4523}
+.hero{background:radial-gradient(1200px 300px at 10% -20%,rgba(122,162,247,.18),transparent),radial-gradient(800px 300px at 100% 0,rgba(187,154,247,.14),transparent),var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--sh)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;box-shadow:var(--sh);margin:16px 0}
+.box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--def);border-radius:var(--r);padding:14px 20px;margin:16px 0;box-shadow:var(--sh)}
+.box>.lbl{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.box.def{border-left-color:var(--def)}.box.def>.lbl{color:var(--def)}
+.box.veta{border-left-color:var(--veta)}.box.veta>.lbl{color:var(--veta)}
+.box.postup{border-left-color:var(--postup)}.box.postup>.lbl{color:var(--postup)}
+.box.past{border-left-color:var(--past)}.box.past>.lbl{color:var(--past)}
+.box.tip{border-left-color:var(--tip)}.box.tip>.lbl{color:var(--tip)}
+.box ol,.box ul{margin:.4em 0;padding-left:1.3em}
+.ex{font-size:.94em;color:var(--muted);margin-top:.4em}
+.ex b{color:var(--text)}
+.ok{color:var(--postup)}.bad{color:var(--past)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.must li{margin:.25em 0}
+.must .badge{margin:0 0 0 6px;font-size:12px;padding:1px 8px}
+/* buttons */
+button,.btn{font:inherit;font-size:15px;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#1f2430;color:var(--text);padding:7px 14px;transition:all .16s}
+button:hover{border-color:#3a4256;background:#252b39}
+button.primary{background:var(--def);color:#0f1117;border-color:var(--def);font-weight:600}
+button.primary:hover{filter:brightness(1.08)}
+button.ghost{background:transparent}
+button:disabled{opacity:.4;cursor:default}
+input[type=text],input[type=number]{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 10px;width:90px}
+input:focus{outline:none;border-color:var(--def)}
+input[type=range]{accent-color:var(--def);width:100%}
+/* steps */
+.steps{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--postup);border-radius:var(--r);padding:16px 20px;margin:18px 0;box-shadow:var(--sh)}
+.steps .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.steps .title{font-weight:700}
+.steps .task{margin:.5em 0 .8em;padding:10px 14px;background:#12151d;border-radius:10px;border:1px dashed var(--line)}
+.steps .step{display:none;padding:10px 0 10px 42px;position:relative;border-top:1px solid #1f2430;animation:fade .22s ease}
+.steps .step.on{display:block}
+.steps .step::before{content:attr(data-n);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:#1f2a1a;color:var(--postup);font-weight:700;font-size:14px;display:grid;place-items:center}
+.steps .step.final::before{content:"✓";background:var(--postup);color:#0f1117}
+.steps .ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* reveal */
+details.reveal{background:#12151d;border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 14px}
+details.reveal>summary{cursor:pointer;padding:9px 0;color:var(--muted);font-size:15px;list-style:none}
+details.reveal>summary::before{content:"▸ ";transition:.15s}
+details.reveal[open]>summary::before{content:"▾ "}
+details.reveal[open]>summary{color:var(--text)}
+details.reveal>div{padding:0 0 12px}
+.prob{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:14px 0;box-shadow:var(--sh)}
+.prob .q{margin-bottom:6px}
+.lvl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;margin-right:8px}
+.lvl.l1{background:#1d2b1a;color:var(--postup)}.lvl.l2{background:#2e2716;color:var(--tip)}.lvl.l3{background:#2d1820;color:var(--past)}
+/* viz */
+.viz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0;box-shadow:var(--sh)}
+.viz .vgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.viz svg{width:100%;height:auto;background:#0c0e13;border-radius:12px;border:1px solid var(--line);touch-action:none;user-select:none}
+.viz .panel{font-size:15px}
+.readout{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:#12151d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+.readout .k{color:var(--muted)}
+.status{margin-top:10px;padding:8px 12px;border-radius:10px;font-weight:600;font-size:14.5px;background:#1f2430;transition:all .2s}
+.status.good{background:#1d2b1a;color:var(--postup)}
+.status.warn{background:#2e2716;color:var(--tip)}
+.toggles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.toggles label{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;background:#12151d;padding:4px 10px;border-radius:99px;border:1px solid var(--line);cursor:pointer}
+.handle{cursor:grab}
+.handle:active{cursor:grabbing}
+/* quiz */
+.quiz .qitem{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:12px 0}
+.quiz .opts{display:grid;gap:7px;margin-top:8px}
+.quiz .opt{text-align:left;background:#12151d}
+.quiz .opt.right{border-color:var(--postup);background:#1a2617}
+.quiz .opt.wrong{border-color:var(--past);background:#2a1820}
+.quiz .expl{display:none;margin-top:10px;font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.quiz .expl.on{display:block;animation:fade .2s}
+.score{position:sticky;bottom:14px;display:inline-block;background:#1f2430;border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-weight:600}
+/* generator */
+.gen .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.gen .typebtn.sel{border-color:var(--def);color:var(--def)}
+.gen .task{font-size:18px;padding:14px 16px;background:#12151d;border-radius:12px;border:1px dashed var(--line);margin:10px 0}
+.gen .fb{margin-top:8px;font-weight:600}
+.streak{color:var(--tip);font-weight:700}
+/* summary */
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sumgrid .box{margin:0}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.katex{font-size:1.06em}
+.katex-display{margin:.7em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.mobilebar{display:none}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  main{min-width:0;overflow-x:clip}
+  .badge{white-space:normal}
+  table.t{display:block;overflow-x:auto;position:relative}
+  .prob,.box,.steps,.hero li,.card{overflow-x:auto}
+  nav.side{display:none}
+  .mobilebar{display:flex;position:sticky;top:0;z-index:5;background:#0c0e13ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 12px;gap:6px;overflow-x:auto}
+  .mobilebar a{white-space:nowrap;font-size:13px;color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+  .mobilebar a.active{color:var(--text);border-color:var(--def)}
+  main{padding:20px 14px 80px}
+  h1{font-size:30px}
+  .viz .vgrid,.grid2,.grid3,.sumgrid{grid-template-columns:1fr}
+  .hero{padding:22px}
+}
+@media print{
+  :root{--bg:#fff;--card:#fff;--card2:#fff;--line:#ccc;--text:#111;--muted:#444}
+  body{background:#fff;color:#111;font-size:12pt}
+  nav.side,.mobilebar,.steps .ctrl,.gen,.viz .toggles,button{display:none!important}
+  .layout{display:block}
+  .steps .step{display:block!important}
+  .quiz .expl{display:block}
+  .card,.box,.steps,.prob,.viz,.hero,.quiz .qitem{box-shadow:none;background:#fff}
+  section{break-inside:avoid-page}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side" id="side">
+  <div class="brand">ILG · Lineární algebra</div>
+  <div class="ch">1 · Vektory, přímky a roviny</div>
+  <a href="#uvod">Co musíš umět</a>
+  <a href="#intuice">Intuice</a>
+  <a href="#teorie">Teorie</a>
+  <a href="#viz">Interaktivně</a>
+  <a href="#priklady">Řešené příklady</a>
+  <a href="#pasti">Časté chyby</a>
+  <a href="#procvic">Procvičování</a>
+  <a href="#generator">Generátor úloh</a>
+  <a href="#kviz">Kvíz</a>
+  <a href="#shrnuti">Tahák kapitoly</a>
+  <div class="progress"><i id="prog"></i></div>
+  <div class="muted pn" style="font-size:13px">Další: <a href="ILG_02_soustavy_rovnic.html">2 · Soustavy rovnic</a><br><a href="../ILG_trenazer_zkousky.html">Trenažér</a> · <a href="../ILG_tahak.html">Tahák</a> · <a href="../index.html">Přehled ILG</a></div>
+</nav>
+<main>
+<div class="mobilebar" id="mbar">
+  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
+</div>
+
+<!-- ================= 1. HLAVIČKA ================= -->
+<section id="uvod" class="wrap">
+  <div class="hero">
+    <span class="badge">ILG · kapitola 1 z 10</span>
+    <span class="badge star">Priorita ★★</span>
+    <span class="badge">≈ 2 h studia</span>
+    <h1>Vektory, přímky a roviny</h1>
+    <p class="muted">Analytická geometrie, skalární součin, norma, úhel a vzdálenost. Kapitola je základ pro Gram-Schmidta (kap. 7) a lineární obaly (kap. 5), a sama nese test za 2–4 body a občas celý příklad v písemce.</p>
+    <h3 style="margin-top:1em">Co musíš umět ke zkoušce</h3>
+    <ul class="must">
+      <li>Spočítat normu vektoru a rozhodnout, jestli jsou dva vektory kolmé <span class="badge src">test 2024 0., 2., 3. termín</span></li>
+      <li>Doplnit souřadnici tak, aby byl vektor kolmý na jiný <span class="badge src">test 2025/26</span></li>
+      <li>Rozhodnout, jestli bod leží na přímce zadané parametricky <span class="badge src">test 2025/26 předtermín</span></li>
+      <li>Najít na přímce bod nejblíž danému bodu a jejich vzdálenost <span class="badge src">písemka 2025/26 předt. #5, 2024 1. t. #4</span></li>
+      <li>Poznat, jaký geometrický objekt je $\langle u\rangle$ a $\langle u,v\rangle$ <span class="badge src">test 2024 3. termín</span></li>
+      <li>Úhel vektorů a přímek, rovnice přímky a roviny, obsah a objem <span class="badge src">cvičení 1 a 6</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 2. INTUICE ================= -->
+<section id="intuice" class="wrap">
+  <h2><span class="num">01</span>Intuice</h2>
+  <p><b>Vektor</b> je šipka: říká „o kolik a kterým směrem se posunout“. Nemá pevné místo, šipku $[2,1]$ můžeš přiložit kamkoli. <b>Bod</b> je naopak konkrétní místo. Vektor dostaneš jako rozdíl dvou bodů: $\vec{AB} = B - A$ („kam“ mínus „odkud“).</p>
+  <svg viewBox="0 0 640 230" style="width:100%;background:#0c0e13;border:1px solid var(--line);border-radius:14px">
+    <defs>
+      <marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7aa2f7"/></marker>
+      <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9ece6a"/></marker>
+    </defs>
+    <g stroke="#1d2230">
+      <path d="M20 0V230M60 0V230M100 0V230M140 0V230M180 0V230M220 0V230M260 0V230M300 0V230"/>
+      <path d="M0 30H320M0 70H320M0 110H320M0 150H320M0 190H320"/>
+    </g>
+    <line x1="40" y1="190" x2="120" y2="150" stroke="#7aa2f7" stroke-width="3" marker-end="url(#ah1)"/>
+    <line x1="140" y1="110" x2="220" y2="70" stroke="#7aa2f7" stroke-width="3" marker-end="url(#ah1)"/>
+    <line x1="200" y1="190" x2="280" y2="150" stroke="#7aa2f7" stroke-width="3" marker-end="url(#ah1)"/>
+    <text x="56" y="160" fill="#7aa2f7" font-size="15">[2, 1]</text>
+    <text x="22" y="22" fill="#9aa3b2" font-size="13">tři kopie téhož vektoru</text>
+    <g transform="translate(330,0)">
+      <g stroke="#1d2230"><path d="M20 0V230M60 0V230M100 0V230M140 0V230M180 0V230M220 0V230M260 0V230M300 0V230"/><path d="M0 30H310M0 70H310M0 110H310M0 150H310M0 190H310"/></g>
+      <line x1="40" y1="190" x2="40" y2="190"/>
+      <circle cx="60" cy="170" r="5" fill="#e6e8ee"/><text x="44" y="198" fill="#e6e8ee" font-size="14">A</text>
+      <circle cx="220" cy="70" r="5" fill="#e6e8ee"/><text x="228" y="66" fill="#e6e8ee" font-size="14">B</text>
+      <line x1="60" y1="170" x2="215" y2="73" stroke="#9ece6a" stroke-width="3" marker-end="url(#ah2)"/>
+      <text x="96" y="110" fill="#9ece6a" font-size="15">AB = B − A</text>
+      <path d="M60 170 L60 70 L220 70" fill="none" stroke="#9aa3b2" stroke-dasharray="4 4"/>
+      <text x="18" y="22" fill="#9aa3b2" font-size="13">vektor mezi body</text>
+    </g>
+  </svg>
+  <p><b>Skalární součin</b> $u\cdot v$ měří, jak moc dva vektory „táhnou stejným směrem“. Kladný: svírají ostrý úhel. Nula: jsou <b>kolmé</b>. Záporný: tupý úhel. Je to jediný nástroj, který v téhle kapitole potřebuješ: z něj plyne délka (norma), úhel, kolmost i nejbližší bod.</p>
+  <p><b>Přímka</b> je „startovní bod + libovolný násobek směru“: $X = A + t\,s$. Parametr $t$ je jako čas: v čase $t$ stojíš v bodě $A + t s$. <b>Rovina</b> má dva nezávislé směry a dva parametry.</p>
+  <div class="box tip"><div class="lbl">Klíčová myšlenka kapitoly</div>
+    Nejkratší cesta z bodu na přímku vede <b>kolmo</b>. Celý „nejbližší bod“ z písemky je jedna rovnice: <i>spojnice je kolmá na směr přímky</i>, tedy skalární součin = 0.
+  </div>
+</section>
+
+<!-- ================= 3. TEORIE ================= -->
+<section id="teorie" class="wrap">
+  <h2><span class="num">02</span>Teorie</h2>
+
+  <h3>Vektory a operace</h3>
+  <div class="box def"><div class="lbl">Definice · aritmetický vektor</div>
+    Prostor $V_n(\mathbb R)$ (také $\mathbb R^n$) tvoří uspořádané $n$-tice reálných čísel $u=[u_1,\dots,u_n]$. Sčítá se a násobí číslem po složkách:
+    $$u+v=[u_1+v_1,\dots,u_n+v_n],\qquad c\,u=[c\,u_1,\dots,c\,u_n].$$
+    <div class="ex"><b>Příklad:</b> $[1,2,3]+2\cdot[0,1,-1]=[1,4,1]$. <b>Pozor:</b> $[1,2]+[1,2,3]$ není definováno (různé dimenze).</div>
+  </div>
+  <p class="muted">Ve zkouškách se vektory píší řádkově $[1,2,3]$ i sloupcově $[1,2,3]^T$. Pro tuhle kapitolu je to jedno; u matic a zobrazení (kap. 3, 8) na tom záleží.</p>
+
+  <h3>Skalární součin, norma, úhel</h3>
+  <div class="box def"><div class="lbl">Definice · obvyklý skalární součin (dot product)</div>
+    $$u\cdot v = u_1v_1+u_2v_2+\dots+u_nv_n \quad(\text{výsledek je číslo})$$
+    <div class="ex"><b>Příklad:</b> $[1,2,5]\cdot[-2,-1,1] = -2-2+5 = 1$. <b>Protipříklad:</b> $u\cdot v$ není vektor $[u_1v_1, u_2v_2,\dots]$.</div>
+  </div>
+  <div class="box def"><div class="lbl">Definice · norma (velikost) a vzdálenost</div>
+    $$\|u\|=\sqrt{u\cdot u}=\sqrt{u_1^2+\dots+u_n^2},\qquad \rho(A,B)=\|B-A\|.$$
+    Vektor s normou 1 je <b>jednotkový</b>; z libovolného nenulového ho dostaneš jako $\dfrac{u}{\|u\|}$ (normalizace).
+    <div class="ex"><b>Příklad:</b> $\|[1,-3,7]\|=\sqrt{1+9+49}=\sqrt{59}$ (cvičení 6, př. 1). <b>Pozor:</b> $\|[-1,3,-2]\| \ne -1+3-2$; zápornou složku umocni: $\sqrt{1+9+4}=\sqrt{14}$.</div>
+  </div>
+  <div class="box veta"><div class="lbl">Vzorec · úhel dvou vektorů</div>
+    $$\cos\varphi=\frac{u\cdot v}{\|u\|\,\|v\|},\qquad \varphi\in[0^\circ,180^\circ].$$
+    <b>Kolmost (ortogonalita):</b> $u\perp v \iff u\cdot v=0$. Nulový vektor je kolmý na všechno.
+  </div>
+  <table class="t">
+    <tr><th>$\cos\varphi$</th><td>$1$</td><td>$\tfrac{\sqrt3}{2}$</td><td>$\tfrac{\sqrt2}{2}=\tfrac1{\sqrt2}$</td><td>$\tfrac12$</td><td>$0$</td><td>$-\tfrac12$</td><td>$-\tfrac{\sqrt2}{2}$</td><td>$-1$</td></tr>
+    <tr><th>$\varphi$</th><td>$0^\circ$</td><td>$30^\circ$</td><td>$45^\circ$</td><td>$60^\circ$</td><td>$90^\circ$</td><td>$120^\circ$</td><td>$135^\circ$</td><td>$180^\circ$</td></tr>
+  </table>
+  <div class="box veta"><div class="lbl">Věta · Cauchyho–Schwarzova a trojúhelníková nerovnost</div>
+    $|u\cdot v|\le\|u\|\,\|v\|$ a $\|u+v\|\le\|u\|+\|v\|$. První zaručuje, že zlomek pro $\cos\varphi$ leží v $[-1,1]$.
+  </div>
+  <div class="box tip"><div class="lbl">Tip ke zkoušce · jiný skalární součin</div>
+    Na cvičení 6 se objevuje i „neobvyklý“ skalární součin, např. $\langle x,y\rangle = 3x_1y_1+x_2y_2+2x_3y_3$. Všechny vzorce výše platí dál, jen místo $u\cdot v$ dosadíš tuto formuli. Podrobně se mu věnuje kapitola 7.
+  </div>
+
+  <h3>Přímka</h3>
+  <div class="box def"><div class="lbl">Definice · parametrická rovnice přímky (v $\mathbb R^2$ i $\mathbb R^3$)</div>
+    Přímka bodem $A$ se směrovým vektorem $s\neq o$:
+    $$p:\ X = A + t\,s,\ t\in\mathbb R \qquad\text{tj. v } \mathbb R^3:\ \begin{cases}x=a_1+t s_1\\ y=a_2+t s_2\\ z=a_3+t s_3\end{cases}$$
+    <div class="ex"><b>Příklad:</b> $p: x=3-t,\ y=1+2t,\ z=-1+t$ má $A=[3,1,-1]$ a $s=[-1,2,1]$ (koeficienty u $t$). <b>Pozor:</b> směr je určen jen „až na násobek“: $s$ i $-2s$ popisují tutéž přímku.</div>
+  </div>
+  <div class="box def"><div class="lbl">Definice · obecná rovnice přímky v $\mathbb R^2$</div>
+    $$p:\ ax+by+c=0,\qquad n=[a,b]\ \text{je normálový (kolmý) vektor přímky.}$$
+    Převod: ze směru $s=[s_1,s_2]$ je normála $n=[-s_2,s_1]$ (prohoď a jedno znaménko otoč), pak $c$ dopočítáš dosazením bodu.
+    <div class="ex"><b>Příklad:</b> $2x+3y=4$ má normálu $[2,3]$, směr $[3,-2]$. <b>Pozor:</b> v $\mathbb R^3$ jedna rovnice $ax+by+cz+d=0$ <i>není</i> přímka, ale rovina!</div>
+  </div>
+  <div class="box postup"><div class="lbl">Postup · leží bod $B$ na přímce $p: X=A+ts$?</div>
+    <ol>
+      <li>Dosaď $B$ do všech rovnic: $b_i = a_i + t\,s_i$.</li>
+      <li>Z první rovnice (kde $s_i\neq0$) vyjádři $t$.</li>
+      <li>Ověř, že stejné $t$ splní <b>všechny</b> ostatní rovnice. Ano → leží. Stačí jeden nesoulad → neleží.</li>
+    </ol>
+  </div>
+
+  <h3>Rovina</h3>
+  <div class="box def"><div class="lbl">Definice · rovina v $\mathbb R^3$</div>
+    Parametricky: $\rho:\ X = A + t\,u + r\,v$, kde $u, v$ jsou <b>lineárně nezávislé</b> (ne rovnoběžné).<br>
+    Obecně: $\rho:\ ax+by+cz+d=0$, kde $n=[a,b,c]$ je normálový vektor (kolmý na $u$ i $v$).
+    <div class="ex"><b>Příklad:</b> rovina bodů $[1,0,0],[0,2,0],[0,0,3]$ je $6x+3y+2z=6$. <b>Protipříklad:</b> $X=A+t[1,2,0]+r[2,4,0]$ není rovina, jen přímka (směry jsou násobky).</div>
+  </div>
+  <div class="box veta"><div class="lbl">Vzorec · vektorový součin (jen $\mathbb R^3$)</div>
+    $$u\times v=\big[\,u_2v_3-u_3v_2,\ \ u_3v_1-u_1v_3,\ \ u_1v_2-u_2v_1\,\big]$$
+    Výsledek je kolmý na $u$ i $v$ (normála roviny), $\|u\times v\|$ = obsah rovnoběžníku nad $u,v$. Kontrola: $(u\times v)\cdot u=0$.
+  </div>
+  <div class="box veta"><div class="lbl">Vzorce · vzdálenosti, obsahy, objemy</div>
+    <ul>
+      <li>Bod $M=[x_0,y_0]$ od přímky $ax+by+c=0$: $\ \rho=\dfrac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}$</li>
+      <li>Bod $M=[x_0,y_0,z_0]$ od roviny $ax+by+cz+d=0$: $\ \rho=\dfrac{|ax_0+by_0+cz_0+d|}{\sqrt{a^2+b^2+c^2}}$</li>
+      <li>Rovnoběžník nad $u,v\in\mathbb R^2$: $\ S=\left|\det\begin{pmatrix}u_1&u_2\\v_1&v_2\end{pmatrix}\right|$; v $\mathbb R^3$: $S=\|u\times v\|$; trojúhelník je polovina.</li>
+      <li>Rovnoběžnostěn nad $u,v,w$: $\ V=|\det(u,v,w)|$ (vektory do řádků matice 3×3).</li>
+    </ul>
+  </div>
+
+  <h3>Odchylka přímek a vzájemná poloha</h3>
+  <div class="box veta"><div class="lbl">Vzorec · odchylka dvou přímek</div>
+    $$\cos\alpha=\frac{|s_1\cdot s_2|}{\|s_1\|\,\|s_2\|},\qquad \alpha\in[0^\circ,90^\circ].$$
+    Absolutní hodnota, protože přímky nemají „orientaci“: odchylka je vždy ostrý nebo pravý úhel. <b>Rovnoběžné</b> přímky mají směry násobkem, <b>kolmé</b> mají $s_1\cdot s_2=0$.
+  </div>
+
+  <h3>Spojení s lineárním obalem (most do kapitoly 5)</h3>
+  <div class="box def"><div class="lbl">Definice · geometrický význam $\langle\,\cdot\,\rangle$</div>
+    $\langle u\rangle=\{t\,u\}$ je <b>přímka procházející počátkem</b> (pro $u\ne o$). $\langle u,v\rangle=\{t\,u+r\,v\}$ je <b>rovina procházející počátkem</b>, pokud $u,v$ nejsou násobky; jinak jen přímka.
+    <div class="ex"><b>Příklad (test 2024, 3. t.):</b> $\langle[-1,2,3],[0,1,2]\rangle$ je <b>rovina</b> (vektory nejsou násobky). Rovnoběžník, úsečka ani trojúhelník to být nemůže: obal je vždy nekonečný.</div>
+  </div>
+</section>
+
+<!-- ================= 4. VIZUALIZACE ================= -->
+<section id="viz" class="wide">
+  <div class="wrap"><h2><span class="num">03</span>Interaktivně</h2>
+  <p class="muted">Táhni koncové body šipek a body. Všechno se přepočítává živě.</p></div>
+
+  <div class="viz" id="viz1">
+    <h3 style="margin-top:0">A · Laboratoř skalárního součinu</h3>
+    <div class="vgrid">
+      <svg id="svg1" viewBox="0 0 440 440"></svg>
+      <div class="panel">
+        <div class="toggles">
+          <label><input type="checkbox" id="t1snap" checked> přichytit k mřížce</label>
+          <label><input type="checkbox" id="t1sum"> součet $u+v$</label>
+          <label><input type="checkbox" id="t1proj" checked> průmět $v$ do směru $u$</label>
+          <label><input type="checkbox" id="t1area"> rovnoběžník</label>
+        </div>
+        <div class="readout" id="ro1"></div>
+        <div class="status" id="st1"></div>
+        <p class="muted" style="font-size:14px;margin-top:10px">Zkus: najdi polohu, kde je $u\cdot v=0$. Pak otoč $v$ přes kolmici a sleduj, jak se mění znaménko. Rovnoběžník má obsah $|\det|$; kdy je nulový?</p>
+        <div class="toggles"><button id="r1a">u = [3, 1], v = [1, 2]</button><button id="r1b">kolmé</button><button id="r1c">opačné</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="viz" id="viz2">
+    <h3 style="margin-top:0">B · Nejbližší bod na přímce (typ písemky #5)</h3>
+    <div class="vgrid">
+      <div>
+        <svg id="svg2" viewBox="0 0 440 440"></svg>
+      </div>
+      <div class="panel">
+        <p style="margin-top:0">Přímka $p: X=P_0+t\,s$. Posouvej $t$ a sleduj vzdálenost $|AX|$. Bod $A$ i $P_0$ můžeš táhnout.</p>
+        <label class="muted" style="font-size:14px">parametr $t$ = <b id="tval" class="mono"></b></label>
+        <input type="range" id="tslider" min="-5" max="5" step="0.01" value="-2">
+        <svg id="svg2b" viewBox="0 0 300 120" style="margin-top:8px"></svg>
+        <div class="readout" id="ro2" style="margin-top:8px"></div>
+        <div class="status" id="st2"></div>
+        <div class="toggles"><button class="primary" id="b2min">Najdi minimum</button><button id="b2dir">jiný směr $s$</button></div>
+      </div>
+    </div>
+    <div class="box tip" style="margin-bottom:0"><div class="lbl">Co z toho plyne</div>
+      Vzdálenost na druhou je <b>parabola v $t$</b> (graf vpravo). Její minimum nastává přesně tehdy, když je spojnice $A X$ kolmá na $s$. Proto u zkoušky stačí řešit lineární rovnici $(X(t)-A)\cdot s = 0$, žádné derivace.
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. ŘEŠENÉ PŘÍKLADY ================= -->
+<section id="priklady" class="wrap">
+  <h2><span class="num">04</span>Řešené příklady</h2>
+
+  <div class="box postup"><div class="lbl">Postup · nejbližší bod na přímce a vzdálenost (10 b)</div>
+    <ol>
+      <li>Z přímky vyčti bod $P_0$ a směr $s$ (koeficienty u $t$).</li>
+      <li>Obecný bod přímky: $X(t) = P_0 + t\,s$.</li>
+      <li>Vektor spojnice: $w(t) = X(t) - A$.</li>
+      <li>Podmínka kolmosti: $w(t)\cdot s = 0$ → lineární rovnice → $t_0$.</li>
+      <li>Bod $X = X(t_0)$ a vzdálenost $\|X-A\|$.</li>
+      <li>Kontrola: $(X-A)\cdot s$ musí vyjít $0$.</li>
+    </ol>
+  </div>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 1 · nejbližší bod a vzdálenost</div><span class="badge src">zkouška 2025/26 předtermín, př. 5</span></div>
+    <div class="task">Na přímce $p: x=3-t,\ y=1+2t,\ z=-1+t,\ t\in\mathbb R$ najděte bod, který má minimální vzdálenost od bodu $A=[-2,2,4]$. Vypočtěte i tuto vzdálenost.</div>
+    <div class="step" data-n="1">Bod a směr přímky: $P_0=[3,1,-1]$, $\ s=[-1,2,1]$.</div>
+    <div class="step" data-n="2">Obecný bod: $X(t)=[3-t,\ 1+2t,\ -1+t]$.<br>Spojnice: $w(t)=X(t)-A=[3-t+2,\ 1+2t-2,\ -1+t-4]=[5-t,\ -1+2t,\ -5+t]$.</div>
+    <div class="step" data-n="3">Kolmost na směr: $$w(t)\cdot s=-(5-t)+2(-1+2t)+(-5+t)=-5+t-2+4t-5+t=6t-12=0\ \Rightarrow\ t_0=2.$$</div>
+    <div class="step" data-n="4">Bod: $X=X(2)=[3-2,\ 1+4,\ -1+2]=[1,5,1]$.</div>
+    <div class="step" data-n="5">Vzdálenost: $X-A=[3,3,-3]$, $\ \|X-A\|=\sqrt{9+9+9}=\sqrt{27}=3\sqrt3\approx5{,}196$.</div>
+    <div class="step final" data-n="6"><b>Kontrola:</b> $[3,3,-3]\cdot[-1,2,1]=-3+6-3=0$ ✓.<br><b>Výsledek:</b> nejbližší bod $X=[1,5,1]$, vzdálenost $3\sqrt3$.</div>
+  </div>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 2 · leží bod na přímce?</div><span class="badge src">test 2025/26 předtermín, ot. 4</span></div>
+    <div class="task">Leží bod $A=[-2,2,4]$ na přímce $p: x=3-t,\ y=1+2t,\ z=-1+t$?</div>
+    <div class="step" data-n="1">Dosadíme $A$ do první rovnice: $-2=3-t\ \Rightarrow\ t=5$.</div>
+    <div class="step" data-n="2">Ověříme druhou: $y=1+2\cdot5=11\ne2$. Nesoulad.</div>
+    <div class="step final" data-n="3"><b>Odpověď:</b> Ne, neleží (z $x$ vychází $t=5$, pak by $y$ bylo $11$, ne $2$). <span class="muted">Do testu napiš právě tohle zdůvodnění, holé „ne“ nestačí.</span></div>
+  </div>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 3 · doplň souřadnici, aby byly vektory kolmé</div><span class="badge src">test 2025/26, ot. 4</span></div>
+    <div class="task">Nechť $u=[1,2,3]$. Doplňte souřadnici vektoru $v=[x,2,-2]$ tak, aby $v\perp u$ vzhledem k obvyklému skalárnímu součinu.</div>
+    <div class="step" data-n="1">Kolmost: $u\cdot v=0$.</div>
+    <div class="step" data-n="2">$1\cdot x+2\cdot2+3\cdot(-2)=x+4-6=x-2=0$.</div>
+    <div class="step final" data-n="3">$x=2$, tedy $v=[2,2,-2]$. Kontrola: $2+4-6=0$ ✓.</div>
+  </div>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 4 · odchylka přímek</div><span class="badge src">cvičení 6, př. 3</span></div>
+    <div class="task">Určete odchylku přímek $p: x=1+t,\ y=1+t,\ z=1$ a $q: x=2s,\ y=3+9s,\ z=-1+6s$.</div>
+    <div class="step" data-n="1">Směry: $s_1=[1,1,0]$ (u $z$ žádné $t$ → nula), $s_2=[2,9,6]$.</div>
+    <div class="step" data-n="2">$s_1\cdot s_2=2+9+0=11$, $\ \|s_1\|=\sqrt2$, $\ \|s_2\|=\sqrt{4+81+36}=\sqrt{121}=11$.</div>
+    <div class="step" data-n="3">$\cos\alpha=\dfrac{|11|}{\sqrt2\cdot11}=\dfrac1{\sqrt2}$.</div>
+    <div class="step final" data-n="4">$\alpha=45^\circ$.</div>
+  </div>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 5 · přímka kolmá na danou (v rovině)</div><span class="badge src">cvičení 1, př. 2c</span></div>
+    <div class="task">Napište rovnici přímky $p$, která prochází bodem $A=[2,3]$ a je kolmá na přímku $2x+3y=4$.</div>
+    <div class="step" data-n="1">Normála dané přímky $n=[2,3]$ je kolmá na danou přímku, takže je to <b>směr</b> hledané přímky $p$.</div>
+    <div class="step" data-n="2">Normála $p$: ze směru $[2,3]$ prohodíme a otočíme znaménko → $[3,-2]$. Tedy $p: 3x-2y+c=0$.</div>
+    <div class="step" data-n="3">Dosadíme $A$: $3\cdot2-2\cdot3+c=0\Rightarrow c=0$.</div>
+    <div class="step final" data-n="4">$p: 3x-2y=0$, parametricky $x=2+2t,\ y=3+3t$.</div>
+  </div>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 6 · obsah trojúhelníka v prostoru</div><span class="badge src">cvičení 6, př. 9</span></div>
+    <div class="task">Vypočítejte obsah trojúhelníka $ABC$, kde $A=[1,-2,0],\ B=[2,-1,0],\ C=[2,0,2]$.</div>
+    <div class="step" data-n="1">Strany jako vektory: $u=B-A=[1,1,0]$, $\ v=C-A=[1,2,2]$.</div>
+    <div class="step" data-n="2">$u\times v=[1\cdot2-0\cdot2,\ 0\cdot1-1\cdot2,\ 1\cdot2-1\cdot1]=[2,-2,1]$.</div>
+    <div class="step" data-n="3">Obsah rovnoběžníku $\|u\times v\|=\sqrt{4+4+1}=3$.</div>
+    <div class="step final" data-n="4">Trojúhelník je polovina: $S=\dfrac32$.</div>
+  </div>
+</section>
+
+<!-- ================= 6. PASTI ================= -->
+<section id="pasti" class="wrap">
+  <h2><span class="num">05</span>Časté chyby a pasti</h2>
+  <div class="box past"><div class="lbl">Past · bod na přímce: kontrola jen jedné rovnice</div>
+    Z první rovnice dostaneš vždycky nějaké $t$. Rozhoduje až to, jestli <b>stejné</b> $t$ sedí i ve zbylých. V testu 2025/26 (varianta B) bod seděl v rovnici pro $x$ i $y$ a selhal až v $z$.
+  </div>
+  <div class="box past"><div class="lbl">Past · znaménka v normě</div>
+    $\|[-1,3,-2]\|=\sqrt{(-1)^2+3^2+(-2)^2}=\sqrt{14}$. Nejčastější chyba: $-1^2$ na kalkulačce = $-1$. A $\sqrt{a^2+b^2}\ne a+b$.
+  </div>
+  <div class="box past"><div class="lbl">Past · směrový vektor u chybějícího $t$</div>
+    $z=1$ znamená, že $s_3=0$, ne $1$. U $x=2s$ je bod $0$, ne $2$.
+  </div>
+  <div class="box past"><div class="lbl">Past · nejbližší bod: špatný vektor v podmínce</div>
+    Kolmost se píše <b>na směr přímky $s$</b>, ne na bod $P_0$ ani na $A$. A vzdálenost je $\|X-A\|$, ne $\|X\|$. Zapomenutá odmocnina = ztráta bodů.
+  </div>
+  <div class="box past"><div class="lbl">Past · obecná rovnice v $\mathbb R^3$</div>
+    $x+2y-z=3$ v prostoru <b>není přímka</b>, ale rovina. Přímku v $\mathbb R^3$ zapisuj parametricky.
+  </div>
+  <div class="box past"><div class="lbl">Past · úhel vektorů vs. odchylka přímek</div>
+    Úhel vektorů může být tupý ($\cos<0$). Odchylka přímek nikdy: bere se $|s_1\cdot s_2|$, výsledek je v $[0^\circ,90^\circ]$.
+  </div>
+  <div class="box tip"><div class="lbl">Tip ke zkoušce · test 7/10</div>
+    Test má minimum 7 bodů, jinak se písemka vůbec neopravuje. U každé odpovědi napiš jeden řádek výpočtu (zadání to výslovně chce) a <b>vždy udělej zkoušku</b>: dosaď výsledek zpět. Stojí to 10 sekund a zachrání to celou zkoušku.
+  </div>
+</section>
+
+<!-- ================= 7. PROCVIČOVÁNÍ ================= -->
+<section id="procvic" class="wrap">
+  <h2><span class="num">06</span>Procvičování</h2>
+  <p class="muted">Řešení odkrývej postupně: nejdřív nápověda, pak postup, nakonec výsledek.</p>
+
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Určete $\|v\|$ pro $v=[-1,3,-2]$. <span class="badge src">test 2024 předtermín</span></div>
+    <details class="reveal"><summary>Nápověda</summary><div>Součet čtverců složek, pak odmocnina.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$\sqrt{1+9+4}=\sqrt{14}$</div></details>
+  </div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Jsou $u=[1,2,5]$ a $v=[-2,-1,1]$ ortogonální? A co $u=[1,2,4]$, $v=[-2,-1,1]$? <span class="badge src">test 2024 2. termín (obě varianty)</span></div>
+    <details class="reveal"><summary>Postup</summary><div>Spočítej $u\cdot v$ a porovnej s nulou.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$-2-2+5=1\ne0$ → <b>ne</b>. Druhá varianta: $-2-2+4=0$ → <b>ano</b>.</div></details>
+  </div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Tvoří $u=[1,2]$, $v=[-2,-1]$ ortogonální bázi $V_2(\mathbb R)$? <span class="badge src">test 2024 3. termín</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$u\cdot v=-2-2=-4\ne0$ → <b>ne</b>, nejsou kolmé (bázi sice tvoří, ale ne ortogonální).</div></details>
+  </div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Leží bod $B=[4,-2,2]$ na přímce $p: x=-1+t,\ y=3-t,\ z=1+2t$? <span class="badge src">test 2025/26 předtermín, var. B</span></div>
+    <details class="reveal"><summary>Postup</summary><div>Z $x$: $4=-1+t\Rightarrow t=5$. Pak $y=3-5=-2$ ✓, $z=1+10=11\ne2$.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div><b>Ne.</b> Pozor, $x$ i $y$ sedí, chyba je až v $z$.</div></details>
+  </div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Určete $c$ tak, aby $a=[-2,3,c]$ a $b=[5,c,-8]$ byly kolmé. <span class="badge src">cvičení 6, př. 4</span></div>
+    <details class="reveal"><summary>Postup</summary><div>$-10+3c-8c=-10-5c=0$.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$c=-2$</div></details>
+  </div>
+
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Na přímce $p: x=1-t,\ y=2+3t,\ z=3-2t$ najděte bod nejblíže bodu $A=[0,3,-9]$. <span class="badge src">zkouška 2024 1. termín, př. 4</span></div>
+    <details class="reveal"><summary>Nápověda</summary><div>$s=[-1,3,-2]$. Sestav $X(t)-A$ a vynásob skalárně s $s$.</div></details>
+    <details class="reveal"><summary>Postup</summary><div>$X(t)-A=[1-t,\ -1+3t,\ 12-2t]$.<br>$(X-A)\cdot s=-(1-t)+3(-1+3t)-2(12-2t)=14t-28=0\Rightarrow t=2$.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$X=[-1,8,-1]$, vzdálenost $\|[-1,5,8]\|=\sqrt{90}=3\sqrt{10}$. Kontrola: $1+15-16=0$ ✓.</div></details>
+  </div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Na přímce $p: x=5+2t,\ y=-4-t,\ z=3+t$ najděte bod nejblíže bodu $B=[3,1,0]$. <span class="badge src">cvičení 6, př. 7</span></div>
+    <details class="reveal"><summary>Postup</summary><div>$X-B=[2+2t,\ -5-t,\ 3+t]$, $\ \cdot[2,-1,1]=4+4t+5+t+3+t=6t+12=0\Rightarrow t=-2$.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$X=[1,-2,1]$, vzdálenost $\|[-2,-3,1]\|=\sqrt{14}$.</div></details>
+  </div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Určete úhel vektorů $u=[1,0,1]$, $v=[0,1,1]$. <span class="badge src">cvičení 6, př. 2</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$\cos\varphi=\dfrac{1}{\sqrt2\sqrt2}=\dfrac12\Rightarrow\varphi=60^\circ$.</div></details>
+  </div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Napište rovnici osy úsečky $AB$, $A=[2,1]$, $B=[4,7]$. <span class="badge src">cvičení 1, př. 5</span></div>
+    <details class="reveal"><summary>Nápověda</summary><div>Osa prochází středem $AB$ a je na $AB$ kolmá, takže $\vec{AB}$ je její normála.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>Střed $[3,4]$, normála $[2,6]\sim[1,3]$: $x+3y+c=0$, $3+12+c=0$ → $x+3y-15=0$.</div></details>
+  </div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Jaký geometrický objekt je $\langle[2,-4,6],[-1,2,-3]\rangle$? A $\langle[1,0,0],[0,1,1]\rangle$?</div>
+    <details class="reveal"><summary>Výsledek</summary><div>První: $[2,-4,6]=-2\cdot[-1,2,-3]$ → jen <b>přímka</b> počátkem. Druhý: nejsou násobky → <b>rovina</b> počátkem.</div></details>
+  </div>
+
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Najděte obecnou rovnici roviny bodů $A=[1,0,0]$, $B=[0,2,0]$, $C=[0,0,3]$ a vzdálenost počátku od ní.</div>
+    <details class="reveal"><summary>Nápověda</summary><div>Normála $n=(B-A)\times(C-A)$.</div></details>
+    <details class="reveal"><summary>Postup</summary><div>$u=[-1,2,0]$, $v=[-1,0,3]$, $u\times v=[6,3,2]$. $6x+3y+2z+d=0$, dosaď $A$: $d=-6$.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$6x+3y+2z=6$; $\ \rho=\dfrac{|-6|}{\sqrt{36+9+4}}=\dfrac67$.</div></details>
+  </div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Najděte všechny vektory z $V_3(\mathbb R)$ kolmé na $u=[2,1,-3]$. Co tvoří geometricky? <span class="badge src">cvičení 6, př. 5</span></div>
+    <details class="reveal"><summary>Postup</summary><div>$2x+y-3z=0$. Volíme $y=s$, $z=t$: $x=\tfrac{3t-s}{2}$.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$\left\{\left[\tfrac{3t-s}{2},s,t\right]\right\}$ = rovina počátkem s normálou $u$, např. $\langle[3,0,2],[-1,2,0]\rangle$. Je to podprostor dimenze 2.</div></details>
+  </div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Objem rovnoběžnostěnu nad $[2,1,1],[1,2,1],[3,2,1]$. <span class="badge src">cvičení 6, př. 10</span></div>
+    <details class="reveal"><summary>Postup</summary><div>$\det=2(2-2)-1(1-3)+1(2-6)=0+2-4=-2$.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$V=|-2|=2$.</div></details>
+  </div>
+</section>
+
+<!-- ================= GENERÁTOR ================= -->
+<section id="generator" class="wrap">
+  <h2><span class="num">07</span>Generátor úloh</h2>
+  <p class="muted">Nekonečný zdroj úloh ve stylu testu a písemky. Odpověď zadej, zkontroluj a případně si odkryj postup. Odmocniny piš jako <code>√14</code>, <code>3√3</code> nebo desetinně.</p>
+  <div class="card gen" id="gen">
+    <div class="row" id="gtypes"></div>
+    <div class="task" id="gtask"></div>
+    <div class="row" id="ginput"></div>
+    <div class="row"><button class="primary" id="gcheck">Zkontrolovat</button><button id="gshow">Ukázat postup</button><button id="gnext">Nová úloha →</button><span class="muted" style="margin-left:auto">série: <span class="streak" id="gstreak">0</span></span></div>
+    <div class="fb" id="gfb"></div>
+    <div id="gsol"></div>
+  </div>
+</section>
+
+<!-- ================= 8. KVÍZ ================= -->
+<section id="kviz" class="wrap">
+  <h2><span class="num">08</span>Rychlý kvíz</h2>
+  <div class="quiz" id="quiz"></div>
+  <div class="score" id="qscore">Skóre: 0 / 0</div>
+</section>
+
+<!-- ================= 9. SHRNUTÍ ================= -->
+<section id="shrnuti" class="wrap">
+  <h2><span class="num">09</span>Tahák kapitoly</h2>
+  <div class="sumgrid">
+    <div class="box veta"><div class="lbl">Vzorce</div>
+      $u\cdot v=\sum u_iv_i$<br>
+      $\|u\|=\sqrt{u\cdot u}$, $\ \rho(A,B)=\|B-A\|$<br>
+      $\cos\varphi=\dfrac{u\cdot v}{\|u\|\|v\|}$, přímky: $|\cdot|$<br>
+      $u\perp v\iff u\cdot v=0$
+    </div>
+    <div class="box def"><div class="lbl">Objekty</div>
+      přímka: $X=A+ts$<br>
+      v $\mathbb R^2$ také $ax+by+c=0$, $n=[a,b]$<br>
+      rovina: $X=A+tu+rv$ nebo $ax+by+cz+d=0$<br>
+      $\langle u\rangle$ přímka, $\langle u,v\rangle$ rovina počátkem
+    </div>
+    <div class="box postup"><div class="lbl">Nejbližší bod na přímce</div>
+      1. $X(t)=P_0+ts$<br>
+      2. $(X(t)-A)\cdot s=0\Rightarrow t_0$<br>
+      3. $X=X(t_0)$, $\ \rho=\|X-A\|$<br>
+      4. kontrola: $(X-A)\cdot s=0$
+    </div>
+    <div class="box postup"><div class="lbl">Bod na přímce?</div>
+      $t$ z jedné rovnice → dosadit do <b>všech</b> ostatních. Jeden nesoulad = neleží. Do testu napsat i to $t$.
+    </div>
+    <div class="box veta"><div class="lbl">Plochy a objemy</div>
+      $S_{\text{rovnob.}}=|\det(u,v)|$ ($\mathbb R^2$), $\|u\times v\|$ ($\mathbb R^3$)<br>
+      $S_\triangle=\tfrac12 S_{\text{rovnob.}}$<br>
+      $V=|\det(u,v,w)|$
+    </div>
+    <div class="box tip"><div class="lbl">Vzdálenost bodu od přímky/roviny</div>
+      $\dfrac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}$, $\ \dfrac{|ax_0+by_0+cz_0+d|}{\sqrt{a^2+b^2+c^2}}$
+    </div>
+  </div>
+  <p class="muted" style="margin-top:22px">Další krok: kapitola 2 · Soustavy lineárních rovnic (★★★).</p>
+</section>
+</main>
+</div>
+
+<script>
+/* ---------- utils ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0), norm=a=>Math.sqrt(dot(a,a));
+const fmt=x=>{const r=Math.round(x*100)/100;return (Object.is(r,-0)?0:r).toString().replace('.',',');};
+function renderMath(node){ if(window.renderMathInElement) renderMathInElement(node||document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false}); }
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function rndNZ(a,b){let x;do{x=rnd(a,b)}while(x===0);return x;}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a;}
+function sqrtEq(n){const t=sqrtTex(n);return t==='\\sqrt{'+n+'}'?'':'='+t;}
+function sqrtTex(n){ // simplify sqrt(n) as a√b
+  if(n===0)return '0'; let a=1,b=n;
+  for(let k=Math.floor(Math.sqrt(n));k>1;k--){if(n%(k*k)===0){a=k;b=n/(k*k);break;}}
+  if(b===1)return String(a); return (a===1?'':a)+'\\sqrt{'+b+'}';
+}
+const vt=v=>'['+v.join(',\\ ')+']';
+const sg=(x)=>x<0?'- '+(-x):'+ '+x;
+function parseNum(str){
+  if(str==null)return NaN; let s=String(str).trim().replace(/,/g,'.').replace(/\s+/g,'');
+  if(!s)return NaN;
+  s=s.replace(/sqrt/gi,'√').replace(/√\(([^)]+)\)/g,'Math.sqrt($1)').replace(/√([0-9.]+)/g,'Math.sqrt($1)').replace(/([0-9.)])Math/g,'$1*Math');
+  if(!/^[0-9.+\-*/()Mathsqrt]*$/.test(s))return NaN;
+  try{const v=Function('"use strict";return ('+s+')')();return typeof v==='number'?v:NaN;}catch(e){return NaN;}
+}
+
+/* ---------- nav scrollspy + progress ---------- */
+const secIds=['uvod','intuice','teorie','viz','priklady','pasti','procvic','generator','kviz','shrnuti'];
+function onScroll(){
+  let cur=secIds[0];
+  for(const id of secIds){const s=document.getElementById(id);if(s.getBoundingClientRect().top<140)cur=id;}
+  $$('nav.side a, #mbar a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+  const h=document.documentElement;$('#prog').style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight||1))+'%';
+}
+document.addEventListener('scroll',onScroll,{passive:true});
+
+/* ---------- steps ---------- */
+$$('.steps').forEach(box=>{
+  const steps=[...box.querySelectorAll('.step')];let i=0;
+  const ctrl=document.createElement('div');ctrl.className='ctrl';
+  const next=document.createElement('button');next.className='primary';next.textContent='Další krok';
+  const all=document.createElement('button');all.textContent='Ukázat vše';
+  const reset=document.createElement('button');reset.className='ghost';reset.textContent='Od začátku';
+  const cnt=document.createElement('span');cnt.className='muted';cnt.style.cssText='font-size:14px;align-self:center;margin-left:auto';
+  ctrl.append(next,all,reset,cnt);box.appendChild(ctrl);
+  const upd=()=>{steps.forEach((s,k)=>s.classList.toggle('on',k<i));next.disabled=i>=steps.length;cnt.textContent=i+' / '+steps.length;};
+  next.onclick=()=>{i=Math.min(i+1,steps.length);upd();};
+  all.onclick=()=>{i=steps.length;upd();};
+  reset.onclick=()=>{i=0;upd();};
+  upd();
+});
+window.addEventListener('beforeprint',()=>$$('details').forEach(d=>d.open=true));
+
+/* ---------- VIZ 1: dot product lab ---------- */
+(function(){
+  const svg=$('#svg1'),S=40,C=220; // 1 unit = 40px, origin center
+  const X=x=>C+x*S, Y=y=>C-y*S, inv=(px,py)=>[(px-C)/S,(C-py)/S];
+  const st={u:[3,1],v:[1,2]};
+  const defs=el('defs',{},svg);
+  [['mu','#7aa2f7'],['mv','#bb9af7'],['ms','#e0af68'],['mp','#9ece6a']].forEach(([id,c])=>{const m=el('marker',{id,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:6,markerHeight:6,orient:'auto-start-reverse'},defs);el('path',{d:'M0,0 L10,5 L0,10 z',fill:c},m);});
+  const g=el('g',{},svg);
+  for(let k=-5;k<=5;k++){el('line',{x1:X(k),y1:0,x2:X(k),y2:440,stroke:k===0?'#3a4256':'#1d2230'},g);el('line',{x1:0,y1:Y(k),x2:440,y2:Y(k),stroke:k===0?'#3a4256':'#1d2230'},g);}
+  const para=el('polygon',{fill:'rgba(224,175,104,.12)',stroke:'#e0af68','stroke-dasharray':'4 4'},svg);
+  const sumL=el('line',{stroke:'#e0af68','stroke-width':2.5,'marker-end':'url(#ms)'},svg);
+  const sumD=el('path',{fill:'none',stroke:'#e0af68','stroke-dasharray':'3 5',opacity:.6},svg);
+  const projL=el('line',{stroke:'#9ece6a','stroke-width':4,'marker-end':'url(#mp)',opacity:.9},svg);
+  const projD=el('line',{stroke:'#9ece6a','stroke-dasharray':'3 4'},svg);
+  const arc=el('path',{fill:'rgba(187,154,247,.15)',stroke:'#bb9af7'},svg);
+  const right=el('path',{fill:'none',stroke:'#9ece6a','stroke-width':2},svg);
+  const uL=el('line',{stroke:'#7aa2f7','stroke-width':3.5,'marker-end':'url(#mu)'},svg);
+  const vL=el('line',{stroke:'#bb9af7','stroke-width':3.5,'marker-end':'url(#mv)'},svg);
+  const uT=el('text',{fill:'#7aa2f7','font-size':16,'font-weight':700},svg);uT.textContent='u';
+  const vT=el('text',{fill:'#bb9af7','font-size':16,'font-weight':700},svg);vT.textContent='v';
+  const hu=el('circle',{r:11,fill:'#7aa2f7','fill-opacity':.25,stroke:'#7aa2f7',class:'handle'},svg);
+  const hv=el('circle',{r:11,fill:'#bb9af7','fill-opacity':.25,stroke:'#bb9af7',class:'handle'},svg);
+  function draw(){
+    const {u,v}=st;const d=dot(u,v),nu=norm(u),nv=norm(v);
+    uL.setAttribute('x1',X(0));uL.setAttribute('y1',Y(0));uL.setAttribute('x2',X(u[0]));uL.setAttribute('y2',Y(u[1]));
+    vL.setAttribute('x1',X(0));vL.setAttribute('y1',Y(0));vL.setAttribute('x2',X(v[0]));vL.setAttribute('y2',Y(v[1]));
+    hu.setAttribute('cx',X(u[0]));hu.setAttribute('cy',Y(u[1]));hv.setAttribute('cx',X(v[0]));hv.setAttribute('cy',Y(v[1]));
+    uT.setAttribute('x',X(u[0])+10);uT.setAttribute('y',Y(u[1])-10);vT.setAttribute('x',X(v[0])+10);vT.setAttribute('y',Y(v[1])-10);
+    const showSum=$('#t1sum').checked,showP=$('#t1proj').checked,showA=$('#t1area').checked;
+    const w=[u[0]+v[0],u[1]+v[1]];
+    sumL.style.display=showSum?'':'none';sumD.style.display=showSum?'':'none';
+    sumL.setAttribute('x1',X(0));sumL.setAttribute('y1',Y(0));sumL.setAttribute('x2',X(w[0]));sumL.setAttribute('y2',Y(w[1]));
+    sumD.setAttribute('d',`M${X(u[0])} ${Y(u[1])}L${X(w[0])} ${Y(w[1])}L${X(v[0])} ${Y(v[1])}`);
+    para.style.display=showA?'':'none';
+    para.setAttribute('points',[[0,0],u,w,v].map(p=>X(p[0])+','+Y(p[1])).join(' '));
+    const ok=nu>1e-9&&nv>1e-9;
+    if(showP&&ok){const k=d/(nu*nu),p=[u[0]*k,u[1]*k];projL.style.display='';projD.style.display='';
+      projL.setAttribute('x1',X(0));projL.setAttribute('y1',Y(0));projL.setAttribute('x2',X(p[0]));projL.setAttribute('y2',Y(p[1]));
+      projD.setAttribute('x1',X(v[0]));projD.setAttribute('y1',Y(v[1]));projD.setAttribute('x2',X(p[0]));projD.setAttribute('y2',Y(p[1]));
+      if(Math.hypot(p[0],p[1])<0.05)projL.style.display='none';
+    }else{projL.style.display='none';projD.style.display='none';}
+    let phi=0;
+    if(ok){phi=Math.acos(Math.max(-1,Math.min(1,d/(nu*nv))));
+      const a1=Math.atan2(u[1],u[0]),a2=Math.atan2(v[1],v[0]);let da=a2-a1;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;
+      const r=30,sx=X(r/S*Math.cos(a1)),sy=Y(r/S*Math.sin(a1)),ex=X(r/S*Math.cos(a1+da)),ey=Y(r/S*Math.sin(a1+da));
+      const isRight=Math.abs(d)<1e-9;
+      arc.style.display=isRight?'none':'';right.style.display=isRight?'':'none';
+      arc.setAttribute('d',`M${X(0)} ${Y(0)}L${sx} ${sy}A${r} ${r} 0 0 ${da>0?0:1} ${ex} ${ey}Z`);
+      if(isRight){const e1=[u[0]/nu*.4,u[1]/nu*.4],e2=[v[0]/nv*.4,v[1]/nv*.4];right.setAttribute('d',`M${X(e1[0])} ${Y(e1[1])}L${X(e1[0]+e2[0])} ${Y(e1[1]+e2[1])}L${X(e2[0])} ${Y(e2[1])}`);}
+    }
+    const det=u[0]*v[1]-u[1]*v[0];
+    $('#ro1').innerHTML=`<span class="k">u</span><span>[${fmt(u[0])}, ${fmt(u[1])}]</span><span class="k">v</span><span>[${fmt(v[0])}, ${fmt(v[1])}]</span>
+      <span class="k">u·v</span><span>${fmt(u[0])}·${fmt(v[0])} + ${fmt(u[1])}·${fmt(v[1])} = <b>${fmt(d)}</b></span>
+      <span class="k">‖u‖</span><span>√${fmt(dot(u,u))} ≈ ${fmt(nu)}</span><span class="k">‖v‖</span><span>√${fmt(dot(v,v))} ≈ ${fmt(nv)}</span>
+      <span class="k">cos φ</span><span>${ok?fmt(d/(nu*nv)):'—'}</span><span class="k">φ</span><span>${ok?fmt(phi*180/Math.PI)+'°':'—'}</span>
+      <span class="k">|det|</span><span>${fmt(Math.abs(det))} (obsah rovnoběžníku)</span>`;
+    const stEl=$('#st1');
+    if(!ok){stEl.className='status';stEl.textContent='Nulový vektor: úhel není definován.';}
+    else if(Math.abs(d)<1e-9){stEl.className='status good';stEl.textContent='u·v = 0 → vektory jsou KOLMÉ (90°)';}
+    else if(Math.abs(det)<1e-9){stEl.className='status warn';stEl.textContent='det = 0 → vektory jsou ROVNOBĚŽNÉ (násobky), obsah 0';}
+    else stEl.className='status',stEl.textContent=d>0?'u·v > 0 → ostrý úhel, táhnou stejným směrem':'u·v < 0 → tupý úhel, táhnou proti sobě';
+  }
+  function drag(h,key){
+    h.addEventListener('pointerdown',e=>{h.setPointerCapture(e.pointerId);
+      const mv=ev=>{const r=svg.getBoundingClientRect();const px=(ev.clientX-r.left)*440/r.width,py=(ev.clientY-r.top)*440/r.height;
+        let [x,y]=inv(px,py);x=Math.max(-5,Math.min(5,x));y=Math.max(-5,Math.min(5,y));
+        if($('#t1snap').checked){x=Math.round(x);y=Math.round(y);}else{x=Math.round(x*10)/10;y=Math.round(y*10)/10;}
+        st[key]=[x,y];draw();};
+      const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);};
+      h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);});
+  }
+  drag(hu,'u');drag(hv,'v');
+  ['#t1sum','#t1proj','#t1area','#t1snap'].forEach(s=>$(s).addEventListener('change',draw));
+  $('#r1a').onclick=()=>{st.u=[3,1];st.v=[1,2];draw();};
+  $('#r1b').onclick=()=>{st.u=[3,1];st.v=[-1,3];draw();};
+  $('#r1c').onclick=()=>{st.u=[3,1];st.v=[-3,2];draw();};
+  draw();
+})();
+
+/* ---------- VIZ 2: nearest point ---------- */
+(function(){
+  const svg=$('#svg2'),S=40,C=220;const X=x=>C+x*S,Y=y=>C-y*S,inv=(px,py)=>[(px-C)/S,(C-py)/S];
+  const dirs=[[2,1],[1,-1],[1,2],[3,-1],[0,1],[1,0]];let di=0;
+  const st={P0:[-3,-2],s:dirs[0],A:[1,3],t:-2};
+  const defs=el('defs',{},svg);const m=el('marker',{id:'ms2',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:6,markerHeight:6,orient:'auto'},defs);el('path',{d:'M0,0 L10,5 L0,10 z',fill:'#7aa2f7'},m);
+  const g=el('g',{},svg);
+  for(let k=-5;k<=5;k++){el('line',{x1:X(k),y1:0,x2:X(k),y2:440,stroke:k===0?'#3a4256':'#1d2230'},g);el('line',{x1:0,y1:Y(k),x2:440,y2:Y(k),stroke:k===0?'#3a4256':'#1d2230'},g);}
+  const line=el('line',{stroke:'#4b5570','stroke-width':2},svg);
+  const sV=el('line',{stroke:'#7aa2f7','stroke-width':3.5,'marker-end':'url(#ms2)'},svg);
+  const ghost=el('line',{stroke:'#9ece6a','stroke-width':2,'stroke-dasharray':'4 4',opacity:.6},svg);
+  const seg=el('line',{'stroke-width':3},svg);
+  const rightM=el('path',{fill:'none',stroke:'#9ece6a','stroke-width':2},svg);
+  const Xp=el('circle',{r:7,fill:'#e0af68'},svg);
+  const hP=el('circle',{r:9,fill:'#7aa2f7','fill-opacity':.3,stroke:'#7aa2f7',class:'handle'},svg);
+  const hA=el('circle',{r:10,fill:'#f7768e','fill-opacity':.3,stroke:'#f7768e',class:'handle'},svg);
+  const tA=el('text',{fill:'#f7768e','font-size':16,'font-weight':700},svg);tA.textContent='A';
+  const tP=el('text',{fill:'#7aa2f7','font-size':14},svg);tP.textContent='P₀';
+  const tX=el('text',{fill:'#e0af68','font-size':14,'font-weight':700},svg);tX.textContent='X(t)';
+  const tS=el('text',{fill:'#7aa2f7','font-size':14},svg);tS.textContent='s';
+  // chart
+  const ch=$('#svg2b');const cg=el('g',{},ch);const curve=el('path',{fill:'none',stroke:'#bb9af7','stroke-width':2},ch);
+  el('line',{x1:20,y1:105,x2:290,y2:105,stroke:'#3a4256'},cg);
+  const mk=el('circle',{r:5,fill:'#e0af68'},ch);const mn=el('line',{stroke:'#9ece6a','stroke-dasharray':'3 3'},ch);
+  const lab=el('text',{x:24,y:16,fill:'#9aa3b2','font-size':11},ch);lab.textContent='|AX(t)|² jako funkce t';
+  const tmin=()=>dot([st.A[0]-st.P0[0],st.A[1]-st.P0[1]],st.s)/dot(st.s,st.s);
+  const f=t=>{const x=[st.P0[0]+t*st.s[0]-st.A[0],st.P0[1]+t*st.s[1]-st.A[1]];return dot(x,x);};
+  function draw(){
+    const {P0,s,A,t}=st;
+    const L=20;line.setAttribute('x1',X(P0[0]-L*s[0]));line.setAttribute('y1',Y(P0[1]-L*s[1]));line.setAttribute('x2',X(P0[0]+L*s[0]));line.setAttribute('y2',Y(P0[1]+L*s[1]));
+    sV.setAttribute('x1',X(P0[0]));sV.setAttribute('y1',Y(P0[1]));sV.setAttribute('x2',X(P0[0]+s[0]));sV.setAttribute('y2',Y(P0[1]+s[1]));
+    tS.setAttribute('x',X(P0[0]+s[0]/2)+6);tS.setAttribute('y',Y(P0[1]+s[1]/2)+16);
+    hP.setAttribute('cx',X(P0[0]));hP.setAttribute('cy',Y(P0[1]));tP.setAttribute('x',X(P0[0])-24);tP.setAttribute('y',Y(P0[1])+20);
+    hA.setAttribute('cx',X(A[0]));hA.setAttribute('cy',Y(A[1]));tA.setAttribute('x',X(A[0])+12);tA.setAttribute('y',Y(A[1])-10);
+    const Xt=[P0[0]+t*s[0],P0[1]+t*s[1]];Xp.setAttribute('cx',X(Xt[0]));Xp.setAttribute('cy',Y(Xt[1]));tX.setAttribute('x',X(Xt[0])+10);tX.setAttribute('y',Y(Xt[1])+18);
+    const w=[Xt[0]-A[0],Xt[1]-A[1]];const ws=dot(w,s);const t0=tmin();const atMin=Math.abs(t-t0)<0.02;
+    seg.setAttribute('x1',X(A[0]));seg.setAttribute('y1',Y(A[1]));seg.setAttribute('x2',X(Xt[0]));seg.setAttribute('y2',Y(Xt[1]));seg.setAttribute('stroke',atMin?'#9ece6a':'#f7768e');
+    const Xm=[P0[0]+t0*s[0],P0[1]+t0*s[1]];ghost.setAttribute('x1',X(A[0]));ghost.setAttribute('y1',Y(A[1]));ghost.setAttribute('x2',X(Xm[0]));ghost.setAttribute('y2',Y(Xm[1]));ghost.style.display=atMin?'none':'';
+    if(atMin&&norm(w)>0.3){const ns=norm(s),e1=[s[0]/ns*.35,s[1]/ns*.35],nw=norm(w),e2=[-w[0]/nw*.35,-w[1]/nw*.35];rightM.style.display='';rightM.setAttribute('d',`M${X(Xm[0]+e1[0])} ${Y(Xm[1]+e1[1])}L${X(Xm[0]+e1[0]+e2[0])} ${Y(Xm[1]+e1[1]+e2[1])}L${X(Xm[0]+e2[0])} ${Y(Xm[1]+e2[1])}`);}else rightM.style.display='none';
+    $('#tval').textContent=fmt(t);
+    // chart
+    const ts=[];for(let k=-5;k<=5;k+=0.1)ts.push(k);const ys=ts.map(f);const ymax=Math.max(...ys,1);
+    const cx=t=>20+(t+5)/10*270,cy=y=>105-y/ymax*82;
+    curve.setAttribute('d',ts.map((tt,i)=>(i?'L':'M')+cx(tt)+' '+cy(ys[i])).join(''));
+    mk.setAttribute('cx',cx(t));mk.setAttribute('cy',cy(f(t)));
+    const t0c=Math.max(-5,Math.min(5,t0));mn.setAttribute('x1',cx(t0c));mn.setAttribute('x2',cx(t0c));mn.setAttribute('y1',20);mn.setAttribute('y2',105);
+    $('#ro2').innerHTML=`<span class="k">P₀</span><span>[${fmt(P0[0])}, ${fmt(P0[1])}]</span><span class="k">s</span><span>[${s[0]}, ${s[1]}]</span><span class="k">A</span><span>[${fmt(A[0])}, ${fmt(A[1])}]</span>
+      <span class="k">X(t)</span><span>[${fmt(Xt[0])}, ${fmt(Xt[1])}]</span><span class="k">X−A</span><span>[${fmt(w[0])}, ${fmt(w[1])}]</span>
+      <span class="k">(X−A)·s</span><span><b>${fmt(ws)}</b></span><span class="k">|AX|</span><span>${fmt(norm(w))}</span>
+      <span class="k">t₀</span><span>(A−P₀)·s / (s·s) = ${fmt(t0)}</span>`;
+    const se=$('#st2');
+    if(atMin){se.className='status good';se.textContent='Minimum! (X−A)·s = 0, spojnice je kolmá na přímku.';}
+    else{se.className='status';se.textContent=ws<0?'(X−A)·s < 0 → posuň t doprava (zvětši)':'(X−A)·s > 0 → posuň t doleva (zmenši)';}
+  }
+  function drag(h,key){
+    h.addEventListener('pointerdown',e=>{h.setPointerCapture(e.pointerId);
+      const mv=ev=>{const r=svg.getBoundingClientRect();let [x,y]=inv((ev.clientX-r.left)*440/r.width,(ev.clientY-r.top)*440/r.height);
+        x=Math.max(-5,Math.min(5,Math.round(x)));y=Math.max(-5,Math.min(5,Math.round(y)));st[key]=[x,y];draw();};
+      const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);};
+      h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);});
+  }
+  drag(hA,'A');drag(hP,'P0');
+  $('#tslider').addEventListener('input',e=>{st.t=+e.target.value;draw();});
+  let anim=null;
+  $('#b2min').onclick=()=>{cancelAnimationFrame(anim);const from=st.t,to=Math.max(-5,Math.min(5,tmin())),t0=performance.now(),D=700;
+    const stp=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);st.t=from+(to-from)*e;$('#tslider').value=st.t;draw();if(k<1)anim=requestAnimationFrame(stp);};anim=requestAnimationFrame(stp);};
+  $('#b2dir').onclick=()=>{di=(di+1)%dirs.length;st.s=dirs[di];draw();};
+  draw();
+})();
+
+/* ---------- GENERÁTOR ---------- */
+(function(){
+  const types=[
+    {id:'norm',name:'Norma'},
+    {id:'perp',name:'Doplň kolmost'},
+    {id:'online',name:'Bod na přímce?'},
+    {id:'angle',name:'Úhel vektorů'},
+    {id:'near',name:'Nejbližší bod (písemka)'}
+  ];
+  let cur='near',prob=null,streak=0,answered=false;
+  const tb=$('#gtypes');
+  types.forEach(t=>{const b=document.createElement('button');b.className='typebtn';b.textContent=t.name;b.dataset.id=t.id;b.onclick=()=>{cur=t.id;newProb();};tb.appendChild(b);});
+  const rv=(n,a=-4,b=4)=>Array.from({length:n},()=>rnd(a,b));
+  function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+  function mkLine(P,s){return ['x','y','z'].map((c,i)=>{let r='';if(P[i]!==0||s[i]===0)r+=P[i];if(s[i]!==0){const k=Math.abs(s[i])===1?'':Math.abs(s[i]);r+=(s[i]<0?'-':(r?'+':''))+k+'t';}return c+'='+r;}).join(',\\ ');}
+  function inputs(list){$('#ginput').innerHTML=list.map(l=>`<label class="muted" style="font-size:14px">${l} <input type="text" data-k="${l}"></label>`).join('');}
+  function gen(){
+    if(cur==='norm'){
+      const v=rv(3,-5,5);if(dot(v,v)===0)v[0]=1;const n=dot(v,v);
+      return {task:`Určete $\\|v\\|$ pro $v=${vt(v)}$ vzhledem k obvyklému skalárnímu součinu.`,in:['‖v‖ ='],
+        check:a=>Math.abs(parseNum(a[0])-Math.sqrt(n))<0.01,
+        sol:`$\\|v\\|=\\sqrt{${v.map(x=>x<0?'('+x+')^2':x+'^2').join('+')}}=\\sqrt{${n}}${sqrtEq(n)}$`};
+    }
+    if(cur==='perp'){
+      const u=[rndNZ(-3,3),rndNZ(-3,3),rndNZ(-3,3)];const idx=rnd(0,2);const v=rv(3,-4,4);
+      // choose answer integer: need u[idx]*x = -(rest); pick v so that rest divisible
+      let rest=u.reduce((s,x,i)=>i===idx?s:s+x*v[i],0);
+      let tries=0;while(rest%u[idx]!==0&&tries<50){for(let i=0;i<3;i++)if(i!==idx)v[i]=rnd(-4,4);rest=u.reduce((s,x,i)=>i===idx?s:s+x*v[i],0);tries++;}
+      const x=-rest/u[idx];const names=['x','y','z'];const vv=v.map((c,i)=>i===idx?names[idx]:c);
+      return {task:`Nechť $u=${vt(u)}$. Doplňte souřadnici vektoru $v=${vt(vv)}$ tak, aby $v\\perp u$.`,in:[names[idx]+' ='],
+        check:a=>Math.abs(parseNum(a[0])-x)<1e-6,
+        sol:`$u\\cdot v=${u.map((c,i)=>(c<0?'('+c+')':c)+'\\cdot '+(i===idx?names[idx]:(vv[i]<0?'('+vv[i]+')':vv[i]))).join('+')}=0$<br>$${u[idx]}${names[idx]}${sg(rest)}=0\\Rightarrow ${names[idx]}=${x}$. Kontrola dosazením: $0$ ✓`};
+    }
+    if(cur==='online'){
+      const P=rv(3,-3,3),s=[rndNZ(-3,3),rnd(-3,3),rndNZ(-3,3)];const t=rndNZ(-3,3);const B=P.map((p,i)=>p+t*s[i]);
+      const yes=Math.random()<.45;let bad=-1;
+      if(!yes){bad=rnd(1,2);B[bad]+=rndNZ(-3,3);}
+      const i0=0;const tt=(B[i0]-P[i0])/s[i0];
+      let sol=`Z rovnice pro $x$: $${B[0]}=${P[0]}${sg(s[0])}t\\Rightarrow t=${fmt(tt)}$.<br>`;
+      ['y','z'].forEach((c,k)=>{const i=k+1;const val=P[i]+tt*s[i];sol+=`$${c}=${P[i]}${sg(s[i])}\\cdot${fmt(tt)}=${fmt(val)}$ ${Math.abs(val-B[i])<1e-9?'✓':'$\\ne '+B[i]+'$ ✗'}<br>`;});
+      sol+=yes?'<b>Bod leží na přímce.</b>':'<b>Bod na přímce neleží.</b>';
+      return {task:`Leží bod $B=${vt(B)}$ na přímce $p: ${mkLine(P,s)},\\ t\\in\\mathbb R$?`,in:null,yesno:true,ans:yes,sol};
+    }
+    if(cur==='angle'){
+      const base=[[[1,0,1],[0,1,1],60],[[1,1,0],[1,0,0],45],[[1,2,2],[2,1,-2],90],[[1,0,0],[-1,1,0],135],[[1,1,0],[-1,0,1],120],[[2,0,0],[1,1,0],45],[[1,1,1],[1,1,-2],90],[[0,2,2],[1,0,1],60],[[1,-1,0],[0,1,-1],120]];
+      const [a0,b0,ang]=base[rnd(0,base.length-1)];
+      const perm=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]][rnd(0,5)];const sign=[rnd(0,1)?1:-1,rnd(0,1)?1:-1,rnd(0,1)?1:-1];
+      const ka=rnd(1,2),kb=rnd(1,2);
+      const u=perm.map((p,i)=>a0[p]*sign[i]*ka),v=perm.map((p,i)=>b0[p]*sign[i]*kb);
+      const d=dot(u,v),nu2=dot(u,u),nv2=dot(v,v);
+      return {task:`Určete úhel vektorů $u=${vt(u)}$, $v=${vt(v)}$ (ve stupních).`,in:['φ ='],
+        check:a=>Math.abs(parseNum(String(a[0]).replace('°',''))-ang)<0.6,
+        sol:`$u\\cdot v=${d}$, $\\|u\\|=${sqrtTex(nu2)}$, $\\|v\\|=${sqrtTex(nv2)}$<br>$\\cos\\varphi=\\dfrac{${d}}{${sqrtTex(nu2)}\\cdot ${sqrtTex(nv2)}}=${fmt(d/Math.sqrt(nu2*nv2))}\\Rightarrow\\varphi=${ang}^\\circ$`};
+    }
+    // near
+    let P,s,w,t0,A,X;
+    do{P=rv(3,-3,4);s=[rndNZ(-2,2),rndNZ(-3,3),rnd(-2,2)];t0=rndNZ(-3,3);const r=rv(3,-2,2);w=cross(s,r);
+      const g=gcd(gcd(w[0],w[1]),w[2]);if(g>1)w=w.map(x=>x/g);
+    }while(dot(w,w)===0||dot(w,w)>60);
+    X=P.map((p,i)=>p+t0*s[i]);A=X.map((x,i)=>x-w[i]);
+    const ss=dot(s,s);const wt0=P.map((p,i)=>p-A[i]); // w(t)=wt0 + t s
+    const c0=dot(wt0,s);
+    const comp=i=>{const a=wt0[i],b=s[i];let r='';if(a!==0)r+=a;if(b!==0)r+=(b<0?'-':(r?'+':''))+(Math.abs(b)===1?'':Math.abs(b))+'t';return r||'0';};
+    const n2=dot(w,w);
+    return {task:`Na přímce $p: ${mkLine(P,s)},\\ t\\in\\mathbb R$ najděte bod, který má minimální vzdálenost od bodu $A=${vt(A)}$. Vypočtěte i tuto vzdálenost.`,
+      in:['x =','y =','z =','vzdálenost ='],
+      check:a=>{const v=a.map(parseNum);return Math.abs(v[0]-X[0])<1e-6&&Math.abs(v[1]-X[1])<1e-6&&Math.abs(v[2]-X[2])<1e-6&&Math.abs(v[3]-Math.sqrt(n2))<0.01;},
+      sol:`<b>1.</b> $P_0=${vt(P)}$, $s=${vt(s)}$<br><b>2.</b> $X(t)-A=[${comp(0)},\\ ${comp(1)},\\ ${comp(2)}]$<br><b>3.</b> $(X(t)-A)\\cdot s=${ss}t${sg(c0)}=0\\Rightarrow t_0=${t0}$<br><b>4.</b> $X=${vt(X)}$<br><b>5.</b> $X-A=${vt(w)}$, $\\ \\rho=\\sqrt{${n2}}${sqrtEq(n2)}$<br><b>Kontrola:</b> $${vt(w)}\\cdot${vt(s)}=0$ ✓`};
+  }
+  function newProb(){
+    $$('#gtypes button').forEach(b=>b.classList.toggle('sel',b.dataset.id===cur));
+    prob=gen();answered=false;$('#gtask').innerHTML=prob.task;$('#gfb').textContent='';$('#gsol').innerHTML='';
+    if(prob.yesno){$('#ginput').innerHTML='<button id="gyes">Ano, leží</button><button id="gno">Ne, neleží</button>';
+      $('#gyes').onclick=()=>verdict(prob.ans===true);$('#gno').onclick=()=>verdict(prob.ans===false);$('#gcheck').style.display='none';}
+    else{inputs(prob.in);$('#gcheck').style.display='';
+      $$('#ginput input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')$('#gcheck').click();}));}
+    renderMath($('#gen'));
+  }
+  function verdict(ok){
+    const fb=$('#gfb');
+    if(ok){fb.className='fb ok';if(!answered)streak++;fb.textContent='✓ Správně! '+(streak>=3?'Série '+streak+' 🔥':'');}
+    else{fb.className='fb bad';streak=0;fb.textContent='✗ Ještě ne. Zkus to znovu nebo si ukaž postup.';}
+    answered=true;$('#gstreak').textContent=streak;
+  }
+  $('#gcheck').onclick=()=>{const vals=$$('#ginput input').map(i=>i.value);if(vals.some(v=>!v.trim())){$('#gfb').className='fb';$('#gfb').textContent='Vyplň všechna pole.';return;}verdict(prob.check(vals));};
+  $('#gshow').onclick=()=>{$('#gsol').innerHTML='<div class="box postup" style="margin-top:10px"><div class="lbl">Postup</div>'+prob.sol+'</div>';renderMath($('#gsol'));if(!answered){streak=0;$('#gstreak').textContent=0;}};
+  $('#gnext').onclick=newProb;
+  window._genInit=newProb;
+})();
+
+/* ---------- KVÍZ ---------- */
+(function(){
+  const Q=[
+    {q:'Jaký geometrický objekt je $\\langle[-1,2,3],[0,1,2]\\rangle$?',o:['přímka','rovina','rovnoběžník','úsečka'],a:1,e:'Vektory nejsou násobky, takže jejich lineární obal je rovina procházející počátkem. Obal je vždy nekonečný, proto ne rovnoběžník ani úsečka. (Test 2024, 3. termín.)'},
+    {q:'$u=[1,2,4]$, $v=[-2,-1,1]$. Jsou ortogonální?',o:['ano','ne'],a:0,e:'$u\\cdot v=-2-2+4=0$ → ano.'},
+    {q:'Kolik je $\\|[2,-1,2]\\|$?',o:['$3$','$\\sqrt5$','$9$','$1$'],a:0,e:'$\\sqrt{4+1+4}=\\sqrt9=3$.'},
+    {q:'Přímka $p: x=2,\\ y=1-t,\\ z=3t$. Jaký je její směrový vektor?',o:['$[2,1,0]$','$[0,-1,3]$','$[2,-1,3]$','$[1,-1,3]$'],a:1,e:'Bereš jen koeficienty u $t$. U $x$ žádné $t$ není → $0$.'},
+    {q:'Co v $\\mathbb R^3$ popisuje rovnice $x+2y-z=3$?',o:['přímku','rovinu','bod','nic z toho'],a:1,e:'Jedna lineární rovnice ve třech neznámých = rovina s normálou $[1,2,-1]$.'},
+    {q:'Při hledání nejbližšího bodu $X$ na přímce $X=P_0+ts$ k bodu $A$ řešíš rovnici…',o:['$(X(t)-A)\\cdot s=0$','$(X(t)-A)\\cdot A=0$','$X(t)\\cdot s=0$','$\\|X(t)-A\\|=0$'],a:0,e:'Spojnice $X-A$ musí být kolmá na <b>směr</b> přímky $s$.'},
+    {q:'Vektory $u,v$ splňují $u\\cdot v<0$. Úhel mezi nimi je…',o:['ostrý','pravý','tupý','nelze říct'],a:2,e:'$\\cos\\varphi$ má stejné znaménko jako $u\\cdot v$; záporný kosinus = tupý úhel.'},
+    {q:'Odchylka přímek se směry $s_1$, $s_2$, kde $s_1\\cdot s_2=-5$, $\\|s_1\\|\\|s_2\\|=10$, je…',o:['$120^\\circ$','$60^\\circ$','$30^\\circ$','$150^\\circ$'],a:1,e:'U přímek bereš absolutní hodnotu: $\\cos\\alpha=5/10=1/2$ → $60^\\circ$. Úhel <i>vektorů</i> by byl $120^\\circ$.'},
+    {q:'Obsah rovnoběžníku nad $[2,1]$ a $[1,2]$ je…',o:['$3$','$5$','$4$','$\\sqrt5$'],a:0,e:'$|\\det|=|2\\cdot2-1\\cdot1|=3$ (cvičení 6, př. 8).'},
+    {q:'Leží $[1,3,5]$ na přímce $x=t,\\ y=1+2t,\\ z=2+3t$?',o:['ano','ne'],a:0,e:'Z $x$: $t=1$. $y=3$ ✓, $z=5$ ✓ → leží.'}
+  ];
+  const box=$('#quiz');let score=0,done=0;
+  Q.forEach((it,qi)=>{const d=document.createElement('div');d.className='qitem';
+    d.innerHTML=`<div><b>${qi+1}.</b> ${it.q}</div><div class="opts">${it.o.map((o,k)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+k)}) ${o}</button>`).join('')}</div><div class="expl">${it.e}</div>`;
+    box.appendChild(d);
+    d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;done++;
+      const k=+b.dataset.k;if(k===it.a){b.classList.add('right');score++;}else{b.classList.add('wrong');d.querySelector(`.opt[data-k="${it.a}"]`).classList.add('right');}
+      d.querySelector('.expl').classList.add('on');$('#qscore').textContent=`Skóre: ${score} / ${done}`+(done===Q.length?(score>=8?'  · výborně 🎉':'  · zopakuj si pasti'):'');});
+  });
+})();
+
+/* ---------- init ---------- */
+window.addEventListener('load',()=>{renderMath(document.body);window._genInit&&window._genInit();onScroll();});
+</script>
+<script src="../../postup.js" data-page="ILG/01"></script>
+</body>
+</html>
