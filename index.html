@@ -93,6 +93,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
 <header class="band">
   <h1>Studijní průvodci VUT FIT</h1>
   <p class="lead">Příprava na zkoušky 1. ročníku, ZS 2026/27. Výklad od základů, řešené příklady podle skutečných zadání, pasti a trenažéry. Tady vidíš, kde jsi skončil, co máš za sebou a co si zopakovat. Na každé stránce najdeš nahoře Menu se všemi předměty a kapitolami.</p>
+  <button class="btn srchbtn" id="srch" type="button" style="margin-top:16px;min-width:min(100%,420px);justify-content:flex-start;color:var(--muted);font-weight:500">⌕ Hledat ve všech předmětech… <span style="margin-left:auto;font-size:13px;opacity:.8">Ctrl+K</span></button>
   <div class="top">
     <div class="resume" id="resume"></div>
     <div class="act" id="act"></div>
@@ -192,6 +193,7 @@ function render(){
       <div class="links">${nx?`<a class="btn pri" href="${s}/kapitoly/${E(nx[2])}.html">${st.started?'Pokračovat':'Začít'}: kap. ${nx[0]}</a>`:`<a class="btn pri" href="${s}/${s}_trenazer_zkousky.html">Vše zvládnuto · trenažér</a>`}<a class="btn" href="${s}/index.html">Kapitoly</a>${nx?`<a class="btn" href="${s}/${s}_trenazer_zkousky.html">Trenažér</a>`:''}<a class="btn" href="${s}/${s}_tahak.html">Tahák</a></div>
     </article>`;}).join('');
 }
+$('#srch').onclick=()=>P.openSearch();
 render();P.onChange(render);
 /* ---------- plán do zkoušek ---------- */
 const PRIO={ILG:[3,4,9,5,2,7,8,6,10,1],IDM:[8,9,4,6,5,2,3,1,12,11,7,10],IZP:[7,3,5,6,4,9,1,2,8,10],IUS:[1,3,2,4,5,8,10,6,7,9],IEL:[1,10,7,8,5,6,3,2,9,4,11]};

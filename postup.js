@@ -154,6 +154,21 @@ a.pp-btn{text-decoration:none;display:inline-flex;align-items:center;justify-con
 .pp-top .pp-cur{color:#c9ced8;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42ch}
 .pp-top .pp-sp{flex:1}
 .pp-top .pp-rvi{display:none}
+/* hledání */
+.pp-srch .pp-nb{max-width:760px}
+.pp-sq{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid #262b38}
+.pp-sq input{flex:1;min-height:46px;background:#0f1117;border:1px solid #343b4d;border-radius:11px;color:#e6e8ee;font:inherit;font-size:17px;padding:0 14px}
+.pp-sq input:focus-visible{outline:3px solid var(--pp,#7aa2f7);outline-offset:1px}
+.pp-sf{display:flex;gap:6px;flex-wrap:wrap;padding:8px 16px 0}
+.pp-sf button{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid #343b4d;background:none;color:#9aa3b2;font:inherit;font-size:14px;cursor:pointer}
+.pp-sf button.on{border-color:#7aa2f7;color:#e6e8ee;background:#1c202b}
+.pp-sr{overflow:auto;padding:8px 8px 14px;flex:1;min-height:120px}
+.pp-sr a{display:block;padding:10px 12px;border-radius:12px;color:#e6e8ee;text-decoration:none;border:1px solid transparent}
+.pp-sr a:hover,.pp-sr a.sel{background:#1c202b;border-color:#343b4d}
+.pp-sr .t{font-weight:700;font-size:15px}.pp-sr .t i{font-style:normal;font-weight:800;margin-right:6px}
+.pp-sr .x{color:#9aa3b2;font-size:14px;margin-top:2px;overflow-wrap:anywhere}.pp-sr mark{background:#e0af6855;color:#fff;border-radius:3px;padding:0 1px}
+.pp-sr .em{color:#9aa3b2;padding:16px 12px}
+
 /* mobil: větší dotykové cíle a čitelnější seznamy (platí pro všechny stránky) */
 @media(max-width:700px){
 .mobilebar a{min-height:40px;display:inline-flex;align-items:center;font-size:14px}
@@ -495,6 +510,52 @@ function openNav(sel){
 function closeNav(){if(navEl){navEl.remove();navEl=null;document.body.style.overflow='';}}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&navEl){closeNav();}
   else if(!navEl&&(e.key==='m'||e.key==='M')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||''))&&!e.target.isContentEditable&&PAGE&&PAGE!=='home'){openNav();}});
+
+/* ---------- hledání napříč vším ---------- */
+let srchEl=null,SIDX=null,SLOAD=null;
+const fold=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const GRK={Omega:'Ω',omega:'ω',lambda:'λ',mu:'μ',tau:'τ',alpha:'α',beta:'β',pi:'π',varphi:'φ',phi:'φ',Delta:'Δ',delta:'δ',sigma:'σ',infty:'∞',le:'≤',leq:'≤',ge:'≥',geq:'≥',ne:'≠',neq:'≠',to:'→',rightarrow:'→',in:'∈',subseteq:'⊆',cup:'∪',cap:'∩',emptyset:'∅'};
+const detex=t=>t.replace(/\\\s/g,' ').replace(/\\([a-zA-Z]+)/g,(m,c)=>GRK[c]?GRK[c]:m).replace(/\$+/g,'').replace(/\\(cdot|times)/g,'·').replace(/\\(dots|ldots|cdots)/g,'…').replace(/\\(qquad|quad|,|;|!)/g,' ').replace(/\\(mathbb|mathrm|text|mathbf|operatorname)\s*/g,'').replace(/\\([a-zA-Z]+)/g,'$1').replace(/[{}]/g,'');
+function loadIdx(){if(SIDX)return Promise.resolve(SIDX);if(!SLOAD)SLOAD=fetch(ROOTP+'search.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{
+  SIDX=[];d.forEach(pg=>pg.e.forEach(e=>{const x=detex(e.x);SIDX.push({p:pg.p,s:pg.s,n:pg.n,h:e.h,t:e.t,x,fx:fold(pg.n+' '+e.t+' '+x),ft:fold(pg.n+' '+e.t)});}));return SIDX;});return SLOAD;}
+function searchIdx(q,subj,cur){const words=fold(q).split(/\s+/).filter(w=>w.length>1);if(!words.length)return [];
+  const R=[];for(const e of SIDX){if(subj&&e.s!==subj)continue;let sc=0,ok=true;for(const w of words){const i=e.fx.indexOf(w);if(i<0){ok=false;break;}sc+=e.ft.includes(w)?20:1;let c=0,j=i;while(j>=0&&c<5){c++;j=e.fx.indexOf(w,j+w.length);}sc+=c;}
+    if(ok)R.push([sc+(cur&&e.s===cur?6:0),e,words]);}
+  return R.sort((a,b)=>b[0]-a[0]).slice(0,40);}
+function snip(e,words){const fx=fold(e.x);let i=-1;for(const w of words){i=fx.indexOf(w);if(i>=0)break;}const a=Math.max(0,i-70),b=Math.min(e.x.length,(i<0?0:i)+150);
+  let t=(a?'…':'')+e.x.slice(a,b)+(b<e.x.length?'…':'');let h=esc(t);
+  for(const w of words){const ft=fold(t);let out='',last=0,k=ft.indexOf(w);const raw=t;let parts=[];while(k>=0){parts.push([k,k+w.length]);k=ft.indexOf(w,k+w.length);}
+    if(parts.length){out='';last=0;for(const [x,y] of parts){out+=esc(raw.slice(last,x))+'<mark>'+esc(raw.slice(x,y))+'</mark>';last=y;}out+=esc(raw.slice(last));h=out;}break;}
+  return h;}
+function openSearch(){
+  if(srchEl)return;closeNav();
+  const cur=subjOfPage||'';let subj='',sel=0,res=[];
+  srchEl=document.createElement('div');srchEl.className='pp-nav pp-srch';
+  srchEl.innerHTML=`<div class="pp-nb" role="dialog" aria-modal="true" aria-label="Hledání"><div class="pp-nt"><b>Hledat ve všech materiálech</b><button type="button" class="pp-x" aria-label="Zavřít">✕</button></div>
+    <div class="pp-sq"><input type="search" placeholder="např. diskriminátor, bočník, Gram-Schmidt" aria-label="Hledaný výraz" autocomplete="off" spellcheck="false"></div>
+    <div class="pp-sf">${['',...ORDER].map(s=>`<button type="button" data-s="${s}" class="${s===subj?'on':''}">${s||'Vše'}</button>`).join('')}</div>
+    <div class="pp-sr" role="listbox"><div class="em">Načítám rejstřík…</div></div></div>`;
+  document.body.appendChild(srchEl);document.body.style.overflow='hidden';
+  const inp=srchEl.querySelector('input'),box=srchEl.querySelector('.pp-sr');
+  const draw=()=>{const q=inp.value.trim();if(!SIDX)return;
+    if(q.length<2){box.innerHTML='<div class="em">Napiš aspoň dvě písmena. Diakritika ani velikost písmen nevadí. Šipkami vybereš, Enter otevře.</div>';res=[];return;}
+    res=searchIdx(q,subj,cur);sel=0;
+    box.innerHTML=res.length?res.map(([,e,w],i)=>`<a href="${ROOTP}${esc(e.p)}${e.h?'#'+esc(e.h):''}" class="${i===0?'sel':''}" role="option"><div class="t"><i style="color:${(SUBJ[e.s]||{}).c||'#fff'}">${esc(e.s)}</i>${esc(e.n.replace(new RegExp('^'+e.s+'\\s*'),''))}${e.t&&e.t!==e.n?' › '+esc(e.t):''}</div><div class="x">${snip(e,w)}</div></a>`).join(''):'<div class="em">Nic nenalezeno. Zkus jiné slovo nebo zruš filtr předmětu.</div>';};
+  loadIdx().then(()=>draw()).catch(()=>{box.innerHTML='<div class="em">Rejstřík se nepodařilo načíst. Hledání funguje na webu, ne u stránek otevřených ze složky.</div>';});
+  inp.oninput=draw;
+  srchEl.querySelectorAll('.pp-sf button').forEach(b=>b.onclick=()=>{subj=b.dataset.s;srchEl.querySelectorAll('.pp-sf button').forEach(x=>x.classList.toggle('on',x===b));draw();inp.focus();});
+  inp.onkeydown=e=>{const as=box.querySelectorAll('a');if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!as.length)return;as[sel]&&as[sel].classList.remove('sel');sel=(sel+(e.key==='ArrowDown'?1:-1)+as.length)%as.length;as[sel].classList.add('sel');as[sel].scrollIntoView({block:'nearest'});}
+    else if(e.key==='Enter'&&as[sel]){e.preventDefault();closeSearch();location.href=as[sel].href;}};
+  box.addEventListener('click',e=>{if(e.target.closest('a'))closeSearch();});
+  srchEl.onclick=e=>{if(e.target===srchEl||e.target.closest('.pp-x'))closeSearch();};
+  inp.focus();
+}
+function closeSearch(){if(srchEl){srchEl.remove();srchEl=null;document.body.style.overflow='';}}
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&srchEl){closeSearch();return;}
+  const typing=/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||''))||e.target.isContentEditable;
+  if(((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K'))||(e.key==='/'&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey)){e.preventDefault();if(!srchEl)openSearch();}
+});
 function initTopbar(){
   const p=PAGE.split('/'),s=subjOfPage;
   const bar=document.createElement('nav');bar.className='pp-top';bar.setAttribute('aria-label','Navigace portálu');
@@ -506,10 +567,11 @@ function initTopbar(){
     ${s?`<span class="pp-sep">›</span><a class="pp-tb pp-sj" href="${ROOTP}${s}/index.html" style="color:${SUBJ[s].c}">${s}</a>`:''}
     ${pageLabel()?`<span class="pp-sep">›</span><span class="pp-cur">${esc(pageLabel())}</span>`:''}
     <span class="pp-sp"></span>${pn}
+    <button type="button" class="pp-tb pp-sb" title="Hledat ve všech předmětech (Ctrl+K nebo /)" aria-label="Hledat">⌕<span class="pp-rvt"> Hledat</span></button>
     <a class="pp-tb pp-rv" href="${ROOTP}opakovani.html${s?'#'+s:''}" title="Opakování chyb" aria-label="Opakování chyb"><span class="pp-rvi" aria-hidden="true">↻</span><span class="pp-rvt">Opakování</span>${due?` <span class="pp-badge">${due}</span>`:''}</a>
     <button type="button" class="pp-tb pp-menu" aria-haspopup="dialog" title="Všechny předměty a kapitoly (klávesa M)">☰<span> Menu</span></button>`;
   document.body.prepend(bar);
-  bar.querySelector('.pp-menu').onclick=()=>openNav();
+  bar.querySelector('.pp-menu').onclick=()=>openNav();bar.querySelector('.pp-sb').onclick=()=>openSearch();
   /* plovoucí tlačítko, když lišta odjede */
   const fab=document.createElement('button');fab.type='button';fab.className='pp-fab';fab.innerHTML='☰ <span>Menu</span>';fab.title='Všechny předměty a kapitoly (klávesa M)';fab.onclick=()=>openNav();
   document.body.appendChild(fab);
@@ -533,7 +595,7 @@ function importData(txt){const o=JSON.parse(txt);if(!o||typeof o!=='object'||!o.
   D=cur;try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){canStore=false;throw e;}emit();}
 function resetData(){D=norm({});try{localStorage.removeItem(KEY);}catch(e){}emit();}
 
-window.Postup={addMistake,removeMistake,rvAnswer,rvList,rvDue,openNav,BOX_DAYS,CAT,SUBJ,ORDER,get:()=>D,subjStats,chRec,chPct,chState,nextChapter,exam,newAttempt,ask,toast,exportData,importData,resetData,onChange:f=>subs.push(f),fmtMin,fmtAgo,fmtDate,esc,num,today,canStore:()=>canStore};
+window.Postup={openSearch,addMistake,removeMistake,rvAnswer,rvList,rvDue,openNav,BOX_DAYS,CAT,SUBJ,ORDER,get:()=>D,subjStats,chRec,chPct,chState,nextChapter,exam,newAttempt,ask,toast,exportData,importData,resetData,onChange:f=>subs.push(f),fmtMin,fmtAgo,fmtDate,esc,num,today,canStore:()=>canStore};
 
 function boot(){
   addCSS();
