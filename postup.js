@@ -154,6 +154,25 @@ a.pp-btn{text-decoration:none;display:inline-flex;align-items:center;justify-con
 .pp-top .pp-cur{color:#c9ced8;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42ch}
 .pp-top .pp-sp{flex:1}
 .pp-top .pp-rvi{display:none}
+/* zkouška nanečisto k vytištění */
+.pp-pbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:14px 0;padding:12px 16px;border:1px dashed #343b4d;border-radius:14px;color:#9aa3b2;font:14.5px/1.45 Inter,system-ui,sans-serif}
+.pp-pbar button{min-height:44px;padding:0 16px;border-radius:11px;border:1px solid var(--pp,#7aa2f7);background:none;color:#e6e8ee;font:inherit;font-weight:600;cursor:pointer}
+.pp-psheet{display:none}
+@media print{
+ body.pp-px>*:not(.pp-psheet){display:none!important}
+ body.pp-px{background:#fff!important;color:#000!important}
+ body.pp-px .pp-psheet{display:block!important;color:#000;font:12pt/1.45 Inter,system-ui,sans-serif}
+ .pp-psheet *{color:#000!important;background:transparent!important;box-shadow:none!important;border-color:#bbb!important;text-shadow:none!important}
+ .pp-psheet .pp-ph{border-bottom:2px solid #000!important;padding-bottom:8px;margin-bottom:14px}
+ .pp-psheet .pp-ph h1{font-size:18pt;margin:0 0 4px}
+ .pp-psheet .pp-ph .r{display:flex;gap:28px;flex-wrap:wrap;font-size:11pt}
+ .pp-psheet .pp-bl{display:block;min-height:5.5cm;border:1px solid #999!important;border-radius:6px;margin:6px 0 14px}
+ .pp-psheet .pp-bi{display:inline-block;min-width:3.2cm;border-bottom:1px solid #000!important;height:1.1em;vertical-align:baseline}
+ .pp-psheet svg text{fill:#000!important}.pp-psheet svg{max-width:100%}
+ .pp-psheet .pp-q{break-inside:avoid}
+ .pp-psheet pre,.pp-psheet code{white-space:pre-wrap;font-family:'JetBrains Mono',ui-monospace,monospace}
+}
+
 /* hledání */
 .pp-srch .pp-nb{max-width:760px}
 .pp-sq{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid #262b38}
@@ -390,8 +409,34 @@ function initSubject(s){
 
 /* ---------- trenažér ---------- */
 let att=null;
+
+const PXCFG={IUS:['#exam',null,'#mode','60 b · minimum 30 b','106 min'],IDM:['#run','#start','#setup','80 b (test 10 b, min. 7) · písemka 70 b','—'],ILG:['#run','#start','#setup','80 b (test 10 b, min. 7) · písemka 70 b','—'],
+  IZP:['#exam','#start','#pickex','54 b · minimum 23 b','90 min'],IEL:['#run','#start','#setup','55 b · minimum 27 b','—']};
+function initPrintExam(s){const C=PXCFG[s];if(!C)return;const anchor=document.querySelector(C[2]);if(!anchor)return;
+  const bar=document.createElement('div');bar.className='pp-pbar';
+  bar.innerHTML=`<button type="button">🖨 Vytisknout zadání nanečisto</button><span>Vytiskne aktuální zkoušku bez řešení a s místem na odpovědi. Napiš ji ručně na čas, pak ji tady odevzdej a porovnej se vzorovým řešením (to jde vytisknout běžně přes Ctrl+P).</span>`;
+  anchor.parentNode.insertBefore(bar,anchor);
+  bar.querySelector('button').onclick=()=>{
+    let cont=document.querySelector(C[0]);
+    const empty=c=>!c||!c.offsetHeight||!c.textContent.trim();
+    if(empty(cont)&&C[1]){const st=document.querySelector(C[1]);if(st)st.click();cont=document.querySelector(C[0]);}
+    if(empty(cont)){toast('Nejdřív vygeneruj zkoušku, pak tiskni.');return;}
+    const sh=document.createElement('div');sh.className='pp-psheet';
+    const now=new Date();
+    sh.innerHTML=`<div class="pp-ph"><h1>${esc(s)} · zkouška nanečisto</h1><div class="r"><span>Jméno: <span class="pp-bi" style="min-width:6cm"></span></span><span>Datum: ${now.getDate()}. ${now.getMonth()+1}. ${now.getFullYear()}</span><span>Čas: ${esc(C[4])}</span><span>Body: ${esc(C[3])} · získáno <span class="pp-bi"></span></span></div></div>`;
+    const cl=cont.cloneNode(true);cl.removeAttribute('id');cl.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+    cl.querySelectorAll('.model,.mdg,.rub,.hint,.chl,.sol,.why,.fsol,.fres,.fhint,.ctrl,.toggles,.fb,details,button,.timer,.oitem+.onum,.status').forEach(e=>e.remove());
+    cl.querySelectorAll('textarea').forEach(t=>{const d=document.createElement('span');d.className='pp-bl';t.replaceWith(d);});
+    cl.querySelectorAll('input,select').forEach(t=>{const d=document.createElement('span');d.className='pp-bi';t.replaceWith(d);});
+    const hs=[...cont.children].map(c=>c.offsetHeight);[...cl.children].forEach((c,i)=>{if((hs[i]||0)<700)c.classList.add('pp-q');});
+    sh.appendChild(cl);document.body.appendChild(sh);document.body.classList.add('pp-px');
+    const done=()=>{document.body.classList.remove('pp-px');sh.remove();removeEventListener('afterprint',done);};
+    addEventListener('afterprint',done);setTimeout(()=>window.print(),60);
+  };
+}
 function initTrainer(s){
   const color=(SUBJ[s]||{}).c||'#7aa2f7';document.documentElement.style.setProperty('--pp',color);
+  try{initPrintExam(s);}catch(e){console.error('print',e);}
   const href=s+'/'+s+'_trenazer_zkousky.html';
   upd(d=>{d.vis[s+'/trenazer']=Date.now();d.last[s]={p:href,h:'',ti:'Trenažér zkoušky',t:Date.now()};d.last._={s,p:href,h:'',ti:'Trenažér zkoušky',t:Date.now()};});
   const host=document.querySelector('#uvod .hero')||document.querySelector('.fmt');
