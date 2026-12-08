@@ -597,8 +597,15 @@ function resetData(){D=norm({});try{localStorage.removeItem(KEY);}catch(e){}emit
 
 window.Postup={openSearch,addMistake,removeMistake,rvAnswer,rvList,rvDue,openNav,BOX_DAYS,CAT,SUBJ,ORDER,get:()=>D,subjStats,chRec,chPct,chState,nextChapter,exam,newAttempt,ask,toast,exportData,importData,resetData,onChange:f=>subs.push(f),fmtMin,fmtAgo,fmtDate,esc,num,today,canStore:()=>canStore};
 
+function initPWA(){
+  if(!/^https?:$/.test(location.protocol))return;
+  if(!document.querySelector('link[rel=manifest]')){const l=document.createElement('link');l.rel='manifest';l.href=ROOTP+'manifest.webmanifest';document.head.appendChild(l);
+    const m=document.createElement('meta');m.name='theme-color';m.content='#0f1117';document.head.appendChild(m);
+    const a=document.createElement('link');a.rel='apple-touch-icon';a.href=ROOTP+'icon-192.png';document.head.appendChild(a);}
+  if('serviceWorker' in navigator)navigator.serviceWorker.register(ROOTP+'sw.js',{scope:ROOTP||'./'}).catch(()=>{});
+}
 function boot(){
-  addCSS();
+  addCSS();try{initPWA();}catch(e){}
   if(PAGE&&PAGE!=='home')initTopbar();
   const p=PAGE.split('/');
   if(p.length===2&&/^\d+$/.test(p[1]))initChapter(p[0],+p[1]);

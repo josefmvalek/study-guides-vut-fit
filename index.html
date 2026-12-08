@@ -117,7 +117,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
     <li>Na každé stránce je nahoře lišta s cestou zpět, předchozí a další kapitolou a tlačítko <b>Menu</b> (nebo klávesa M) se všemi předměty a kapitolami.</li>
     <li>Trenažér zkoušky simuluje skutečný formát včetně času a bodovací šablony a umí generovat stále nové zkoušky. Výsledek každého odevzdaného pokusu se uloží.</li>
     <li>U IZP se doplněný kód v jazyce C spouští přímo v prohlížeči proti testům.</li>
-    <li>Vzorce se vykreslují knihovnou KaTeX z internetu, proto je potřeba být online.</li>
+    <li>Web funguje i <b>offline</b>: stránky, které jsi otevřel, se uloží. Tlačítkem níže si stáhneš všechno najednou (asi 7 MB). Na telefonu si ho můžeš přidat na plochu přes menu prohlížeče („Přidat na plochu“ / „Nainstalovat aplikaci“).</li>
     <li>Údaje, které se z materiálů nepodařilo ověřit, jsou ve stránkách označené jako <i>neověřeno</i>.</li>
   </ul>
 </section>
@@ -134,6 +134,11 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
       <p>Vlož text zkopírovaný tlačítkem vlevo. Postup se sloučí s tím, co už tu máš, nic se nepřepíše.</p>
       <textarea id="imp" placeholder="Sem vlož zkopírovaný postup" spellcheck="false" aria-label="Postup k vložení"></textarea>
       <div class="row"><button class="btn" id="load" type="button">Načíst</button><span class="msg" id="m2" role="status"></span></div>
+    </div>
+    <div class="panel">
+      <h3>Offline a instalace</h3>
+      <p>Uloží všechny kapitoly, taháky, trenažéry i knihovnu pro vzorce, aby šlo studovat bez signálu (třeba cestou na zkoušku). Novinky se stáhnou samy, až budeš zase online.</p>
+      <div class="row"><button class="btn" id="offl" type="button">Uložit vše pro offline</button><span class="msg" id="m3" role="status"></span></div>
     </div>
   </div>
 </section>
@@ -194,6 +199,15 @@ function render(){
     </article>`;}).join('');
 }
 $('#srch').onclick=()=>P.openSearch();
+/* offline */
+(()=>{const b=$('#offl'),m=$('#m3');if(!b)return;
+  if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol)){b.disabled=true;m.textContent='Funguje jen na webu (ne ze složky).';return;}
+  navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.type==='cacheProgress'){m.className='msg'+(d.n===d.total?' ok':'');m.textContent=d.n===d.total?`Hotovo, uloženo ${d.total} souborů. Web teď funguje i bez internetu.`:`Ukládám ${d.n} z ${d.total}…`;}});
+  b.onclick=async()=>{m.className='msg';m.textContent='Připravuji…';try{const reg=await navigator.serviceWorker.ready;const idx=await (await fetch('search.json')).json();
+    const urls=[...new Set(['index.html','opakovani.html','postup.js','search.json',...idx.map(p=>p.p)])].map(u=>new URL(u,location.href).href);
+    (reg.active||navigator.serviceWorker.controller).postMessage({type:'cacheAll',urls});}catch(e){m.className='msg no';m.textContent='Nepovedlo se, zkus to znovu online.';}};
+})();
+
 render();P.onChange(render);
 /* ---------- plán do zkoušek ---------- */
 const PRIO={ILG:[3,4,9,5,2,7,8,6,10,1],IDM:[8,9,4,6,5,2,3,1,12,11,7,10],IZP:[7,3,5,6,4,9,1,2,8,10],IUS:[1,3,2,4,5,8,10,6,7,9],IEL:[1,10,7,8,5,6,3,2,9,4,11]};
