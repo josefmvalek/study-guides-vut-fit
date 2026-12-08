@@ -258,25 +258,27 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
   <a href="#zkouska">Modelová zkouška</a>
   <a href="#vysledky">Vyhodnocení</a>
   <a href="#trenink">Trénink otázky</a>
+  <a href="#mix">Mix podle slabin</a>
   <a href="#banka">Banka úloh</a>
   <div class="progress"><i id="prog"></i></div>
   <div class="muted" style="font-size:13px">Kapitoly: složka <code>kapitoly</code><br><a href="IEL_tahak.html">Tahák na 2 strany</a></div>
 </nav>
 <main>
 <div class="mobilebar" id="mbar">
-  <a href="index.html">Přehled</a><a href="#uvod">Úvod</a><a href="#zkouska">Zkouška</a><a href="#vysledky">Výsledky</a><a href="#trenink">Trénink</a><a href="#banka">Banka</a>
+  <a href="index.html">Přehled</a><a href="#uvod">Úvod</a><a href="#zkouska">Zkouška</a><a href="#vysledky">Výsledky</a><a href="#trenink">Trénink</a><a href="#mix">Mix</a><a href="#banka">Banka</a>
 </div>
 <section id="uvod" class="wrap">
   <div class="hero">
     <span class="badge">IEL · závěrečná fáze</span>
-    <span class="badge star">3 skutečné zkoušky + náhodné</span>
+    <span class="badge star">7 skutečných zkoušek 2016–2025 + náhodné</span>
     <span class="badge">5 × 11 b = 55 b, minimum 27 b</span>
     <h1>Zkouškový trenažér</h1>
     <p class="muted">Formát podle zadání z let 2023 a 2025: <b>5 otázek, každá „až 11 bodů“</b>, celkem 55 b. Zadání má obrázky, grafy na dokreslení a na konci <b>odpovědní tabulku</b>, kam se zapisují výsledky. Pod tabulkou jsou vytištěné „Platné vztahy“. Zadání 2019/20 výslovně říká, že výsledky všech příkladů patří do odpovědní tabulky na konci zadání, a hodnotí se to, co v ní je. Výsledek jen na pomocném papíře tedy riskuješ.</p>
     <h3 style="margin-top:1em">Jak trénovat</h3>
     <ul class="must">
-      <li><b>Modelová zkouška:</b> vyber jednu ze tří skutečných zkoušek (přepsaných z fotek) nebo nechej vygenerovat novou. Počítej na papír, výsledky piš do odpovědní tabulky pod každou otázkou, jako ve zkoušce. Odevzdej nebo počkej na konec času.</li>
+      <li><b>Modelová zkouška:</b> vyber jednu ze sedmi skutečných zkoušek (přepsaných z fotek, 2015/16 až 2025) nebo nechej vygenerovat novou. Počítej na papír, výsledky piš do odpovědní tabulky pod každou otázkou, jako ve zkoušce. Odevzdej nebo počkej na konec času.</li>
       <li><b>Vyhodnocení:</b> čísla v tabulce se opraví sama, k tomu bodovací šablona (body za postup a za graf si odškrtáš sám) a vzorové řešení.</li>
+      <li><b>Mix podle slabin:</b> úlohy ze všech kapitol na přeskáčku, s kontrolou každého mezikroku. Víc přijdou typy, které ti nejdou. Nejlepší denní rozcvička, 20 minut.</li>
       <li><b>Trénink jedné otázky:</b> nekonečně mnoho náhodných otázek vybraného typu.</li>
       <li><b>Banka úloh:</b> všechny otázky ze zkoušek, které máme, s výsledky a odkazem na kapitolu.</li>
     </ul>
@@ -287,7 +289,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
 <section id="zkouska" class="wrap">
   <h2><span class="num">01</span>Modelová zkouška</h2>
   <div class="card" id="setup">
-    <div class="toggles" style="margin-top:0"><button class="primary" data-ex="A">1/2023 (27. 1.)</button><button data-ex="B">2/2023 (3. 2.)</button><button data-ex="C">2025</button><button data-ex="D">2021</button><button data-ex="E">2020 (sk. B)</button><button data-ex="G">🎲 Nová náhodná</button>
+    <div class="toggles" style="margin-top:0"><button class="primary" data-ex="A">1/2023 (27. 1.)</button><button data-ex="B">2/2023 (3. 2.)</button><button data-ex="C">2025</button><button data-ex="D">2021</button><button data-ex="E">2020 (sk. B)</button><button data-ex="F">2017/18 (1. 2. 2018)</button><button data-ex="H">2015/16 (výběr)</button><button data-ex="G">🎲 Nová náhodná</button>
       <label class="muted">čas (min) <input type="number" id="mins" value="100" min="5" max="300" style="width:80px"></label>
       <button class="primary" id="start">▶ Spustit</button></div>
     <p class="muted" style="margin:8px 0 0">Vybraná: <b id="exName"></b>. Po spuštění se zadání zobrazí a běží čas (vpravo nahoře).</p>
@@ -304,7 +306,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
   <p class="muted" id="resEmpty">Vyhodnocení se objeví po odevzdání modelové zkoušky.</p>
   <div id="res" class="hide">
     <div class="scorebar">
-      <div><div class="muted">Body</div><div class="big" id="sS">0</div><div class="muted">z 55 (minimum 27)</div></div>
+      <div><div class="muted">Body</div><div class="big" id="sS">0</div><div class="muted" id="sMax">z 55 (minimum 27)</div></div>
       <div><div class="muted">Tabulka správně</div><div class="big" id="sF">0</div><div class="muted" id="sFl">políček</div></div>
       <div><div class="muted">Čas</div><div class="big" id="sTime">–</div><div class="muted">použito</div></div>
     </div>
@@ -322,8 +324,17 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
   <div class="card gen" id="gen"></div>
 </section>
 
+<section id="mix" class="wrap">
+  <h2><span class="num">04</span>Mix podle slabin</h2>
+  <p>Úlohy ze všech kapitol na přeskáčku, vždy s novými čísly a bez nápovědy (úroveň 3, jako u zkoušky). Častěji přijdou typy, které ti jdou hůř nebo jsi je dlouho neviděl, a víc váží typy ★★★. Střídání typů je těžší než řešit deset stejných za sebou, ale přesně proto funguje: u zkoušky musíš nejdřív <b>poznat</b>, o jakou úlohu jde. Každý mezikrok se kontroluje a chyby jdou do <a href="../opakovani.html#IEL">Opakování</a>.</p>
+  <div id="mixbox"></div>
+  <details class="reveal" style="margin-top:18px"><summary>Jak jsi na tom podle typů úloh (34 typů ve 11 kapitolách)</summary><div>
+  <p class="muted" style="font-size:14.5px">Počítají se krokové drily z kapitol i z mixu. Zelená = aspoň dvě čistá řešení a 75 % úspěšnost.</p>
+  <div id="mastery"></div></div></details>
+</section>
+
 <section id="banka" class="wrap">
-  <h2><span class="num">04</span>Banka úloh ze zkoušek</h2>
+  <h2><span class="num">05</span>Banka úloh ze zkoušek</h2>
   <p class="muted">Otázky se recyklují: zk. 2025 #2 je skoro stejná jako zk. 2/2023 #4, dioda se sinusem (#5) byla ve všech třech zkouškách 2023–2025. Kliknutím na kapitolu se otevře řešený příklad.</p>
   <div id="bank"></div>
 </section>
@@ -792,6 +803,16 @@ SCH.lad3=s=>{
 function sarRun(u,N=4,Uref=1){let R=0;const st=[];for(let b=N-1;b>=0;b--){R|=1<<b;const uR=R*Uref/2**N,keep=u>uR;st.push({R,uR,keep});if(!keep)R&=~(1<<b);}return {R,st};}
 const bin=(v,N=4)=>v.toString(2).padStart(N,'0');
 SCH.filt=s=>rectSch(s,'filt');
+SCH.cmosand=s=>{rails(s,20,350);const o=nandAt(s,10,'');const v=invAt(s,200,'');s.wire([[o.x,o.y],[210,o.y],[210,150],[v.inx,150]]);s.text(186,o.y-8,'X',{cls:'val'});s.wire([[v.x,150],[330,150]]);s.term(334,150,'Q',0,-12);};
+SCH.bridge17=s=>{s.V(40,170,40,50,{plus:'b',l:'U_1',v:'4 V'});s.R(40,50,200,50,{l:'R_1',v:'200 Ω'});s.R(40,170,200,170,{l:'R_2',v:'100 Ω'});
+  s.dot(200,50);s.dot(200,170);s.text(200,38,'A',{cls:'val'});s.text(200,192,'B',{cls:'val'});s.D(200,50,200,170,{l:'D',side:-1});s.I(200,72,'d','I_D',{p:'r'});
+  s.R(200,50,360,50,{l:'R_3',v:'500 Ω'});s.R(200,170,360,170,{l:'R_4',v:'100 Ω'});s.V(360,170,360,50,{plus:'b',l:'U_2',v:'1 V'});};
+SCH.rcp01=s=>{s.comp('SQ',50,180,50,40,{l:'U_0'});s.comp('S',50,40,140,40,{l:'S'});s.R(140,40,300,40,{l:'R',v:'1 Ω',ua:{l:'u_R',dir:1}});s.I(165,40,'r','i');s.C(300,40,300,180,{l:'C',v:'0,1 F',ua:{l:'u_C',dir:1,side:-1}});s.wire([[50,180],[300,180]]);};
+SCH.d1516=s=>{s.V(50,170,50,40,{plus:'b',l:'U',v:'7,5 V'});s.R(50,40,180,40,{l:'R_1',v:'150 Ω'});s.dot(180,40);s.R(180,40,180,170,{l:'R_2',v:'100 Ω',side:-1});s.wire([[180,40],[300,40]]);s.D(300,40,300,170,{l:'D'});s.I(300,62,'d','i_D',{p:'l'});s.wire([[50,170],[300,170]]);s.dot(180,170);};
+SCH.rlc1516=s=>{s.comp('AC',50,170,50,40,{l:'U',v:'1 V'});s.Lc(50,40,150,40,{l:'L',v:'100 H'});s.R(150,40,250,40,{l:'R',v:'10 Ω'});s.C(250,40,320,40,{l:'C',v:'10⁻⁴ F',ua:{l:'U_C',dir:1}});s.wire([[320,40],[320,170],[50,170]]);};
+SCH.th1516=s=>{s.comp('AC',40,180,40,60,{l:'u_1',v:'80 V'});s.R(40,60,120,60,{l:'R_1',v:'4 Ω'});s.Lc(120,60,200,60,{l:'L_1',v:'1 H'});s.dot(200,60);s.text(200,48,'A',{cls:'val'});
+  s.Lc(200,60,280,60,{l:'L_2',v:'1 H'});s.R(280,60,360,60,{l:'R_2',v:'4 Ω'});s.comp('AC',360,180,360,60,{l:'u_2',v:'12 V'});s.wire([[40,180],[360,180]]);s.dot(200,180);s.text(200,198,'B',{cls:'val'});
+  s.raw('<path class="dash" d="M200 60 V100 M200 140 V180"/>');s.C(200,100,200,140,{l:'C',side:-1});};
 
 /* ===== IEL trenažér ===== */
 const CHF={1:'IEL_01_zaklady_obvodu',2:'IEL_02_metody_reseni',3:'IEL_03_mereni',4:'IEL_04_kondenzator_civka',5:'IEL_05_prechodove_jevy',6:'IEL_06_stridavy_proud',7:'IEL_07_dioda',8:'IEL_08_bipolarni_tranzistor',9:'IEL_09_unipolarni_cmos',10:'IEL_10_operacni_zesilovac',11:'IEL_11_zdroje'};
@@ -896,6 +917,68 @@ const EX={
   {...b[2],src:'zk. 2020 #7 (stejné jako 2/2023 #3)'}];}}
 };
 
+/* zkoušky přepsané z fotek ve fitcheats (6_final_exam/past_questions/17-18 a 15-16) */
+EX.F={name:'2017/18 (2. opravný 1. 2. 2018)',mins:100,make:()=>{const c=EX.C.make();const op=opPoint(DLED,3,200);return [
+  {t:'Most s diodou graficky',src:'zk. 2017/18 #1',ch:2,max:7,task:`$R_1=200\\ \\Omega$, $R_2=100\\ \\Omega$, $R_3=500\\ \\Omega$, $R_4=100\\ \\Omega$, $U_1=4\\ \\text{V}$, $U_2=1\\ \\text{V}$. Určete přibližnou hodnotu proudu $I_D$ diodou. Využijte charakteristiku diody, doporučený postup je Théveninova věta.`+fig('bridge17',420,210)+`<div style="max-width:470px">${charTaskPlot()}</div><p class="muted">Originální graf (Obr. 1b) na fotce chybí, použitá je charakteristika ze zk. 1/2023.</p>`,
+   fields:[{l:'U_i =',ans:3,unit:'V',abs:0.02},{l:'R_i =',ans:200,unit:'Ω',tol:0.01},{l:'I_D ≈',ans:op.I,unit:'A',tol:0.15,abs:0.0015}],
+   rub:[['$U_i=U_1-I_x(R_1+R_2)=3\\ \\text{V}$',2,[0]],['$R_i=300\\|600=200\\ \\Omega$',2,[1]],['přímka a průsečík',3,[2]]],
+   sol:`<p>Bez diody: $I_x=\\frac{4-1}{900}=\\frac1{300}\\ \\text{A}$, $U_i=U_{AB}=4-\\frac{300}{300}=3\\ \\text{V}$. Zdroje zkratovat: $R_i=(R_1+R_2)\\|(R_3+R_4)=300\\|600=200\\ \\Omega$. Přímka $(3\\ \\text{V};0)$–$(0;15\\ \\text{mA})$, průsečík asi $${tx(op.U,2)}\\ \\text{V}$, $${tx(op.I*1000,3)}\\ \\text{mA}$. Pozor: 15 mA je proud nakrátko, ne $I_D$ (přesně tuhle chybu udělal student na fotce).</p>`},
+  {...c[2],src:'zk. 2017/18 #2 (stejná otázka jako 2025 #3)',max:7,rub:[['(a) $I_E=I_{CES}=4\\ \\text{nA}$',2,[0]],['(b) $I_B=350\\ \\mu\\text{A}$',2,[1]],['(b) přímka a průsečík',3,[2]]]},
+  {t:'TTL hradlo se zátěží',src:'zk. 2017/18 #3',ch:8,max:7,task:`Logické hradlo TTL (NAND: víceemitorový T1, T2, totem-pole T3 + D + T4, $R_1=4\\ \\text{k}\\Omega$, $R_2=1{,}6\\ \\text{k}\\Omega$, $R_3=1\\ \\text{k}\\Omega$, $R_4=130\\ \\Omega$), vstup A je připojen na $U_{CC}=5\\ \\text{V}$. Mezi $U_{CC}$ a výstup Y je připojen odpor $R_Z=240\\ \\Omega$. Určete stavy tranzistorů T1–T4 (O = otevřen, prochází proud C–E; Z = uzavřen) a proud $I_{RZ}$. Otevřený tranzistor má $U_{CE}\\approx0{,}2\\ \\text{V}$.`,
+   fields:[...['T1','T2','T3','T4'].map((n,i)=>({l:n+':',ans:['Z','O','Z','O'][i],opts:['O','Z']})),{l:'I_RZ =',ans:4.8/240,unit:'A',tol:0.02}],
+   rub:[['stavy T1–T4',4,[0,1,2,3]],['$I_{RZ}=(5-0{,}2)/240=20\\ \\text{mA}$',3,[4]]],
+   sol:'<p>Vstup v log. 1: přechod B-E tranzistoru T1 je zavřený, proud z $R_1$ teče přes přechod B-C do báze T2 (T1 v inverzním režimu, mezi C a E v obvyklém směru nic neteče: Z). T2 otevřen, z jeho emitoru dostane proud báze T4 → T4 otevřen, výstup Y = 0,2 V. Kolektor T2 je nízko, T3 nemá proud do báze → Z. Odpor $R_Z$ je mezi $U_{CC}$ a výstupem v log. 0: $I_{RZ}=\\frac{5-0{,}2}{240}=20\\ \\text{mA}$ (teče do T4).</p>'},
+  {...EX.A.make()[1],src:'zk. 2017/18 #4 (jako 1/2023 #2, ale $U_1=1$ V)',max:7,task:`(a) (3 b) Sériový obvod $R=2\\ \\Omega$, $L=1\\ \\text{H}$, $C=0{,}5\\ \\text{F}$, $u_1=U_1\\sin(\\omega t)$, $U_1=1\\ \\text{V}$, $\\omega=1\\ \\text{rad/s}$. Zapište výraz pro celkovou impedanci v komplexním tvaru a zakreslete fázory $\\hat U_C$ a $\\hat U_L$. (b) (2 b) Určete $\\omega_r$. (c) (2 b) $R_1=1\\ \\Omega$ v sérii s větví $R_2=4\\ \\Omega$, $L$, $C$, $U_1=1\\ \\text{V}$: amplituda $U_2$ na větvi v rezonanci?`,
+   fields:[{l:'Re Z =',ans:2,unit:'Ω',abs:0.01},{l:'Im Z =',ans:-1,unit:'Ω',abs:0.01},{l:'Re U_L =',ans:-0.2,unit:'V',abs:0.01},{l:'Im U_L =',ans:0.4,unit:'V',abs:0.01},{l:'ω_r =',ans:Math.SQRT2,unit:'rad/s',abs:0.01},{l:'U_2 =',ans:0.8,unit:'V',abs:0.01}],
+   rub:[['(a) $\\hat Z=2-j$',2,[0,1]],['(a) fázory $\\hat U_C=0{,}4-0{,}8j$, $\\hat U_L=-0{,}2+0{,}4j$',1,[2,3]],['(b) $\\omega_r=\\sqrt2$',2,[4]],['(c) $U_2=0{,}8\\ \\text{V}$',2,[5]]],
+   sol:'<p>$\\hat Z=2+j(1-2)=2-j$, $\\hat I=\\frac1{2-j}=0{,}4+0{,}2j$. $\\hat U_L=j\\hat I=-0{,}2+0{,}4j$ (2. kvadrant), $\\hat U_C=-2j\\hat I=0{,}4-0{,}8j$ (4. kvadrant), opačné směry. $\\omega_r=1/\\sqrt{LC}=\\sqrt2$. V rezonanci se $L$ a $C$ ve větvi vyruší, zbývá dělič: $U_2=1\\cdot\\frac4{1+4}=0{,}8\\ \\text{V}$ (napětí celé větve $R_2LC$ = napětí na $R_2$).</p>'},
+  {t:'Sčítačka s OZ',src:'zk. 2017/18 #5',ch:10,max:7,task:`Vypočtěte $R_1$, $R_2$, $R_3$ tak, aby obvod měl na výstupu $u_{out}=10u_1+5u_2+2u_3$. Uvažujte $R=1\\ \\text{k}\\Omega$.`+fig('sum',520,180),
+   fields:[{l:'R_1 =',ans:100,unit:'Ω'},{l:'R_2 =',ans:200,unit:'Ω'},{l:'R_3 =',ans:500,unit:'Ω'}],
+   rub:[['princip (sčítačka + invertor)',1],['$R_1=100\\ \\Omega$',2,[0]],['$R_2=200\\ \\Omega$',2,[1]],['$R_3=500\\ \\Omega$',2,[2]]],
+   sol:'<p>$u_x=-R\\sum u_i/R_i$, invertor: $u_{out}=-u_x$. Váha $=R/R_i$ → $R_i=R/\\text{váha}$: 1000/10 = 100 Ω, 1000/5 = 200 Ω, 1000/2 = 500 Ω.</p>'},
+  {t:'CMOS hradlo',src:'zk. 2017/18 #6',ch:9,max:7,task:`Schéma logického hradla v technologii CMOS (kolečko u gatu = PMOS). Určete funkci hradla, zapište Q pro všechny kombinace A, B.`+fig('cmosand',380,300),
+   fields:[...[[0,0],[0,1],[1,0],[1,1]].map(r=>({l:`Q pro A=${r[0]}, B=${r[1]}:`,ans:String(r[0]&r[1]),opts:T01})),{l:'funkce:',ans:'AND',opts:['AND','OR','NAND','NOR']}],
+   rub:[['Q pro 4 kombinace',5,[0,1,2,3]],['funkce AND (NAND + invertor)',2,[4]]],
+   sol:'<p>První stupeň: PMOS paralelně, NMOS v sérii → NAND (X = 0 jen pro A = B = 1). Za ním invertor (Q5, Q6) → AND. Student na fotce to má správně.</p>'},
+  {t:'Přechodový děj RC, $\\tau=0{,}1$ s',src:'zk. 2017/18 #7',ch:5,max:6,task:`$u_C(0)=0$, $R=1\\ \\Omega$, $C=0{,}1\\ \\text{F}$, $U_0=1\\ \\text{V}$, $U_0$ je série obdélníkových impulzů (1 V v intervalech 0–1, 2–3, … s). Sestavte rovnici $f(u_C',u_C)=0$ a zakreslete $u_C(t)$. Kolik je přibližně $u_C(1\\ \\text{s})$ a $u_C(2\\ \\text{s})$?`+fig('rcp01',420,210),
+   fields:[{l:'rovnice:',ans:'0,1·u′C + uC − u0 = 0',opts:['0,1·u′C + uC − u0 = 0','u′C/0,1 + uC = 0','0,1·u′C − uC + u0 = 0','10 + u′C = 0']},{l:'u_C(1 s) ≈',ans:1,unit:'V',abs:0.02},{l:'u_C(2 s) ≈',ans:0,unit:'V',abs:0.02}],
+   rub:[['rovnice',3,[0]],['graf: skoro obdélník se zaoblenými hranami ($5\\tau=0{,}5\\ \\text{s}$)',2],['hodnoty',1,[1,2]]],
+   sol:`<p>$u_0=Ri+u_C$, $i=Cu_C'$ → $0{,}1u_C'+u_C-u_0=0$. $\\tau=0{,}1\\ \\text{s}$, za $0{,}5\\ \\text{s}$ je nabito na 99 %: průběh kopíruje impulzy se zaoblenými hranami, $u_C(1)\\approx1$, $u_C(2)\\approx0$.</p><div style="max-width:530px">${(()=>{const r=sqSim(0.1,1,5.5);return plot({x:[0,5.5],y:[-0.05,1.1],w:520,h:230,xl:'t [s]',yl:'u [V]',series:[{pts:sqInput(1,5.5),c:'sd'},{pts:r.pts,c:'s0'}]});})()}</div>`},
+  {t:'D/A převodník R-2R',src:'zk. 2017/18 #8',ch:10,max:7,task:`Zjistěte výstupní napětí $u_{out}$ při $u_{b0}=0\\ \\text{V}$, $u_{b1}=0\\ \\text{V}$, $u_{b2}=4\\ \\text{V}$. $R=10\\ \\Omega$.`+fig('lad3',360,230),
+   fields:[{l:'u_out =',ans:2,unit:'V',abs:0.01}],rub:[['postup',3],['$u_{out}=2\\ \\text{V}$',4,[0]]],
+   sol:'<p>$u_{out}=\\frac{4u_{b2}+2u_{b1}+u_{b0}}8=\\frac{16}8=2\\ \\text{V}$ (kód 100 s $U_{ref}=4\\ \\text{V}$: $4\\cdot4/8$). Na $R$ nezáleží.</p>'}];}};
+EX.H={name:'2015/16 předtermín (výběr 8 otázek)',mins:70,make:()=>{const op=opPoint(DLED,3,60);return [
+  {t:'Dioda graficky',src:'zk. 2015/16 #2',ch:7,max:6,task:`$R_1=150\\ \\Omega$, $R_2=100\\ \\Omega$, $U=7{,}5\\ \\text{V}$. Určete grafickou metodou proud $i_D$ diodou (Théveninova věta).`+fig('d1516',340,200)+`<div style="max-width:470px">${charTaskPlot()}</div><p class="muted">Charakteristika z originálu není čitelná, použitá je ze zk. 1/2023.</p>`,
+   fields:[{l:'U_i =',ans:3,unit:'V',abs:0.02},{l:'R_i =',ans:60,unit:'Ω',tol:0.01},{l:'i_D ≈',ans:op.I,unit:'A',tol:0.15,abs:0.002}],
+   rub:[['$U_i=3\\ \\text{V}$',2,[0]],['$R_i=60\\ \\Omega$',2,[1]],['průsečík',2,[2]]],
+   sol:`<p>$U_i=7{,}5\\cdot\\frac{100}{250}=3\\ \\text{V}$, $R_i=150\\|100=60\\ \\Omega$. Přímka $(3;0)$–$(0;50\\ \\text{mA})$, průsečík asi $${tx(op.I*1000,3)}\\ \\text{mA}$.</p>`},
+  {t:'Rezonance RLC',src:'zk. 2015/16 #5',ch:6,max:6,task:`Sériový obvod $R=10\\ \\Omega$, $L=100\\ \\text{H}$, $C=10^{-4}\\ \\text{F}$, $u=U\\sin(\\omega t)$, $U=1\\ \\text{V}$. (a) Impedance v komplexním tvaru. (b) Rezonanční $\\omega_r$. (c) Amplituda $U_C$ při $\\omega_r$. (d) Jak se $U_C$ změní pro $R=1\\ \\Omega$?`+fig('rlc1516',360,200)+'<p class="muted">Exponent u C je na fotce hůř čitelný.</p>',
+   fields:[{l:'ω_r =',ans:10,unit:'rad/s',abs:0.01},{l:'U_C =',ans:100,unit:'V',tol:0.01},{l:'U_C (R=1 Ω) =',ans:1000,unit:'V',tol:0.01}],
+   rub:[['(a) $\\hat Z=R+j(\\omega L-\\frac1{\\omega C})$',2],['(b) $\\omega_r=10$',2,[0]],['(c) 100 V',1,[1]],['(d) 1000 V, 10×',1,[2]]],
+   sol:'<p>$\\omega_r=1/\\sqrt{100\\cdot10^{-4}}=10\\ \\text{rad/s}$. V rezonanci $\\hat Z=R$, $I=0{,}1\\ \\text{A}$, $X_C=\\frac1{10\\cdot10^{-4}}=1000\\ \\Omega$, $U_C=100\\ \\text{V}$. Pro $R=1$: $I=1\\ \\text{A}$, $U_C=1000\\ \\text{V}$.</p>'},
+  {t:'Váhový D/A převodník',src:'zk. 2015/16 #6',ch:10,max:2,task:'Odvoďte z I. KZ výstup sčítačky ($u_0=-R_0\\sum u_i/R_i$) a určete $u_0$ převodníku: rezistory $R$, $2R$, $4R$, …, $64R$ se spínači $S_1$–$S_7$ na $U_{REF}=-100\\ \\text{V}$, ve zpětné vazbě $R_0=R$. Sepnuty jsou $S_1$ ($R$) a $S_3$ ($4R$).',
+   fields:[{l:'u_0 =',ans:125,unit:'V',abs:0.1}],rub:[['odvození a výsledek',2,[0]]],
+   sol:'<p>$u_0=-R\\left(\\frac{-100}{R}+\\frac{-100}{4R}\\right)=100+25=125\\ \\text{V}$ (ideální OZ; reálný by byl omezen napájením).</p>'},
+  {t:'OZ se zpětnovazebním děličem',src:'zk. 2015/16 #7',ch:10,max:6,task:'Součtový člen: OZ se vstupy $u_1$ a $u_\\beta$ přes $R$, ZV $R$ → $u_2$, za ním invertor ($R$, $R$) → $u_3$. Zesilovací člen: OZ s $R_1=R$ na vstupu a $2R$ ve ZV → $u_4$, další stejný stupeň → $u_5$. Zpětná vazba: potenciometrický dělič $u_\\beta=\\beta u_5$. $u_1=0{,}3\\ \\text{V}$, $R=1000\\ \\Omega$, $A=-\\infty$. Určete $u_5$ pro $\\beta=0{,}125$.',
+   fields:[{l:'u_3 = ? (vzorec)',ans:'u1 + uβ',opts:['u1 + uβ','−(u1 + uβ)','u1 − uβ']},{l:'u_5 =',ans:2.4,unit:'V',abs:0.01}],
+   rub:[['$u_2$, $u_3$',2,[0]],['$u_5=4u_3$, $u_\\beta=\\beta u_5$',2],['$u_5=2{,}4\\ \\text{V}$',2,[1]]],
+   sol:'<p>$u_2=-(u_1+u_\\beta)$, $u_3=u_1+u_\\beta$, $u_4=-2u_3$, $u_5=4u_3$. S $u_\\beta=\\beta u_5$: $u_5=\\frac{4u_1}{1-4\\beta}=\\frac{1{,}2}{0{,}5}=2{,}4\\ \\text{V}$.</p>'},
+  {t:'Návrh C z průběhu',src:'zk. 2015/16 #10',ch:5,max:3,task:'$u_C(0)=0$, $R=2\\ \\Omega$, $U_0=4\\ \\text{V}$. V $t=0$ sepne spínač. Sestavte rovnici a určete C tak, aby $u_C(t)=4(1-e^{-0{,}5t})$.'+fig('rcpulse',420,210),
+   fields:[{l:'C =',ans:1,unit:'F',abs:0.01}],rub:[['rovnice $2Cu_C\'+u_C=4$',1],['$C=1\\ \\text{F}$',2,[0]]],
+   sol:'<p>$RCu_C\'+u_C=U_0$, řešení $u_C=U_0(1-e^{-t/RC})$; $RC=1/0{,}5=2$ → $C=1\\ \\text{F}$.</p>'},
+  {t:'RC v komplexní rovině',src:'zk. 2015/16 #11',ch:6,max:2,task:'$u(t)=U\\sin(\\omega t)$, $R=2\\ \\Omega$, $C=1\\ \\text{F}$, $U=10\\ \\text{V}$, $\\omega=1\\ \\text{rad/s}$. Určete ustálené amplitudy $I$, $U_R$, $U_C$.'+fig('rcac',380,210),
+   fields:[{l:'I =',ans:Math.sqrt(20),unit:'A',tol:0.01},{l:'U_R =',ans:2*Math.sqrt(20),unit:'V',tol:0.01},{l:'U_C =',ans:Math.sqrt(20),unit:'V',tol:0.01}],
+   rub:[['amplitudy',2,[0,1,2]]],
+   sol:'<p>$\\hat Z=2-j$, $\\hat I=\\frac{10}{2-j}=4+2j$, $|\\hat I|=\\sqrt{20}=4{,}47\\ \\text{A}$; $\\hat U_R=8+4j$ (8,94 V), $\\hat U_C=-j\\hat I=2-4j$ (4,47 V). Pozor: amplituda je absolutní hodnota fázoru, ne reálná část.</p>'},
+  {t:'Thévenin v komplexním tvaru',src:'zk. 2015/16 #12',ch:6,max:2,task:'$R_1=R_2=4\\ \\Omega$, $L_1=L_2=1\\ \\text{H}$, $u_1=80\\sin(\\omega t)$ V, $u_2=12\\sin(\\omega t)$ V, $\\omega=1\\ \\text{rad/s}$. Větev $R_1L_1$ s $u_1$ a větev $R_2L_2$ s $u_2$ jsou připojeny k uzlům A-B, kde je kondenzátor C. Určete $\\hat Z_i$ a $\\hat U_i$ náhradního zdroje pro C (orientace zdrojů podle obrázku, smyčkový proud $I_x=\\frac{u_1-u_2}{Z_1+Z_2}$).'+fig('th1516',400,210),
+   fields:[{l:'Re Z_i =',ans:2,unit:'Ω',abs:0.01},{l:'Im Z_i =',ans:0.5,unit:'Ω',abs:0.01},{l:'U_i =',ans:46,unit:'V',abs:0.1}],
+   rub:[['$\\hat Z_i=2+0{,}5j$',1,[0,1]],['$\\hat U_i=46\\ \\text{V}$',1,[2]]],
+   sol:'<p>$\\hat Z_1=\\hat Z_2=4+j$, $\\hat Z_i=\\hat Z_1\\|\\hat Z_2=\\frac{4+j}2=2+0{,}5j$. $\\hat I_x=\\frac{80-12}{8+2j}=8-2j$, $\\hat U_i=u_1-\\hat I_x\\hat Z_1=80-(8-2j)(4+j)=80-34=46\\ \\text{V}$ (pro stejné větve je to průměr $\\frac{80+12}2$).</p>'},
+  {t:'Spínání LED tranzistorem',src:'zk. 2015/16 #15',ch:8,max:3,task:'LED má pracovní bod 1,7 V a 20 mA. Rozsvěcí ji mikrokontrolér log. 1 (5 V), proud pinu je omezen na 5 mA, proto spíná NPN tranzistor (LED a $R_L$ v kolektoru na +5 V, $R_B$ z pinu do báze). Tranzistor je plně otevřen při $U_{BE(sat)}=0{,}7\\ \\text{V}$, zesílení asi 50, $U_{CE(sat)}=0{,}2\\ \\text{V}$. Navrhněte $R_L$ a $R_B$.',
+   fields:[{l:'R_L =',ans:155,unit:'Ω',tol:0.01},{l:'R_B,max =',ans:10750,unit:'Ω',tol:0.02},{l:'R_B,min =',ans:860,unit:'Ω',tol:0.01}],
+   rub:[['$R_L=155\\ \\Omega$ (s úbytkem LED)',1,[0]],['rozsah $R_B$ 860 Ω až 10,75 kΩ, zvolená hodnota',2,[1,2]]],
+   sol:'<p>$R_L=\\frac{5-1{,}7-0{,}2}{0{,}02}=155\\ \\Omega$. $I_B\\ge\\frac{20\\ \\text{mA}}{50}=0{,}4\\ \\text{mA}$ → $R_B\\le\\frac{4{,}3}{0{,}4\\ \\text{mA}}=10{,}75\\ \\text{k}\\Omega$; pin max 5 mA → $R_B\\ge860\\ \\Omega$. S rezervou na saturaci např. 2,2 kΩ ($I_B\\approx2\\ \\text{mA}$).</p>'}];}};
+
 /* ---------- náhodné otázky ---------- */
 function rGate(o={}){const kind=o.kind||pick(['NOR','NAND','dAND','dOR']);const R=o.R||(kind[0]==='d'?pick([800,1000,2150,2200,4700]):pick([1000,2200,2400,4700]));const A=o.A??pick([0,5]),B=o.B??pick([0,5]);
   if(kind[0]==='d'){const and=kind==='dAND';const f=(a,b)=>and?(a&b):(a|b);let U,I;if(and){U=(A&&B)?5:0.7;I=U===5?0:4.3/R;}else{U=(A||B)?4.3:0;I=U/R;}
@@ -972,7 +1055,7 @@ const SLOTS=[[rGate,rGate,rCmos,rMeter],[rAC],[rPulse,rDgraf,rPnp],[rOz],[rWave]
 let curEx='A',QS=[],tStart=0,tLim=0,tH=null;
 function fieldHTML(f,id){return f.opts?`<label class="fld" data-id="${id}">${f.l} <select><option value="">–</option>${f.opts.map(o=>`<option>${o}</option>`).join('')}</select></label>`:`<label class="fld" data-id="${id}">${f.l} <input type="text" autocomplete="off" spellcheck="false"> <span>${f.unit||''}</span></label>`;}
 function startEx(){QS=curEx==='G'?SLOTS.map(s=>pick(s)()):EX[curEx].make();
-  $('#runQ').innerHTML=QS.map((q,i)=>`<div class="card qcard"><h3>Otázka č. ${i+1} <span class="muted" style="font-size:15px">(až 11 bodů) · ${q.t}</span>${q.src?` <span class="badge src">${q.src}</span>`:''}</h3><div class="task">${q.task}</div>
+  $('#runQ').innerHTML=QS.map((q,i)=>`<div class="card qcard"><h3>Otázka č. ${i+1} <span class="muted" style="font-size:15px">(až ${q.max||11} bodů) · ${q.t}</span>${q.src?` <span class="badge src">${q.src}</span>`:''}</h3><div class="task">${q.task}</div>
     <div class="anstab"><div class="lbl">Odpovědní tabulka · otázka ${i+1}</div><div class="row">${q.fields.map((f,k)=>fieldHTML(f,`q${i}f${k}`)).join('')}</div></div></div>`).join('');
   drawSchIn($('#runQ'));renderMath($('#runQ'));
   $('#run').classList.remove('hide');$('#setup').classList.add('hide');$('#res').classList.add('hide');$('#resEmpty').classList.remove('hide');
@@ -993,11 +1076,11 @@ function submit(){if(!QS.length)return;window.Postup&&Postup.newAttempt();const 
   $$('#resQ input').forEach(x=>x.addEventListener('input',score));$$('#resQ input[type=checkbox]').forEach(x=>x.addEventListener('change',score));
   $('#sF').textContent=`${nOK}/${nF}`;$('#sTime').textContent=Math.round(used/60000)+' min';
   $('#res').classList.remove('hide');$('#resEmpty').classList.add('hide');$('#run').classList.add('hide');$('#setup').classList.remove('hide');score();$('#vysledky').scrollIntoView();}
-function score(){let tot=0;const rows=[];$$('#resQ .qcard').forEach(c=>{const i=+c.dataset.q;let p=0;c.querySelectorAll('input[type=checkbox]').forEach(x=>{if(x.checked)p+=+x.dataset.p;});p+=+c.querySelector('.adj').value||0;p=Math.max(0,Math.min(11,p));tot+=p;
-  c.querySelector('.qpts').textContent=`${fmt(p)} / 11 b`;rows.push([i,p]);});
-  $('#sS').textContent=fmt(tot);const ok=tot>=27;window.Postup&&Postup.exam(tot,55,ok);$('#sVerdict').className='status '+(ok?'ok':'bad');
-  $('#sVerdict').textContent=ok?`Prošel bys: ${fmt(tot)} b z 55 (minimum 27).`:`Zatím pod hranicí: ${fmt(tot)} b z 55, chybí ${fmt(27-tot)} b do minima 27.`;
-  $('#resTab').innerHTML='<tr><th>Otázka</th><th>Body</th><th>Kapitola</th></tr>'+rows.map(([i,p])=>`<tr><td>${i+1} · ${QS[i].t}</td><td style="color:var(--${p>=8?'postup':p>=5?'tip':'past'})">${fmt(p)} / 11</td><td>${p>=8?'<span class="muted">v pořádku</span>':chl(QS[i].ch)}</td></tr>`).join('');}
+function score(){let tot=0;const rows=[];$$('#resQ .qcard').forEach(c=>{const i=+c.dataset.q;let p=0;c.querySelectorAll('input[type=checkbox]').forEach(x=>{if(x.checked)p+=+x.dataset.p;});p+=+c.querySelector('.adj').value||0;const mx=QS[i].max||11;p=Math.max(0,Math.min(mx,p));tot+=p;
+  c.querySelector('.qpts').textContent=`${fmt(p)} / ${mx} b`;rows.push([i,p,mx]);});
+  const MX=QS.reduce((a,q)=>a+(q.max||11),0),MIN=Math.ceil(MX*27/55);$('#sS').textContent=fmt(tot);$('#sMax').textContent=`z ${MX} (minimum ${MIN})`;const ok=tot>=MIN;window.Postup&&Postup.exam(tot,MX,ok);$('#sVerdict').className='status '+(ok?'ok':'bad');
+  $('#sVerdict').textContent=ok?`Prošel bys: ${fmt(tot)} b z ${MX} (minimum ${MIN}).`:`Zatím pod hranicí: ${fmt(tot)} b z ${MX}, chybí ${fmt(MIN-tot)} b do minima ${MIN}.`;
+  $('#resTab').innerHTML='<tr><th>Otázka</th><th>Body</th><th>Kapitola</th></tr>'+rows.map(([i,p,mx])=>`<tr><td>${i+1} · ${QS[i].t}</td><td style="color:var(--${p>=0.7*mx?'postup':p>=0.45*mx?'tip':'past'})">${fmt(p)} / ${mx}</td><td>${p>=0.7*mx?'<span class="muted">v pořádku</span>':chl(QS[i].ch)}</td></tr>`).join('');}
 
 /* ---------- banka ---------- */
 const BANK=[
@@ -1005,6 +1088,8 @@ const BANK=[
  ['zk. 2/2023 (3. 2.)',[['#1 CMOS hradlo','OR (NOR + invertor)',9],['#2 D/A R-2R 3 bity (0, 1, 1 V)','$u_{out}=0{,}75\\ \\text{V}$',10],['#3 RC impulzy, rovnice','$u_C\'+u_C-u_0=0$; 0,63 V; 0,23 V',5],['#4 RC ($R=1$, $C=1$, $U=2$)','$\\hat I=1+j$, $\\hat U_C=1-j$',6],['#5 dioda: usměrňovač, s $C_f$','4,3 V, vyhlazený průběh',7]]],
  ['zk. 1/2023 (27. 1.)',[['#1 hradlo NOR se dvěma NPN, 2,4 kΩ','C: 0,0,0,1; $U_C=0{,}2\\ \\text{V}$, 2 mA',8],['#2 RLC, rezonance','$\\hat Z=2-j$, $\\omega_r=\\sqrt2$, $U_2=8\\ \\text{V}$',6],['#3 dioda graficky (100, 120, 400 Ω, 5 V)','$U_i=4\\ \\text{V}$, $R_i=200\\ \\Omega$, $I_D\\approx12\\ \\text{mA}$',7],['#4 R-2R s přepínači, $U_0=-4$','−2, −1, …; 2 V; 0,5 V; 2,25 V',10],['#5 dioda: omezovač ±0,7 V','ořez ±0,7 V',7]]],
  ['zk. 2021 (přepis studenta)',[['#1 dioda graficky (stejný obvod jako 1/2023 #3)','$I_D\\approx12\\ \\text{mA}$',7],['#2 RC přechodový děj','$u_C(1)=0{,}63\\ \\text{V}$',5],['#3 sčítačka $5u_1+2u_2+u_3$, $R=1000$','200, 500, 1000 Ω',10],['#4 TTL hradlo, proud $I_{R2}$','NAND; hodnoty R nečitelné',8],['#5 diodové OR, $R=2150$','$U_C=4{,}3\\ \\text{V}$, 2 mA',7]]],
+ ['zk. 2017/18 (2. opravný 1. 2. 2018, skupina B, 8 otázek po 6–7 b; předtermín 15. 12. 2017 měl #4, #5, #7 stejné)',[['#1 most s diodou, Thévenin','$U_i=3\\ \\text{V}$, $R_i=200\\ \\Omega$, $I_D$ z grafu (ne 15 mA!)',2],['#2 PNP BC556 s přepínačem (= 2025 #3); předtermín: NPN, $R_B=30\\ \\text{k}\\Omega$, $R_C=50\\ \\Omega$','$I_B=150\\ \\mu\\text{A}$, $I_C\\approx70\\ \\text{mA}$',8],['#3 TTL se zátěží $R_Z=240\\ \\Omega$','T1 Z, T2 O, T3 Z, T4 O; $I_{RZ}=20\\ \\text{mA}$',8],['#4 RLC $2-j$, $\\omega_r$, $U_2$','$\\omega_r=\\sqrt2$, $U_2=0{,}8\\ \\text{V}$',6],['#5 sčítačka $10u_1+5u_2+2u_3$','100, 200, 500 Ω',10],['#6 CMOS','AND',9],['#7 RC, $\\tau=0{,}1\\ \\text{s}$','$0{,}1u_C\'+u_C-u_0=0$',5],['#8 R-2R (0, 0, 4 V)','2 V',10]]],
+ ['zk. 2015/16 (předtermín 18. 12. 2015, 15 otázek po 2–6 b, výběr)',[['#2 dioda graficky, $U=7{,}5$','$U_i=3\\ \\text{V}$, $R_i=60\\ \\Omega$',7],['#3 zesílení z výstupních charakteristik','$\\Delta U_{CE}/\\Delta U_1\\approx55$',8],['#5 rezonance RLC, $U_C$','$\\omega_r=10$, $U_C=100\\ \\text{V}$',6],['#6 váhový D/A, $U_{REF}=-100$','125 V',10],['#7 smyčka OZ s $\\beta$','$u_5=\\frac{4u_1}{1-4\\beta}=2{,}4\\ \\text{V}$',10],['#10 návrh C z $u_C(t)$','$C=1\\ \\text{F}$',5],['#11 RC fázory','$\\hat I=4+2j$',6],['#12 Thévenin komplexně','$\\hat Z_i=2+0{,}5j$, $U_i=46\\ \\text{V}$',6],['#14 homogenní vedení','$\\rho=\\sqrt{L/C}=100\\ \\Omega$',6],['#15 LED spínaná tranzistorem','$R_L=155\\ \\Omega$, $R_B$ 0,86–10,75 kΩ',8]]],
  ['zk. 2020 (skupina B, 7 otázek po 7–8 b)',[['#1 LED graficky','pracovní bod z grafu',7],['#3 TTL NAND se spínačem','tabulka sepnutých tranzistorů',8],['#4 impedance a $\\omega_r$ obvodu $R_1\\|L$ + C + $R_2$','obecné vztahy',6],['#6 diodové AND, $R=800$','$U_C=0{,}7\\ \\text{V}$, 5,375 mA',7],['#7 RC impulzy (7 b)','jako 2/2023 #3',5]]]];
 function bankHTML(){return BANK.map(([h,rows])=>`<h3>${h}</h3><table class="t"><tr><th>Otázka</th><th>Výsledek</th><th>Kapitola</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${chl(r[2])}</td></tr>`).join('')}</table>`).join('');}
 
@@ -1012,13 +1097,15 @@ function bankHTML(){return BANK.map(([h,rows])=>`<h3>${h}</h3><table class="t"><
 const TR=[['Hradlo (diody / tranzistory)',rGate],['CMOS hradlo',rCmos],['Dělič pro přístroj',rMeter],['Střídavý obvod',rAC],['Přechodový děj RC',rPulse],['Dioda graficky',rDgraf],['PNP graficky',rPnp],['OZ a převodníky',rOz],['Dioda se sinusem',rWave]];
 window.PAGE_INIT=()=>{
   const setName=()=>{$('#exName').textContent=curEx==='G'?'nová náhodná':EX[curEx].name;$$('#setup [data-ex]').forEach(b=>b.classList.toggle('primary',b.dataset.ex===curEx));};
-  $$('#setup [data-ex]').forEach(b=>b.onclick=()=>{curEx=b.dataset.ex;setName();});setName();
+  $$('#setup [data-ex]').forEach(b=>b.onclick=()=>{curEx=b.dataset.ex;setName();$('#mins').value=(EX[curEx]&&EX[curEx].mins)||100;});setName();
   $('#start').onclick=startEx;$('#submit').onclick=submit;$('#abort').onclick=()=>{stopTimer();QS=[];$('#run').classList.add('hide');$('#setup').classList.remove('hide');};
   $('#bank').innerHTML=bankHTML();renderMath($('#bank'));
   initGen(TR.map(([n,f],i)=>({id:'t'+i,name:n,make(){const q=f();return {task:q.task,fields:q.fields,sol:q.sol+`<p class="muted">Kapitola: ${chl(q.ch)}</p>`};}})));
 };
 
 </script>
+<script src="iel_trenink.js"></script>
+<script>addEventListener('load',()=>{const m=()=>{$('#mastery').innerHTML=IELT.masteryHTML();};IELT.mix($('#mixbox'),{onDone:m});m();});</script>
 <script src="../postup.js" data-page="IEL/trenazer"></script>
 </body>
 </html>
