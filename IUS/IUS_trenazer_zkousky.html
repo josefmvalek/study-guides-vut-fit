@@ -899,7 +899,31 @@ const SCN=[
  {name:'Garant, Správce přednášek (přednáška 5)',src:'Přednáška 5, sl. 9–10.',
   objs:[{id:'g',t:':Garant'},{id:'s',t:':SpravcePrednasek'},{id:'u',t:'uml:Prednaska'},{id:'o',t:'omt:Prednaska'}],
   msgs:[{f:'g',t:'s',l:'pridatPrednasku("UML")',num:'1'},{f:'s',t:'u',k:'create',num:'1.1'},{f:'g',t:'s',l:'pridatPrednasku("OMT")',num:'2'},{f:'s',t:'o',k:'create',num:'2.1'}],
-  com:{w:760,h:280,g:[10,40],s:[300,40],u:[560,40],o:[560,200]},cpos:{Garant:[20,40],SpravcePrednasek:[280,40],Prednaska:[560,40]}}];
+  com:{w:760,h:280,g:[10,40],s:[300,40],u:[560,40],o:[560,200]},cpos:{Garant:[20,40],SpravcePrednasek:[280,40],Prednaska:[560,40]}},
+ {name:'Knihovna: Reader, Library, Book, Loan (cvičný scénář)',src:'Cvičný scénář ve stylu zkoušky: dva objekty téže třídy a vytvoření instance.',
+  objs:[{id:'r',t:':Reader'},{id:'l',t:':Library'},{id:'b1',t:'b1:Book'},{id:'b2',t:'b2:Book'},{id:'lo',t:'lo:Loan'}],
+  msgs:[{f:'r',t:'l',l:'borrow(isbn)',num:'1'},{f:'l',t:'b1',l:'isAvailable()',num:'1.1'},{f:'l',t:'b2',l:'isAvailable()',num:'1.2'},{f:'l',t:'lo',k:'create',num:'1.3'},{f:'lo',t:'b2',l:'setBorrowed()',num:'1.3.1'},{f:'r',t:'l',l:'giveBack(lo)',num:'2'},{f:'l',t:'lo',l:'close()',num:'2.1'}],
+  com:{w:760,h:300,r:[10,40],l:[280,40],lo:[560,40],b1:[180,220],b2:[480,220]},cpos:{Reader:[20,40],Library:[240,40],Loan:[500,40],Book:[360,200]}},
+ {name:'E-shop: Customer, Cart, Order, Warehouse (cvičný scénář)',src:'Cvičný scénář ve stylu zkoušky: zprávu posílá i nově vytvořený objekt.',
+  objs:[{id:'c',t:'c:Customer'},{id:'ca',t:'ca:Cart'},{id:'o',t:'o:Order'},{id:'wh',t:'w:Warehouse'}],
+  msgs:[{f:'c',t:'ca',l:'addItem(p)',num:'1'},{f:'ca',t:'wh',l:'reserve(p)',num:'1.1'},{f:'c',t:'ca',l:'checkout()',num:'2'},{f:'ca',t:'o',k:'create',num:'2.1'},{f:'ca',t:'o',l:'setItems(items)',num:'2.2'},{f:'o',t:'wh',l:'ship()',num:'2.3'}],
+  com:{w:760,h:300,c:[10,40],ca:[280,40],o:[560,40],wh:[420,220]},cpos:{Customer:[20,40],Cart:[240,40],Order:[520,40],Warehouse:[380,200]}},
+ {name:'Termostat: Thermostat, Sensor, Heater, Display (cvičný scénář)',src:'Cvičný scénář ve stylu zkoušky: zpráva objektu sobě samému a dva senzory.',
+  objs:[{id:'t',t:':Thermostat'},{id:'s1',t:'s1:Sensor'},{id:'s2',t:'s2:Sensor'},{id:'he',t:':Heater'},{id:'d',t:':Display'}],
+  msgs:[{f:'t',t:'s1',l:'read()',num:'1'},{f:'t',t:'s2',l:'read()',num:'2'},{f:'t',t:'t',l:'average()',num:'3'},{f:'t',t:'he',l:'turnOn()',num:'4'},{f:'t',t:'d',l:'show(temp)',num:'5'}],
+  com:{w:760,h:320,t:[300,40],s1:[20,260],s2:[330,260],he:[580,120],d:[580,250]},cpos:{Thermostat:[260,40],Sensor:[20,40],Heater:[520,20],Display:[520,180]}},
+ {name:'Banka: Client, Bank, Account, Log (cvičný scénář)',src:'Cvičný scénář ve stylu zkoušky: účet posílá zprávu jinému účtu (unární asociace) i sobě.',
+  objs:[{id:'cl',t:':Client'},{id:'bk',t:':Bank'},{id:'a1',t:'a1:Account'},{id:'a2',t:'a2:Account'},{id:'lg',t:'lg:Log'}],
+  msgs:[{f:'cl',t:'bk',l:'transfer(a1, a2, x)',num:'1'},{f:'bk',t:'a1',l:'transferTo(a2, x)',num:'1.1'},{f:'a1',t:'a1',l:'withdraw(x)',num:'1.1.1'},{f:'a1',t:'a2',l:'deposit(x)',num:'1.1.2'},{f:'bk',t:'lg',k:'create',num:'1.2'},{f:'bk',t:'lg',l:'write(text)',num:'1.3'}],
+  com:{w:760,h:320,cl:[10,40],bk:[280,40],lg:[560,40],a1:[180,230],a2:[480,230]},cpos:{Client:[20,40],Bank:[260,40],Log:[520,40],Account:[260,200]}},
+ {name:'Restaurace: Waiter, Order, Kitchen, Cook (cvičný scénář)',src:'Cvičný scénář ve stylu zkoušky: hierarchické číslování do tří úrovní.',
+  objs:[{id:'wa',t:'w:Waiter'},{id:'o',t:'o:Order'},{id:'k',t:':Kitchen'},{id:'c1',t:'c1:Cook'},{id:'c2',t:'c2:Cook'}],
+  msgs:[{f:'wa',t:'o',k:'create',num:'1'},{f:'wa',t:'o',l:'addMeal(m)',num:'2'},{f:'wa',t:'k',l:'submit(o)',num:'3'},{f:'k',t:'c1',l:'prepare(m)',num:'3.1'},{f:'c1',t:'c2',l:'help()',num:'3.1.1'},{f:'k',t:'o',l:'setReady()',num:'3.2'}],
+  com:{w:760,h:320,wa:[10,130],o:[280,30],k:[280,230],c1:[560,130],c2:[560,250]},cpos:{Waiter:[20,40],Order:[260,20],Kitchen:[260,180],Cook:[520,100]}},
+ {name:'Fakulta: Student, Fakulta, Predmet, Zapis (cvičný scénář)',src:'Cvičný scénář ve stylu zkoušky, české názvy jako na přednášce.',
+  objs:[{id:'s',t:'s:Student'},{id:'f',t:':Fakulta'},{id:'p',t:'izp:Predmet'},{id:'z',t:'z:Zapis'}],
+  msgs:[{f:'s',t:'f',l:'zapsat(kod)',num:'1'},{f:'f',t:'p',l:'maVolneMisto()',num:'1.1'},{f:'f',t:'z',k:'create',num:'1.2'},{f:'f',t:'p',l:'pridejStudenta(s)',num:'1.3'},{f:'s',t:'z',l:'potvrdit()',num:'2'}],
+  com:{w:760,h:300,s:[10,40],f:[280,40],p:[560,40],z:[280,220]},cpos:{Student:[20,40],Fakulta:[240,40],Predmet:[500,40],Zapis:[240,200]}}];
 const chLink=n=>{const c=CHF.find(x=>x[0]===n);return c?`<a href="kapitoly/${c[2]}.html">Kapitola ${n} · ${c[1]}</a>`:'';};
 /* ---------- otázka 3: testování nebo výpočet ---------- */
 const Q3=[
