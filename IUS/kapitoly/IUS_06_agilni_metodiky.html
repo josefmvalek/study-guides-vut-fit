@@ -270,7 +270,9 @@ main select{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(
   <a href="#intuice">Intuice</a>
   <a href="#teorie">Teorie</a>
   <a href="#viz">Interaktivně</a>
+  <a href="#priklady">Řešené příklady</a>
   <a href="#pasti">Časté chyby</a>
+  <a href="#procvic">Procvičování</a>
   <a href="#odpovedi">Odpověz vlastními slovy</a>
   <a href="#generator">Generátor úloh</a>
   <a href="#kviz">Kvíz</a>
@@ -279,7 +281,7 @@ main select{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(
   <div class="muted pn" style="font-size:13px">Předchozí: <a href="IUS_05_modely_zivotniho_cyklu.html">5 · Modely životního cyklu</a><br>Další: <a href="IUS_07_pozadavky.html">7 · Požadavky</a><br><a href="../IUS_trenazer_zkousky.html">Trenažér</a> · <a href="../IUS_tahak.html">Tahák</a> · <a href="../index.html">Přehled IUS</a></div>
 </nav>
 <main>
-<div class="mobilebar" id="mbar"><a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#pasti">Chyby</a><a href="#odpovedi">Odpovědi</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a><a href="../index.html">↑ Přehled</a></div>
+<div class="mobilebar" id="mbar"><a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#odpovedi">Odpovědi</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a><a href="../index.html">↑ Přehled</a></div>
 <section id="uvod" class="wrap" data-nav="Co musíš umět" data-short="Úvod">
   <div class="hero">
     <span class="badge">IUS · kapitola 6 z 10</span>
@@ -361,8 +363,37 @@ main select{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(
   </div>
 </section>
 
+<section id="priklady" class="wrap" data-nav="Řešené příklady" data-short="Příklady">
+  <h2><span class="num">04</span>Vzorové odpovědi krok za krokem</h2>
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 1 · Párové programování a refaktorizace (4 b)</div><span class="badge src">zkouška 2024/25 1. t., 2025/26</span></div>
+    <div class="task">Vysvětlete pojmy párové programování a refaktorizace.</div>
+    <div class="step" data-n="1"><b>Zařaď je:</b> obě jsou techniky agilní metodiky XP (extrémní programování). Jedna věta stačí, ale bez ní odpověď visí ve vzduchu.</div>
+    <div class="step" data-n="2"><b>Párové programování:</b> jednu věc programují dva lidé u jednoho počítače, píše jen jeden. Ten, kdo píše, řeší nejlepší implementaci (syntaxe, správnost řádků), druhý hlídá problém z globálnějšího pohledu: bude to fungovat, jaké další testy, jde to zjednodušit? Páry se střídají. Účel: méně chyb, sdílení znalostí, společné vlastnictví kódu.</div>
+    <div class="step" data-n="3"><b>Refaktorizace:</b> úprava existujícího kódu po malých krocích, aby byl návrh jednodušší a efektivnější (odstranit duplicity a nepotřebné části, i změna architektury). <b>Funkcionalita se nemění</b>, a proto se po každém kroku spustí automatické testy.</div>
+    <div class="step final" data-n="4"><b>Za co se strhává:</b> „refaktorizace = oprava chyb“ nebo „přidání funkce“ (to není refaktorizace); párové programování popsané jako „dva programátoři píšou každý svou část“; chybí účel techniky.</div>
+  </div>
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 2 · Průběžná integrace (4 b)</div><span class="badge src">zkouška 2025/26 4. t., 2019/20, 2021/22</span></div>
+    <div class="task">Vysvětlete pojem průběžná integrace a popište její vlastnosti.</div>
+    <div class="step" data-n="1"><b>Definice:</b> průběžné začleňování i malých změn kódu do systému, aby se neodkládala integrace a s ní problémy až na konec vývoje.</div>
+    <div class="step" data-n="2"><b>Jak probíhá:</b> sdílený repozitář zdrojového kódu; automatizované a reprodukovatelné sestavení (build) několikrát denně, při každé změně nebo v plánovaný čas; po sestavení automatizované testy, nová verze musí projít všemi.</div>
+    <div class="step" data-n="3"><b>Vlastnosti a přínos:</b> chyby se najdou hned po změně, kdy je jasné, kdo a co je způsobil; vývojář dostane výsledek sestavení; vždy existuje funkční verze. Vazba na XP (malé verze, testy) a pokračování v DevOps (průběžné nasazování).</div>
+    <div class="step final" data-n="4"><b>Za co se strhává:</b> chybí automatizace (ruční sestavení jednou týdně průběžná integrace není); záměna s průběžným nasazováním; jen výčet nástrojů bez principu.</div>
+  </div>
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 3 · Průběh metodiky Scrum (10 b)</div><span class="badge src">zkouška 2019/20 4. t., 2021/22 5. t.</span></div>
+    <div class="task">Popište průběh vývoje podle metodiky Scrum.</div>
+    <div class="step" data-n="1"><b>Rámec:</b> agilní iterativní a inkrementální metodika, tři fáze: pre-game, development (game) a post-game. Zkoušející chce průběh, ne výčet vlastností.</div>
+    <div class="step" data-n="2"><b>Pre-game:</b> plánování (počáteční Product Backlog seřazený podle priorit, analýza rizik, odhad času a zdrojů, týmy po 5–10 lidech, Scrum Master) a architektonický návrh (doménová analýza, modely, prototypy, architektura, úprava backlogu).</div>
+    <div class="step" data-n="3"><b>Development:</b> opakované sprinty 1–4 týdny stejné délky, výsledkem každého je funkční inkrement. Sprint Planning (cíl sprintu, Sprint Backlog jako podmnožina Product Backlogu) → vývoj s denním 15minutovým Scrum Meetingem (co jsem udělal, jaké mám překážky, co udělám) → Sprint Review (předvedení inkrementu, srovnání s cílem, úprava Product Backlogu, zlepšení procesu).</div>
+    <div class="step" data-n="4"><b>Post-game:</b> integrace inkrementů, testování celého systému, dokumentace, školení, akceptační testy.</div>
+    <div class="step final" data-n="5"><b>Orientačně (odhad, ne oficiální šablona):</b> většina bodů je za sprint se všemi třemi schůzkami a oběma backlogy, zbytek za pre-game a post-game. Odpověď „krátké iterace a denní schůzky“ bez fází a backlogů je jen zlomek.</div>
+  </div>
+</section>
+
 <section id="pasti" class="wrap" data-nav="Časté chyby" data-short="Chyby">
-  <h2><span class="num">04</span>Časté chyby a pasti</h2>
+  <h2><span class="num">05</span>Časté chyby a pasti</h2>
   <div class="box past"><div class="lbl">Past · refaktorizace mění funkce</div>Refaktorizace <b>nemění funkcionalitu</b>, jen strukturu (zpřehlednit, zjednodušit, zefektivnit). Přidání funkce refaktorizace není.</div>
   <div class="box past"><div class="lbl">Past · párové programování = dva píšou</div>Píše jeden; druhý myslí na správnost a koncepci. Role se střídají, páry jsou dynamické.</div>
   <div class="box past"><div class="lbl">Past · průběžná integrace = jen git</div>Repozitář je jen jedna část. Patří k ní automatizované sestavení a automatizované testy mnohokrát denně a informování vývojáře.</div>
@@ -370,24 +401,40 @@ main select{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(
   <div class="box past"><div class="lbl">Past · délky</div>Sprint 1–4 týdny (typicky 2–3), daily 15 minut, tým 5–10. Iterace XP 1–3 týdny, úloha 1–3 dny, story nad 3 týdny se dělí.</div>
 </section>
 
+<section id="procvic" class="wrap" data-nav="Procvičování">
+  <h2><span class="num">06</span>Procvičování</h2>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Tým každý pátek ručně slučuje větve a celé odpoledne opravuje konflikty a rozbité testy. Kterou techniku by měl zavést a proč? <span class="badge src">přednáška 9</span></div>
+    <details class="reveal"><summary>Řešení</summary><div>Průběžnou integraci: změny se začleňují do sdíleného repozitáře několikrát denně, každé začlenění spustí automatické sestavení a testy. Konflikty jsou malé a chyba se najde hned u změny, která ji způsobila.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Kolega „refaktorizoval“ modul a přidal do něj export do PDF. Je to refaktorizace? <span class="badge src">přednáška 9</span></div>
+    <details class="reveal"><summary>Řešení</summary><div>Ne. Refaktorizace mění strukturu kódu, ale ne jeho chování. Přidání exportu je nová funkce. Správně: nejdřív refaktorizovat (testy pořád projdou), pak samostatně přidat funkci s novými testy.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Popište průběh XP: fáze a co přesně se děje v Development Engine. Jaký je výsledek jednoho průchodu? <span class="badge src">zkouška 2019/20, 5. termín</span></div>
+    <details class="reveal"><summary>Řešení</summary><div>Exploration: tým, počáteční user stories s akceptačními testy, systémová metafora, spikes. Development Engine: Planning (odhad stories, zákazník určí priority, výběr do verze, délka iterace 1–3 týdny) → Iterations to Release (stories rozdělené na úlohy po 1–3 dnech, párové programování, testy, průběžná integrace) → Productionizing (regresní a akceptační testy, nasazení) → Maintenance (změny jako nové stories). Výsledek průchodu je verze produktu (inkrement). Death: ukončení, závěrečná dokumentace a vyhodnocení.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Banka chce systém pro 300 vývojářů, požadavky určuje zákon a jsou pevné, rozpočet je dostatečný. Heavyweight, nebo agilní metodika? Zdůvodněte. <span class="badge src">přednášky 8, 9</span></div>
+    <details class="reveal"><summary>Řešení</summary><div>Heavyweight (např. RUP v plné podobě): velký tým, stabilní požadavky, pevný rozsah a dostatečný rozpočet. Prediktivní plánování a rozsáhlá dokumentace tu dávají smysl, protože lidé musí být zastupitelní a výsledek se audituje. Agilní metodika se hodí pro malé týmy, měnící se požadavky a zákazníka, který je ochoten spolupracovat.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Převeďte požadavek „vyhledávání v e-shopu musí být rychlé“ na user story s akceptačním testem. <span class="badge src">přednáška 9 (příklad s náhradami řetězců)</span></div>
+    <details class="reveal"><summary>Řešení</summary><div>Story: „Jako zákazník chci najít zboží podle části názvu, abych nemusel procházet kategorie.“ Akceptační test: „Pro katalog 100 000 položek vrátí dotaz na třípísmenný řetězec první stránku výsledků do 500 ms.“ Podstatné je, že test je měřitelný; „rychle“ ověřit nejde.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>V čem se liší Sprint Review od denního Scrum Meetingu? Kdo se účastní a co je výstupem? <span class="badge src">přednáška 9</span></div>
+    <details class="reveal"><summary>Řešení</summary><div>Scrum Meeting je každý den na 15 minut, jen tým a Scrum Master; tři otázky (hotovo, překážky, plán) a výstupem je odstranění překážek a koordinace. Sprint Review je na konci sprintu s uživateli a managementem: předvede se inkrement, porovná s cílem sprintu a upraví se Product Backlog (hotové, opravy, nové požadavky).</div></details></div>
+</section>
+
 <section id="odpovedi" class="wrap" data-nav="Odpověz vlastními slovy" data-short="Odpovědi">
-  <h2><span class="num">05</span>Odpověz vlastními slovy</h2>
+  <h2><span class="num">07</span>Odpověz vlastními slovy</h2>
   <div id="answers"></div>
 </section>
 
 <section id="generator" class="wrap" data-nav="Generátor úloh" data-short="Generátor">
-  <h2><span class="num">06</span>Generátor úloh</h2>
+  <h2><span class="num">08</span>Generátor úloh</h2>
   <div class="card gen" id="gen"></div>
 </section>
 
 <section id="kviz" class="wrap" data-nav="Kvíz">
-  <h2><span class="num">07</span>Rychlý kvíz</h2>
+  <h2><span class="num">09</span>Rychlý kvíz</h2>
   <div class="quiz" id="quiz"></div>
   <div class="score" id="qscore">Skóre: 0 / 0</div>
 </section>
 
 <section id="shrnuti" class="wrap" data-nav="Tahák kapitoly" data-short="Tahák">
-  <h2><span class="num">08</span>Tahák kapitoly</h2>
+  <h2><span class="num">10</span>Tahák kapitoly</h2>
   <div class="sumgrid">
     <div class="box veta"><div class="lbl">Scrum</div>pre-game: Product Backlog, rizika, týmy 5–10, Scrum Master, architektura<br>sprint 1–4 týdny: planning (Sprint Backlog) → vývoj + daily 15 min (hotovo? překážky? co dál?) → review (inkrement, úprava backlogu)<br>post-game: integrace, testy, dokumentace, školení, akceptace</div>
     <div class="box postup"><div class="lbl">XP</div>Exploration: tým, user stories, metafora, spikes<br>Development Engine: Planning → Iterations to Release → Productionizing → Maintenance; výsledek = verze (inkrement)<br>Death: uzavření, dokumentace, poučení</div>

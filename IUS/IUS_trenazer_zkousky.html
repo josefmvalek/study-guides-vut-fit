@@ -299,7 +299,7 @@ pre.code{white-space:pre}
     <div><b>6 otázek</b>: 4 + 4 + ~10 + ~12 + 10 + 20 b</div>
     <div>Povoleno: propiska, pití, hodinky</div>
   </div>
-  <p class="hint">Zkouška se píše na papír. Tady si odpovědi piš do polí nebo na papír vedle, diagramy kresli na papír. Po odevzdání se u každé otázky ukáže vzorové řešení a bodovací šablona; body si zaškrtáš sám. Nic se neukládá.</p>
+  <p class="hint">Zkouška se píše na papír. Tady si odpovědi piš do polí nebo na papír vedle, diagramy kresli na papír. Po odevzdání se u každé otázky ukáže vzorové řešení a bodovací šablona; body si zaškrtáš sám. Výsledek se uloží do „Tvoje pokusy“ a otázky pod 60 % do opakování chyb; text odpovědí se neukládá.</p>
   <div class="tabs" id="mode"><button data-m="rnd" class="on">Nová náhodná zkouška</button><button data-m="A">Zkouška 2. 1. 2025</button><button data-m="B">Zkouška 9. 1. 2026</button><button data-m="one">Trénink jedné otázky</button></div>
   <div id="oneBar" class="tabs" style="display:none"><button data-t="t">Otázka 1–2 · teorie</button><button data-t="3">Otázka 3 · testování / výpočet</button><button data-t="4">Otázka 4 · model / metodika</button><button data-t="5">Otázka 5 · převod diagramů</button><button data-t="6">Otázka 6 · ER diagram</button></div>
   <div class="ctl" id="ctl"><span class="timer" id="tm">106:00</span><button class="primary" id="tStart">Spustit čas</button><label>minut <input type="text" class="setin" id="tMin" value="106"></label><span class="sp"></span><button id="submit" class="primary">Odevzdat a ukázat řešení</button></div>
@@ -533,7 +533,7 @@ function initCards(rootId,cards){const root=document.getElementById(rootId);if(!
 /* ===== odpověď vlastními slovy + bodovací šablona ===== */
 function initAnswers(rootId,list){const root=document.getElementById(rootId);if(!root)return;
   root.innerHTML=list.map((q,k)=>`<div class="ans" data-k="${k}"><div class="qq">${q.q} <span class="badge">${q.pts} b</span>${q.src?` <span class="badge src">${q.src}</span>`:''}</div>
-   <textarea placeholder="Napiš odpověď celými větami, jako u zkoušky. Nic se neukládá."></textarea>
+   <textarea placeholder="Napiš odpověď celými větami, jako u zkoušky. Text se neukládá."></textarea>
    <button class="primary sm">Ukázat vzorovou odpověď a šablonu</button>
    <div class="model"><div class="box postup" style="margin:6px 0"><div class="lbl">Vzorová odpověď</div>${q.model}</div>
    <div class="rub"><div class="muted" style="font-size:14px">Zaškrtni, co ve tvé odpovědi je (bodovací šablona):</div>${q.rubric.map(r=>`<label><input type="checkbox" data-p="${r[0]}"><span><b>${r[0]} b</b> · ${r[1]}</span></label>`).join('')}

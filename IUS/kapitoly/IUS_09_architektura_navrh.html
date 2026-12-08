@@ -277,7 +277,9 @@ main select{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(
   <a href="#intuice">Intuice</a>
   <a href="#teorie">Teorie</a>
   <a href="#viz">Interaktivně</a>
+  <a href="#priklady">Řešené příklady</a>
   <a href="#pasti">Časté chyby</a>
+  <a href="#procvic">Procvičování</a>
   <a href="#odpovedi">Odpověz vlastními slovy</a>
   <a href="#generator">Generátor úloh</a>
   <a href="#kviz">Kvíz</a>
@@ -286,7 +288,7 @@ main select{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(
   <div class="muted pn" style="font-size:13px">Předchozí: <a href="IUS_08_spolehlivost_sla.html">8 · Spolehlivost, dostupnost, SLA</a><br>Další: <a href="IUS_10_pravo_kvalita.html">10 · Právo a kvalita</a><br><a href="../IUS_trenazer_zkousky.html">Trenažér</a> · <a href="../IUS_tahak.html">Tahák</a> · <a href="../index.html">Přehled IUS</a></div>
 </nav>
 <main>
-<div class="mobilebar" id="mbar"><a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#pasti">Chyby</a><a href="#odpovedi">Odpovědi</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a><a href="../index.html">↑ Přehled</a></div>
+<div class="mobilebar" id="mbar"><a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#odpovedi">Odpovědi</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a><a href="../index.html">↑ Přehled</a></div>
 <section id="uvod" class="wrap" data-nav="Co musíš umět" data-short="Úvod">
   <div class="hero">
     <span class="badge">IUS · kapitola 9 z 10</span>
@@ -403,8 +405,37 @@ self.clients->select(c: Customer | c.age > 50)</pre>
   </div>
 </section>
 
+<section id="priklady" class="wrap" data-nav="Řešené příklady" data-short="Příklady">
+  <h2><span class="num">04</span>Vzorové odpovědi krok za krokem</h2>
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 1 · Architektura MVC (6 b)</div><span class="badge src">zkouška 2019/20, otázka 2</span></div>
+    <div class="task">Popište architekturu Model-View-Controller, kdy ji použít, její výhody a nevýhody.</div>
+    <div class="step" data-n="1"><b>Účel:</b> architektonický vzor, který odděluje prezentaci a interakci od systémových dat.</div>
+    <div class="step" data-n="2"><b>Role:</b> <b>Model</b> zapouzdřuje data a stav a informuje pohledy o změnách. <b>View</b> zobrazuje model a posílá události uživatele řadiči. <b>Controller</b> na základě akcí uživatele mění model a vybírá pohledy. Příklad z webu: model = databáze a business logika, view = stránky a formuláře, controller = zpracování HTTP požadavků a validace.</div>
+    <div class="step" data-n="3"><b>Kdy použít:</b> víc způsobů zobrazení a interakce nad stejnými daty, nebo když budoucí požadavky na zobrazení nejsou známé.</div>
+    <div class="step" data-n="4"><b>Výhody a nevýhody:</b> data a reprezentace se mění nezávisle, snadno se přidá další pohled. Nevýhoda: režie a složitost navíc u jednoduchých modelů a interakcí.</div>
+    <div class="step final" data-n="5"><b>Bonus, který ukáže porozumění:</b> model o pohledech neví, a přesto je musí aktualizovat. Řeší to návrhový vzor <b>Observer</b> (subjekt = model, pozorovatelé = pohledy, attach/detach/notify → update).</div>
+  </div>
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 2 · Acyclic Dependencies Principle (6 b)</div><span class="badge src">zkouška 2019/20, otázka 1</span></div>
+    <div class="task">Vysvětlete princip ADP. Jak lze odstranit cyklus závislostí mezi balíky? Uveďte příklad.</div>
+    <div class="step" data-n="1"><b>Princip:</b> závislosti mezi balíky nesmí tvořit cyklus. Cíl je minimum závislostí, a tedy jednodušší údržba a vydávání verzí.</div>
+    <div class="step" data-n="2"><b>Proč cyklus vadí:</b> všechny balíky v cyklu závisí na všech. Změna v jednom znamená přeložit, otestovat a vydat všechny, a nejde je vydávat odděleně.</div>
+    <div class="step" data-n="3"><b>Odstranění pomocí DIP:</b> příklad: <code>GUI → Logika → GUI</code> (logika volá třídu z GUI kvůli oznámení). Do balíku Logika se přidá rozhraní <code>Notifier</code>, Logika volá jen ho a třída v GUI ho implementuje. Hrana Logika → GUI se otočí na GUI → Logika a cyklus zmizí.</div>
+    <div class="step final" data-n="4"><b>Za co se strhává:</b> jen definice bez postupu odstranění; „cyklus odstraníme sloučením balíků“ bez zmínky o rozhraní; chybí příklad.</div>
+  </div>
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 3 · OCL s triviálním příkladem (4 b)</div><span class="badge src">zkouška 2019/20, otázka 4</span></div>
+    <div class="task">Popište jazyk OCL a uveďte triviální příklad.</div>
+    <div class="step" data-n="1"><b>Proč existuje:</b> UML graficky nezachytí všechna omezení a slovní poznámka je nejednoznačná. OCL je formální deklarativní jazyk, součást standardu UML (OMG), není to programovací jazyk.</div>
+    <div class="step" data-n="2"><b>Typy omezení:</b> invariant (platí vždy pro všechny instance), precondition (před operací), postcondition (po operaci), guard (před přechodem mezi stavy). Dál počáteční hodnoty a dotazy.</div>
+    <div class="step" data-n="3"><b>Příklad:</b> <code>context Customer inv: age &gt;= 18</code> a <code>context Account::withdraw(x: Real) pre: x &gt; 0 and x &lt;= balance</code>.</div>
+    <div class="step final" data-n="4"><b>Pozor:</b> u příkladu vždy uveď <code>context</code> a typ omezení (inv, pre, post). Příklad bez kontextu je neúplný.</div>
+  </div>
+</section>
+
 <section id="pasti" class="wrap" data-nav="Časté chyby" data-short="Chyby">
-  <h2><span class="num">04</span>Časté chyby a pasti</h2>
+  <h2><span class="num">05</span>Časté chyby a pasti</h2>
   <div class="box past"><div class="lbl">Past · model volá konkrétní pohled</div>V MVC model nezná konkrétní pohledy. Upozorňuje je přes rozhraní Observer (notify → update), pohledy si data samy vyžádají.</div>
   <div class="box past"><div class="lbl">Past · ADP o třídách</div>ADP mluví o závislostech mezi <b>balíky</b>. A nestačí říct „nesmí být cykly“: dodej proč (cyklus = všechny balíky v něm se musí testovat a vydávat spolu) a jak cyklus odstranit (DIP).</div>
   <div class="box past"><div class="lbl">Past · OCL je programovací jazyk</div>Není. Je deklarativní, popisuje podmínky nad modelem a nemá vedlejší efekty.</div>
@@ -412,24 +443,40 @@ self.clients->select(c: Customer | c.age > 50)</pre>
   <div class="box past"><div class="lbl">Past · prázdný příklad OCL</div>„Triviální příklad“ znamená celý zápis s <code>context</code>, typem omezení (<code>inv</code>, <code>pre</code>, <code>post</code>) a výrazem, např. <code>context Customer inv: age &gt;= 18</code>.</div>
 </section>
 
+<section id="procvic" class="wrap" data-nav="Procvičování">
+  <h2><span class="num">06</span>Procvičování</h2>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Napište v OCL: zákazník má nejvýš 5 otevřených objednávek. <span class="badge src">přednáška 5</span></div>
+    <details class="reveal"><summary>Řešení</summary><div><code>context Customer inv: orders-&gt;select(o: Order | o.isOpen)-&gt;size() &lt;= 5</code>. Invariant, protože to platí vždy pro každou instanci.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Ke každému principu přiřaď porušení: (a) třída <code>Report</code> počítá data, formátuje PDF i posílá e-mail; (b) rozhraní <code>Printer</code> má metody print, scan, fax a jednoduchá tiskárna musí scan a fax implementovat prázdně; (c) <code>OrderService</code> vytváří přímo <code>new MySqlDatabase()</code>. <span class="badge src">přednáška 4</span></div>
+    <details class="reveal"><summary>Řešení</summary><div>(a) SRP: tři důvody ke změně v jedné třídě. (b) ISP: klient závisí na metodách, které nepoužívá; rozdělit na menší rozhraní. (c) DIP: závislost na konkrétní třídě; má záviset na rozhraní <code>Database</code>, implementaci dodat zvenku.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Balíky: <code>Objednavky → Platby → Notifikace → Objednavky</code>. Najděte problém a navrhněte opravu. <span class="badge src">ADP, zkouška 2019/20</span></div>
+    <details class="reveal"><summary>Řešení</summary><div>Porušení ADP: cyklus tří balíků, změna kteréhokoli vynutí nové vydání všech. Oprava přes DIP: hranu <code>Notifikace → Objednavky</code> otočíme. Do balíku Notifikace vložíme rozhraní (např. <code>ZdrojUdalosti</code>), které Objednavky implementují; Notifikace pak závisí jen na svém rozhraní.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Proč je <code>Ctverec extends Obdelnik</code> se settery <code>setSirka</code> a <code>setVyska</code> porušením LSP? Jak to opravit? <span class="badge src">přednáška 4 (obdoba kružnice a elipsy)</span></div>
+    <details class="reveal"><summary>Řešení</summary><div>Kód pro obdélník předpokládá, že po <code>setSirka(5); setVyska(2)</code> je plocha 10. Čtverec musí držet stranu stejnou, plocha vyjde 4, kontrakt předka je porušen a potomek není zaměnitelný. Oprava: neměnné objekty bez setterů (rozměry jen v konstruktoru), nebo společné rozhraní <code>Tvar</code> bez dědičnosti mezi nimi.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Aplikace ukazuje stejná data jako tabulku, graf a export do CSV. Navrhněte MVC a popište, jak se graf dozví o změně dat. <span class="badge src">přednášky 5, 6</span></div>
+    <details class="reveal"><summary>Řešení</summary><div>Model drží data a seznam pozorovatelů. Tabulka, graf a CSV export jsou pohledy, řadič zpracuje úpravu v tabulce a zavolá model. Model po změně zavolá <code>notify()</code>, ta pošle <code>update()</code> všem registrovaným pohledům (Observer), a graf se překreslí. Model přitom zná jen rozhraní pozorovatele, ne konkrétní třídy.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Napište pre- a postcondition pro operaci <code>Account::withdraw(x: Real)</code>. <span class="badge src">přednáška 5</span></div>
+    <details class="reveal"><summary>Řešení</summary><div><code>context Account::withdraw(x: Real)<br>pre: x &gt; 0 and x &lt;= balance<br>post: balance = balance@pre - x</code>. Postcondition používá <code>@pre</code> pro hodnotu před voláním.</div></details></div>
+</section>
+
 <section id="odpovedi" class="wrap" data-nav="Odpověz vlastními slovy" data-short="Odpovědi">
-  <h2><span class="num">05</span>Odpověz vlastními slovy</h2>
+  <h2><span class="num">07</span>Odpověz vlastními slovy</h2>
   <div id="answers"></div>
 </section>
 
 <section id="generator" class="wrap" data-nav="Generátor úloh" data-short="Generátor">
-  <h2><span class="num">06</span>Generátor úloh</h2>
+  <h2><span class="num">08</span>Generátor úloh</h2>
   <div class="card gen" id="gen"></div>
 </section>
 
 <section id="kviz" class="wrap" data-nav="Kvíz">
-  <h2><span class="num">07</span>Rychlý kvíz</h2>
+  <h2><span class="num">09</span>Rychlý kvíz</h2>
   <div class="quiz" id="quiz"></div>
   <div class="score" id="qscore">Skóre: 0 / 0</div>
 </section>
 
 <section id="shrnuti" class="wrap" data-nav="Tahák kapitoly" data-short="Tahák">
-  <h2><span class="num">08</span>Tahák kapitoly</h2>
+  <h2><span class="num">10</span>Tahák kapitoly</h2>
   <div class="sumgrid">
     <div class="box veta"><div class="lbl">MVC</div>Model: data a stav, oznamuje změny<br>View: zobrazuje, posílá události<br>Controller: mění model podle akcí, vybírá view<br>+ více pohledů, nezávislé změny · − režie<br>Observer: 1:N, notify → update</div>
     <div class="box postup"><div class="lbl">Principy</div>SRP jedna zodpovědnost · OCP rozšiřuj, neupravuj · LSP potomek dodrží kontrakt · ISP malá rozhraní · DIP závisej na abstrakci · ADP bez cyklů mezi balíky (odstraň DIP) · DRY neopakuj kód</div>
