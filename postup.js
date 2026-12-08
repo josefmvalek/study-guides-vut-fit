@@ -153,6 +153,8 @@ a.pp-btn{text-decoration:none;display:inline-flex;align-items:center;justify-con
 .pp-top .pp-sep{color:#4a5266}
 .pp-top .pp-cur{color:#c9ced8;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42ch}
 .pp-top .pp-sp{flex:1}
+.pp-top .pp-rvi{display:none}
+@media(max-width:560px){.pp-top{flex-wrap:nowrap;gap:2px;padding:6px 8px}.pp-top .pp-tb{padding:0 8px;min-height:40px}.pp-top .pp-cur{display:none}.pp-top .pp-sep:has(+.pp-cur){display:none}.pp-top .pp-rvt{display:none}.pp-top .pp-rvi{display:inline;font-size:17px}.pp-top .pp-menu span{display:none}}
 .pp-fab{position:fixed;left:14px;bottom:14px;z-index:40;display:none;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:99px;background:#1c202b;color:#e6e8ee;border:1px solid #343b4d;box-shadow:0 8px 24px rgba(0,0,0,.4);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
 .pp-fab.on{display:inline-flex}
 .pp-fab:hover{border-color:var(--pp,#7aa2f7)}
@@ -494,7 +496,7 @@ function initTopbar(){
     ${s?`<span class="pp-sep">›</span><a class="pp-tb pp-sj" href="${ROOTP}${s}/index.html" style="color:${SUBJ[s].c}">${s}</a>`:''}
     ${pageLabel()?`<span class="pp-sep">›</span><span class="pp-cur">${esc(pageLabel())}</span>`:''}
     <span class="pp-sp"></span>${pn}
-    <a class="pp-tb pp-rv" href="${ROOTP}opakovani.html${s?'#'+s:''}" title="Opakování chyb">Opakování${due?` <span class="pp-badge">${due}</span>`:''}</a>
+    <a class="pp-tb pp-rv" href="${ROOTP}opakovani.html${s?'#'+s:''}" title="Opakování chyb" aria-label="Opakování chyb"><span class="pp-rvi" aria-hidden="true">↻</span><span class="pp-rvt">Opakování</span>${due?` <span class="pp-badge">${due}</span>`:''}</a>
     <button type="button" class="pp-tb pp-menu" aria-haspopup="dialog" title="Všechny předměty a kapitoly (klávesa M)">☰<span> Menu</span></button>`;
   document.body.prepend(bar);
   bar.querySelector('.pp-menu').onclick=()=>openNav();
@@ -502,7 +504,7 @@ function initTopbar(){
   const fab=document.createElement('button');fab.type='button';fab.className='pp-fab';fab.innerHTML='☰ <span>Menu</span>';fab.title='Všechny předměty a kapitoly (klávesa M)';fab.onclick=()=>openNav();
   document.body.appendChild(fab);
   const io=new IntersectionObserver(es=>{fab.classList.toggle('on',!es[0].isIntersecting);});io.observe(bar);
-  subs.push(()=>{const b=bar.querySelector('.pp-rv');const n=rvDue().length;b.innerHTML='Opakování'+(n?` <span class="pp-badge">${n}</span>`:'');});
+  subs.push(()=>{const b=bar.querySelector('.pp-rv');const n=rvDue().length;b.innerHTML='<span class="pp-rvi" aria-hidden="true">↻</span><span class="pp-rvt">Opakování</span>'+(n?` <span class="pp-badge">${n}</span>`:'');});
 }
 
 /* ---------- export / import ---------- */
