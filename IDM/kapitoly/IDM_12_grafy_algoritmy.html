@@ -191,6 +191,9 @@ table.op.click td{cursor:pointer}
 .edge.cand line{stroke:var(--tip);stroke-width:2.6;stroke-dasharray:6 4}
 .edge.off line{stroke:#2a2f3c}
 .edge text{fill:var(--muted);font:600 13px Inter,system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+.guess .vertex,.guess .edge{cursor:pointer}.guess .edge line.hit{stroke:transparent;stroke-width:16;stroke-dasharray:none}.guess .vertex:hover circle{stroke:var(--def)}.guess .edge:hover line:not(.hit){stroke:var(--def)}
+.vertex.bad circle,.edge.bad line:not(.hit){stroke:var(--past)!important;stroke-width:3}
+#aScore{font-weight:600}
 .edge.on text{fill:var(--postup)}
 .edge rect{fill:#0c0e13}
 .tagv{font:600 12px Inter,system-ui,sans-serif;fill:var(--tip);text-anchor:middle}
@@ -305,9 +308,9 @@ table.dj td.gone{color:#3a4050}
   <h2 class="wrap"><span class="num">03</span>Interaktivně</h2>
   <div class="viz">
     <h3 style="margin-top:0">Krokovač algoritmů</h3>
-    <p class="muted" style="margin-top:0">Zelené hrany = hotový strom / cesta, oranžově čárkované = právě zkoumané. U vrcholů jsou dočasné vzdálenosti (Dijkstra) nebo pořadí přidání (kostra). Grafy ze zkoušek mají písmena doplněná, aby šly popsat; „náhodný graf“ vytvoří nový rovinný graf.</p>
+    <p class="muted" style="margin-top:0">Zelené hrany = hotový strom / cesta, oranžově čárkované = právě zkoumané. U vrcholů jsou dočasné vzdálenosti (Dijkstra) nebo pořadí přidání (kostra). Grafy ze zkoušek mají písmena doplněná, aby šly popsat; „náhodný graf“ vytvoří nový rovinný graf. Tlačítkem 🎯 <b>Hádej další krok</b> klikáš do grafu sám (Dijkstra: další hotový vrchol, kostra: další přidaná hrana) a krokovač tě opraví.</p>
     <div class="opsbar"><select id="aG"><option value="g252">zkouška 25-2/7a</option><option value="g251">zkouška 25-1/7a</option><option value="rnd">náhodný graf</option></select><select id="aAlg"><option value="dij">Dijkstra A → B</option><option value="jar">Jarník (z A)</option><option value="kru">Kruskal</option></select><button id="aNew" class="ghost">Nový náhodný</button></div>
-    <div class="toggles"><button class="primary" id="aStep">Další krok</button><button id="aAll">Až do konce</button><button class="ghost" id="aRe">Od začátku</button></div>
+    <div class="toggles"><button class="primary" id="aStep">Další krok</button><button id="aAll">Až do konce</button><button class="ghost" id="aRe">Od začátku</button><button id="aGuess" title="Klikáním do grafu tipuj, co algoritmus udělá dál">🎯 Hádej další krok</button><span id="aScore" class="muted"></span></div>
     <svg id="aSvg" class="svgbox" viewBox="0 0 880 560"></svg>
     <div class="vgrid" style="margin-top:8px"><div id="aLog" style="overflow-x:auto"></div><div class="panel" id="aOut"></div></div>
   </div>
@@ -663,7 +666,7 @@ function randG(rows=3,cols=4,W=880,H=560){const L='ACDEFGHIJKLMNOPQRS'.split('')
 const ek=e=>e.u+'-'+e.v;
 (function(){
   let G,alg,k=0,res=null;
-  function setup(){const g=$('#aG').value;if(g==='rnd'){if(!window._rg)window._rg=randG();G=window._rg;}else G=mkG(EXG[g]);alg=$('#aAlg').value;k=0;
+  function setup(){const g=$('#aG').value;if(g==='rnd'){if(!window._rg)window._rg=randG();G=window._rg;}else G=mkG(EXG[g]);alg=$('#aAlg').value;k=0;msg='';good=bad=0;score&&score();
     if(alg==='dij')res=dijkstra(G,'A');else if(alg==='jar')res=jarnik(G,'A');else res=kruskal(G);draw();}
   function draw(){const V=G.V.map(v=>v.id);let hl={},tags={},log='',out='';
     if(alg==='dij'){const L=res.log.slice(0,k);const last=L[L.length-1];const done=last?last.done:[];
@@ -683,8 +686,36 @@ const ek=e=>e.u+'-'+e.v;
       out=fin?`<p class="ok"><b>Hotovo:</b> ${res.T.length} hran ($n-1=${G.V.length-1}$), váha $${res.w}$.</p>`:last?`<p>Krok ${k}: hrana $${last.e.u}${last.e.v}$ (${last.e.w}) ${alg==='kru'&&!last.take?'<b class="bad">přeskočena (kružnice)</b>':'přidána'}. Váha zatím ${w}.</p>`:'<p>Klikni na „Další krok“.</p>';
       log='<table class="dj"><tr><th>#</th><th>hrana</th><th>váha</th>'+(alg==='kru'?'<th>akce</th>':'')+'</tr>'+L.map((s,i)=>`<tr><td>${i+1}</td><td>${s.e.u}${s.e.v}</td><td>${s.e.w}</td>${alg==='kru'?`<td class="${s.take?'fix':'gone'}">${s.take?'přidat':'kružnice'}</td>`:''}</tr>`).join('')+'</table>';}
     drawGraph($('#aSvg'),G,{vb:'0 0 880 560',hl,tags:alg==='dij'?tags:undefined,r:17});
-    $('#aLog').innerHTML=log;$('#aOut').innerHTML=out;renderMath($('#aOut'));}
-  $('#aStep').onclick=()=>{if(k<res.log.length){k++;draw();}};$('#aAll').onclick=()=>{k=res.log.length;if(alg==='dij'){const i=res.log.findIndex(s=>s.u==='B');k=i+1;}draw();};$('#aRe').onclick=()=>{k=0;draw();};
+    if(guess&&msg)out=msg+out;
+    $('#aLog').innerHTML=log;$('#aOut').innerHTML=out;renderMath($('#aOut'));bindGuess();}
+  /* ---- režim „Hádej další krok“ ---- */
+  let guess=false,msg='',good=0,bad=0;
+  const doneNow=()=>alg==='dij'?(k?res.log[k-1].done:[]):[];
+  const finished=()=>alg==='dij'?doneNow().includes('B')||k>=res.log.length:k>=res.log.length;
+  function score(){$('#aScore').textContent=guess?`správně ${good} · chybně ${bad}`:'';}
+  function verdict(ok,text){if(ok)good++;else bad++;msg=`<p class="${ok?'ok':'bad'}"><b>${ok?'Správně.':'Ne.'}</b> ${text}</p>`;score();}
+  function bindGuess(){const svg=$('#aSvg');svg.classList.toggle('guess',guess&&!finished());if(!guess||finished())return;
+    const vs=svg.querySelectorAll('g.vertex'),es=svg.querySelectorAll('g.edge');
+    if(alg==='dij')vs.forEach((g,i)=>g.onclick=()=>pickV(G.V[i].id,g));
+    else es.forEach((g,i)=>{const l=g.querySelector('line');const h=l.cloneNode();h.setAttribute('class','hit');g.insertBefore(h,l);g.onclick=()=>pickE(G.E[i],g);});}
+  function pickV(v,g){const step=res.log[k],done=doneNow();const d=k?res.log[k-1].d:Object.fromEntries(G.V.map(x=>[x.id,x.id==='A'?0:Infinity]));
+    if(done.includes(v)){g.classList.add('bad');msg='<p class="bad">$'+v+'$ už je hotový, vyber nehotový vrchol.</p>';$('#aOut').innerHTML=msg;renderMath($('#aOut'));return;}
+    const min=d[step.u];if(d[v]===min){verdict(true,v===step.u?`Nejmenší dočasná vzdálenost má $${v}$ ($d=${min===Infinity?'∞':min}$).`:`$${v}$ má také nejmenší $d=${min}$, obě volby jsou správně. Krokovač pokračuje s $${step.u}$.`);k++;draw();}
+    else{verdict(false,`$d(${v})=${d[v]===Infinity?'\\infty':d[v]}$, ale nehotový $${step.u}$ má menší $d=${min}$. Vždy ber nejmenší dočasnou hodnotu.`);g.classList.add('bad');$('#aOut').innerHTML=msg;renderMath($('#aOut'));}}
+  function pickE(e,g){
+    if(alg==='jar'){const step=res.log[k];const inT=new Set(k?res.log[k-1].inT:['A']);const cross=x=>inT.has(x.u)!==inT.has(x.v);
+      if(cross(e)&&e.w===step.e.w){verdict(true,e===step.e?`Hrana $${e.u}${e.v}$ (${e.w}) je nejlevnější hrana ven ze stromu.`:`$${e.u}${e.v}$ má stejnou váhu ${e.w} jako $${step.e.u}${step.e.v}$, obě jsou správně. Krokovač bere $${step.e.u}${step.e.v}$.`);k++;draw();}
+      else{verdict(false,!cross(e)?(inT.has(e.u)?`Oba konce $${e.u}${e.v}$ už jsou ve stromu, vznikla by kružnice.`:`Hrana $${e.u}${e.v}$ nevede ze stromu, Jarník roste jen od už připojených vrcholů.`):`Z hran ven ze stromu je levnější $${step.e.u}${step.e.v}$ (${step.e.w}).`);g.classList.add('bad');$('#aOut').innerHTML=msg;renderMath($('#aOut'));}
+      return;}
+    /* Kruskal: tipuje se další PŘIDANÁ hrana, přeskočené se projdou samy */
+    let j=k;while(j<res.log.length&&!res.log[j].take)j++;const step=res.log[j];if(!step)return;
+    const taken=new Set(res.log.slice(0,k).filter(s=>s.take).map(s=>s.e));
+    const par={};G.V.forEach(v=>par[v.id]=v.id);const f=x=>par[x]===x?x:(par[x]=f(par[x]));taken.forEach(t=>{par[f(t.u)]=f(t.v);});
+    const cyc=f(e.u)===f(e.v);
+    if(!taken.has(e)&&!cyc&&e.w===step.e.w){const skipped=res.log.slice(k,j).map(s=>s.e.u+s.e.v);verdict(true,(e===step.e?`Hrana $${e.u}${e.v}$ (${e.w}) je nejlevnější, která neuzavře kružnici.`:`$${e.u}${e.v}$ má stejnou váhu ${e.w} jako $${step.e.u}${step.e.v}$, obě jsou správně. Krokovač bere $${step.e.u}${step.e.v}$.`)+(skipped.length?` Přeskočené kvůli kružnici: ${skipped.join(', ')}.`:''));k=j+1;draw();}
+    else{verdict(false,taken.has(e)?'Tahle hrana už v kostře je.':cyc?`$${e.u}${e.v}$ by uzavřela kružnici.`:`Je tu levnější použitelná hrana, např. $${step.e.u}${step.e.v}$ (${step.e.w}).`);g.classList.add('bad');$('#aOut').innerHTML=msg;renderMath($('#aOut'));}}
+  $('#aGuess').onclick=()=>{guess=!guess;good=bad=0;msg=guess?`<p class="muted">${alg==='dij'?'Klikni na vrchol, který bude hotový jako další.':alg==='jar'?'Klikni na hranu, kterou Jarník přidá jako další.':'Klikni na hranu, kterou Kruskal přidá jako další (přeskočené se doplní samy).'}</p>`:'';$('#aGuess').classList.toggle('primary',guess);$('#aStep').classList.toggle('primary',!guess);score();draw();};
+  $('#aStep').onclick=()=>{msg='';if(k<res.log.length){k++;draw();}};$('#aAll').onclick=()=>{k=res.log.length;if(alg==='dij'){const i=res.log.findIndex(s=>s.u==='B');k=i+1;}draw();};$('#aRe').onclick=()=>{k=0;msg='';good=bad=0;score();draw();};
   $('#aG').onchange=setup;$('#aAlg').onchange=setup;$('#aNew').onclick=()=>{window._rg=randG();$('#aG').value='rnd';setup();};
   window._vizInit=setup;
 })();
