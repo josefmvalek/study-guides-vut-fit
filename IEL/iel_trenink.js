@@ -75,7 +75,8 @@ const css=`
 .mst .ch{grid-column:1/-1;margin-top:8px;color:var(--muted);font-weight:700;font-size:13px}
 .mixhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
 .mixhead .pill{font-size:13.5px;padding:3px 10px;border-radius:99px;background:#1f2430;border:1px solid var(--line);color:var(--muted)}
-@media (max-width:700px){.dr{padding:14px 12px}.dr-st{padding-left:38px}.mst{grid-template-columns:minmax(0,1fr) 70px 44px}}
+@media (max-width:700px){
+  .dr-types{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.dr-types>*{flex:none;white-space:nowrap}.dr{padding:14px 12px}.dr-st{padding-left:38px}.mst{grid-template-columns:minmax(0,1fr) 70px 44px}}
 @media print{.dr,.spot{box-shadow:none}.dr-types,.dr-lv,.dr-bar,.dr-in button{display:none!important}}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -523,3 +524,17 @@ const SPOT={
 };
 window.IELT={T,ALL,SPOT,drill,spot,mix,masteryHTML,summary,rec,mastery};
 })();
+
+/* obrázky pro statické řešené příklady v kapitolách (stejné jako v trenažéru) */
+if(typeof SCH!=='undefined'){const add={
+  bridge17:s=>{s.V(40,170,40,50,{plus:'b',l:'U_1',v:'4 V'});s.R(40,50,200,50,{l:'R_1',v:'200 Ω'});s.R(40,170,200,170,{l:'R_2',v:'100 Ω'});
+  s.dot(200,50);s.dot(200,170);s.text(200,38,'A',{cls:'val'});s.text(200,192,'B',{cls:'val'});s.D(200,50,200,170,{l:'D',side:-1});s.I(200,72,'d','I_D',{p:'r'});
+  s.R(200,50,360,50,{l:'R_3',v:'500 Ω'});s.R(200,170,360,170,{l:'R_4',v:'100 Ω'});s.V(360,170,360,50,{plus:'b',l:'U_2',v:'1 V'});},
+  rcp01:s=>{s.comp('SQ',50,180,50,40,{l:'U_0'});s.comp('S',50,40,140,40,{l:'S'});s.R(140,40,300,40,{l:'R',v:'1 Ω',ua:{l:'u_R',dir:1}});s.I(165,40,'r','i');s.C(300,40,300,180,{l:'C',v:'0,1 F',ua:{l:'u_C',dir:1,side:-1}});s.wire([[50,180],[300,180]]);},
+  d1516:s=>{s.V(50,170,50,40,{plus:'b',l:'U',v:'7,5 V'});s.R(50,40,180,40,{l:'R_1',v:'150 Ω'});s.dot(180,40);s.R(180,40,180,170,{l:'R_2',v:'100 Ω',side:-1});s.wire([[180,40],[300,40]]);s.D(300,40,300,170,{l:'D'});s.I(300,62,'d','i_D',{p:'l'});s.wire([[50,170],[300,170]]);s.dot(180,170);},
+  rlc1516:s=>{s.comp('AC',50,170,50,40,{l:'U',v:'1 V'});s.Lc(50,40,150,40,{l:'L',v:'100 H'});s.R(150,40,250,40,{l:'R',v:'10 Ω'});s.C(250,40,320,40,{l:'C',v:'10⁻⁴ F',ua:{l:'U_C',dir:1}});s.wire([[320,40],[320,170],[50,170]]);},
+  th1516:s=>{s.comp('AC',40,180,40,60,{l:'u_1',v:'80 V'});s.R(40,60,120,60,{l:'R_1',v:'4 Ω'});s.Lc(120,60,200,60,{l:'L_1',v:'1 H'});s.dot(200,60);s.text(200,48,'A',{cls:'val'});
+  s.Lc(200,60,280,60,{l:'L_2',v:'1 H'});s.R(280,60,360,60,{l:'R_2',v:'4 Ω'});s.comp('AC',360,180,360,60,{l:'u_2',v:'12 V'});s.wire([[40,180],[360,180]]);s.dot(200,180);s.text(200,198,'B',{cls:'val'});
+  s.raw('<path class="dash" d="M200 60 V100 M200 140 V180"/>');s.C(200,100,200,140,{l:'C',side:-1});},
+  rc1516:s=>{s.comp('S',50,40,140,40,{l:'S'});s.V(50,180,50,40,{plus:'b',l:'U_0',v:'4 V'});s.R(140,40,300,40,{l:'R',v:'2 Ω',ua:{l:'u_R',dir:1}});s.I(165,40,'r','i');s.C(300,40,300,180,{l:'C',v:'?',ua:{l:'u_C',dir:1,side:-1}});s.wire([[50,180],[300,180]]);}};
+  for(const k in add)if(!SCH[k])SCH[k]=add[k];}

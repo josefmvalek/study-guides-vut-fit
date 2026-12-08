@@ -388,6 +388,18 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
     <details class="reveal"><summary>Řešení</summary><div>$0^+$: $i=12/8\text{k}=1{,}5\ \text{mA}$, $u_L=u_{R_2}=9\ \text{V}$. $\infty$: $i=12/2\text{k}=6\ \text{mA}$, $u_L=0$. $\tau=L/(R_1\|R_2)=0{,}5/1500=0{,}333\ \text{ms}$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">těžší</span>Kondenzátor 10 µF nabitý na 5 V připojíš paralelně k vybitému kondenzátoru 10 µF. Jaké bude napětí a kolik energie se „ztratí“?</div>
     <details class="reveal"><summary>Řešení</summary><div>Náboj $50\ \mu\text{C}$ se rozdělí na $20\ \mu\text{F}$: $U=2{,}5\ \text{V}$. Energie před: $125\ \mu\text{J}$, po: $\frac12\cdot20\mu\cdot6{,}25=62{,}5\ \mu\text{J}$. Polovina se přemění na teplo ve vodičích (a vyzáří).</div></details></div>
+  <div class="prob" data-added="v2"><div class="q"><span class="lvl l1">základ</span>Kondenzátory $10\ \mu\text{F}$ a $22\ \mu\text{F}$ paralelně. Celková kapacita?</div>
+    <details class="reveal"><summary>Řešení</summary><div>Paralelně se kapacity sčítají: $32\ \mu\text{F}$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>$C_1=2\ \mu\text{F}$ a $C_2=4\ \mu\text{F}$ v sérii na $12\ \text{V}$. Celková kapacita, náboj a napětí na každém?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$C=\frac{2\cdot4}{6}=1{,}33\ \mu\text{F}$, $Q=CU=16\ \mu\text{C}$ (stejný na obou). $U_1=Q/C_1=8\ \text{V}$, $U_2=4\ \text{V}$. Menší kapacita má větší napětí. <b>Typická chyba:</b> dělit napětí v poměru kapacit obráceně, jako u rezistorů.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l1">základ</span>Kondenzátor $470\ \mu\text{F}$ nabitý na $16\ \text{V}$. Kolik energie má?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$W=\frac12CU^2=\frac12\cdot470\cdot10^{-6}\cdot256=60{,}2\ \text{mJ}$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Na cívce $L=10\ \text{mH}$ je po dobu $2\ \text{ms}$ napětí $5\ \text{V}$. O kolik se změní proud?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$u=L\frac{di}{dt}$ → $\Delta i=\frac{U\Delta t}{L}=\frac{5\cdot0{,}002}{0{,}01}=1\ \text{A}$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Kondenzátor $10\ \mu\text{F}$ nabíjíš konstantním proudem $5\ \text{mA}$ po dobu $10\ \text{ms}$. O kolik vzroste napětí?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$\Delta U=\frac{I\Delta t}{C}=\frac{0{,}005\cdot0{,}01}{10^{-5}}=5\ \text{V}$. Při konstantním proudu roste napětí lineárně (rampa).</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l1">základ</span>Spočítej $X_C$ kondenzátoru $1\ \mu\text{F}$ a $X_L$ cívky $10\ \text{mH}$ při $1\ \text{kHz}$.</div>
+    <details class="reveal"><summary>Řešení</summary><div>$X_C=\frac1{2\pi fC}=159{,}2\ \Omega$, $X_L=2\pi fL=62{,}8\ \Omega$. S rostoucí frekvencí $X_C$ klesá a $X_L$ roste.</div></details></div>
 </section>
 
 <section id="generator" class="wrap">

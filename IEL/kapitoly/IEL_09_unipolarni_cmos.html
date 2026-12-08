@@ -352,6 +352,15 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
     <div class="step" data-n="2">Do hradla v ustáleném stavu <b>neteče proud</b> (izolace oxidem). Na rozdíl od bipolárního tranzistoru nepotřebuje bázový rezistor pro omezení proudu.</div>
     <div class="step final" data-n="3">Žárovka 12 V / 1 A má $R=12\ \Omega$. $I=\dfrac{12}{12+0{,}1}\approx0{,}99\ \text{A}$, ztráta $P=I^2R_{DS(on)}\approx0{,}1\ \text{W}$.</div>
   </div>
+
+  <div class="steps" data-added="v2">
+    <div class="head"><div class="title">Příklad 4 · CMOS AND ze zkoušky</div><span class="badge src">zk. 2017/18 #6 (7 b)</span></div>
+    <div class="task">Hradlo: první stupeň má nahoře dva PMOS paralelně a dole dva NMOS v sérii (vstupy A, B), výstup X. Za ním je invertor (PMOS + NMOS se spojenými hradly), jeho výstup je Q. Zapiš Q pro všechny kombinace a urči funkci.</div>
+    <div class="step" data-n="1">Dolní síť (NMOS) spojí X se zemí, jen když vedou oba sériové NMOS: $A=B=1$. Jinak horní paralelní PMOS (stačí jeden se vstupem 0) spojí X s $V_{dd}$.</div>
+    <div class="step" data-n="2">Tabulka X: 00 → 1, 01 → 1, 10 → 1, 11 → 0. To je NAND.</div>
+    <div class="step" data-n="3">Invertor otočí: Q: 00 → 0, 01 → 0, 10 → 0, 11 → 1.</div>
+    <div class="step final" data-n="4"><b>Výsledek:</b> Funkce AND (NAND + invertor, 6 tranzistorů). Postup u každého CMOS hradla: podívej se na NMOS síť, série = AND uvnitř negace, paralelně = OR uvnitř negace. Typická chyba: číst funkci z PMOS sítě a dostat opačnou operaci.</div>
+  </div>
 </section>
 
 <section id="dril" class="wrap">
@@ -379,6 +388,15 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
     <details class="reveal"><summary>Řešení</summary><div>0 V: $U_{GS}=-5\ \text{V}\lt-2$ → sepnutý. 4 V: $U_{GS}=-1\ \text{V}$ → zavřený.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">těžší</span>Dolní síť: $N_A$ v sérii s paralelní dvojicí $N_B$, $N_C$. Jaká je funkce výstupu a jak vypadá horní síť?</div>
     <details class="reveal"><summary>Řešení</summary><div>Výstup 0 když A·(B + C) = 1: $Y=\overline{A(B+C)}$. Horní síť je duální: $P_A$ paralelně se sériovou dvojicí $P_B$, $P_C$.</div></details></div>
+  <div class="prob" data-added="v2"><div class="q"><span class="lvl l1">základ</span>Kolik tranzistorů má CMOS AND se dvěma vstupy a proč ne 4?</div>
+    <details class="reveal"><summary>Řešení</summary><div>6: NAND (4 tranzistory) + invertor (2). CMOS stupeň přirozeně neguje, proto AND a OR potřebují invertor navíc.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Nahoře dva PMOS v sérii, dole dva NMOS paralelně, za tím invertor. Funkce?</div>
+    <details class="reveal"><summary>Řešení</summary><div>První stupeň NOR (NMOS paralelně), s invertorem OR.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>CMOS obvod s kapacitou zátěže $1\ \text{nF}$ přepíná s frekvencí $1\ \text{MHz}$ při $3{,}3\ \text{V}$. Dynamický příkon?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$P=CU^2f=10^{-9}\cdot10{,}89\cdot10^6=10{,}9\ \text{mW}$. Na druhé mocnině napětí: proto se snižuje napájení.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">těžší</span>Navrhni CMOS hradlo pro $Q=\overline{A+B\cdot C}$.</div>
+    <details class="reveal"><summary>Nápověda</summary><div>NMOS síť: AND = série, OR = paralelně. PMOS síť je naopak.</div></details>
+    <details class="reveal"><summary>Řešení</summary><div>Dolní síť (vodí, když $A+BC=1$): $N_A$ paralelně se sériovou dvojicí $N_B$–$N_C$. Horní síť je duální: $P_A$ v sérii s paralelní dvojicí $P_B\|P_C$. Celkem 6 tranzistorů.</div></details></div>
 </section>
 
 <section id="generator" class="wrap">
