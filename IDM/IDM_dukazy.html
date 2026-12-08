@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDM · Dílna důkazů a zápisu</title>
+<meta name="claude:search" content="Dílna důkazů IDM: jak psát řešení za plný počet bodů. Metody důkazu (přímý, obměnou, sporem, indukce, po prvcích), šablony pro devět typů písemkových příkladů, najdi chybu v řešení, doplň krok, napiš sám s bodovací šablonou.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#0f1117;--card:#171a23;--card2:#1c202b;--line:#262b38;--text:#e6e8ee;--muted:#9aa3b2;
+  --def:#7aa2f7;--veta:#bb9af7;--postup:#9ece6a;--past:#f7768e;--tip:#e0af68;
+  --r:14px;--sh:0 6px 24px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+a{color:var(--def)}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line);background:#0c0e13}
+nav.side .brand{font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+nav.side .ch{font-weight:700;font-size:19px;line-height:1.3;margin-bottom:22px}
+nav.side a{display:block;color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:9px;font-size:15px;border-left:3px solid transparent;transition:all .18s}
+nav.side a:hover{color:var(--text);background:#151821}
+nav.side .pn a{display:inline;padding:0;border:0;font-size:13px;color:var(--def);text-decoration:none}nav.side .pn a:hover{background:none;text-decoration:underline}
+nav.side a.active{color:var(--text);background:#171b26;border-left-color:var(--def)}
+nav.side .progress{height:4px;background:var(--line);border-radius:4px;margin:18px 0 6px;overflow:hidden}
+nav.side .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--veta));transition:width .2s}
+main{padding:40px 28px 120px}
+.wrap{max-width:760px;margin:0 auto}
+.wide{max-width:980px;margin:0 auto}
+section{padding-top:28px;margin-bottom:28px;scroll-margin-top:12px}
+h1{font-size:38px;line-height:1.15;margin:.2em 0 .3em;letter-spacing:-.01em}
+h2{font-size:27px;margin:0 0 .6em;letter-spacing:-.005em}
+h2 .num{color:var(--muted);font-weight:500;margin-right:.35em}
+h3{font-size:20px;margin:1.4em 0 .5em}
+p{margin:.6em 0}
+.muted{color:var(--muted)}
+.badge{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:#1f2430;border:1px solid var(--line);color:var(--muted);margin:0 6px 6px 0;white-space:nowrap}
+.badge.star{color:var(--tip);border-color:#4a3d25}
+.badge.src{color:var(--postup);border-color:#2f4523}
+.hero{background:radial-gradient(1200px 300px at 10% -20%,rgba(122,162,247,.18),transparent),radial-gradient(800px 300px at 100% 0,rgba(187,154,247,.14),transparent),var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--sh)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;box-shadow:var(--sh);margin:16px 0}
+.box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--def);border-radius:var(--r);padding:14px 20px;margin:16px 0;box-shadow:var(--sh)}
+.box>.lbl{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.box.def{border-left-color:var(--def)}.box.def>.lbl{color:var(--def)}
+.box.veta{border-left-color:var(--veta)}.box.veta>.lbl{color:var(--veta)}
+.box.postup{border-left-color:var(--postup)}.box.postup>.lbl{color:var(--postup)}
+.box.past{border-left-color:var(--past)}.box.past>.lbl{color:var(--past)}
+.box.tip{border-left-color:var(--tip)}.box.tip>.lbl{color:var(--tip)}
+.box ol,.box ul{margin:.4em 0;padding-left:1.3em}
+.ex{font-size:.94em;color:var(--muted);margin-top:.4em}
+.ex b{color:var(--text)}
+.ok{color:var(--postup)}.bad{color:var(--past)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.must li{margin:.25em 0}
+.must .badge{margin:0 0 0 6px;font-size:12px;padding:1px 8px}
+/* buttons */
+button,.btn{font:inherit;font-size:15px;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#1f2430;color:var(--text);padding:7px 14px;transition:all .16s}
+button:hover{border-color:#3a4256;background:#252b39}
+button.primary{background:var(--def);color:#0f1117;border-color:var(--def);font-weight:600}
+button.primary:hover{filter:brightness(1.08)}
+button.ghost{background:transparent}
+button:disabled{opacity:.4;cursor:default}
+input[type=text],input[type=number]{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 10px;width:90px}
+input:focus{outline:none;border-color:var(--def)}
+input[type=range]{accent-color:var(--def);width:100%}
+/* steps */
+.steps{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--postup);border-radius:var(--r);padding:16px 20px;margin:18px 0;box-shadow:var(--sh)}
+.steps .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.steps .title{font-weight:700}
+.steps .task{margin:.5em 0 .8em;padding:10px 14px;background:#12151d;border-radius:10px;border:1px dashed var(--line)}
+.steps .step{display:none;padding:10px 0 10px 42px;position:relative;border-top:1px solid #1f2430;animation:fade .22s ease}
+.steps .step.on{display:block}
+.steps .step::before{content:attr(data-n);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:#1f2a1a;color:var(--postup);font-weight:700;font-size:14px;display:grid;place-items:center}
+.steps .step.final::before{content:"✓";background:var(--postup);color:#0f1117}
+.steps .ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* reveal */
+details.reveal{background:#12151d;border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 14px}
+details.reveal>summary{cursor:pointer;padding:9px 0;color:var(--muted);font-size:15px;list-style:none}
+details.reveal>summary::before{content:"▸ ";transition:.15s}
+details.reveal[open]>summary::before{content:"▾ "}
+details.reveal[open]>summary{color:var(--text)}
+details.reveal>div{padding:0 0 12px}
+.prob{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:14px 0;box-shadow:var(--sh)}
+.prob .q{margin-bottom:6px}
+.lvl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;margin-right:8px}
+.lvl.l1{background:#1d2b1a;color:var(--postup)}.lvl.l2{background:#2e2716;color:var(--tip)}.lvl.l3{background:#2d1820;color:var(--past)}
+/* viz */
+.viz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0;box-shadow:var(--sh)}
+.viz .vgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.viz svg{width:100%;height:auto;background:#0c0e13;border-radius:12px;border:1px solid var(--line);touch-action:none;user-select:none}
+.viz .katex svg{width:100%;height:inherit;background:none;border:0;border-radius:0;touch-action:auto}
+.viz .panel{font-size:15px}
+.readout{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:#12151d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+.readout .k{color:var(--muted)}
+.status{margin-top:10px;padding:8px 12px;border-radius:10px;font-weight:600;font-size:14.5px;background:#1f2430;transition:all .2s}
+.status.good{background:#1d2b1a;color:var(--postup)}
+.status.warn{background:#2e2716;color:var(--tip)}
+.toggles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.toggles label{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;background:#12151d;padding:4px 10px;border-radius:99px;border:1px solid var(--line);cursor:pointer}
+.handle{cursor:grab}
+.handle:active{cursor:grabbing}
+/* quiz */
+.quiz .qitem{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:12px 0}
+.quiz .opts{display:grid;gap:7px;margin-top:8px}
+.quiz .opt{text-align:left;background:#12151d}
+.quiz .opt.right{border-color:var(--postup);background:#1a2617}
+.quiz .opt.wrong{border-color:var(--past);background:#2a1820}
+.quiz .expl{display:none;margin-top:10px;font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.quiz .expl.on{display:block;animation:fade .2s}
+.score{position:sticky;bottom:14px;display:table;margin-left:auto;background:#1f2430;border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-weight:600}
+/* generator */
+.gen .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.gen .typebtn.sel{border-color:var(--def);color:var(--def)}
+.gen .task{font-size:18px;padding:14px 16px;background:#12151d;border-radius:12px;border:1px dashed var(--line);margin:10px 0}
+.gen .fb{margin-top:8px;font-weight:600}
+.streak{color:var(--tip);font-weight:700}
+/* summary */
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sumgrid .box{margin:0}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th .katex{text-transform:none}
+table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.katex{font-size:1.06em}
+.katex-display{margin:.7em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.mobilebar{display:none}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  main{min-width:0;overflow-x:clip}
+  .badge{white-space:normal}
+  table.t{display:block;overflow-x:auto;position:relative}
+  .prob,.box,.steps,.hero li,.card{overflow-x:auto}
+  nav.side{display:none}
+  .mobilebar{display:flex;position:sticky;top:0;z-index:5;background:#0c0e13ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 12px;gap:6px;overflow-x:auto}
+  .mobilebar a{white-space:nowrap;font-size:13px;color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+  .mobilebar a.active{color:var(--text);border-color:var(--def)}
+  main{padding:20px 14px 80px}
+  h1{font-size:30px}
+  .viz .vgrid,.grid2,.grid3,.sumgrid{grid-template-columns:minmax(0,1fr)}
+  .viz .vgrid>*,.viz .panel{min-width:0}.viz .panel{overflow-x:auto}
+  .katex-display{overflow-x:auto;overflow-y:hidden}
+  .hero{padding:22px}
+}
+@media print{
+  :root{--bg:#fff;--card:#fff;--card2:#fff;--line:#ccc;--text:#111;--muted:#444}
+  body{background:#fff;color:#111;font-size:12pt}
+  nav.side,.mobilebar,.steps .ctrl,.gen,.viz .toggles,button{display:none!important}
+  .layout{display:block}
+  .steps .step{display:block!important}
+  .quiz .expl{display:block}
+  .card,.box,.steps,.prob,.viz,.hero,.quiz .qitem{box-shadow:none;background:#fff}
+  section{break-inside:avoid-page}
+}
+
+/* ---- dílna ---- */
+.lines{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.lines button{text-align:left;background:#12151d;padding:9px 14px;display:flex;gap:12px;align-items:baseline;line-height:1.5}
+.lines button .ln{color:var(--muted);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;min-width:22px}
+.lines button.hit{border-color:var(--postup);background:#1a2617}
+.lines button.miss{border-color:var(--past);background:#2a1820}
+.lines button.rel{border-color:var(--tip);background:#2e2716}
+.fb{margin-top:8px;font-size:15.5px}
+.fb .box{margin:8px 0}
+.tally{display:flex;gap:14px;flex-wrap:wrap;font-size:14.5px;color:var(--muted);margin:6px 0 4px}
+.tally b{color:var(--text)}
+.blank{display:inline-block;margin:2px 4px;vertical-align:middle}
+.blank select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--def);color:var(--text);border-radius:8px;padding:3px 6px;max-width:100%}
+.blank.ok select{border-color:var(--postup);background:#1a2617}
+.blank.no select{border-color:var(--past);background:#2a1820}
+.ptask{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 22px;margin:16px 0;box-shadow:var(--sh)}
+.ptask .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.ptask .head .title{font-weight:700}
+.ptask .zad{margin:10px 0;padding:10px 14px;background:#12151d;border-radius:10px;border:1px dashed var(--line)}
+.ptask .ctl{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.ptask .hint{display:none;margin:8px 0;padding:8px 14px;border-left:3px solid var(--tip);background:#1d1a12;border-radius:8px;font-size:15.5px}
+.ptask .hint.on{display:block;animation:fade .2s}
+.ptask .model{display:none}
+.ptask .model.on{display:block;animation:fade .2s}
+.rubric{list-style:none;padding:0;margin:8px 0}
+.rubric li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px solid #1f2430;font-size:15.5px}
+.rubric input{margin-top:5px;accent-color:var(--postup);width:18px;height:18px;flex:none}
+.rubric .p{margin-left:auto;color:var(--muted);font-weight:700;white-space:nowrap}
+.saved{font-weight:600;font-size:14.5px}
+.best{font-size:13px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.best.good{color:var(--postup);border-color:#2f4523}.best.mid{color:var(--tip);border-color:#4a3d25}.best.bad{color:var(--past);border-color:#5a2a36}
+.skel{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14.2px;background:#0c0e13;border:1px solid var(--line);border-radius:10px;padding:12px 16px;white-space:pre-wrap;line-height:1.65;color:#cfd5e2;overflow-x:auto}
+.skel .katex{font-size:1.02em}
+.skel em{color:var(--tip);font-style:normal}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:12px 0}
+.kgrid a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--text);font-size:15px}
+.kgrid a:hover{border-color:var(--def)}
+.kgrid a small{display:block;color:var(--muted);font-size:13px}
+.method{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 16px;border-top:1px solid var(--line);padding:12px 0}
+.method .mn{font-weight:700;color:var(--veta)}
+@media(max-width:900px){.method{grid-template-columns:minmax(0,1fr)}}
+.checklist li{margin:.35em 0}
+.cl input{accent-color:var(--postup);margin-right:8px}
+svg.g{max-width:340px;width:100%;height:auto;background:#0c0e13;border:1px solid var(--line);border-radius:12px}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side" id="side">
+  <div class="brand">IDM · Diskrétní matematika</div>
+  <div class="ch">Dílna důkazů a zápisu</div>
+  <a href="#uvod">Proč a jak</a>
+  <a href="#pravidla">Sedm pravidel zápisu</a>
+  <a href="#metody">Metody důkazu</a>
+  <a href="#kostry">Šablony pro písemku</a>
+  <a href="#chyby">Najdi chybu</a>
+  <a href="#doplnovani">Doplň krok</a>
+  <a href="#napis">Napiš sám a obodu se</a>
+  <a href="#kontrola">Kontrola před odevzdáním</a>
+  <div class="progress"><i id="prog"></i></div>
+  <div class="muted pn" style="font-size:13px"><a href="index.html">Přehled IDM</a> · <a href="IDM_karty.html">Karty</a> · <a href="IDM_trenazer_zkousky.html">Trenažér</a> · <a href="IDM_tahak.html">Tahák</a></div>
+</nav>
+<main>
+<div class="mobilebar" id="mbar"><a href="index.html">← IDM</a><a href="#pravidla">Pravidla</a><a href="#metody">Metody</a><a href="#kostry">Šablony</a><a href="#chyby">Najdi chybu</a><a href="#doplnovani">Doplň krok</a><a href="#napis">Napiš sám</a><a href="#kontrola">Kontrola</a></div>
+
+<section id="uvod" class="wrap">
+  <div class="hero">
+    <span class="badge">IDM · napříč kapitolami</span>
+    <span class="badge star">písemka 70 b</span>
+    <span class="badge">≈ 3–5 h, po částech</span>
+    <h1>Dílna důkazů a zápisu</h1>
+    <p class="muted">Písemka chce „přehledně postup řešení a jasně označený výsledek“. Výsledek většina lidí spočítá; body se ztrácejí v <b>zdůvodnění</b>: příklad místo důkazu, chybějící protipříklad, indukce bez předpokladu, „je to vidět z tabulky“. Tahle stránka trénuje přesně tu dovednost, a to postupem, který podle výzkumu učení funguje nejlépe:</p>
+    <ol class="must">
+      <li><b>Šablona a vzorové řešení</b> (učíš se na hotovém příkladu, ne pokusem a omylem),</li>
+      <li><b>najdi chybu</b> v cizím řešení (chybné příklady učí poznat, co opravující strhává),</li>
+      <li><b>doplň chybějící krok</b> (vzorové řešení se postupně „vytrácí“),</li>
+      <li><b>napiš celé sám</b> na papír a obodu se podle bodovací šablony. Co nedáš aspoň na 6 bodů, vrátí se ti v <a href="../opakovani.html#IDM">Opakování</a>.</li>
+    </ol>
+    <div class="kgrid">
+      <a href="#chyby">🔍 Najdi chybu<small>14 řešení s chybou, která stojí body</small></a>
+      <a href="#doplnovani">🧩 Doplň krok<small>8 důkazů s mezerami</small></a>
+      <a href="#napis">✍️ Napiš sám<small>13 písemkových úloh s bodováním</small></a>
+    </div>
+  </div>
+</section>
+
+<section id="pravidla" class="wrap">
+  <h2><span class="num">01</span>Sedm pravidel zápisu, za která jsou body</h2>
+  <div class="box postup"><div class="lbl">Pravidla</div><ol>
+    <li><b>Kladné tvrzení dokazuj obecně.</b> „Nechť $a,b\in M$ jsou libovolné, $aRb$. Pak …“ Příklad s čísly je za 0 bodů, i když je výsledek správně.</li>
+    <li><b>Záporné tvrzení vyvracej jedním konkrétním protipříkladem</b> s čísly a s ověřením: „$[1,3]\in R$, protože $1+3=4$; $[3,1]$… ale $[1,1]\notin R$, protože $3\nmid2$.“</li>
+    <li><b>Každá část zvlášť a hned s odpovědí:</b> „a) ano, protože … b) ne: …“. Opravující hledá odpověď a důvod u každého písmene.</li>
+    <li><b>Napiš, co dokazuješ a odkud vycházíš.</b> U indukce: základ, předpoklad, cíl pro $n+1$. U rovnosti množin: $\subseteq$ a $\supseteq$ (nebo řetěz ekvivalencí).</li>
+    <li><b>Nevycházej z toho, co chceš dokázat.</b> Neupravuj dokazovanou rovnost, dokud nevyjde $0=0$, pokud nejde o řetěz ekvivalencí (a ten tak výslovně označ).</li>
+    <li><b>Používej definice z přednášky</b> (skládání $R\circ S$: nejdřív $S$; $\mathbb N$ bez nuly; zobrazení nemusí být definované všude) a cituj věty jménem: „věta 1.4“, „věta 21: obsahuje $N_5$“.</li>
+    <li><b>Výsledek zvýrazni</b> a u výčtů zkontroluj počet ($|A\times B|=|A||B|$, $|\mathcal P(A)|=2^{|A|}$, $|R|=\sum|A_i|^2$).</li>
+  </ol></div>
+  <div class="box tip"><div class="lbl">Slovník, který se hodí</div>
+    „Nechť … je libovolné.“ · „Předpokládejme, že …“ · „Odtud plyne …“ · „Z předpokladu (IP) dostáváme …“ · „Tím je dokázáno …“ · „Tvrzení neplatí, protipříklad: …“ · „Podle principu matematické indukce …“ · „Ověříme obě inkluze.“ · „Pro spor předpokládejme …“
+  </div>
+</section>
+
+<section id="metody" class="wrap">
+  <h2><span class="num">02</span>Metody důkazu (přednáška Množiny, kap. 2)</h2>
+  <p class="muted">Ke každé metodě: kdy ji použít, jak vypadá kostra a krátký vzor.</p>
+  <div class="card">
+    <div class="method"><div class="mn">Přímý důkaz</div><div>Dokazuješ $A\Rightarrow B$: předpokládáš $A$ a řetězem úprav dojdeš k $B$. Nejčastější u zkoušky (symetrie, tranzitivita, asociativita).<br><span class="muted">Vzor:</span> součet dvou lichých čísel je sudý. Nechť $a=2k+1$, $b=2l+1$. Pak $a+b=2(k+l+1)$ je sudé. ∎</div></div>
+    <div class="method"><div class="mn">Obměnou (nepřímý)</div><div>Místo $A\Rightarrow B$ dokážeš $\neg B\Rightarrow\neg A$ (je to ekvivalentní). Hodí se, když je $\neg B$ „konkrétnější“ než $B$.<br><span class="muted">Vzor:</span> je-li $n^2$ sudé, je $n$ sudé. Obměna: je-li $n$ liché, $n=2k+1$, pak $n^2=4k^2+4k+1$ je liché. ∎</div></div>
+    <div class="method"><div class="mn">Sporem</div><div>Předpokládáš, že tvrzení neplatí, a odvodíš nesmysl (spor). U zkoušky: jednoznačnost neutrálního prvku, „nemá řešení“, antisymetrie.<br><span class="muted">Vzor:</span> $\sqrt2\notin\mathbb Q$. Kdyby $\sqrt2=\frac pq$ v základním tvaru, pak $p^2=2q^2$, tedy $p$ sudé, $p=2r$, $q^2=2r^2$, tedy i $q$ sudé. Spor se základním tvarem. ∎</div></div>
+    <div class="method"><div class="mn">Indukcí</div><div>Tvrzení pro všechna $n\in\mathbb N$ (od $n_0$): základ + krok $V(n)\Rightarrow V(n+1)$. Viz <a href="kapitoly/IDM_04_indukce.html">kapitola 4</a>.</div></div>
+    <div class="method"><div class="mn">Po prvcích / dvě inkluze</div><div>Rovnost množin $L=P$: „Nechť $x$ je libovolný. $x\in L\iff\dots\iff x\in P$.“ Nebo zvlášť $L\subseteq P$ a $P\subseteq L$. Viz <a href="kapitoly/IDM_03_mnozinove_rovnice.html">kapitola 3</a>.</div></div>
+    <div class="method"><div class="mn">Rozbor případů</div><div>Když se tvrzení chová jinak pro různé hodnoty (sudé/liché, $a=b$ / $a\ne b$, prvek je/není v množině). Každý případ zvlášť, případy musí pokrýt všechno.<br><span class="muted">Vzor:</span> $n^2+n$ je sudé. $n$ sudé: $n^2$ i $n$ sudé. $n$ liché: $n^2$ i $n$ liché, součet sudý. ∎</div></div>
+    <div class="method"><div class="mn">Protipříklad</div><div>Vyvrací tvrzení „pro všechna“. Jediný konkrétní příklad, kde neplatí, i s výpočtem obou stran. Obecné řeči („nemusí to platit“) nestačí.</div></div>
+    <div class="method"><div class="mn">Konstrukce</div><div>Dokazuje „existuje“: najdi konkrétní objekt a ověř, že má požadovanou vlastnost (relace s danými vlastnostmi, svaz na $n$ prvcích, graf s posloupností stupňů – nakreslit).</div></div>
+  </div>
+</section>
+
+<section id="kostry" class="wrap">
+  <h2><span class="num">03</span>Šablony pro devět typů písemkových příkladů</h2>
+  <p class="muted">Kostra je to, co musí být na papíře. <em style="color:var(--tip);font-style:normal">Oranžově</em> je místo pro tvůj výpočet. Pod kostrou je vzorový zápis skutečné úlohy ze zkoušky.</p>
+
+  <h3>1 · Indukce: součet řady <span class="badge src">8/9 zkoušek</span></h3>
+<div class="skel">Základ (n = 1):  L = <em>všechny členy až po f(1)</em> = …,   P = … ,  L = P ✓
+Indukční předpoklad: předpokládejme, že pro nějaké n ∈ ℕ platí  <em>(opiš rovnost)</em>.
+Chceme dokázat: <em>(rovnost pro n+1)</em>.
+Krok: L(n+1) = L(n) + <em>(všechny přibývající členy)</em>
+              =(IP) P(n) + <em>…</em> = <em>úprava, vytýkání</em> = P(n+1) ✓
+Závěr: podle principu matematické indukce rovnost platí pro všechna n ∈ ℕ. ∎</div>
+  <details class="reveal"><summary>Vzorový zápis: $2+4+6+\dots+(4n+2)=(2n+1)(2n+2)$ (zkouška 26-1, př. 2)</summary><div>
+    <b>Základ</b> $n=1$: $L=2+4+6=12$, $P=3\cdot4=12$ ✓.<br>
+    <b>IP:</b> pro nějaké $n\in\mathbb N$ platí $2+4+\dots+(4n+2)=(2n+1)(2n+2)$.<br>
+    <b>Chceme:</b> $2+4+\dots+(4n+6)=(2n+3)(2n+4)$. Poslední člen roste o $4$, řada o $2$ → přibudou dva členy $(4n+4)+(4n+6)=8n+10$.<br>
+    <b>Krok:</b> $L(n+1)=L(n)+8n+10\overset{\text{IP}}{=}(2n+1)(2n+2)+8n+10=4n^2+6n+2+8n+10=4n^2+14n+12=(2n+3)(2n+4)=P(n+1)$ ✓.<br>
+    <b>Závěr:</b> podle principu matematické indukce rovnost platí pro všechna $n\in\mathbb N$. ∎</div></details>
+
+  <h3>2 · Vlastnosti relace na $\mathbb Z$ (a)–e) <span class="badge src">8/9</span></h3>
+<div class="skel">a) reflexivní:   ANO: „Pro každé m ∈ ℤ: <em>…</em>, tedy [m,m] ∈ R.“      NE: „[<em>m</em>,<em>m</em>] ∉ R, protože <em>…</em>“
+b) ireflexivní:  ANO: „Pro každé m: <em>…</em> neplatí, tedy [m,m] ∉ R.“   NE: „[<em>m</em>,<em>m</em>] ∈ R, protože <em>…</em>“
+c) symetrická:   ANO: „Nechť [m,n] ∈ R, tj. <em>podmínka</em>. Pak <em>…</em>, tedy [n,m] ∈ R.“   NE: „[<em>a</em>,<em>b</em>] ∈ R, ale [<em>b</em>,<em>a</em>] ∉ R.“
+d) antisymetrická: ANO: „Nechť [m,n] ∈ R a [n,m] ∈ R. Pak <em>…</em> ⇒ m = n.“   NE: „[<em>a</em>,<em>b</em>], [<em>b</em>,<em>a</em>] ∈ R, a ≠ b.“
+e) tranzitivní:  ANO: „Nechť [m,n], [n,k] ∈ R. Pak <em>…</em>, tedy [m,k] ∈ R.“   NE: „[<em>a</em>,<em>b</em>], [<em>b</em>,<em>c</em>] ∈ R, ale [<em>a</em>,<em>c</em>] ∉ R.“</div>
+  <details class="reveal"><summary>Vzorový zápis: $R=\{[m,n]\in\mathbb Z^2: m+2=2n\}$ (zkouška 26-2, př. 4)</summary><div>
+    Prvky: $n=\frac{m+2}2$, např. $[0,1],[2,2],[4,3],[6,4]\in R$.<br>
+    a) <b>Ne:</b> $[0,0]\notin R$, protože $0+2\ne0$. b) <b>Ne:</b> $[2,2]\in R$, protože $2+2=4=2\cdot2$.<br>
+    c) <b>Ne:</b> $[0,1]\in R$ ($0+2=2$), ale $[1,0]\notin R$ ($1+2=3\ne0$).<br>
+    d) <b>Ano.</b> Nechť $[m,n]\in R$ a $[n,m]\in R$, tj. $m+2=2n$ a $n+2=2m$. Odečtením: $m-n=2n-2m$, tedy $3m=3n$ a $m=n$.<br>
+    e) <b>Ne:</b> $[6,4]\in R$ ($8=8$) a $[4,3]\in R$ ($6=6$), ale $[6,3]\notin R$ ($8\ne6$).</div></details>
+
+  <h3>3 · Ekvivalence a rozklad <span class="badge src">4/9</span></h3>
+<div class="skel">Přepis: a ∼ b ⟺ g(a) = g(b), kde g(a) = <em>…</em>   (stejná parita / cifra / zbytek …)
+Reflexivita: g(a) = g(a). Symetrie: g(a) = g(b) ⇒ g(b) = g(a). Tranzitivita: g(a) = g(b) ∧ g(b) = g(c) ⇒ g(a) = g(c).
+Třídy: pro každou hodnotu g jedna třída:  [<em>a₁</em>] = { <em>…</em> },  [<em>a₂</em>] = { <em>…</em> }, …   Počet tříd: <em>…</em>
+(pokud se ptají) |∼| = |A₁|² + … + |A_k|²</div>
+  <details class="reveal"><summary>Vzorový zápis: na $A=\{1,\dots,12\}$ je $a\sim b\iff \mathrm{nsd}(a,6)=\mathrm{nsd}(b,6)$</summary><div>
+    $g(a)=\mathrm{nsd}(a,6)$, tedy $a\sim b\iff g(a)=g(b)$. Rovnost je reflexivní, symetrická a tranzitivní, proto i $\sim$: $g(a)=g(a)$; $g(a)=g(b)\Rightarrow g(b)=g(a)$; $g(a)=g(b)=g(c)\Rightarrow g(a)=g(c)$. Je to ekvivalence.<br>
+    Třídy podle hodnoty $g\in\{1,2,3,6\}$: $\{1,5,7,11\}$, $\{2,4,8,10\}$, $\{3,9\}$, $\{6,12\}$. $A/{\sim}$ má 4 třídy, $|{\sim}|=16+16+4+4=40$.</div></details>
+
+  <h3>4 · Uspořádání <span class="badge src">téměř 9/9 (s příkladem 5)</span></h3>
+<div class="skel">Reflexivita: <em>a ⪯ a, protože …</em>
+Antisymetrie: nechť a ⪯ b a b ⪯ a. Pak <em>…</em> ⇒ a = b.
+Tranzitivita: nechť a ⪯ b a b ⪯ c. Pak <em>…</em> ⇒ a ⪯ c.
+Hasseův diagram: menší prvky dole, hrany JEN pro pokrytí (žádné hrany z tranzitivity, žádné smyčky).
+Minimální: <em>…</em>   maximální: <em>…</em>   nejmenší / největší: <em>… nebo „neexistuje“</em></div>
+  <details class="reveal"><summary>Vzorový zápis: dělitelnost na množině kladných celých čísel</summary><div>
+    Reflexivita: $a=1\cdot a$, tedy $a\mid a$. Antisymetrie: $a\mid b$ a $b\mid a$ znamená $b=ka$, $a=lb$ pro $k,l\in\mathbb N$. Pak $a=kla$, tedy $kl=1$, a protože $k,l\ge1$, je $k=l=1$ a $a=b$. Tranzitivita: $b=ka$, $c=lb$ ⇒ $c=(lk)a$, tedy $a\mid c$.<br>
+    <span class="muted">Na $\mathbb Z$ by antisymetrie neplatila: $2\mid-2$ a $-2\mid2$.</span></div></details>
+
+  <h3>5 · Svaz: je to svaz, distributivní, komplementární? <span class="badge src">9/9</span></h3>
+<div class="skel">Svaz: ke KAŽDÉ dvojici existuje supremum a infimum.  (dělitelé čísla n: ∨ = nsn, ∧ = nsd)
+         (jinak: tabulka ∨ a ∧, nebo „nejmenší horní závora“ pro problematické dvojice)
+Není svaz: konkrétní dvojice <em>x, y</em> nemá <em>supremum / infimum</em>, protože <em>…</em>
+0 = <em>…</em>, 1 = <em>…</em>.  Komplementy: <em>x ↔ x'</em> (x ∧ x' = 0, x ∨ x' = 1), u prvku bez komplementu zdůvodnit.
+Distributivní: ANO → izomorfní s P(Y) / dělitelé čísla / řetězec / bez N₅ a M₅
+               NE  → podsvaz N₅ nebo M₅ + rovnost, která neplatí:  x ∨ (y ∧ z) = <em>…</em> ≠ <em>…</em> = (x ∨ y) ∧ (x ∨ z)
+               nebo prvek se dvěma komplementy (věta 19)</div>
+  <details class="reveal"><summary>Vzorový zápis: $A=\{1,2,3,5,6,15,30\}$ s dělitelností (zkouška 24-3, př. 6)</summary><div>
+    Je to svaz: $1$ dělí všechno a všechno dělí $30$, takže horní i dolní závory existují; $a\vee b$ = nejmenší prvek $A$ dělitelný $a$ i $b$, $a\wedge b$ = největší prvek $A$ dělící $a$ i $b$. Jediná dvojice, kde $\mathrm{nsn}\notin A$: $2\vee5=30$ ($10\notin A$), a $2\vee15=30$, $5\vee6=30$ atd. Všechny dvojice suprema a infima mají.<br>
+    <b>Není distributivní</b> ani modulární: $\{1,2,5,6,30\}$ je podsvaz $N_5$ a $2\preceq6$, ale $2\vee(5\wedge6)=2\vee1=2\ne6=30\wedge6=(2\vee5)\wedge6$.<br>
+    <b>Není komplementární:</b> $3\wedge x=1$ jen pro $x\in\{1,2,5\}$ a $3\vee1=3$, $3\vee2=6$, $3\vee5=15$, nikdy $30$.</div></details>
+
+  <h3>6 · Operace vzorcem na $\mathbb R$ <span class="badge src">26-2/6, 25-1/6</span></h3>
+<div class="skel">Komutativita: a ∘ b = <em>…</em> = b ∘ a   (nebo protipříklad: 1 ∘ 0 = <em>…</em> ≠ <em>…</em> = 0 ∘ 1)
+Asociativita: (a ∘ b) ∘ c = <em>rozepsat</em> = …,   a ∘ (b ∘ c) = <em>rozepsat</em> = …  ⇒ shoda / protipříklad s čísly
+Neutrální prvek: a ∘ e = a pro VŠECHNA a ⇒ e = <em>číslo nezávislé na a</em>; ověřit i e ∘ a = a
+Inverze: a ∘ b = e ⇒ b = <em>…</em>; pro která a to nejde (dělení nulou) → ta inverzi nemají
+Závěr: grupoid / pologrupa / monoid / grupa (na které množině)</div>
+  <details class="reveal"><summary>Vzorový zápis: $a\circ b=a+b-2ab$ na $\mathbb R$ (zkouška 26-2, př. 6)</summary><div>
+    a) <b>Komutativní:</b> $a\circ b=a+b-2ab=b+a-2ba=b\circ a$.<br>
+    b) <b>Asociativní:</b> $(a\circ b)\circ c=(a+b-2ab)+c-2(a+b-2ab)c=a+b+c-2ab-2ac-2bc+4abc$, $\ a\circ(b\circ c)=a+(b+c-2bc)-2a(b+c-2bc)=a+b+c-2ab-2ac-2bc+4abc$. Výrazy se rovnají.<br>
+    c) <b>Neutrální:</b> $a\circ e=a\iff e-2ae=0\iff e(1-2a)=0$ pro všechna $a$ $\iff e=0$. Ověření: $a\circ0=a=0\circ a$. <b>Inverze:</b> $a\circ b=0\iff a+b-2ab=0\iff b(1-2a)=-a\iff b=\frac{a}{2a-1}$ pro $a\ne\frac12$. Pro $a=\frac12$: $\frac12\circ b=\frac12$ pro každé $b$, inverze neexistuje. Inverzní prvek mají právě čísla $a\ne\frac12$.</div></details>
+
+  <h3>7 · Množinová rovnost (důkaz) a vyvrácení</h3>
+<div class="skel">Důkaz: nechť x je libovolný prvek.
+  x ∈ L ⟺ <em>rozepsat podle definic (∈, ∉, ∧, ∨)</em> ⟺ <em>výroková úprava (De Morgan, distributivita)</em> ⟺ x ∈ P.
+  Protože jsou to ekvivalence, platí L ⊆ P i P ⊆ L, tedy L = P. ∎
+Vyvrácení: A = <em>…</em>, B = <em>…</em>, C = <em>…</em>:  L = <em>…</em> ≠ <em>…</em> = P.</div>
+  <details class="reveal"><summary>Vzorový zápis: $A\setminus(B\cap C)=(A\setminus B)\cup(A\setminus C)$</summary><div>
+    Nechť $x$ je libovolný. $x\in A\setminus(B\cap C)\iff x\in A\wedge\neg(x\in B\wedge x\in C)\iff x\in A\wedge(x\notin B\vee x\notin C)\iff(x\in A\wedge x\notin B)\vee(x\in A\wedge x\notin C)\iff x\in(A\setminus B)\cup(A\setminus C)$. Použité úpravy: De Morgan a distributivita $\wedge$ vůči $\vee$. ∎</div></details>
+
+  <h3>8 · Kongruence a operace k ní <span class="badge src">4/9</span></h3>
+<div class="skel">Je kongruence: nechť a ∼ b a c ∼ d (libovolné). Ukaž, že (a ∘ c) ∼ (b ∘ d).
+Není: konkrétní a ∼ b, c ∼ d s (a ∘ c) ≁ (b ∘ d).
+Najdi operaci: výsledek nechť závisí jen na třídách operandů (a ∘ b = a; max při úsecích; „sčítání tříd“).
+Faktorová operace: [a] ∘ [c] = [a ∘ c], tabulka na A/∼.</div>
+  <details class="reveal"><summary>Vzorový zápis: „stejná parita“ na $(\mathbb Z,+)$</summary><div>
+    Nechť $a\sim b$ a $c\sim d$, tj. $a-b=2k$, $c-d=2l$. Pak $(a+c)-(b+d)=2(k+l)$ je sudé, tedy $a+c\sim b+d$. Relace je kongruence; $\mathbb Z/{\sim}=\{[0],[1]\}$ s tabulkou $[0]+[0]=[0]$, $[0]+[1]=[1]$, $[1]+[1]=[0]$ (to je $\mathbb Z_2$).</div></details>
+
+  <h3>9 · Zobrazení: prosté, na, obraz, vzor</h3>
+<div class="skel">Zobrazení: z každého prvku nejvýš jedna šipka ([a,b], [a,c] ∈ f ⇒ b = c).
+Prosté ANO: f(a) = f(b) ⇒ <em>úprava</em> ⇒ a = b.      NE: f(<em>a</em>) = f(<em>b</em>) = <em>…</em>, a ≠ b.
+Na B ANO: pro libovolné y ∈ B najdi x: f(x) = y (vyřeš rovnici, ověř x ∈ A).   NE: <em>y</em> nemá vzor, protože <em>…</em>
+f(X) = { f(x) : x ∈ X },  f⁻¹(Y) = { x : f(x) ∈ Y }  (úplný vzor existuje vždy)</div>
+  <details class="reveal"><summary>Vzorový zápis: $f:\mathbb Z\to\mathbb Z$, $f(n)=2n+1$</summary><div>
+    <b>Prosté:</b> $f(a)=f(b)\Rightarrow2a+1=2b+1\Rightarrow a=b$. <b>Není na $\mathbb Z$:</b> $f(n)$ je vždy liché, $2$ nemá vzor. $f(\{0,1,2\})=\{1,3,5\}$, $f^{-1}(\{1,2,3\})=\{0,1\}$ (2 vzor nemá).</div></details>
+</section>
+
+<section id="chyby" class="wide">
+  <h2 class="wrap"><span class="num">04</span>Najdi chybu</h2>
+  <div class="wrap">
+  <p class="muted">Každé řešení obsahuje jeden řádek, za který by opravující strhl body. Klikni na něj. Pak si přečti, kolik by to stálo a jak to napsat správně. Tahle technika učí kontrolovat vlastní řešení, což u zkoušky dělá rozdíl 5–10 bodů.</p>
+  <div class="tally" id="chTally"></div>
+  <div id="chBox"></div>
+  </div>
+</section>
+
+<section id="doplnovani" class="wrap">
+  <h2><span class="num">05</span>Doplň krok</h2>
+  <p class="muted">Vzorové řešení s mezerami. Vyber do každé mezery správný krok a dej „Zkontrolovat“. Než vybereš, řekni si, <b>proč</b> to tam patří (sebevysvětlování je součást metody).</p>
+  <div id="dpBox"></div>
+</section>
+
+<section id="napis" class="wrap">
+  <h2><span class="num">06</span>Napiš sám a obodu se</h2>
+  <p class="muted">Úlohy jsou ve stylu písemky, za 10 bodů, nové (nejsou v kapitolách ani v trenažéru). Postup: vezmi papír, nastav si čas, piš celé řešení i se zdůvodněním. Nápovědy otevírej jen v nouzi. Pak otevři vzorové řešení a <b>poctivě</b> odškrtej bodovací šablonu. Pod 6 bodů se úloha uloží do <a href="../opakovani.html#IDM">Opakování</a> a za pár dní se ti vrátí.</p>
+  <div class="tally" id="npTally"></div>
+  <div class="toggles" id="npFilter"></div>
+  <div id="npBox"></div>
+</section>
+
+<section id="kontrola" class="wrap">
+  <h2><span class="num">07</span>Kontrola před odevzdáním (2 minuty na konci každého příkladu)</h2>
+  <div class="card cl">
+    <p style="margin-top:0"><label><input type="checkbox">Odpověděl(a) jsem na <b>každé písmeno</b> a), b), … zvlášť a odpověď je vidět.</label></p>
+    <p><label><input type="checkbox">U každého „ano“ je <b>obecný</b> důkaz, u každého „ne“ <b>konkrétní</b> protipříklad i s výpočtem.</label></p>
+    <p><label><input type="checkbox">U indukce je základ (obě strany), předpoklad, cíl pro $n+1$, správně přibývající členy a závěrečná věta.</label></p>
+    <p><label><input type="checkbox">Skládání relací: $R\circ S$ = nejdřív $S$. Inverze složení otáčí pořadí.</label></p>
+    <p><label><input type="checkbox">Množiny: $2\ne\{2\}$, $[1,2]\ne\{1,2\}$, $\emptyset\in\mathcal P(A)$, sedí počty prvků.</label></p>
+    <p><label><input type="checkbox">Svaz: suprema počítám v množině (ne nsn mimo ni), podsvaz $N_5$/$M_5$ doložen rovností.</label></p>
+    <p><label><input type="checkbox">Grupoid: neutrální prvek nezávisí na $a$ a platí z obou stran; asociativita dokázaná obecně nebo vyvrácená jednou trojicí.</label></p>
+    <p style="margin-bottom:0"><label><input type="checkbox">Grafy: u Dijkstry tabulka kroků, výsledná cesta i délka; u kostry pořadí hran a celková váha; rovinnost doložena obrázkem.</label></p>
+  </div>
+  <p class="muted" style="margin-top:20px">Další krok: <a href="IDM_trenazer_zkousky.html">modelová zkouška v trenažéru</a> s časem. Tam už bez nápověd.</p>
+</section>
+</main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const R=String.raw;
+function renderMath(node){ if(window.renderMathInElement) renderMathInElement(node||document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false}); }
+const KEY='idm-dilna-v1';let ST={};try{ST=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+for(const k of ['ch','dp','np'])if(!ST[k])ST[k]={};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}};
+const KAP=['','01_logika','02_mnoziny','03_mnozinove_rovnice','04_indukce','05_relace_skladani','06_vlastnosti_relaci','07_ekvivalence_zobrazeni','08_usporadani_svazy','09_grupoidy','10_kongruence_izomorfismus','11_grafy_pojmy','12_grafy_algoritmy'];
+const kapLink=k=>`<a href="kapitoly/IDM_${KAP[k]}.html">kapitola ${k}</a>`;
+
+/* ===================== NAJDI CHYBU ===================== */
+/* L: řádky; b: index chybného řádku; n: {index: poznámka} pro řádky, které jsou jen důsledkem; e: vysvětlení; c: co to stojí */
+const CH=[
+{id:'c1',k:4,t:'Indukce: kolik členů přibude',z:R`Dokažte $1+3+5+\dots+(4n+1)=(2n+1)^2$ pro $n\in\mathbb N$.`,
+ L:[R`Základ $n=1$: $L=1+3+5=9$, $P=3^2=9$ ✓.`,R`IP: pro nějaké $n$ platí $1+3+\dots+(4n+1)=(2n+1)^2$.`,R`Krok: $L(n+1)=L(n)+(4n+3)\overset{IP}=(2n+1)^2+4n+3$.`,R`$=4n^2+8n+4=(2n+2)^2$.`,R`To je pravá strana pro $n+1$. ∎`],
+ b:2,n:{3:'Úprava je správně, jen navazuje na chybný krok.',4:'Tady se chyba projeví: $P(n+1)=(2(n+1)+1)^2=(2n+3)^2$, ne $(2n+2)^2$. Ale vzniká dřív.'},
+ e:R`Poslední člen se mění z $4n+1$ na $4n+5$ a řada roste o 2, takže přibudou <b>dva</b> členy: $(4n+3)+(4n+5)=8n+8$. Správně: $(2n+1)^2+8n+8=4n^2+12n+9=(2n+3)^2=P(n+1)$.`,c:'krok a úprava: zhruba 5 z 10 bodů'},
+{id:'c2',k:6,t:'Tranzitivita „důkazem příkladem“',z:R`$R=\{[m,n]\in\mathbb Z^2: 2\mid(m+n)\}$. Rozhodněte a)–e) a zdůvodněte.`,
+ L:[R`a) Ano: $m+m=2m$ je sudé pro každé $m$.`,R`b) Ne: $[0,0]\in R$.`,R`c) Ano: $m+n=n+m$, tedy $2\mid(m+n)\Rightarrow2\mid(n+m)$.`,R`d) Ne: $[1,3]\in R$ i $[3,1]\in R$, ale $1\ne3$.`,R`e) Ano: $[1,3]\in R$, $[3,5]\in R$ a také $[1,5]\in R$, protože $6$ je sudé.`],
+ b:4,n:{},e:R`Jeden příklad nedokazuje tvrzení „pro všechna“. Správně: nechť $2\mid(m+n)$ a $2\mid(n+k)$. Pak $m+k=(m+n)+(n+k)-2n$ je sudé, tedy $[m,k]\in R$.`,c:'celá část e): 2 body'},
+{id:'c3',k:5,t:'Pořadí skládání',z:R`$R=\{[1,2],[2,3]\}$, $S=\{[2,1],[3,3]\}$. Určete $R\circ S$.`,
+ L:[R`$R\circ S$: nejdřív projdu $R$, potom $S$.`,R`$[1,2]\in R$, $[2,1]\in S$ → $[1,1]$.`,R`$[2,3]\in R$, $[3,3]\in S$ → $[2,3]$.`,R`$R\circ S=\{[1,1],[2,3]\}$.`],
+ b:0,n:{1:'Výpočet je důsledek špatného pořadí.',2:'Výpočet je důsledek špatného pořadí.',3:'Výsledek je špatně kvůli prvnímu řádku.'},
+ e:R`Podle přednášky $R\circ S=\{[a,c]:\exists b: [a,b]\in S\wedge[b,c]\in R\}$: <b>nejdřív $S$</b>. $[2,1]\in S$, $[1,2]\in R$ → $[2,2]$; $[3,3]\in S$, z 3 v $R$ nic. $R\circ S=\{[2,2]\}$. (Spočítaný výsledek $\{[1,1],[2,3]\}$ je $S\circ R$.)`,c:'celá podúloha'},
+{id:'c4',k:8,t:'Svaz „dělitelů“',z:R`$A=\{1,2,3,5,6,15,30\}$ s dělitelností. Je svaz distributivní?`,
+ L:[R`Hasse: $1$; nad ním $2,3,5$; $6$ nad $2,3$; $15$ nad $3,5$; $30$ nahoře.`,R`$2\vee3=6$, $3\vee5=15$, $2\wedge15=1$.`,R`Všechny prvky dělí $30$, takže $\vee=\mathrm{nsn}$, $\wedge=\mathrm{nsd}$ a dělitelé čísla tvoří distributivní svaz.`,R`Svaz je distributivní.`],
+ b:2,n:{3:'Závěr je špatně kvůli předchozímu řádku.'},
+ e:R`Věta platí pro množinu <b>všech</b> dělitelů. Tady chybí $10$, proto $2\vee5=30\ne\mathrm{nsn}(2,5)$. Podsvaz $\{1,2,5,6,30\}$ je $N_5$: $2\vee(5\wedge6)=2\vee1=2$, ale $(2\vee5)\wedge6=30\wedge6=6$. Svaz distributivní <b>není</b>.`,c:'část o distributivitě: 3–4 body'},
+{id:'c5',k:9,t:'Neutrální prvek závislý na $a$',z:R`Na $\mathbb R$ je $a\circ b=2a+b$. Má $\circ$ neutrální prvek?`,
+ L:[R`Hledám $e$ tak, aby $a\circ e=a$.`,R`$2a+e=a$, tedy $e=-a$.`,R`Neutrální prvek je $e=-a$.`],
+ b:2,n:{1:'Výpočet je v pořádku, jen z něj plyne opačný závěr.'},
+ e:R`Neutrální prvek musí být jedno číslo, které funguje pro <b>všechna</b> $a$. Vyšlo-li $e=-a$, žádné takové číslo není: neutrální prvek <b>neexistuje</b>. (Navíc z $e\circ a=a$ plyne $e=0$, ale $a\circ0=2a\ne a$.)`,c:'2–3 body'},
+{id:'c6',k:9,t:'Asociativita z jedné trojice',z:R`Na $\mathbb Z$ je $a\circ b=|a-b|$. Je $\circ$ komutativní, asociativní, má neutrální prvek?`,
+ L:[R`Komutativní: $|a-b|=|b-a|$ ✓.`,R`Asociativní: $(0\circ0)\circ0=0=0\circ(0\circ0)$, tedy ano.`,R`Neutrální: $a\circ0=|a|$, pro $a=-1$ je to $1\ne-1$, neutrální prvek není.`],
+ b:1,n:{},e:R`Jedna trojice, kde rovnost platí, nic nedokazuje. Ve skutečnosti asociativní není: $(1\circ2)\circ3=1\circ3=2$, ale $1\circ(2\circ3)=1\circ1=0$.`,c:'2–3 body'},
+{id:'c7',k:3,t:'Rovnost množin „na příkladu“',z:R`Dokažte $A\setminus(B\cap C)=(A\setminus B)\cup(A\setminus C)$.`,
+ L:[R`Zvolme $A=\{1,2,3\}$, $B=\{1,2\}$, $C=\{2,3\}$.`,R`$L=\{1,2,3\}\setminus\{2\}=\{1,3\}$.`,R`$P=\{3\}\cup\{1\}=\{1,3\}$.`,R`$L=P$, tedy rovnost platí pro všechny množiny.`],
+ b:3,n:{0:'Volba příkladu sama o sobě nevadí, ale nic nedokazuje.'},
+ e:R`Příklad může rovnost <b>vyvrátit</b>, nikdy dokázat. Správně po prvcích: $x\in A\wedge\neg(x\in B\wedge x\in C)\iff x\in A\wedge(x\notin B\vee x\notin C)\iff(x\in A\wedge x\notin B)\vee(x\in A\wedge x\notin C)$.`,c:'celý příklad'},
+{id:'c8',k:6,t:'Antisymetrie = „není symetrická“?',z:R`$R=\{[m,n]\in\mathbb Z^2: m+2=2n\}$. Je antisymetrická?`,
+ L:[R`$[0,1]\in R$, ale $[1,0]\notin R$, takže $R$ není symetrická.`,R`Relace, která není symetrická, je antisymetrická.`,R`Odpověď: ano, antisymetrická.`],
+ b:1,n:{2:'Odpověď je náhodou správně, zdůvodnění ale ne.'},
+ e:R`Symetrie a antisymetrie nejsou opaky ($\{[1,2],[2,1],[2,3]\}$ není ani jedno). Správně: nechť $m+2=2n$ a $n+2=2m$; odečtením $3m=3n$, tedy $m=n$.`,c:'2 body (výsledek bez důkazu)'},
+{id:'c9',k:7,t:'„Skoro rovno“ jako ekvivalence',z:R`Na $\{1,\dots,5\}$: $a\sim b\iff|a-b|\le1$. Je $\sim$ ekvivalence?`,
+ L:[R`Reflexivní: $|a-a|=0\le1$.`,R`Symetrická: $|a-b|=|b-a|$.`,R`Tranzitivní: $|a-b|\le1$ a $|b-c|\le1$, tedy $|a-c|\le1$.`,R`Je to ekvivalence.`],
+ b:2,n:{3:'Závěr je důsledek chybného řádku 2.'},
+ e:R`Z trojúhelníkové nerovnosti plyne jen $|a-c|\le2$. Protipříklad: $1\sim2$, $2\sim3$, ale $|1-3|=2$, tedy $1\not\sim3$. Ekvivalence to <b>není</b>.`,c:'tranzitivita + závěr'},
+{id:'c10',k:8,t:'Hasseův diagram',z:R`Nakreslete Hasseův diagram dělitelnosti na $\{1,2,4,8\}$.`,
+ L:[R`Prvky pod sebou: $1$ dole, pak $2$, $4$, $8$ nahoře.`,R`Hrany: $1-2$, $2-4$, $4-8$, a protože $1\mid4$ a $2\mid8$, také $1-4$ a $2-8$.`,R`Je to řetězec, tedy svaz.`],
+ b:1,n:{},e:R`V Hasseově diagramu jsou jen hrany pokrytí. $1\mid4$ vyplývá z $1\mid2\mid4$ (tranzitivita), hrana $1-4$ tam být nesmí. Správně jen $1-2-4-8$.`,c:'1–2 body'},
+{id:'c11',k:12,t:'Kruskal',z:R`Hrany: $AB=1$, $BC=2$, $AC=2$, $CD=4$, $BD=5$. Najděte minimální kostru.`,
+ L:[R`Seřadím: $AB(1)$, $BC(2)$, $AC(2)$, $CD(4)$, $BD(5)$.`,R`Přidám $AB$, přidám $BC$.`,R`Přidám $AC$, má stejnou váhu jako $BC$.`,R`Přidám $CD$. Kostra $\{AB,BC,AC,CD\}$, váha $9$.`],
+ b:2,n:{3:'Tady je vidět, že něco nesedí: kostra na 4 vrcholech má 3 hrany.'},
+ e:R`$A$ a $C$ už jsou spojené přes $B$, hrana $AC$ by uzavřela kružnici $A\!-\!B\!-\!C$ a Kruskal ji přeskočí. Kostra $\{AB,BC,CD\}$, váha $7$.`,c:'celá kostra'},
+{id:'c12',k:11,t:'Rovinnost z nerovnosti',z:R`Existuje rovinný graf s posloupností stupňů $3,3,3,3,3,3$?`,
+ L:[R`Součet $18$ je sudý, $m=9$.`,R`Věta 1.4: $(3,3,3,3,3,3)\to(3,3,2,2,2)\to(2,2,1,1)\to(1,1,0,1)\dots$ graf existuje.`,R`$m=9\le3\cdot6-6=12$, tedy graf je rovinný.`],
+ b:2,n:{},e:R`$m\le3n-6$ je jen <b>nutná</b> podmínka. Graf $K_{3,3}$ má stejnou posloupnost i $m=9$, a rovinný není. Kladnou odpověď musíš doložit obrázkem: třeba trojboký hranol (dva trojúhelníky spojené třemi hranami) je rovinný a 3-pravidelný.`,c:'3–4 body (chybí konstrukce)'},
+{id:'c13',k:10,t:'Izomorfismus „podle vlastností“',z:R`Rozhodněte, zda jsou grupoidy $(A,\circ)$ a $(B,*)$ izomorfní.`,
+ L:[R`Oba grupoidy jsou komutativní.`,R`Oba mají neutrální prvek.`,R`Oba mají 4 prvky, takže jsou izomorfní.`],
+ b:2,n:{},e:R`Shodné vlastnosti jsou jen nutná podmínka. Pro „ano“ musíš napsat <b>konkrétní bijekci</b> $f$ a ověřit $f(x\circ y)=f(x)*f(y)$ pro všechny dvojice. Pro „ne“ stačí jedna vlastnost, ve které se liší (počet idempotentů, prvků s $x\circ x=e$, …).`,c:'většina bodů za izomorfismus'},
+{id:'c14',k:1,t:'Negace implikace',z:R`Znegujte: $\forall x\in\mathbb R:\ x^2\ge4\Rightarrow x\ge2$.`,
+ L:[R`$\forall$ se změní na $\exists$.`,R`Negace: $\exists x\in\mathbb R:\ x^2\ge4\Rightarrow x\lt2$.`],
+ b:1,n:{},e:R`Negace implikace $A\Rightarrow B$ je $A\wedge\neg B$, ne implikace. Správně: $\exists x\in\mathbb R:\ x^2\ge4\wedge x\lt2$ (svědek $x=-3$, negace je pravdivá).`,c:'celá testová otázka (2 b)'}
+];
+function chRender(){
+  const box=$('#chBox');box.innerHTML='';
+  CH.forEach((it,qi)=>{
+    const d=document.createElement('div');d.className='prob';d.id='ch-'+it.id;
+    d.innerHTML=`<div class="head" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${qi+1}. ${it.t}</b><span class="badge src">${kapLink(it.k)}</span></div>
+      <div class="q" style="margin:6px 0">${it.z}</div><div class="muted" style="font-size:14px">Řešení studenta. Klikni na řádek s chybou:</div>
+      <div class="lines">${it.L.map((l,i)=>`<button data-i="${i}"><span class="ln">${i+1}</span><span>${l}</span></button>`).join('')}</div><div class="fb"></div>`;
+    box.appendChild(d);
+    const fb=d.querySelector('.fb');let tries=0;
+    d.querySelectorAll('.lines button').forEach(b=>b.onclick=()=>{
+      if(d.dataset.done)return;const i=+b.dataset.i;tries++;
+      if(i===it.b){b.classList.add('hit');d.dataset.done=1;
+        if(!ST.ch[it.id])ST.ch[it.id]=tries===1?2:1;save();tally();
+        fb.innerHTML=`<div class="box postup"><div class="lbl">${tries===1?'Přesně tak':'Ano, tady'} · co by to stálo: ${it.c}</div>${it.e}</div>`;}
+      else if(it.n[i]!==undefined){b.classList.add('rel');fb.innerHTML=`<div class="box tip"><div class="lbl">Blízko</div>${it.n[i]}</div>`;}
+      else{b.classList.add('miss');fb.innerHTML=`<div class="box past"><div class="lbl">Tenhle řádek je v pořádku</div>Hledej dál. Ptej se u každého řádku: plyne to opravdu z předchozího a je to obecně?</div>`;}
+      renderMath(fb);
+    });
+  });
+  tally();
+}
+function tally(){const v=Object.values(ST.ch);$('#chTally').innerHTML=`<span>Nalezeno <b>${v.length}</b> z ${CH.length}</span><span>na první pokus <b>${v.filter(x=>x===2).length}</b></span>`;}
+
+/* ===================== DOPLŇ KROK ===================== */
+/* text s {0},{1}…; B: [[možnosti…], index správné] ; e: vysvětlení */
+const DP=[
+{id:'d1',k:4,t:R`Indukce: $3+5+7+\dots+(4n+3)=4(n+1)^2-1$ (zkouška 24-3)`,
+ x:R`<b>Základ</b> $n=1$: $L=$@0@$, $P=4\cdot2^2-1=15$ ✓.<br><b>Krok:</b> při $n\to n+1$ přibude $@1@$. Tedy $L(n+1)\overset{IP}=4(n+1)^2-1+8n+12=4n^2+16n+15=$@2@$, což je pravá strana pro $n+1$.`,
+ B:[[[R`$3$`,R`$3+5+7=15$`,R`$3+7=10$`],1],[[R`$4n+7$`,R`$(4n+5)+(4n+7)$`,R`$(4n+4)+(4n+5)+(4n+6)+(4n+7)$`],1],[[R`$4(n+2)^2-1$`,R`$4(n+1)^2+3$`,R`$(2n+4)^2$`],0]],
+ e:R`Pro $n=1$ je poslední člen $4\cdot1+3=7$, levá strana je $3+5+7$. Poslední člen roste o $4$, řada o $2$, přibudou dva členy. $4(n+2)^2-1=4n^2+16n+15$ ✓.`},
+{id:'d2',k:6,t:R`Tranzitivita $2\mid(m+n)$ na $\mathbb Z$`,
+ x:R`Nechť $[m,n]\in R$ a $[n,k]\in R$, tj. $2\mid(m+n)$ a $2\mid(n+k)$. Pak $m+k=(m+n)+(n+k)-@0@$. Oba závorky jsou sudé a $@0@$ je $@1@$, proto $@2@$.`,
+ B:[[[R`$2n$`,R`$n$`,R`$2k$`],0],[[R`sudé`,R`liché`,R`dělitelné 4`],0],[[R`$[m,k]\in R$`,R`$[k,m]\notin R$`,R`$m=k$`],0]],
+ e:R`Trik: přičti a odečti, co chybí. $(m+n)+(n+k)=m+k+2n$.`},
+{id:'d3',k:6,t:R`Antisymetrie $m+2=2n$`,
+ x:R`Nechť $[m,n]\in R$ a $[n,m]\in R$: $m+2=2n$ a $n+2=2m$. $@0@$ dává $m-n=2n-2m$, tedy $@1@$, a proto $m=n$. Relace $@2@$.`,
+ B:[[[R`Odečtení rovnic`,R`Sečtení rovnic`,R`Vynásobení rovnic`],0],[[R`$3m=3n$`,R`$m+n=4$`,R`$m=2n-2$`],0],[[R`je antisymetrická`,R`je symetrická`,R`není antisymetrická`],0]],
+ e:R`Sečtením by vyšlo $m+n=4$, z čehož $m=n$ neplyne. Odečtením dostaneš přímo vztah mezi $m$ a $n$.`},
+{id:'d4',k:9,t:R`Asociativita $a\circ b=a+b-2ab$`,
+ x:R`$(a\circ b)\circ c=(a+b-2ab)+c-2\,@0@\,c=$@1@$. Výraz je $@2@$, proto $a\circ(b\circ c)$ dá totéž.`,
+ B:[[[R`$(a+b-2ab)$`,R`$ab$`,R`$(a+b)$`],0],[[R`$a+b+c-2ab-2ac-2bc+4abc$`,R`$a+b+c-2abc$`,R`$a+b+c-2ab-2bc$`],0],[[R`symetrický v $a,b,c$`,R`kladný`,R`lineární`],0]],
+ e:R`Když rozepsaný výraz nezávisí na pořadí proměnných, $a\circ(b\circ c)$ (který vznikne záměnou rolí) musí dát totéž. U zkoušky je bezpečnější rozepsat i druhou stranu.`},
+{id:'d5',k:8,t:R`Antisymetrie dělitelnosti na $\mathbb N$`,
+ x:R`Nechť $a\mid b$ a $b\mid a$. Pak $b=ka$ a $a=lb$ pro $k,l\in\mathbb N$. Dosazením $a=$@0@$, tedy $kl=1$. Protože $@1@$, je $k=l=1$ a $@2@$.`,
+ B:[[[R`$kla$`,R`$(k+l)a$`,R`$a/k$`],0],[[R`$k,l\ge1$ jsou přirozená`,R`$k,l$ jsou celá`,R`$a\ne0$`],0],[[R`$a=b$`,R`$a\mid b$`,R`$a\lt b$`],0]],
+ e:R`Pro celá čísla by šlo i $k=l=-1$ (a $2\mid-2$, $-2\mid2$), proto se dělitelnost jako uspořádání bere na $\mathbb N$.`},
+{id:'d6',k:3,t:R`Rovnost $A\setminus(B\cup C)=(A\setminus B)\cap(A\setminus C)$`,
+ x:R`Nechť $x$ je libovolný. $x\in A\setminus(B\cup C)\iff x\in A\wedge\neg(x\in B\vee x\in C)\overset{@0@}\iff x\in A\wedge x\notin B\wedge x\notin C\iff@1@\iff x\in(A\setminus B)\cap(A\setminus C)$. Protože jsou všechny kroky $@2@$, platí obě inkluze.`,
+ B:[[[R`De Morgan`,R`distributivita`,R`asociativita`],0],[[R`$(x\in A\wedge x\notin B)\wedge(x\in A\wedge x\notin C)$`,R`$(x\in A\wedge x\notin B)\vee(x\in A\wedge x\notin C)$`,R`$x\in A\vee x\notin B\vee x\notin C$`],0],[[R`ekvivalence`,R`implikace zleva doprava`,R`rovnosti čísel`],0]],
+ e:R`$\neg(P\vee Q)\iff\neg P\wedge\neg Q$. $x\in A$ se dá „zopakovat“, protože $P\iff P\wedge P$.`},
+{id:'d7',k:9,t:R`Inverze pro $a\circ b=a+b-2ab$ (neutrální $e=0$)`,
+ x:R`$a\circ b=0\iff a+b-2ab=0\iff b\,@0@=-a\iff b=$@1@$, pokud $2a-1\ne0$. Prvek $@2@$ inverzi nemá, protože $\frac12\circ b=\frac12$ pro každé $b$.`,
+ B:[[[R`$(1-2a)$`,R`$(1+2a)$`,R`$(2a)$`],0],[[R`$\frac{a}{2a-1}$`,R`$\frac{-a}{2a-1}$`,R`$\frac@1@{2a}$`],0],[[R`$a=\frac12$`,R`$a=0$`,R`$a=1$`],0]],
+ e:R`$b(1-2a)=-a\Rightarrow b=\frac{-a}{1-2a}=\frac{a}{2a-1}$. Kontrola: $a=1$: $b=1$, $1\circ1=1+1-2=0$ ✓.`},
+{id:'d8',k:8,t:R`Protipříklad distributivity v $\{1,2,3,5,6,15,30\}$`,
+ x:R`Prvky $2\preceq6$ a $5$. $2\vee(5\wedge6)=2\vee@0@=@1@$, ale $(2\vee5)\wedge(2\vee6)=30\wedge6=@2@$. Rovnost neplatí, svaz není distributivní.`,
+ B:[[[R`$1$`,R`$30$`,R`$5$`],0],[[R`$2$`,R`$6$`,R`$30$`],0],[[R`$6$`,R`$2$`,R`$30$`],0]],
+ e:R`$5\wedge6=\mathrm{nsd}=1$, $2\vee5=30$ (10 v množině není), $2\vee6=6$, $30\wedge6=6$.`}
+];
+function dpRender(){
+  const box=$('#dpBox');box.innerHTML='';
+  DP.forEach((it,qi)=>{
+    const d=document.createElement('div');d.className='prob';
+    let x=it.x;it.B.forEach((bl,i)=>{const sel=`<span class="blank" data-b="${i}"><select aria-label="mezera ${i+1}"><option value="">— vyber —</option>${bl[0].map((o,k)=>`<option value="${k}">${o.replace(/\$/g,'')}</option>`).join('')}</select></span>`;x=x.split('@'+i+'@').join(sel);});
+    d.innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${qi+1}. ${it.t}</b><span class="badge src">${kapLink(it.k)}</span></div><div style="margin:10px 0;line-height:2.1">${x}</div>
+      <div class="toggles"><button class="primary">Zkontrolovat</button><span class="muted st" style="font-size:14px;align-self:center"></span></div><div class="fb"></div>`;
+    box.appendChild(d);
+    /* stejná mezera se může v textu opakovat: synchronizujeme */
+    d.querySelectorAll('.blank select').forEach(s=>s.onchange=()=>{const b=s.parentNode.dataset.b;d.querySelectorAll(`.blank[data-b="${b}"] select`).forEach(o=>{o.value=s.value;});});
+    d.querySelector('button').onclick=()=>{
+      let ok=0,all=true;it.B.forEach((bl,i)=>{const sp=[...d.querySelectorAll(`.blank[data-b="${i}"]`)];const v=sp[0].querySelector('select').value;if(v==='')all=false;const good=v!==''&&+v===bl[1];if(good)ok++;sp.forEach(s=>{s.classList.toggle('ok',good);s.classList.toggle('no',v!==''&&!good);});});
+      const st=d.querySelector('.st');if(!all){st.textContent='Vyplň všechny mezery.';return;}
+      st.textContent=`${ok} / ${it.B.length} správně`;
+      if(ok===it.B.length){ST.dp[it.id]=1;save();}
+      d.querySelector('.fb').innerHTML=`<div class="box ${ok===it.B.length?'postup':'tip'}"><div class="lbl">${ok===it.B.length?'Správně':'Proč je to takhle'}</div>${it.e}</div>`;renderMath(d.querySelector('.fb'));};
+  });
+}
+/* ===================== NAPIŠ SÁM ===================== */
+const NP=[
+{id:'n1',k:4,t:'Indukce: součin sousedních čísel',m:12,
+ z:R`Dokažte, že pro všechna $n\in\mathbb N$ platí $$1\cdot2+2\cdot3+3\cdot4+\dots+n(n+1)=\frac{n(n+1)(n+2)}{3}.$$`,
+ h:[R`Při $n\to n+1$ přibude jeden člen. Který přesně?`,R`Přibude $(n+1)(n+2)$. Vytkni ho z obou sčítanců.`],
+ s:R`<b>Základ</b> $n=1$: $L=1\cdot2=2$, $P=\frac{1\cdot2\cdot3}3=2$ ✓.<br><b>IP:</b> pro nějaké $n\in\mathbb N$ platí $1\cdot2+\dots+n(n+1)=\frac{n(n+1)(n+2)}3$.<br><b>Chceme:</b> $1\cdot2+\dots+(n+1)(n+2)=\frac{(n+1)(n+2)(n+3)}3$.<br><b>Krok:</b> $L(n+1)=L(n)+(n+1)(n+2)\overset{IP}=\frac{n(n+1)(n+2)}3+\frac{3(n+1)(n+2)}3=\frac{(n+1)(n+2)(n+3)}3=P(n+1)$ ✓.<br><b>Závěr:</b> podle principu matematické indukce rovnost platí pro všechna $n\in\mathbb N$. ∎`,
+ r:[[2,R`Základ: obě strany spočítané zvlášť`],[2,R`Indukční předpoklad zapsaný jako předpoklad pro jedno $n$`],[2,R`Správně přidaný člen $(n+1)(n+2)$`],[3,R`Úprava dojde k $P(n+1)$ (vytknutí, ne „0=0“)`],[1,R`Závěrečná věta`]]},
+{id:'n2',k:4,t:'Indukce: dva přibývající členy',m:14,
+ z:R`Dokažte, že pro všechna $n\in\mathbb N$ platí $$1+4+7+\dots+(6n+1)=(2n+1)(3n+1).$$`,
+ h:[R`Řada roste o 3, poslední člen o 6. Kolik členů přibude?`,R`Přibudou $(6n+4)+(6n+7)=12n+11$. Cíl je $(2n+3)(3n+4)=6n^2+17n+12$.`],
+ s:R`<b>Základ</b> $n=1$: $L=1+4+7=12$, $P=3\cdot4=12$ ✓.<br><b>IP:</b> pro nějaké $n$ platí $1+4+\dots+(6n+1)=(2n+1)(3n+1)$.<br><b>Chceme:</b> $1+4+\dots+(6n+7)=(2n+3)(3n+4)$.<br><b>Krok:</b> poslední člen $6n+1\to6n+7$, krok řady $3$ → přibudou dva členy $(6n+4)+(6n+7)=12n+11$. $L(n+1)\overset{IP}=(2n+1)(3n+1)+12n+11=6n^2+5n+1+12n+11=6n^2+17n+12=(2n+3)(3n+4)=P(n+1)$ ✓.<br><b>Závěr</b> podle principu matematické indukce. ∎`,
+ r:[[2,R`Základ: $L=1+4+7$ (ne jen $1$)`],[2,R`Indukční předpoklad`],[3,R`Přibývají dva členy $(6n+4)+(6n+7)$`],[2,R`Úprava na $(2n+3)(3n+4)$`],[1,R`Závěr`]]},
+{id:'n3',k:6,t:'Vlastnosti relace s absolutní hodnotou',m:12,
+ z:R`Na $\mathbb Z$ je $R=\{[m,n]\in\mathbb Z^2: |m|\le|n|\}$. Rozhodněte, zda je $R$ a) reflexivní, b) ireflexivní, c) symetrická, d) antisymetrická, e) tranzitivní. Svoje tvrzení zdůvodněte.`,
+ h:[R`Dvě vlastnosti platí, tři ne. Kde hrají roli záporná čísla?`,R`Antisymetrie: $|1|\le|-1|$ i $|-1|\le|1|$.`],
+ s:R`a) <b>Ano:</b> $|m|\le|m|$ pro každé $m$.<br>b) <b>Ne:</b> $[0,0]\in R$.<br>c) <b>Ne:</b> $[0,1]\in R$ ($0\le1$), ale $[1,0]\notin R$ ($1\not\le0$).<br>d) <b>Ne:</b> $[1,-1]\in R$ i $[-1,1]\in R$ (obě absolutní hodnoty jsou $1$), ale $1\ne-1$.<br>e) <b>Ano:</b> nechť $|m|\le|n|$ a $|n|\le|k|$. Z tranzitivity $\le$ na reálných číslech $|m|\le|k|$, tedy $[m,k]\in R$.`,
+ r:[[2,R`a) obecné zdůvodnění`],[2,R`b) konkrétní $[m,m]\in R$`],[2,R`c) protipříklad i s výpočtem`],[2,R`d) protipříklad se zápornými čísly`],[2,R`e) obecný důkaz`]]},
+{id:'n4',k:6,t:'Relace, která se tváří jinak',m:14,
+ z:R`Na $\mathbb Z$ je $R=\{[m,n]\in\mathbb Z^2: 3\mid(2m+n)\}$. Rozhodněte a)–e) (reflexivní, ireflexivní, symetrická, antisymetrická, tranzitivní) a zdůvodněte. Je $R$ ekvivalence? Pokud ano, popište třídy.`,
+ h:[R`Pro symetrii vyjádři $2n+m$ pomocí $2m+n$: $2n+m=2(2m+n)-3m$.`,R`Pro tranzitivitu: $2m+k=(2m+n)+(2n+k)-3n$. Výsledek: $R$ je „stejný zbytek po dělení 3“.`],
+ s:R`a) <b>Ano:</b> $2m+m=3m$ je dělitelné třemi.<br>b) <b>Ne:</b> $[0,0]\in R$.<br>c) <b>Ano:</b> nechť $3\mid(2m+n)$. Pak $2n+m=2(2m+n)-3m$ je rozdíl dvou násobků 3, tedy $3\mid(2n+m)$ a $[n,m]\in R$.<br>d) <b>Ne:</b> $[1,-2]\in R$ ($2-2=0$) i $[-2,1]\in R$ ($-4+1=-3$), $1\ne-2$.<br>e) <b>Ano:</b> nechť $3\mid(2m+n)$ a $3\mid(2n+k)$. Pak $2m+k=(2m+n)+(2n+k)-3n$, tedy $3\mid(2m+k)$.<br><b>Ekvivalence ano</b> (a, c, e). $3\mid(2m+n)\iff n\equiv-2m\equiv m\pmod3$, tedy třídy jsou zbytkové třídy modulo 3: $\{\dots,-3,0,3,\dots\}$, $\{\dots,-2,1,4,\dots\}$, $\{\dots,-1,2,5,\dots\}$.`,
+ r:[[1,R`a) $3m$`],[1,R`b) $[0,0]$`],[2,R`c) obecně přes $2(2m+n)-3m$`],[2,R`d) protipříklad $m\ne n$`],[2,R`e) obecně přes součet`],[2,R`Ekvivalence a tři třídy`]]},
+{id:'n5',k:7,t:'Ekvivalence a faktorová množina',m:10,
+ z:R`Na $A=\{1,2,\dots,12\}$ je $a\sim b\iff\mathrm{nsd}(a,6)=\mathrm{nsd}(b,6)$. a) Dokažte, že $\sim$ je ekvivalence. b) Určete $A/{\sim}$. c) Kolik prvků má relace $\sim$?`,
+ h:[R`Přepiš na $g(a)=g(b)$.`,R`Možné hodnoty $\mathrm{nsd}(a,6)$ jsou $1,2,3,6$.`],
+ s:R`a) Pro $g(a)=\mathrm{nsd}(a,6)$ je $a\sim b\iff g(a)=g(b)$. Reflexivita $g(a)=g(a)$, symetrie $g(a)=g(b)\Rightarrow g(b)=g(a)$, tranzitivita $g(a)=g(b)\wedge g(b)=g(c)\Rightarrow g(a)=g(c)$.<br>b) $A/{\sim}=\{\{1,5,7,11\},\{2,4,8,10\},\{3,9\},\{6,12\}\}$.<br>c) $|{\sim}|=4^2+4^2+2^2+2^2=40$.`,
+ r:[[4,R`a) všechny tři vlastnosti obecně`],[4,R`b) čtyři správné třídy`],[2,R`c) $40$ přes součet čtverců`]]},
+{id:'n6',k:8,t:'Dělitelé 24: svaz, distributivita, komplementy',m:14,
+ z:R`$A=\{1,2,3,4,6,8,12,24\}$ s relací dělitelnosti. a) Nakreslete Hasseův diagram. b) Dokažte, že $(A,\mid)$ je svaz (určete $\vee$, $\wedge$). c) Je distributivní? Je komplementární? Je Booleův?`,
+ h:[R`$A$ jsou všichni dělitelé 24.`,R`Komplement $x'$: $\mathrm{nsd}(x,x')=1$ a $\mathrm{nsn}(x,x')=24$. Zkus $2$.`],
+ s:R`a) Pokrytí: $1\prec2$, $1\prec3$, $2\prec4$, $2\prec6$, $3\prec6$, $4\prec8$, $4\prec12$, $6\prec12$, $8\prec24$, $12\prec24$ (dva „sloupce“ $1,2,4,8$ a $3,6,12,24$ spojené žebříkem).<br>b) $A$ je množina všech dělitelů $24$, pro $a,b\in A$ leží $\mathrm{nsn}(a,b)$ i $\mathrm{nsd}(a,b)$ v $A$ (dělí 24). $a\vee b=\mathrm{nsn}(a,b)$, $a\wedge b=\mathrm{nsd}(a,b)$, svaz.<br>c) <b>Distributivní</b> ano: $\mathrm{nsd}(a,\mathrm{nsn}(b,c))=\mathrm{nsn}(\mathrm{nsd}(a,b),\mathrm{nsd}(a,c))$ (po prvočíslech je to $\min(x,\max(y,z))=\max(\min(x,y),\min(x,z))$), případně: neobsahuje $N_5$ ani $M_5$. <b>Komplementární ne:</b> $2$ nemá komplement: $\mathrm{nsd}(2,x)=1$ jen pro $x\in\{1,3\}$, a $\mathrm{nsn}(2,1)=2$, $\mathrm{nsn}(2,3)=6\ne24$. Proto ani Booleův (to by šlo i z počtu: $8=2^3$ by sedělo, ale $24$ není bezčtvercové).`,
+ r:[[3,R`Hasse správně (jen pokrytí)`],[2,R`$\vee=\mathrm{nsn}$, $\wedge=\mathrm{nsd}$ se zdůvodněním, že leží v $A$`],[2,R`Distributivita se zdůvodněním`],[2,R`Prvek bez komplementu i s ověřením`],[1,R`Závěr: není Booleův`]]},
+{id:'n7',k:8,t:'Pětiprvkový svaz s dvojím komplementem',m:12,
+ z:R`$A=\{1,2,3,4,12\}$ s dělitelností. a) Hasseův diagram. b) Je to svaz? c) Je modulární, distributivní, komplementární? U každého prvku určete všechny komplementy.`,
+ h:[R`Kolik je $2\vee3$, když $6\notin A$?`,R`Tvar diagramu je pětiúhelník $N_5$.`],
+ s:R`a) $1\prec2\prec4\prec12$, $1\prec3\prec12$.<br>b) Svaz: $1$ je pod vším, $12$ nad vším; $2\vee3=4\vee3=12$, $2\wedge3=4\wedge3=1$, ostatní dvojice jsou srovnatelné. Každá dvojice má supremum i infimum.<br>c) Celý svaz je $N_5$, tedy <b>není modulární</b>, a proto ani distributivní: $2\preceq4$, $2\vee(3\wedge4)=2\vee1=2$, ale $(2\vee3)\wedge4=12\wedge4=4$. Komplementy: $1\leftrightarrow12$, $3$ má komplementy $2$ i $4$, $2\leftrightarrow3$, $4\leftrightarrow3$. <b>Komplementární ano</b> (každý prvek nějaký má), ale prvek $3$ má dva komplementy (to samo dokazuje nedistributivitu, věta 19).`,
+ r:[[2,R`Hasse`],[2,R`Svaz se zdůvodněním ($2\vee3=12$)`],[3,R`Nemodulární: konkrétní rovnost`],[3,R`Komplementy všech prvků, $3$ má dva`]]},
+{id:'n8',k:9,t:'Operace, která je grupou skoro všude',m:14,
+ z:R`Na $\mathbb R$ je $a\circ b=ab+2a+2b+2$. a) Je $\circ$ komutativní? b) Asociativní? c) Má neutrální prvek? Ke kterým číslům existuje inverzní prvek? d) Najděte co největší $M\subseteq\mathbb R$, aby $(M,\circ)$ byla grupa.`,
+ h:[R`Všimni si, že $ab+2a+2b+2=(a+2)(b+2)-2$.`,R`Pak $(a\circ b)\circ c=(a+2)(b+2)(c+2)-2$. Neutrální: $(a+2)(e+2)=a+2$.`],
+ s:R`Úprava: $a\circ b=(a+2)(b+2)-2$.<br>a) <b>Ano</b>, $(a+2)(b+2)=(b+2)(a+2)$.<br>b) <b>Ano:</b> $(a\circ b)\circ c=\big((a+2)(b+2)-2+2\big)(c+2)-2=(a+2)(b+2)(c+2)-2$ a stejně $a\circ(b\circ c)=(a+2)(b+2)(c+2)-2$.<br>c) $a\circ e=a\iff(a+2)(e+2)=a+2$ pro všechna $a\iff e=-1$. Ověř: $a\circ(-1)=(a+2)\cdot1-2=a$. Inverze: $(a+2)(b+2)-2=-1\iff(a+2)(b+2)=1\iff b=\frac1{a+2}-2$, existuje pro $a\ne-2$. Prvek $-2$ inverzi nemá ($-2\circ b=-2$ pro každé $b$).<br>d) $M=\mathbb R\setminus\{-2\}$: uzavřenost ($(a+2)(b+2)\ne0$, tedy $a\circ b\ne-2$), asociativita, $e=-1\in M$, inverze $\frac1{a+2}-2\ne-2$ leží v $M$. $(M,\circ)$ je komutativní grupa.`,
+ r:[[1,R`a)`],[3,R`b) obecně (rozepsáním obou stran)`],[2,R`c) neutrální $-1$ nezávislý na $a$, ověřený`],[2,R`c) inverze a výjimka $-2$`],[2,R`d) $\mathbb R\setminus\{-2\}$ včetně uzavřenosti`]]},
+{id:'n9',k:9,t:'Tabulka: podgrupoidy a typ struktury',m:15,
+ z:R`Operace $\circ$ na $A=\{a,b,c,d\}$ je dána tabulkou:
+ <table class="t" style="width:auto;margin:8px 0"><tr><th>$\circ$</th><th>a</th><th>b</th><th>c</th><th>d</th></tr><tr><th>a</th><td>a</td><td>b</td><td>c</td><td>d</td></tr><tr><th>b</th><td>b</td><td>a</td><td>d</td><td>c</td></tr><tr><th>c</th><td>c</td><td>d</td><td>c</td><td>d</td></tr><tr><th>d</th><td>d</td><td>c</td><td>d</td><td>c</td></tr></table>
+ a) Vypište všechny podgrupoidy. b) Rozhodněte o komutativitě a asociativitě. c) Neutrální prvek, inverzní prvky. Je to pologrupa, monoid, grupa?`,
+ h:[R`Jednoprvkové: idempotenty na diagonále. Ve dvouprvkových kontroluj 4 políčka.`,R`Asociativitu ukážeš, když přiřadíš $a=(0,0)$, $b=(1,0)$, $c=(0,1)$, $d=(1,1)$: první složka se sčítá mod 2, druhá je maximum.`],
+ s:R`a) Idempotenty: $a\circ a=a$, $c\circ c=c$ → $\{a\}$, $\{c\}$. Dvouprvkové: $\{a,b\}$ ($b\circ b=a$), $\{a,c\}$, $\{c,d\}$ ($d\circ d=c$, $c\circ d=d$); $\{a,d\}$ ne ($d\circ d=c$), $\{b,\cdot\}$ jinak ne ($b\circ b=a$). Trojprvkové: $\{a,c,d\}$ ano; $\{a,b,c\}$ ne ($b\circ c=d$), $\{a,b,d\}$ ne ($b\circ d=c$), $\{b,c,d\}$ ne ($b\circ b=a$). A celé $A$. Celkem 7: $\{a\},\{c\},\{a,b\},\{a,c\},\{c,d\},\{a,c,d\},A$.<br>b) <b>Komutativní:</b> tabulka je souměrná podle diagonály. <b>Asociativní:</b> bijekce $a\mapsto(0,0)$, $b\mapsto(1,0)$, $c\mapsto(0,1)$, $d\mapsto(1,1)$ převádí $\circ$ na $(x_1,y_1)\cdot(x_2,y_2)=(x_1\oplus x_2,\max(y_1,y_2))$ (ověř v tabulce), a ta je asociativní, protože $\oplus$ i $\max$ jsou. (Jinak: ověřit všech 64 trojic.)<br>c) Neutrální $a$ (řádek i sloupec $a$ opakují záhlaví). Inverze: $a^{-1}=a$, $b^{-1}=b$ ($b\circ b=a$); $c$ a $d$ inverzi nemají (v řádcích $c$, $d$ se $a$ nevyskytuje). Je to <b>komutativní monoid</b>, grupa ne.`,
+ r:[[4,R`a) všech 7 podgrupoidů (−1 za každý chybějící/navíc)`],[1,R`komutativita`],[2,R`asociativita zdůvodněná (ne „vypadá to“)`],[2,R`neutrální a inverzní prvky`],[1,R`monoid, ne grupa`]]},
+{id:'n10',k:10,t:'Kongruence z rozkladu',m:12,
+ z:R`Na $A=\{1,2,3,4,5,6\}$ je ekvivalence $\sim$ s třídami $\{1,2\},\{3,4\},\{5,6\}$. a) Najděte operaci $\circ$ na $A$ takovou, že $\sim$ je kongruence a $(A,\circ)$ je monoid. b) Sestavte tabulku faktorové operace na $A/{\sim}$. c) Je $\sim$ kongruence vzhledem k $x*y=\min(x+y,6)$?`,
+ h:[R`Třídy jsou úseky $1\lt2\lt\dots$ Co $\max$?`,R`U c) zkus $1\sim2$ a přičíst $1$.`],
+ s:R`a) $x\circ y=\max(x,y)$. Kongruence: třídy jsou úseky, takže třída maxima je „větší“ z obou tříd: je-li $x\sim x'$ a $y\sim y'$, pak $\max(x,y)\sim\max(x',y')$. Asociativní ($\max$), neutrální $1$ ($\max(1,y)=y$). Monoid.<br>b) $[1]\circ[1]=[1]$, $[1]\circ[3]=[3]$, $[1]\circ[5]=[5]$, $[3]\circ[3]=[3]$, $[3]\circ[5]=[5]$, $[5]\circ[5]=[5]$ (komutativní): faktorový monoid je řetězec $[1]\lt[3]\lt[5]$ s $\max$.<br>c) <b>Ne:</b> $1\sim2$, $1\sim1$, ale $1*1=2$ a $2*1=3$, $2\not\sim3$.`,
+ r:[[4,R`a) operace + zdůvodnění kongruence + monoid`],[3,R`b) faktorová tabulka`],[3,R`c) protipříklad`]]},
+{id:'n11',k:7,t:'Zobrazení $\mathbb Z\to\mathbb Z$',m:10,
+ z:R`$f:\mathbb Z\to\mathbb Z$, $f(n)=n^2-4n$. a) Je $f$ prosté? b) Je $f$ zobrazení na $\mathbb Z$? c) Určete $f(\{0,1,2,3\})$ a $f^{-1}(\{0,5\})$.`,
+ h:[R`$n^2-4n=(n-2)^2-4$.`],
+ s:R`a) <b>Ne:</b> $f(0)=0=f(4)$, $0\ne4$.<br>b) <b>Ne:</b> $f(n)=(n-2)^2-4\ge-4$, tedy např. $-5$ nemá vzor.<br>c) $f(0)=0$, $f(1)=-3$, $f(2)=-4$, $f(3)=-3$ → $f(\{0,1,2,3\})=\{-4,-3,0\}$. $n^2-4n=0\iff n\in\{0,4\}$; $n^2-4n=5\iff(n-5)(n+1)=0\iff n\in\{-1,5\}$. $f^{-1}(\{0,5\})=\{-1,0,4,5\}$.`,
+ r:[[2,R`a) konkrétní dvojice`],[3,R`b) hodnota bez vzoru i se zdůvodněním`],[2,R`$f(\{0,1,2,3\})$ bez duplicit`],[3,R`$f^{-1}(\{0,5\})$ všechny čtyři vzory`]]},
+{id:'n12',k:3,t:'Dokaž jednu rovnost, vyvrať druhou',m:12,
+ z:R`a) Dokažte, že pro všechny množiny platí $(A\cup B)\setminus C=(A\setminus C)\cup(B\setminus C)$. b) Rozhodněte, zda pro všechny množiny platí $A\setminus(B\setminus C)=(A\setminus B)\setminus C$.`,
+ h:[R`a) Po prvcích, distributivita $\wedge$ vůči $\vee$.`,R`b) Zkus $A=B=C=\{1\}$.`],
+ s:R`a) Nechť $x$ je libovolný. $x\in(A\cup B)\setminus C\iff(x\in A\vee x\in B)\wedge x\notin C\iff(x\in A\wedge x\notin C)\vee(x\in B\wedge x\notin C)\iff x\in(A\setminus C)\cup(B\setminus C)$. ∎<br>b) <b>Neplatí.</b> $A=B=C=\{1\}$: $A\setminus(B\setminus C)=\{1\}\setminus\emptyset=\{1\}$, ale $(A\setminus B)\setminus C=\emptyset\setminus\{1\}=\emptyset$.`,
+ r:[[5,R`a) obecný důkaz po prvcích s pojmenovanými úpravami`],[5,R`b) konkrétní protipříklad s vyčíslením obou stran`]]},
+{id:'n13',k:11,t:'Posloupnost stupňů a rovinnost',m:12,
+ z:R`Existuje graf s posloupností stupňů $2,2,3,3,4,4$? Pokud ano, existuje i rovinný? Odpověď zdůvodněte.`,
+ h:[R`Věta 1.4 krok za krokem; po každém kroku seřaď.`,R`$m=9\le12$ nestačí, je potřeba obrázek. Zkus šestiúhelník a tři úhlopříčky, které se nekříží.`],
+ s:R`Součet $18$, $m=9$. Věta 1.4: $(2,2,3,3,4,4)\to(2,1,2,2,3)\to(1,2,2,2,3)\to(1,1,1,1)\to(1,1,0)\to(0,0,1)\to(0,0)$, samé nuly → <b>graf existuje</b>.<br>Rovinný: nutná podmínka $m=9\le3\cdot6-6=12$ platí, ale důkaz je až obrázek. Vrcholy $A,B$ (stupeň 4), $C,D$ (3), $E,F$ (2): šestiúhelník $C\!-\!E\!-\!A\!-\!D\!-\!F\!-\!B\!-\!C$ a uvnitř úhlopříčky $A\!-\!B$, $C\!-\!A$, $D\!-\!B$, které se nekříží.<br><svg class="g" viewBox="0 0 300 220" role="img" aria-label="Rovinný graf se stupni 4,4,3,3,2,2"><g stroke="#9ece6a" stroke-width="2.4"><line x1="70" y1="40" x2="230" y2="40"/><line x1="230" y1="40" x2="280" y2="110"/><line x1="280" y1="110" x2="230" y2="180"/><line x1="230" y1="180" x2="70" y2="180"/><line x1="70" y1="180" x2="20" y2="110"/><line x1="20" y1="110" x2="70" y2="40"/></g><g stroke="#7aa2f7" stroke-width="2.4"><line x1="230" y1="40" x2="70" y2="180"/><line x1="70" y1="40" x2="230" y2="40"/><line x1="20" y1="110" x2="230" y2="40"/><line x1="280" y1="110" x2="70" y2="180"/></g><g fill="#1f2430" stroke="#e6e8ee" stroke-width="1.6"><circle cx="70" cy="40" r="13"/><circle cx="230" cy="40" r="13"/><circle cx="280" cy="110" r="13"/><circle cx="230" cy="180" r="13"/><circle cx="70" cy="180" r="13"/><circle cx="20" cy="110" r="13"/></g><g fill="#e6e8ee" font-family="Inter,system-ui" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central"><text x="70" y="40">E</text><text x="230" y="40">A</text><text x="280" y="110">D</text><text x="230" y="180">F</text><text x="70" y="180">B</text><text x="20" y="110">C</text></g></svg><br><span class="muted">Kontrola stupňů: $A$: $E,D,B,C$; $B$: $F,C,A,D$; $C$: $E,B,A$; $D$: $A,F,B$; $E$: $C,A$; $F$: $D,B$.</span>`,
+ r:[[2,R`součet / počet hran`],[3,R`věta 1.4 až do nul`],[2,R`$m\le3n-6$ jako nutná podmínka`],[3,R`konkrétní rovinný obrázek se správnými stupni`]]}
+];
+function npRender(filter){
+  const box=$('#npBox');box.innerHTML='';
+  NP.filter(it=>!filter||it.k===filter).forEach(it=>{
+    const d=document.createElement('div');d.className='ptask';d.id='np-'+it.id;
+    const max=it.r.reduce((s,x)=>s+x[0],0);
+    d.innerHTML=`<div class="head"><span class="title">${it.t}</span><span><span class="badge src">${kapLink(it.k)}</span><span class="badge">${max} b · ≈ ${it.m} min</span><span class="best"></span></span></div>
+      <div class="zad">${it.z}</div>
+      <div class="ctl">${it.h.map((_,i)=>`<button class="ghost hb" data-h="${i}">Nápověda ${i+1}</button>`).join('')}<button class="primary sb">Mám napsáno: ukázat řešení a šablonu</button></div>
+      ${it.h.map((h,i)=>`<div class="hint" data-h="${i}">${h}</div>`).join('')}
+      <div class="model"><div class="box postup"><div class="lbl">Vzorové řešení</div>${it.s}</div>
+        <div class="lbl" style="font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tip);margin-top:12px">Bodovací šablona: odškrtej, co máš na papíře</div>
+        <ul class="rubric">${it.r.map((x,i)=>`<li><input type="checkbox" id="${it.id}-r${i}" data-p="${x[0]}"><label for="${it.id}-r${i}">${x[1]}</label><span class="p">${x[0]} b</span></li>`).join('')}</ul>
+        <div class="toggles"><button class="primary save">Uložit hodnocení</button><span class="saved"></span></div></div>`;
+    box.appendChild(d);
+    let usedHints=0;
+    d.querySelectorAll('.hb').forEach(b=>b.onclick=()=>{d.querySelector(`.hint[data-h="${b.dataset.h}"]`).classList.add('on');usedHints=Math.max(usedHints,+b.dataset.h+1);b.disabled=true;});
+    d.querySelector('.sb').onclick=()=>{d.querySelector('.model').classList.add('on');d.querySelector('.sb').disabled=true;};
+    const best=d.querySelector('.best');const showBest=()=>{const s=ST.np[it.id];if(!s){best.textContent='';best.className='best';return;}best.textContent=`naposledy ${s.l}/${max} · nejlépe ${s.b}/${max}`;best.className='best '+(s.l>=8?'good':s.l>=6?'mid':'bad');};showBest();
+    d.querySelector('.save').onclick=()=>{
+      const pts=[...d.querySelectorAll('.rubric input')].filter(c=>c.checked).reduce((s,c)=>s+ +c.dataset.p,0);
+      const prev=ST.np[it.id];ST.np[it.id]={l:pts,b:Math.max(pts,prev?prev.b:0),t:Date.now(),h:usedHints};save();showBest();npTally();
+      let msg=`Uloženo: ${pts} / ${max} b.`;
+      if(pts<0.6*max&&window.Postup&&Postup.addMistake){
+        Postup.addMistake({s:'IDM',ch:it.k,src:'Dílna důkazů',kind:'task',ti:it.t,q:`<p><b>${it.t}</b></p>`+it.z,sol:it.s,ln:'IDM/IDM_dukazy.html#np-'+it.id});
+        msg+=' Úloha se uložila do Opakování, za pár dní se vrátí.';
+      }else if(pts>=0.8*max)msg+=' Výborně. Zkus ji za týden znovu bez nápověd.';
+      d.querySelector('.saved').textContent=msg;
+    };
+  });
+  renderMath(box);
+}
+function npTally(){const v=Object.values(ST.np);const sum=v.reduce((s,x)=>s+x.l,0);$('#npTally').innerHTML=`<span>Napsáno <b>${v.length}</b> z ${NP.length}</span>${v.length?`<span>průměr posledních pokusů <b>${(sum/v.length).toFixed(1)}</b> b</span><span>pod 6 b: <b>${v.filter(x=>x.l<6).length}</b></span>`:''}`;}
+function npFilters(){const ks=[...new Set(NP.map(x=>x.k))].sort((a,b)=>a-b);const f=$('#npFilter');
+  f.innerHTML=`<button class="sel" data-k="0">Všechny</button>`+ks.map(k=>`<button data-k="${k}">kap. ${k}</button>`).join('');
+  f.querySelectorAll('button').forEach(b=>b.onclick=()=>{f.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));npRender(+b.dataset.k||0);});}
+/* ---- scrollspy ---- */
+const secIds=$$('nav.side a[href^="#"]').map(a=>a.getAttribute('href').slice(1));
+function onScroll(){let cur=secIds[0];for(const id of secIds){const s=document.getElementById(id);if(s&&s.getBoundingClientRect().top<140)cur=id;}
+  $$('nav.side a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+  const h=document.documentElement;const p=$('#prog');if(p)p.style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight||1))+'%';}
+document.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('beforeprint',()=>{$$('details').forEach(d=>d.open=true);$$('.model,.hint').forEach(d=>d.classList.add('on'));});
+chRender();dpRender();npFilters();npRender(0);npTally();
+window.addEventListener('load',()=>{renderMath(document.body);onScroll();if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();}});
+</script>
+<script src="../postup.js" data-page="IDM/dilna"></script>
+</body>
+</html>

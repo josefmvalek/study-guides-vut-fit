@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDM · Karty s opakováním</title>
+<meta name="claude:search" content="Karty k IDM s rozloženým opakováním: definice, věty, pasti a rychlé výpočty ze všech 12 kapitol. Aktivní vybavování, sebehodnocení a plánovač dalšího opakování.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/* VOICE: klidný trenér paměti. IDEA: jedna karta uprostřed, kolem jen to, co pomáhá rozhodnout, jak dobře ji umíš.
+   LAYOUT: hlavička s dnešní dávkou, výběr kapitol, velká karta, tři tlačítka hodnocení, mapa zvládnutí kapitol. */
+:root{color-scheme:dark;--bg:#0f1117;--card:#171a23;--card2:#1c202b;--line:#262b38;--text:#e6e8ee;--muted:#9aa3b2;
+  --def:#7aa2f7;--veta:#bb9af7;--postup:#9ece6a;--past:#f7768e;--tip:#e0af68;--r:14px;--sh:0 6px 24px rgba(0,0,0,.28)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--def)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
+header{padding:30px 0 6px}
+.back{font-size:15px;text-decoration:none;color:var(--muted)}.back:hover{color:var(--text)}
+h1{font-size:clamp(30px,4.6vw,44px);line-height:1.1;margin:12px 0 8px;letter-spacing:-.02em}
+h1 span{color:var(--veta)}
+h2{font-size:22px;margin:30px 0 12px}
+.muted{color:var(--muted)}
+button{font:inherit;font-size:15px;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#1f2430;color:var(--text);padding:8px 14px;transition:all .15s}
+button:hover{border-color:#3a4256;background:#252b39}
+button:focus-visible,.chip:focus-visible{outline:3px solid var(--def);outline-offset:2px}
+button.primary{background:var(--def);color:#0f1117;border-color:var(--def);font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--muted)}
+.stats b{display:block;font-size:26px;color:var(--text);line-height:1.2}
+.stats .due b{color:var(--tip)}.stats .ok b{color:var(--postup)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font-size:14px;background:#12151d;border:1px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer;color:var(--muted)}
+.chip.on{border-color:var(--veta);color:var(--text);background:#1d1830}
+.modes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.modes button.sel{border-color:var(--veta);color:var(--veta)}
+.stage{margin:18px 0 8px}
+.fc{background:radial-gradient(900px 260px at 0 -30%,rgba(187,154,247,.14),transparent),var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:26px 28px;min-height:260px;display:flex;flex-direction:column}
+.fc .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted);margin-bottom:12px}
+.tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;background:#1f2430}
+.tag.D{color:var(--def)}.tag.V{color:var(--veta)}.tag.P{color:var(--past)}.tag.C{color:var(--postup)}.tag.Z{color:var(--tip)}
+.fc .q{font-size:20px;line-height:1.55;font-weight:500}
+.fc .a{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);font-size:17px;display:none}
+.fc.open .a{display:block;animation:fade .2s ease}
+.fc .hint{margin-top:auto;padding-top:16px;font-size:14px;color:var(--muted)}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.rate button{padding:12px 10px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px}
+.rate button small{font-weight:400;color:var(--muted);font-size:12.5px}
+.rate .r1{border-color:#5a2a36}.rate .r1:hover{background:#2a1820}
+.rate .r2{border-color:#4a3d25}.rate .r2:hover{background:#2e2716}
+.rate .r3{border-color:#2f4523}.rate .r3:hover{background:#1a2617}
+.rate .r4{border-color:#26405a}.rate .r4:hover{background:#16202e}
+.show{width:100%;margin-top:14px;padding:13px}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--veta),var(--def));width:0;transition:width .25s}
+.done{text-align:center;padding:30px 10px}
+.done h3{font-size:24px;margin:6px 0}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.map a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--text);font-size:14.5px}
+.map a:hover{border-color:var(--veta)}
+.map .mb{height:6px;border-radius:6px;background:var(--line);margin-top:7px;overflow:hidden;display:flex}
+.map .mb i{display:block;height:100%}
+.map .ms{font-size:12.5px;color:var(--muted);margin-top:4px}
+.box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tip);border-radius:var(--r);padding:12px 18px;margin:14px 0;font-size:15.5px}
+.box b.l{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--tip)}
+.kbd{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;background:#12151d;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.86em}
+.list .it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:8px 0;font-size:15px}
+.list .it .q{font-weight:600}
+.list .it .a{color:var(--muted);margin-top:4px}
+.katex{font-size:1.05em}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:40px;padding:20px 0 50px}
+@media(max-width:640px){.rate{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.fc{padding:20px 18px}.fc .q{font-size:18px}.rate button small{display:none}}
+@media(prefers-reduced-motion:reduce){.fc.open .a{animation:none}.bar i{transition:none}}
+@media print{body{background:#fff;color:#111}.stage,.modes,.chips,.stats,.map{display:none}.list .it{background:#fff;border-color:#bbb}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="back" href="index.html">← IDM přehled</a>
+  <h1><span>Karty</span> s rozloženým opakováním</h1>
+  <p class="muted" style="margin:0">Otázka → zkus si odpověď <b>vybavit z hlavy</b> (nahlas nebo na papír) → otoč → ohodnoť se poctivě. Karty, které neumíš, se vrací ještě dnes; ty, které umíš, čím dál později. Termíny plánuje stejný model (FSRS) jako <a href="../opakovani.html#IDM">Denní trénink</a> a zkracuje je podle termínu zkoušky zadaného na rozcestníku. Vybavování z paměti a rozložené opakování jsou dvě techniky s nejsilnějším doloženým účinkem na výsledek u zkoušky.</p>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section>
+  <div class="modes" id="modes">
+    <button data-m="due" class="sel">Dnešní dávka</button>
+    <button data-m="all">Projít vše náhodně</button>
+    <button data-m="weak">Jen moje slabé</button>
+    <button data-m="list">Seznam (k přečtení / tisku)</button>
+  </div>
+  <div class="chips" id="chaps" aria-label="Kapitoly"></div>
+  <div class="stage" id="stage"></div>
+  <p class="muted" style="font-size:13.5px">Klávesy: <span class="kbd">mezerník</span> otočit · <span class="kbd">1</span> nevěděl(a) · <span class="kbd">2</span> s obtížemi · <span class="kbd">3</span> věděl(a) · <span class="kbd">4</span> snadno. Postup se ukládá jen v tomto prohlížeči (zálohu uděláš exportem na rozcestníku).</p>
+</section>
+
+<section>
+  <h2>Zvládnutí podle kapitol</h2>
+  <p class="muted" style="margin-top:-6px;font-size:14.5px">Zelená = karta je pevně v paměti (stabilita aspoň týden), fialová = rozpracovaná, šedá = ještě neviděná. Klikem otevřeš kapitolu.</p>
+  <div class="map" id="map"></div>
+  <div class="box"><b class="l">Jak karty používat nejlépe</b>
+    Dnešní dávka trvá 10–15 minut. Dělej ji každý den, nejlépe ráno, a kapitoly v ní nech promíchané (mixování témat učí poznat, <i>který</i> postup na úlohu patří). Karty nenahrazují počítání: po kartách si dej aspoň jeden příklad z kapitoly nebo z <a href="IDM_dukazy.html">Dílny důkazů</a>. Hodnoť se přísně: „s obtížemi“ je, když jsi odpověď lovil(a) dlouho nebo jen napůl; když jsi ji poznal(a) až po otočení, je to „nevěděl(a)“.</div>
+</section>
+<footer>Karty vycházejí z přednášek (Hliněná: Množiny, Relácie, Zväzy, Algebra; Grafy), cvičení 1–7 a zadání zkoušek 2024–2026. Čísla definic a vět odpovídají přednáškám.</footer>
+</div>
+
+<script type="text/plain" id="karty-data">
+1¦D¦Jak zní negace výroku $\forall x\in M: V(x)$?¦$\exists x\in M: \neg V(x)$. Obor $x\in M$ zůstává, mění se jen kvantifikátor a vnitřek.
+1¦D¦Jak zní negace implikace $A\Rightarrow B$?¦$A\wedge\neg B$. Negace implikace <b>není</b> implikace.
+1¦V¦Kdy je implikace $A\Rightarrow B$ nepravdivá?¦Jen když $A$ platí a $B$ neplatí ($1\Rightarrow0$). Z nepravdy plyne cokoli.
+1¦V¦Napiš dvě formule ekvivalentní s $A\Rightarrow B$.¦$\neg A\vee B$ a obměna $\neg B\Rightarrow\neg A$. Obrácená implikace $B\Rightarrow A$ ekvivalentní <b>není</b>.
+1¦D¦De Morganovy zákony pro výroky.¦$\neg(A\wedge B)\Leftrightarrow\neg A\vee\neg B$, $\quad\neg(A\vee B)\Leftrightarrow\neg A\wedge\neg B$.
+1¦D¦Negace $A\Leftrightarrow B$?¦$(A\wedge\neg B)\vee(\neg A\wedge B)$, tedy také $A\Leftrightarrow\neg B$.
+1¦C¦Znegujte: $\forall x\in\mathbb R\ \exists y\in\mathbb R: x\lt y$.¦$\exists x\in\mathbb R\ \forall y\in\mathbb R: x\ge y$. (Původní výrok platí, negace ne.)
+1¦P¦Jaká je negace $x\gt3$?¦$x\le3$, ne $x\lt3$. Podobně $\lt\to\ge$, $=\to\ne$, $\subseteq\to\not\subseteq$.
+1¦C¦Znegujte: „Každý student, který chodí na cvičení, zkoušku udělá.“¦„Existuje student, který chodí na cvičení a zkoušku neudělá.“ Vzor: $\neg\forall x(P\Rightarrow Q)\equiv\exists x(P\wedge\neg Q)$.
+1¦P¦Znegujte: „Alespoň dvě relace nejsou reflexivní.“¦„Nejvýše jedna relace není reflexivní.“ Neguje se počet, vnitřní vlastnost zůstává (test 24-1).
+1¦C¦Platí $\exists x\in\mathbb N\ \forall y\in\mathbb N: x\le y$?¦Ano, $x=1$ (v přednášce $\mathbb N=\{1,2,\dots\}$). Naopak $\exists x\ \forall y: x\gt y$ neplatí.
+1¦D¦Co je tautologie a jak ji ověříš?¦Formule pravdivá při každém ohodnocení. Ověříš tabulkou nebo úpravou na $1$; vyvrátíš jediným ohodnocením, kde vyjde $0$.
+1¦V¦Je pravdivý výrok $\forall x\in\emptyset: V(x)$?¦Ano, vždy (platí „naprázdno“). Výrok $\exists x\in\emptyset: V(x)$ je vždy nepravdivý.
+2¦D¦Definice $A\setminus B$ a $A\triangle B$.¦$A\setminus B=\{x: x\in A\wedge x\notin B\}$, $\ A\triangle B=(A\setminus B)\cup(B\setminus A)$. V PDF zadání se $\triangle$ zobrazuje jako „4“.
+2¦V¦Kolik prvků má $\mathcal P(A)$? Co je $\mathcal P(\emptyset)$?¦$2^{|A|}$. $\ \mathcal P(\emptyset)=\{\emptyset\}$ má jeden prvek, $\mathcal P(\mathcal P(\emptyset))=\{\emptyset,\{\emptyset\}\}$ dva.
+2¦C¦$A=\{1,\{1\}\}$. Platí $\{1\}\in A$? $\{1\}\subseteq A$? $\{\{1\}\}\subseteq A$?¦Všechno ano: $\{1\}$ je prvek $A$; $1\in A$, tedy $\{1\}\subseteq A$; $\{1\}\in A$, tedy $\{\{1\}\}\subseteq A$.
+2¦V¦Platí vždy $\emptyset\in A$? A $\emptyset\subseteq A$?¦$\emptyset\subseteq A$ vždy. $\emptyset\in A$ jen když je $\emptyset$ vypsaná mezi prvky (vždy ale $\emptyset\in\mathcal P(A)$).
+2¦C¦Vypiš $\mathcal P(\{1,\{2\}\})$.¦$\{\emptyset,\ \{1\},\ \{\{2\}\},\ \{1,\{2\}\}\}$. Prvek $\{2\}$ je jeden prvek, jeho podmnožina je $\{\{2\}\}$.
+2¦V¦Kolik prvků má $A\times B$? Co je $A\times\emptyset$?¦$|A|\cdot|B|$. $\ A\times\emptyset=\emptyset$.
+2¦P¦$A=\{1,2\}$. Co je $A^2$?¦$\{[1,1],[1,2],[2,1],[2,2]\}$, kartézský součin, ne $\{1,4\}$ (test 25-2).
+2¦P¦Co je $A\setminus(A\times B)$, když $A$ neobsahuje žádné uspořádané dvojice?¦Celé $A$: nic se neodebere. Nezaměňuj s $A\setminus B$.
+2¦V¦Které prvky leží v $A\triangle B\triangle C$?¦Ty, které leží v lichém počtu množin: právě v jedné, nebo ve všech třech. $\triangle$ je asociativní i komutativní.
+2¦V¦Tři ekvivalentní zápisy $A\subseteq B$ pomocí operací.¦$A\cap B=A$, $\ A\cup B=B$, $\ A\setminus B=\emptyset$.
+2¦V¦Princip inkluze a exkluze pro dvě a tři množiny.¦$|A\cup B|=|A|+|B|-|A\cap B|$; $\ |A\cup B\cup C|=|A|+|B|+|C|-|A\cap B|-|A\cap C|-|B\cap C|+|A\cap B\cap C|$.
+2¦V¦Dirichletův princip.¦Rozdělíš-li $n+1$ předmětů do $n$ přihrádek, aspoň jedna přihrádka obsahuje aspoň dva předměty (obecně aspoň $\lceil m/n\rceil$).
+2¦P¦Je $[1,2]=\{1,2\}$? A $[1,2]=[2,1]$?¦Ne a ne. Uspořádaná dvojice je jeden prvek a záleží v ní na pořadí.
+3¦V¦Kdy má rovnice $A\cup X=B$ řešení a kolik?¦Právě když $A\subseteq B$. Pak $X=(B\setminus A)\cup Z$ pro libovolnou $Z\subseteq A$: $2^{|A|}$ řešení.
+3¦V¦Kdy má $A\cap X=B$ řešení (v univerzu $M$)?¦Právě když $B\subseteq A$. $X$ musí obsahovat $B$, nesmí obsahovat nic z $A\setminus B$, prvky mimo $A$ jsou volné: $2^{|M\setminus A|}$ řešení.
+3¦V¦Řeš $X\triangle A=B$.¦Jediné řešení $X=A\triangle B$ (přidej $\triangle A$ na obě strany, $A\triangle A=\emptyset$).
+3¦Z¦Jak se systematicky hledají všechny dvojice $X,Y$?¦Přihrádky Vennova diagramu: každý prvek je v $X\setminus Y$, $Y\setminus X$, $X\cap Y$ nebo mimo obě. Podmínky přelož na přihrádky, pak pevné prvky, počty, „∀x ∃y“. Výčet systematicky a spočítat.
+3¦V¦Jak zní $A=B$ pomocí inkluzí?¦$A\subseteq B\wedge B\subseteq A$. Po prvcích: $\forall x: x\in A\Leftrightarrow x\in B$.
+3¦Z¦Jak začíná důkaz inkluze $L\subseteq P$?¦„Nechť $x\in L$ je libovolný prvek.“ Rozepíšeš $x\in L$ podle definic a dojdeš k $x\in P$. Příklad nestačí.
+3¦Z¦Jak vyvrátíš množinovou rovnost?¦Konkrétními množinami: najdi oblast Vennova diagramu, která je jen v jedné straně, dej do ní jeden prvek, obě strany vyčísli a ukaž, že se liší.
+3¦V¦Čemu se rovná $A\setminus(B\cup C)$ a $A\setminus(B\cap C)$?¦$(A\setminus B)\cap(A\setminus C)$ a $(A\setminus B)\cup(A\setminus C)$ (De Morgan pro rozdíl).
+3¦V¦Distribuuje $\times$ přes $\cap$ a $\cup$?¦Ano: $A\times(B\cap C)=(A\times B)\cap(A\times C)$, $A\times(B\cup C)=(A\times B)\cup(A\times C)$. Důkaz po dvojicích $[x,y]$.
+3¦P¦„Pro všechna $x\in X$ existuje $y\in Y$…“ a $X=\emptyset$?¦Podmínka platí naprázdno. Prázdnou množinu u „najděte všechny“ nezapomeň.
+4¦Z¦Jaké čtyři části musí mít důkaz indukcí?¦Základ (obě strany spočítané zvlášť), indukční předpoklad („pro nějaké $n$ platí…“), indukční krok $L(n+1)=L(n)+\text{nové}\overset{IP}=\dots=P(n+1)$, závěrečná věta.
+4¦V¦Kolik členů přibude při $n\to n+1$, je-li poslední člen $an+b$ a řada roste o $d$?¦$a/d$ členů: od $an+b+d$ do $a(n+1)+b$.
+4¦C¦$2+3+4+\dots+(3n+2)$: jaká je levá strana pro $n=1$ a co přibude v kroku?¦$L(1)=2+3+4+5=14$. Přibudou tři členy $(3n+3)+(3n+4)+(3n+5)=9n+12$.
+4¦C¦$1+3+5+\dots+(4n+3)$: co přibude při $n\to n+1$?¦Dva členy: $(4n+5)+(4n+7)=8n+12$.
+4¦V¦$1+3+5+\dots+(2n-1)=?$ a $1+2+\dots+n=?$¦$n^2$ a $\frac{n(n+1)}2$.
+4¦V¦Jak převedeš $\frac1{(n+1)!}$ na jmenovatel $(n+2)!$?¦$\frac{n+2}{(n+2)!}$, protože $(n+2)!=(n+2)(n+1)!$.
+4¦P¦Proč se indukční předpoklad píše „pro nějaké $n$“, ne „pro všechna $n$“?¦„Pro všechna $n$“ je přesně to, co dokazuješ. Předpoklad je o jednom (libovolném pevném) $n$.
+4¦D¦Co je silná (úplná) indukce?¦V kroku smíš předpokládat platnost pro <b>všechna</b> $k\le n$ (ne jen pro $n$). Hodí se, když $V(n+1)$ závisí na víc předchozích hodnotách.
+4¦P¦Stačí dokázat jen krok $V(n)\Rightarrow V(n+1)$?¦Ne. Bez základu lze „dokázat“ i nesmysl, např. $n=n+1$: krok $n=n+1\Rightarrow n+1=n+2$ platí, základ ne.
+4¦C¦$s_n=2+4+6+\dots+(6n+2)$. Kolik je $s_5-s_3$?¦$s_3$ končí $20$, $s_5$ končí $32$: $22+24+\dots+32=162$.
+4¦Z¦Jak vypadá krok důkazu nerovnosti (např. $2^n\gt n^2$, $n\ge5$)?¦$2^{n+1}=2\cdot2^n\overset{IP}\gt2n^2\ge(n+1)^2$, kde poslední nerovnost ($n^2-2n-1\ge0$) dokážeš zvlášť. Řetěz míří k cíli.
+4¦P¦Smí se v kroku upravovat obě strany rovnosti pro $n+1$, až vyjde $0=0$?¦Ne. To je důkaz, který z cíle odvozuje pravdu. Vycházej z levé strany a dojdi k pravé (nebo upravuj obě strany jen ekvivalentními úpravami a napiš to).
+5¦D¦Definice $R\circ S$ podle přednášky.¦$R\circ S=\{[a,c]: \exists b: [a,b]\in S\wedge[b,c]\in R\}$. <b>Nejdřív $S$, pak $R$.</b>
+5¦C¦$R=\{[1,2]\}$, $S=\{[2,3]\}$. Co je $R\circ S$ a $S\circ R$?¦$R\circ S=\emptyset$ (nejdřív $S$: $2\to3$, z 3 v $R$ nic). $\ S\circ R=\{[1,3]\}$ ($1\to2$ v $R$, $2\to3$ v $S$).
+5¦V¦Čemu se rovná $(R\circ S)^{-1}$?¦$S^{-1}\circ R^{-1}$ (pořadí se otočí).
+5¦V¦Je skládání relací asociativní? Komutativní?¦Asociativní ano, komutativní ne.
+5¦D¦Rozdíl mezi $R^+$ a $R^*$.¦$R^+=R\cup R^2\cup\dots$ je tranzitivní uzávěr. $R^*=R^+\cup\Delta_M$ je reflexivní a tranzitivní uzávěr.
+5¦V¦Kdy je $[a,a]\in R^+$?¦Když $a$ leží na cyklu grafu $R$ (vede z $a$ cesta zpět do $a$ délky aspoň 1).
+5¦D¦Reflexivní a symetrický uzávěr relace $R$ na $M$.¦$R\cup\Delta_M$ a $R\cup R^{-1}$.
+5¦V¦$R\circ(S_1\cap S_2)$ vs. $(R\circ S_1)\cap(R\circ S_2)$?¦Platí jen $\subseteq$. Pro $\cup$ platí rovnost.
+5¦V¦Kolik je relací na $n$-prvkové množině?¦$2^{n^2}$ (každá z $n^2$ dvojic v relaci je nebo není).
+5¦C¦$R=\{[1,2],[2,3],[3,1]\}$. Co je $R^+$?¦Všech 9 dvojic $M\times M$ na $\{1,2,3\}$: cyklus $1\to2\to3\to1$ propojí všechno se vším, i sebe se sebou.
+5¦Z¦Jak spočítat $R\circ S$ bez chyby?¦Projdi dvojice $[a,b]\in S$; ke každé najdi v $R$ všechna $[b,c]$; zapiš $[a,c]$. Pak duplicity pryč.
+5¦V¦Co je $R\circ\Delta_M$ a $\Delta_M\circ R$?¦Obojí je $R$ (identita je neutrální prvek skládání).
+6¦D¦Pět vlastností relace na $M$ (definice).¦refl. $\forall a: aRa$; irefl. $\forall a:\neg aRa$; sym. $aRb\Rightarrow bRa$; antisym. $aRb\wedge bRa\Rightarrow a=b$; tranz. $aRb\wedge bRc\Rightarrow aRc$.
+6¦V¦Vyjádři vlastnosti pomocí $\Delta_M$, $R^{-1}$, $\circ$.¦refl. $\Delta_M\subseteq R$; irefl. $R\cap\Delta_M=\emptyset$; sym. $R=R^{-1}$; antisym. $R\cap R^{-1}\subseteq\Delta_M$; tranz. $R\circ R\subseteq R$.
+6¦P¦„Není reflexivní, tedy je ireflexivní.“ Pravda?¦Ne. Relace se smyčkou jen u některých prvků není ani jedno. Stejně symetrická a antisymetrická nejsou opaky.
+6¦C¦Které relace jsou zároveň symetrické i antisymetrické?¦Právě podmnožiny diagonály $\Delta_M$ (včetně $\emptyset$).
+6¦Z¦Co napsat, když vlastnost platí, a co, když neplatí?¦Platí: obecný důkaz pro libovolné prvky („Nechť $a,b\in M$, $aRb$. Pak…“). Neplatí: jeden konkrétní protipříklad s čísly.
+6¦C¦Je $\{[1,2],[1,3]\}$ na $\{1,2,3\}$ tranzitivní?¦Ano, naprázdno: žádné dvě dvojice nenavazují.
+6¦C¦Prázdná relace na neprázdné $M$: které vlastnosti má?¦Ireflexivní, symetrická, antisymetrická, tranzitivní. Reflexivní ne.
+6¦P¦Proč „nebo“ v podmínce relace často kazí tranzitivitu?¦$a\sim b$ může platit díky první části, $b\sim c$ díky druhé, a $a\sim c$ pak nemusí. Příklad 26-1: stejná cifra jednotek nebo desítek.
+6¦C¦$R=\{[m,n]\in\mathbb Z^2: 3\mid(m+n)\}$ – je tranzitivní?¦Ne: $[1,2],[2,1]\in R$, ale $[1,1]\notin R$ ($3\nmid2$). Pro $2\mid(m+n)$ tranzitivní je.
+6¦V¦Kolik je reflexivních a kolik symetrických relací na $n$-prvkové množině?¦Reflexivních $2^{n^2-n}$ (diagonála pevná), symetrických $2^{n(n+1)/2}$ (rozhoduješ o dvojicích $\{a,b\}$ a o diagonále).
+6¦P¦Je $\{[1,1],[2,2],[3,3]\}$ reflexivní na $\{1,2,3,4\}$?¦Ne, chybí $[4,4]$. Reflexivita závisí na množině $M$.
+6¦D¦Ekvivalence a uspořádání: které vlastnosti?¦Ekvivalence: reflexivní + symetrická + tranzitivní. Uspořádání: reflexivní + antisymetrická + tranzitivní.
+7¦D¦Co je rozklad množiny $A$?¦Systém neprázdných, po dvou disjunktních podmnožin, jejichž sjednocení je $A$.
+7¦V¦Jak ze tříd $A_1,\dots,A_k$ vznikne ekvivalence a kolik má dvojic?¦$R=A_1^2\cup\dots\cup A_k^2$, $\ |R|=|A_1|^2+\dots+|A_k|^2$.
+7¦V¦Kolik je ekvivalencí na 1, 2, 3, 4, 5 prvcích?¦$1, 2, 5, 15, 52$ (Bellova čísla, stejně jako rozkladů).
+7¦D¦Kdy je $f\subseteq A\times B$ zobrazení podle přednášky?¦Když $[a,b]\in f\wedge[a,c]\in f\Rightarrow b=c$: z žádného prvku nevedou dvě šipky. Definované všude být nemusí.
+7¦D¦Definice $f(X)$ a $f^{-1}(Y)$.¦$f(X)=\{f(a): a\in X\}$, $\ f^{-1}(Y)=\{a: f(a)\in Y\}$. Úplný vzor existuje vždy, i když $f$ není prosté.
+7¦D¦Prosté, na, bijekce.¦Prosté: $a\ne b\Rightarrow f(a)\ne f(b)$. Na $B$: každé $b\in B$ má vzor. Bijekce: prosté a na.
+7¦V¦Platí $f^{-1}(f(X))=X$ a $f(f^{-1}(Y))=Y$?¦Obecně jen $X\subseteq f^{-1}(f(X))$ pro $X\subseteq D(f)$ (rovnost pro prosté $f$) a $f(f^{-1}(Y))\subseteq Y$ (rovnost pro $f$ na).
+7¦V¦Kdy existuje inverzní zobrazení $f^{-1}: B\to A$?¦Právě když $f: A\to B$ je bijekce. Pak $f^{-1}\circ f=\Delta_A$, $f\circ f^{-1}=\Delta_B$.
+7¦V¦Kolik je zobrazení z $m$-prvkové do $n$-prvkové množiny (definovaných všude)? Kolik prostých?¦$n^m$. Prostých $n(n-1)\cdots(n-m+1)$ (pro $m\le n$), jinak 0.
+7¦V¦Je složení dvou prostých zobrazení prosté? Dvou „na“?¦Ano i ano. Složení bijekcí je bijekce.
+7¦Z¦Jak nejrychleji dokázat, že $\sim$ je ekvivalence?¦Přepsat na $a\sim b\iff g(a)=g(b)$ (stejná parita, cifra…). Rovnost je reflexivní, symetrická i tranzitivní, takže $\sim$ také.
+7¦C¦$f=\{[0,1],[1,2],[2,0],[3,1]\}$ na $\{0,1,2,3\}$: zobrazení? $f(\{0,1\})$? prosté?¦Zobrazení ano (každý prvek vlevo jednou). $f(\{0,1\})=\{1,2\}$. Prosté ne: $f(0)=f(3)=1$ (test 26-2).
+8¦D¦Uspořádání a Hasseův diagram.¦Reflexivní, antisymetrická, tranzitivní relace. Hasse: menší prvky níž, hrany jen pro pokrytí (mezi prvky nic není), bez smyček a bez hran z tranzitivity.
+8¦D¦Minimální vs. nejmenší prvek.¦Minimální: nic pod ním není (může jich být víc). Nejmenší: je pod všemi (nejvýš jeden). Nejmenší je minimální, opak neplatí.
+8¦D¦Supremum a infimum dvojice.¦Supremum $x\vee y$ = nejmenší horní závora (nejnižší prvek nad oběma). Infimum $x\wedge y$ = největší dolní závora.
+8¦D¦Svaz jako algebra $(X,\vee,\wedge)$ (Zväzy, def. 3).¦Obě operace idempotentní, komutativní, asociativní a platí absorpce: $x\wedge(x\vee y)=x$, $x\vee(x\wedge y)=x$. Uspořádání: $x\preceq y\iff x\vee y=y$ ($\iff x\wedge y=x$).
+8¦D¦Distributivní a modulární svaz.¦Distributivní: $x\vee(y\wedge z)=(x\vee y)\wedge(x\vee z)$ (a duálně). Modulární: $x\preceq z\Rightarrow x\vee(y\wedge z)=(x\vee y)\wedge z$.
+8¦V¦Charakterizace přes zakázané podsvazy (věta 21).¦Modulární $\iff$ bez podsvazu $N_5$ (pentagon). Distributivní $\iff$ bez $N_5$ i $M_5$ (diamant).
+8¦V¦Kolik komplementů má prvek distributivního svazu?¦Nejvýš jeden (věta 19). Prvek se dvěma komplementy dokazuje, že svaz distributivní není.
+8¦D¦Booleův svaz a kolik má prvků.¦Distributivní a komplementární svaz s $0$ a $1$. Konečný má $2^n$ prvků a je izomorfní s $(\mathcal P(Y),\cup,\cap)$, $Y$ = atomy (věta 30).
+8¦D¦Co je atom svazu?¦Prvek, který pokrývá nejmenší prvek $0$.
+8¦D¦Co je podsvaz?¦Podmnožina $Y$, pro kterou $x\vee y\in Y$ a $x\wedge y\in Y$ pro všechna $x,y\in Y$, kde $\vee,\wedge$ se počítají v <b>celém</b> svazu.
+8¦P¦V $\{1,2,3,5,6,15,30\}$ s dělitelností: kolik je $2\vee5$?¦$30$, protože $10$ v množině není. $\vee=\mathrm{nsn}$ jen tehdy, když nsn leží v množině.
+8¦V¦Kdy jsou dělitelé čísla $n$ (s dělitelností) Booleův svaz?¦Vždy jsou distributivní svaz ($\vee=\mathrm{nsn}$, $\wedge=\mathrm{nsd}$). Booleův právě když $n$ je bezčtvercové (součin různých prvočísel), např. $30$, ne $12$.
+8¦C¦Existuje Booleova algebra na 6 prvcích?¦Ne, konečná Booleova algebra má $2^n$ prvků.
+8¦C¦Proč není svazem uspořádání se dvěma minimálními prvky?¦Ty dva minimální prvky nemají žádnou dolní závoru, tedy ani infimum.
+8¦V¦Je každý řetězec (lineární uspořádání) svaz? Distributivní?¦Ano a ano ($\vee=\max$, $\wedge=\min$). Komplementární je jen řetězec s nejvýš 2 prvky.
+8¦D¦Co je dualita ve svazu?¦Prohodíš-li $\vee\leftrightarrow\wedge$ a $\preceq\leftrightarrow\succeq$ (a $0\leftrightarrow1$), z platného tvrzení vznikne platné tvrzení. Proto stačí dokazovat jednu polovinu.
+9¦D¦Grupoid, podgrupoid.¦Grupoid $(G,\circ)$: $G\ne\emptyset$, operace na $G$ uzavřená. Podgrupoid: neprázdná $H\subseteq G$ uzavřená na $\circ$.
+9¦D¦Pologrupa, monoid, grupa.¦Pologrupa = asociativní grupoid. Monoid = pologrupa s neutrálním prvkem. Grupa = monoid, kde má každý prvek inverzi.
+9¦V¦Kolik neutrálních prvků může mít grupoid? Důkaz?¦Nejvýš jeden: $e_1=e_1\circ e_2=e_2$ (první rovnost protože $e_2$ je neutrální, druhá protože $e_1$ je).
+9¦V¦Kolik inverzí má prvek v monoidu? Důkaz?¦Nejvýš jednu: $b=b\circ e=b\circ(a\circ c)=(b\circ a)\circ c=e\circ c=c$. Potřebuje asociativitu.
+9¦V¦Co platí pro tabulku konečné grupy?¦Každý řádek i sloupec je permutace nosiče (latinský čtverec). Opakuje-li se prvek v řádku, grupa to není.
+9¦V¦Kdy je $\{a\}$ podgrupoid?¦Právě když $a\circ a=a$ (idempotent na diagonále).
+9¦Z¦Jak dokázat, že operace z tabulky <b>není</b> asociativní?¦Jedna konkrétní trojice: spočítat $(a\circ b)\circ c$ a $a\circ(b\circ c)$ krok po kroku a ukázat, že se liší.
+9¦P¦Z $a\circ e=a$ vyšlo $e=\frac a{a-1}$. Je to neutrální prvek?¦Ne. Neutrální prvek musí být jedno číslo pro všechna $a$. Vyšlo-li $e$ závislé na $a$, neutrální prvek neexistuje.
+9¦C¦$a\circ b=a+b-ab$ na $\mathbb R$: neutrální prvek? Inverze?¦$e=0$. $a\circ b=0\iff b=\frac{a}{a-1}$, existuje pro $a\ne1$. Prvek $1$ inverzi nemá.
+9¦C¦$a\circ b=a+b-2ab$ na $\mathbb R$: neutrální prvek? Inverze? (zkouška 26-2)¦$e=0$. $a+b-2ab=0\iff b=\frac{a}{2a-1}$, existuje pro $a\ne\frac12$.
+9¦C¦Je $(\mathbb Z,-)$ asociativní? Komutativní?¦Ani jedno: $(1-1)-1=-1\ne1=1-(1-1)$; $1-0\ne0-1$.
+9¦C¦$(\mathbb N,+)$ s $\mathbb N=\{1,2,\dots\}$: co to je?¦Komutativní pologrupa bez neutrálního prvku (0 v $\mathbb N$ není), tedy ne monoid.
+9¦V¦$(\mathbb Z_n,\oplus)$ a $(\mathbb Z_n,\otimes)$.¦$(\mathbb Z_n,\oplus)$ je komutativní grupa. $(\mathbb Z_n,\otimes)$ je komutativní monoid, grupa není ($0$ nemá inverzi). $(\mathbb Z_p\setminus\{0\},\otimes)$ je grupa pro prvočíslo $p$.
+9¦P¦Je $\emptyset$ podgrupoid?¦Ne, grupoid má neprázdný nosič. Celá množina je podgrupoid vždy.
+10¦D¦Kongruence na $(X,\circ)$.¦Ekvivalence $R$, pro kterou $[a,b]\in R\wedge[c,d]\in R\Rightarrow[a\circ c,b\circ d]\in R$. Pak $[a]\circ[c]=[a\circ c]$ je dobře definovaná operace na $X/R$.
+10¦D¦Homomorfismus a izomorfismus grupoidů.¦$h(a\star b)=h(a)\circ h(b)$ pro všechna $a,b$. Izomorfismus = bijektivní homomorfismus.
+10¦V¦Co izomorfismus zachovává? (invarianty)¦Počet prvků, neutrální prvek, inverze, idempotenty ($x\circ x=x$), komutativitu, asociativitu, počet podgrupoidů, počty výskytů hodnot v tabulce.
+10¦Z¦Jak u zkoušky ukázat, že dva grupoidy <b>nejsou</b> izomorfní?¦Najít invariant, ve kterém se liší (např. jeden má neutrální prvek, druhý ne; jiný počet idempotentů) a napsat to jako důvod.
+10¦Z¦Jak hledat izomorfismus dvou tabulek?¦Neutrální → neutrální, idempotenty → idempotenty, pak $f(x\circ x)=f(x)\star f(x)$ dopočítat zbytek; nakonec ověřit všech $n^2$ rovností.
+10¦V¦Která operace je kongruencí pro každou ekvivalenci?¦$a\circ b=a$ (výsledek = levý operand). Třída výsledku závisí jen na třídě $a$.
+10¦V¦Zachovává homomorfismus neutrální prvek?¦Na obraz ano: je-li $h$ „na“, je $h(e)$ neutrální v cílovém grupoidu. Izomorfismus zobrazí neutrální prvek na neutrální.
+10¦C¦Je relace „stejná parita“ kongruence na $(\mathbb Z,+)$? Na $(\mathbb Z,\cdot)$?¦Ano i ano: parita součtu i součinu závisí jen na paritách operandů.
+10¦C¦Je „stejná absolutní hodnota“ kongruence na $(\mathbb Z,+)$?¦Ne: $1\sim-1$, $1\sim1$, ale $1+1=2\not\sim0=-1+1$.
+10¦V¦Jaká je faktorová struktura $(\mathbb Z,+)$ podle kongruence modulo $n$?¦$(\mathbb Z_n,\oplus)$: třídy zbytků se sčítají modulo $n$.
+11¦V¦Princip sudosti (věta 1.3).¦$\sum_v d(v)=2|E|$. Součet stupňů je sudý, tedy lichých vrcholů je sudý počet.
+11¦Z¦Věta 1.4: jak rozhodnout, zda posloupnost stupňů existuje?¦Seřaď, odeber největší $d_n$, od $d_n$ nejbližších předchozích (největších) odečti 1, znovu seřaď. Samé nuly → ano, záporné číslo → ne.
+11¦C¦Existuje graf s posloupností $1,1,2,3,4$? (test 26-2)¦Ne. Součet stupňů je $11$, lichý, a podle věty 1.3 musí být sudý. Vždy začni součtem.
+11¦V¦Kolik hran má $K_n$, strom na $n$ vrcholech?¦$\binom n2=\frac{n(n-1)}2$ a $n-1$.
+11¦D¦Strom, les, list.¦Strom: souvislý graf bez kružnic. Les: graf bez kružnic. List: vrchol stupně 1. Strom s $n\ge2$ má aspoň 2 listy.
+11¦V¦Eulerův vzorec a co z něj plyne.¦Souvislý rovinný: $n-m+f=2$. Pro $n\ge3$: $m\le3n-6$, bez trojúhelníků $m\le2n-4$.
+11¦P¦Graf má $m\le3n-6$. Je rovinný?¦Nevíme. Je to jen nutná podmínka ($K_{3,3}$: $9\le12$, a rovinný není). Rovinnost dokazuješ nakreslením.
+11¦V¦Které grafy rovinné nejsou (Kuratowski)?¦$K_5$ ($10\gt9$) a $K_{3,3}$ ($9\gt8$ podle $2n-4$). Graf je rovinný, právě když neobsahuje dělení $K_5$ ani $K_{3,3}$.
+11¦P¦Stejná posloupnost stupňů ⇒ izomorfní?¦Ne ($K_{3,3}$ a trojboký hranol mají šest trojek). Opačně: různé posloupnosti ⇒ neizomorfní.
+11¦C¦Kolik je neizomorfních stromů na 4, 5, 6 vrcholech?¦$2$, $3$, $6$.
+11¦V¦Kdy má graf uzavřený eulerovský tah? Otevřený?¦Uzavřený: souvislý (až na izolované vrcholy) a všechny stupně sudé. Otevřený: souvislý a právě 2 liché vrcholy (tah začne v jednom a skončí ve druhém).
+11¦V¦Jak poznáš bipartitní graf?¦Neobsahuje kružnici liché délky. Vrcholy jdou obarvit dvěma barvami tak, aby hrany vedly jen mezi barvami.
+12¦Z¦Dijkstra jednou větou.¦Opakovaně vyber nehotový vrchol s nejmenším dočasným $d$, označ ho hotový a zlepši vzdálenosti jeho sousedů $d(v)=\min(d(v),d(u)+w(uv))$; pamatuj předchůdce.
+12¦P¦Funguje Dijkstra se zápornými vahami?¦Ne. Hotový vrchol se už nepřepočítává, záporná hrana by jeho vzdálenost později zkrátila.
+12¦Z¦Kruskal jednou větou.¦Hrany vzestupně podle váhy; přidej hranu, pokud nevytvoří kružnici; skonči po $n-1$ hranách.
+12¦Z¦Jarník (Prim) jednou větou.¦Začni z libovolného vrcholu, vždy přidej nejlevnější hranu s právě jedním koncem ve stromu, dokud strom neobsahuje všechny vrcholy.
+12¦V¦Je minimální kostra jednoznačná?¦Když jsou všechny váhy různé, ano. Při stejných vahách jich může být víc, všechny mají stejnou celkovou váhu.
+12¦V¦Kolik hran má kostra souvislého grafu na $n$ vrcholech?¦$n-1$.
+12¦V¦Jak najdeš vzdálenosti v neohodnoceném grafu?¦Prohledáváním do šířky (BFS) z výchozího vrcholu: vrcholy ve vrstvě $k$ mají vzdálenost $k$.
+12¦Z¦Co zapsat u Dijkstry, aby byly body?¦Tabulku kroků (dočasná $d$, hotový vrchol označit), konečné vzdálenosti, předchůdce a vypsanou cestu i její délku. U kostry pořadí přidaných hran a celkovou váhu.
+12¦V¦Kdy Kruskal hranu odmítne?¦Když oba její konce už leží ve stejné komponentě vybraného lesa (přidáním by vznikla kružnice).
+</script>
+<script>
+/* Karty: data jsou v #karty-data (řádky kapitola¦typ¦otázka¦odpověď). Plánování opakování dělá sdílený model FSRS
+   z postup.js (Postup.srAnswer), takže karty sdílí termíny zkoušek i počítadlo opakování s Denním tréninkem. */
+const TYPES={D:'definice',V:'věta / fakt',P:'past',C:'spočítej',Z:'jak to zapsat'};
+const CH=['','Logika','Množiny','Množinové rovnice','Indukce','Skládání relací','Vlastnosti relací','Ekvivalence a zobrazení','Svazy','Grupoidy','Kongruence a izomorfismus','Grafy: pojmy','Grafy: algoritmy'];
+const FILES=['','01_logika','02_mnoziny','03_mnozinove_rovnice','04_indukce','05_relace_skladani','06_vlastnosti_relaci','07_ekvivalence_zobrazeni','08_usporadani_svazy','09_grupoidy','10_kongruence_izomorfismus','11_grafy_pojmy','12_grafy_algoritmy'];
+function hash(x){let h=2166136261;for(let i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36);}
+const strip=h=>String(h||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+const CARDS=document.getElementById('karty-data').textContent.trim().split('\n').map(l=>{const [k,t,q,a]=l.split('¦');return {id:'IDMq'+hash(strip(q)),ch:+k,t,q,a};});
+const NEW_PER_DAY=25,$=s=>document.querySelector(s);
+let P=null;const sr=id=>P?P.get().sr[id]:null;
+let mode=(location.hash.match(/m=(\w+)/)||[])[1]||'due';
+let sel=new Set(((location.hash.match(/k=([\d,]+)/)||[])[1]||'').split(',').filter(Boolean).map(Number));
+let queue=[],cur=null,open=false,doneN=0,sessionTotal=0;
+function render(node){if(window.renderMathInElement)renderMathInElement(node,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}
+const inSel=c=>!sel.size||sel.has(c.ch);
+const dayStart=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime();};
+function newToday(){const t=dayStart();return CARDS.filter(c=>{const x=sr(c.id);return x&&(x.f||x.lt||0)>=t&&x.n<=3;}).length;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const tomorrow=()=>dayStart()+864e5;
+function build(){
+  const pool=CARDS.filter(inSel);
+  if(mode==='due'){
+    const due=shuffle(pool.filter(c=>{const x=sr(c.id);return x&&x.due<tomorrow()&&(x.g!==1||x.due<=Date.now());}));
+    const room=Math.max(0,NEW_PER_DAY-newToday());
+    queue=shuffle(due.concat(pool.filter(c=>!sr(c.id)).slice(0,room)));
+  }else if(mode==='weak'){queue=shuffle(pool.filter(c=>{const x=sr(c.id);return x&&(x.g<=2||(x.l||0)>=1||x.S<3);}));}
+  else queue=shuffle(pool.slice());
+  doneN=0;sessionTotal=queue.length;next();
+}
+function stats(){
+  const seen=CARDS.filter(c=>sr(c.id)),due=seen.filter(c=>sr(c.id).due<tomorrow()).length,ok=seen.filter(c=>sr(c.id).S>=7).length;
+  const fresh=Math.min(CARDS.length-seen.length,Math.max(0,NEW_PER_DAY-newToday()));
+  const E=P&&P.examDays?P.examDays('IDM'):null;
+  $('#stats').innerHTML=`<div class="due"><b>${due}</b>k opakování dnes</div><div><b>${fresh}</b>nových na dnes</div><div class="ok"><b>${ok}</b>pevně v paměti z ${CARDS.length}</div><div><b>${E!==null&&E>=0?E:'–'}</b>${E!==null&&E>=0?'dní do zkoušky IDM':'<a href="../index.html">zadej termín zkoušky</a>'}</div>`;
+  $('#map').innerHTML=CH.slice(1).map((n,i)=>{const k=i+1,cs=CARDS.filter(c=>c.ch===k),o=cs.filter(c=>sr(c.id)&&sr(c.id).S>=7).length,w=cs.filter(c=>sr(c.id)&&sr(c.id).S<7).length,t=cs.length;
+    return `<a href="kapitoly/IDM_${FILES[k]}.html"><b>${k}</b> · ${n}<div class="mb"><i style="width:${100*o/t}%;background:var(--postup)"></i><i style="width:${100*w/t}%;background:var(--veta)"></i></div><div class="ms">${o}/${t} pevně${w?` · ${w} rozpracováno`:''}</div></a>`;}).join('');
+}
+function chips(){
+  $('#chaps').innerHTML=`<button class="chip ${sel.size?'':'on'}" data-k="0">Všechny kapitoly</button>`+CH.slice(1).map((n,i)=>`<button class="chip ${sel.has(i+1)?'on':''}" data-k="${i+1}" title="${n}">${i+1} · ${n}</button>`).join('');
+  $('#chaps').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(!k)sel.clear();else sel.has(k)?sel.delete(k):sel.add(k);hash2();chips();build();});
+}
+function hash2(){history.replaceState(null,'','#m='+mode+(sel.size?'&k='+[...sel].join(','):''));}
+function when(t){const d=Math.round((t-dayStart())/864e5);return d<=0?'ještě dnes':d===1?'zítra':'za '+d+(d<5?' dny':' dní');}
+function next(){
+  open=false;cur=queue.shift()||null;const st=$('#stage');
+  if(mode==='list'){st.innerHTML='<div class="list">'+CARDS.filter(inSel).map(c=>`<div class="it"><span class="tag ${c.t}">${TYPES[c.t]}</span> <span class="muted" style="font-size:13px">kap. ${c.ch}</span><div class="q">${c.q}</div><div class="a">${c.a}</div></div>`).join('')+'</div>';render(st);return;}
+  if(!cur){
+    const soon=CARDS.filter(inSel).filter(c=>sr(c.id)&&sr(c.id).due>=tomorrow()).sort((a,b)=>sr(a.id).due-sr(b.id).due)[0];
+    st.innerHTML=`<div class="fc done"><div style="font-size:40px">✓</div><h3>${sessionTotal?'Hotovo, dávka je prošlá':'Teď tu nic nečeká'}</h3><p class="muted">${sessionTotal?`Prošel(a) jsi ${doneN} karet. `:''}${soon?'Další karta bude na řadě '+when(sr(soon.id).due)+'. ':''}Teď je nejlepší chvíle na jeden příklad: <a href="IDM_dukazy.html#napis">Dílna důkazů</a> nebo <a href="IDM_trenazer_zkousky.html#rtest">rychlý test 7/10</a>.</p><p><button>Projít ještě vše náhodně</button></p></div>`;
+    st.querySelector('button').onclick=()=>setMode('all');stats();return;}
+  const x=sr(cur.id);
+  const pv=g=>P&&P.srPreview?P.srPreview(cur.id,g,'IDM'):'';
+  st.innerHTML=`<div class="fc" id="fc"><div class="meta"><span class="tag ${cur.t}">${TYPES[cur.t]}</span><a href="kapitoly/IDM_${FILES[cur.ch]}.html" style="color:var(--muted)">kapitola ${cur.ch} · ${CH[cur.ch]}</a><span>· ${x?'opakování':'nová'}</span></div>
+    <div class="q">${cur.q}</div><div class="a">${cur.a}</div><div class="hint" id="hint">Nejdřív si odpověď řekni nebo napiš. Teprve pak otoč.</div></div>
+    <button class="primary show" id="show">Ukázat odpověď (mezerník)</button>
+    <div class="rate" id="rate" hidden><button class="r1" data-r="1">Nevěděl(a)<small>${pv(1)}</small></button><button class="r2" data-r="2">S obtížemi<small>${pv(2)}</small></button><button class="r3" data-r="3">Věděl(a)<small>${pv(3)}</small></button><button class="r4" data-r="4">Snadno<small>${pv(4)}</small></button></div>
+    <div class="bar"><i style="width:${sessionTotal?100*doneN/sessionTotal:0}%"></i></div><div class="muted" style="font-size:13px;margin-top:4px">${doneN} / ${sessionTotal}</div>`;
+  $('#show').onclick=flip;st.querySelectorAll('.rate button').forEach(b=>b.onclick=()=>rate(+b.dataset.r));
+  render(st);
+}
+function flip(){if(!cur||open)return;open=true;$('#fc').classList.add('open');$('#show').hidden=true;$('#rate').hidden=false;$('#hint').remove();}
+function rate(g){
+  if(!cur||!open)return;
+  if(P&&P.srAnswer)P.srAnswer(cur.id,g,{s:'IDM',ch:cur.ch});
+  if(g===1){queue.splice(Math.min(3,queue.length),0,cur);sessionTotal++;}
+  doneN++;stats();next();
+}
+function setMode(m){mode=m;document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('sel',b.dataset.m===m));hash2();build();}
+document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key===' '&&cur&&!open&&mode!=='list'){e.preventDefault();flip();}
+  else if(open&&/^[1-4]$/.test(e.key)){e.preventDefault();rate(+e.key);}});
+document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('sel',b.dataset.m===mode));
+window.addEventListener('load',()=>{P=window.Postup||null;
+  if(!P){$('#stage').innerHTML='<p class="muted">Nepodařilo se načíst postup.js, karty se dají jen procházet.</p>';mode='list';}
+  chips();stats();build();if(P&&P.onChange)P.onChange(stats);});
+window.IDM_CARDS=CARDS;
+
+</script>
+<script src="../postup.js" data-page="IDM/karty"></script>
+</body>
+</html>
