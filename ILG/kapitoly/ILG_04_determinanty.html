@@ -401,10 +401,15 @@ table.mat td.cross{color:#4b5570;text-decoration:line-through}
   <div class="box past"><div class="lbl">Past · eliminace s násobením řádku</div>Úprava $\mathrm{II}\leftarrow 2\,\mathrm{II}-3\,\mathrm{I}$ násobí determinant dvěma. Buď ji kompenzuj ($\tfrac12$ před determinant), nebo používej jen $\mathrm{II}-\tfrac32\mathrm{I}$.</div>
   <div class="box past"><div class="lbl">Past · determinant obdélníkové matice</div>„Určete $|B|$“ pro $B$ typu $3\times2$ (test 2025/26) → $|B|$ <b>neexistuje</b>. Napiš to se zdůvodněním.</div>
   <div class="box tip"><div class="lbl">Tip ke zkoušce · kontrola</div>Spočítej 3×3 dvakrát různými způsoby (Sarrus + rozvoj podle řádku s nulou). Chyba v determinantu rozbije i vlastní čísla (kap. 9) a inverzi.</div>
+<!--archiv:papir-->
+  <div class="box postup"><div class="lbl">Na papíře za plné body</div><p style="margin:.2em 0">Zkoušející boduje postup, ne jen výsledek. U příkladů z této kapitoly musí být vidět:</p><ul><li>Zvolená metoda: rozvoj podle řádku či sloupce s nejvíce nulami, nebo úpravy na trojúhelník.</li><li>Každá úprava, která mění determinant: prohození řádků (krát $-1$), vytknutí čísla z řádku.</li><li>Použité věty výslovně: $|AB|=|A||B|$, $|A^T|=|A|$, $|A^{-1}|=1/|A|$, $|kA|=k^n|A|$.</li></ul></div>
+<!--/archiv:papir-->
 </section>
 
 <section id="procvic" class="wrap">
-  <h2><span class="num">06</span>Procvičování</h2>
+  <h2><span class="num">06</span>Procvičování</h2><!--archiv:odkaz-->
+  <div class="box tip"><div class="lbl">Ze skutečných zkoušek</div><p style="margin:.2em 0 .4em">Tahle kapitola v archivu zkoušek 2021–2026, každý příklad s nápovědou, postupem po krocích a sebehodnocením:</p><ul><li><a href="../ILG_archiv.html#typ=det"><b>Determinanty</b></a>: 8 příkladů z písemek, byl v 8 z 22 zadání</li><li>24 testových otázek k této kapitole: <a href="../ILG_archiv.html#testy">archiv, část Testové otázky</a></li></ul><p class="muted" style="margin:.3em 0 0;font-size:14.5px">Postup: nejdřív příklady níže, pak 2 až 3 zkouškové stejného typu v archivu. Další dny už jen v <a href="../ILG_archiv.html#denni">denní dávce</a> napřeskáčku s ostatními typy.</p></div>
+<!--/archiv:odkaz-->
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>$A=\begin{pmatrix}2&3\\-1&4\end{pmatrix}$. Určete $|A|$, $|-A|$, $|2A|$. <span class="badge src">cvičení 3, př. 1</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>$11$, $11$, $44$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>$\begin{vmatrix}1&2&2\\3&2&1\\1&1&3\end{vmatrix}$ <span class="badge src">cvičení 3, př. 2</span></div>
@@ -428,6 +433,16 @@ table.mat td.cross{color:#4b5570;text-decoration:line-through}
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Pomocí determinantu určete obsah rovnoběžníku $ABCD$, $A=[0,2]$, $B=[-1,0]$, $C=[2,1]$. <span class="badge src">cvičení 3, př. 11</span></div>
     <details class="reveal"><summary>Nápověda</summary><div>$D$ nepotřebuješ: stačí $\vec{BA}$ a $\vec{BC}$ (vrchol $B$ sousedí s $A$ i $C$).</div></details>
     <details class="reveal"><summary>Výsledek</summary><div>$\vec{BA}=[1,2]$, $\vec{BC}=[3,1]$, $|1\cdot1-2\cdot3|=5$.</div></details></div>
+<!--archiv:chyby-->
+  <h3 id="najdi-chybu">Najdi chybu</h3>
+  <p class="muted" style="font-size:15px">Tyhle chyby se na zkouškách opakují nejčastěji. Nejdřív sám najdi, kde řešení selhalo, teprve pak rozbal. Hledání cizí chyby trénuje přesně tu kontrolu, kterou potřebuješ na konci písemky.</p>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>$A$ je typu $3\times3$, $|A|=2$. Student: $|3A|=3\cdot2=6$. Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Číslo 3 násobí <b>každý</b> ze tří řádků, z každého se vytkne: $|3A|=3^3|A|=27\cdot2=54$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>$\begin{vmatrix}0&2\\1&3\end{vmatrix}$. Student prohodí řádky na $\begin{pmatrix}1&3\\0&2\end{pmatrix}$ a napíše $|A|=1\cdot2=2$. Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Prohození řádků mění znaménko determinantu. Správně $|A|=-2$ (kontrola křížovým pravidlem: $0\cdot3-2\cdot1=-2$).</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Student: „$|A+B|=|A|+|B|$, takže $|A+B|=0$, když $|A|=-|B|$.“ Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Determinant není lineární v celé matici. Kontrapříklad $A=B=I_2$: $|A+B|=|2I|=4$, ale $|A|+|B|=2$. Platí jen $|AB|=|A||B|$.</div></details></div>
+<!--/archiv:chyby-->
 </section>
 
 <section id="generator" class="wrap">

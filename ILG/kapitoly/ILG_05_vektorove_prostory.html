@@ -417,10 +417,15 @@ table.mat td.pcol{background:rgba(158,206,106,.18)}
   <div class="box past"><div class="lbl">Past · parametr, který „nevychází“</div>Zkouška 2024 2. t.: vektory $[b,-1,b+1],[-1,b,-2],[2,-2,4]$, dimenze 2? $\det=2(b-1)^2$, ale pro $b=1$ jsou všechny tři násobky → dimenze 1. Dimenze 2 <b>nenastane pro žádné $b$</b>. Vždy dosaď kritickou hodnotu a spočítej hodnost.</div>
   <div class="box past"><div class="lbl">Past · $\{o\}\subseteq$ vs. $=$</div>$\{o\}\subseteq L_1\cap L_2$ je pravda vždy. $\{o\}=L_1\cap L_2$ jen když je průnik triviální.</div>
   <div class="box tip"><div class="lbl">Tip ke zkoušce · zdůvodnění</div>Písemka často říká „vždy zdůvodněte“. U každého ano/ne napiš jednu větu: „$\dim L_1=2\ne3=\dim L_2$, proto…“.</div>
+<!--archiv:papir-->
+  <div class="box postup"><div class="lbl">Na papíře za plné body</div><p style="margin:.2em 0">Zkoušející boduje postup, ne jen výsledek. U příkladů z této kapitoly musí být vidět:</p><ul><li>Vektory do řádků matice a eliminace: hodnost = dimenze, nenulové řádky = báze.</li><li>Inkluze přes hodnost: $L_1\subseteq L_2\iff h(L_2)=h(L_1\cup L_2)$.</li><li>Průnik přes $\dim(L_1\cap L_2)=\dim L_1+\dim L_2-\dim(L_1+L_2)$ a pak konkrétní vektor.</li><li>Každé tvrzení „platí / neplatí“ zdůvodnit. Bez zdůvodnění je za 0.</li></ul></div>
+<!--/archiv:papir-->
 </section>
 
 <section id="procvic" class="wrap">
-  <h2><span class="num">06</span>Procvičování</h2>
+  <h2><span class="num">06</span>Procvičování</h2><!--archiv:odkaz-->
+  <div class="box tip"><div class="lbl">Ze skutečných zkoušek</div><p style="margin:.2em 0 .4em">Tahle kapitola v archivu zkoušek 2021–2026, každý příklad s nápovědou, postupem po krocích a sebehodnocením:</p><ul><li><a href="../ILG_archiv.html#typ=sub"><b>Podprostory, báze, dimenze</b></a>: 26 příkladů z písemek, byl v 22 z 22 zadání</li><li>17 testových otázek k této kapitole: <a href="../ILG_archiv.html#testy">archiv, část Testové otázky</a></li></ul><p class="muted" style="margin:.3em 0 0;font-size:14.5px">Postup: nejdřív příklady níže, pak 2 až 3 zkouškové stejného typu v archivu. Další dny už jen v <a href="../ILG_archiv.html#denni">denní dávce</a> napřeskáčku s ostatními typy.</p></div>
+<!--/archiv:odkaz-->
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Je $u=[1,2,3]$ lineární kombinací $[-1,-1,2]$, $[1,1,-2]$? <span class="badge src">test 2025/26 předt.</span></div>
     <details class="reveal"><summary>Nápověda</summary><div>Druhý vektor je $-1\times$ první.</div></details>
     <details class="reveal"><summary>Výsledek</summary><div>Ne. Obal je jen přímka $\langle[-1,-1,2]\rangle$ a $[1,2,3]$ není násobkem $[-1,-1,2]$.</div></details></div>
@@ -445,6 +450,16 @@ table.mat td.pcol{background:rgba(158,206,106,.18)}
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>$L_1=\langle[0,a,1]\rangle$, $L_2=\langle[1,a,-3],[a,4,6]\rangle$. Dimenze $L_2$ podle $a$ a kdy $L_1\subseteq L_2$. <span class="badge src">zkouška 2024 1. t., var. B</span></div>
     <details class="reveal"><summary>Postup</summary><div>Generátory $L_2$ jsou násobky ⟺ $a=-2$ ($[-2,4,6]=-2[1,-2,-3]$). Pro $a\ne-2$ je $\dim L_2=2$ a $L_1\subseteq L_2$ ⟺ tři vektory jsou závislé: $\det\begin{pmatrix}0&a&1\\1&a&-3\\a&4&6\end{pmatrix}=-4a^2-6a+4=-2(a+2)(2a-1)=0$. Případ $a=-2$ vyšetři zvlášť: $L_2=\langle[1,-2,-3]\rangle$ a $[0,-2,1]$ není jeho násobek.</div></details>
     <details class="reveal"><summary>Výsledek</summary><div>$\dim L_2=1$ pro $a=-2$, jinak $\dim L_2=2$. $L_1\subseteq L_2$ právě pro $a=\tfrac12$.</div></details></div>
+<!--archiv:chyby-->
+  <h3 id="najdi-chybu">Najdi chybu</h3>
+  <p class="muted" style="font-size:15px">Tyhle chyby se na zkouškách opakují nejčastěji. Nejdřív sám najdi, kde řešení selhalo, teprve pak rozbal. Hledání cizí chyby trénuje přesně tu kontrolu, kterou potřebuješ na konci písemky.</p>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>$L_1=\langle[1,0,1],[0,1,1]\rangle$, $L_2=\langle[1,1,2],[1,0,0]\rangle$. Student: „$\dim L_1=\dim L_2=2$, tedy $L_1=L_2$.“ Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Stejná dimenze nestačí, potřebuješ i inkluzi. $[1,0,0]=a[1,0,1]+b[0,1,1]=[a,b,a+b]$ dá $a=1$, $b=0$, ale $a+b=1\ne0$. Takže $[1,0,0]\notin L_1$ a $L_1\ne L_2$ (dvě různé roviny).</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Student: „$M=\{[x,y,z];\ x+y=1\}$ je podprostor, protože je to rovina.“ Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Podprostor musí obsahovat nulový vektor: $0+0=0\ne1$, takže $M$ podprostor <b>není</b>. Rovina je podprostor jen tehdy, když prochází počátkem (homogenní rovnice).</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Student: „$\langle[1,2,3],[2,4,6],[0,1,1]\rangle$ má dimenzi 3, protože jsou to tři vektory.“ Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Dimenze je hodnost, ne počet generátorů. $[2,4,6]=2\cdot[1,2,3]$, zbylé dva jsou nezávislé, takže dimenze je <b>2</b>.</div></details></div>
+<!--/archiv:chyby-->
 </section>
 
 <section id="generator" class="wrap">

@@ -457,11 +457,16 @@ table.mat.click td{cursor:pointer}
   <div class="box tip"><div class="lbl">Tip ke zkoušce · zápis</div>
     U každé úpravy piš vpravo od matice, co jsi udělal ($\mathrm{II}-2\mathrm{I}$). Výsledek napiš jako množinu: $\{[\dots];\ t\in\mathbb R\}$, $\{[1,0,-1,1]\}$ nebo $\emptyset$, a jasně ho označ.
   </div>
+<!--archiv:papir-->
+  <div class="box postup"><div class="lbl">Na papíře za plné body</div><p style="margin:.2em 0">Zkoušející boduje postup, ne jen výsledek. U příkladů z této kapitoly musí být vidět:</p><ul><li>Rozšířená matice a každá úprava Gaussovy eliminace napsaná ($\text{II}-2\cdot\text{I}$ …).</li><li>Hodnosti $h(A)$, $h(A\mid b)$ a Frobeniova věta: proč řešení existuje a kolik je parametrů ($n-h$).</li><li>Obecné řešení s parametry u <b>nepivotních</b> proměnných, zkouška dosazením.</li><li>S parametrem: $|A|$ rozložený na součin, každou kritickou hodnotu zvlášť dosadit a rozhodnout hodnostmi, odpověď pro <b>všechna</b> $a$.</li></ul></div>
+<!--/archiv:papir-->
 </section>
 
 <!-- 7. PROCVIČOVÁNÍ -->
 <section id="procvic" class="wrap">
-  <h2><span class="num">06</span>Procvičování</h2>
+  <h2><span class="num">06</span>Procvičování</h2><!--archiv:odkaz-->
+  <div class="box tip"><div class="lbl">Ze skutečných zkoušek</div><p style="margin:.2em 0 .4em">Tahle kapitola v archivu zkoušek 2021–2026, každý příklad s nápovědou, postupem po krocích a sebehodnocením:</p><ul><li><a href="../ILG_archiv.html#typ=sys"><b>Soustavy rovnic</b></a>: 8 příkladů z písemek, byl v 8 z 22 zadání</li><li><a href="../ILG_archiv.html#typ=syspar"><b>Soustava s parametrem</b></a>: 9 příkladů z písemek, byl v 8 z 22 zadání</li><li>16 testových otázek k této kapitole: <a href="../ILG_archiv.html#testy">archiv, část Testové otázky</a></li></ul><p class="muted" style="margin:.3em 0 0;font-size:14.5px">Postup: nejdřív příklady níže, pak 2 až 3 zkouškové stejného typu v archivu. Další dny už jen v <a href="../ILG_archiv.html#denni">denní dávce</a> napřeskáčku s ostatními typy.</p></div>
+<!--/archiv:odkaz-->
   <p class="muted">Ověřit si výpočet můžeš i v laboratoři výše (zadej úpravy ručně).</p>
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Kolik řešení má rovnice $x+y=0$ na $\mathbb R$? Zapište je. <span class="badge src">test 2024 3. termín</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>Nekonečně mnoho: $\{[t,-t];\ t\in\mathbb R\}$ (1 rovnice, 2 neznámé, $h=1$, 1 parametr).</div></details>
@@ -503,6 +508,16 @@ table.mat.click td{cursor:pointer}
     <details class="reveal"><summary>Postup</summary><div>Pivoty vyjdou u $x_1,x_3,x_4$; parametry $x_2=s$, $x_5=t$.</div></details>
     <details class="reveal"><summary>Výsledek</summary><div>$\{[s-3t+6,\ s,\ -3,\ 4+2t,\ t];\ s,t\in\mathbb R\}$.</div></details>
   </div>
+<!--archiv:chyby-->
+  <h3 id="najdi-chybu">Najdi chybu</h3>
+  <p class="muted" style="font-size:15px">Tyhle chyby se na zkouškách opakují nejčastěji. Nejdřív sám najdi, kde řešení selhalo, teprve pak rozbal. Hledání cizí chyby trénuje přesně tu kontrolu, kterou potřebuješ na konci písemky.</p>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Po eliminaci vyšlo $\left(\begin{array}{ccc|c}1&2&-1&3\\0&0&1&2\\0&0&0&0\end{array}\right)$. Student: „$h(A)=2<3$ neznámé, soustava nemá řešení.“ Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Řešitelnost rozhoduje $h(A)=h(A\mid b)$, ne porovnání s počtem neznámých. Tady $h(A)=h(A\mid b)=2$, takže řešení je nekonečně mnoho s $3-2=1$ parametrem: $z=2$, $y=t$, $x=5-2t$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Soustava $x+ay=1$, $ax+y=1$. Student: „$|A|=1-a^2=0$ pro $a=\pm1$, tedy pro $a=\pm1$ má soustava nekonečně mnoho řešení.“ Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>$|A|=0$ říká jen „ne právě jedno“. Pro $a=1$: obě rovnice $x+y=1$, nekonečně mnoho. Pro $a=-1$: $x-y=1$, $-x+y=1$, sečtením $0=2$, <b>žádné</b> řešení ($h(A)=1$, $h(A\mid b)=2$).</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Po eliminaci $\left(\begin{array}{cccc|c}1&2&0&1&1\\0&0&1&3&2\end{array}\right)$ (neznámé $x_1,\dots,x_4$). Student volí parametry $x_1=t$, $x_2=s$. Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Parametry patří <b>nepivotním</b> proměnným. Pivoty jsou u $x_1$ a $x_3$, volné jsou $x_2=t$, $x_4=s$. Pak $x_3=2-3s$, $x_1=1-2t-s$.</div></details></div>
+<!--/archiv:chyby-->
 </section>
 
 <!-- GENERÁTOR -->

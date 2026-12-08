@@ -463,11 +463,16 @@ table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppe
   <div class="box tip"><div class="lbl">Tip ke zkoušce · test 7/10</div>
     Test má minimum 7 bodů, jinak se písemka vůbec neopravuje. U každé odpovědi napiš jeden řádek výpočtu (zadání to výslovně chce) a <b>vždy udělej zkoušku</b>: dosaď výsledek zpět. Stojí to 10 sekund a zachrání to celou zkoušku.
   </div>
+<!--archiv:papir-->
+  <div class="box postup"><div class="lbl">Na papíře za plné body</div><p style="margin:.2em 0">Zkoušející boduje postup, ne jen výsledek. U příkladů z této kapitoly musí být vidět:</p><ul><li>Parametrické vyjádření přímky a dosazení do rovnice roviny, hodnota $t$ a výsledný bod.</li><li>Vzdálenost bodu od roviny vzorcem $\dfrac{|ax_0+by_0+cz_0+d|}{\sqrt{a^2+b^2+c^2}}$ i s dosazením.</li><li>Kontrola: nalezený bod leží v rovině (dosadit).</li></ul></div>
+<!--/archiv:papir-->
 </section>
 
 <!-- ================= 7. PROCVIČOVÁNÍ ================= -->
 <section id="procvic" class="wrap">
-  <h2><span class="num">06</span>Procvičování</h2>
+  <h2><span class="num">06</span>Procvičování</h2><!--archiv:odkaz-->
+  <div class="box tip"><div class="lbl">Ze skutečných zkoušek</div><p style="margin:.2em 0 .4em">Tahle kapitola v archivu zkoušek 2021–2026, každý příklad s nápovědou, postupem po krocích a sebehodnocením:</p><ul><li><a href="../ILG_archiv.html#typ=geo"><b>Analytická geometrie</b></a>: 7 příkladů z písemek, byl v 6 z 22 zadání</li><li>18 testových otázek k této kapitole: <a href="../ILG_archiv.html#testy">archiv, část Testové otázky</a></li></ul><p class="muted" style="margin:.3em 0 0;font-size:14.5px">Postup: nejdřív příklady níže, pak 2 až 3 zkouškové stejného typu v archivu. Další dny už jen v <a href="../ILG_archiv.html#denni">denní dávce</a> napřeskáčku s ostatními typy.</p></div>
+<!--/archiv:odkaz-->
   <p class="muted">Řešení odkrývej postupně: nejdřív nápověda, pak postup, nakonec výsledek.</p>
 
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Určete $\|v\|$ pro $v=[-1,3,-2]$. <span class="badge src">test 2024 předtermín</span></div>
@@ -523,6 +528,16 @@ table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppe
     <details class="reveal"><summary>Postup</summary><div>$\det=2(2-2)-1(1-3)+1(2-6)=0+2-4=-2$.</div></details>
     <details class="reveal"><summary>Výsledek</summary><div>$V=|-2|=2$.</div></details>
   </div>
+<!--archiv:chyby-->
+  <h3 id="najdi-chybu">Najdi chybu</h3>
+  <p class="muted" style="font-size:15px">Tyhle chyby se na zkouškách opakují nejčastěji. Nejdřív sám najdi, kde řešení selhalo, teprve pak rozbal. Hledání cizí chyby trénuje přesně tu kontrolu, kterou potřebuješ na konci písemky.</p>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Vzdálenost bodu $P=[1,2,3]$ od roviny $2x-y+2z-3=0$. Student: $d=\dfrac{2-2+6-3}{4+1+4}=\dfrac{3}{9}=\dfrac13$. Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Ve jmenovateli chybí odmocnina: délka normály je $\sqrt{4+1+4}=3$. Správně $d=\dfrac{|3|}{3}=1$. A absolutní hodnotu v čitateli piš vždy.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Přímka $X=[1,0,2]+t[2,1,-1]$, rovina $x+y+3z=4$. Student: „$[2,1,-1]\cdot[1,1,3]=0$, takže přímka je <b>kolmá</b> na rovinu.“ Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Nulový skalární součin znamená, že směr je kolmý na <b>normálu</b>, tedy přímka je s rovinou <b>rovnoběžná</b> (nebo v ní leží). Bod $[1,0,2]$: $1+0+6=7\ne4$, takže přímka je rovnoběžná a průsečík nemá.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Rovina bodů $A=[1,0,0]$, $B=[0,1,0]$, $C=[0,0,1]$. Student: $\bar n=\overrightarrow{AB}\times\overrightarrow{AC}=[1,1,1]$, tedy $x+y+z=0$. Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Normála je správně, ale $d$ se musí dopočítat dosazením bodu: $1+0+0+d=0\Rightarrow d=-1$. Správně $x+y+z=1$ (rovina počátkem neprochází).</div></details></div>
+<!--/archiv:chyby-->
 </section>
 
 <!-- ================= GENERÁTOR ================= -->

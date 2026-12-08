@@ -423,10 +423,15 @@ table.mat.click td{cursor:pointer}
   <div class="box past"><div class="lbl">Past · inverze 2×2</div>Zapomenuté dělení determinantem, nebo otočení znamének na diagonále místo mimo ni. Vždy zkontroluj $AA^{-1}=I$.</div>
   <div class="box past"><div class="lbl">Past · Gauss-Jordan jen na levé straně</div>Každou úpravu dělej na <b>celém</b> řádku, včetně pravé části za čárou. Na konci řádky ještě vyděl pivotem.</div>
   <div class="box tip"><div class="lbl">Tip ke zkoušce · méně počítání</div>U $AXB^{-1}=C$ nepočítej $B^{-1}$: $X=A^{-1}CB$. Obecně si nejdřív rovnici upravíš symbolicky a až pak počítáš.</div>
+<!--archiv:papir-->
+  <div class="box postup"><div class="lbl">Na papíře za plné body</div><p style="margin:.2em 0">Zkoušející boduje postup, ne jen výsledek. U příkladů z této kapitoly musí být vidět:</p><ul><li>U maticové rovnice nejdřív symbolicky vyjádřit $X$ (z které strany se násobí inverzí), teprve pak počítat.</li><li>Ověřit, že inverze existuje ($|A|\ne0$) a že sedí typy matic.</li><li>Gauss-Jordan na $(A\mid I)$ s popsanými úpravami.</li><li>Zkouška $AA^{-1}=I$ nebo dosazení $X$ do rovnice, aspoň jeden řádek výpočtu.</li></ul></div>
+<!--/archiv:papir-->
 </section>
 
 <section id="procvic" class="wrap">
-  <h2><span class="num">06</span>Procvičování</h2>
+  <h2><span class="num">06</span>Procvičování</h2><!--archiv:odkaz-->
+  <div class="box tip"><div class="lbl">Ze skutečných zkoušek</div><p style="margin:.2em 0 .4em">Tahle kapitola v archivu zkoušek 2021–2026, každý příklad s nápovědou, postupem po krocích a sebehodnocením:</p><ul><li><a href="../ILG_archiv.html#typ=mat"><b>Inverze a maticové rovnice</b></a>: 22 příkladů z písemek, byl v 17 z 22 zadání</li><li>23 testových otázek k této kapitole: <a href="../ILG_archiv.html#testy">archiv, část Testové otázky</a></li></ul><p class="muted" style="margin:.3em 0 0;font-size:14.5px">Postup: nejdřív příklady níže, pak 2 až 3 zkouškové stejného typu v archivu. Další dny už jen v <a href="../ILG_archiv.html#denni">denní dávce</a> napřeskáčku s ostatními typy.</p></div>
+<!--/archiv:odkaz-->
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Určete inverze: $\begin{pmatrix}-1&0\\-1&1\end{pmatrix}$, $\begin{pmatrix}1&0\\1&2\end{pmatrix}$, $\begin{pmatrix}-1&2\\-1&0\end{pmatrix}$. <span class="badge src">test 2025/26</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>$\begin{pmatrix}-1&0\\-1&1\end{pmatrix}$ (je sama sobě inverzí), $\begin{pmatrix}1&0\\-\frac12&\frac12\end{pmatrix}$, $\begin{pmatrix}0&-1\\\frac12&-\frac12\end{pmatrix}$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>$A=\begin{pmatrix}-1&0&1\\-1&1&4\end{pmatrix}$, $B=\begin{pmatrix}-1&0&3\\-1&1&4\end{pmatrix}$. Určete $AB^T$ a $AB$. <span class="badge src">test 2025/26</span></div>
@@ -448,6 +453,16 @@ table.mat.click td{cursor:pointer}
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>$A=\begin{pmatrix}1&0\\-1&1\\2&1\end{pmatrix}$, $B=\begin{pmatrix}1&-2\\-1&5\\2&-1\end{pmatrix}$, $C=(1\ \ 0)$. Najděte všechna $X$: (a) $AX=B$, (b) $XA=C$, (c) $XA=C^T$. <span class="badge src">cvičení 2, př. 8</span></div>
     <details class="reveal"><summary>Nápověda</summary><div>Nejdřív rozměry $X$: (a) $2\times2$, (b) $1\times3$, (c) $(\,?\,)\cdot(3\times2)=2\times1$ nejde.</div></details>
     <details class="reveal"><summary>Výsledek</summary><div>(a) $X=\begin{pmatrix}1&-2\\0&3\end{pmatrix}$, (b) $X=(1-3t,\ -t,\ t)$, $t\in\mathbb R$, (c) matice neexistuje.</div></details></div>
+<!--archiv:chyby-->
+  <h3 id="najdi-chybu">Najdi chybu</h3>
+  <p class="muted" style="font-size:15px">Tyhle chyby se na zkouškách opakují nejčastěji. Nejdřív sám najdi, kde řešení selhalo, teprve pak rozbal. Hledání cizí chyby trénuje přesně tu kontrolu, kterou potřebuješ na konci písemky.</p>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>$XA=B$ pro $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$, $B=\begin{pmatrix}1&0\\2&1\end{pmatrix}$. Student: $X=A^{-1}B=\begin{pmatrix}-1&-1\\2&1\end{pmatrix}$. Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>$A$ stojí u $X$ <b>zprava</b>, takže se zprava násobí i inverzí: $X=BA^{-1}=\begin{pmatrix}1&0\\2&1\end{pmatrix}\begin{pmatrix}1&-1\\0&1\end{pmatrix}=\begin{pmatrix}1&-1\\2&-1\end{pmatrix}$. Zkouška $XA=B$ ✓.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Student: „$(AB)^{-1}=A^{-1}B^{-1}$ a $(AB)^T=A^TB^T$.“ Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Obojí se otáčí pořadí: $(AB)^{-1}=B^{-1}A^{-1}$ a $(AB)^T=B^TA^T$. Ověření: $(AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=I$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Student: „Z $AB=AC$ plyne $B=C$, stačí zkrátit $A$.“ Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Krátit smíš jen regulární maticí (vynásobit $A^{-1}$ zleva). Kontrapříklad: $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$, $B=\begin{pmatrix}0&0\\0&1\end{pmatrix}$, $C=O$: $AB=O=AC$, ale $B\ne C$.</div></details></div>
+<!--/archiv:chyby-->
 </section>
 
 <section id="generator" class="wrap">

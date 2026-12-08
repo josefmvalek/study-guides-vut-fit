@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ILG · Lineární algebra</title>
-<meta name="claude:search" content="Přehled studijního průvodce Lineární algebra (ILG) pro VUT FIT. Obsahuje formát zkoušky, studijní plán deseti kapitol jako pás podle hodin a priority, odkazy na kapitoly, trenažér zkoušky a tahák. Tmavý vzhled.">
+<meta name="claude:search" content="Přehled studijního průvodce Lineární algebra (ILG) pro VUT FIT. Obsahuje formát zkoušky, studijní plán deseti kapitol jako pás podle hodin a priority, odkazy na kapitoly, trenažér zkoušky, archiv všech zkoušek 2021–2026 s řešeními, plán učení do data zkoušky a tahák. Tmavý vzhled.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -54,6 +54,17 @@ h2{font-size:24px;margin:0 0 16px}
 footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
 @media(max-width:700px){.bar{height:auto;flex-wrap:wrap}.bar a{flex:1 1 calc(20% - 4px);min-height:56px}.bar a small{display:none}.row{grid-template-columns:40px minmax(0,1fr)}.row .m{grid-column:2;text-align:left}.row .m b{display:inline;margin-right:8px}}
 @media(prefers-reduced-motion:reduce){.bar a{transition:none}.bar a:hover{transform:none}}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px;color:var(--muted)}
+.howto b{color:var(--ink);display:block;font-size:16px;margin-bottom:4px}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.pl .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.pl input{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:6px 10px;color-scheme:dark}
+.ph{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.ph .d{color:var(--muted);font-size:14px}.ph .d b{display:block;color:var(--ac,var(--def));font-size:16px}
+.ph ul{margin:0;padding-left:1.1em;color:var(--muted);font-size:15px}.ph li b{color:var(--ink)}
+.ph.today{background:linear-gradient(90deg,rgba(122,162,247,.08),transparent);border-radius:10px}
+@media(max-width:700px){.ph{grid-template-columns:1fr;gap:4px}}
 </style>
 </head>
 <body>
@@ -74,8 +85,25 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
 <main>
 <section class="band" style="padding-top:0">
   <div class="acts">
+    <a class="act" style="--ac:var(--postup)" href="ILG_archiv.html"><h3>Archiv zkoušek s řešeními <span style="font-size:13px;color:var(--postup);vertical-align:3px">nové</span></h3><p>Všech 23 zadání 2021–2026: 160 příkladů z písemek a 110 testových otázek, každý s nápovědou, postupem po krocích a tím, co musí být na papíře. Denní dávka s rozloženým opakováním, celé zadání na čas a mapa, co ti jde.</p><span class="go">Otevřít archiv →</span></a>
     <a class="act" style="--ac:var(--def)" href="ILG_trenazer_zkousky.html"><h3>Trenažér zkoušky</h3><p>Modelové zkoušky A a B podle skutečných zadání a tlačítko „Nová náhodná“: pokaždé jiná zkouška se vzorovým řešením a bodovací šablonou. K tomu rychlý test 7/10 a banka 21 úloh ze zkoušek 2024–2026.</p><span class="go">Otevřít trenažér →</span></a>
     <a class="act" style="--ac:var(--veta)" href="ILG_tahak.html"><h3>Tahák</h3><p>Celý předmět na dvou stránkách A4, seřazený podle toho, co přináší nejvíc bodů. Seznam „Poslední večer“ a 10 nejčastějších chyb. Dá se vytisknout.</p><span class="go">Otevřít tahák →</span></a>
+  </div>
+</section>
+<section class="band" style="padding-top:0" id="jak">
+  <h2>Jak se na ILG učit, aby to vydrželo do zkoušky</h2>
+  <div class="howto">
+    <div><b>1. Kapitola: pochopit, pak hned zkusit</b>Intuice a teorie, řešený příklad po krocích, a hned potom Procvičování bez nápovědy. Číst řešení nestačí: co si sám vybavíš a spočítáš, to si pamatuješ (testing effect).</div>
+    <div><b>2. Zkouškové příklady stejného typu</b>Ze sekce kapitoly „Ze skutečných zkoušek“ 2 až 3 příklady v archivu. Nápovědu a kroky ber jen, když se zasekneš, a poctivě ohodnoť.</div>
+    <div><b>3. Každý den denní dávka napřeskáčku</b>3 až 5 příkladů z různých typů a pár testových otázek, 30 až 45 minut. Míchání typů a rozložení v čase jsou dvě techniky s nejsilnějším vlivem na výsledek zkoušky.</div>
+    <div><b>4. Celé zadání pod časem</b>V posledním týdnu aspoň dvě skutečná zadání na čas, opravené podle „za plné body“. Co nevyjde, se samo vrátí v denní dávce a v opakování chyb.</div>
+  </div>
+</section>
+<section class="band" style="padding-top:0" id="plan">
+  <h2>Můj plán do zkoušky</h2>
+  <div class="pl">
+    <div class="ctl"><label class="muted">Datum zkoušky z ILG: <input type="date" id="exD"></label><label class="muted">hodin denně: <input type="number" id="exH" min="1" max="10" value="3" style="width:70px"></label><span class="muted" id="exInfo"></span></div>
+    <div id="exPlan"><p class="muted">Zadej datum zkoušky a plán se rozvrhne po dnech: kapitoly v pořadí podle bodů, od druhého dne denní dávka, ke konci celá zadání na čas.</p></div>
   </div>
 </section>
 <section class="band" style="padding-top:0">
@@ -91,7 +119,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
 <footer class="band">Osobní studijní materiál, ne oficiální materiál fakulty. Údaje, které se nepodařilo ověřit, jsou v kapitolách označené jako <i>neověřeno</i>.</footer>
 <script>
 {
-const K=[
+var K=[
  [1,'Vektory, přímky a roviny','ILG_01_vektory_primky_roviny','test, nejbližší bod na přímce',2,2],
  [2,'Soustavy lineárních rovnic','ILG_02_soustavy_rovnic','Gauss, hodnost, Frobeniova věta, parametr',3,4],
  [3,'Matice, inverze, maticové rovnice','ILG_03_matice_inverze','Gauss-Jordan, maticová rovnice',3,3],
@@ -109,6 +137,46 @@ document.getElementById('bar').innerHTML=K.map(k=>`<a href="${href(k[2])}" style
 document.getElementById('list').innerHTML=K.map(k=>`<a class="row" href="${href(k[2])}" style="--pc:${pc(k[4])}"><span class="n">${k[0]}</span><span><span class="t">${k[1]}</span><br><span class="d">${k[3]}</span></span><span class="m"><b>${'★'.repeat(k[4])}</b>${k[5]} h</span></a>`).join('');
 const O=[3,4,9,5,2,7,8,6,10,1];
 document.getElementById('order').innerHTML=O.map((n,i)=>`<a href="${href(K[n-1][2])}" title="${K[n-1][1]}">${n}</a>${i<O.length-1?'<span>→</span>':''}`).join('');
+}
+/* plán do zkoušky */
+{
+const KEY='ilg-plan-v1';let P={};try{P=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+const dI=document.getElementById('exD'),hI=document.getElementById('exH');
+const day0=()=>{const d=new Date();d.setHours(0,0,0,0);return d;};
+const fmt=d=>d.toLocaleDateString('cs-CZ',{weekday:'short',day:'numeric',month:'numeric'});
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x;};
+function render(){
+  const out=document.getElementById('exPlan'),info=document.getElementById('exInfo');
+  if(!dI.value){return;}
+  const [y,m,dd]=dI.value.split('-').map(Number);const ex=new Date(y,m-1,dd);const D=Math.round((ex-day0())/864e5);const H=Math.max(1,+hI.value||3);
+  P={d:dI.value,h:H};try{localStorage.setItem(KEY,JSON.stringify(P));}catch(e){}
+  if(D<0){info.textContent='Zkouška už proběhla.';out.innerHTML='';return;}
+  if(D===0){info.textContent='Zkouška je dnes.';out.innerHTML='<p class="muted">Ráno jen <a href="ILG_tahak.html">tahák</a> a 10 testových otázek v <a href="ILG_archiv.html#testy">archivu</a> na rozehřátí. Na zkoušce nejdřív test (minimum 7 b), pak příklady od těch, které umíš nejlíp.</p>';return;}
+  info.textContent=`zbývá ${D} ${D===1?'den':D<5?'dny':'dní'}`;
+  const ORD=[3,4,9,5,2,7,8,6,10,1];const hrs=Object.fromEntries(K.map(k=>[k[0],k[5]]));
+  const ph=[];const t0=day0();
+  if(D<=3){
+    ph.push({a:t0,b:add(t0,D-1),c:'var(--past)',t:'Záchranný režim',l:['Kapitoly <b>3, 4, 9 a 5</b> (zhruba 40 ze 70 bodů): u každé jen Tahák kapitoly, jeden řešený příklad a 2 zkouškové příklady v <a href="ILG_archiv.html">archivu</a>.','Každý den 10 testových otázek: bez 7 bodů z testu se písemka neopravuje.','Jedno celé zadání na čas, nejlépe předposlední den.']});
+  }else{
+    const fin=D>=10?2:1;const mix=Math.max(2,Math.round(D*0.3));const learn=Math.max(1,D-fin-mix);
+    const needH=ORD.reduce((s,n)=>s+hrs[n],0);const perDay=Math.max(1,H-(D>4?0.75:0));
+    let k=0,used=0;const days=[];
+    for(let i=0;i<learn;i++){const L=[];let h=0;while(k<ORD.length&&(h+hrs[ORD[k]]*0.5<=perDay||!L.length)){L.push(ORD[k]);h+=hrs[ORD[k]];k++;if(h>=perDay)break;}days.push(L);}
+    const left=ORD.slice(k);
+    const grp=[];days.forEach((L,i)=>{grp.push({a:add(t0,i),b:add(t0,i),c:'var(--def)',t:L.length?'Nová látka':'Opakování',l:[(L.length?'Kapitol'+(L.length>1?'y ':'a ')+L.map(n=>`<a href="kapitoly/${K[n-1][2]}.html"><b>${n}</b></a>`).join(', ')+': teorie, řešené příklady, Procvičování, Najdi chybu, pak 2 až 3 příklady typu v archivu.':'Doplň slabá místa podle <a href="ILG_archiv.html#mapa">mapy zvládnutí</a>.')].concat(i>0?['<a href="ILG_archiv.html#denni">Denní dávka</a> (3 příklady a 3 testové otázky) jako rozcvička.']:[])});});
+    if(left.length)grp.push({a:add(t0,learn),b:add(t0,learn),c:'var(--tip)',t:'Dohnat',l:['Nestihnuté kapitoly '+left.map(n=>`<a href="kapitoly/${K[n-1][2]}.html"><b>${n}</b></a>`).join(', ')+' aspoň v rozsahu Tahák kapitoly a dva zkouškové příklady.']});
+    ph.push(...grp);
+    ph.push({a:add(t0,learn),b:add(t0,learn+mix-1),c:'var(--postup)',t:'Míchat a simulovat',l:['Každý den <a href="ILG_archiv.html#denni">denní dávka</a> 5 příkladů napřeskáčku.',`Celé zadání na čas: ${Math.max(1,Math.floor(mix/2))}× v tomhle období (archiv, část Celé zadání), opravit podle „za plné body“.`,'Typy s červenou v mapě zvládnutí procvičit v archivu podle typu.']});
+    ph.push({a:add(t0,learn+mix),b:add(t0,D-1),c:'var(--veta)',t:'Poslední dny',l:['<a href="ILG_tahak.html">Tahák</a> a „Poslední večer“, opakování chyb na <a href="../opakovani.html">tréninku</a>.','10 testových otázek denně, nic nového. Poslední večer se vyspat: spánek ukládá naučené.']});
+  }
+  const today=day0().getTime();
+  out.innerHTML=ph.map(p=>`<div class="ph${p.a.getTime()<=today&&today<=p.b.getTime()?' today':''}" style="--ac:${p.c}"><div class="d"><b>${p.t}</b>${fmt(p.a)}${p.b.getTime()!==p.a.getTime()?' až '+fmt(p.b):''}</div><ul>${p.l.map(x=>'<li>'+x+'</li>').join('')}</ul></div>`).join('')+`<div class="ph" style="--ac:var(--postup)"><div class="d"><b>Zkouška</b>${fmt(ex)}</div><ul><li>Nejdřív test (minimum 7 b), pak příklady od nejjistějšího. Na každý příklad 10 až 12 minut.</li></ul></div>`;
+}
+let pre=P.d;try{if(!pre&&window.Postup&&Postup.examDates){pre=Postup.examDates().ILG;}}catch(e){}
+if(pre)dI.value=pre;if(P.h)hI.value=P.h;
+dI.onchange=hI.oninput=render;
+const go=()=>{if(!dI.value){try{const e=window.Postup&&Postup.examDates&&Postup.examDates().ILG;if(e){dI.value=e;}}catch(x){}}render();};
+if(document.readyState==='complete')go();else addEventListener('load',go);
 }
 </script>
 <script src="../postup.js" data-page="ILG"></script>

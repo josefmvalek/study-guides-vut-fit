@@ -369,10 +369,15 @@ table.mat.click td{cursor:pointer}
   <div class="box past"><div class="lbl">Past · rozměr matice</div>$f:\mathbb R^2\to\mathbb R^3$ má matici $3\times2$ (3 řádky = složky výsledku). Ne $2\times3$.</div>
   <div class="box past"><div class="lbl">Past · jádro jako „nula“ bez parametru</div>Když $\det F=0$ (nebo $F$ není čtvercová a má víc sloupců než hodnost), je jádro netriviální. Napiš ho jako množinu s parametrem a dej bázi.</div>
   <div class="box tip"><div class="lbl">Tip · kontrola</div>Na konci vynásob $F$ jedním zadaným vzorem. Musí vyjít zadaný obraz.</div>
+<!--archiv:papir-->
+  <div class="box postup"><div class="lbl">Na papíře za plné body</div><p style="margin:.2em 0">Zkoušející boduje postup, ne jen výsledek. U příkladů z této kapitoly musí být vidět:</p><ul><li>Zápis $f(\bar x)=A\bar x$ a co jsou sloupce $A$: obrazy vektorů <b>standardní</b> báze.</li><li>Když jsou zadané obrazy jiných vektorů: hledaný vektor vyjádřit jako jejich kombinaci (soustava), pak linearita.</li><li>Zkouška: matice dává zadané obrazy.</li></ul></div>
+<!--/archiv:papir-->
 </section>
 
 <section id="procvic" class="wrap">
-  <h2><span class="num">06</span>Procvičování</h2>
+  <h2><span class="num">06</span>Procvičování</h2><!--archiv:odkaz-->
+  <div class="box tip"><div class="lbl">Ze skutečných zkoušek</div><p style="margin:.2em 0 .4em">Tahle kapitola v archivu zkoušek 2021–2026, každý příklad s nápovědou, postupem po krocích a sebehodnocením:</p><ul><li><a href="../ILG_archiv.html#typ=lin"><b>Lineární zobrazení</b></a>: 14 příkladů z písemek, byl v 14 z 22 zadání</li><li>8 testových otázek k této kapitole: <a href="../ILG_archiv.html#testy">archiv, část Testové otázky</a></li></ul><p class="muted" style="margin:.3em 0 0;font-size:14.5px">Postup: nejdřív příklady níže, pak 2 až 3 zkouškové stejného typu v archivu. Další dny už jen v <a href="../ILG_archiv.html#denni">denní dávce</a> napřeskáčku s ostatními typy.</p></div>
+<!--/archiv:odkaz-->
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>$f(v_1)=[1,-1,2]^T$, $f(v_2)=[0,3,2]^T$, $f(v_3)=[-3,1,2]^T$. Určete $f(2v_1-3v_2+4v_3)$. <span class="badge src">cvičení 7, #4</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>$[2,-2,4]+[0,-9,-6]+[-12,4,8]=[-10,-7,6]^T$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Je $f[x,y]^T=[x,\ y,\ x+y]^T$ lineární? A $g[x,y]^T=[x+1,\ y]^T$? A $h[x,y]^T=[xy,\ x]^T$? <span class="badge src">cvičení 7, #5</span></div>
@@ -393,6 +398,16 @@ table.mat.click td{cursor:pointer}
     <details class="reveal"><summary>Výsledek</summary><div>$F=\frac15\begin{pmatrix}-4&3\\3&4\end{pmatrix}$, $A'=[-2,4]$. $F^{-1}=F$ (dvakrát překlopit = identita).</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Báze $v_1=[1,1,1]^T$, $v_2=[1,1,0]^T$, $v_3=[1,0,0]^T$; $f(v_1)=[2,-1,4]^T$, $f(v_2)=[3,0,1]^T$, $f(v_3)=[-1,5,1]^T$. Matice $f$ a $f[2,4,-1]^T$. <span class="badge src">cvičení 7, #14</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>$F=\begin{pmatrix}-1&4&-1\\5&-5&-1\\1&0&3\end{pmatrix}$, $f[2,4,-1]^T=[15,-9,-1]^T$.</div></details></div>
+<!--archiv:chyby-->
+  <h3 id="najdi-chybu">Najdi chybu</h3>
+  <p class="muted" style="font-size:15px">Tyhle chyby se na zkouškách opakují nejčastěji. Nejdřív sám najdi, kde řešení selhalo, teprve pak rozbal. Hledání cizí chyby trénuje přesně tu kontrolu, kterou potřebuješ na konci písemky.</p>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>$f([1,1]^T)=[2,3]^T$, $f([1,-1]^T)=[0,1]^T$. Student: matice $f$ je $\begin{pmatrix}2&0\\3&1\end{pmatrix}$ (obrazy do sloupců). Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Do sloupců patří obrazy <b>standardní</b> báze. $e_1=\tfrac12([1,1]+[1,-1])$, takže $f(e_1)=[1,2]^T$; $e_2=\tfrac12([1,1]-[1,-1])$, $f(e_2)=[1,1]^T$. $A=\begin{pmatrix}1&1\\2&1\end{pmatrix}$, zkouška $A[1,1]^T=[2,3]^T$ ✓.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Student: „$f(x,y)=(x+1,\ 2y)$ je lineární, každá složka je lineární funkce.“ Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Lineární zobrazení posílá nulový vektor na nulový: $f(0,0)=(1,0)\ne(0,0)$, takže lineární <b>není</b>. „Lineární funkce“ $x+1$ ze střední školy není lineární zobrazení.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>$f_1:\mathbb R^2\to\mathbb R^3$ má matici $A$ ($3\times2$), $f_2:\mathbb R^3\to\mathbb R^2$ matici $B$ ($2\times3$). Student: matice $f_2\circ f_1$ je $AB$. Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>$f_2\circ f_1$ znamená nejdřív $f_1$, pak $f_2$: $B(A\bar x)$, matice je $BA$ (typ $2\times2$, zobrazení $\mathbb R^2\to\mathbb R^2$). $AB$ je matice $f_1\circ f_2$.</div></details></div>
+<!--/archiv:chyby-->
 </section>
 
 <section id="generator" class="wrap">

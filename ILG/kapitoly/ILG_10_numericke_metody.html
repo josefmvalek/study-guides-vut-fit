@@ -402,10 +402,15 @@ table.t.it tr.last td{color:var(--postup)}
   <div class="box past"><div class="lbl">Past · Jacobi s novými hodnotami</div>V Jacobiho metodě se v celém kroku používá jen $x^{(k)}$. Když dosadíš právě spočítané $x_{k+1}$ do vztahu pro $y$, počítáš Gauss-Seidela (a dostaneš jiná čísla).</div>
   <div class="box past"><div class="lbl">Past · neostrá nerovnost</div>Diagonální dominance musí být <b>ostrá</b> a s <b>absolutními hodnotami</b>: $|{-8}|>|2|+|1|$. Řádek $|4|=|3|+|1|$ podmínku nesplňuje.</div>
   <div class="box tip"><div class="lbl">Tip · zlomky stačí</div>Zadání 2025/26 výslovně dovoluje počítat ve zlomcích nebo desetinných číslech. Zlomky jsou přesné a kontrolovatelné, desetinná čísla zaokrouhluj aspoň na 4 místa.</div>
+<!--archiv:papir-->
+  <div class="box postup"><div class="lbl">Na papíře za plné body</div><p style="margin:.2em 0">Zkoušející boduje postup, ne jen výsledek. U příkladů z této kapitoly musí být vidět:</p><ul><li>LU (Doolittle): jedničky na diagonále $L$, multiplikátory pod ní, kontrola $LU=A$, pak $L\bar y=\bar b$ a $U\bar x=\bar y$.</li><li>Iterace: přeuspořádání na diagonální dominanci a věta „matice je diagonálně dominantní, proto metoda konverguje“.</li><li>Iterační vzorce pro každou proměnnou a tabulka hodnot po krocích (Gauss-Seidel bere hned nové hodnoty).</li></ul></div>
+<!--/archiv:papir-->
 </section>
 
 <section id="procvic" class="wrap">
-  <h2><span class="num">06</span>Procvičování</h2>
+  <h2><span class="num">06</span>Procvičování</h2><!--archiv:odkaz-->
+  <div class="box tip"><div class="lbl">Ze skutečných zkoušek</div><p style="margin:.2em 0 .4em">Tahle kapitola v archivu zkoušek 2021–2026, každý příklad s nápovědou, postupem po krocích a sebehodnocením:</p><ul><li><a href="../ILG_archiv.html#typ=lu"><b>LU rozklad</b></a>: 9 příkladů z písemek, byl v 9 z 22 zadání</li><li><a href="../ILG_archiv.html#typ=iter"><b>Jacobi, Gauss-Seidel</b></a>: 8 příkladů z písemek, byl v 8 z 22 zadání</li></ul><p class="muted" style="margin:.3em 0 0;font-size:14.5px">Postup: nejdřív příklady níže, pak 2 až 3 zkouškové stejného typu v archivu. Další dny už jen v <a href="../ILG_archiv.html#denni">denní dávce</a> napřeskáčku s ostatními typy.</p></div>
+<!--/archiv:odkaz-->
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Je matice $\begin{pmatrix}10&1&-2\\1&-8&3\\2&1&5\end{pmatrix}$ ostře řádkově diagonálně dominantní? A $\begin{pmatrix}1&-8&3\\2&1&5\\10&1&-2\end{pmatrix}$? <span class="badge src">přednáška 9</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>První <b>ano</b>: $10>3$, $8>4$, $5>3$. Druhá (tytéž rovnice jinak seřazené) <b>ne</b>, už $|1|<|-8|+|3|$. S tímto pořadím Jacobi diverguje.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Pro soustavu $10x+y-2z=-8$, $x-8y+3z=-17$, $2x+y+5z=0$ proveďte z bodu $(0,0,0)$ dva kroky Jacobiho a dva kroky Gauss-Seidelovy metody. <span class="badge src">přednáška 9</span></div>
@@ -427,6 +432,16 @@ table.t.it tr.last td{color:var(--postup)}
     <details class="reveal"><summary>Výsledek</summary><div>Pořadí rovnic 2, 1, 3. Iterace: $(3{,}0150;\ -1{,}3450;\ 1{,}9570)$, $(3{,}0214;\ -1{,}3454;\ 1{,}9573)$; rozdíly už jsou pod $0{,}01$, řešení $\approx(3{,}02;\ -1{,}35;\ 1{,}96)$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Proč konverguje Gauss-Seidel pro soustavu $A^TAx=A^Tb$ vždy (pro regulární $A$)? <span class="badge src">přednáška 9</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>$A^TA$ je symetrická a $x^TA^TAx=\|Ax\|^2>0$ pro $x\ne o$ (regulární $A$), tedy pozitivně definitní. Pro takové matice Gauss-Seidel konverguje. Řešení je stejné jako u $Ax=b$.</div></details></div>
+<!--archiv:chyby-->
+  <h3 id="najdi-chybu">Najdi chybu</h3>
+  <p class="muted" style="font-size:15px">Tyhle chyby se na zkouškách opakují nejčastěji. Nejdřív sám najdi, kde řešení selhalo, teprve pak rozbal. Hledání cizí chyby trénuje přesně tu kontrolu, kterou potřebuješ na konci písemky.</p>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>LU rozklad $A=\begin{pmatrix}2&1\\6&5\end{pmatrix}$: úprava $\text{II}-3\cdot\text{I}$ dá $U=\begin{pmatrix}2&1\\0&2\end{pmatrix}$. Student: $L=\begin{pmatrix}1&0\\-3&1\end{pmatrix}$. Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Do $L$ jde multiplikátor s <b>opačným</b> znaménkem, než v úpravě: odečítáš $3\cdot\text{I}$, takže $l_{21}=+3$. $L=\begin{pmatrix}1&0\\3&1\end{pmatrix}$, kontrola $LU=A$ ✓.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>$4x+y=9$, $x+4y=6$, start $(0,0)$, jeden krok <b>Gauss-Seidela</b>. Student: $x=\tfrac94$, $y=\tfrac64=\tfrac32$. Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>To je Jacobi (bere jen staré hodnoty). Gauss-Seidel použije hned nové $x$: $y=\tfrac{6-9/4}{4}=\tfrac{15}{16}$. Výsledek $(\tfrac94;\ \tfrac{15}{16})$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>$x+3y=4$, $5x+y=6$. Student iteruje $x=4-3y$, $y=6-5x$ ze $(0,0)$ a dostane $(4,-14)$, $(46,-224)$ … „metoda nekonverguje“. Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Nejdřív rovnice prohoď, aby byla matice diagonálně dominantní: $5x+y=6$, $x+3y=4$. Pak $x=\tfrac{6-y}{5}$, $y=\tfrac{4-x}{3}$ konverguje k řešení $(1,1)$. Diagonální dominanci na zkoušce napiš jako zdůvodnění.</div></details></div>
+<!--/archiv:chyby-->
 </section>
 
 <section id="generator" class="wrap">

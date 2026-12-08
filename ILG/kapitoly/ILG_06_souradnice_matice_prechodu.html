@@ -373,10 +373,15 @@ table.mat.click td{cursor:pointer}
   <div class="box past"><div class="lbl">Past · pořadí bázových vektorů</div>Báze je <b>uspořádaná</b>. V bázi $(a_2,a_1)$ se souřadnice prohodí.</div>
   <div class="box past"><div class="lbl">Past · zapomenuté „ověřte, že jde o bázi“</div>Zadání 2024 2. t. to chtělo výslovně. Jeden determinant ($\ne0$) a věta „3 nezávislé vektory ve $V_3$ tvoří bázi“.</div>
   <div class="box tip"><div class="lbl">Tip · kontrola zdarma</div>Každý výsledek $[v]_A$ ověříš za 10 sekund: $c_1a_1+c_2a_2=v$? U matice přechodu: $C_{(A,B)}C_{(B,A)}=I$?</div>
+<!--archiv:papir-->
+  <div class="box postup"><div class="lbl">Na papíře za plné body</div><p style="margin:.2em 0">Zkoušející boduje postup, ne jen výsledek. U příkladů z této kapitoly musí být vidět:</p><ul><li>Definice: $[\bar u]_B=(c_1,\dots,c_n)\iff\bar u=c_1\bar b_1+\dots+c_n\bar b_n$, napsaná soustava.</li><li>U matice přechodu výslovně směr ($A\to B$) a jak se násobí: $[\bar u]_B=T_{A\to B}[\bar u]_A$.</li><li>Zkouška zpětným složením vektoru z báze.</li></ul></div>
+<!--/archiv:papir-->
 </section>
 
 <section id="procvic" class="wrap">
-  <h2><span class="num">06</span>Procvičování</h2>
+  <h2><span class="num">06</span>Procvičování</h2><!--archiv:odkaz-->
+  <div class="box tip"><div class="lbl">Ze skutečných zkoušek</div><p style="margin:.2em 0 .4em">Tahle kapitola v archivu zkoušek 2021–2026, každý příklad s nápovědou, postupem po krocích a sebehodnocením:</p><ul><li><a href="../ILG_archiv.html#typ=coord"><b>Souřadnice v bázi</b></a>: 11 příkladů z písemek, byl v 10 z 22 zadání</li></ul><p class="muted" style="margin:.3em 0 0;font-size:14.5px">Postup: nejdřív příklady níže, pak 2 až 3 zkouškové stejného typu v archivu. Další dny už jen v <a href="../ILG_archiv.html#denni">denní dávce</a> napřeskáčku s ostatními typy.</p></div>
+<!--/archiv:odkaz-->
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Tvoří $[1,2]^T,[-3,2]^T$ bázi $V_2$? A $[1,2]^T,[-2,-4]^T$? Pro první bázi najděte $u$ s $[u]_A=[2,-1]^T$. <span class="badge src">cvičení 7, #1</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>a) $\det=2+6=8\ne0$ → báze. b) $[-2,-4]^T=-2[1,2]^T$ → není báze. $u=2[1,2]^T-[-3,2]^T=[5,2]^T$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>$A=\big([2,1]^T,[-1,2]^T\big)$, $B=\big([2,3]^T,[1,-1]^T\big)$, $[v]_A=[2,-1]^T$. Najděte $v$ a $[v]_B$. <span class="badge src">zkouška 2025/26 předt. #4, var. B</span></div>
@@ -394,6 +399,16 @@ table.mat.click td{cursor:pointer}
     <details class="reveal"><summary>Výsledek</summary><div>$C_{(A,B)}=\begin{pmatrix}\frac54&\frac12\\-\frac34&\frac12\end{pmatrix}$, $C_{(B,A)}=\begin{pmatrix}\frac12&-\frac12\\\frac34&\frac54\end{pmatrix}$. a) $u=[-1,3]^T$, $[u]_B=[-\frac12,\frac{13}4]^T$. b) $v=[6,\frac32]^T$, $[v]_A=[\frac{15}4,-\frac94]^T$. c) $[w]_A=[\frac12,\frac12]^T$, $[w]_B=[0,1]^T$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>$A=\big([1,0,1]^T,[0,1,-1]^T,[-1,0,1]^T\big)$, $B=\big([1,1,0]^T,[2,0,0]^T,[0,1,1]^T\big)$. Najděte $C_{(A,B)}$, $C_{(B,A)}$ a pro $[v]_A=[1,-1,2]^T$ určete $[v]_B$ a $v$. <span class="badge src">přednáška Transformace souřadnic</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>$C_{(A,B)}=\begin{pmatrix}1&1&1\\1&0&1\\0&-1&1\end{pmatrix}$, $C_{(B,A)}=\begin{pmatrix}-1&2&-1\\1&-1&0\\1&-1&1\end{pmatrix}$, $[v]_B=[-5,2,4]^T$, $v=[-1,-1,4]^T$. Celý postup ukáže kalkulačka B (preset „přednáška 3D“).</div></details></div>
+<!--archiv:chyby-->
+  <h3 id="najdi-chybu">Najdi chybu</h3>
+  <p class="muted" style="font-size:15px">Tyhle chyby se na zkouškách opakují nejčastěji. Nejdřív sám najdi, kde řešení selhalo, teprve pak rozbal. Hledání cizí chyby trénuje přesně tu kontrolu, kterou potřebuješ na konci písemky.</p>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>$B=([1,1],[1,-1])$, $\bar u=[3,1]$. Student: $[\bar u]_B=\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}3\\1\end{pmatrix}=[4,2]$. Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Matice se sloupci $\bar b_i$ převádí opačným směrem: $\bar u=B\,[\bar u]_B$. Musíš řešit $c_1[1,1]+c_2[1,-1]=[3,1]$: $c_1=2$, $c_2=1$. Zkouška $2[1,1]+[1,-1]=[3,1]$ ✓.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Souřadnice $\bar u=[2,3]$ v bázi $B=([1,0],[1,1])$. Student: „$[\bar u]_B=[2,3]$, vektor už je v souřadnicích.“ Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>$[2,3]$ jsou souřadnice ve <b>standardní</b> bázi. $c_1[1,0]+c_2[1,1]=[2,3]$ dá $c_2=3$, $c_1=-1$, tedy $[\bar u]_B=[-1,3]$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>$T_{A\to B}=\begin{pmatrix}1&1\\0&1\end{pmatrix}$. Student: $T_{B\to A}=T_{A\to B}^T=\begin{pmatrix}1&0\\1&1\end{pmatrix}$. Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Opačný přechod je <b>inverze</b>, ne transpozice: $T_{B\to A}=T_{A\to B}^{-1}=\begin{pmatrix}1&-1\\0&1\end{pmatrix}$. Kontrola $T_{A\to B}T_{B\to A}=I$.</div></details></div>
+<!--/archiv:chyby-->
 </section>
 
 <section id="generator" class="wrap">
