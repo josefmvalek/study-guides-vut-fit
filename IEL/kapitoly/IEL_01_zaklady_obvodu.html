@@ -236,6 +236,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
   <a href="#teorie">Teorie</a>
   <a href="#viz">Interaktivně</a>
   <a href="#priklady">Řešené příklady</a>
+  <a href="#dril">Krok za krokem</a>
   <a href="#pasti">Časté chyby</a>
   <a href="#procvic">Procvičování</a>
   <a href="#generator">Generátor úloh</a>
@@ -247,7 +248,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
 </nav>
 <main>
 <div class="mobilebar" id="mbar">
-  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
+  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#dril">Dril</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
 </div>
 
 <section id="uvod" class="wrap">
@@ -412,8 +413,14 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
 </section>
 
 <!-- 6. PASTI -->
+<section id="dril" class="wrap">
+  <h2><span class="num">05</span>Vyřeš sám krok za krokem</h2>
+  <p>Řešené příklady výš jsi četl, teď je počítej sám. Každá úloha má nová čísla a kontroluje <b>každý mezikrok</b>, takže hned vidíš, kde se postup rozešel. Začni na úrovni 1 (u kroků je vzorec), po dvou čistých řešeních přepni na úroveň 2 (vzorce zmizí) a nakonec na úroveň 3 (jen políčka odpovědní tabulky, jako u zkoušky). Tečka u typu ukazuje, jak ti jde: <span style="color:var(--past)">●</span> slabé, <span style="color:var(--tip)">●</span> rozjeté, <span style="color:var(--postup)">●</span> zvládnuté.</p>
+  <div id="drill"></div>
+</section>
+
 <section id="pasti" class="wrap">
-  <h2><span class="num">05</span>Časté chyby a pasti</h2>
+  <h2><span class="num">06</span>Časté chyby a pasti</h2>
   <div class="box past"><div class="lbl">Past 1 · Ohmův zákon na cizí napětí</div>$I=U/R$ platí jen pro napětí <b>na tomtéž</b> rezistoru. Celé napětí zdroje vydělené jedním z několika sériových odporů je nesmysl.</div>
   <div class="box past"><div class="lbl">Past 2 · zapomenutý úbytek</div>U diody, LED a přechodu BE vždy odečti jejich napětí: $I=(U-U_D)/R$.</div>
   <div class="box past"><div class="lbl">Past 3 · vzorec $R_1R_2/(R_1+R_2)$ pro tři odpory</div>Pro tři a víc paralelních odporů sčítej převrácené hodnoty, nebo kombinuj po dvou.</div>
@@ -424,7 +431,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
 
 <!-- 7. PROCVIČOVÁNÍ -->
 <section id="procvic" class="wrap">
-  <h2><span class="num">06</span>Procvičování</h2>
+  <h2><span class="num">07</span>Procvičování</h2>
   <div class="prob"><div class="q"><span class="lvl l1">základ</span>$U=10\ \text{V}$, $R_1=1\ \text{k}\Omega$, $R_2=4\ \text{k}\Omega$ v sérii. Kolik je $U_2$ a proud?</div>
     <details class="reveal"><summary>Nápověda</summary><div>Dělič napětí, proud ze součtu odporů.</div></details>
     <details class="reveal"><summary>Řešení</summary><div>$I=10/5\text{k}=2\ \text{mA}$, $U_2=4\text{k}\cdot2\text{m}=8\ \text{V}$.</div></details></div>
@@ -442,21 +449,21 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
 
 <!-- GENERÁTOR -->
 <section id="generator" class="wrap">
-  <h2><span class="num">07</span>Generátor úloh</h2>
+  <h2><span class="num">08</span>Generátor úloh</h2>
   <p class="muted">Nové hodnoty pokaždé. Výsledek zadávej s jednotkou nebo bez, předpony k, m, µ fungují (např. <code>2,2k</code>, <code>4.5 mA</code>). Tolerance 2 %.</p>
   <div class="card gen" id="gen"></div>
 </section>
 
 <!-- KVÍZ -->
 <section id="kviz" class="wrap">
-  <h2><span class="num">08</span>Rychlý kvíz</h2>
+  <h2><span class="num">09</span>Rychlý kvíz</h2>
   <div class="quiz" id="quiz"></div>
   <div class="score" id="qscore">Skóre: 0 / 0</div>
 </section>
 
 <!-- SHRNUTÍ -->
 <section id="shrnuti" class="wrap">
-  <h2><span class="num">09</span>Tahák kapitoly</h2>
+  <h2><span class="num">10</span>Tahák kapitoly</h2>
   <div class="sumgrid">
     <div class="box veta"><div class="lbl">Zákony</div>$U=RI$, $P=UI=RI^2=U^2/R$<br>I. KZ: $\sum I_{do}=\sum I_{z}$<br>II. KZ: $\sum U=0$ po smyčce</div>
     <div class="box veta"><div class="lbl">Řazení</div>série: $R_1+R_2$<br>paralela: $\frac{R_1R_2}{R_1+R_2}$, $2R\|2R=R$<br>paralela &lt; nejmenší</div>
@@ -824,6 +831,8 @@ initQuiz([
 ]);
 
 </script>
+<script src="../iel_trenink.js"></script>
+<script>addEventListener('load',()=>{IELT.drill(document.getElementById('drill'),IELT.T[1]);if(IELT.SPOT[1])IELT.spot(document.getElementById('spot'),IELT.SPOT[1]);});</script>
 <script src="../../postup.js" data-page="IEL/01"></script>
 </body>
 </html>

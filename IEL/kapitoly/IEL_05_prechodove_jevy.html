@@ -236,6 +236,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
   <a href="#teorie">Teorie</a>
   <a href="#viz">Interaktivně</a>
   <a href="#priklady">Řešené příklady</a>
+  <a href="#dril">Krok za krokem</a>
   <a href="#pasti">Časté chyby</a>
   <a href="#procvic">Procvičování</a>
   <a href="#generator">Generátor úloh</a>
@@ -247,7 +248,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
 </nav>
 <main>
 <div class="mobilebar" id="mbar">
-  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
+  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#dril">Dril</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
 </div>
 
 <section id="uvod" class="wrap">
@@ -367,17 +368,25 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
   </div>
 </section>
 
+<section id="dril" class="wrap">
+  <h2><span class="num">05</span>Vyřeš sám krok za krokem</h2>
+  <p>Řešené příklady výš jsi četl, teď je počítej sám. Každá úloha má nová čísla a kontroluje <b>každý mezikrok</b>, takže hned vidíš, kde se postup rozešel. Začni na úrovni 1 (u kroků je vzorec), po dvou čistých řešeních přepni na úroveň 2 (vzorce zmizí) a nakonec na úroveň 3 (jen políčka odpovědní tabulky, jako u zkoušky). Tečka u typu ukazuje, jak ti jde: <span style="color:var(--past)">●</span> slabé, <span style="color:var(--tip)">●</span> rozjeté, <span style="color:var(--postup)">●</span> zvládnuté.</p>
+  <div id="drill"></div>
+</section>
+
 <section id="pasti" class="wrap">
-  <h2><span class="num">05</span>Časté chyby a pasti</h2>
+  <h2><span class="num">06</span>Časté chyby a pasti</h2>
   <div class="box past"><div class="lbl">Past 1 · řešit, když se nemá</div>Zadání říká „diferenciální rovnici jen sestavte, neřešte analyticky“. Ztráta času; body jsou za správný tvar $u_C'+u_C-u_0=0$.</div>
   <div class="box past"><div class="lbl">Past 2 · každý impulz od nuly</div>Druhý impulz nezačíná od 0 V, ale od hodnoty, na kterou se C vybil. Napětí na C neskočí.</div>
   <div class="box past"><div class="lbl">Past 3 · lineární nákres</div>Průběh je exponenciála: na začátku úseku strmá, pak se zplošťuje. Nakreslit to jako přímky nebo „zuby pily“ stojí body.</div>
   <div class="box past"><div class="lbl">Past 4 · $u_R$ jen kladné</div>Na derivačním článku jde napětí po sestupné hraně do záporu.</div>
   <div class="box past"><div class="lbl">Past 5 · $\tau=R/L$</div>Znovu: $\tau=L/R$.</div>
+  <h3>Najdi chybu ve skutečném řešení</h3>
+  <div id="spot"></div>
 </section>
 
 <section id="procvic" class="wrap">
-  <h2><span class="num">06</span>Procvičování</h2>
+  <h2><span class="num">07</span>Procvičování</h2>
   <div class="prob"><div class="q"><span class="lvl l1">základ</span>$\tau=2\ \text{ms}$, nabíjení z 0 na 5 V. $u_C$ za 2 ms a za 10 ms?</div>
     <details class="reveal"><summary>Řešení</summary><div>$3{,}16\ \text{V}$ a $4{,}97\ \text{V}$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>$R=2\ \Omega$, $C=0{,}5\ \text{F}$, $U_0$ impulzy 1 V / 0 V po 1 s. Rovnice a $u_C(1)$, $u_C(2)$?</div>
@@ -390,16 +399,16 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
 </section>
 
 <section id="generator" class="wrap">
-  <h2><span class="num">07</span>Generátor úloh</h2>
+  <h2><span class="num">08</span>Generátor úloh</h2>
   <div class="card gen" id="gen"></div>
 </section>
 <section id="kviz" class="wrap">
-  <h2><span class="num">08</span>Rychlý kvíz</h2>
+  <h2><span class="num">09</span>Rychlý kvíz</h2>
   <div class="quiz" id="quiz"></div>
   <div class="score" id="qscore">Skóre: 0 / 0</div>
 </section>
 <section id="shrnuti" class="wrap">
-  <h2><span class="num">09</span>Tahák kapitoly</h2>
+  <h2><span class="num">10</span>Tahák kapitoly</h2>
   <div class="sumgrid">
     <div class="box veta"><div class="lbl">Rovnice</div>RC: $RC\,u_C'+u_C-u_0=0$<br>RL: $L\,i'+Ri-u_0=0$<br>R = 1, C = 1: $u_C'+u_C-u_0=0$</div>
     <div class="box veta"><div class="lbl">Řešení</div>$x(t)=x_\infty+(x_0-x_\infty)e^{-t/\tau}$<br>$t=\tau\ln\frac{x_0-x_\infty}{x_1-x_\infty}$</div>
@@ -740,6 +749,8 @@ initQuiz([
 ]);
 
 </script>
+<script src="../iel_trenink.js"></script>
+<script>addEventListener('load',()=>{IELT.drill(document.getElementById('drill'),IELT.T[5]);if(IELT.SPOT[5])IELT.spot(document.getElementById('spot'),IELT.SPOT[5]);});</script>
 <script src="../../postup.js" data-page="IEL/05"></script>
 </body>
 </html>
