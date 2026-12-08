@@ -525,7 +525,7 @@ class Machine{
     this.fail('neznámá funkce „'+n+'“',line);}
   fmt(f,args,line){let i=0;return f.replace(/%([-+ 0#]*)(\d*)(?:\.(\d+))?(hh|h|ll|l|z)?([diucsfgxXp%])/g,(m,fl,w,pr,len,c)=>{if(c==='%')return '%';if(i>=args.length)this.fail('printf: chybí argument pro '+m,line);const v=args[i++];let s;
     switch(c){case 'd':case 'i':s=String(Math.trunc(num(v)));break;case 'u':s=String(num(v)>>>0);break;case 'c':s=String.fromCharCode(num(v));break;
-      case 's':s=typeof v==='string'?v.replace(/\0[\s\S]*$/,''):String(v);if(pr)s=s.slice(0,+pr);break;case 'f':s=num(v).toFixed(pr===undefined?6:+pr);break;case 'g':s=String(parseFloat(num(v).toPrecision(6)));break;
+      case 's':s=typeof v==='string'?v.replace(/\0[\s\S]*$/,''):Array.isArray(v)||(isP(v)&&Array.isArray(v.base))?(a=>a.slice(0,a.indexOf(0)<0?a.length:a.indexOf(0)).map(c=>String.fromCharCode(num(c))).join(''))(isP(v)?v.base.slice(v.key):v):v===null?'(null)':String(v);if(pr)s=s.slice(0,+pr);break;case 'f':s=num(v).toFixed(pr===undefined?6:+pr);break;case 'g':s=String(parseFloat(num(v).toPrecision(6)));break;
       case 'x':s=(num(v)>>>0).toString(16);break;case 'X':s=(num(v)>>>0).toString(16).toUpperCase();break;case 'p':s='0x…';break;}
     if(w&&s.length<+w)s=(fl.includes('-')?s.padEnd(+w):s.padStart(+w,fl.includes('0')&&c!=='s'?'0':' '));return s;});}
   tick(line,sc){if(++this.steps>this.limit)this.fail('příliš mnoho kroků: nekonečný cyklus nebo rekurze bez konce?',line);
@@ -583,6 +583,8 @@ function pick(a){return a[rnd(0,a.length-1)];}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;}
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const showArr=a=>'{'+a.join(', ')+'}';
+const BOOLS=v=>v?'true':'false';
+const CS=str=>{const a=[...str].map(c=>c.charCodeAt(0));a.push(0);a.et='char';return a;};
 const eqArr=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
 
 /* ---------- zvýraznění C ---------- */
@@ -631,7 +633,9 @@ function initQuiz(box,Q,scoreEl){let score=0,done=0;
 
 /* ---------- doplňování kódu (kontrola spuštěním v MiniC) ---------- */
 let FILLN=0;
-function Fill(host,spec){const id='f'+(++FILLN);const B=spec.blanks||[];
+function Fill(host,spec){const id='f'+(++FILLN);const B=spec.blanks||[];let checks=0,solShown=false,recorded=false,hintN=0,everAll=false;
+  const HINTS=spec.hints||(spec.hint?[spec.hint]:[]);
+  const record=(ok)=>{if(recorded||!spec._key)return;recorded=true;IZPStore.result(spec._key,{ok,checks,sol:solShown,hints:hintN});};
   const parts=spec.code.replace(/^\n+|\s+$/g,'').split(/⟦(\d+)⟧/);
   let html='';for(let i=0;i<parts.length;i++){if(i%2===0){html+=hlC(parts[i]);continue;}const k=+parts[i],b=B[k];
     if(b.area)html+=`<textarea class="blank area" data-b="${k}" rows="${b.rows||5}" spellcheck="false" placeholder="${esc(b.ph||'// sem napiš kód')}">${esc(b.init||'')}</textarea>`;
@@ -639,16 +643,17 @@ function Fill(host,spec){const id='f'+(++FILLN);const B=spec.blanks||[];
   const head=`<div class="fhead">${spec.lvl?`<span class="lvl l${spec.lvl}">${['','základ','zkouška','těžší'][spec.lvl]}</span>`:''}<b>${spec.title||'Doplň kód'}</b>${spec.pts?` <span class="badge">${spec.pts} b</span>`:''}${spec.src?` <span class="badge src">${spec.src}</span>`:''}</div>`;
   host.classList.add('fill');
   host.innerHTML=head+(spec.task?`<div class="ftask">${spec.task}</div>`:'')+`<pre class="code fillcode"><code>${html}</code></pre>
-   <div class="ctrl"><button class="primary" data-a="check">Zkontrolovat (spustit testy)</button>${spec.hint?'<button data-a="hint">Nápověda</button>':''}<button data-a="sol">Ukázat řešení</button><button class="ghost" data-a="clr">Vymazat</button></div>
-   <div class="fres"></div><div class="fhint" hidden>${spec.hint||''}</div><div class="fsol" hidden></div>`;
+   <div class="ctrl"><button class="primary" data-a="check" title="Ctrl+Enter">Zkontrolovat (spustit testy)</button>${HINTS.length?`<button data-a="hint">Nápověda${HINTS.length>1?' 1/'+HINTS.length:''}</button>`:''}<button data-a="sol">Ukázat řešení</button><button class="ghost" data-a="clr">Vymazat</button>${spec._key?'<span class="fstat"></span>':''}</div>
+   <div class="fres"></div><div class="fhint" hidden></div><div class="fnudge" hidden></div><div class="fsol" hidden></div>`;
+  const fst=host.querySelector('.fstat');const paintStat=()=>{if(!fst)return;const r=IZPStore.get(spec._key);fst.className='fstat '+IZPStore.state(r);fst.textContent=IZPStore.label(r);fst.title=IZPStore.tip(r);};paintStat();
   const res=host.querySelector('.fres');
-  host.querySelectorAll('textarea.blank').forEach(t=>t.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const s=t.selectionStart;t.value=t.value.slice(0,s)+'    '+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=s+4;}}));
+  host.querySelectorAll('textarea.blank').forEach(t=>editorKeys(t,()=>check()));
   host.querySelectorAll('input.blank').forEach(t=>t.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check();}}));
   function values(){return [...host.querySelectorAll('.blank')].sort((a,b)=>a.dataset.b-b.dataset.b).map(x=>x.value);}
   function clean(v,k){let s=v.trim();const before=(parts[2*k]||'').trimEnd();const w=(before.match(/(\w+)$/)||[])[1];
     if(!B[k].area){s=s.replace(/;\s*$/,'');if(w==='return')s=s.replace(/^return\s+/,'');}return s;}
   function build(vals){let s='';for(let i=0;i<parts.length;i++)s+=i%2===0?parts[i]:vals[+parts[i]];return s;}
-  function check(){const raw=values();const vals=raw.map(clean);
+  function check(){const raw=values();const vals=raw.map(clean);if(spec.blanks.some(b=>b.init)&&raw.every((v,i)=>v.trim()===(B[i].init||'').trim())&&!spec.allowInit){res.innerHTML='<div class="tres warn">Kód je zatím beze změny. Najdi chybu a oprav ji přímo v poli.</div>';return;}
     const empty=vals.map((v,i)=>v===''?i:-1).filter(i=>i>=0);
     if(empty.length){res.innerHTML=`<div class="tres warn">Vyplň všechna pole (${empty.length} ${empty.length===1?'zbývá':'zbývají'}).</div>`;return;}
     for(const [tok,why] of Object.entries(spec.forbid||{})){const re=/^\w+$/.test(tok)?new RegExp('\\b'+tok+'\\b'):new RegExp(tok.replace(/[?*+()[\]{}.|^$\\]/g,'\\$&'));
@@ -662,15 +667,32 @@ function Fill(host,spec){const id='f'+(++FILLN);const B=spec.blanks||[];
       if(!Array.isArray(r))r=[r.ok,r.msg];out.push(r);if(r[0])ok++;}
     const all=ok===out.length;
     res.innerHTML=`<div class="tres ${all?'good':'bad'}">${all?'✓ Všechny testy prošly ('+ok+'/'+out.length+')':'Prošlo '+ok+' z '+out.length+' testů'}</div><ul class="tlist">${out.map(r=>`<li class="${r[0]?'ok':'bad'}">${r[0]?'✓':'✗'} ${r[1]}</li>`).join('')}</ul>${all&&spec.after?`<div class="box tip"><div class="lbl">Ke zkoušce</div>${spec.after}</div>`:''}`;
+    checks++;if(all){everAll=true;record(true);}else if(spec._key)IZPStore.tried(spec._key);paintStat();
     if(spec.onResult)spec.onResult(all,ok,out.length);}
-  function showSol(){const box=host.querySelector('.fsol');if(!box.hidden){box.hidden=true;return;}
+  function showSol(force){const box=host.querySelector('.fsol');if(!box.hidden){box.hidden=true;return;}
+    const nd=host.querySelector('.fnudge');
+    if(!force&&checks===0&&!spec.noNudge){nd.hidden=false;nd.innerHTML='<div class="box tip"><div class="lbl">Nejdřív pokus</div>Zkus napsat aspoň kostru a spustit testy. Vybavování z hlavy, i neúspěšné, si mozek zapamatuje mnohem líp než přečtené řešení.'+(HINTS.length?' Můžeš si vzít nápovědu.':'')+'<div class="ctrl" style="margin-top:8px"><button data-a="try">Zkusím to</button><button class="ghost" data-a="force">Ukázat řešení přesto</button></div></div>';return;}
+    nd.hidden=true;if(!everAll){solShown=true;record(false);paintStat();}
     let s='';for(let i=0;i<parts.length;i++)s+=i%2===0?hlC(parts[i]):'<mark>'+hlC(B[+parts[i]].sol)+'</mark>';
     box.innerHTML=`<div class="lbl" style="color:var(--postup);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 4px">Vzorové řešení</div><pre class="code"><code>${s}</code></pre>${spec.expl?`<div class="fexpl">${spec.expl}</div>`:''}<button class="ghost" data-a="ins">Vložit řešení do polí</button>`;box.hidden=false;
     box.querySelector('[data-a=ins]').onclick=()=>{host.querySelectorAll('.blank').forEach(x=>x.value=B[+x.dataset.b].sol);};}
-  host.querySelector('.ctrl').onclick=e=>{const a=e.target.dataset.a;if(a==='check')check();else if(a==='sol')showSol();else if(a==='hint'){const h=host.querySelector('.fhint');h.hidden=!h.hidden;}else if(a==='clr'){host.querySelectorAll('.blank').forEach(x=>x.value=B[+x.dataset.b].init||'');res.innerHTML='';}};
-  return {check,values,host};}
+  host.querySelector('.ctrl').onclick=e=>{const a=e.target.dataset.a;if(a==='check')check();else if(a==='sol')showSol();else if(a==='hint'){const h=host.querySelector('.fhint');if(hintN<HINTS.length){hintN++;h.innerHTML=HINTS.slice(0,hintN).map((x,i)=>`<div class="box tip"><div class="lbl">Nápověda${HINTS.length>1?' '+(i+1):''}</div>${x}</div>`).join('');h.hidden=false;
+      const hb=e.target;if(hintN<HINTS.length)hb.textContent='Nápověda '+(hintN+1)+'/'+HINTS.length;else{hb.textContent='Nápověda';hb.disabled=HINTS.length>1;}}else h.hidden=!h.hidden;}else if(a==='clr'){host.querySelectorAll('.blank').forEach(x=>x.value=B[+x.dataset.b].init||'');res.innerHTML='';}};
+  host.querySelector('.fnudge').onclick=e=>{const a=e.target.dataset.a;if(a==='try'){e.currentTarget.hidden=true;const f=host.querySelector('.blank');if(f)f.focus();}else if(a==='force')showSol(true);};
+  if(B.length===1&&B[0].init){host.querySelector('.blank').value=B[0].init;}
+  return {check,values,host,showSol:()=>showSol(true)};}
 const FILLS={};
-function initFills(){(window.FILL_SPECS||[]).forEach(s=>{const h=document.getElementById(s.id);if(h)FILLS[s.id]=Fill(h,s);});}
+function initFills(){(window.FILL_SPECS||[]).forEach(s=>{const h=document.getElementById(s.id);if(PAGE_CH()&&!s._key)s._key='IZP/'+PAGE_CH()+'/'+s.id;if(h)FILLS[s.id]=Fill(h,s);});}
+/* editor: Tab, Shift+Tab, automatické odsazení, Ctrl+Enter = kontrola */
+function editorKeys(t,onRun){t.addEventListener('keydown',e=>{const v=t.value,s=t.selectionStart,en=t.selectionEnd;
+  const ls=v.lastIndexOf('\n',s-1)+1;
+  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();onRun&&onRun();return;}
+  if(e.key==='Tab'){e.preventDefault();if(e.shiftKey){const m=/^ {1,4}/.exec(v.slice(ls));if(m){t.value=v.slice(0,ls)+v.slice(ls+m[0].length);t.selectionStart=t.selectionEnd=Math.max(ls,s-m[0].length);}}
+    else{t.value=v.slice(0,s)+'    '+v.slice(en);t.selectionStart=t.selectionEnd=s+4;}return;}
+  if(e.key==='Enter'&&!e.shiftKey){const line=v.slice(ls,s);let ind=(/^[ \t]*/.exec(line)||[''])[0];if(/[{(]\s*$/.test(line))ind+='    ';
+    e.preventDefault();let ins='\n'+ind;let after='';if(/\{\s*$/.test(line)&&v.slice(en,en+1)==='}')after='\n'+ind.slice(4);t.value=v.slice(0,s)+ins+after+v.slice(en);t.selectionStart=t.selectionEnd=s+ins.length;return;}
+  if(e.key==='}'){const line=v.slice(ls,s);if(/^ {4,}$/.test(line)){e.preventDefault();t.value=v.slice(0,s-4)+'}'+v.slice(en);t.selectionStart=t.selectionEnd=s-3;}}});}
+let _PAGE_CH;function PAGE_CH(){if(_PAGE_CH!==undefined)return _PAGE_CH;const sc=document.querySelector('script[data-page]');const m=sc&&/IZP\/(\d\d)/.exec(sc.dataset.page||'');return _PAGE_CH=m?m[1]:null;}
 
 /* ---------- testovací pomocníci ---------- */
 const T={
@@ -735,7 +757,7 @@ function Gen(host,types){let cur=null,streak=0,sel=null;
   function done(ok){if(ok)streak++;else streak=0;st.textContent=streak;}
   function make(){const t=sel===null?pick(types):types[sel];cur=t.make();
     body.innerHTML=`<div class="muted" style="font-size:13px;margin:6px 0">${t.name}</div>`;
-    if(cur.fill){const d=document.createElement('div');body.appendChild(d);let first=true;Fill(d,Object.assign({},cur.fill,{onResult(all){if(first){first=false;done(all);}}}));return;}
+    if(cur.fill){const d=document.createElement('div');body.appendChild(d);let first=true;Fill(d,Object.assign({},cur.fill,{_key:cur.fill._key||(PAGE_CH()?'IZP/'+PAGE_CH()+'/g:'+t.name:undefined),onResult(all){if(first){first=false;done(all);}}}));return;}
     if(cur.trace){const d=document.createElement('div');body.appendChild(d);Tracer(d,cur.trace);}
     const box=document.createElement('div');box.innerHTML=`<div class="task">${cur.html}</div>${cur.code?codeBlock(cur.code):''}
       <div class="ans">${cur.answers.map((a,i)=>`<label>${a.label} <input type="text" data-i="${i}" spellcheck="false" autocomplete="off" style="width:${a.w||10}ch"></label>`).join('')}</div>
@@ -766,7 +788,81 @@ function Order(host,spec){let seq=[];host.classList.add('order');
   upd();return {seq:()=>seq.slice(),evaluate:()=>host.querySelector('[data-a=eval]').click(),spec};}
 function initOrders(){(window.ORDER_SPECS||[]).forEach(s=>{const h=document.getElementById(s.id);if(h)Order(h,s);});}
 
-function initAll(){initCode();initNav();initSteps();initFills();initTracers();initOrders();if(window.QUIZ)initQuiz($('#quiz'),window.QUIZ,$('#qscore'));if(window.GEN_TYPES)Gen($('#gen'),window.GEN_TYPES);if(window.PAGE_INIT)window.PAGE_INIT();}
+/* ---------- úložiště výsledků úloh: rozložené opakování (Leitnerovy přihrádky) ---------- */
+const IZPStore=(()=>{const KEY='izp-ulohy-v1';const IV=[0,1,3,7,16,35];
+  const day=t=>{const d=new Date(t||Date.now());return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5);};
+  function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');return d&&typeof d==='object'?d:{};}catch(e){return {};}}
+  function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+  function get(id){return load()[id]||null;}
+  function result(id,{ok,checks=1,sol=false,hints=0}){const d=load();const r=d[id]||{b:0,n:0,k:0};const t=day();
+    r.n++;r.t=Date.now();
+    if(ok&&!sol){r.k++;r.s=1;const easy=checks<=2&&hints<2;r.b=easy?Math.min(5,(r.b||0)+1):Math.max(1,Math.min(r.b||1,2));r.due=t+IV[r.b];}
+    else{r.b=1;r.due=t;r.f=(r.f||0)+1;}
+    delete r.tr;d[id]=r;save(d);
+    const L=d.__log||(d.__log={});L[t]=(L[t]||0)+1;const ks=Object.keys(L).sort();while(ks.length>60)delete L[ks.shift()];save(d);
+    try{window.dispatchEvent(new CustomEvent('izp-result',{detail:{id,ok,sol,r}}));}catch(e){}}
+  function tried(id){const d=load();const r=d[id]||{b:0,n:0,k:0};if(!r.s&&!r.n){r.tr=1;d[id]=r;save(d);}}
+  function state(r){if(!r)return 'new';if(r.b>=3)return 'master';if(r.s&&r.b>=1&&!(r.due<=day()&&r.f&&r.b<=1))return r.b>=2?'good':'ok';if(r.n||r.tr)return 'tried';return 'new';}
+  function label(r){return {new:'nová',tried:'rozpracovaná',ok:'vyřešená',good:'vyřešená 2×',master:'zvládnutá'}[state(r)];}
+  function tip(r){if(!r)return 'Ještě jsi ji neřešil.';const d=r.due!==undefined?r.due-day():null;return `Pokusů ${r.n||0}, úspěšně ${r.k||0}. `+(d===null?'':d<=0?'K opakování dnes.':`Další opakování za ${d} ${d===1?'den':d<5?'dny':'dní'}.`);}
+  function all(){return load();}
+  function streak(){const L=load().__log||{};let s=0,t=day();if(!L[t])t--;while(L[t]){s++;t--;}return s;}
+  function today(){const L=load().__log||{};return L[day()]||0;}
+  function reset(prefix){const d=load();for(const k of Object.keys(d))if(k!=='__log'&&(!prefix||k.startsWith(prefix)))delete d[k];save(d);}
+  return {get,result,tried,state,label,tip,all,day,streak,today,reset,IV,KEY};})();
+
+/* ---------- sbírka úloh v kapitole ---------- */
+const KIND={napis:'Napiš funkci',oprav:'Oprav chybu',dopln:'Doplň',cti:'Co vypíše'};
+function Sbirka(host,specs,ch){if(!host||!specs||!specs.length)return;const pre='IZP/'+ch+'/';specs.forEach(s=>{if(!s._key)s._key=pre+s.id;});
+  let flt='all',open=null;
+  host.innerHTML=`<div class="sb-top"><div class="sb-stat"></div><div class="sb-flt" role="group" aria-label="Filtr úloh">
+    <button class="pill sel" data-f="all">Vše</button><button class="pill" data-f="todo">Nevyřešené</button><button class="pill" data-f="due">K opakování</button>${[...new Set(specs.map(s=>s.kind||'napis'))].map(k=>`<button class="pill" data-f="k:${k}">${KIND[k]}</button>`).join('')}</div></div><ol class="sb-list"></ol>`;
+  const list=host.querySelector('.sb-list'),stat=host.querySelector('.sb-stat');
+  function st(s){return IZPStore.state(IZPStore.get(s._key));}
+  function isDue(s){const r=IZPStore.get(s._key);return r&&r.due!==undefined&&r.due<=IZPStore.day();}
+  function vis(s){if(flt==='all')return true;if(flt==='todo')return !['ok','good','master'].includes(st(s));if(flt==='due')return isDue(s);return (s.kind||'napis')===flt.slice(2);}
+  function paint(){const solved=specs.filter(s=>['ok','good','master'].includes(st(s))).length,mast=specs.filter(s=>st(s)==='master').length,due=specs.filter(isDue).length;
+    stat.innerHTML=`<b>${solved}</b> z ${specs.length} vyřešeno · <b>${mast}</b> zvládnuto${due?` · <span style="color:var(--tip)">${due} k opakování dnes</span>`:''}<div class="sb-bar"><i style="width:${100*solved/specs.length}%"></i><i class="m" style="width:${100*mast/specs.length}%"></i></div>`;
+    list.querySelectorAll('.sb-row').forEach(r=>{const s=specs[+r.dataset.i];const x=st(s);r.querySelector('.sb-dot').className='sb-dot '+x;r.querySelector('.sb-dot').title=IZPStore.label(IZPStore.get(s._key));r.parentElement.hidden=!vis(s);});}
+  list.innerHTML=specs.map((s,i)=>`<li><button class="sb-row" data-i="${i}" aria-expanded="false"><span class="sb-dot"></span><span class="sb-n">${i+1}</span><span class="sb-t">${s.title}</span><span class="sb-k k-${s.kind||'napis'}">${KIND[s.kind||'napis']}</span>${s.lvl?`<span class="lvl l${s.lvl}">${['','základ','zkouška','těžší'][s.lvl]}</span>`:''}${s.src?`<span class="badge src">${s.src}</span>`:''}</button><div class="sb-body" hidden></div></li>`).join('');
+  function openRow(i){const li=list.children[i];if(open!==null&&open!==i){const o=list.children[open];o.querySelector('.sb-body').hidden=true;o.querySelector('.sb-body').innerHTML='';o.querySelector('.sb-row').setAttribute('aria-expanded','false');}
+    const b=li.querySelector('.sb-body');if(!b.hidden&&open===i){b.hidden=true;b.innerHTML='';li.querySelector('.sb-row').setAttribute('aria-expanded','false');open=null;return;}
+    open=i;b.hidden=false;li.querySelector('.sb-row').setAttribute('aria-expanded','true');const d=document.createElement('div');b.appendChild(d);Fill(d,Object.assign({},specs[i],{onResult(){paint();}}));
+    const nx=document.createElement('div');nx.className='ctrl sb-next';nx.innerHTML='<button class="ghost" data-n="1">Další nevyřešená →</button>';b.appendChild(nx);
+    nx.onclick=()=>{const k=specs.findIndex((s,j)=>j>i&&vis(s)&&!['ok','good','master'].includes(st(s)));const kk=k>=0?k:specs.findIndex((s,j)=>j!==i&&vis(s)&&!['ok','good','master'].includes(st(s)));if(kk>=0){openRow(kk);list.children[kk].scrollIntoView({block:'start',behavior:'smooth'});}else nx.innerHTML='<span class="ok">Všechny úlohy v tomto výběru máš vyřešené.</span>';};
+    const ta=b.querySelector('.blank');if(ta&&matchMedia('(pointer:fine)').matches)setTimeout(()=>ta.focus({preventScroll:true}),50);}
+  list.onclick=e=>{const r=e.target.closest('.sb-row');if(r)openRow(+r.dataset.i);};
+  host.querySelector('.sb-flt').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;flt=b.dataset.f;host.querySelectorAll('.sb-flt .pill').forEach(x=>x.classList.toggle('sel',x===b));paint();};
+  window.addEventListener('izp-result',paint);window.addEventListener('storage',e=>{if(e.key===IZPStore.KEY)paint();});paint();
+  const m=/^#u-(\w+)$/.exec(location.hash);if(m){const k=specs.findIndex(s=>s.id===m[1]);if(k>=0){openRow(k);setTimeout(()=>list.children[k].scrollIntoView({block:'start'}),60);}}}
+function initSbirka(){const h=document.getElementById('sbirka-list');if(h&&window.SBIRKA)Sbirka(h,window.SBIRKA,PAGE_CH()||'00');}
+
+/* ---------- styly nových prvků (vkládá jádro, aby byly stejné na všech stránkách IZP) ---------- */
+(function(){const css=`
+.fstat{margin-left:auto;align-self:center;font-size:12.5px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.fstat.ok,.fstat.good{color:var(--postup);border-color:#2f4523}.fstat.master{color:#0f1117;background:var(--postup);border-color:var(--postup)}.fstat.tried{color:var(--tip);border-color:#4a3d25}
+.fhint .box,.fnudge .box{margin:10px 0 0}
+.pill{border-radius:99px;padding:5px 13px;font-size:14px}.pill.sel{background:var(--def);color:#0f1117;border-color:var(--def);font-weight:600}
+.sb-top{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.sb-flt{display:flex;flex-wrap:wrap;gap:6px}
+.sb-stat{font-size:15px;color:var(--muted)}.sb-stat b{color:var(--text)}
+.sb-bar{position:relative;height:6px;background:var(--line);border-radius:6px;margin-top:6px;overflow:hidden}.sb-bar i{position:absolute;left:0;top:0;bottom:0;background:#3d5a2a;border-radius:6px}.sb-bar i.m{background:var(--postup)}
+.sb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.sb-row{width:100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.sb-row:hover,.sb-row[aria-expanded=true]{border-color:var(--def);background:var(--card2)}
+.sb-row .badge,.sb-row .lvl{margin:0}
+.sb-n{font-weight:700;color:var(--muted);min-width:1.6em;text-align:right;font-size:14px}
+.sb-t{font-weight:600;flex:1 1 220px}
+.sb-k{font-size:12.5px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.sb-k.k-oprav{color:var(--past);border-color:#5a2a33}.sb-k.k-napis{color:var(--def);border-color:#2b3a5e}.sb-k.k-cti{color:var(--veta);border-color:#40305e}
+.sb-dot{width:12px;height:12px;border-radius:50%;border:2px solid #4a5163;flex:none}
+.sb-dot.tried{border-color:var(--tip);background:rgba(224,175,104,.25)}.sb-dot.ok,.sb-dot.good{border-color:var(--postup);background:rgba(158,206,106,.35)}.sb-dot.master{border-color:var(--postup);background:var(--postup)}
+.sb-body{padding:4px 0 10px}.sb-body .fill{margin-top:8px}
+.sb-next{margin-top:6px}
+@media(max-width:700px){.sb-row{padding:10px}.sb-t{flex-basis:100%}}
+`;const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);})();
+
+function initAll(){initCode();initNav();initSteps();initFills();initSbirka();initTracers();initOrders();if(window.QUIZ)initQuiz($('#quiz'),window.QUIZ,$('#qscore'));if(window.GEN_TYPES)Gen($('#gen'),window.GEN_TYPES);if(window.PAGE_INIT)window.PAGE_INIT();}
 document.addEventListener('DOMContentLoaded',initAll);
 
 </script>
@@ -783,6 +879,7 @@ document.addEventListener('DOMContentLoaded',initAll);
   <a href="#priklady">Řešené příklady</a>
   <a href="#pasti">Časté chyby</a>
   <a href="#procvic">Doplň kód</a>
+  <a href="#sbirka">Sbírka úloh</a>
   <a href="#generator">Generátor úloh</a>
   <a href="#kviz">Kvíz</a>
   <a href="#shrnuti">Tahák kapitoly</a>
@@ -790,7 +887,7 @@ document.addEventListener('DOMContentLoaded',initAll);
   <div class="muted pn" style="font-size:13px">Předchozí: <a href="IZP_05_struktury_matice.html">5 · Struktury a matice</a><br>Další: <a href="IZP_07_seznam.html">7 · Dynamická paměť a vázaný seznam</a><br><a href="../IZP_trenazer_zkousky.html">Trenažér</a> · <a href="../IZP_tahak.html">Tahák</a> · <a href="../index.html">Přehled IZP</a></div>
 </nav>
 <main>
-<div class="mobilebar" id="mbar"><a href="../index.html">IZP</a><a href="#uvod">Co musíš umět</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Řešené</a><a href="#pasti">Časté chyby</a><a href="#procvic">Doplň kód</a><a href="#generator">Generátor úloh</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák kapitoly</a></div>
+<div class="mobilebar" id="mbar"><a href="../index.html">IZP</a><a href="#uvod">Co musíš umět</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Řešené</a><a href="#pasti">Časté chyby</a><a href="#procvic">Doplň kód</a><a href="#sbirka">Sbírka úloh</a><a href="#generator">Generátor úloh</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák kapitoly</a></div>
 <section id="uvod" class="wrap">
   <div class="hero">
     <span class="badge">IZP · kapitola 6 z 10</span>
@@ -933,19 +1030,25 @@ void rekzav(unsigned n, int typ)
     <details class="reveal"><summary>Vzorová odpověď</summary><div>a) Podmínky <code>n == 0</code> a <code>n == 1</code> jsou <b>ukončovací podmínky rekurze</b>: pro tyto hodnoty funkce vrací výsledek přímo (0 a 1) a dál se nevolá. Bez nich by rekurze nikdy neskončila. Jsou dvě, protože rekurzivní krok potřebuje dvě předchozí hodnoty.<br>b) Funkce se v každém kroku volá dvakrát a stejné hodnoty počítá opakovaně, počet volání roste <b>exponenciálně</b> (pro n = 40 stovky milionů volání) → výpočet trvá extrémně dlouho. Dále výsledek pro n &gt; 46 přeteče rozsah <code>int</code> a záporné n vede k nekonečné rekurzi a přetečení zásobníku.</div></details></div>
 </section>
 
+<section id="sbirka" class="wrap">
+  <h2><span class="num">07</span>Sbírka úloh</h2>
+  <p class="muted">20 úloh na úlohu 3 (6 b): výpisy, součty, čísla a řetězce rekurzí, plus opravy chybějící ukončovací podmínky a špatného pořadí výpisu. Testy hlídají i to, že funkce opravdu volá sama sebe.</p>
+  <div id="sbirka-list"></div>
+</section>
+
 <section id="generator" class="wrap">
-  <h2><span class="num">07</span>Generátor úloh</h2>
+  <h2><span class="num">08</span>Generátor úloh</h2>
   <div class="card" id="gen"></div>
 </section>
 
 <section id="kviz" class="wrap">
-  <h2><span class="num">08</span>Rychlý kvíz</h2>
+  <h2><span class="num">09</span>Rychlý kvíz</h2>
   <div class="quiz" id="quiz"></div>
   <div class="score" id="qscore"></div>
 </section>
 
 <section id="shrnuti" class="wrap">
-  <h2><span class="num">09</span>Tahák kapitoly</h2>
+  <h2><span class="num">10</span>Tahák kapitoly</h2>
   <div class="sumgrid">
     <div class="box veta"><div class="lbl">Šablony</div>obal: <code>if (n &gt; 0) { A; f(n-1); B; }</code><br>vzestupně: <code>if (n &gt; 0) f(n-1); print(n);</code><br>sestupně: <code>print(n); if (n &gt; 0) f(n-1);</code><br>střídání: parametr <code>typ</code>, další <code>(typ+1) % 3</code></div>
     <div class="box def"><div class="lbl">Pravidla</div>báze první · krok se k bázi blíží · před voláním = cestou dolů (n…1) · za voláním = cestou nahoru (1…n) · každé volání má vlastní rámec</div>
@@ -1095,6 +1198,88 @@ window.QUIZ=[
 <div class="pnbar wrap"><a href="IZP_05_struktury_matice.html">← 5 · Struktury a matice</a><a href="../index.html">Přehled IZP</a><a href="IZP_07_seznam.html">7 · Dynamická paměť a vázaný seznam →</a></div>
 </main>
 </div>
+<script data-sbirka>
+/* ===== Sbírka úloh: kapitola 6 (rekurze) ===== */
+// intro: 20 úloh na úlohu 3 (6 b): výpisy, součty, čísla a řetězce rekurzí, plus opravy chybějící ukončovací podmínky a špatného pořadí výpisu. Testy hlídají i to, že funkce opravdu volá sama sebe.
+const isRec=(fn,args)=>R=>{const r=R.call(fn,args);if(r.error)return [false,'rekurze → běhová chyba: '+esc(r.error)];const ok=r.M&&r.M.calls>1;return [ok,ok?`funkce je rekurzivní (${r.M.calls} volání)`:'funkce sama sebe nevolá: zadání chce rekurzi'];};
+const NOLOOP={'for':'cyklus for','while':'cyklus while'};
+const seq=(a,b)=>a<=b?Array.from({length:b-a+1},(_,i)=>a+i):Array.from({length:a-b+1},(_,i)=>a-i);
+const R6=(id,o)=>Object.assign({id,kind:'napis',slot:3,forbid:o.forbid===undefined?NOLOOP:o.forbid},o);
+
+window.SBIRKA=[
+ R6('s1',{lvl:1,title:'Součet 1 + 2 + … + n',task:'Vrať součet čísel 1 až n (pro n = 0 vrať 0). Rekurzí, bez cyklu.',
+  code:'unsigned sumTo(unsigned n)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:4,sol:'    if (n == 0)\n        return 0;\n    return n + sumTo(n - 1);'}],
+  hints:['Ukončovací podmínka: sumTo(0) = 0.','Rekurzivní krok: sumTo(n) = n + sumTo(n − 1).'],
+  tests:[...[0,1,4,10].map(n=>T.ret('sumTo',[n],n*(n+1)/2,`sumTo(${n})`)),isRec('sumTo',[3])]}),
+ R6('s2',{lvl:1,title:'Faktoriál',task:'Vrať n! (0! = 1). Rekurzí.',
+  code:'unsigned long fact(unsigned n)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:4,sol:'    if (n <= 1)\n        return 1;\n    return n * fact(n - 1);'}],
+  tests:[...[[0,1],[1,1],[5,120],[10,3628800]].map(([n,e])=>T.ret('fact',[n],e,`fact(${n})`)),isRec('fact',[4])]}),
+ R6('s3',{lvl:1,title:'NSD Eukleidovým algoritmem',task:'Vrať největšího společného dělitele a, b (a, b ≥ 0, ne obě nulová). Platí NSD(a, 0) = a a NSD(a, b) = NSD(b, a % b).',
+  code:'unsigned gcd(unsigned a, unsigned b)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:4,sol:'    if (b == 0)\n        return a;\n    return gcd(b, a % b);'}],
+  tests:[...[[12,18,6],[7,5,1],[0,9,9],[9,0,9],[100,75,25]].map(([a,b,e])=>T.ret('gcd',[a,b],e,`gcd(${a}, ${b})`)),isRec('gcd',[12,18])]}),
+ R6('s4',{lvl:1,title:'Počet číslic čísla',task:'Vrať počet číslic nezáporného čísla n (0 má jednu číslici). Rekurzí.',
+  code:'int digits(unsigned n)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:4,sol:'    if (n < 10)\n        return 1;\n    return 1 + digits(n / 10);'}],
+  hints:['Jednociferné číslo (n &lt; 10) je ukončovací případ. Pozor: kdybys skončil až u n == 0, vrátí 0 pro nulu špatně.'],
+  tests:[...[[0,1],[7,1],[10,2],[472,3],[100000,6]].map(([n,e])=>T.ret('digits',[n],e,`digits(${n})`)),isRec('digits',[472])]}),
+ R6('s5',{lvl:2,title:'Výpis čísla ve dvojkové soustavě',task:'Vypiš n (n ≥ 0) ve dvojkové soustavě bez úvodních nul: 6 → <code>110</code>, 0 → <code>0</code>. Rekurzí.',
+  code:'void printBin(unsigned n)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:4,sol:'    if (n >= 2)\n        printBin(n / 2);\n    printf("%u", n % 2);'}],
+  hints:['Poslední číslice je n % 2, ale vypsat ji musíš <b>až nakonec</b>: nejdřív rekurze pro n / 2, pak printf.','Ukončení: pro n &lt; 2 už se nevolá dál (i nula vypíše „0“).'],
+  tests:[...[0,1,2,6,13,255,256].map(n=>T.out('printBin',[n],n.toString(2),`printBin(${n})`)),isRec('printBin',[6])]}),
+ R6('s6',{lvl:2,title:'Tam a zpátky: n … 0 … n',task:'Vypiš čísla od n dolů k 0 a zpět k n, oddělená mezerou: n = 2 → <code>2 1 0 1 2 </code>. Rekurzí, každé číslo kromě nuly se vypíše dvakrát.',
+  code:'void tamZpet(unsigned n)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:6,sol:'    printf("%u ", n);\n    if (n > 0) {\n        tamZpet(n - 1);\n        printf("%u ", n);\n    }'}],
+  hints:['Výpis <b>před</b> rekurzivním voláním jde sestupně, výpis <b>po</b> něm vzestupně.','Nula se vypíše jen jednou, proto druhý výpis patří do větve n &gt; 0.'],
+  tests:[...[0,1,2,4].map(n=>T.out('tamZpet',[n],seq(n,0).concat(n?seq(1,n):[]).join(' ')+' ',`tamZpet(${n})`)),isRec('tamZpet',[3])]}),
+ R6('s7',{lvl:1,title:'Opakuj „()“ n-krát',task:'Vypiš n-krát dvojici <code>()</code> za sebou: n = 3 → <code>()()()</code>. Rekurzí.',
+  code:'void pary(int n)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:5,sol:'    if (n <= 0)\n        return;\n    printf("()");\n    pary(n - 1);'}],
+  tests:[...[0,1,3,5].map(n=>T.out('pary',[n],'()'.repeat(n),`pary(${n})`)),isRec('pary',[3])]}),
+ R6('s8',{lvl:2,title:'Lomené a hranaté závorky <[<>]>',task:'Vypiš n vnořených párů, kde se střídají < a [: n = 1 → <code>&lt;&gt;</code>, n = 2 → <code>&lt;[]&gt;</code>, n = 3 → <code>&lt;[&lt;&gt;]&gt;</code>. Použij pomocný parametr.',
+  code:'void zav(unsigned n, int lomene)\n{\n⟦0⟧\n}\n\nvoid zavorky(unsigned n)\n{\n    zav(n, 1);\n}',blanks:[{area:true,rows:7,sol:'    if (n == 0)\n        return;\n    putchar(lomene ? \'<\' : \'[\');\n    zav(n - 1, !lomene);\n    putchar(lomene ? \'>\' : \']\');'}],forbid:NOLOOP,
+  hints:['Stejná kostra jako zavorky: otevírací, rekurze, zavírací.','Typ se střídá: dalšímu volání předej <code>!lomene</code>.'],
+  tests:[0,1,2,3,4,5].map(n=>{let o='',c='';for(let i=0;i<n;i++){o+=i%2?'[':'<';c=(i%2?']':'>')+c;}return T.out('zavorky',[n],o+c,`zavorky(${n})`);})}),
+ R6('s9',{lvl:2,title:'Trojúhelník z hvězdiček',task:'Vypiš n řádků, na i-tém je i hvězdiček: n = 3 → <code>*\\n**\\n***\\n</code>. Žádný cyklus: pomocná rekurzivní funkce <code>hvezdy(k)</code> vypíše k hvězdiček.',
+  code:'void hvezdy(int k)\n{\n⟦0⟧\n}\n\nvoid trojuhelnik(int n)\n{\n⟦1⟧\n}',blanks:[{area:true,rows:4,sol:'    if (k <= 0)\n        return;\n    putchar(\'*\');\n    hvezdy(k - 1);'},{area:true,rows:5,sol:'    if (n <= 0)\n        return;\n    trojuhelnik(n - 1);\n    hvezdy(n);\n    putchar(\'\\n\');'}],
+  hints:['trojuhelnik(n) = trojuhelnik(n − 1) a pak řádek s n hvězdičkami.'],
+  tests:[0,1,3,4].map(n=>T.out('trojuhelnik',[n],Array.from({length:n},(_,i)=>'*'.repeat(i+1)+'\n').join(''),`trojuhelnik(${n})`))}),
+ R6('s10',{lvl:1,title:'Součet prvků pole',task:'Vrať součet prvních n prvků pole rekurzí: součet(arr, n) = arr[n − 1] + součet(arr, n − 1).',
+  code:'int sumArr(const int arr[], int n)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:4,sol:'    if (n <= 0)\n        return 0;\n    return arr[n - 1] + sumArr(arr, n - 1);'}],
+  tests:[...[[[1,2,3],6],[[],0],[[-5],-5],[[4,4,4,4],16]].map(([a,e])=>T.ret('sumArr',[a,a.length],e,showArr(a))),isRec('sumArr',[[1,2,3],3])]}),
+ R6('s11',{lvl:2,title:'Maximum pole',task:'Vrať největší prvek z prvních n prvků (n ≥ 1) rekurzí.',
+  code:'int maxArr(const int arr[], int n)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:6,sol:'    if (n == 1)\n        return arr[0];\n    int m = maxArr(arr, n - 1);\n    return arr[n - 1] > m ? arr[n - 1] : m;'}],
+  hints:['Ukončení: jeden prvek je sám sobě maximem.','Max z n prvků = větší z posledního prvku a max ze zbylých n − 1. Výsledek rekurze si ulož do proměnné, ať se nevolá dvakrát.'],
+  tests:[...[[[3,9,2],9],[[5],5],[[-4,-2,-8],-2],[[1,2,3,4,5],5],[[7,1,1],7]].map(([a,e])=>T.ret('maxArr',[a,a.length],e,showArr(a))),isRec('maxArr',[[3,9,2],3])]}),
+ R6('s12',{lvl:1,title:'Délka řetězce rekurzí',task:'Vrať délku řetězce (bez <code>\'\\0\'</code>) rekurzí, bez strlen.',forbid:{'for':'cyklus for','while':'cyklus while','strlen':'strlen'},
+  code:'unsigned delka(const char *s)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:4,sol:"    if (*s == '\\0')\n        return 0;\n    return 1 + delka(s + 1);"}],
+  hints:['Prázdný řetězec má délku 0. Jinak je to 1 + délka zbytku od druhého znaku (<code>s + 1</code>).'],
+  tests:[...['','a','ahoj','IZP 2026'].map(s=>T.ret('delka',[CS(s)],s.length,`delka("${s}")`)),isRec('delka',[CS('abc')])]}),
+ R6('s13',{lvl:2,title:'Je řetězec palindrom?',task:'Vrať true, když se znaky na indexech od <code>i</code> do <code>j</code> čtou stejně zepředu i zezadu. Funkce se volá jako <code>pal(s, 0, strlen(s) - 1)</code>.',
+  code:'bool pal(const char *s, int i, int j)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:6,sol:'    if (i >= j)\n        return true;\n    if (s[i] != s[j])\n        return false;\n    return pal(s, i + 1, j - 1);'}],
+  hints:['Úsek délky 0 nebo 1 (i ≥ j) je palindrom.','Porovnej krajní znaky; když sedí, zkontroluj vnitřek (i + 1, j − 1).'],
+  tests:[...['kajak','abba','abca','a','ab','oko'].map(s=>T.ret('pal',[s,0,s.length-1],s===s.split('').reverse().join('')?1:0,`pal("${s}")`,BOOLS)),isRec('pal',['kajak',0,4])]}),
+ R6('s14',{lvl:2,title:'Výpis řetězce pozpátku',task:'Vypiš řetězec pozpátku ("abc" → <code>cba</code>) rekurzí, bez cyklu a bez strlen.',forbid:{'for':'cyklus for','while':'cyklus while','strlen':'strlen'},
+  code:'void pozpatku(const char *s)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:5,sol:"    if (*s == '\\0')\n        return;\n    pozpatku(s + 1);\n    putchar(*s);"}],
+  hints:['Nejdřív vypiš zbytek (rekurze na <code>s + 1</code>), až potom aktuální znak.'],
+  tests:[...['abc','','x','ahoj svete'].map(s=>T.out('pozpatku',[CS(s)],s.split('').reverse().join(''),`pozpatku("${s}")`)),isRec('pozpatku',[CS('abc')])]}),
+ R6('s15',{lvl:2,title:'Kombinační číslo z Pascalova trojúhelníku',task:'Vrať C(n, k) podle vzorce C(n, 0) = C(n, n) = 1 a C(n, k) = C(n − 1, k − 1) + C(n − 1, k).',
+  code:'unsigned long comb(unsigned n, unsigned k)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:4,sol:'    if (k == 0 || k == n)\n        return 1;\n    return comb(n - 1, k - 1) + comb(n - 1, k);'}],
+  tests:[...[[4,2,6],[5,0,1],[5,5,1],[6,3,20],[10,4,210]].map(([n,k,e])=>T.ret('comb',[n,k],e,`comb(${n}, ${k})`)),isRec('comb',[4,2])]}),
+ R6('s16',{lvl:3,title:'Hanojské věže: vypiš tahy',task:'Přesuň n disků z kolíku <code>z</code> na kolík <code>na</code> přes kolík <code>pres</code>. Každý tah vypiš jako <code>z-&gt;na</code> a nový řádek. hanoj(2, 1, 3, 2) → <code>1->2\\n1->3\\n2->3\\n</code>.',
+  code:'void hanoj(int n, int z, int na, int pres)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:6,sol:'    if (n == 0)\n        return;\n    hanoj(n - 1, z, pres, na);\n    printf("%d->%d\\n", z, na);\n    hanoj(n - 1, pres, na, z);'}],
+  hints:['Přesuň n − 1 disků z <code>z</code> na <code>pres</code>, pak největší disk z <code>z</code> na <code>na</code>, pak n − 1 disků z <code>pres</code> na <code>na</code>.'],
+  tests:[1,2,3,4].map(n=>{const out=[];const h=(n,z,na,p)=>{if(!n)return;h(n-1,z,p,na);out.push(z+'->'+na);h(n-1,p,na,z);};h(n,1,3,2);return T.out('hanoj',[n,1,3,2],out.join('\n')+'\n',`hanoj(${n}, 1, 3, 2)`);})}),
+ {id:'s17',kind:'oprav',lvl:1,slot:3,title:'Oprav rekurzi bez konce',task:'Funkce má vrátit součet 0 + 1 + … + n, ale program spadne na přetečení zásobníku. Oprav ji.',
+  code:'⟦0⟧',blanks:[{area:true,rows:5,init:'int soucet(int n)\n{\n    return n + soucet(n - 1);\n}',sol:'int soucet(int n)\n{\n    if (n <= 0)\n        return 0;\n    return n + soucet(n - 1);\n}'}],
+  hints:['Chybí ukončovací (bázová) podmínka: kdy už se nemá volat dál?'],tests:[[0,0],[1,1],[4,10],[10,55]].map(([n,e])=>T.ret('soucet',[n],e,`soucet(${n})`))},
+ {id:'s18',kind:'oprav',lvl:1,slot:3,title:'Oprav pořadí výpisu (0 1 2 … n)',task:'Funkce má vypsat <code>0 1 … n</code>, ale vypisuje čísla obráceně. Oprav ji, rekurze musí zůstat.',
+  code:'⟦0⟧',blanks:[{area:true,rows:7,init:'void posloupnost(unsigned n)\n{\n    printf("%u ", n);\n    if (n > 0)\n        posloupnost(n - 1);\n}',sol:'void posloupnost(unsigned n)\n{\n    if (n > 0)\n        posloupnost(n - 1);\n    printf("%u ", n);\n}'}],
+  hints:['Co se vypíše dřív: číslo n, nebo všechno, co vypíše volání pro n − 1?'],tests:[...[0,1,3,5].map(n=>T.out('posloupnost',[n],seq(0,n).join(' ')+' ',`posloupnost(${n})`)),isRec('posloupnost',[3])]},
+ {id:'s19',kind:'oprav',lvl:2,slot:3,title:'Oprav Fibonacciho (ukončovací podmínky)',task:'Funkce má vrátit n-té Fibonacciho číslo (fib(0) = 0, fib(1) = 1). Pro některá n vrací špatnou hodnotu nebo nikdy neskončí. Oprav ji.',
+  code:'⟦0⟧',blanks:[{area:true,rows:7,init:'int fib(int n)\n{\n    if (n == 1)\n        return 1;\n    return fib(n - 1) + fib(n - 2);\n}',sol:'int fib(int n)\n{\n    if (n == 0)\n        return 0;\n    if (n == 1)\n        return 1;\n    return fib(n - 1) + fib(n - 2);\n}'}],
+  hints:['Spočítej v hlavě fib(2) = fib(1) + fib(0). Co udělá volání fib(0)?','Rekurze se dvěma předchozími členy potřebuje <b>dvě</b> ukončovací podmínky.'],tests:[[0,0],[1,1],[2,1],[7,13],[12,144]].map(([n,e])=>T.ret('fib',[n],e,`fib(${n})`))},
+ {id:'s20',kind:'oprav',lvl:2,slot:3,title:'Oprav ciferný součet',task:'Funkce má vrátit součet číslic čísla n ≥ 0 (472 → 13), ale vrací nesmysly. Oprav ji.',
+  code:'⟦0⟧',blanks:[{area:true,rows:6,init:'int cif(int n)\n{\n    if (n == 0)\n        return 0;\n    return n / 10 + cif(n % 10);\n}',sol:'int cif(int n)\n{\n    if (n == 0)\n        return 0;\n    return n % 10 + cif(n / 10);\n}'}],
+  hints:['Poslední číslice je <code>n % 10</code>, zbytek čísla bez ní je <code>n / 10</code>. Který z nich se má sčítat a který poslat do rekurze?'],tests:[[0,0],[7,7],[472,13],[1000,1],[99999,45]].map(([n,e])=>T.ret('cif',[n],e,`cif(${n})`))},
+];
+</script>
 <script src="../../postup.js" data-page="IZP/06"></script>
 </body>
 </html>
