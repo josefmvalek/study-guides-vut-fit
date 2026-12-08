@@ -300,13 +300,14 @@ pre.code{white-space:pre}
     <div>Povoleno: propiska, pití, hodinky</div>
   </div>
   <p class="hint">Zkouška se píše na papír. Tady si odpovědi piš do polí nebo na papír vedle, diagramy kresli na papír. Po odevzdání se u každé otázky ukáže vzorové řešení a bodovací šablona; body si zaškrtáš sám. Výsledek se uloží do „Tvoje pokusy“ a otázky pod 60 % do opakování chyb; text odpovědí se neukládá.</p>
-  <div class="tabs" id="mode"><button data-m="rnd" class="on">Nová náhodná zkouška</button><button data-m="A">Zkouška 2. 1. 2025</button><button data-m="B">Zkouška 9. 1. 2026</button><button data-m="one">Trénink jedné otázky</button></div>
+  <div class="tabs" id="mode"><button data-m="rnd" class="on">Nová náhodná zkouška</button><button data-m="A">2. 1. 2025</button><button data-m="C">16. 12. 2025</button><button data-m="B">9. 1. 2026</button><button data-m="D">19. 1. 2026</button><button data-m="E">26. 1. 2026</button><button data-m="one">Trénink jedné otázky</button></div>
   <div id="oneBar" class="tabs" style="display:none"><button data-t="t">Otázka 1–2 · teorie</button><button data-t="3">Otázka 3 · testování / výpočet</button><button data-t="4">Otázka 4 · model / metodika</button><button data-t="5">Otázka 5 · převod diagramů</button><button data-t="6">Otázka 6 · ER diagram</button></div>
   <div class="ctl" id="ctl"><span class="timer" id="tm">106:00</span><button class="primary" id="tStart">Spustit čas</button><label>minut <input type="text" class="setin" id="tMin" value="106"></label><span class="sp"></span><button id="submit" class="primary">Odevzdat a ukázat řešení</button></div>
   <div id="exam"></div>
   <div class="sum" id="sum"></div>
   <p class="hint" style="margin-top:30px">Zdroje otázek: zadání a komentáře zkoušejícího 2024/25 a 2025/26, starší termíny podle studentských zápisů, přednášky 2026/27. U rekonstruovaných zadání je to uvedeno.</p>
 </div>
+<script src="ius_erd_extra.js"></script>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const NS='http://www.w3.org/2000/svg';
@@ -536,7 +537,7 @@ function initAnswers(rootId,list){const root=document.getElementById(rootId);if(
    <textarea placeholder="Napiš odpověď celými větami, jako u zkoušky. Text se neukládá."></textarea>
    <button class="primary sm">Ukázat vzorovou odpověď a šablonu</button>
    <div class="model"><div class="box postup" style="margin:6px 0"><div class="lbl">Vzorová odpověď</div>${q.model}</div>
-   <div class="rub"><div class="muted" style="font-size:14px">Zaškrtni, co ve tvé odpovědi je (bodovací šablona):</div>${q.rubric.map(r=>`<label><input type="checkbox" data-p="${r[0]}"><span><b>${r[0]} b</b> · ${r[1]}</span></label>`).join('')}
+   <div class="rub"><div class="muted" style="font-size:14px">Zaškrtni, co ve tvé odpovědi je (bodovací šablona):</div>${q.rubric.map(r=>`<label><input type="checkbox" data-p="${r[0]}"><span><b${r[0]<0?' class="bad"':''}>${String(r[0]).replace('.',',')} b</b> · ${r[1]}</span></label>`).join('')}
    <div>Tvoje body: <span class="pts">0</span> / ${q.pts}</div>${q.note?`<div class="box past" style="margin-top:8px"><div class="lbl">Za co zkoušející strhával</div>${q.note}</div>`:''}</div></div></div>`).join('');
   root.querySelectorAll('.ans').forEach(a=>{a.querySelector('button').onclick=()=>{a.querySelector('.model').classList.toggle('on');renderMath(a);};
     a.querySelectorAll('input').forEach(c=>c.onchange=()=>{const s=[...a.querySelectorAll('input:checked')].reduce((x,i)=>x+parseFloat(i.dataset.p),0);a.querySelector('.pts').textContent=Math.round(s*10)/10;});});}
@@ -861,6 +862,7 @@ Vysokoškolské [[instituce|E]] jsou odlišeny [[resortním identifikátorem (RI
 
 Vlastnosti [[kouzelnické hůlky|E]] závisí na tom, z [[dřeva|A]] jakého stromu byla vytvořena, jaká magická substance tvoří její [[jádro|A|Výčet hodnot → atribut.]], jak je [[dlouhá|A]] a jak [[ohebná|A]]. Vše je zaznamenáno společně s [[datem, kdy|A]] a [[kým byla vytvořena|R|Kouzelník 1 — 0..* Hůlka, identifikující.]], [[o kolikátou hůlku daného tvůrce se jednalo|K|Pořadí u tvůrce → diskriminátor.]], [[zda je sesterskou hůlkou jiné hůlce|R|Unární M:N vztah nad Hůlkou.]] a [[kterému kouzelníkovi a v jakém období patřila|R|M:N Kouzelník–Hůlka s atributy od, do.]]. V IS je udržován seznam známých [[kouzel|E]] ([[identifikována názvy|K]]) včetně [[kouzelné formule|A]], [[popisu|A]], [[kategorie|A]] (kletby, zaklínadla, kouzla) a [[kouzelníka, který dané kouzlo objevil|R|Kouzelník 1 — 0..* Kouzlo.]]. U [[kouzelníků|E]] je třeba evidovat [[jméno|A]], [[příjmení|A]], [[magickou signaturu|K|Žádní dva ji nemají shodnou.]], [[datum narození|A]], u zemřelých i [[datum úmrtí|A]], [[od kdy do kdy navštěvovali jakou kouzelnickou školu a s jakou úrovní ji opustili|R|M:N Kouzelník–Škola s atributy od, do, úroveň.]]. Kouzelník mohl být samouk nebo studovat na více školách. O [[škole|E]], jejíž [[jméno je celosvětově unikátní|K]], je třeba znát její [[místo|A]], [[stát|A|Jen atribut, o státu nic dalšího nevíme.]] a [[kdo a kdy byl jejím ředitelem|R|M:N Kouzelník–Škola s atributy od, do (druhý vztah mezi stejnými EM).]].`}
 ];
+if(window.IUS_ERD_EXTRA)TASKS.push(...window.IUS_ERD_EXTRA);
 /* ---------- odvození: z objektů a zpráv ---------- */
 function clsOf(o){return o.t.split(':')[1].trim();}
 function derive(S,upto){const O={};S.objs.forEach(o=>O[o.id]=o);const cls=[...new Set(S.objs.map(clsOf))];const meth={};cls.forEach(c=>meth[c]=[]);
@@ -951,8 +953,8 @@ const Q3=[
   model:'Mutační testování hodnotí <b>kvalitu sady testů</b>: do programu se vnesou malé změny (mutanty, např. změna operátoru) a sada se spustí na každém mutantu. Mutant je <b>zabit</b>, když některý test dá jiný výsledek než originál. Skóre = zabití / (všichni − ekvivalentní). <b>Ekvivalentní mutant</b> se chová stejně jako originál a zabít nejde. Příklad: M1 <code>x &lt; 0</code> místo <code>x &gt; 0</code>: test x = 5 → mutant vrátí −5, zabit. M2 <code>x &gt;= 0</code>: pro x = 0 vrátí 0 stejně jako originál, je <b>ekvivalentní</b>. M3 <code>y = x</code> v else: test x = −3 → mutant −3 místo 3, zabit. Sada {5, −3} zabije M1 i M3, M2 nezabije nikdo (ekvivalentní).',
   rubric:[[2,'princip: mutanty, hodnocení sady testů'],[2,'zabití mutantu, skóre'],[1,'ekvivalentní mutant'],[3,'ukázka mutantů a testů s vyhodnocením']]},
  {id:'mtbf',ch:8,pts:10,src:'zkouška 19. 1. 2026, otázka 3',
-  q:`(a) Vysvětlete, co je dostupnost softwaru, MTBF, MTTF a MTTR. (b) Ve třech sledovaných obdobích po 30 dnech byly naměřeny hodnoty MTTF / MTBF: 189 / 210 h, 162 / 180 h a 171 / 180 h. Jakou nejvyšší dostupnost lze garantovat po celé smluvní období? <span class="hint">(čísla podle komentáře zkoušejícího)</span>`,
-  model:'<b>(a)</b> MTTF = střední doba do výpadku, MTTR = střední doba opravy, MTBF = MTTF + MTTR = střední doba mezi výpadky (spolehlivost). Dostupnost = pravděpodobnost, že systém v daném čase funguje = MTTF / MTBF · 100 %. <b>(b)</b> Každé období zvlášť: 189/210 = 90 %, 162/180 = 90 %, 171/180 = 95 %. Garance musí platit v každém období: <b>90 %</b>. Průměr se nepoužívá.',
+  q:`(a) Vysvětlete, co je dostupnost softwaru, MTBF, MTTF a MTTR. (b) Smluvní období 90 dnů s vyhodnocováním po 30 dnech (sledované období). Zjištěné parametry: 1. období MTTF = 189 h, MTTR = 21 h; 2. období MTTF = 162 h, MTTR = 18 h; 3. období MTTF = 171 h, MTTR = 9 h. Určete (včetně komentovaného postupu), jakou nejvyšší dostupnost jste byli schopni garantovat po celé smluvní období.`,
+  model:'<b>(a)</b> MTTF = střední doba do výpadku, MTTR = střední doba opravy, MTBF = MTTF + MTTR = střední doba mezi výpadky (spolehlivost). Dostupnost = pravděpodobnost, že systém v daném čase funguje = MTTF / MTBF · 100 %. <b>(b)</b> Každé období zvlášť, MTBF = MTTF + MTTR: 1. 189 + 21 = 210 h, 189/210 = 90 %; 2. 162 + 18 = 180 h, 162/180 = 90 %; 3. 171 + 9 = 180 h, 171/180 = 95 %. Garance musí platit v každém období: <b>90 %</b>. Průměr se nepoužívá.',
   rubric:[[1,'MTTF'],[1,'MTTR'],[2,'MTBF = MTTF + MTTR, spolehlivost'],[2,'dostupnost jako pravděpodobnost, vzorec'],[2,'výpočet po obdobích'],[2,'závěr: minimum 90 %, ne průměr']]},
  {id:'sla',ch:8,pts:10,src:'zkouška 26. 1. 2026, otázka 3',
   q:`(a) Vysvětlete SLA a dostupnost. (b) SLA garantuje dostupnost 90 % ve sledovaných obdobích po 30 dnech. Neplánované výpadky: 1. období 20, 40 a 12 h; 2. období 8, 26, 18 a 20 h; 3. období 29 a 32 h. Bylo SLA dodrženo? Postup komentujte.`,
@@ -977,10 +979,15 @@ function mkConv(si,dir){const S=SCN[si];dir=dir||pick(['seq','comm']);const othe
     rubric:[[3,'třídy, metody u příjemce zprávy'],[2,'vztahy mezi třídami (i třída bez metod)'],[3,dir==='seq'?'diagram komunikace: objekty, jedno spojení na dvojici, zprávy nad spojením':'sekvenční diagram: objekty, čáry života, zprávy v pořadí'],[2,'správné pořadí a číslování zpráv, «create»']],
     note:'Komentář zkoušejícího: metody implementuje příjemce zprávy; v diagramu komunikace je mezi dvojicí objektů jedno spojení, nad kterým jsou všechny zprávy s pořadovými čísly (počet spojení ≠ počet zpráv). Tvorbu instancí v diagramu tříd netřeba zachycovat.'};}
 function mkErd(ti){const T=TASKS[ti];return {kind:'erd',ch:1,pts:20,T,src:T.src,q:'Navrhněte ER diagram podle zadání. Uveďte primární klíče, atributy plynoucí přímo ze specifikace, názvy vztahů, kardinalitu a členství (0..1, 1..N, 0..*).',
-  rubric:[[5,'všechny potřebné entitní množiny (chybějící EM je nejdražší chyba)'],[4,'všechny vztahy, pojmenované'],[3,'primární klíče; slabé EM s diskriminátorem'],[3,'atributy ze zadání; atributy vztahů u M:N'],[2,'kardinalita a členství'],[3,'nic navíc: bez cizích klíčů, bez nadbytečných EM a vztahů']]};}
+  rubric:window.IUS_ERD_RUBRIC?window.IUS_ERD_RUBRIC(T):[[5,'všechny potřebné entitní množiny (chybějící EM je nejdražší chyba)'],[4,'všechny vztahy, pojmenované'],[3,'primární klíče; slabé EM s diskriminátorem'],[3,'atributy ze zadání; atributy vztahů u M:N'],[2,'kardinalita a členství'],[3,'nic navíc: bez cizích klíčů, bez nadbytečných EM a vztahů']],
+  note:'Bodovací šablona je odvozená ze vzorového řešení s váhami podle komentářů zkoušejícího. Jiné, ale obhajitelné řešení (viz poznámky pod diagramem) počítej jako správné.'};}
 function exam(m){const Q=[];
   if(m==='A'){const f=(c,re)=>({...BANK[c].find(a=>re.test(a.q)),ch:c});Q.push(f(6,/párové/));Q.push({ch:10,...BANK[10].find(a=>/[Zz]aměstnaneck/.test(a.q))}||mkTheory([6]));Q.push(Q3[0]);Q.push(Q4X[0]);Q.push(mkConv(3,'seq'));Q.push(mkErd(0));}
   else if(m==='B'){const f=(c,re)=>({...BANK[c].find(a=>re.test(a.q)),ch:c});Q.push(f(10,/ISO/));Q.push(f(7,/dva typy/));Q.push(Q3[1]);Q.push(Q4X[1]);Q.push(mkConv(2,'comm'));Q.push(mkErd(1));}
+  else if(m==='C'||m==='D'||m==='E'){const f=(c,re)=>({...BANK[c].find(a=>re.test(a.q)),ch:c});const er=re=>TASKS.findIndex(t=>re.test(t.name));const q3=id=>Q3.find(x=>x.id===id);
+    if(m==='C'){Q.push(f(8,/pojem SLA/));Q.push(f(7,/pojem prototypování/));Q.push(q3('sd'));Q.push(f(5,/lineární model/));Q.push(mkConv(1,'seq'));Q.push(mkErd(Math.max(0,er(/MINUS/))));}
+    if(m==='D'){Q.push(f(10,/svobodný software/));Q.push(f(7,/studie vhodnosti/));Q.push(q3('mtbf'));Q.push(Q4X[0]);Q.push(mkConv(0,'comm'));Q.push(mkErd(Math.max(0,er(/Vesmírné/))));}
+    if(m==='E'){Q.push(f(6,/párové/));Q.push(f(6,/průběžná integrace/));Q.push(q3('sla'));Q.push(f(5,/RUP/));Q.push(mkConv(0,'seq'));Q.push(mkErd(Math.max(0,er(/RIP/))));}}
   else{const a=mkTheory([]);const b=mkTheory([a.ch]);Q.push(a,b);Q.push(Math.random()<0.65?pick(Q3.filter(x=>x.ch===4)):pick(Q3.filter(x=>x.ch===8)));Q.push(pick(q4Pool()));Q.push(mkConv(rnd(0,SCN.length-1)));Q.push(mkErd(rnd(0,TASKS.length-1)));}
   return Q;}
 /* ---------- vykreslení ---------- */
@@ -996,7 +1003,7 @@ function card(q,i,single){const id='q'+i;
    <textarea placeholder="Odpověz celými větami. Diagram kresli na papír."></textarea>
    ${single?'<button class="primary sm reveal1">Ukázat vzorové řešení</button>':''}
    <div class="model"><div class="box postup" style="margin:6px 0"><div class="lbl">Vzorové řešení</div>${q.model||''}<div class="mdg"></div></div>
-   <div class="rub"><div class="hint">Zaškrtni, co máš (bodovací šablona):</div>${q.rubric.map(r=>`<label><input type="checkbox" data-p="${r[0]}"><span><b>${r[0]} b</b> · ${r[1]}</span></label>`).join('')}
+   <div class="rub"><div class="hint">Zaškrtni, co máš (bodovací šablona):</div>${q.rubric.map(r=>`<label><input type="checkbox" data-p="${r[0]}"><span><b${r[0]<0?' class="bad"':''}>${String(r[0]).replace('.',',')} b</b> · ${r[1]}</span></label>`).join('')}
    <div>Body: <span class="pts">0</span> / ${q.pts}</div>${q.note?`<div class="box past" style="margin-top:8px"><div class="lbl">Na co si dát pozor</div>${q.note}</div>`:''}
    <div class="chl">Zopakuj si: ${chLink(q.ch)}</div></div></div></div>`;}
 function drawGiven(q,i){if(q.kind==='conv'){const S=q.S;if(q.dir==='seq')drawSeq(document.getElementById('q'+i+'g'),{objs:S.objs,msgs:S.msgs,col:150,showNum:true});else drawComm(document.getElementById('q'+i+'g'),commModel(S,S.com));}}
@@ -1006,7 +1013,7 @@ function drawModel(q,el){const box=el.querySelector('.mdg');if(!box||box.dataset
     if(q.dir==='seq')drawComm(document.getElementById('m'+i+'o'),commModel(S,S.com));else drawSeq(document.getElementById('m'+i+'o'),{objs:S.objs,msgs:S.msgs,col:150,showNum:true});}
   if(q.kind==='erd'){const T=q.T;box.innerHTML=`${dgBox('m'+i+'e',T.minw||760)}${T.notes?`<ul>${T.notes.map(x=>'<li>'+x+'</li>').join('')}</ul>`:''}`;drawDiagram(document.getElementById('m'+i+'e'),T.model);}}
 function wire(root,list,single){root.querySelectorAll('.q').forEach(el=>{const q=list[+el.dataset.i];
-  el.querySelectorAll('.rub input').forEach(c=>c.onchange=()=>{const s=[...el.querySelectorAll('.rub input:checked')].reduce((x,i)=>x+parseFloat(i.dataset.p),0);el.querySelector('.pts').textContent=Math.round(s*10)/10;score();});
+  el.querySelectorAll('.rub input').forEach(c=>c.onchange=()=>{const s=[...el.querySelectorAll('.rub input:checked')].reduce((x,i)=>x+parseFloat(i.dataset.p),0);el.querySelector('.pts').textContent=Math.max(0,Math.round(s*10)/10);score();});
   const b=el.querySelector('.reveal1');if(b)b.onclick=()=>{el.querySelector('.model').classList.toggle('on');drawModel(q,el);renderMath(el);};});
   list.forEach((q,i)=>drawGiven(q,i));renderMath(root);}
 function score(){if(!submitted)return;const qs=[...document.querySelectorAll('#exam .q')];let s=0,t=0;const rows=qs.map((el,i)=>{const p=parseFloat(el.querySelector('.pts').textContent);s+=p;t+=CUR[i].pts;return `<tr><td>${i+1}.</td><td>${p} / ${CUR[i].pts} b</td><td>${chLink(CUR[i].ch)}</td></tr>`;});
@@ -1028,7 +1035,7 @@ $$('#mode button').forEach(b=>b.onclick=()=>{$$('#mode button').forEach(x=>x.cla
 $$('#oneBar button').forEach(b=>b.onclick=()=>{$$('#oneBar button').forEach(x=>x.classList.toggle('on',x===b));renderOne(b.dataset.t);});
 /* samotest pro automatickou kontrolu: 40 náhodných zkoušek a obě modelové */
 window._genSelfTest=()=>{const e=[];try{for(let k=0;k<40;k++){const Q=exam('rnd');if(Q.length!==6)e.push('počet');Q.forEach((q,i)=>{if(!q||!q.q||!q.rubric)e.push('otázka '+(i+1)+' chybí');});if(Q[0].ch===Q[1].ch)e.push('stejná kapitola');}
-  ['A','B'].forEach(m=>{const Q=exam(m);Q.forEach((q,i)=>{if(!q||!q.q)e.push(m+' otázka '+(i+1));});});}catch(x){e.push('výjimka '+x);}return e;};
+  ['A','B','C','D','E'].forEach(m=>{const Q=exam(m);Q.forEach((q,i)=>{if(!q||!q.q)e.push(m+' otázka '+(i+1));});});}catch(x){e.push('výjimka '+x);}return e;};
 window.addEventListener('load',()=>{render('rnd');});
 </script>
 <script src="../postup.js" data-page="IUS/trenazer"></script>
