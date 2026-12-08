@@ -308,6 +308,7 @@ pre.code{white-space:pre}
   <p class="hint" style="margin-top:30px">Zdroje otázek: zadání a komentáře zkoušejícího 2024/25 a 2025/26, starší termíny podle studentských zápisů, přednášky 2026/27. U rekonstruovaných zadání je to uvedeno.</p>
 </div>
 <script src="ius_erd_extra.js"></script>
+<script src="ius_testy.js"></script>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const NS='http://www.w3.org/2000/svg';
@@ -961,6 +962,13 @@ const Q3=[
   model:'<b>(a)</b> SLA je dohoda o službách spojených s provozem IT systému; obsahuje parametry služeb a pokuty za neplnění. Parametr dostupnost = pravděpodobnost, že systém bude v čase k dispozici a funkční: MTTF / MTBF, nebo (celkový čas − výpadky + plánované odstávky) / celkový čas. <b>(b)</b> Období 30 · 24 = 720 h; 10 % = <b>72 h</b> povoleného výpadku. 1.: 20 + 40 + 12 = 72 ≤ 72 ✓. 2.: 8 + 26 + 18 + 20 = 72 ≤ 72 ✓. 3.: 29 + 32 = 61 ≤ 72 ✓. SLA bylo dodrženo; plánované výpadky by se nezapočítaly.',
   rubric:[[2,'SLA: dohoda, parametry, sankce'],[2,'dostupnost + vzorec s vysvětlením'],[2,'720 h a povolených 72 h'],[3,'každé období zvlášť'],[1,'komentovaný závěr']],
   note:'Komentář zkoušejícího: „Součástí musí být i komentovaný postup řešení, pouze výpočty (mnohdy chaotické) nejsou dostatečné.“'}];
+/* další funkce z dílny testování (kapitola 4) jako otázka 3 */
+(window.IUS_TESTY||[]).forEach(f=>Q3.push({id:'dl_'+f.id,ch:4,pts:10,src:'cvičná funkce ve stylu zkoušky (dílna testování)',
+  q:`Uvažujte dynamické ověřování. (a) Vysvětlete třídy ekvivalence (co to je, k čemu a proč se používají). (b) Pro uvedenou funkci zvolte funkcionální testování (black box), navrhněte třídy ekvivalence, demonstrujte návrh testovacích dat (z každé třídy postačí jeden vzorek) a proveďte testy s vyhodnocením. Nehledejte chyby v syntaxi.<br><b>Specifikace:</b> ${f.spec}`,
+  code:f.code,
+  model:'<b>(a)</b> Třída ekvivalence je množina vstupů, pro které se program podle specifikace chová stejně; stačí otestovat jednoho zástupce, protože chybu odhalenou jedním vstupem by odhalil i jiný z téže třídy. Úplné testování všech vstupů je nemožné, třídy ho nahradí malou sadou s velkou šancí odhalit chybu; doplňují se hraničními hodnotami. <b>(b)</b> '+f.model,
+  rubric:[[2,'třídy ekvivalence: co, k čemu, proč'],[3,'třídy odvozené ze specifikace, i neplatné + hranice'],[2,'vzorek z každé třídy s očekávaným výsledkem'],[2,'provedení testu: skutečný výsledek'],[1,'vyhodnocení: shoda / chyba nalezena']],
+  note:'Komentář zkoušejícího: netřeba popisovat, co je funkcionální testování; stačí navrhnout třídy, z každé vybrat vzorek a provést test s vyhodnocením. Nezáleží na tom, zda chybu najdeš, ale na systematickém postupu.'}));
 /* ---------- otázka 4 doplněná o modely, které v kapitolách nejsou jako odpovědi ---------- */
 const Q4X=[
  {ch:5,pts:12,src:'zkouška 2. 1. 2025 a 19. 1. 2026, otázka 4',q:'Vysvětlete základní princip spirálového modelu životního cyklu. Popište jednotlivé cykly: jejich význam a činnosti prováděné v jednotlivých kvadrantech.',

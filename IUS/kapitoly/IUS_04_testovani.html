@@ -270,6 +270,7 @@ main select{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(
   <a href="#intuice">Intuice</a>
   <a href="#teorie">Teorie</a>
   <a href="#viz">Interaktivně</a>
+  <a href="#dilna">Dílna: 7 funkcí</a>
   <a href="#priklady">Řešené příklady</a>
   <a href="#pasti">Časté chyby</a>
   <a href="#procvic">Procvičování</a>
@@ -281,7 +282,7 @@ main select{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(
   <div class="muted pn" style="font-size:13px">Předchozí: <a href="IUS_03_interakce_prevody.html">3 · Interakce a převody diagramů</a><br>Další: <a href="IUS_05_modely_zivotniho_cyklu.html">5 · Modely životního cyklu</a><br><a href="../IUS_trenazer_zkousky.html">Trenažér</a> · <a href="../IUS_tahak.html">Tahák</a> · <a href="../index.html">Přehled IUS</a></div>
 </nav>
 <main>
-<div class="mobilebar" id="mbar"><a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#odpovedi">Odpovědi</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a><a href="../index.html">↑ Přehled</a></div>
+<div class="mobilebar" id="mbar"><a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#dilna">Dílna</a><a href="#priklady">Příklady</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#odpovedi">Odpovědi</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a><a href="../index.html">↑ Přehled</a></div>
 <section id="uvod" class="wrap" data-nav="Co musíš umět" data-short="Úvod">
   <div class="hero">
     <span class="badge">IUS · kapitola 4 z 10</span>
@@ -389,6 +390,22 @@ main select{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(
   </div>
 </section>
 
+<section id="dilna" class="wide" data-nav="Dílna: 7 funkcí" data-short="Dílna">
+  <h2 class="wrap"><span class="num">03b</span>Dílna: sedm nových funkcí ve stylu otázky 3</h2>
+  <div class="wrap"><p class="muted" style="margin-top:-6px">Zkoušející dává každý termín jinou funkci, takže nestačí znát f(m, d). Postup na papíře: <b>1.</b> ze specifikace vypiš třídy ekvivalence (i neplatné vstupy), <b>2.</b> přidej hraniční hodnoty, <b>3.</b> z každé třídy jeden vzorek s očekávaným výsledkem, <b>4.</b> test proveď a vyhodnoť (shoda, nebo chyba nalezena). Tady si své vzorky spustíš na skutečné implementaci se zanesenou chybou a uvidíš i pokrytí příkazů a větví. „Nebylo důležité, zda jste chybu odhalili, ale postup.“</p></div>
+  <div class="viz">
+    <div class="opsbar" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="dlSel" class="setin" style="width:auto"></select><button id="dlRnd">Náhodná funkce</button></div>
+    <div class="panel" id="dlSpec"></div>
+    <div id="dlCode"></div>
+    <div class="opsbar" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0" id="dlIn"></div>
+    <div class="kv" id="dlKv"></div>
+    <div class="dgwrap"><table class="cmpt" id="dlTab"></table></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button id="dlCls">Ukázat třídy ekvivalence</button><button id="dlSol">Vzorová odpověď</button></div>
+    <div class="chips" id="dlChips" style="margin-top:8px"></div>
+    <div id="dlModel"></div>
+  </div>
+</section>
+
 <section id="priklady" class="wrap" data-nav="Řešené příklady" data-short="Příklady">
   <h2><span class="num">04</span>Řešené příklady</h2>
   <div class="steps">
@@ -463,6 +480,7 @@ main select{font:inherit;font-size:14px;background:#0f1117;border:1px solid var(
 <div class="wrap muted" style="font-size:14px;border-top:1px solid var(--line);padding-top:14px">Předchozí: <a href="IUS_03_interakce_prevody.html">3 · Interakce a převody diagramů</a> · Další: <a href="IUS_05_modely_zivotniho_cyklu.html">5 · Modely životního cyklu</a> · <a href="../IUS_trenazer_zkousky.html">Trenažér</a> · <a href="../IUS_tahak.html">Tahák</a> · <a href="../index.html">Přehled IUS</a></div>
 </main>
 </div>
+<script src="../ius_testy.js"></script>
 <script>
 /* ===== IUS sdílené jádro ===== */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -842,7 +860,27 @@ initQuiz([
   {q:'Testování shora-dolů potřebuje…',o:['simulační moduly nižších úrovní','hotové všechny moduly','dvě verze systému'],a:0,e:'Nižší úrovně se simulují.'},
   {q:'Kritérium je platné, když…',o:['všechny sady splňující kritérium najdou stejné chyby','pro každou chybu existuje sada splňující kritérium, která ji najde','pokrývá všechny příkazy'],a:1,e:'První možnost je spolehlivost.'}
 ]);
-window._vizInit=()=>{window._bbInit();window._wbInit();window._muInit();initAnswers('answers',ANS);};
+/* ---------- Dílna: banka funkcí ---------- */
+(function(){const F=window.IUS_TESTY||[];if(!F.length)return;let cur=0,tests=[];
+  const fmtR=v=>typeof v==='string'?`'${v}'`:String(v);
+  function render(){const f=F[cur];$('#dlSel').value=cur;$('#dlSpec').innerHTML='<b>Specifikace:</b> '+f.spec;tests=[];$('#dlChips').innerHTML='';$('#dlModel').innerHTML='';
+    $('#dlIn').innerHTML=f.args.map((a,i)=>`${a} = <input class="setin" style="width:70px" data-i="${i}" value="${f.def[i]}">`).join(' ')+' <button class="primary" id="dlRun">Provést test</button><button class="ghost" id="dlRs">Nová sada</button>';
+    $('#dlRun').onclick=()=>{const v=[...$$('#dlIn input')].map(x=>parseInt(x.value));if(v.some(isNaN))return;add(v);};
+    $('#dlRs').onclick=()=>{tests=[];show();};show();}
+  function add(v){const f=F[cur];tests.push({v,o:f.run(v),e:f.exp(v),c:f.clsOf(v)});show();}
+  function show(){const f=F[cur];$('#dlCode').innerHTML=codeHTML(f.code);const lns=$('#dlCode').querySelectorAll('.ln');
+    const H=new Set(),B=new Set(),C=new Set();tests.forEach(t=>{t.o.hit.forEach(h=>H.add(h));t.o.br.forEach(([l,b])=>B.add(l+':'+b));C.add(t.c);});
+    f.stmts.forEach(x=>{if(H.has(x))lns[x-1].classList.add('hit');});if(tests.length)tests[tests.length-1].o.hit.forEach(h=>lns[h-1].classList.add('cur'));
+    const brs=[...new Set(f.code.map((l,i)=>/\bif\s*\(/.test(l)?i+1:0).filter(Boolean))];const allB=brs.length*2;const sc=f.stmts.filter(x=>H.has(x)).length;
+    const nCls=new Set(f.cls.map(c=>c[0]).filter(n=>!n.startsWith('hranice'))).size;const found=tests.filter(t=>t.o.r!==t.e).length;
+    $('#dlKv').innerHTML=`<div class="${C.size>=nCls?'good':''}"><b>${C.size} / ${nCls}</b>tříd ekvivalence</div><div class="${sc===f.stmts.length?'good':''}"><b>${sc} / ${f.stmts.length}</b>pokrytí příkazů</div><div class="${B.size===allB?'good':''}"><b>${B.size} / ${allB}</b>pokrytí větví</div><div class="${found?'bad':''}"><b>${found}</b>testů odhalilo chybu</div>`;
+    $('#dlTab').innerHTML=`<tr><th>#</th><th>třída</th><th>(${f.args.join(', ')})</th><th>očekáváno</th><th>skutečně</th><th>vyhodnocení</th></tr>`+tests.map((t,i)=>`<tr><td>${i+1}</td><td>${t.c}</td><td>(${t.v.join(', ')})</td><td>${fmtR(t.e)}</td><td>${fmtR(t.o.r)}</td><td class="${t.o.r===t.e?'':'bad'}">${t.o.r===t.e?'shoda, chyba neodhalena':'<b>chyba nalezena</b>'}</td></tr>`).join('');}
+  window._dlInit=()=>{$('#dlSel').innerHTML=F.map((f,i)=>`<option value="${i}">${i+1}. ${f.name}</option>`).join('');$('#dlSel').onchange=e=>{cur=+e.target.value;render();};
+    $('#dlRnd').onclick=()=>{let k;do{k=Math.floor(Math.random()*F.length);}while(k===cur&&F.length>1);cur=k;render();};
+    $('#dlCls').onclick=()=>{const f=F[cur];$('#dlChips').innerHTML=f.cls.map((c,i)=>`<button class="chip" data-i="${i}">${c[0]}</button>`).join('');$$('#dlChips .chip').forEach(b=>b.onclick=()=>{const c=F[cur].cls[+b.dataset.i];add(c[1]);});};
+    $('#dlSol').onclick=()=>{$('#dlModel').innerHTML=`<div class="box postup" style="margin-top:12px"><div class="lbl">Vzorová odpověď (část b)</div>${F[cur].model}</div>`;};render();};
+})();
+window._vizInit=()=>{window._bbInit();window._wbInit();window._muInit();if(window._dlInit)window._dlInit();initAnswers('answers',ANS);};
 window.addEventListener('load',()=>{renderMath(document.body);initSteps();if(window._vizInit)window._vizInit();if(window._genInit)window._genInit();onScroll();});
 </script>
 <script src="../../postup.js" data-page="IUS/04"></script>
