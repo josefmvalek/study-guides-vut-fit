@@ -38,7 +38,10 @@ h2{font-size:24px;margin:0 0 16px;letter-spacing:-.01em}
 .act .k{color:var(--muted);font-size:15px;font-weight:600}
 .act .big{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:4px 0 2px}
 .act .sm{color:var(--muted);font-size:14.5px}
-.cols{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:92px;margin-top:auto;padding-top:14px}
+.cols{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:70px;margin-top:auto;padding-top:10px}
+.act .trg{margin-top:14px;--c:var(--c3);align-self:flex-start;min-height:48px;padding:0 20px;font-size:16px}
+.tmrow{margin-top:16px;font-size:14px;color:var(--muted)}.tmrow b{color:var(--ink)}
+.act{background:radial-gradient(420px 200px at 100% 0,rgba(158,206,106,.12),transparent 70%),var(--card)}
 .cols div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px}
 .cols i{display:block;width:100%;border-radius:4px 4px 2px 2px;background:var(--c3);min-height:2px}
 .cols i.z{background:var(--line)}
@@ -54,8 +57,8 @@ h2{font-size:24px;margin:0 0 16px;letter-spacing:-.01em}
 .ring{--p:0;width:70px;height:70px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
 .ring span{width:56px;height:56px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:800;font-size:16px}
 .chips{display:flex;gap:3px}
-.chips i{flex:1;height:8px;border-radius:3px;background:var(--line)}
-.chips i.d{background:var(--c)}
+.chips i{flex:1;height:12px;border-radius:3px;background:var(--line);position:relative;overflow:hidden;display:flex;align-items:flex-end}.chips i b{display:block;width:100%;background:var(--c3);opacity:.9}
+.chips i.d{background:color-mix(in srgb,var(--c) 70%,var(--line))}
 .chips i.w{background:color-mix(in srgb,var(--c) 40%,var(--line))}
 .facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;font-size:14.5px;color:var(--muted);margin:0}
 .facts dt{font-weight:600}
@@ -74,6 +77,17 @@ textarea{width:100%;min-height:84px;background:#0f1117;color:var(--ink);border:1
 .msg{font-size:14.5px;color:var(--muted)}
 .msg.ok{color:var(--c3)}.msg.no{color:var(--c5)}
 footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+.loop{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:st}
+.loop li{counter-increment:st;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:16px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;position:relative}
+.loop li::before{content:counter(st);position:absolute;right:14px;top:10px;font-weight:800;font-size:26px;color:color-mix(in srgb,var(--c) 45%,transparent);line-height:1}
+.loop b{font-size:16.5px;padding-right:24px}
+.loop span{color:var(--muted);font-size:14.5px;line-height:1.5}
+.loop em,.loop a{margin-top:auto;font-style:normal;font-size:14px;font-weight:600;color:var(--c);text-decoration:none}
+.loop a::after{content:" →"}.loop a:hover{text-decoration:underline}
+.more{margin-top:16px}.more summary{cursor:pointer;color:var(--muted);min-height:44px;display:flex;align-items:center;font-weight:600}
+.more .note{margin-top:4px}
+@media(max-width:1000px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.loop{grid-template-columns:minmax(0,1fr)}}
 .plan{display:flex;flex-direction:column;gap:10px}
 .pr{display:grid;grid-template-columns:72px 170px 110px minmax(0,1fr);gap:8px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:14px 18px}
 .pr .code{font-weight:800;font-size:20px;color:var(--c);text-decoration:none}
@@ -108,8 +122,17 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
   <h2>Předměty</h2>
   <div class="grid" id="grid"></div>
 </main>
-<section class="band" style="padding-top:0">
-  <h2>Jak s tím pracovat</h2>
+<section class="band" style="padding-top:0" id="metoda">
+  <h2>Jak se učit na zkoušku</h2>
+  <p class="planhint">Postup podle toho, co v pokusech se studenty funguje nejlíp: vybavovat si místo opakovaného čtení, rozložit učení do více dní, míchat témata a zkoušet se nanečisto. Každý krok má na webu svůj nástroj.</p>
+  <ol class="loop">
+    <li style="--c:var(--c4)"><b>Pretest</b><span>Než kapitolu otevřeš, zkus 5 otázek naslepo. Tipovat se vyplatí, i když netrefíš: mozek pak odpovědi v textu hledá.</span><em>v bočním menu kapitoly</em></li>
+    <li style="--c:var(--c1)"><b>Kapitola aktivně</b><span>Řešené příklady nejdřív zkus sám, až pak rozbal postup. U procvičování po odkrytí výsledku ohodnoť, jestli jsi to měl.</span><em>kapitoly</em></li>
+    <li style="--c:var(--c2)"><b>Vybav si z hlavy</b><span>Po kapitole napiš 5 minut všechno, co si pamatuješ, a porovnej s tahákem. Mezery půjdou do tréninku.</span><a href="opakovani.html#vybav=ILG/1" id="vybavLink">vybavování</a></li>
+    <li style="--c:var(--c3)"><b>Denní trénink</b><span>15 až 25 minut denně. Karty se vracejí těsně předtím, než je zapomeneš, předměty se střídají. U kvízu nejdřív řekni, jak moc sis jistý.</span><a href="opakovani.html">trénink</a></li>
+    <li style="--c:var(--c5)"><b>Smíšené úlohy a zkouška nanečisto</b><span>Po pár kapitolách míchej témata. Týden před termínem piš celou zkoušku v trenažéru na čas, ideálně vytištěnou, a chyby se ti uloží.</span><a href="opakovani.html#mix">smíšené</a></li>
+  </ol>
+  <details class="more"><summary>Praktické poznámky k webu</summary>
   <ul class="note">
     <li>Každá kapitola má výklad, interaktivní vizualizace, řešené příklady krok po kroku a kvíz. Postup si <b>značíš sám</b>: pod každou částí je tlačítko „Mám prošlé“, stejně funguje kolečko v bočním menu.</li>
     <li>Kapitolu jako celek označíš za <b>zvládnutou</b> tlačítkem v bočním menu nebo na konci kapitoly. Po kvízu aspoň na 80 % ti to stránka nabídne.</li>
@@ -120,6 +143,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
     <li>Web funguje i <b>offline</b>: stránky, které jsi otevřel, se uloží. Tlačítkem níže si stáhneš všechno najednou (asi 7 MB). Na telefonu si ho můžeš přidat na plochu přes menu prohlížeče („Přidat na plochu“ / „Nainstalovat aplikaci“).</li>
     <li>Údaje, které se z materiálů nepodařilo ověřit, jsou ve stránkách označené jako <i>neověřeno</i>.</li>
   </ul>
+  </details>
 </section>
 <section class="band" style="padding-top:0">
   <h2>Tvůj postup</h2>
@@ -157,8 +181,12 @@ const INFO={
 const $=s=>document.querySelector(s);
 const E=P.esc,num=P.num;
 function link(p,h){return E(p)+(h?'#'+E(h):'');}
+let BANK=null,MEM=null;
+function availNew(){if(!BANK)return 0;const D=P.get();const all=!!P.cfg('all');const lim=P.cfg('new')===undefined?20:+P.cfg('new');const intro=((D.rl[P.today()])||[0,0,0])[2]||0;
+  const n=BANK.cards.filter(c=>!D.sr[c.id]&&(all||P.chOpened(c.s,c.ch))).length;return Math.max(0,Math.min(n,lim-intro));}
+P.loadBank().then(B=>{BANK=B;MEM=P.memStats(B);render();}).catch(()=>{});
 function render(){
-  const D=P.get();
+  const D=P.get();if(BANK)MEM=P.memStats(BANK);
   /* pokračovat */
   const L=D.last._,r=$('#resume');
   if(L&&L.s&&INFO[L.s]){
@@ -180,22 +208,30 @@ function render(){
   for(let i=13;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');days.push([d,D.day[k]||0,i===0]);}
   const mx=Math.max(1800,...days.map(x=>x[1]));const wk=days.slice(-7).reduce((s,x)=>s+x[1],0);const td=days[13][1];
   const dn=['ne','po','út','st','čt','pá','so'];
-  $('#act').innerHTML=`<div class="k">Čas u studia</div><div class="big">${td?P.fmtMin(td):'0 min'}</div><div class="sm">dnes · posledních 7 dní ${P.fmtMin(wk)}</div>${(()=>{const n=P.rvDue().length,m=P.rvList().filter(c=>!c.done).length;return `<a class="rv" href="opakovani.html"><b>${n?n+' k opakování':m?'Opakování: na teď hotovo':'Opakování chyb'}</b><span>${m?m+' uložených chyb':'zatím prázdné'} →</span></a>`;})()}
+  const pl=P.dueCount(),nw=BANK?availNew():0,todayN=((D.rl[P.today()])||[0])[0],stq=P.streak();
+  const est=Math.max(1,Math.round(pl*0.7+Math.min(nw,20)*0.9));
+  $('#act').innerHTML=`<div class="k">Dnešní trénink</div>
+    <div class="big">${pl+Math.min(nw,20)?`${pl+Math.min(nw,20)} karet`:todayN?'Hotovo ✓':'0 karet'}</div>
+    <div class="sm">${pl?`<b style="color:var(--ink)">${pl}</b> k opakování · `:''}${Math.min(nw,20)?`<b style="color:var(--ink)">${Math.min(nw,20)}</b> nových · `:''}${pl+nw?'asi '+est+' min':todayN?'dnes '+todayN+' odpovědí':'karty se odemknou z otevřených kapitol'}${stq>1?` · <b style="color:var(--c4)">${stq} dní v řadě</b>`:''}</div>
+    <a class="btn pri trg" href="opakovani.html">${todayN&&!(pl+nw)?'Smíšené procvičování':'Začít trénink'} →</a>
+    <div class="tmrow"><span>Čas u studia: dnes <b>${td?P.fmtMin(td):'0 min'}</b> · 7 dní <b>${P.fmtMin(wk)}</b></span></div>
     <div class="cols" role="img" aria-label="Minuty studia za posledních 14 dní">${days.map(([d,v,t])=>`<div title="${d.getDate()}. ${d.getMonth()+1}.: ${P.fmtMin(v)}"><i class="${v?(t?'t':''):'z'}" style="height:${Math.max(3,Math.round(100*v/mx))}%"></i><span>${dn[d.getDay()]}</span></div>`).join('')}</div>`;
   /* předměty */
   $('#grid').innerHTML=P.ORDER.map(s=>{
     const st=P.subjStats(s),K=P.CAT[s],nx=P.nextChapter(s),le=st.ex[st.ex.length-1];
     const best=st.ex.length?st.ex.reduce((a,b)=>b.s/b.m>a.s/a.m?b:a):null;
-    const chips=K.map(k=>{const q=P.chState(P.chRec(s,k[0]));return `<i class="${q==='done'?'d':q==='wip'?'w':''}" title="${k[0]} · ${E(k[1])}"></i>`;}).join('');
+    const chips=K.map(k=>{const q=P.chState(P.chRec(s,k[0]));const mm=MEM&&MEM[s+'/'+k[0]];const mp=mm?Math.round(100*mm.mem):0;return `<i class="${q==='done'?'d':q==='wip'?'w':''}" title="${k[0]} · ${E(k[1])}${mm&&mm.seen?' · paměť '+mp+' %':''}"><b style="height:${mp}%"></b></i>`;}).join('');
+    const sm=MEM?Object.keys(MEM).filter(x=>x.startsWith(s+'/')).reduce((a,x)=>[a[0]+MEM[x].r,a[1]+MEM[x].tot],[0,0]):null;const smp=sm&&sm[1]?Math.round(100*sm[0]/sm[1]):0;const sdue=P.dueCount(s);
     return `<article class="sc" style="--c:var(${INFO[s].c})">
       <div class="hd"><div><a class="code" href="${s}/index.html">${s}</a><div class="nm">${E(P.SUBJ[s].name)}</div></div><div class="ring" style="--p:${st.pct}" role="img" aria-label="Postup ${st.pct} %"><span>${st.pct} %</span></div></div>
       <div class="chips" aria-hidden="true">${chips}</div>
       <dl class="facts"><dt>Kapitoly</dt><dd>${st.done} z ${st.total} zvládnuto${st.started>st.done?`, ${st.started-st.done} rozpracováno`:''}</dd>
         <dt>Trenažér</dt><dd>${le?`naposledy <b class="${le.p?'ok':'no'}">${num(le.s)}/${le.m} b</b>, ${P.fmtDate(le.t)}${st.ex.length>1?` · nejlépe ${num(best.s)}/${best.m}`:''}`:'zatím nespuštěn'}</dd>
         ${(()=>{const n=P.rvDue(s).length,m=P.rvList(s).filter(c=>!c.done).length;return m?`<dt>Chyby</dt><dd><a href="opakovani.html#${s}" style="color:${n?'var(--c5)':'var(--ink)'}">${n?n+' k opakování':'na teď hotovo'}</a> z ${m}</dd>`:'';})()}
+        <dt>Paměť</dt><dd>${sm&&sm[0]?`<b>${smp} %</b> karet v hlavě`:'zatím netrénováno'}${sdue?` · <a href="opakovani.html#${s}" style="color:var(--c5)">${sdue} k opakování</a>`:''}</dd>
         <dt>Zkouška</dt><dd>${INFO[s].fmt}</dd>
         ${st.time>=60?`<dt>Čas</dt><dd>${P.fmtMin(st.time)}</dd>`:''}</dl>
-      <div class="links">${nx?`<a class="btn pri" href="${s}/kapitoly/${E(nx[2])}.html">${st.started?'Pokračovat':'Začít'}: kap. ${nx[0]}</a>`:`<a class="btn pri" href="${s}/${s}_trenazer_zkousky.html">Vše zvládnuto · trenažér</a>`}<a class="btn" href="${s}/index.html">Kapitoly</a>${nx?`<a class="btn" href="${s}/${s}_trenazer_zkousky.html">Trenažér</a>`:''}<a class="btn" href="${s}/${s}_tahak.html">Tahák</a></div>
+      <div class="links">${nx?`<a class="btn pri" href="${s}/kapitoly/${E(nx[2])}.html">${st.started?'Pokračovat':'Začít'}: kap. ${nx[0]}</a>`:`<a class="btn pri" href="${s}/${s}_trenazer_zkousky.html">Vše zvládnuto · trenažér</a>`}<a class="btn" href="opakovani.html#${s}">Trénink</a>${nx?`<a class="btn" href="${s}/${s}_trenazer_zkousky.html">Trenažér</a>`:''}<a class="btn" href="${s}/${s}_tahak.html">Tahák</a></div>
     </article>`;}).join('');
 }
 $('#srch').onclick=()=>P.openSearch();
@@ -204,11 +240,13 @@ $('#srch').onclick=()=>P.openSearch();
   if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol)){b.disabled=true;m.textContent='Funguje jen na webu (ne ze složky).';return;}
   navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.type==='cacheProgress'){m.className='msg'+(d.n===d.total?' ok':'');m.textContent=d.n===d.total?`Hotovo, uloženo ${d.total} souborů. Web teď funguje i bez internetu.`:`Ukládám ${d.n} z ${d.total}…`;}});
   b.onclick=async()=>{m.className='msg';m.textContent='Připravuji…';try{const reg=await navigator.serviceWorker.ready;const idx=await (await fetch('search.json')).json();
-    const urls=[...new Set(['index.html','opakovani.html','postup.js','search.json',...idx.map(p=>p.p)])].map(u=>new URL(u,location.href).href);
+    const urls=[...new Set(['index.html','opakovani.html','postup.js','search.json','bank.js',...idx.map(p=>p.p)])].map(u=>new URL(u,location.href).href);
     (reg.active||navigator.serviceWorker.controller).postMessage({type:'cacheAll',urls});}catch(e){m.className='msg no';m.textContent='Nepovedlo se, zkus to znovu online.';}};
 })();
 
 render();P.onChange(render);
+(()=>{const L=P.get().last._;const m=L&&L.p&&/^([A-Z]{3})\/kapitoly\/[A-Z]{3}_(\d\d)_/.exec(L.p);if(m)document.getElementById('vybavLink').href='opakovani.html#vybav='+m[1]+'/'+(+m[2]);
+})();
 /* ---------- plán do zkoušek ---------- */
 const PRIO={ILG:[3,4,9,5,2,7,8,6,10,1],IDM:[8,9,4,6,5,2,3,1,12,11,7,10],IZP:[7,3,5,6,4,9,1,2,8,10],IUS:[1,3,2,4,5,8,10,6,7,9],IEL:[1,10,7,8,5,6,3,2,9,4,11]};
 const TK='vutfit-terminy-v1';

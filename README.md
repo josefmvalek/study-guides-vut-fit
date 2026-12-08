@@ -12,3 +12,11 @@ Hledání (Ctrl+K nebo `/`) čte rejstřík `search.json`. Po úpravě textu str
 ```
 python3 tools/build_search.py
 ```
+
+Denní trénink (`opakovani.html`) bere karty z `bank.js`: otázky kvízů, úlohy z Procvičování, boxy z Taháku kapitoly a z Častých chyb. Po úpravě kapitol ji přegeneruj (potřebuje Node.js):
+
+```
+node tools/build_bank.js
+```
+
+Plánování opakování používá model FSRS (požadovaná zapamatovatelnost 90 %) a zkracuje intervaly podle termínů zkoušek zadaných na rozcestníku.

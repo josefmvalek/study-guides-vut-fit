@@ -28,7 +28,7 @@ function read(){
 }
 function norm(d){
   if(!d||typeof d!=='object')d={};
-  for(const k of ['ch','ex','day','tm','last','vis','rv'])if(!d[k]||typeof d[k]!=='object')d[k]={};
+  for(const k of ['ch','ex','day','tm','last','vis','rv','sr','rl','cal','cfg'])if(!d[k]||typeof d[k]!=='object')d[k]={};
   d.v=1;return d;
 }
 let D=read()||norm({});
@@ -114,6 +114,11 @@ nav.side a.pp-read::after{content:"✓";border-color:#9ece6a;background:#9ece6a;
 .pp-end .pp-st{display:flex;flex-wrap:wrap;gap:8px 18px;color:#9aa3b2;font-size:15px}
 .pp-end .pp-st b{color:#e6e8ee}
 .pp-best{margin-left:10px;color:#9aa3b2;font-weight:500;font-size:14px}
+.pp-sg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding:10px 12px;border-radius:12px;background:#12151d;border:1px dashed #343b4d;font-size:14.5px;color:#9aa3b2}
+.pp-sg .pp-btn{min-height:38px;padding:6px 12px}
+.pp-lrn{margin-top:18px;padding-top:14px;border-top:1px dashed #343b4d;display:flex;flex-direction:column;gap:2px}
+.pp-lrn span{color:#9aa3b2;font-size:14.5px}
+.pp-pre{display:block;margin-top:10px;color:var(--pp,#7aa2f7);font-weight:600;text-decoration:none;font-size:13.5px}.pp-pre:hover{text-decoration:underline}
 /* přehled předmětu */
 .pp-sum{margin-top:22px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;background:#171a23;border:1px solid #262b38;border-radius:16px;padding:16px 20px}
 .pp-ring{--p:0;width:74px;height:74px;border-radius:50%;background:conic-gradient(var(--pp) calc(var(--p)*1%),#262b38 0);display:grid;place-items:center}
@@ -308,14 +313,35 @@ function initChapter(s,n){
   /* kvíz: nejlepší výsledek a chyby do opakování */
   const qs=document.getElementById('qscore');let best=null;
   const quiz=document.getElementById('quiz');
+  /* kvíz: každá zodpovězená otázka se zařadí do Tréninku (rozložené opakování), chyba se vrátí za 10 min */
+  const qStart={};
   if(quiz)quiz.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;setTimeout(()=>{
-    const it=b.closest('.qitem');if(!it||!b.classList.contains('wrong'))return;
-    const opts=[...it.querySelectorAll('.opt')];const a=opts.findIndex(o=>o.classList.contains('right'));if(a<0)return;
-    const qh=[...it.children].filter(c=>!c.classList.contains('opts')&&!c.classList.contains('expl')).map(c=>c.outerHTML).join('');
-    const ex=it.querySelector('.expl');
-    addMistake({s,ch:n,src:`Kvíz kapitoly ${n}`,kind:'mc',q:qh,o:opts.map(o=>o.innerHTML),a,e:ex?ex.innerHTML:''});
-    toast('Chyba se uložila do <b>Opakování</b>.',[['Otevřít',()=>{location.href=ROOTP+'opakovani.html#'+s;}]],4000);
+    const it=b.closest('.qitem');if(!it||it.dataset.ppDone)return;
+    if(!b.classList.contains('wrong')&&!b.classList.contains('right'))return;it.dataset.ppDone=1;
+    const ok=!b.classList.contains('wrong');
+    const items=[...quiz.querySelectorAll('.qitem')],qi=items.indexOf(it);
+    loadBank().then(B=>{const mine=B.cards.filter(c=>c.s===s&&c.ch===n&&c.k==='mc');const card=mine.length===items.length?mine[qi]:null;
+      if(card){srAnswer(card.id,ok?3:1,{s,ch:n});
+        if(!ok)toast('Otázka se ti vrátí v <b>Tréninku</b>, dokud ji nebudeš umět.',[['Trénink',()=>{location.href=ROOTP+'opakovani.html#'+s;}]],4000);return;}
+      throw 0;}).catch(()=>{if(ok)return;
+      const opts=[...it.querySelectorAll('.opt')];const a=opts.findIndex(o=>o.classList.contains('right'));if(a<0)return;
+      const qh=[...it.children].filter(c=>!c.classList.contains('opts')&&!c.classList.contains('expl')).map(c=>c.outerHTML).join('');
+      const ex=it.querySelector('.expl');
+      addMistake({s,ch:n,src:`Kvíz kapitoly ${n}`,kind:'mc',q:qh,o:opts.map(o=>o.innerHTML),a,e:ex?ex.innerHTML:''});
+      toast('Chyba se uložila do <b>Tréninku</b>.',[['Otevřít',()=>{location.href=ROOTP+'opakovani.html#'+s;}]],4000);});
   },0);});
+  /* procvičování: po odkrytí výsledku sebehodnocení → karta jde do Tréninku */
+  const probs=[...document.querySelectorAll('#procvic .prob')];
+  probs.forEach((p,pi)=>{const ds=p.querySelectorAll('details.reveal');if(!ds.length)return;const last=ds[ds.length-1];
+    last.addEventListener('toggle',()=>{if(!last.open||p.querySelector('.pp-sg'))return;
+      const row=document.createElement('div');row.className='pp-sg';
+      row.innerHTML=`<span>Měl jsi to správně?</span><button type="button" class="pp-btn" data-g="1">Ne</button><button type="button" class="pp-btn" data-g="2">S chybou</button><button type="button" class="pp-btn" data-g="3">Ano</button>`;
+      p.appendChild(row);
+      row.onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=+b.dataset.g;
+        loadBank().then(B=>{const mine=B.cards.filter(c=>c.s===s&&c.ch===n&&c.k==='prob');const card=mine.length===probs.filter(x=>x.querySelector('details.reveal')).length?mine[probs.filter(x=>x.querySelector('details.reveal')).indexOf(p)]:null;
+          if(card)srAnswer(card.id,g,{s,ch:n});
+          row.innerHTML=card?`<span>${g===3?'Super.':'Nevadí, právě tohle tě posune.'} Úloha se ti v Tréninku vrátí ${g===1?'brzy':g===2?'za pár dní':'později'}.</span>`:'<span>Uloženo.</span>';}).catch(()=>{row.innerHTML='<span>Uloženo jen tady, Trénink se nenačetl.</span>';});};
+    });});
   if(qs){
     best=document.createElement('span');best.className='pp-best';qs.insertAdjacentElement('afterend',best);
     const obs=new MutationObserver(()=>{
@@ -340,7 +366,7 @@ function initChapter(s,n){
     ids.forEach(id=>{const b=marks[id]&&marks[id].querySelector('.pp-chk');if(!b)return;const on=!!read[id];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
       b.innerHTML=on?`✓ ${esc(secName(id))}: prošlé`:`Mám prošlé: ${esc(secName(id))}`;});
     const qtxt=r.q?`kvíz nejlépe <b>${r.q[0]}/${r.q[1]}</b>`:'kvíz zatím ne';
-    if(sp){sp.innerHTML=`<b>${r.done?'Zvládnuto ✓':'Postup '+p+' %'}</b><div class="pp-m"><i style="width:${p}%"></i></div>Prošlé ${nr}/${ids.length} částí · ${qtxt}<button class="pp-btn${r.done?' on':''}" type="button">${r.done?'✓ Zvládnuto':'Označit kapitolu jako zvládnutou'}</button>`;
+    if(sp){sp.innerHTML=`<b>${r.done?'Zvládnuto ✓':'Postup '+p+' %'}</b><div class="pp-m"><i style="width:${p}%"></i></div>Prošlé ${nr}/${ids.length} částí · ${qtxt}<button class="pp-btn${r.done?' on':''}" type="button">${r.done?'✓ Zvládnuto':'Označit kapitolu jako zvládnutou'}</button>${nr===0&&!r.done?`<a class="pp-pre" href="${ROOTP}opakovani.html#pretest=${s}/${n}" title="Otázky z kapitoly ještě před čtením. Tipování na začátku zlepší, co si pak zapamatuješ.">Pretest: 5 otázek naslepo →</a>`:''}`;
       sp.querySelector('button').onclick=()=>toggleDone();}
     if(best)best.textContent=r.q?`Nejlepší: ${r.q[0]} / ${r.q[1]}`:'';
     end.innerHTML=`<h2>${r.done?'Kapitola je zvládnutá ✓':'Konec kapitoly '+n}</h2>
@@ -348,7 +374,8 @@ function initChapter(s,n){
       ${!r.done?'<p style="color:#9aa3b2;font-size:15px;margin:10px 0 0">Postup si značíš sám: tlačítkem „Mám prošlé“ pod každou částí a tady celou kapitolu, až ji budeš umět.</p>':''}
       <div class="pp-row"><button class="pp-btn${r.done?'':' pri'}" type="button" data-x="done">${r.done?'Zrušit označení':'Označit kapitolu jako zvládnutou'}</button>
       ${next?`<a class="pp-btn${r.done?' pri':''}" href="${esc(next[2])}.html">Další: ${next[0]} · ${esc(next[1])} →</a>`:`<a class="pp-btn${r.done?' pri':''}" href="../${s}_trenazer_zkousky.html">Trenažér zkoušky →</a>`}
-      <a class="pp-btn" href="../index.html">Přehled ${s}</a></div>`;
+      <a class="pp-btn" href="../index.html">Přehled ${s}</a></div>
+      <div class="pp-lrn"><b>Upevni to, dokud je to čerstvé</b><span>Vybavování z hlavy si pamatuješ líp než opakované čtení.</span><div class="pp-row"><a class="pp-btn" href="${ROOTP}opakovani.html#vybav=${s}/${n}">✎ Vybav si kapitolu z hlavy</a><a class="pp-btn" href="${ROOTP}opakovani.html#mix=${s}/${n}">⟳ Procvičit kapitolu (karty)</a></div></div>`;
     end.querySelector('[data-x="done"]').onclick=()=>toggleDone();
   }
 
@@ -388,7 +415,7 @@ function initSubject(s){
     const ex=st.ex,le=ex[ex.length-1];
     box.innerHTML=`<div class="pp-ring" style="--p:${st.pct}"><span>${st.pct} %</span></div>
       <div><div class="pp-t">Zvládnuto ${st.done} z ${st.total} kapitol</div><div class="pp-d">${st.time>=60?'Čas u '+s+': '+fmtMin(st.time)+' · ':''}${le?`Trenažér naposledy ${num(le.s)}/${le.m} b (${le.p?'prošel':'neprošel'}), ${fmtDate(le.t)}`:'Trenažér zatím nespuštěn'}${!canStore?' · <b style="color:#f7768e">Prohlížeč nepovolil ukládání, postup se neuloží.</b>':''}</div></div>
-      <div class="pp-go">${go}${(()=>{const n=rvDue(s).length,m=rvList(s).filter(c=>!c.done).length;return m?`<a class="pp-btn" style="margin-top:6px" href="../opakovani.html#${s}">Opakování chyb${n?` <span class="pp-badge" style="margin-left:6px">${n}</span>`:''}</a>`:'';})()}</div>`;
+      <div class="pp-go">${go}${(()=>{const n=dueCount(s);return `<a class="pp-btn" style="margin-top:6px" href="../opakovani.html#${s}">Trénink ${s}${n?` <span class="pp-badge" style="margin-left:6px">${n}</span>`:''}</a>`;})()}</div>`;
     if(exl)exl.innerHTML=ex.length?`Tvoje pokusy: ${ex.slice(-4).map(a=>`<b style="color:${a.p?'#9ece6a':'#f7768e'}">${num(a.s)}/${a.m}</b>`).join(' · ')}`:'';
     document.querySelectorAll('a.row[href^="kapitoly/"], .bar a[href^="kapitoly/"], .order a[href^="kapitoly/"]').forEach(a=>{
       const f=a.getAttribute('href').replace('kapitoly/','').replace('.html','');const k=(CAT[s]||[]).find(x=>x[2]===f);if(!k)return;
@@ -491,6 +518,75 @@ function rvAnswer(id,ok){upd(d=>{const c=d.rv[id];if(!c)return;const now=Date.no
 function rvList(s){return Object.entries(D.rv).map(([id,c])=>Object.assign({id},c)).filter(c=>!s||c.s===s);}
 function rvDue(s){const now=Date.now();return rvList(s).filter(c=>!c.done&&c.due<=now);}
 
+
+/* ---------- trénink: rozložené opakování (FSRS) ----------
+   Karta v D.sr[id] = {S stabilita ve dnech, D obtížnost 1–10, lt poslední opakování, due, n počet, l zapomenutí, g poslední známka}.
+   Známky: 1 nevěděl, 2 s obtížemi, 3 věděl, 4 snadno. Model zapomínání a váhy podle FSRS (open-spaced-repetition). */
+const W=[0.40255,1.18385,3.173,15.69105,7.1949,0.5345,1.4604,0.0046,1.54575,0.1192,1.01925,1.9395,0.11,0.29605,2.2698,0.2315,2.9898,0.51655,0.6621];
+const FF=19/81,DEC=-0.5,DAY=864e5;
+const clampD=x=>Math.min(10,Math.max(1,x));
+const retr=(t,S)=>Math.pow(1+FF*Math.max(0,t)/S,DEC);
+const D0=g=>clampD(W[4]-Math.exp(W[5]*(g-1))+1);
+function fsrsNext(c,g,now){
+  if(!c||!c.S)return {S:W[g-1],D:D0(g)};
+  const t=(now-(c.lt||now))/DAY;let S;
+  if(t<1){S=c.S*Math.exp(W[17]*(g-3+W[18]));if(g>=3)S=Math.max(S,c.S);}
+  else{const R=retr(t,c.S);
+    if(g===1)S=Math.min(c.S,W[11]*Math.pow(c.D,-W[12])*(Math.pow(c.S+1,W[13])-1)*Math.exp(W[14]*(1-R)));
+    else S=c.S*(1+Math.exp(W[8])*(11-c.D)*Math.pow(c.S,-W[9])*(Math.exp(W[10]*(1-R))-1)*(g===2?W[15]:1)*(g===4?W[16]:1));}
+  const dp=c.D-W[6]*(g-3)*(10-c.D)/9;
+  return {S:Math.max(0.05,S),D:clampD(W[7]*D0(4)+(1-W[7])*dp)};
+}
+const dayStart=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime();};
+function addDays(t,n){const d=new Date(dayStart(t));d.setDate(d.getDate()+n);return d.getTime();}
+/* termíny zkoušek zadané na rozcestníku */
+const TKEY='vutfit-terminy-v1';
+function examDates(){try{const o=JSON.parse(localStorage.getItem(TKEY)||'null');if(o&&typeof o==='object')return o;}catch(e){}return {IUS:'2026-12-16'};}
+function examDays(s){const iso=examDates()[s];if(!iso)return null;const [y,m,d]=iso.split('-').map(Number);const n=Math.round((new Date(y,m-1,d)-dayStart(Date.now()))/DAY);return n;}
+/* interval ve dnech: požadovaná zapamatovatelnost 90 % (I = S), ale vždy aspoň jedno opakování před zkouškou */
+function srIvl(S,s,g){
+  let I=g===2?Math.max(1,Math.round(S*0.8)):Math.max(1,Math.round(S));
+  I=Math.min(I,365);
+  const E=s?examDays(s):null;
+  if(E!==null&&E>=1){const cap=Math.max(1,Math.floor((E-1)*0.6));if(I>cap)I=cap;}
+  return I;
+}
+function srPreview(id,g,s){const c=D.sr[id];const now=Date.now();if(g===1)return 'za 10 min';const n=fsrsNext(c,g,now);const I=srIvl(n.S,s,g);return I===1?'zítra':I<31?'za '+I+' d':'za '+Math.round(I/30)+' měs.';}
+/* zapíše odpověď. meta: {s, ch, conf (1 jistě, 2 asi, 3 tipuji), ok (správně u auto vyhodnocení)} */
+function srAnswer(id,g,meta){
+  meta=meta||{};const now=Date.now();let out=null;
+  upd(d=>{const c=d.sr[id]||null;const n=fsrsNext(c,g,now);
+    const x=Object.assign(c||{n:0,l:0,f:now,s:meta.s,ch:meta.ch},n);
+    x.n=(x.n||0)+1;if(g===1&&c&&c.S)x.l=(x.l||0)+1;x.lt=now;x.g=g;if(meta.s)x.s=meta.s;if(meta.ch)x.ch=meta.ch;
+    x.due=g===1?now+6e5:addDays(now,srIvl(x.S,x.s,g))+3*36e5;
+    d.sr[id]=x;out=x;
+    const t=today();const r=d.rl[t]||(d.rl[t]=[0,0,0]);r[0]++;if(g>1)r[1]++;if(!c)r[2]++;
+    if(meta.conf){const k=String(meta.conf);const cc=d.cal[k]||(d.cal[k]=[0,0]);cc[0]++;if(meta.ok)cc[1]++;}
+  });emit();return out;
+}
+function dueCount(s){return srDue(s,Date.now()+1).length+rvDue(s).length;}
+function srList(){return Object.entries(D.sr).map(([id,c])=>Object.assign({id},c));}
+function srDue(s,until){const u=until||addDays(Date.now(),1);return srList().filter(c=>(!s||c.s===s)&&c.due<u);}
+function srR(c,now){if(!c||!c.S)return 0;return retr(((now||Date.now())-c.lt)/DAY,c.S);}
+/* banka karet (bank.js, generuje tools/build_bank.js) */
+let BANK=null,BLOAD=null;
+function loadBank(){if(BANK)return Promise.resolve(BANK);if(window.VUTFIT_BANK){BANK=window.VUTFIT_BANK;return Promise.resolve(BANK);}
+  if(!BLOAD)BLOAD=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=ROOTP+'bank.js';sc.onload=()=>{BANK=window.VUTFIT_BANK||{cards:[]};ok(BANK);};sc.onerror=()=>{BLOAD=null;no(new Error('bank'));};document.head.appendChild(sc);});
+  return BLOAD;}
+/* odemčené kapitoly: ty, které jsi už otevřel (nové karty se berou jen z nich, pokud nechceš pretest) */
+function chOpened(s,n){const r=chRec(s,n);return !!(r&&(r.t||r.done));}
+/* síla paměti kapitoly: průměrná zapamatovatelnost přes všechny karty kapitoly (neviděné = 0) */
+function memStats(bank){
+  const now=Date.now(),M={};
+  for(const c of bank.cards){const k=c.s+'/'+c.ch;const m=M[k]||(M[k]={tot:0,seen:0,r:0,due:0});m.tot++;const x=D.sr[c.id];if(x&&x.S){m.seen++;m.r+=srR(x,now);if(x.due<addDays(now,1))m.due++;}}
+  for(const k in M){const m=M[k];m.mem=m.tot?m.r/m.tot:0;m.avgR=m.seen?m.r/m.seen:0;}
+  return M;
+}
+function streak(){let n=0;let t=Date.now();const key=x=>{const d=new Date(x);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+  if(!(D.rl[key(t)]||[0])[0])t=addDays(t,-1);
+  while((D.rl[key(t)]||[0])[0]>0){n++;t=addDays(t,-1);}return n;}
+function cfg(k,v){if(v===undefined)return D.cfg[k];upd(d=>{d.cfg[k]=v;});emit();}
+
 /* chyby ze zkouškového trenažéru: přečtou se z vyhodnocení na stránce */
 let trTimer=null;const trAdded={};
 function captureTrainer(){
@@ -529,9 +625,9 @@ function captureTrainer(){
 /* ---------- navigace ---------- */
 function rootPrefix(){const p=PAGE.split('/');if(PAGE==='home'||PAGE==='opakovani')return '';if(p.length===2&&/^\d+$/.test(p[1]))return '../../';return '../';}
 const ROOTP=rootPrefix();
-function pageLabel(){const p=PAGE.split('/');if(PAGE==='opakovani')return 'Opakování chyb';if(p.length===1)return '';if(p[1]==='trenazer')return 'Trenažér zkoušky';if(p[1]==='tahak')return 'Tahák';const k=(CAT[p[0]]||[]).find(x=>x[0]===+p[1]);return k?k[0]+' · '+k[1]:'';}
+function pageLabel(){const p=PAGE.split('/');if(PAGE==='opakovani')return 'Trénink';if(p.length===1)return '';if(p[1]==='trenazer')return 'Trenažér zkoušky';if(p[1]==='tahak')return 'Tahák';const k=(CAT[p[0]]||[]).find(x=>x[0]===+p[1]);return k?k[0]+' · '+k[1]:'';}
 function navPanelHTML(sel){
-  const due=rvDue();
+  const due=rvDue().concat(srDue(null,Date.now()+1));
   const subj=ORDER.map(s=>{const st=subjStats(s),d=due.filter(c=>c.s===s).length;return `<button type="button" class="pp-ns${s===sel?' on':''}" data-s="${s}" style="--pc:${SUBJ[s].c}"><b>${s}</b><span>${esc(SUBJ[s].name)}</span><i>${st.pct} %${d?' · '+d+' k opakování':''}</i></button>`;}).join('');
   const K=CAT[sel]||[];const cur=PAGE.split('/');
   const chs=K.map(k=>{const r=chRec(sel,k[0]),stt=chState(r),p=chPct(r);const here=cur[0]===sel&&+cur[1]===k[0];
@@ -539,7 +635,7 @@ function navPanelHTML(sel){
   const d=due.filter(c=>c.s===sel).length;
   return `<div class="pp-nl">${subj}<a class="pp-ns pp-home2" href="${ROOTP}index.html"><b>⌂</b><span>Rozcestník všech předmětů</span></a></div>
     <div class="pp-nr"><div class="pp-nh"><b style="color:${SUBJ[sel].c}">${sel}</b> ${esc(SUBJ[sel].name)}</div>
-    <div class="pp-qa"><a class="pp-btn" href="${ROOTP}${sel}/index.html">Přehled a plán</a><a class="pp-btn" href="${ROOTP}${sel}/${sel}_trenazer_zkousky.html">Trenažér zkoušky</a><a class="pp-btn" href="${ROOTP}${sel}/${sel}_tahak.html">Tahák</a><a class="pp-btn" href="${ROOTP}opakovani.html#${sel}">Opakování${d?` <span class="pp-badge">${d}</span>`:''}</a></div>
+    <div class="pp-qa"><a class="pp-btn" href="${ROOTP}${sel}/index.html">Přehled a plán</a><a class="pp-btn" href="${ROOTP}${sel}/${sel}_trenazer_zkousky.html">Trenažér zkoušky</a><a class="pp-btn" href="${ROOTP}${sel}/${sel}_tahak.html">Tahák</a><a class="pp-btn" href="${ROOTP}opakovani.html#${sel}">Trénink${d?` <span class="pp-badge">${d}</span>`:''}</a></div>
     <div class="pp-ncl">${chs}</div></div>`;
 }
 let navEl=null;
@@ -607,13 +703,13 @@ function initTopbar(){
   let pn='';
   if(p.length===2&&/^\d+$/.test(p[1])){const K=CAT[s]||[],n=+p[1],pr=K.find(k=>k[0]===n-1),nx=K.find(k=>k[0]===n+1);
     pn=`${pr?`<a class="pp-tb" href="${esc(pr[2])}.html" title="${pr[0]} · ${esc(pr[1])}">← ${pr[0]}</a>`:''}${nx?`<a class="pp-tb" href="${esc(nx[2])}.html" title="${nx[0]} · ${esc(nx[1])}">${nx[0]} →</a>`:`<a class="pp-tb" href="../${s}_trenazer_zkousky.html">Trenažér →</a>`}`;}
-  const due=rvDue().length;
+  const due=dueCount();
   bar.innerHTML=`<a class="pp-tb pp-logo" href="${ROOTP}index.html" title="Rozcestník">⌂<span> Portál</span></a>
     ${s?`<span class="pp-sep">›</span><a class="pp-tb pp-sj" href="${ROOTP}${s}/index.html" style="color:${SUBJ[s].c}">${s}</a>`:''}
     ${pageLabel()?`<span class="pp-sep">›</span><span class="pp-cur">${esc(pageLabel())}</span>`:''}
     <span class="pp-sp"></span>${pn}
     <button type="button" class="pp-tb pp-sb" title="Hledat ve všech předmětech (Ctrl+K nebo /)" aria-label="Hledat">⌕<span class="pp-rvt"> Hledat</span></button>
-    <a class="pp-tb pp-rv" href="${ROOTP}opakovani.html${s?'#'+s:''}" title="Opakování chyb" aria-label="Opakování chyb"><span class="pp-rvi" aria-hidden="true">↻</span><span class="pp-rvt">Opakování</span>${due?` <span class="pp-badge">${due}</span>`:''}</a>
+    <a class="pp-tb pp-rv" href="${ROOTP}opakovani.html${s?'#'+s:''}" title="Denní trénink: rozložené opakování všech předmětů" aria-label="Trénink"><span class="pp-rvi" aria-hidden="true">↻</span><span class="pp-rvt">Trénink</span>${due?` <span class="pp-badge">${due}</span>`:''}</a>
     <button type="button" class="pp-tb pp-menu" aria-haspopup="dialog" title="Všechny předměty a kapitoly (klávesa M)">☰<span> Menu</span></button>`;
   document.body.prepend(bar);
   bar.querySelector('.pp-menu').onclick=()=>openNav();bar.querySelector('.pp-sb').onclick=()=>openSearch();
@@ -621,7 +717,7 @@ function initTopbar(){
   const fab=document.createElement('button');fab.type='button';fab.className='pp-fab';fab.innerHTML='☰ <span>Menu</span>';fab.title='Všechny předměty a kapitoly (klávesa M)';fab.onclick=()=>openNav();
   document.body.appendChild(fab);
   const io=new IntersectionObserver(es=>{fab.classList.toggle('on',!es[0].isIntersecting);});io.observe(bar);
-  subs.push(()=>{const b=bar.querySelector('.pp-rv');const n=rvDue().length;b.innerHTML='<span class="pp-rvi" aria-hidden="true">↻</span><span class="pp-rvt">Opakování</span>'+(n?` <span class="pp-badge">${n}</span>`:'');});
+  subs.push(()=>{const b=bar.querySelector('.pp-rv');const n=dueCount();b.innerHTML='<span class="pp-rvi" aria-hidden="true">↻</span><span class="pp-rvt">Trénink</span>'+(n?` <span class="pp-badge">${n}</span>`:'');});
 }
 
 /* ---------- export / import ---------- */
@@ -636,11 +732,15 @@ function importData(txt){const o=JSON.parse(txt);if(!o||typeof o!=='object'||!o.
   for(const k in n.tm)cur.tm[k]=Math.max(cur.tm[k]||0,n.tm[k]);
   for(const k in n.last)if(!cur.last[k]||(n.last[k].t||0)>(cur.last[k].t||0))cur.last[k]=n.last[k];
   Object.assign(cur.vis,n.vis);
+  for(const k in n.sr){const a=cur.sr[k],b=n.sr[k];if(!a||(b.lt||0)>(a.lt||0))cur.sr[k]=b;}
+  for(const k in n.rl){const a=cur.rl[k]||[0,0,0],b=n.rl[k];cur.rl[k]=a.map((x,i)=>Math.max(x,b[i]||0));}
+  for(const k in n.cal){const a=cur.cal[k]||[0,0],b=n.cal[k];cur.cal[k]=[Math.max(a[0],b[0]),Math.max(a[1],b[1])];}
+  Object.assign(cur.cfg,n.cfg);
   for(const k in n.rv){const a=cur.rv[k],b=n.rv[k];if(!a||(b.lt||0)>(a.lt||0))cur.rv[k]=b;}
   D=cur;try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){canStore=false;throw e;}emit();}
 function resetData(){D=norm({});try{localStorage.removeItem(KEY);}catch(e){}emit();}
 
-window.Postup={openSearch,addMistake,removeMistake,rvAnswer,rvList,rvDue,openNav,BOX_DAYS,CAT,SUBJ,ORDER,get:()=>D,subjStats,chRec,chPct,chState,nextChapter,exam,newAttempt,ask,toast,exportData,importData,resetData,onChange:f=>subs.push(f),fmtMin,fmtAgo,fmtDate,esc,num,today,canStore:()=>canStore};
+window.Postup={openSearch,addMistake,removeMistake,rvAnswer,rvList,rvDue,openNav,BOX_DAYS,CAT,SUBJ,ORDER,get:()=>D,subjStats,chRec,chPct,chState,nextChapter,exam,newAttempt,ask,toast,exportData,importData,resetData,onChange:f=>subs.push(f),fmtMin,fmtAgo,fmtDate,esc,num,today,canStore:()=>canStore,dueCount,srAnswer,srList,srDue,srR,srPreview,loadBank,memStats,streak,examDays,examDates,chOpened,cfg,dayStart,addDays,DAY};
 
 function initPWA(){
   if(!/^https?:$/.test(location.protocol))return;
