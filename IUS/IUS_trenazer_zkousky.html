@@ -1044,7 +1044,7 @@ $$('#oneBar button').forEach(b=>b.onclick=()=>{$$('#oneBar button').forEach(x=>x
 /* samotest pro automatickou kontrolu: 40 náhodných zkoušek a obě modelové */
 window._genSelfTest=()=>{const e=[];try{for(let k=0;k<40;k++){const Q=exam('rnd');if(Q.length!==6)e.push('počet');Q.forEach((q,i)=>{if(!q||!q.q||!q.rubric)e.push('otázka '+(i+1)+' chybí');});if(Q[0].ch===Q[1].ch)e.push('stejná kapitola');}
   ['A','B','C','D','E'].forEach(m=>{const Q=exam(m);Q.forEach((q,i)=>{if(!q||!q.q)e.push(m+' otázka '+(i+1));});});}catch(x){e.push('výjimka '+x);}return e;};
-window.addEventListener('load',()=>{render('rnd');});
+window.addEventListener('load',()=>{const h=/^#zkouska=(A|B|C|D|E|rnd)$/.exec(location.hash);const b=h&&document.querySelector('#mode button[data-m="'+h[1]+'"]');if(b)b.click();else render('rnd');});
 </script>
 <script src="../postup.js" data-page="IUS/trenazer"></script>
 </body>

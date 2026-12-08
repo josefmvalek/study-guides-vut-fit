@@ -51,6 +51,23 @@ h2{font-size:24px;margin:0 0 16px}
 .order a:hover{border-color:var(--def)}
 .order span{color:var(--muted)}
 .muted{color:var(--muted);font-size:15px}
+.pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.day.today{border-color:var(--def);box-shadow:0 0 0 2px var(--def) inset}
+.day.past{opacity:.62}.day.past.open{opacity:1}
+.day h3{margin:0;font-size:16px;display:flex;justify-content:space-between;gap:8px}
+.day h3 small{color:var(--muted);font-weight:500;font-size:13px}
+.day .tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--card2);color:var(--dc,var(--def));border:1px solid var(--line)}
+.day label{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;font-size:14.5px;line-height:1.45;color:var(--ink);cursor:pointer;align-items:start}
+.day label input{margin:3px 0 0;width:16px;height:16px;accent-color:var(--postup)}
+.day label.ok span{color:var(--muted);text-decoration:line-through}
+.day a{color:var(--def)}
+.prog{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.prog div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14px;color:var(--muted)}
+.prog b{color:var(--ink);font-size:17px}
+.why{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+.why summary{cursor:pointer;font-weight:600;padding:10px 0}
+.why li{margin:4px 0;color:var(--muted);font-size:15px}.why li b{color:var(--ink)}
 footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
 @media(max-width:700px){.bar{height:auto;flex-wrap:wrap}.bar a{flex:1 1 calc(20% - 4px);min-height:56px}.bar a small{display:none}.row{grid-template-columns:40px minmax(0,1fr)}.row .m{grid-column:2;text-align:left}.row .m b{display:inline;margin-right:8px}}
 @media(prefers-reduced-motion:reduce){.bar a{transition:none}.bar a:hover{transform:none}}
@@ -75,9 +92,22 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
 <main>
 <section class="band" style="padding-top:0">
   <div class="acts">
-    <a class="act" style="--ac:var(--def)" href="IUS_trenazer_zkousky.html"><h3>Trenažér zkoušky</h3><p>Zkoušky 2. 1. 2025 a 9. 1. 2026 a tlačítko „Nová náhodná“: pokaždé jiných 6 otázek ve složení skutečné zkoušky, 106 minut, ER diagram a převody diagramů s modelovým řešením a sebehodnocením. K tomu trénink jednoho typu otázky.</p><span class="go">Otevřít trenažér →</span></a>
+    <a class="act" style="--ac:var(--def)" href="IUS_trenazer_zkousky.html"><h3>Trenažér zkoušky</h3><p>Pět skutečných zkoušek (2. 1. 2025 až 26. 1. 2026) a tlačítko „Nová náhodná“: pokaždé jiných 6 otázek ve složení skutečné zkoušky, 106 minut. 24 ER zadání s hodnocením podle komentářů zkoušejícího, převody diagramů a testování funkcí s modelovým řešením. K tomu trénink jednoho typu otázky.</p><span class="go">Otevřít trenažér →</span></a>
     <a class="act" style="--ac:var(--veta)" href="IUS_tahak.html"><h3>Tahák</h3><p>Postup ER diagramu, převody sekvenčního a komunikačního diagramu, testování, modely životního cyklu, SLA a právo na dvou stránkách A4. Seznam „Poslední večer“ a 10 nejčastějších chyb podle komentářů zkoušejícího. Dá se vytisknout.</p><span class="go">Otevřít tahák →</span></a>
   </div>
+</section>
+<section class="band" style="padding-top:0" id="plan">
+  <h2>Plán do zkoušky 16. 12.</h2>
+  <p class="muted" style="margin-top:-6px">Den po dni podle toho, co v učení prokazatelně funguje: zkoušet se místo čtení, rozložit opakování do více dní, míchat typy úloh a třikrát si napsat celou zkoušku naostro. Odškrtnuté úkoly si stránka pamatuje v tomhle prohlížeči. Dnešní den je orámovaný.</p>
+  <div class="prog" id="prog"></div>
+  <div class="pl" id="pl"></div>
+  <details class="why"><summary>Proč právě takhle</summary><ul>
+   <li><b>Zkoušení se (retrieval practice).</b> Vybavit si odpověď bez nahlížení posílí paměť víc než další čtení. Proto má každý den kartičky a úlohy s vlastním řešením a teprve potom vzorové řešení.</li>
+   <li><b>Rozložené opakování (spacing).</b> Stejné téma ve třech dnech po kouskách vydrží déle než jeden dlouhý blok. ER diagram se proto vrací skoro každý den.</li>
+   <li><b>Prokládání (interleaving).</b> Ve zkoušce nevíš, co přijde. Míchání typů úloh učí poznat, jaký postup použít, ne jen ho provést.</li>
+   <li><b>Zkouška naostro.</b> 106 minut bez nápovědy ukáže tempo i slabá místa. Po každé zkoušce oprav podle rubriky a chyby zopakuj druhý den, ne hned všechno znovu.</li>
+   <li><b>Spánek.</b> Paměť se ukládá ve spánku. Poslední večer už nic nového, jen tahák a brzy spát.</li>
+  </ul></details>
 </section>
 <section class="band" style="padding-top:0">
   <h2>Kapitoly</h2>
@@ -113,6 +143,59 @@ document.getElementById('dates').textContent=up.length>1?'· další '+up.slice(
 window._genSelfTest=()=>{const e=[];if(K.length!==10)e.push('K');if(document.querySelectorAll('#bar a').length!==10)e.push('bar');if(document.querySelectorAll('#order a').length!==10)e.push('order');return e};
 document.getElementById('bar').innerHTML=K.map(k=>`<a href="${href(k[2])}" style="--h:${k[5]};--pc:${pc(k[4])}" title="${k[0]} · ${k[1]} (${String(k[5]).replace('.',',')} h)"><span>${k[0]}</span><small>${String(k[5]).replace('.',',')} h</small></a>`).join('');
 document.getElementById('list').innerHTML=K.map(k=>`<a class="row" href="${href(k[2])}" style="--pc:${pc(k[4])}"><span class="n">${k[0]}</span><span><span class="t">${k[1]}</span><br><span class="d">${k[3]}</span></span><span class="m"><b>${'★'.repeat(k[4])}</b>${String(k[5]).replace('.',',')} h</span></a>`).join('');
+
+const T=(n,a)=>`<a href="${a}">${n}</a>`,K1='kapitoly/IUS_01_er_diagramy.html',TR='IUS_trenazer_zkousky.html',OP='../opakovani.html#IUS';
+const PL=[
+ [8,'út','Diagnostika','var(--past)',[
+  `Celá zkouška naostro: ${T('2. 1. 2025',TR+'#zkouska=A')}, 106 minut, bez nápovědy`,
+  'Oprav podle rubriky a zapiš si 3 nejslabší otázky',
+  `Kartičky 15 minut: ${T('opakování IUS',OP)}`]],
+ [9,'st','ER diagram','var(--postup)',[
+  `${T('Kapitola 1',K1)}: teorie a „Časté chyby“`,
+  `Dvě ER zadání s časovačem 25 minut v ${T('procvičování',K1+'#procvic')}, oprav podle hodnocení zkoušejícího`,
+  'Kartičky 15 minut']],
+ [10,'čt','Převody a třídy','var(--postup)',[
+  `Tři převody sekvenční ↔ komunikační v ${T('kapitole 3',`kapitoly/IUS_03_interakce_prevody.html#procvic`)}`,
+  `${T('Diagram tříd',`kapitoly/IUS_02_diagram_trid.html#pasti`)}: agregace, kompozice, multiplicity`,
+  'Jedno ER zadání ze starších (zopakuj chyby z úterka)',
+  'Kartičky 15 minut']],
+ [11,'pá','Testování a SLA','var(--tip)',[
+  `${T('Dílna testování',`kapitoly/IUS_04_testovani.html#dilna`)}: čtyři funkce, třídy ekvivalence, hranice, pokrytí`,
+  `Výpočty MTBF, MTTR, dostupnost v ${T('kapitole 8',`kapitoly/IUS_08_spolehlivost_sla.html#procvic`)}`,
+  'Jedno ER zadání z nejnovějších 2025/26',
+  'Kartičky 15 minut']],
+ [12,'so','Druhá zkouška','var(--past)',[
+  `Celá zkouška naostro: ${T('9. 1. 2026',TR+'#zkouska=B')}`,
+  `${T('Modely životního cyklu',`kapitoly/IUS_05_modely_zivotniho_cyklu.html#procvic`)}: vodopád, spirála, RUP`,
+  'Kartičky 15 minut']],
+ [13,'ne','Teorie a mix','var(--tip)',[
+  `Kvízy kapitol 6, 7, 9 a 10 (${T('agilní',`kapitoly/IUS_06_agilni_metodiky.html#kviz`)}, ${T('požadavky',`kapitoly/IUS_07_pozadavky.html#kviz`)}, ${T('architektura',`kapitoly/IUS_09_architektura_navrh.html#kviz`)}, ${T('právo',`kapitoly/IUS_10_pravo_kvalita.html#kviz`)})`,
+  `Dvě ER zadání přes „Náhodné zadání“, slabé entity a generalizace zvlášť pečlivě`,
+  `Zbývající tři funkce v ${T('dílně testování',`kapitoly/IUS_04_testovani.html#dilna`)}`,
+  'Kartičky 20 minut']],
+ [14,'po','Třetí zkouška','var(--past)',[
+  `Celá zkouška naostro: ${T('16. 12. 2025',TR+'#zkouska=C')} (loňský stejný termín)`,
+  'Oprav a zopakuj jen to, co ztratilo body',
+  'Kartičky 15 minut']],
+ [15,'út','Slabá místa','var(--veta)',[
+  `Dopoledne ${T('19. 1. 2026',TR+'#zkouska=D')} nebo ${T('26. 1. 2026',TR+'#zkouska=E')} naostro`,
+  'Odpoledne jen typy otázek, které pořád ztrácí body',
+  `Večer ${T('tahák',`IUS_tahak.html`)}: „Poslední večer“ a 10 nejčastějších chyb, pak spát`]],
+ [16,'st','Zkouška','var(--def)',[
+  'Ráno 15 minut kartiček, nic nového',
+  `Projdi si postup ER diagramu z ${T('taháku',`IUS_tahak.html`)}`,
+  'Ve zkoušce začni ER diagramem (20 b), hlídej čas']],
+];
+const LS='ius-plan-2026',st=(()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return{}}})();
+const td=new Date(),tk=td.getFullYear()===2026&&td.getMonth()===11?td.getDate():0;
+const pl=document.getElementById('pl');
+pl.innerHTML=PL.map(([d,w,h,c,it])=>`<div class="day${d===tk?' today':''}${tk&&d<tk?' past':''}" style="--dc:${c}"><h3><span>${w} ${d}. 12. &nbsp;<span class="tag">${h}</span></span><small>${d===tk?'dnes':tk&&d===tk+1?'zítra':''}</small></h3>${it.map((x,i)=>{const id=d+'-'+i;return `<label class="${st[id]?'ok':''}"><input type="checkbox" data-id="${id}"${st[id]?' checked':''}><span>${x}</span></label>`}).join('')}</div>`).join('');
+const prog=()=>{const all=pl.querySelectorAll('input').length,done=Object.values(st).filter(Boolean).length;let er={};try{er=JSON.parse(localStorage.getItem('ius-erd-best')||'{}')}catch(e){}
+ const ev=Object.values(er),avg=ev.length?ev.reduce((a,b)=>a+b,0)/ev.length:0,days=tk&&tk<=16?16-tk:null;
+ document.getElementById('prog').innerHTML=`${days!==null?`<div>Do zkoušky <b>${days===0?'dnes':days+' '+(days===1?'den':days<5?'dny':'dní')}</b></div>`:''}<div>Splněno <b>${done} / ${all}</b> úkolů</div><div>ER zadání ohodnocená <b>${ev.length}</b>${ev.length?` · průměr <b>${avg.toFixed(1).replace('.',',')} / 20</b>`:''}</div>`};
+pl.addEventListener('change',e=>{const c=e.target;if(!c.dataset.id)return;st[c.dataset.id]=c.checked;c.parentNode.classList.toggle('ok',c.checked);try{localStorage.setItem(LS,JSON.stringify(st))}catch(x){}prog();});
+pl.addEventListener('click',e=>{const d=e.target.closest('.day.past');if(d&&!e.target.closest('label,a'))d.classList.toggle('open');});
+prog();
 const O=[1,3,2,4,5,8,10,6,7,9];
 document.getElementById('order').innerHTML=O.map((n,i)=>`<a href="${href(K[n-1][2])}" title="${K[n-1][1]}">${n}</a>${i<O.length-1?'<span>→</span>':''}`).join('');
 }
