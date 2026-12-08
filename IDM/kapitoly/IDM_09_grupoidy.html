@@ -266,6 +266,7 @@ table.pv td.y{color:var(--postup);font-weight:700}table.pv td.n{color:var(--past
       <li>Totéž pro vzorec na $\mathbb R$ obecně (důkaz/protipříklad) <span class="badge src">písemka 26-2/6, 25-3/6, test 24-2/9, 25-1/4</span></li>
       <li>Zařadit: grupoid → pologrupa → monoid → grupa; sestrojit operaci s předepsanými vlastnostmi <span class="badge src">test 24-3/9, 24-1/9</span></li>
     </ul>
+    <p class="muted" style="font-size:14.5px;margin:.8em 0 0">Procvič si i jinak: <a href="../IDM_karty.html#m=due&k=9">karty kapitoly 9</a> (vybavování z hlavy) · <a href="../IDM_dukazy.html">Dílna důkazů</a> (zápis za plný počet bodů).</p>
   </div>
 </section>
 
@@ -313,6 +314,8 @@ table.pv td.y{color:var(--postup);font-weight:700}table.pv td.n{color:var(--past
       <li>Inverze: řeš $a\circ b=e$ pro $b$; hlídej $a$, pro která to nejde (dělení nulou).</li>
     </ol>
   </div>
+  <div class="box veta"><div class="lbl">Důkazy, které se hodí znát (přednáška Algebra)</div><b>Neutrální prvek je nejvýš jeden:</b> jsou-li $e_1,e_2$ neutrální, pak $e_1=e_1\circ e_2=e_2$. <b>V monoidu má prvek nejvýš jednu inverzi:</b> $b=b\circ e=b\circ(a\circ c)=(b\circ a)\circ c=e\circ c=c$. <b>V grupě lze krátit:</b> $a\circ x=a\circ y\Rightarrow x=y$ (vynásob zleva $a^{-1}$), proto je každý řádek tabulky permutace. <b>Inverze součinu:</b> $(a\circ b)^{-1}=b^{-1}\circ a^{-1}$.</div>
+  <div class="box def"><div class="lbl">Příklady struktur, které je dobré mít v hlavě</div>$(\mathbb Z,+)$ grupa; $(\mathbb N,+)$ pologrupa bez neutrálního prvku; $(\mathbb Z,\cdot)$ komutativní monoid (inverzi mají jen $\pm1$); $(\mathbb Z,-)$ ani asociativní; $(\mathbb Z_n,\oplus)$ grupa; $(\mathbb Z_n,\otimes)$ monoid, $(\mathbb Z_p\setminus\{0\},\otimes)$ grupa pro prvočíslo $p$; $(\mathcal P(M),\cup)$ monoid s neutrálním $\emptyset$; $(\mathcal P(M),\triangle)$ grupa ($A^{-1}=A$); $(\mathbb R,\max)$ pologrupa bez neutrálního prvku.</div>
 </section>
 
 <section id="viz" class="wide" data-nav="Interaktivně">
@@ -399,6 +402,13 @@ table.pv td.y{color:var(--postup);font-weight:700}table.pv td.n{color:var(--past
     <details class="reveal"><summary>Výsledek</summary><div>a) Ano, $\frac{xy}{3}\in\mathbb R$. b) Ano: $0\circ0=0$, $0\circ3=0$, $3\circ3=3$. c) Např. $\langle0,\infty)$, $\mathbb Q$, $3\mathbb Z$. d) Ano, obojí $\frac{xyz}{9}$. e) $\frac{xe}{3}=x$ pro všechna $x\iff e=3$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Na $\{0,1,2,3\}$ sestrojte operaci s neutrálním prvkem, kde každý prvek má inverzi, ale operace není asociativní. <span class="badge src">přednáška Algebra, příklad</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>Řádky $0$: $0123$; $1$: $1033$; $2$: $2303$; $3$: $3330$. Neutrální $0$, každý prvek je sám sobě inverzní, $2\circ(3\circ3)=2\ne(2\circ3)\circ3=0$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Na $\mathbb R$ je $a\circ b=ab+2a+2b+2$. Komutativní? Asociativní? Neutrální prvek, inverze? Na které co největší množině je to grupa? <span class="badge src">typ 26-2/6</span></div>
+    <details class="reveal"><summary>Nápověda</summary><div>$ab+2a+2b+2=(a+2)(b+2)-2$.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>Komutativní a asociativní ($(a\circ b)\circ c=(a+2)(b+2)(c+2)-2$ symetricky). Neutrální $e=-1$. Inverze $b=\frac1{a+2}-2$ pro $a\ne-2$. Grupa na $\mathbb R\setminus\{-2\}$ (uzavřená, protože $(a+2)(b+2)\ne0$). Celé řešení i s bodováním je v <a href="../IDM_dukazy.html#np-n8">Dílně důkazů</a>.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Je $(\mathcal P(\{1,2\}),\triangle)$ grupa? Sestavte tabulku a určete neutrální prvek a inverze. <span class="badge src">struktury na množinách</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>Ano. Neutrální $\emptyset$ ($A\triangle\emptyset=A$), každý prvek je inverzní sám k sobě ($A\triangle A=\emptyset$), $\triangle$ je asociativní a komutativní. Tabulka je izomorfní s $\mathbb Z_2\times\mathbb Z_2$ (Kleinova grupa).</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Dokažte, že v grupě platí $(a\circ b)^{-1}=b^{-1}\circ a^{-1}$. <span class="badge src">přednáška Algebra</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$(a\circ b)\circ(b^{-1}\circ a^{-1})=a\circ(b\circ b^{-1})\circ a^{-1}=a\circ e\circ a^{-1}=e$ a stejně zleva. Protože inverze je v monoidu jediná, je to ona. ∎</div></details></div>
 </section>
 
 <section id="generator" class="wrap" data-nav="Generátor úloh" data-short="Generátor">

@@ -259,6 +259,7 @@ table.op td,table.op th{min-width:34px}
       <li>Distributivita, modularita, komplementy, Booleův svaz (podsvazy $N_5$, $M_5$) <span class="badge src">písemka 24-3/6c, 26-2/5c, 25-2/5, 26-1/7b</span></li>
       <li>Doplnit prvky, aby vznikl svaz s danými vlastnostmi; nakreslit svaz do testu <span class="badge src">písemka 24-1/6b, 25-3/7, test 24-3/8, 25-3/5, 24-2/10, 26-1/5, 24-1/10</span></li>
     </ul>
+    <p class="muted" style="font-size:14.5px;margin:.8em 0 0">Procvič si i jinak: <a href="../IDM_karty.html#m=due&k=8">karty kapitoly 8</a> (vybavování z hlavy) · <a href="../IDM_dukazy.html">Dílna důkazů</a> (zápis za plný počet bodů).</p>
   </div>
 </section>
 
@@ -315,6 +316,9 @@ table.op td,table.op th{min-width:34px}
       <li>Protipříklad napiš rovností: „$2\vee(5\wedge6)=2$, ale $(2\vee5)\wedge(2\vee6)=6$“.</li>
     </ol>
   </div>
+  <div class="box def"><div class="lbl">Definice · svaz jako algebra (Zväzy, def. 3, věta 4)</div>Trojice $(X,\vee,\wedge)$ je svaz, jsou-li obě operace idempotentní ($x\vee x=x$), komutativní, asociativní a platí <b>absorpce</b> $x\wedge(x\vee y)=x$, $x\vee(x\wedge y)=x$. Z operací se uspořádání získá zpět: $x\preceq y\iff x\vee y=y\iff x\wedge y=x$. Oba pohledy (uspořádání a algebra) jsou totéž.</div>
+  <div class="box def"><div class="lbl">Definice · podsvaz, izomorfismus, atom (def. 5, 8, 27)</div><b>Podsvaz:</b> $Y\subseteq X$, uzavřená na $\vee$ i $\wedge$ <b>celého</b> svazu. Pozor: podmnožina může být svazem sama o sobě, a přitom nebýt podsvazem (supremum v ní je jiné než v $X$). <b>Izomorfismus svazů:</b> bijekce $f$ s $f(x\vee y)=f(x)\vee f(y)$ a $f(x\wedge y)=f(x)\wedge f(y)$; pro konečné svazy stačí, aby Hasseovy diagramy byly „stejné“. <b>Atom:</b> prvek pokrývající $0$. Konečný Booleův svaz s $n$ atomy je izomorfní s $\mathcal P(\{1,\dots,n\})$.</div>
+  <div class="box tip"><div class="lbl">Princip duality</div>Prohodíš-li v platném tvrzení o svazech $\vee\leftrightarrow\wedge$, $\preceq\leftrightarrow\succeq$ a $0\leftrightarrow1$, dostaneš zase platné tvrzení. Proto stačí dokázat jen jednu z dvojice rovností (třeba jen první distributivní zákon: druhý z něj plyne).</div>
 </section>
 
 <section id="viz" class="wide" data-nav="Interaktivně">
@@ -381,6 +385,7 @@ table.op td,table.op th{min-width:34px}
   <div class="box past"><div class="lbl">Past · „obsahuje pětiúhelník“ bez kontroly podsvazu</div>Pět prvků ve tvaru $N_5$ musí být uzavřených na $\vee,\wedge$ celého svazu. Raději napiš rovnost s konkrétními prvky, která neplatí.</div>
   <div class="box past"><div class="lbl">Past · obrácená orientace</div>Když $a\preceq b\iff[a,b]\in R$, kresli $b$ výš. U 26-0/3 ($a-b\gt\frac53$) jsou tedy dole velká čísla $6,7$.</div>
   <div class="box tip"><div class="lbl">Tip ke zkoušce</div>Po nakreslení diagramu si napiš k sobě $0$, $1$ a ke každému prvku jeho komplementy. Z toho vyčteš komplementaritu a často i nedistributivitu (dva komplementy) za minutu.</div>
+  <div class="box past"><div class="lbl">Past · podmnožina, která je svazem, ale ne podsvazem</div>V dělitelích 12 je $\{1,2,3,12\}$ sama o sobě svaz ($2\vee3=12$), ale podsvazem není, protože v celém svazu $2\vee3=6$. Ve větě 21 (zakázané $N_5$, $M_5$) jde o <b>podsvazy</b>.</div>
 </section>
 
 <section id="procvic" class="wrap" data-nav="Procvičování">
@@ -398,6 +403,10 @@ table.op td,table.op th{min-width:34px}
     <details class="reveal"><summary>Výsledek</summary><div>Např. $a=1,b=6,c=24$: pokrytí $1\prec2$, $2\prec4\prec8\prec24$, $2\prec6\prec24$. Svaz. $\{2,4,8,6,24\}$ je $N_5$: $4\vee(6\wedge8)=4\vee2=4$, ale $(4\vee6)\wedge(4\vee8)=24\wedge8=8$. Komplementy: $6$ nemá žádný ($6\wedge x=1$ jen pro $x=1$, $6\vee1=6$).</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Proč na 3 ani 5 prvcích neexistuje Booleův svaz? <span class="badge src">přednáška Zväzy, př. 28</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>Booleův svaz má $2^n$ prvků. Ručně: na 3 prvcích je jen řetězec a prostřední prvek nemá komplement.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Ve svazu dělitelů čísla 12 (s dělitelností) rozhodněte, zda $Y=\{1,2,3,12\}$ je podsvaz. A $Z=\{1,2,3,6\}$? <span class="badge src">Zväzy, př. 6 (typ)</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$Y$ ne: $2\vee3=6\notin Y$ (v $Y$ samotném by supremem bylo $12$, ale podsvaz počítá s operacemi celého svazu). $Z$ ano: $2\vee3=6$, $2\wedge3=1$, ostatní dvojice srovnatelné.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Nakreslete všechny navzájem neizomorfní svazy na 5 prvcích. Které jsou distributivní? <span class="badge src">test (typ 24-2/10)</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>Je jich 5: řetězec (5 prvků v řadě), „$0$ pod čtvercem s ocáskem nahoře“ (čtverec $2\times2$ a nad $1$ ještě jeden prvek), totéž obráceně (prvek pod čtvercem), $N_5$ a $M_5$. Distributivní jsou první tři; $N_5$ a $M_5$ ne.</div></details></div>
 </section>
 
 <section id="generator" class="wrap" data-nav="Generátor úloh" data-short="Generátor">

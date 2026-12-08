@@ -263,6 +263,7 @@ table.dj td.gone{color:#3a4050}
       <li>Minimální kostra Jarníkovým (Primovým) nebo Kruskalovým (hladovým) algoritmem <span class="badge src">písemka 24-1/6a, 25-1/7a</span></li>
       <li>Postup vyznačit do obrázku: pořadí hran, konečné vzdálenosti u vrcholů</li>
     </ul>
+    <p class="muted" style="font-size:14.5px;margin:.8em 0 0">Procvič si i jinak: <a href="../IDM_karty.html#m=due&k=12">karty kapitoly 12</a> (vybavování z hlavy) · <a href="../IDM_dukazy.html">Dílna důkazů</a> (zápis za plný počet bodů).</p>
   </div>
 </section>
 
@@ -302,6 +303,8 @@ table.dj td.gone{color:#3a4050}
   <div class="box tip"><div class="lbl">Jak to zapsat u zkoušky</div>
     Dijkstra: tabulka, sloupce = vrcholy, řádky = kroky; v každém řádku dočasné $d$, hotový vrchol podtrhni nebo zakroužkuj. Do obrázku napiš ke každému vrcholu konečné $d$ a zvýrazni cestu. Kostra: hrany v obrázku očísluj podle pořadí přidání a napiš celkovou váhu.
   </div>
+  <div class="box postup"><div class="lbl">Algoritmus · prohledávání do šířky (BFS) a vzdálenost</div>Ve <b>neohodnoceném</b> grafu najdeš vzdálenosti prohledáváním do šířky: fronta začne výchozím vrcholem, z vrcholu ve frontě vlož všechny dosud neviděné sousedy se vzdáleností o 1 větší. Je to Dijkstra se všemi vahami $1$. Prohledávání do hloubky (zásobník) vzdálenosti nedává, ale hodí se na souvislost a hledání kružnic.</div>
+  <div class="box def"><div class="lbl">Toky v sítích (přednáška Grafy, kap. 4; ve zkouškách 2024–26 nebylo)</div>Síť: orientovaný graf se zdrojem $z$, stokem $s$ a kapacitami hran. Tok splňuje kapacity a v každém vnitřním vrcholu „kolik přiteče, tolik odteče“. <b>Věta o maximálním toku a minimálním řezu:</b> velikost maximálního toku = kapacita minimálního řezu. Ford–Fulkerson: dokud existuje zlepšující cesta (dopředu nenasycené hrany, dozadu hrany s kladným tokem), zvětši po ní tok.</div>
 </section>
 
 <section id="viz" class="wide" data-nav="Interaktivně">
@@ -364,6 +367,8 @@ table.dj td.gone{color:#3a4050}
     <details class="reveal"><summary>Tip</summary><div>Měř si čas: na jeden graf u zkoušky počítej s 10–12 minutami.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Proč Dijkstra nefunguje se zápornými vahami? Najdi graf se třemi vrcholy, kde selže.</div>
     <details class="reveal"><summary>Výsledek</summary><div>$AB=2$, $AC=3$, $CB=-2$: Dijkstra označí $B$ s $d=2$, ale cesta $A\,C\,B$ má délku $1$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Graf má hrany $AB=4$, $AC=1$, $CB=2$, $BD=1$, $CD=5$. Najděte Dijkstrou nejkratší cestu z $A$ do $D$ a minimální kostru (Kruskal). <span class="badge src">typ 26-0/7</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>Dijkstra: $d(A)=0$; z $A$: $B=4$, $C=1$; hotový $C$: $B=\min(4,1+2)=3$, $D=1+5=6$; hotový $B$: $D=\min(6,3+1)=4$; hotový $D$. Cesta $A\!-\!C\!-\!B\!-\!D$, délka $4$. Kruskal: $AC(1)$, $BD(1)$, $CB(2)$ → 3 hrany, váha $4$ ($AB$ a $CD$ by uzavřely kružnici).</div></details></div>
 </section>
 
 <section id="generator" class="wrap" data-nav="Generátor úloh" data-short="Generátor">

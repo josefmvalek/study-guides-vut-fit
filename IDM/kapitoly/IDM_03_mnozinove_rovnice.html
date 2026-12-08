@@ -261,6 +261,7 @@ table.op.click td{cursor:pointer}
       <li>Dokázat rovnost množin „po prvcích“ (dvě inkluze) <span class="badge src">písemka 24-2/2, cvičení 3</span></li>
       <li>Vyvrátit neplatnou rovnost konkrétním protipříkladem <span class="badge src">cvičení 3, Důkazy</span></li>
     </ul>
+    <p class="muted" style="font-size:14.5px;margin:.8em 0 0">Procvič si i jinak: <a href="../IDM_karty.html#m=due&k=3">karty kapitoly 3</a> (vybavování z hlavy) · <a href="../IDM_dukazy.html">Dílna důkazů</a> (zápis za plný počet bodů).</p>
   </div>
 </section>
 
@@ -311,6 +312,7 @@ table.op.click td{cursor:pointer}
     Najdi oblast Vennova diagramu, která je jen v jedné straně, a polož do ní jeden prvek. Ostatní množiny nech prázdné nebo jednoprvkové. Napiš konkrétní množiny a obě strany vyčísli.
   </div>
   <div class="box tip"><div class="lbl">Tip · u $\times$ pracuj s dvojicemi</div>Pro $\times$ (cvičení 3, (h)–(l)) bereš libovolnou dvojici $[x,y]$: $[x,y]\in A\times(B\cup C)\iff x\in A\wedge(y\in B\vee y\in C)$.</div>
+  <div class="box veta"><div class="lbl">Věta · počítání řešení po prvcích</div>Když jsou podmínky „po prvcích“ (každý prvek univerza se rozhoduje nezávisle), je počet řešení součin počtu možností pro jednotlivé prvky. Příklad: dvojic $(X,Y)$ s $X\cup Y=M$, $|M|=n$, je $3^n$ (každý prvek je jen v $X$, jen v $Y$, nebo v obou). S podmínkou $X\cap Y=\emptyset$ navíc $2^n$. Podmínky typu $|X|=|Y|$ nebo „$\forall x\in X\ \exists y\in Y$“ po prvcích nejsou, tam vypisuj.</div>
 </section>
 
 <section id="viz" class="wide" data-nav="Interaktivně">
@@ -411,6 +413,10 @@ table.op.click td{cursor:pointer}
     <details class="reveal"><summary>Výsledek</summary><div>Platí.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Rozhodněte: a) $A\setminus(A\setminus B)=A\cup B$, b) $A\times(B\triangle C)=(A\times B)\triangle(A\times C)$. <span class="badge src">cvičení 3, Důkazy 1 (d), 2 (j)</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>a) Neplatí: levá strana je $A\cap B$; $A=\{2\},B=\emptyset$: vlevo $\emptyset$, vpravo $\{2\}$. b) Platí: $[x,y]$ vpravo $\iff x\in A\wedge(y\in B\ \text{xor}\ y\in C)$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>$M=\{1,2,3,4\}$. Kolik je dvojic $(X,Y)$ podmnožin $M$, pro které $X\cup Y=M$ a $X\cap Y=\{1\}$? Kolik z nich splňuje navíc $|X|=|Y|$? <span class="badge src">přihrádky</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>Prvek 1 je pevně v $X\cap Y$, prvky $2,3,4$ jsou každý buď jen v $X$, nebo jen v $Y$: $2^3=8$ dvojic. $|X|=|Y|$ znamená, že $2,3,4$ se rozdělí stejně, ale jsou tři, takže to nejde: $0$ dvojic.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Dokažte nebo vyvraťte: $A\times(B\setminus C)=(A\times B)\setminus(A\times C)$. <span class="badge src">cvičení 3 (typ)</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>Platí. Nechť $[x,y]$ je libovolná dvojice. $[x,y]\in A\times(B\setminus C)\iff x\in A\wedge y\in B\wedge y\notin C$. Pravá strana: $(x\in A\wedge y\in B)\wedge\neg(x\in A\wedge y\in C)\iff x\in A\wedge y\in B\wedge(x\notin A\vee y\notin C)\iff x\in A\wedge y\in B\wedge y\notin C$ (případ $x\notin A$ je ve sporu s $x\in A$).</div></details></div>
 </section>
 
 <section id="generator" class="wrap" data-nav="Generátor úloh" data-short="Generátor">

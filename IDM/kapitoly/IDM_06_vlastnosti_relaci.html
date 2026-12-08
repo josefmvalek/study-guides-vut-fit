@@ -266,6 +266,7 @@ table.pv td.y{color:var(--postup);font-weight:700}table.pv td.n{color:var(--past
       <li>Vyjmenovat malou relaci a rozhodnout vlastnosti <span class="badge src">písemka 25-2/4, 25-3/4</span></li>
       <li>Sestrojit relaci s předepsanými vlastnostmi <span class="badge src">test 24-3/2, cvičení 5/4</span></li>
     </ul>
+    <p class="muted" style="font-size:14.5px;margin:.8em 0 0">Procvič si i jinak: <a href="../IDM_karty.html#m=due&k=6">karty kapitoly 6</a> (vybavování z hlavy) · <a href="../IDM_dukazy.html">Dílna důkazů</a> (zápis za plný počet bodů).</p>
   </div>
 </section>
 
@@ -312,6 +313,7 @@ table.pv td.y{color:var(--postup);font-weight:700}table.pv td.n{color:var(--past
   <div class="box tip"><div class="lbl">Tip · triky na podmínky typu $k\mid(m+n)$</div>
     $2\mid(m+n)$: $m+n$ a $n+k$ sudé $\Rightarrow m+k=(m+n)+(n+k)-2n$ sudé. Pro $3\mid(m+n)$ tenhle trik selže, protože $-2n$ nemusí být dělitelné třemi: $[1,2],\allowbreak [2,1]\in R$, ale $[1,1]\notin R$.
   </div>
+  <div class="box veta"><div class="lbl">Fakta · kolik relací má danou vlastnost ($|M|=n$)</div>Všech relací: $2^{n^2}$. Reflexivních: $2^{n^2-n}$ (diagonála je pevně $1$). Ireflexivních: také $2^{n^2-n}$. Symetrických: $2^{n(n+1)/2}$ (rozhoduješ o diagonále a o každé dvojici $\{a,b\}$). Antisymetrických: $2^n\cdot3^{n(n-1)/2}$ (u každé dvojice $a\ne b$: nic, jen $[a,b]$, nebo jen $[b,a]$). Užitečné pro testové otázky „kolik existuje…“.</div>
 </section>
 
 <section id="viz" class="wide" data-nav="Interaktivně">
@@ -406,6 +408,11 @@ table.pv td.y{color:var(--postup);font-weight:700}table.pv td.n{color:var(--past
     <details class="reveal"><summary>Výsledek</summary><div>$\Leftarrow$ platí: $R\circ R=R$ dává $R\circ R\subseteq R$, což je tranzitivita. $\Rightarrow$ neplatí: $R=\{[1,2]\}$ je tranzitivní, ale $R\circ R=\emptyset\ne R$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Platí: „Jsou-li $E_1,E_2$ ekvivalence na $M$, je $E_1\circ E_2$ ekvivalence“? <span class="badge src">cvičení 5, př. 20</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>Neplatí, kazí se symetrie. Na $\{1,2,3\}$: $E_1$ s třídami $\{1,2\},\allowbreak\{3\}$, $E_2$ s třídami $\{1\},\allowbreak\{2,3\}$. $E_1\circ E_2\ni[3,1]$ (přes $3E_22$, $2E_11$), ale $[1,3]\notin E_1\circ E_2$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Na $\mathbb N$ je $a\sim b\iff a\cdot b$ je druhá mocnina přirozeného čísla. Rozhodněte a)–e). <span class="badge src">typ 26-0/4</span></div>
+    <details class="reveal"><summary>Nápověda</summary><div>Rozlož čísla na „čtvercovou“ a „bezčtvercovou“ část: $a=k^2\cdot r$.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>a) ano, $a\cdot a=a^2$. b) ne, $1\sim1$. c) ano, $ab=ba$. d) ne: $2\sim8$ ($16$) i $8\sim2$. e) ano: $ab=u^2$, $bc=v^2$ ⇒ $ab\cdot bc=ac\cdot b^2=(uv)^2$, tedy $ac=(uv/b)^2$ a $uv/b$ je racionální číslo, jehož čtverec je celé číslo, tedy je celé. Je to ekvivalence (stejná bezčtvercová část).</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Kolik je na $\{1,2,3\}$ relací, které jsou symetrické i reflexivní? <span class="badge src">počty relací</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>Diagonála pevně, o každé ze tří dvojic $\{1,2\},\{1,3\},\{2,3\}$ rozhoduješ jednou: $2^3=8$.</div></details></div>
 </section>
 
 <section id="generator" class="wrap" data-nav="Generátor úloh" data-short="Generátor">

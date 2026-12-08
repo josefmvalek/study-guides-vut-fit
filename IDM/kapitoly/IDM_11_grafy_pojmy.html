@@ -258,6 +258,7 @@ table.op.click td{cursor:pointer}
       <li>Rovinnost: $m\le3n-6$, $K_5$, $K_{3,3}$, sestrojit rovinný graf <span class="badge src">písemka 24-2/6b, 25-1/7b, 26-0/7b, test 26-0/5</span></li>
       <li>Neizomorfní stromy a grafy bez kružnic na 4–5 vrcholech <span class="badge src">písemka 25-2/7b, test 25-1/5, cvičení 6/6</span></li>
     </ul>
+    <p class="muted" style="font-size:14.5px;margin:.8em 0 0">Procvič si i jinak: <a href="../IDM_karty.html#m=due&k=11">karty kapitoly 11</a> (vybavování z hlavy) · <a href="../IDM_dukazy.html">Dílna důkazů</a> (zápis za plný počet bodů).</p>
   </div>
 </section>
 
@@ -295,6 +296,8 @@ table.op.click td{cursor:pointer}
       <li>Je-li $m\le3n-6$, podmínka nestačí: <b>nakresli</b> konkrétní rovinný graf s těmi stupni. Pomůcky: $K_4$ (3,3,3,3), kolo, $K_5$ bez hrany (3,3,4,4,4), oktaedr (4,4,4,4,4,4), trojboký hranol (3,3,3,3,3,3).</li>
     </ol>
   </div>
+  <div class="box veta"><div class="lbl">Věta · eulerovské grafy (přednáška Grafy, kap. 2.5)</div>Souvislý graf má <b>uzavřený</b> tah přes všechny hrany, právě když mají všechny vrcholy sudý stupeň. Má <b>otevřený</b> eulerovský tah, právě když má přesně dva vrcholy lichého stupně (tah v nich začíná a končí). Graf „nakreslit jedním tahem“ = má eulerovský tah.</div>
+  <div class="box def"><div class="lbl">Pojmy · bipartitní, souvislost, orientované grafy</div><b>Bipartitní</b> graf: vrcholy jdou rozdělit na dvě části, hrany vedou jen mezi nimi $\iff$ graf nemá kružnici liché délky. <b>Komponenta:</b> maximální souvislý podgraf; les s $n$ vrcholy a $k$ komponentami má $n-k$ hran. <b>Orientovaný graf:</b> hrany jsou uspořádané dvojice; vstupní a výstupní stupeň; silně souvislý = z každého vrcholu se dá dojít do každého.</div>
 </section>
 
 <section id="viz" class="wide" data-nav="Interaktivně">
@@ -370,6 +373,11 @@ table.op.click td{cursor:pointer}
     <details class="reveal"><summary>Výsledek</summary><div>$K_5$ ne ($10\gt9$); $K_4$ ano (trojúhelník s bodem uprostřed); $K_6$ má $\binom62=15$ hran.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Proč má každý graf (s aspoň 2 vrcholy) dva vrcholy stejného stupně? <span class="badge src">přednáška, otázka 1.1.12</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>Stupně jsou z $\{0,\dots,n-1\}$, ale $0$ a $n-1$ nemohou nastat zároveň. Zbývá $n-1$ hodnot pro $n$ vrcholů, holubníkový princip.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Dá se nakreslit jedním tahem $K_4$? $K_5$? Kolik hran musíš přidat do $K_4$ (jako multigraf), aby šel nakreslit uzavřeným tahem? <span class="badge src">přednáška Grafy 2.5</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$K_4$: všechny stupně 3, čtyři liché vrcholy, nejde. $K_5$: všechny stupně 4, jde (uzavřený tah). Do $K_4$ stačí přidat dvě hrany (párování lichých vrcholů), pak jsou všechny stupně sudé.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Nakreslete všechny neizomorfní stromy na 6 vrcholech. <span class="badge src">typ 25-1/7</span></div>
+    <details class="reveal"><summary>Nápověda</summary><div>Třiď podle nejdelší cesty (průměru): 5, 4, 3, 2.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>Je jich 6. Průměr 5: cesta $P_6$ (stupně $1,1,2,2,2,2$). Průměr 4: cesta na 5 vrcholech a list přivěšený na 2. vrchol, nebo na prostřední vrchol (oba mají stupně $1,1,1,2,2,3$, a přesto nejsou izomorfní). Průměr 3: dva sousední vrcholy stupně 3, každý se dvěma listy ($1,1,1,1,3,3$), nebo vrchol stupně 4 se třemi listy a cestou délky 2 ($1,1,1,1,2,4$). Průměr 2: hvězda $K_{1,5}$ ($1,1,1,1,1,5$).</div></details></div>
 </section>
 
 <section id="generator" class="wrap" data-nav="Generátor úloh" data-short="Generátor">

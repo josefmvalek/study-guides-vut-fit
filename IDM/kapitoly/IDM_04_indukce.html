@@ -261,6 +261,7 @@ table.op.click td{cursor:pointer}
       <li>Testová otázka: určit $s_{n+1}$, $s_{n+2}$, $s_5-s_3$ <span class="badge src">test 24-2/3, 26-1/2, 26-0/2</span></li>
       <li>Indukce pro nerovnosti (cvičení) <span class="badge src">cvičení 3, př. 3</span></li>
     </ul>
+    <p class="muted" style="font-size:14.5px;margin:.8em 0 0">Procvič si i jinak: <a href="../IDM_karty.html#m=due&k=4">karty kapitoly 4</a> (vybavování z hlavy) · <a href="../IDM_dukazy.html">Dílna důkazů</a> (zápis za plný počet bodů).</p>
   </div>
 </section>
 
@@ -295,6 +296,8 @@ table.op.click td{cursor:pointer}
     Základ $n=5$: $32\gt25$. Krok: $2^{n+1}=2\cdot2^n\overset{\text{IP}}{\gt}2n^2$ a stačí ukázat $2n^2\ge(n+1)^2$, tj. $n^2-2n-1\ge0$, což pro $n\ge3$ platí. Řetězec nerovností vždy směřuje k cílové pravé straně.
   </div>
   <div class="box tip"><div class="lbl">Tip · úprava v kroku</div>Nerozdělávej všechno na polynomy. Vytkni společný činitel: $(n+1)^2\cdot4+(8n+12)=4(n^2+4n+4)=4(n+2)^2$. Cíl (pravá strana pro $n+1$) si napiš předem a míř k němu.</div>
+  <div class="box postup"><div class="lbl">Postup · indukce pro dělitelnost</div>Tvrzení „$k\mid f(n)$ pro všechna $n$“: v kroku vyjádři $f(n+1)$ jako $f(n)+\text{něco}$ nebo $c\cdot f(n)+\text{něco}$, kde „něco“ je zjevně dělitelné $k$. Příklad: $3\mid n^3+2n$. Základ $n=1$: $3$. Krok: $(n+1)^3+2(n+1)=(n^3+2n)+3n^2+3n+3$; první závorka je dělitelná 3 podle IP, zbytek $3(n^2+n+1)$ také.</div>
+  <div class="box def"><div class="lbl">Definice · silná (úplná) indukce</div>Platí-li $V(1)$ a pro každé $n$ plyne $V(n+1)$ z platnosti $V(1),\dots,V(n)$ <b>všech dohromady</b>, platí $V(n)$ pro všechna $n$. Hodí se u rekurentních posloupností (např. $a_{n+1}=a_n+a_{n-1}$), kde krok potřebuje dva předchozí členy; pak je potřeba ověřit i dva základy.</div>
 </section>
 
 <section id="viz" class="wide" data-nav="Interaktivně">
@@ -375,6 +378,13 @@ table.op.click td{cursor:pointer}
     <details class="reveal"><summary>Výsledek</summary><div>Základ: $3+5+7=15=16-1$. Krok: $4(n+1)^2-1+(4n+5)+(4n+7)=4(n+2)^2-1$ ✓.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Dokažte $1\cdot1!+2\cdot2!+\dots+n\cdot n!=(n+1)!-1$ a $2^n\gt n^2$ pro $n\ge5$. <span class="badge src">cvičení 3, př. 1 (xxxi), 3 (i)</span></div>
     <details class="reveal"><summary>Postup</summary><div>$(n+1)!-1+(n+1)(n+1)!=(n+1)!(n+2)-1=(n+2)!-1$. Nerovnost viz Teorie.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Dokažte indukcí, že $6\mid n^3-n$ pro všechna $n\in\mathbb N$. <span class="badge src">cvičení 3 (typ)</span></div>
+    <details class="reveal"><summary>Nápověda</summary><div>$(n+1)^3-(n+1)=(n^3-n)+3n(n+1)$. Proč je $3n(n+1)$ dělitelné šesti?</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>Základ $n=1$: $0$, dělitelné 6. Krok: $(n+1)^3-(n+1)=n^3+3n^2+2n=(n^3-n)+3n(n+1)$. První část je dělitelná 6 podle IP; $n(n+1)$ je součin dvou sousedních čísel, tedy sudý, a $3n(n+1)$ je dělitelné 6. Součet dělitelný 6. ∎</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Dokažte $\dfrac1{1\cdot2}+\dfrac1{2\cdot3}+\dots+\dfrac1{n(n+1)}=\dfrac n{n+1}$. <span class="badge src">typ 25-3/2 (zlomky)</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>Základ: $\frac12=\frac12$. Krok: přibude $\frac1{(n+1)(n+2)}$: $\frac n{n+1}+\frac1{(n+1)(n+2)}=\frac{n(n+2)+1}{(n+1)(n+2)}=\frac{(n+1)^2}{(n+1)(n+2)}=\frac{n+1}{n+2}=P(n+1)$ ✓.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Dokažte $1^2+2^2+\dots+n^2=\dfrac{n(n+1)(2n+1)}6$. <span class="badge src">klasika</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>Základ: $1=\frac{1\cdot2\cdot3}6$. Krok: $\frac{n(n+1)(2n+1)}6+(n+1)^2=\frac{(n+1)\big(n(2n+1)+6(n+1)\big)}6=\frac{(n+1)(2n^2+7n+6)}6=\frac{(n+1)(n+2)(2n+3)}6$ ✓.</div></details></div>
 </section>
 
 <section id="generator" class="wrap" data-nav="Generátor úloh" data-short="Generátor">

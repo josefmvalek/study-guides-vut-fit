@@ -260,6 +260,7 @@ table.bm th{color:var(--muted);font-weight:600;padding:2px 5px;font-size:13px}
       <li>Rozhodnout, zda je relace zobrazení, a spočítat obraz $f(X)$ a úplný vzor $f^{-1}(Y)$ <span class="badge src">test 26-2/4, 26-1/4, 26-0/4, 24-3/6, 25-3/4</span></li>
       <li>Prosté zobrazení, zobrazení „na“, bijekce <span class="badge src">písemka 26-1/5</span></li>
     </ul>
+    <p class="muted" style="font-size:14.5px;margin:.8em 0 0">Procvič si i jinak: <a href="../IDM_karty.html#m=due&k=7">karty kapitoly 7</a> (vybavování z hlavy) · <a href="../IDM_dukazy.html">Dílna důkazů</a> (zápis za plný počet bodů).</p>
   </div>
 </section>
 
@@ -303,6 +304,8 @@ table.bm th{color:var(--muted);font-weight:600;padding:2px 5px;font-size:13px}
       <li>$f^{-1}(Y)$ existuje vždy (i když $f$ není prosté), klidně jako $\emptyset$. Nepleť si ho s inverzní funkcí; přednáška za to strhává body.</li>
     </ol>
   </div>
+  <div class="box def"><div class="lbl">Definice · skládání zobrazení a inverzní zobrazení</div>Zobrazení jsou relace, skládají se stejně: $(g\circ f)(x)=g(f(x))$, nejdřív $f$. Složení prostých je prosté, složení „na“ je „na“, složení bijekcí je bijekce. Inverzní relace $f^{-1}$ je zobrazení, právě když $f$ je prosté; $f:A\to B$ má inverzní zobrazení $B\to A$ (definované na celém $B$), právě když je bijekce. Pak $f^{-1}\circ f=\Delta_A$ a $f\circ f^{-1}=\Delta_B$.</div>
+  <div class="box veta"><div class="lbl">Fakta · počty ($|A|=m$, $|B|=n$, zobrazení definovaná na celém $A$)</div>Zobrazení $A\to B$: $n^m$. Prostých: $n(n-1)\cdots(n-m+1)$ pro $m\le n$, jinak $0$. Bijekcí $A\to A$: $m!$. Obraz a vzor: $f(X\cup Y)=f(X)\cup f(Y)$, ale jen $f(X\cap Y)\subseteq f(X)\cap f(Y)$ (rovnost pro prosté $f$); $f^{-1}$ zachovává $\cup$, $\cap$ i $\setminus$ vždy.</div>
 </section>
 
 <section id="viz" class="wide" data-nav="Interaktivně">
@@ -382,6 +385,10 @@ table.bm th{color:var(--muted);font-weight:600;padding:2px 5px;font-size:13px}
     <details class="reveal"><summary>Výsledek</summary><div>$3!=6$; $15$ rozkladů (1 jednotřídní, 7 dvoutřídních, 6 třítřídních, 1 čtyřtřídní).</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Dokažte $f(A_1\cap A_2)\subseteq f(A_1)\cap f(A_2)$ a ukažte, že rovnost obecně neplatí. <span class="badge src">přednáška Relácie, př. 62</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>$y\in f(A_1\cap A_2)\Rightarrow\exists x\in A_1\cap A_2: f(x)=y\Rightarrow y\in f(A_1)\wedge y\in f(A_2)$. Protipříklad: $f(x)=x^2$, $A_1=\langle0,1\rangle$, $A_2=\langle-1,0\rangle$: vlevo $\{0\}$, vpravo $\langle0,1\rangle$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>$f:\mathbb Z\to\mathbb Z$, $f(n)=n^2-4n$. Je prosté? Je na $\mathbb Z$? Určete $f(\{0,1,2,3\})$ a $f^{-1}(\{0,5\})$. <span class="badge src">typ 26-1/5</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>Prosté ne: $f(0)=f(4)=0$. Na ne: $f(n)=(n-2)^2-4\ge-4$, $-5$ nemá vzor. $f(\{0,1,2,3\})=\{-4,-3,0\}$. $f^{-1}(\{0,5\})=\{-1,0,4,5\}$ (z $n^2-4n=0$ a $(n-5)(n+1)=0$).</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Najděte $X,Y$ a $f$ tak, aby $f(X\cap Y)\ne f(X)\cap f(Y)$. <span class="badge src">vlastnosti obrazu</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$f:\{1,2\}\to\{0\}$, $f(1)=f(2)=0$, $X=\{1\}$, $Y=\{2\}$: $f(X\cap Y)=f(\emptyset)=\emptyset$, ale $f(X)\cap f(Y)=\{0\}$. Rovnost kazí to, že $f$ není prosté.</div></details></div>
 </section>
 
 <section id="generator" class="wrap" data-nav="Generátor úloh" data-short="Generátor">

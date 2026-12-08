@@ -261,6 +261,7 @@ table.op.click td{cursor:pointer}
       <li>Rozhodnout „platí pro všechny množiny?“: buď krátké zdůvodnění, nebo protipříklad <span class="badge src">test 24-1/4, 25-1/2</span></li>
       <li>Ověřit tautologii tabulkou nebo úpravou <span class="badge src">cvičení 1, př. 1</span></li>
     </ul>
+    <p class="muted" style="font-size:14.5px;margin:.8em 0 0">Procvič si i jinak: <a href="../IDM_karty.html#m=due&k=1">karty kapitoly 1</a> (vybavování z hlavy) · <a href="../IDM_dukazy.html">Dílna důkazů</a> (zápis za plný počet bodů).</p>
   </div>
 </section>
 
@@ -324,6 +325,7 @@ table.op.click td{cursor:pointer}
   <div class="box def"><div class="lbl">Definice · výrok vs. výroková forma vs. term</div>
     <b>Term</b> je výraz, který označuje hodnotu ($3x-y$). <b>Výroková forma</b> obsahuje volnou proměnnou ($3x>y$, $\forall x: x-y\lt y$, kde $y$ je volná). <b>Výrok</b> nemá volné proměnné ($\exists x\forall y: x+y=0$). Cvičení 1, př. 5.
   </div>
+  <div class="box postup"><div class="lbl">Postup · jak dokázat, že formule je tautologie (bez tabulky)</div>Sporem: předpokládej, že formule je nepravdivá. Implikace $F\Rightarrow G$ je nepravdivá jen pro $F=1$, $G=0$; z toho vyvoď hodnoty proměnných, až narazíš na spor. Rychlejší než tabulka o $2^3=8$ řádcích, a u zkoušky stejně uznávané. Metody důkazu (přímý, obměnou, sporem) jsou podrobně v <a href="../IDM_dukazy.html#metody">Dílně důkazů</a>.</div>
 </section>
 
 <section id="viz" class="wide" data-nav="Interaktivně">
@@ -432,6 +434,13 @@ table.op.click td{cursor:pointer}
     <details class="reveal"><summary>Výsledek</summary><div>Pracují všechny tři, nebo žádný, nebo jen 2., nebo 1. a 2.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Které z formulí jsou tautologie: (a) $(A\Leftrightarrow B)\Rightarrow(B\Rightarrow A)$, (b) $(A\vee B)\Leftrightarrow\neg(\neg A\vee\neg B)$, (c) $((A\wedge\neg A)\vee B)\Leftrightarrow A$? <span class="badge src">cvičení 1, př. 1 (iv), (v), (xi)</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>(a) ano; (b) ne (pravá strana je $A\wedge B$); (c) ne (levá strana je $B$).</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Rozhodněte, zda je výrok pravdivý, a napište jeho negaci: $\forall n\in\mathbb N\ \exists m\in\mathbb N: m\gt n\wedge m\text{ je prvočíslo}$. <span class="badge src">typ testové otázky</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>Pravdivý: prvočísel je nekonečně mnoho, nad každým $n$ nějaké leží. Negace: $\exists n\in\mathbb N\ \forall m\in\mathbb N: m\le n\vee m\text{ není prvočíslo}$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Dokažte bez pravdivostní tabulky, že $\big((A\Rightarrow B)\wedge(B\Rightarrow C)\big)\Rightarrow(A\Rightarrow C)$ je tautologie. <span class="badge src">cvičení 1 (typ)</span></div>
+    <details class="reveal"><summary>Nápověda</summary><div>Sporem: kdy je vnější implikace nepravdivá?</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>Nepravdivá by byla jen při levé straně $1$ a $A\Rightarrow C$ rovno $0$, tj. $A=1$, $C=0$. Z $A\Rightarrow B$ a $A=1$ plyne $B=1$, z $B\Rightarrow C$ pak $C=1$, spor s $C=0$. Formule je tautologie (tranzitivita implikace).</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Je formule $(A\Rightarrow B)\Leftrightarrow(\neg A\vee B)$ tautologie? A $(A\Rightarrow B)\Leftrightarrow(B\Rightarrow A)$? <span class="badge src">základní ekvivalence</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>První ano (základní ekvivalence). Druhá ne: pro $A=0$, $B=1$ je $A\Rightarrow B=1$, ale $B\Rightarrow A=0$.</div></details></div>
 </section>
 
 <section id="generator" class="wrap" data-nav="Generátor úloh" data-short="Generátor">

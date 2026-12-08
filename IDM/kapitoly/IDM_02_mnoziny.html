@@ -260,6 +260,7 @@ table.op.click td{cursor:pointer}
       <li>Množinové operace s intervaly <span class="badge src">test 24-3/4, cvičení 2</span></li>
       <li>Dodatek: princip inkluze a exkluze, Dirichletův princip (ve zkouškách 2024–26 nebyl) <span class="badge src">cvičení 4</span></li>
     </ul>
+    <p class="muted" style="font-size:14.5px;margin:.8em 0 0">Procvič si i jinak: <a href="../IDM_karty.html#m=due&k=2">karty kapitoly 2</a> (vybavování z hlavy) · <a href="../IDM_dukazy.html">Dílna důkazů</a> (zápis za plný počet bodů).</p>
   </div>
 </section>
 
@@ -411,6 +412,10 @@ table.op.click td{cursor:pointer}
   <div class="prob"><div class="q"><span class="lvl l3">Těžší (dodatek)</span>Kolik čísel z $1,\dots,1000$ zbude po vyškrtání násobků 2, 3, 5 a 7? <span class="badge src">cvičení 4, př. 5e</span></div>
     <details class="reveal"><summary>Postup</summary><div>Inkluze a exkluze: $1000-(500+333+200+142)+(166+100+71+66+47+28)-(33+23+14+9)+4$.</div></details>
     <details class="reveal"><summary>Výsledek</summary><div>$228$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Kolik čísel z $\{1,\dots,100\}$ je dělitelných 2, 3 nebo 5? <span class="badge src">inkluze a exkluze (přednáška Množiny, kap. 6.6)</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$|A_2|=50$, $|A_3|=33$, $|A_5|=20$, $|A_6|=16$, $|A_{10}|=10$, $|A_{15}|=6$, $|A_{30}|=3$. $50+33+20-16-10-6+3=74$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Určete $\mathcal P(\{\emptyset,\{\emptyset\}\})$ a rozhodněte: $\emptyset\in\mathcal P(\emptyset)$? $\{\emptyset\}\subseteq\mathcal P(\emptyset)$? $\{\{\emptyset\}\}\in\mathcal P(\{\emptyset,\{\emptyset\}\})$? <span class="badge src">typ testové otázky ∈ vs ⊆</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$\mathcal P(\{\emptyset,\{\emptyset\}\})=\{\emptyset,\{\emptyset\},\{\{\emptyset\}\},\{\emptyset,\{\emptyset\}\}\}$. $\mathcal P(\emptyset)=\{\emptyset\}$, takže $\emptyset\in\mathcal P(\emptyset)$ ano, $\{\emptyset\}\subseteq\mathcal P(\emptyset)$ ano (jediný prvek $\emptyset$ v ní leží), $\{\{\emptyset\}\}\in\mathcal P(\dots)$ ano (je to podmnožina, prvek $\{\emptyset\}$ v ní je).</div></details></div>
 </section>
 
 <section id="dodatek" class="wrap" data-nav="Dodatek: kombinatorika" data-short="Kombinatorika">

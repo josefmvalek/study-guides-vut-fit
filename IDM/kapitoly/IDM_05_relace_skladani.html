@@ -265,6 +265,7 @@ table.bm td.dg{background:rgba(224,175,104,.3);font-weight:700}
       <li>Tranzitivní uzávěr $R^+$ a reflexivně-tranzitivní $R^*$, reflexivní a symetrický uzávěr <span class="badge src">písemka 26-2/3a, 26-0/3, test 25-3/4</span></li>
       <li>Dokázat inkluzi pro skládání a najít protipříklad k rovnosti <span class="badge src">písemka 26-1/3, 25-2/3, 25-3/3</span></li>
     </ul>
+    <p class="muted" style="font-size:14.5px;margin:.8em 0 0">Procvič si i jinak: <a href="../IDM_karty.html#m=due&k=5">karty kapitoly 5</a> (vybavování z hlavy) · <a href="../IDM_dukazy.html">Dílna důkazů</a> (zápis za plný počet bodů).</p>
   </div>
 </section>
 
@@ -319,6 +320,7 @@ table.bm td.dg{background:rgba(224,175,104,.3);font-weight:700}
       <li>Kontrola: $[a,c]\in R^+\iff$ v grafu $R$ vede z $a$ do $c$ cesta délky aspoň 1. Pozor: $[a,a]\in R^+$ jen když $a$ leží na cyklu.</li>
     </ol>
   </div>
+  <div class="box postup"><div class="lbl">Postup · skládání přes matice (rychlá kontrola)</div>Relaci na $\{1,\dots,n\}$ zapiš jako matici nul a jedniček $M_R$ (řádek $a$, sloupec $b$). Pak $M_{R\circ S}=M_S\odot M_R$, kde $\odot$ je „booleovské násobení“ (místo součtu $\vee$, místo součinu $\wedge$). <b>Pozor na pořadí:</b> protože $R\circ S$ znamená nejdřív $S$, násobí se $M_S$ zleva. Tranzitivní uzávěr: opakuj $T:=T\vee(T\odot M_R)$, dokud se $T$ mění.</div>
 </section>
 
 <section id="viz" class="wide" data-nav="Interaktivně">
@@ -399,6 +401,10 @@ table.bm td.dg{background:rgba(224,175,104,.3);font-weight:700}
     <details class="reveal"><summary>Výsledek</summary><div>Např. $S=\{[1,3],\allowbreak [2,4]\}$ a $R=\{[3,2],\allowbreak [4,4]\}$: obě jsou tranzitivní (žádné dvě šipky na sebe nenavazují, kromě $[4,4],\allowbreak [4,4]$). $R\circ S=\{[1,2],\allowbreak [2,4]\}$ a chybí $[1,4]$, takže $R\circ S$ tranzitivní není.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Najděte $R,S,T$ tak, aby a) $R\circ(S\setminus T)=(R\circ S)\setminus(R\circ T)$, b) $\ne$. <span class="badge src">zkouška 25-2, př. 3</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>a) $R=S=T=\emptyset$ (obě strany $\emptyset$). b) $S=\{[1,2]\}$, $T=\{[1,3]\}$, $R=\{[2,4],\allowbreak [3,4]\}$: vlevo $R\circ S=\{[1,4]\}$, vpravo $\{[1,4]\}\setminus\{[1,4]\}=\emptyset$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>$R=\{[1,2],[2,3],[3,4]\}$ na $\{1,2,3,4\}$. Určete $R^2$, $R^3$, $R^4$, $R^+$ a $R^*$. <span class="badge src">typ 26-2/3a</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$R^2=\{[1,3],[2,4]\}$, $R^3=\{[1,4]\}$, $R^4=\emptyset$. $R^+=R\cup R^2\cup R^3$ = všechny $[a,b]$ s $a\lt b$ (6 dvojic). $R^*=R^+\cup\Delta$ = všechny $[a,b]$ s $a\le b$ (10 dvojic), tj. obvyklé uspořádání $\le$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Dokažte, že pro relace na $M$ platí $(R\circ S)^{-1}=S^{-1}\circ R^{-1}$. <span class="badge src">přednáška Relácie (věta)</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$[c,a]\in(R\circ S)^{-1}\iff[a,c]\in R\circ S\iff\exists b: [a,b]\in S\wedge[b,c]\in R\iff\exists b: [c,b]\in R^{-1}\wedge[b,a]\in S^{-1}\iff[c,a]\in S^{-1}\circ R^{-1}$ (nejdřív $R^{-1}$, pak $S^{-1}$). ∎</div></details></div>
 </section>
 
 <section id="generator" class="wrap" data-nav="Generátor úloh" data-short="Generátor">

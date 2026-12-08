@@ -259,6 +259,7 @@ table.op td.bad{background:rgba(247,118,142,.3);color:var(--text);font-weight:70
       <li>Sestrojit operaci, aby daná ekvivalence byla kongruence (a splnila další podmínky) <span class="badge src">písemka 24-2/5b, 25-1/5b, 26-0/5b, předtermín 2</span></li>
       <li>Najít izomorfismus dvou grupoidů, nebo zdůvodnit, že neexistuje <span class="badge src">písemka 26-2/7b, cvičení 7/12–13</span></li>
     </ul>
+    <p class="muted" style="font-size:14.5px;margin:.8em 0 0">Procvič si i jinak: <a href="../IDM_karty.html#m=due&k=10">karty kapitoly 10</a> (vybavování z hlavy) · <a href="../IDM_dukazy.html">Dílna důkazů</a> (zápis za plný počet bodů).</p>
   </div>
 </section>
 
@@ -294,6 +295,7 @@ table.op td.bad{background:rgba(247,118,142,.3);color:var(--text);font-weight:70
       <li>Nakonec ověř všech $n^2$ rovností $f(a\circ b)=f(a)\star f(b)$ (aspoň napiš, že jsi ověřil(a)).</li>
     </ol>
   </div>
+  <div class="box veta"><div class="lbl">Věta · co homomorfismus zachovává</div>Je-li $h:(A,\star)\to(B,\circ)$ homomorfismus <b>na</b> $B$: z asociativity $\star$ plyne asociativita $\circ$, z komutativity komutativita, neutrální $e$ přejde na neutrální $h(e)$ a inverze na inverze ($h(a^{-1})=h(a)^{-1}$). Proto se izomorfismus nejčastěji vyvrací tak, že jedna struktura vlastnost má a druhá ne. <b>Jádro</b> homomorfismu, relace $a\sim b\iff h(a)=h(b)$, je vždy kongruence a $A/{\sim}$ je izomorfní s $h(A)$.</div>
 </section>
 
 <section id="viz" class="wide" data-nav="Interaktivně">
@@ -370,6 +372,10 @@ table.op td.bad{background:rgba(247,118,142,.3);color:var(--text);font-weight:70
     <details class="reveal"><summary>Výsledek</summary><div>Symetrie i antisymetrie zároveň ⇒ jen diagonála: $R=\{[a,a],\allowbreak [b,b],\allowbreak [c,c],\allowbreak [d,d]\}$. Operace: přejmenované $\mathbb Z_4$ (řádky $abcd$, $bcda$, $cdab$, $dabc$). Identita je kongruence pro každou operaci.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Je $a\equiv b\iff6\mid(a-b)$ kongruence na $(\mathbb Z,\cdot)$? <span class="badge src">přednáška Algebra, př. 50</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>Ano: $ac-bd=c(a-b)+b(c-d)$, obě části dělitelné 6.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Je $h:(\mathbb Z,+)\to(\mathbb Z_3,\oplus)$, $h(n)=n\bmod3$, homomorfismus? Jaká kongruence mu odpovídá? <span class="badge src">přednáška Algebra (typ)</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>Ano: $(a+b)\bmod3=(a\bmod3)\oplus(b\bmod3)$. Kongruence $a\sim b\iff3\mid(a-b)$, faktorová grupa $\mathbb Z/{\sim}\cong\mathbb Z_3$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Na $A=\{1,\dots,6\}$ je rozklad $\{1,2\},\{3,4\},\{5,6\}$. Najděte operaci, aby to byla kongruence a $(A,\circ)$ byl monoid; je kongruencí i vůči $x*y=\min(x+y,6)$? <span class="badge src">typ 26-0/5</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$x\circ y=\max(x,y)$, neutrální $1$, třídy jsou úseky. Vůči $*$ ne: $1\sim2$, ale $1*1=2\not\sim3=2*1$. Celé řešení s bodováním: <a href="../IDM_dukazy.html#np-n10">Dílna důkazů</a>.</div></details></div>
 </section>
 
 <section id="generator" class="wrap" data-nav="Generátor úloh" data-short="Generátor">
