@@ -585,7 +585,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
 const showArr=a=>'{'+a.join(', ')+'}';
 const BOOLS=v=>v?'true':'false';
 const CS=str=>{const a=[...str].map(c=>c.charCodeAt(0));a.push(0);a.et='char';return a;};
-const eqArr=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+const eqArr=(a,b)=>a.length===b.length&&Array.from(a).every((x,i)=>x===b[i]);
 
 /* ---------- zvýraznění C ---------- */
 const C_KW=new Set('if else while for do return break continue switch case default sizeof typedef struct enum const static goto'.split(' '));

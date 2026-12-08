@@ -618,7 +618,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
 const showArr=a=>'{'+a.join(', ')+'}';
 const BOOLS=v=>v?'true':'false';
 const CS=str=>{const a=[...str].map(c=>c.charCodeAt(0));a.push(0);a.et='char';return a;};
-const eqArr=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+const eqArr=(a,b)=>a.length===b.length&&Array.from(a).every((x,i)=>x===b[i]);
 
 /* ---------- zvýraznění C ---------- */
 const C_KW=new Set('if else while for do return break continue switch case default sizeof typedef struct enum const static goto'.split(' '));
@@ -1273,6 +1273,69 @@ window.QUIZ=[
  {q:'Co je špatně: <code>if (s[i] == "/")</code>?',o:['nic','porovnává znak s adresou řetězce','chybí středník','== nejde použít na char'],a:1,e:'"/" je řetězcový literál (adresa). Znak je \'/\'.'},
 ];
 
+
+/* ===== Sbírka úloh: kapitola 2 (funkce, řetězce, znaky) ===== */
+// intro: 14 úloh na řetězce a znaky: průchod do '\0', úpravy na místě, převod na číslo s kontrolou chyb, validace vstupu a opravy klasických chyb ("/" místo '/', chybějící − '0'). Řetězce se v testech předávají jako pole char.
+const strOf=a=>{const k=a.indexOf(0);return (k<0?a:a.slice(0,k)).map(c=>String.fromCharCode(c)).join('');};
+/* upraví řetězec na místě: porovná výsledný obsah */
+const inPlace=(fn,s,exp,extra=[])=>R=>{const a=CS(s);const r=R.call(fn,[a,...extra]);if(r.error)return [false,`„${s}“ → běhová chyba: `+esc(r.error)];const g=strOf(a);return [g===exp,`„${s}“ → „${g}“`+(g===exp?'':`, správně „${exp}“`)];};
+const retS=(fn,s,exp,extra=[],show)=>T.ret(fn,[CS(s),...extra],exp,`„${s}“`,show);
+const S2=(id,o)=>Object.assign({id,kind:'napis',slot:0},o);
+
+window.SBIRKA=[
+ S2('s1',{lvl:1,title:'Počet výskytů znaku',task:'Vrať, kolikrát se v řetězci vyskytuje znak <code>c</code>.',
+  code:'unsigned countChar(const char *s, char c)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:5,sol:"    unsigned n = 0;\n    for (int i = 0; s[i] != '\\0'; i++)\n        if (s[i] == c)\n            n++;\n    return n;"}],
+  tests:[['banana','a',3],['','a',0],['IZP','z',0],['a a a','a',3]].map(([s,c,e])=>T.ret('countChar',[CS(s),c.charCodeAt(0)],e,`„${s}“, '${c}'`))}),
+ S2('s2',{lvl:1,title:'Převod na velká písmena na místě',task:'Převeď všechna malá písmena a až z v řetězci na velká. Ostatní znaky nech být.',
+  code:'void upper(char *s)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:4,sol:"    for (int i = 0; s[i] != '\\0'; i++)\n        if (s[i] >= 'a' && s[i] <= 'z')\n            s[i] = s[i] - 'a' + 'A';"}],
+  hints:["Malé a velké písmeno se liší o <code>'a' - 'A'</code>. Nebo použij <code>toupper</code> z &lt;ctype.h&gt;."],
+  tests:[['ahoj','AHOJ'],['IzP 2026!','IZP 2026!'],['','']].map(([s,e])=>inPlace('upper',s,e))}),
+ S2('s3',{lvl:2,title:'Počet slov',task:'Slova jsou oddělená jednou nebo více mezerami; mezery mohou být i na začátku a na konci. Vrať počet slov.',
+  code:'unsigned countWords(const char *s)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:8,sol:"    unsigned n = 0;\n    for (int i = 0; s[i] != '\\0'; i++) {\n        if (s[i] != ' ' && (i == 0 || s[i - 1] == ' '))\n            n++;\n    }\n    return n;"}],
+  hints:['Slovo začíná znakem, který není mezera a před kterým je mezera (nebo začátek řetězce). Počítej začátky slov.'],
+  tests:[['ahoj svete',2],['  ahoj   svete  ',2],['',0],['   ',0],['a b c d',4],['slovo',1]].map(([s,e])=>retS('countWords',s,e))}),
+ S2('s4',{lvl:2,title:'Je řetězec palindrom?',task:'Vrať true, když se řetězec čte stejně zepředu i zezadu (rozlišuj velikost písmen). Můžeš použít <code>strlen</code>.',
+  code:'bool isPal(const char *s)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:6,sol:'    int n = strlen(s);\n    for (int i = 0; i < n / 2; i++)\n        if (s[i] != s[n - 1 - i])\n            return false;\n    return true;'}],
+  tests:[['kajak',1],['abba',1],['abca',0],['',1],['Aa',0]].map(([s,e])=>retS('isPal',s,e,[],BOOLS))}),
+ S2('s5',{lvl:2,title:'Otoč řetězec na místě',task:'Obrať pořadí znaků v řetězci ("ahoj" → "joha"). Ukončovací znak zůstane na konci.',
+  code:'void strrev(char *s)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:7,sol:'    int n = strlen(s);\n    for (int i = 0; i < n / 2; i++) {\n        char t = s[i];\n        s[i] = s[n - 1 - i];\n        s[n - 1 - i] = t;\n    }'}],
+  hints:["Prohazuj <code>s[i]</code> se <code>s[n - 1 - i]</code>, ne se <code>s[n - i]</code>: na indexu n je <code>'\\0'</code>."],
+  tests:[['ahoj','joha'],['ab','ba'],['x','x'],['','']].map(([s,e])=>inPlace('strrev',s,e))}),
+ S2('s6',{lvl:2,title:'Ořízni mezery na konci',task:'Odstraň z konce řetězce všechny mezery (posuň ukončovací znak). "ahoj   " → "ahoj".',
+  code:'void rtrim(char *s)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:5,sol:"    int n = strlen(s);\n    while (n > 0 && s[n - 1] == ' ')\n        n--;\n    s[n] = '\\0';"}],
+  hints:["Najdi konec řetězce a couvej, dokud je před ním mezera. Pak zapiš <code>'\\0'</code>.",'Pozor na řetězec ze samých mezer: index nesmí klesnout pod 0.'],
+  tests:[['ahoj   ','ahoj'],['ahoj','ahoj'],['   ',''],['a b ','a b'],['','']].map(([s,e])=>inPlace('rtrim',s,e))}),
+ S2('s7',{lvl:3,title:'Převod na číslo s kontrolou chyb',task:'Převeď řetězec z číslic na <code>unsigned</code> a výsledek zapiš do <code>*out</code>. Vrať false (a *out neměň), když je řetězec prázdný nebo obsahuje cokoli jiného než číslice. Bez knihovních funkcí strtol/atoi.',forbid:{'strtol':'strtol','atoi':'atoi','sscanf':'sscanf'},
+  code:'bool parseUnsigned(const char *s, unsigned *out)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:10,sol:"    if (s[0] == '\\0')\n        return false;\n    unsigned v = 0;\n    for (int i = 0; s[i] != '\\0'; i++) {\n        if (s[i] < '0' || s[i] > '9')\n            return false;\n        v = v * 10 + (s[i] - '0');\n    }\n    *out = v;\n    return true;"}],
+  hints:["Číslo skládáš zleva: <code>v = v * 10 + (s[i] - '0')</code>.",'Výsledek zapiš do <code>*out</code> až po kontrole celého řetězce, aby chybný vstup nic nepřepsal.'],
+  tests:[['123',true,123],['0',true,0],['',false,77],['12a',false,77],['-5',false,77],['2026',true,2026]].map(([s,ok,e])=>R=>{const o=[77];o.__n='out';const r=R.call('parseUnsigned',[CS(s),new MiniC.Ptr(o,0,0)]);if(r.error)return [false,`„${s}“ → běhová chyba: `+esc(r.error)];const v=MiniC.truthy(r.r);const good=v===ok&&o[0]===e;return [good,`„${s}“ → ${v?'true':'false'}, *out = ${o[0]}`+(good?'':`, správně ${ok?'true':'false'} a ${e}`)];})}),
+ S2('s8',{lvl:2,title:'Je to platný identifikátor jazyka C?',task:'Vrať true, když řetězec je neprázdný, začíná písmenem nebo <code>_</code> a dál obsahuje jen písmena, číslice a <code>_</code>. (Klíčová slova neřeš.)',
+  code:'bool isIdent(const char *s)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:8,sol:"    if (!(isalpha(s[0]) || s[0] == '_'))\n        return false;\n    for (int i = 1; s[i] != '\\0'; i++)\n        if (!(isalnum(s[i]) || s[i] == '_'))\n            return false;\n    return true;"}],
+  hints:['<code>isalpha</code> a <code>isalnum</code> jsou v &lt;ctype.h&gt;. Prázdný řetězec: s[0] je \'\\0\', ten není písmeno.'],
+  tests:[['x',1],['_tmp1',1],['1abc',0],['',0],['my-var',0],['MAX_N',1]].map(([s,e])=>retS('isIdent',s,e,[],BOOLS))}),
+ S2('s9',{lvl:3,title:'Velké první písmeno každého slova',task:'Změň první písmeno každého slova na velké (slova odděluje mezera). "ahoj krasny svete" → "Ahoj Krasny Svete".',
+  code:'void capitalize(char *s)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:5,sol:"    for (int i = 0; s[i] != '\\0'; i++)\n        if (s[i] != ' ' && (i == 0 || s[i - 1] == ' '))\n            s[i] = toupper(s[i]);"}],
+  tests:[['ahoj krasny svete','Ahoj Krasny Svete'],['  a  b','  A  B'],['IZP','IZP'],['','']].map(([s,e])=>inPlace('capitalize',s,e))}),
+ S2('s10',{lvl:2,title:'Porovnání bez ohledu na velikost písmen',task:'Vrať true, když jsou řetězce stejné, pokud nerozlišujeme velká a malá písmena ("Ahoj" a "aHOJ" jsou stejné).',
+  code:'bool eqIgnoreCase(const char *a, const char *b)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:7,sol:"    int i = 0;\n    while (a[i] != '\\0' && b[i] != '\\0') {\n        if (tolower(a[i]) != tolower(b[i]))\n            return false;\n        i++;\n    }\n    return a[i] == b[i];"}],
+  hints:['Po cyklu musí oba řetězce končit zároveň, jinak je jeden prefixem druhého ("ab" a "abc").'],
+  tests:[['Ahoj','aHOJ',1],['ab','abc',0],['abc','ab',0],['','',1],['IZP','IZX',0]].map(([a,b,e])=>T.ret('eqIgnoreCase',[CS(a),CS(b)],e,`„${a}“ a „${b}“`,BOOLS))}),
+ {id:'s11',kind:'oprav',lvl:1,slot:0,title:'Oprav převod číslic (chybí − \'0\')',task:'Funkce má převést řetězec číslic na číslo ("472" → 472), ale vrací obrovská čísla. Oprav ji.',
+  code:'⟦0⟧',blanks:[{area:true,rows:7,init:"int toNumber(const char *s)\n{\n    int n = 0;\n    for (int i = 0; s[i] != '\\0'; i++)\n        n = n * 10 + s[i];\n    return n;\n}",sol:"int toNumber(const char *s)\n{\n    int n = 0;\n    for (int i = 0; s[i] != '\\0'; i++)\n        n = n * 10 + (s[i] - '0');\n    return n;\n}"}],
+  hints:["Znak '4' má kód 52, ne hodnotu 4."],tests:[['472',472],['0',0],['9',9],['1000',1000]].map(([s,e])=>retS('toNumber',s,e))},
+ {id:'s12',kind:'oprav',lvl:2,slot:0,title:'Oprav počet lomítek (řetězec místo znaku)',task:'Funkce má spočítat znaky <code>/</code> v řetězci (např. v datu nebo rodném čísle). Překladač hlásí varování a výsledek je špatně. Oprav ji.',
+  code:'⟦0⟧',blanks:[{area:true,rows:7,init:'int countSlash(const char *s)\n{\n    int n = 0;\n    for (int i = 0; s[i] != 0; i++)\n        if (s[i] == "/")\n            n++;\n    return n;\n}',sol:"int countSlash(const char *s)\n{\n    int n = 0;\n    for (int i = 0; s[i] != 0; i++)\n        if (s[i] == '/')\n            n++;\n    return n;\n}"}],
+  hints:['<code>"/"</code> je řetězec (adresa pole), <code>\'/\'</code> je znak. Porovnáváš char s adresou.'],tests:[['12/05/2026',2],['',0],['010101/1234',1]].map(([s,e])=>retS('countSlash',s,e))},
+ {id:'s13',kind:'oprav',lvl:2,slot:0,title:'Oprav délku řetězce (sizeof místo strlen)',task:'Funkce dostane řetězec a má vrátit počet malých písmen. Pro delší řetězce ale počítá jen začátek. Oprav ji.',
+  code:'⟦0⟧',blanks:[{area:true,rows:8,init:"int countLower(const char *s)\n{\n    int n = 0;\n    for (int i = 0; i < sizeof(s); i++)\n        if (islower(s[i]))\n            n++;\n    return n;\n}",sol:"int countLower(const char *s)\n{\n    int n = 0;\n    for (int i = 0; s[i] != '\\0'; i++)\n        if (islower(s[i]))\n            n++;\n    return n;\n}"}],
+  hints:['<code>sizeof(s)</code> je velikost <b>ukazatele</b> (obvykle 8), ne délka řetězce.'],
+  tests:[R=>{const ok=!/sizeof/.test(R.user);return [ok,ok?'délka se neurčuje přes sizeof ✓':'sizeof(s) je velikost ukazatele (8 bajtů), ne délka řetězce'];},...[['ahoj svete jak se mas',17],['ABC',0],['',0],['aB',1]].map(([s,e])=>retS('countLower',s,e))]},
+ {id:'s14',kind:'oprav',lvl:3,slot:0,title:'Oprav rodné číslo: ohlas neočekávané znaky',src:'motiv zkouška 24/25 2. t. úl. 7',task:'Funkce převádí rodné číslo „RRMMDD/XXXX“ na číslo (lomítko přeskočí). Má informovat volajícího o neočekávaném znaku tak, že vrátí 0. Obsahuje tři chyby. Oprav je.',
+  code:'⟦0⟧',blanks:[{area:true,rows:12,init:'uint64_t get_birth_number(const char *bnum_str)\n{\n    uint64_t bnum = 0;\n    for (int i = 0; bnum_str[i] != 0; i++) {\n        if (bnum_str[i] == "/") continue;\n        if (isdigit(bnum_str[i])) {\n            bnum = bnum * 10 + bnum_str[i] - "0";\n        }\n        return bnum;\n    }\n}',sol:"uint64_t get_birth_number(const char *bnum_str)\n{\n    uint64_t bnum = 0;\n    for (int i = 0; bnum_str[i] != 0; i++) {\n        if (bnum_str[i] == '/') continue;\n        if (!isdigit(bnum_str[i]))\n            return 0;\n        bnum = bnum * 10 + bnum_str[i] - '0';\n    }\n    return bnum;\n}"}],
+  hints:['Dvakrát je tam <code>"…"</code> místo <code>\'…\'</code>.','<code>return bnum;</code> je uvnitř cyklu: funkce skončí po prvním znaku.','Neočekávaný znak se má ohlásit: když znak není číslice, vrať 0.'],
+  tests:[['010101/1234',101011234],['9912319999',9912319999],['0101x1/1234',0],['01-101/1234',0]].map(([s,e])=>retS('get_birth_number',s,e))},
+];
+
 return window;})();
 BANK[3]=(function(){const window={};
 
@@ -1855,6 +1918,62 @@ window.QUIZ=[
  {q:'<code>int a[6]; int *p = &amp;a[1], *q = &amp;a[4];</code> Kolik je <code>q - p</code>?',o:['3','12','4','záleží na sizeof(int)'],a:0,e:'Rozdíl ukazatelů je v počtu prvků, ne bajtů.'},
 ];
 
+
+/* ===== Sbírka úloh: kapitola 4 (ukazatele) ===== */
+// intro: 14 úloh na práci s ukazateli: výstupní parametry, průchod polem ukazatelem, aritmetika ukazatelů, vrácení ukazatele a opravy typických chyb (předání hodnotou, zápis do kopie). Na trasování hodnot po řádcích je generátor níže.
+/* proměnné pro výstupní parametry: objekt {v} a ukazatel na něj */
+const cell=v=>{const o=[v];o.__n='x';return o;};
+const ptrTo=c=>new MiniC.Ptr(c,0,0);
+const S4=(id,o)=>Object.assign({id,kind:'napis',slot:6},o);
+
+window.SBIRKA=[
+ S4('s1',{lvl:1,title:'Celočíselné dělení přes výstupní parametry',task:'Do <code>*q</code> zapiš podíl a do <code>*r</code> zbytek po dělení <code>a / b</code> (b ≠ 0).',
+  code:'void divmod(int a, int b, int *q, int *r)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:3,sol:'    *q = a / b;\n    *r = a % b;'}],
+  hints:['Hodnota se zapisuje do proměnné, na kterou ukazatel ukazuje: <code>*q = …</code>. Přiřazení <code>q = …</code> by změnilo jen lokální kopii ukazatele.'],
+  tests:[[17,5],[20,4],[-7,2],[3,10]].map(([a,b])=>R=>{const q=cell(-1),r=cell(-1);const res=R.call('divmod',[a,b,ptrTo(q),ptrTo(r)]);if(res.error)return [false,'běhová chyba: '+esc(res.error)];const eq=Math.trunc(a/b),er=a%b;const ok=q[0]===eq&&r[0]===er;return [ok,`${a} / ${b} → q = ${q[0]}, r = ${r[0]}`+(ok?'':`, správně ${eq} a ${er}`)];})}),
+ S4('s2',{lvl:1,title:'Rotace tří proměnných',task:'Posuň hodnoty dokola: do <code>*a</code> dej původní <code>*b</code>, do <code>*b</code> původní <code>*c</code> a do <code>*c</code> původní <code>*a</code>.',
+  code:'void rotate3(int *a, int *b, int *c)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:5,sol:'    int t = *a;\n    *a = *b;\n    *b = *c;\n    *c = t;'}],
+  tests:[[1,2,3],[5,5,9],[-1,0,1]].map(([x,y,z])=>R=>{const A=cell(x),B=cell(y),C=cell(z);const res=R.call('rotate3',[ptrTo(A),ptrTo(B),ptrTo(C)]);if(res.error)return [false,'běhová chyba: '+esc(res.error)];const ok=A[0]===y&&B[0]===z&&C[0]===x;return [ok,`(${x}, ${y}, ${z}) → (${A[0]}, ${B[0]}, ${C[0]})`+(ok?'':`, správně (${y}, ${z}, ${x})`)];})}),
+ S4('s3',{lvl:2,title:'Ukazatel na první výskyt',task:'Vrať ukazatel na první prvek pole rovný <code>x</code>, nebo NULL, když v poli není.',
+  code:'int *findFirst(int *arr, int n, int x)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:5,sol:'    for (int i = 0; i < n; i++)\n        if (arr[i] == x)\n            return &arr[i];\n    return NULL;'}],
+  hints:['Adresa i-tého prvku je <code>&amp;arr[i]</code>, nebo ekvivalentně <code>arr + i</code>.'],
+  tests:[[[4,7,9,7],7,1],[[4,7,9],5,-1],[[],1,-1],[[3],3,0]].map(([a,x,e])=>R=>{const arr=a.slice();const res=R.call('findFirst',[arr,a.length,x]);if(res.error)return [false,'běhová chyba: '+esc(res.error)];const p=res.r;const got=p===null?-1:MiniC.isP(p)&&p.base===arr?p.key:(p===arr?0:-2);return [got===e,`${showArr(a)}, x = ${x} → `+(got===-1?'NULL':got===-2?'neznámý ukazatel':'&arr['+got+']')+(got===e?'':', správně '+(e<0?'NULL':'&arr['+e+']'))];})}),
+ S4('s4',{lvl:2,title:'Součet úseku [od, do) dvěma ukazateli',task:'Sečti prvky od ukazatele <code>from</code> (včetně) po ukazatel <code>to</code> (bez něj). Nepoužívej indexy, jen ukazatele.',forbid:{'[':'indexování [ ]'},
+  code:'int sumRange(const int *from, const int *to)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:5,sol:'    int s = 0;\n    for (const int *p = from; p < to; p++)\n        s += *p;\n    return s;'}],
+  hints:['Ukazatel <code>p</code> začni na <code>from</code>, posouvej ho <code>p++</code> a čti <code>*p</code>, dokud <code>p &lt; to</code>.'],
+  tests:[[[1,2,3,4,5],1,4],[[1,2,3,4,5],0,5],[[1,2,3],2,2],[[9,-9],0,2]].map(([a,f,t])=>R=>{const arr=a.slice();const res=R.call('sumRange',[new MiniC.Ptr(arr,f,0),new MiniC.Ptr(arr,t,0)]);if(res.error)return [false,'běhová chyba: '+esc(res.error)];const e=a.slice(f,t).reduce((x,y)=>x+y,0);return [res.r===e,`${showArr(a)}, [${f}, ${t}) → ${res.r}`+(res.r===e?'':', správně '+e)];})}),
+ S4('s5',{lvl:2,title:'Otoč pole dvěma ukazateli',task:'Otoč pořadí prvků pole. Použij dva ukazatele: jeden od začátku, druhý od konce, a posouvej je proti sobě.',forbid:{'[':'indexování [ ]'},
+  code:'void reverse(int *arr, int n)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:8,sol:'    int *l = arr;\n    int *r = arr + n - 1;\n    while (l < r) {\n        int t = *l;\n        *l = *r;\n        *r = t;\n        l++;\n        r--;\n    }'}],
+  tests:[[1,2,3,4],[1,2,3],[7],[]].map(a=>R=>{const arr=a.slice();const res=R.call('reverse',[arr,a.length]);if(res.error)return [false,'běhová chyba: '+esc(res.error)];const e=a.slice().reverse();return [eqArr(arr,e),`${showArr(a)} → ${showArr(arr)}`];})}),
+ S4('s6',{lvl:1,title:'Minimum přes výstupní parametr, návrat úspěchu',task:'Když je pole prázdné (n == 0), vrať false a <code>*min</code> neměň. Jinak zapiš do <code>*min</code> nejmenší prvek a vrať true.',
+  code:'bool arrMin(const int *arr, int n, int *min)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:8,sol:'    if (n == 0)\n        return false;\n    *min = arr[0];\n    for (int i = 1; i < n; i++)\n        if (arr[i] < *min)\n            *min = arr[i];\n    return true;'}],
+  hints:['Takhle se v C vrací „hodnota + informace o chybě“: návratová hodnota říká, jestli se to povedlo, výsledek jde výstupním parametrem.'],
+  tests:[[[4,-2,7],-2,true],[[],99,false],[[5],5,true],[[3,1,1],1,true]].map(([a,e,ok])=>R=>{const m=cell(99);const res=R.call('arrMin',[a.slice(),a.length,ptrTo(m)]);if(res.error)return [false,'běhová chyba: '+esc(res.error)];const rv=MiniC.truthy(res.r);const good=rv===ok&&m[0]===e;return [good,`${showArr(a)} → vrací ${rv?'true':'false'}, *min = ${m[0]}`+(good?'':`, správně ${ok?'true':'false'} a ${e}`)];})}),
+ S4('s7',{lvl:2,title:'Vlastní strcpy',task:'Zkopíruj řetězec <code>src</code> do <code>dst</code> včetně ukončovacího <code>\'\\0\'</code> a vrať <code>dst</code>.',forbid:{'strcpy':'strcpy'},
+  code:'char *mystrcpy(char *dst, const char *src)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:6,sol:"    int i = 0;\n    while (src[i] != '\\0') {\n        dst[i] = src[i];\n        i++;\n    }\n    dst[i] = '\\0';\n    return dst;"}],
+  hints:["Nezapomeň zapsat i ukončovací znak <code>'\\0'</code>, cyklus na něm skončí dřív, než ho zkopíruje."],
+  tests:['ahoj','','IZP'].map(s=>R=>{const d=new Array(s.length+3).fill(120);const res=R.call('mystrcpy',[d,CS(s)]);if(res.error)return [false,'běhová chyba: '+esc(res.error)];const got=d.slice(0,s.length+1);const e=CS(s);const ok=eqArr(got,e)&&(res.r===d||(MiniC.isP(res.r)&&res.r.base===d&&res.r.key===0));return [ok,`„${s}“ → `+(eqArr(got,e)?'zkopírováno včetně \\0':'obsah dst nesedí (chybí \\0?)')+(ok||!eqArr(got,e)?'':', ale nevrací dst')];})}),
+ S4('s8',{lvl:2,title:'Kolik prvků je mezi dvěma ukazateli',task:'Ukazatele <code>p</code> a <code>q</code> ukazují do stejného pole a platí p ≤ q. Vrať počet prvků od p (včetně) do q (včetně).',
+  code:'long countBetween(const int *p, const int *q)\n{\n    return ⟦0⟧;\n}',kind:'dopln',blanks:[{sol:'q - p + 1',w:12}],
+  hints:['Rozdíl dvou ukazatelů je počet prvků mezi nimi (ne bajtů).'],
+  tests:[[0,4],[2,2],[1,3]].map(([a,b])=>R=>{const arr=[1,2,3,4,5];const res=R.call('countBetween',[new MiniC.Ptr(arr,a,0),new MiniC.Ptr(arr,b,0)]);if(res.error)return [false,'běhová chyba: '+esc(res.error)];return [res.r===b-a+1,`&a[${a}] až &a[${b}] → ${res.r}`];})}),
+ S4('s9',{lvl:2,title:'Nejdelší úsek stejných hodnot',task:'Do <code>*start</code> zapiš index začátku nejdelšího úseku po sobě jdoucích stejných prvků a vrať jeho délku (při shodě první úsek). Pole má aspoň 1 prvek.',
+  code:'int longestRun(const int *arr, int n, int *start)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:14,sol:'    int best = 1, bestStart = 0;\n    int len = 1;\n    for (int i = 1; i < n; i++) {\n        if (arr[i] == arr[i - 1]) {\n            len++;\n            if (len > best) {\n                best = len;\n                bestStart = i - len + 1;\n            }\n        } else {\n            len = 1;\n        }\n    }\n    *start = bestStart;\n    return best;'}],lvl:3,
+  hints:['Udržuj délku aktuálního úseku <code>len</code>: když se prvek rovná předchozímu, zvyš ji, jinak ji nastav na 1.','Při novém rekordu si spočítej začátek: <code>i - len + 1</code>.'],
+  tests:[[[1,2,2,2,3,3],1,3],[[5],0,1],[[1,1,2,2],0,2],[[4,5,6],0,1],[[7,7,7],0,3]].map(([a,es,el])=>R=>{const st=cell(-1);const res=R.call('longestRun',[a.slice(),a.length,ptrTo(st)]);if(res.error)return [false,'běhová chyba: '+esc(res.error)];const ok=res.r===el&&st[0]===es;return [ok,`${showArr(a)} → délka ${res.r}, start ${st[0]}`+(ok?'':`, správně ${el} a ${es}`)];})}),
+ {id:'s10',kind:'oprav',lvl:1,slot:6,title:'Oprav swap (předání hodnotou)',task:'Funkce <code>swap</code> nic neprohodí a main vypíše <code>1 2</code>. Oprav swap i jeho volání, aby main vypsal <code>2 1</code>.',
+  code:'⟦0⟧',blanks:[{area:true,rows:14,init:'void swap(int a, int b)\n{\n    int t = a;\n    a = b;\n    b = t;\n}\n\nint main(void)\n{\n    int x = 1, y = 2;\n    swap(x, y);\n    printf("%d %d", x, y);\n    return 0;\n}',sol:'void swap(int *a, int *b)\n{\n    int t = *a;\n    *a = *b;\n    *b = t;\n}\n\nint main(void)\n{\n    int x = 1, y = 2;\n    swap(&x, &y);\n    printf("%d %d", x, y);\n    return 0;\n}'}],
+  hints:['Parametry v C se předávají hodnotou: funkce dostane kopie x a y.','Předej adresy (<code>&amp;x</code>) a ve funkci pracuj přes <code>*a</code>.'],tests:[T.out('main',[],'2 1','main')]},
+ {id:'s11',kind:'oprav',lvl:2,slot:6,title:'Oprav zápis do výstupního parametru',task:'Funkce má zapsat součet a průměr pole do výstupních parametrů, ale volající dostane pořád původní hodnoty. Oprav ji.',
+  code:'⟦0⟧',blanks:[{area:true,rows:10,init:'void stats(const int *arr, int n, int *sum, double *avg)\n{\n    int s = 0;\n    for (int i = 0; i < n; i++)\n        s += arr[i];\n    sum = &s;\n    avg = (double)s / n;\n}',sol:'void stats(const int *arr, int n, int *sum, double *avg)\n{\n    int s = 0;\n    for (int i = 0; i < n; i++)\n        s += arr[i];\n    *sum = s;\n    *avg = (double)s / n;\n}'}],
+  hints:['<code>sum = &amp;s</code> přepíše jen lokální kopii ukazatele (a navíc na proměnnou, která po návratu zanikne).'],
+  tests:[[[1,2,3,4]],[[5]],[[-2,3]]].map(([a])=>R=>{const s=cell(-1),av=[new MiniC.Dbl(-1)];av.__n='avg';const res=R.call('stats',[a.slice(),a.length,ptrTo(s),new MiniC.Ptr(av,0,0)]);if(res.error)return [false,'běhová chyba: '+esc(res.error)];const es=a.reduce((x,y)=>x+y,0);const g=MiniC.num(av[0]);const ok=s[0]===es&&Math.abs(g-es/a.length)<1e-9;return [ok,`${showArr(a)} → sum = ${s[0]}, avg = ${g}`];})},
+ {id:'s12',kind:'oprav',lvl:2,slot:6,title:'Oprav vrácení ukazatele na lokální proměnnou',task:'Funkce má vrátit nově alokované pole n čísel 0, 1, …, n − 1 (volající ho později uvolní). Vrací ale ukazatel na lokální pole, které po návratu zanikne. Oprav ji (při chybě alokace vrať NULL).',
+  code:'⟦0⟧',blanks:[{area:true,rows:9,init:'int *range(int n)\n{\n    int arr[n];\n    for (int i = 0; i < n; i++)\n        arr[i] = i;\n    return arr;\n}',sol:'int *range(int n)\n{\n    int *arr = malloc(n * sizeof(int));\n    if (arr == NULL)\n        return NULL;\n    for (int i = 0; i < n; i++)\n        arr[i] = i;\n    return arr;\n}'}],
+  hints:['Lokální proměnné žijí na zásobníku jen do konce funkce. Paměť, která má přežít, se alokuje na haldě: <code>malloc</code>.'],
+  tests:[R=>{const ok=/malloc|calloc/.test(R.user);return [ok,ok?'pole se alokuje na haldě ✓':'pole je pořád lokální (na zásobníku), po návratu z funkce neplatí'];},...[3,1].map(n=>R=>{const res=R.call('range',[n]);if(res.error)return [false,'běhová chyba: '+esc(res.error)];const d=Array.isArray(res.r)?res.r.slice(0,n):res.r&&res.r.__blk?[res.r[0]]:null;const ok=d&&eqArr(d,Array.from({length:n},(_,i)=>i));return [ok,`range(${n}) → `+(d?showArr(d):'nic')];})]},
+];
+
 return window;})();
 BANK[5]=(function(){const window={};
 
@@ -2003,6 +2122,75 @@ window.QUIZ=[
  {q:'<code>Matrix *pm</code>. Jak se dostaneš k řádu matice?',o:['<code>pm.n</code>','<code>pm-&gt;n</code>','<code>*pm.n</code>','<code>&amp;pm-&gt;n</code>'],a:1,e:'Šipka = (*pm).n. Zápis *pm.n se parsuje jako *(pm.n), což je chyba.'},
  {q:'Kolik prvků je ostře nad vedlejší diagonálou matice 5×5?',o:['5','10','15','20'],a:1,e:'4 + 3 + 2 + 1 + 0 = 10 = n(n − 1)/2.'},
  {q:'Kolik bajtů alokuje <code>malloc(n * n)</code> pro matici double n×n?',o:['n² doublů','n² bajtů, tedy 8× méně, než je potřeba','n² · 8 bajtů','záleží na systému'],a:1,e:'malloc bere počet bajtů. Správně n * n * sizeof(double).'},
+];
+
+
+/* ===== Sbírka úloh: kapitola 5 (matice, struktury) ===== */
+// intro: 18 úloh na úlohu 4 (8 b) a matici v 1D poli z úlohy 6: všechny diagonály a trojúhelníky, obvod, součty řádků, symetrie, transpozice a alokace matice. Testy zkouší matice řádu 1 až 5.
+const pr=a=>a.map(x=>x+' ').join('');
+const MOut=(fn,k,rev,args)=>[1,2,3,4,5].map(n=>{const M=MAT(n);return T.out(fn,args?args(n,M):[n,M],pr(regionOut(k,n,rev,M)),`n = ${n}`);});
+const flat=M=>M.reduce((a,r)=>a.concat(r),[]);
+const S5=(id,o)=>Object.assign({id,kind:'dopln',slot:4},o);
+
+window.SBIRKA=[
+ S5('s1',{lvl:1,title:'Hlavní diagonála shora dolů',task:'Vypiš prvky hlavní diagonály od levého horního rohu.',
+  code:'void mainDiag(int n, int a[n][n])\n{\n    for (int i = ⟦0⟧)\n        printf("%d ", ⟦1⟧);\n}',blanks:[{sol:'0; i < n; i++',w:18},{sol:'a[i][i]',w:10}],tests:MOut('mainDiag','main',false)}),
+ S5('s2',{lvl:2,title:'Vedlejší diagonála zdola nahoru',task:'Vypiš prvky vedlejší diagonály od levého dolního rohu (poslední řádek) nahoru. Pro 3×3 (1…9) → <code>7 5 3</code>.',
+  code:'void antiDiagUp(int n, int a[n][n])\n{\n    for (int row = ⟦0⟧; ⟦1⟧; row--)\n        printf("%d ", a[row][⟦2⟧]);\n}',blanks:[{sol:'n - 1',w:7},{sol:'row >= 0',w:10},{sol:'n - 1 - row',w:12}],
+  hints:['Na vedlejší diagonále platí <code>row + col == n - 1</code>.'],tests:MOut('antiDiagUp','anti',true)}),
+ S5('s3',{lvl:2,title:'Pod hlavní diagonálou',task:'Vypiš prvky ostře pod hlavní diagonálou po řádcích zleva doprava. Pro 3×3 (1…9) → <code>4 7 8</code>.',
+  code:'void belowMain(int n, int a[n][n])\n{\n    for (int row = ⟦0⟧; row < n; row++)\n        for (int col = 0; ⟦1⟧; col++)\n            printf("%d ", a[row][col]);\n}',blanks:[{sol:'1',w:4},{sol:'col < row',w:10}],
+  hints:['Pod hlavní diagonálou je <code>col &lt; row</code>. První řádek tam nemá nic.'],tests:MOut('belowMain','loM',false)}),
+ S5('s4',{lvl:2,title:'Pod vedlejší diagonálou',task:'Vypiš prvky ostře pod vedlejší diagonálou po řádcích zleva doprava. Pro 3×3 (1…9) → <code>6 8 9</code>.',
+  code:'void belowAnti(int n, int a[n][n])\n{\n    for (int row = 1; row < n; row++)\n        for (int col = ⟦0⟧; ⟦1⟧; col++)\n            printf("%d ", a[row][col]);\n}',blanks:[{sol:'n - row',w:9},{sol:'col < n',w:9}],
+  hints:['Pod vedlejší diagonálou platí <code>row + col &gt; n - 1</code>, tedy <code>col &gt;= n - row</code>.'],tests:MOut('belowAnti','loA',false)}),
+ S5('s5',{lvl:2,title:'Nad hlavní diagonálou pozpátku',task:'Vypiš prvky ostře nad hlavní diagonálou v opačném pořadí (od posledního řádku, zprava doleva). Pro 3×3 (1…9) → <code>6 3 2</code>.',
+  code:'void aboveMainRev(int n, int a[n][n])\n{\n    for (int row = ⟦0⟧; row >= 0; row--)\n        for (int col = ⟦1⟧; ⟦2⟧; col--)\n            printf("%d ", a[row][col]);\n}',blanks:[{sol:'n - 1',w:7},{sol:'n - 1',w:7},{sol:'col > row',w:10}],tests:MOut('aboveMainRev','upM',true)}),
+ S5('s6',{lvl:1,title:'Horní trojúhelník včetně hlavní diagonály',task:'Vypiš prvky na hlavní diagonále a nad ní, po řádcích zleva doprava. Pro 3×3 (1…9) → <code>1 2 3 5 6 9</code>.',
+  code:'void upperTri(int n, int a[n][n])\n{\n    for (int row = 0; row < n; row++)\n        for (int col = ⟦0⟧; col < n; col++)\n            printf("%d ", a[row][col]);\n}',blanks:[{sol:'row',w:6}],tests:MOut('upperTri','upMi',false)}),
+ S5('s7',{lvl:2,kind:'napis',title:'Obě diagonály, průsečík jednou (celá funkce)',task:'Vypiš prvky hlavní i vedlejší diagonály po řádcích zleva doprava, každý prvek jen jednou. Pro 3×3 (1…9) → <code>1 3 5 7 9</code>.',
+  code:'void bothDiags(int n, int a[n][n])\n{\n⟦0⟧\n}',blanks:[{area:true,rows:5,sol:'    for (int row = 0; row < n; row++)\n        for (int col = 0; col < n; col++)\n            if (col == row || col == n - 1 - row)\n                printf("%d ", a[row][col]);'}],
+  hints:['Nejjednodušší je projít celou matici a vypsat prvek, když leží na jedné z diagonál. Podmínka s <code>||</code> zajistí, že se průsečík vypíše jen jednou.'],tests:MOut('bothDiags','both',false)}),
+ S5('s8',{lvl:2,kind:'napis',title:'Obvod matice po řádcích',task:'Vypiš prvky na okraji matice (první a poslední řádek, první a poslední sloupec) po řádcích zleva doprava. Pro 3×3 (1…9) → <code>1 2 3 4 6 7 8 9</code>.',
+  code:'void border(int n, int a[n][n])\n{\n⟦0⟧\n}',blanks:[{area:true,rows:5,sol:'    for (int row = 0; row < n; row++)\n        for (int col = 0; col < n; col++)\n            if (row == 0 || row == n - 1 || col == 0 || col == n - 1)\n                printf("%d ", a[row][col]);'}],
+  tests:[1,2,3,4,5].map(n=>{const M=MAT(n);const e=[];for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(r===0||r===n-1||c===0||c===n-1)e.push(M[r][c]);return T.out('border',[n,M],pr(e),`n = ${n}`);})}),
+ S5('s9',{lvl:1,kind:'napis',title:'Součty řádků',task:'Do pole <code>sums</code> zapiš součet každého řádku matice (sums[i] = součet i-tého řádku).',
+  code:'void rowSums(int n, int a[n][n], int sums[])\n{\n⟦0⟧\n}',blanks:[{area:true,rows:6,sol:'    for (int row = 0; row < n; row++) {\n        sums[row] = 0;\n        for (int col = 0; col < n; col++)\n            sums[row] += a[row][col];\n    }'}],
+  hints:['Součet každého řádku musí začít od nuly: vynuluj <code>sums[row]</code> před vnitřním cyklem.'],
+  tests:[1,2,3,4].map(n=>R=>{const M=MAT(n);const s=new Array(n).fill(-777);const r=R.call('rowSums',[n,M,s]);if(r.error)return [false,`n = ${n} → běhová chyba: `+esc(r.error)];const e=M.map(row=>row.reduce((x,y)=>x+y,0));return [eqArr(s,e),`n = ${n} → ${showArr(s)}`+(eqArr(s,e)?'':', správně '+showArr(e))];})}),
+ S5('s10',{lvl:2,kind:'napis',title:'Je matice symetrická?',task:'Vrať true, když a[i][j] == a[j][i] pro všechna i, j.',
+  code:'bool isSymmetric(int n, int a[n][n])\n{\n⟦0⟧\n}',blanks:[{area:true,rows:6,sol:'    for (int row = 0; row < n; row++)\n        for (int col = row + 1; col < n; col++)\n            if (a[row][col] != a[col][row])\n                return false;\n    return true;'}],
+  hints:['Stačí projít jen prvky nad hlavní diagonálou a porovnat je se zrcadlovými.'],
+  tests:[[[[1,2],[2,1]],true],[[[1,2],[3,1]],false],[[[5]],true],[[[1,2,3],[2,5,6],[3,6,9]],true],[[[1,2,3],[2,5,6],[3,7,9]],false]].map(([M,e])=>T.ret('isSymmetric',[M.length,M],e?1:0,M.map(r=>r.join(' ')).join(' / '),BOOLS))}),
+ S5('s11',{lvl:2,kind:'napis',title:'Maximum v každém sloupci',task:'Do pole <code>mx</code> zapiš největší prvek každého sloupce (mx[c] = max sloupce c).',
+  code:'void colMax(int n, int a[n][n], int mx[])\n{\n⟦0⟧\n}',blanks:[{area:true,rows:7,sol:'    for (int col = 0; col < n; col++) {\n        mx[col] = a[0][col];\n        for (int row = 1; row < n; row++)\n            if (a[row][col] > mx[col])\n                mx[col] = a[row][col];\n    }'}],
+  hints:['Vnější cyklus jde přes sloupce, vnitřní přes řádky.','Kandidáta inicializuj prvkem matice (a[0][col]), ne nulou: matice může mít jen záporné prvky.'],
+  tests:[[[3,-1],[2,-5]],[[-4,-2,-8],[-1,-9,-3],[-7,-6,-5]],[[7]]].map(M=>R=>{const n=M.length;const s=new Array(n).fill(-777);const r=R.call('colMax',[n,M,s]);if(r.error)return [false,'běhová chyba: '+esc(r.error)];const e=M[0].map((_,c)=>Math.max(...M.map(row=>row[c])));return [eqArr(s,e),M.map(r=>r.join(' ')).join(' / ')+' → '+showArr(s)+(eqArr(s,e)?'':', správně '+showArr(e))];})}),
+ S5('s12',{lvl:1,slot:6,title:'Stopa matice v 1D poli',task:'Matice řádu n je uložena po řádcích v 1D poli <code>m</code>. Vrať součet prvků na hlavní diagonále.',
+  code:'int trace(const int *m, int n)\n{\n    int s = 0;\n    for (int i = 0; i < n; i++)\n        s += m[⟦0⟧];\n    return s;\n}',blanks:[{sol:'i * n + i',w:12}],
+  hints:['Prvek [r][c] je na indexu <code>r * n + c</code>.'],
+  tests:[1,2,3,4].map(n=>{const M=MAT(n);return T.ret('trace',[flat(M),n],M.reduce((s,r,i)=>s+r[i],0),`n = ${n}`);})}),
+ S5('s13',{lvl:2,slot:6,kind:'napis',title:'Ukazatel na prvek [r][c] v 1D poli',task:'Matice <code>rows × cols</code> je uložena po řádcích v 1D poli. Vrať <b>ukazatel</b> na prvek v řádku r a sloupci c (matice nemusí být čtvercová).',
+  code:'int *at(int *m, int cols, int r, int c)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:2,sol:'    return m + r * cols + c;'}],
+  hints:['Ukazatel = začátek pole + index. Index prvku je <code>r * cols + c</code> (násobí se počtem <b>sloupců</b>).','Alternativa: <code>&amp;m[r * cols + c]</code>.'],
+  tests:[[2,3,1,2],[3,2,2,1],[1,4,0,3],[3,3,0,0]].map(([rows,cols,r,c])=>R=>{const m=Array.from({length:rows*cols},(_,i)=>i*10);const res=R.call('at',[m,cols,r,c]);if(res.error)return [false,'běhová chyba: '+esc(res.error)];const p=res.r;const ok=p&&MiniC.isP(p)&&p.base===m&&p.key===r*cols+c;const ok2=ok||(p===m&&r*cols+c===0);return [ok2,`${rows}×${cols}, [${r}][${c}] → `+(ok2?'index '+(r*cols+c):'ukazuje '+(p&&MiniC.isP(p)?'na index '+p.key:'jinam')+', správně index '+(r*cols+c))];})}),
+ S5('s14',{lvl:2,slot:6,kind:'napis',title:'Alokuj nulovou matici v 1D poli',task:'Alokuj data matice <code>rows × cols</code> a všechny prvky nastav na 0. Při chybě alokace vrať matici s <code>data = NULL</code> a rozměry 0.',types:['Matrix'],
+  code:'typedef struct {\n    int *data;      // prvky po řádcích\n    unsigned rows;\n    unsigned cols;\n} Matrix;\n\nMatrix mkZero(unsigned rows, unsigned cols)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:11,sol:'    Matrix m;\n    m.rows = rows;\n    m.cols = cols;\n    m.data = malloc(rows * cols * sizeof(int));\n    if (m.data == NULL) {\n        m.rows = m.cols = 0;\n        return m;\n    }\n    for (unsigned i = 0; i < rows * cols; i++)\n        m.data[i] = 0;\n    return m;'}],
+  hints:['malloc bere počet <b>bajtů</b>: <code>rows * cols * sizeof(int)</code>.','Po malloc vždy kontrola NULL. Vynulovat můžeš jedním cyklem přes všech rows · cols prvků (nebo použij calloc).'],
+  tests:[R=>{const ok=/sizeof\s*\(\s*(int|\*\s*m\.data|m\.data\s*\[\s*0\s*\])\s*\)/.test(R.user);return [ok,ok?'malloc/calloc počítá s velikostí prvku ✓':'malloc bere počet BAJTŮ: chybí <code>* sizeof(int)</code>'];},...[[2,3],[1,1],[3,2]].map(([r,c])=>R=>{const res=R.call('mkZero',[r,c]);if(res.error)return [false,'běhová chyba: '+esc(res.error)];const m=res.r;const d=m&&(Array.isArray(m.data)?m.data.slice(0,r*c):m.data&&m.data.__blk?[m.data[0]]:null);const ok=d&&d.length===r*c&&d.every(x=>x===0)&&m.rows===r&&m.cols===c;return [ok,`${r}×${c} → `+(ok?'rozměry sedí, prvky jsou 0':'data nebo rozměry nesedí')];})]}),
+ S5('s15',{lvl:3,slot:6,kind:'napis',title:'Transponuj matici do nového 1D pole',task:'Matice <code>rows × cols</code> je po řádcích v poli <code>src</code>. Zapiš do <code>dst</code> její transpozici (matice cols × rows, také po řádcích).',
+  code:'void transpose(const int *src, int *dst, int rows, int cols)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:4,sol:'    for (int r = 0; r < rows; r++)\n        for (int c = 0; c < cols; c++)\n            dst[c * rows + r] = src[r * cols + c];'}],
+  hints:['Prvek [r][c] původní matice je v transpozici na pozici [c][r].','V dst má řádek délku <code>rows</code>, takže index [c][r] je <code>c * rows + r</code>.'],
+  tests:[[2,3],[3,2],[1,4],[3,3]].map(([rows,cols])=>R=>{const s=Array.from({length:rows*cols},(_,i)=>i+1);const d=new Array(rows*cols).fill(0);const r=R.call('transpose',[s,d,rows,cols]);if(r.error)return [false,'běhová chyba: '+esc(r.error)];const e=[];for(let c=0;c<cols;c++)for(let q=0;q<rows;q++)e.push(s[q*cols+c]);return [eqArr(d,e),`${rows}×${cols} → ${showArr(d)}`+(eqArr(d,e)?'':', správně '+showArr(e))];})}),
+ S5('s16',{lvl:2,kind:'napis',title:'Matice krát vektor',task:'Spočítej <code>y = A · x</code> pro čtvercovou matici A řádu n: y[i] je součet a[i][j] · x[j] přes j.',
+  code:'void mulVec(int n, double a[n][n], const double x[], double y[])\n{\n⟦0⟧\n}',blanks:[{area:true,rows:6,sol:'    for (int i = 0; i < n; i++) {\n        y[i] = 0;\n        for (int j = 0; j < n; j++)\n            y[i] += a[i][j] * x[j];\n    }'}],
+  tests:[[[[1,2],[3,4]],[1,1]],[[[2,0,0],[0,2,0],[0,0,2]],[1,2,3]],[[[0.5]],[4]]].map(([M,x])=>R=>{const n=M.length;const y=new Array(n).fill(-777);const r=R.call('mulVec',[n,M.map(r=>r.slice()),x.slice(),y]);if(r.error)return [false,'běhová chyba: '+esc(r.error)];const g=y.map(v=>v===undefined?NaN:MiniC.num(v));const e=M.map(row=>row.reduce((s,v,j)=>s+v*x[j],0));const ok=g.every((v,i)=>Math.abs(v-e[i])<1e-9);return [ok,`A · ${showArr(x)} → ${showArr(g)}`+(ok?'':', správně '+showArr(e))];})}),
+ {id:'s17',kind:'oprav',lvl:1,slot:4,title:'Oprav výpis vedlejší diagonály',task:'Funkce má vypsat vedlejší diagonálu shora dolů, ale sahá mimo matici. Oprav ji.',
+  code:'⟦0⟧',blanks:[{area:true,rows:5,init:'void antiDiag(int n, int a[n][n])\n{\n    for (int i = 0; i < n; i++)\n        printf("%d ", a[i][n - i]);\n}',sol:'void antiDiag(int n, int a[n][n])\n{\n    for (int i = 0; i < n; i++)\n        printf("%d ", a[i][n - 1 - i]);\n}'}],
+  hints:['Pro i = 0 má být sloupec poslední, tedy n − 1.'],tests:MOut('antiDiag','anti',false)},
+ {id:'s18',kind:'oprav',lvl:2,slot:4,title:'Oprav výpis nad vedlejší diagonálou',task:'Funkce má vypsat prvky <b>ostře</b> nad vedlejší diagonálou (po řádcích). Vypisuje ale i diagonálu samotnou. Oprav meze.',
+  code:'⟦0⟧',blanks:[{area:true,rows:7,init:'void aboveAnti(int n, int a[n][n])\n{\n    for (int row = 0; row < n; row++)\n        for (int col = 0; col < n - row; col++)\n            printf("%d ", a[row][col]);\n}',sol:'void aboveAnti(int n, int a[n][n])\n{\n    for (int row = 0; row < n - 1; row++)\n        for (int col = 0; col < n - 1 - row; col++)\n            printf("%d ", a[row][col]);\n}'}],
+  hints:['Prvek leží na vedlejší diagonále, když <code>col == n - 1 - row</code>. Ostře nad ní je <code>col &lt; n - 1 - row</code>.'],tests:MOut('aboveAnti','upA',false)},
 ];
 
 return window;})();
@@ -3035,6 +3223,63 @@ window.QUIZ=[
  {q:'Proč je v řazení vkládáním podmínka <code>j &gt;= 0 &amp;&amp; a[j] &gt; x</code> v tomto pořadí?',o:['je to rychlejší','zkrácené vyhodnocení zabrání čtení a[−1]','kvůli stabilitě','je to jedno'],a:1,e:'Když j = −1, levá část je nepravda a a[j] se vůbec nevyhodnotí.'},
 ];
 
+
+/* ===== Sbírka úloh: kapitola 8 (vyhledávání a řazení) ===== */
+// intro: 14 úloh hlavně ve stylu „oprav chybu v kódu“ (zkouška 2025/26 měla binary_search): klasické chyby o jedničku v binárním vyhledávání a v řadicích algoritmech, plus vyhledávání se zarážkou a dolní mez.
+const sorted=a=>a.slice().sort((x,y)=>x-y);
+const SORTCASES=[[5,2,9,1,5,6],[1,2,3],[3,2,1],[7],[],[-1,-5,0,-5]];
+const sortT=(fn,desc)=>SORTCASES.map(a=>R=>{const x=a.slice();const r=R.call(fn,[x,a.length]);if(r.error)return [false,showArr(a)+' → běhová chyba: '+esc(r.error)];const e=desc?sorted(a).reverse():sorted(a);return [eqArr(x,e),showArr(a)+' → '+showArr(x)+(eqArr(x,e)?'':', správně '+showArr(e))];});
+const BS=[[[1,3,5,7,9,11],7],[[1,3,5,7,9,11],1],[[1,3,5,7,9,11],11],[[1,3,5,7,9,11],4],[[1,3,5,7,9,11],12],[[2],2],[[2],1],[[],5]];
+const bsT=fn=>BS.map(([a,x])=>T.ret(fn,[a,a.length,x],a.indexOf(x),`${showArr(a)}, hledám ${x}`));
+const OP=(id,o)=>Object.assign({id,kind:'oprav',slot:4,code:'⟦0⟧'},o);
+
+window.SBIRKA=[
+ OP('s1',{lvl:2,title:'binary_search: chybí poslední prvek',task:'Funkce vrací index prvku x v seřazeném poli, nebo −1. Pro některé prvky (na kraji pole) ale vrací −1, i když v poli jsou. Oprav ji.',
+  blanks:[{area:true,rows:14,init:'int binary_search(const int arr[], int n, int x)\n{\n    int lo = 0, hi = n - 1;\n    while (lo < hi) {\n        int mid = (lo + hi) / 2;\n        if (arr[mid] == x)\n            return mid;\n        if (arr[mid] < x)\n            lo = mid + 1;\n        else\n            hi = mid - 1;\n    }\n    return -1;\n}',sol:'int binary_search(const int arr[], int n, int x)\n{\n    int lo = 0, hi = n - 1;\n    while (lo <= hi) {\n        int mid = (lo + hi) / 2;\n        if (arr[mid] == x)\n            return mid;\n        if (arr[mid] < x)\n            lo = mid + 1;\n        else\n            hi = mid - 1;\n    }\n    return -1;\n}'}],
+  hints:['S <code>hi = n - 1</code> je interval uzavřený ⟨lo, hi⟩. Kdy v něm ještě zbývá jeden prvek?','Když lo == hi, prvek arr[lo] se ještě nezkontroloval.'],tests:bsT('binary_search')}),
+ OP('s2',{lvl:2,title:'binary_search: zacyklení',task:'Funkce se pro některé vstupy zacyklí. Oprav ji, aby vracela index x, nebo −1.',
+  blanks:[{area:true,rows:14,init:'int binary_search(const int arr[], int n, int x)\n{\n    int lo = 0, hi = n - 1;\n    while (lo <= hi) {\n        int mid = (lo + hi) / 2;\n        if (arr[mid] == x)\n            return mid;\n        if (arr[mid] < x)\n            lo = mid;\n        else\n            hi = mid;\n    }\n    return -1;\n}',sol:'int binary_search(const int arr[], int n, int x)\n{\n    int lo = 0, hi = n - 1;\n    while (lo <= hi) {\n        int mid = (lo + hi) / 2;\n        if (arr[mid] == x)\n            return mid;\n        if (arr[mid] < x)\n            lo = mid + 1;\n        else\n            hi = mid - 1;\n    }\n    return -1;\n}'}],
+  hints:['Když lo == hi == mid a prvek nesedí, interval se nezmenší.','arr[mid] už je zkontrolovaný, nové meze ho musí vynechat: mid + 1 a mid − 1.'],tests:bsT('binary_search')}),
+ OP('s3',{lvl:1,title:'binary_search: obrácené porovnání',task:'Funkce najde jen prostřední prvek, jinak vrací −1. Oprav ji.',
+  blanks:[{area:true,rows:14,init:'int binary_search(const int arr[], int n, int x)\n{\n    int lo = 0, hi = n - 1;\n    while (lo <= hi) {\n        int mid = (lo + hi) / 2;\n        if (arr[mid] == x)\n            return mid;\n        if (arr[mid] > x)\n            lo = mid + 1;\n        else\n            hi = mid - 1;\n    }\n    return -1;\n}',sol:'int binary_search(const int arr[], int n, int x)\n{\n    int lo = 0, hi = n - 1;\n    while (lo <= hi) {\n        int mid = (lo + hi) / 2;\n        if (arr[mid] == x)\n            return mid;\n        if (arr[mid] < x)\n            lo = mid + 1;\n        else\n            hi = mid - 1;\n    }\n    return -1;\n}'}],
+  hints:['Je-li prostřední prvek menší než x, leží x vpravo. Kterou mez je pak potřeba posunout?'],tests:bsT('binary_search')}),
+ OP('s4',{lvl:2,title:'Bublinkové řazení: čtení za koncem',task:'Řazení funguje, ale valgrind hlásí čtení mimo pole a výsledek někdy obsahuje cizí hodnotu. Oprav meze.',
+  blanks:[{area:true,rows:12,init:'void bubble(int a[], int n)\n{\n    for (int i = 0; i < n - 1; i++)\n        for (int j = 0; j < n - i; j++)\n            if (a[j] > a[j + 1]) {\n                int t = a[j];\n                a[j] = a[j + 1];\n                a[j + 1] = t;\n            }\n}',sol:'void bubble(int a[], int n)\n{\n    for (int i = 0; i < n - 1; i++)\n        for (int j = 0; j < n - 1 - i; j++)\n            if (a[j] > a[j + 1]) {\n                int t = a[j];\n                a[j] = a[j + 1];\n                a[j + 1] = t;\n            }\n}'}],
+  hints:['Pro i = 0 je poslední j = n − 1 a čte se <code>a[n]</code>.'],tests:sortT('bubble')}),
+ OP('s5',{lvl:2,title:'Řazení výběrem: špatné minimum',task:'Řazení výběrem dává špatné pořadí. Najdi chybu a oprav ji.',
+  blanks:[{area:true,rows:13,init:'void selection(int a[], int n)\n{\n    int min = 0;\n    for (int i = 0; i < n - 1; i++) {\n        for (int j = i + 1; j < n; j++)\n            if (a[j] < a[min])\n                min = j;\n        int t = a[i];\n        a[i] = a[min];\n        a[min] = t;\n    }\n}',sol:'void selection(int a[], int n)\n{\n    for (int i = 0; i < n - 1; i++) {\n        int min = i;\n        for (int j = i + 1; j < n; j++)\n            if (a[j] < a[min])\n                min = j;\n        int t = a[i];\n        a[i] = a[min];\n        a[min] = t;\n    }\n}'}],
+  hints:['Odkud se hledá minimum ve druhém průchodu? Index <code>min</code> musí v každém průchodu začít na <code>i</code>.'],tests:sortT('selection')}),
+ OP('s6',{lvl:2,title:'Řazení vkládáním: pořadí podmínek',task:'Řazení vkládáním občas spadne (čtení a[−1]). Oprav podmínku cyklu.',
+  blanks:[{area:true,rows:12,init:'void insertion(int a[], int n)\n{\n    for (int i = 1; i < n; i++) {\n        int x = a[i];\n        int j = i - 1;\n        while (a[j] > x && j >= 0) {\n            a[j + 1] = a[j];\n            j--;\n        }\n        a[j + 1] = x;\n    }\n}',sol:'void insertion(int a[], int n)\n{\n    for (int i = 1; i < n; i++) {\n        int x = a[i];\n        int j = i - 1;\n        while (j >= 0 && a[j] > x) {\n            a[j + 1] = a[j];\n            j--;\n        }\n        a[j + 1] = x;\n    }\n}'}],
+  hints:['&& vyhodnocuje zleva a zkrátí se, jakmile je levá část nepravdivá. Která kontrola musí být první?'],tests:sortT('insertion')}),
+ OP('s7',{lvl:1,title:'Lineární vyhledávání: předčasný return',task:'Funkce má vrátit index prvního výskytu x, nebo −1. Najde ale jen prvek na indexu 0. Oprav ji.',
+  blanks:[{area:true,rows:9,init:'int find(const int a[], int n, int x)\n{\n    for (int i = 0; i < n; i++) {\n        if (a[i] == x)\n            return i;\n        else\n            return -1;\n    }\n    return -1;\n}',sol:'int find(const int a[], int n, int x)\n{\n    for (int i = 0; i < n; i++) {\n        if (a[i] == x)\n            return i;\n    }\n    return -1;\n}'}],
+  hints:['O tom, že prvek v poli není, víš až po projití <b>celého</b> pole.'],tests:[[[4,7,9,7],7,1],[[4,7,9],4,0],[[4,7,9],5,-1],[[],1,-1]].map(([a,x,e])=>T.ret('find',[a,a.length,x],e,`${showArr(a)}, x = ${x}`))}),
+ {id:'s8',kind:'napis',lvl:1,slot:4,title:'Index posledního výskytu',task:'Vrať index <b>posledního</b> výskytu x v poli, nebo −1.',code:'int findLast(const int a[], int n, int x)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:5,sol:'    for (int i = n - 1; i >= 0; i--)\n        if (a[i] == x)\n            return i;\n    return -1;'}],
+  hints:['Procházej od konce a vrať první nalezený.'],tests:[[[4,7,9,7],7,3],[[4,7,9],4,0],[[4,7,9],5,-1],[[],1,-1]].map(([a,x,e])=>T.ret('findLast',[a,a.length,x],e,`${showArr(a)}, x = ${x}`))},
+ {id:'s9',kind:'napis',lvl:2,slot:4,title:'Vyhledávání se zarážkou',task:'Pole má kapacitu n + 1. Na index n vlož hledanou hodnotu jako <b>zarážku</b>; pak hledej cyklem bez kontroly konce pole. Vrať index x, nebo −1, když se našla jen zarážka.',
+  code:'int findSentinel(int a[], int n, int x)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:7,sol:'    a[n] = x;\n    int i = 0;\n    while (a[i] != x)\n        i++;\n    return i < n ? i : -1;'}],
+  hints:['Výhoda zarážky: v cyklu je jen jedna podmínka (<code>a[i] != x</code>), cyklus vždy skončí nejpozději na indexu n.'],
+  tests:[...[[[4,7,9],7,1],[[4,7,9],5,-1],[[],2,-1],[[3,3],3,0]].map(([a,x,e])=>R=>{const arr=a.concat([0]);const r=R.call('findSentinel',[arr,a.length,x]);if(r.error)return [false,'běhová chyba: '+esc(r.error)];return [r.r===e,`${showArr(a)}, x = ${x} → ${r.r}`+(r.r===e?'':', správně '+e)];}),R=>{const ok=!/for\s*\(|&&/.test(R.user);return [ok,ok?'cyklus nemá kontrolu konce pole ✓':'se zarážkou nepotřebuješ v cyklu kontrolu i &lt; n'];}]},
+ {id:'s10',kind:'napis',lvl:3,slot:4,title:'Dolní mez binárním vyhledáváním',task:'V seřazeném poli vrať index prvního prvku, který je <b>větší nebo roven</b> x. Když takový není, vrať n. Složitost musí být logaritmická.',
+  code:'int lowerBound(const int a[], int n, int x)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:10,sol:'    int lo = 0, hi = n;\n    while (lo < hi) {\n        int mid = (lo + hi) / 2;\n        if (a[mid] < x)\n            lo = mid + 1;\n        else\n            hi = mid;\n    }\n    return lo;'}],
+  hints:['Polootevřený interval [lo, hi) s hi = n: odpověď vždy leží v něm.','Je-li a[mid] &lt; x, odpověď je vpravo od mid (lo = mid + 1). Jinak může být přímo mid (hi = mid).'],
+  tests:[...[[[1,3,3,5],3,1],[[1,3,3,5],4,3],[[1,3,3,5],0,0],[[1,3,3,5],9,4],[[],1,0]].map(([a,x,e])=>T.ret('lowerBound',[a,a.length,x],e,`${showArr(a)}, x = ${x}`)),R=>{const a=Array.from({length:200},(_,i)=>i*2);const r=R.call('lowerBound',[a,200,151]);if(r.error)return [false,'běhová chyba: '+esc(r.error)];const ok=r.r===76&&r.M.steps<200;return [ok,'pole 200 prvků → '+(ok?'logaritmický počet kroků ✓':r.r!==76?'špatný výsledek':'příliš mnoho kroků, je to lineární průchod?')];}]},
+ {id:'s11',kind:'napis',lvl:1,slot:4,title:'Je pole seřazené?',task:'Vrať true, když je pole seřazené neklesajícím způsobem.',code:'bool isSorted(const int a[], int n)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:5,sol:'    for (int i = 1; i < n; i++)\n        if (a[i - 1] > a[i])\n            return false;\n    return true;'}],
+  tests:[[[1,2,2,5],1],[[3,1],0],[[],1],[[4],1],[[1,2,3,0],0]].map(([a,e])=>T.ret('isSorted',[a,a.length],e,showArr(a),BOOLS))},
+ {id:'s12',kind:'napis',lvl:2,slot:4,title:'Bublinkové řazení sestupně s předčasným koncem',task:'Seřaď pole <b>sestupně</b>. Když v průchodu nedošlo k žádné výměně, skonči (pole už je seřazené).',code:'void bubbleDesc(int a[], int n)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:14,sol:'    for (int i = 0; i < n - 1; i++) {\n        bool swapped = false;\n        for (int j = 0; j < n - 1 - i; j++) {\n            if (a[j] < a[j + 1]) {\n                int t = a[j];\n                a[j] = a[j + 1];\n                a[j + 1] = t;\n                swapped = true;\n            }\n        }\n        if (!swapped)\n            break;\n    }'}],
+  hints:['Sestupně = prohazuj, když je levý prvek <b>menší</b>.','Příznak <code>swapped</code> nuluj na začátku každého průchodu.'],
+  tests:[...sortT('bubbleDesc',true),R=>{const a=[9,8,7,6,5,4,3,2,1,0];const r=R.call('bubbleDesc',[a,10]);if(r.error)return [false,'běhová chyba: '+esc(r.error)];const ok=r.M.steps<80;return [ok,'už seřazené pole → '+(ok?'skončí po prvním průchodu ✓':'prochází zbytečně dál, chybí předčasný konec')];}]},
+ {id:'s13',kind:'napis',lvl:2,slot:4,title:'Řazení struktur podle klíče',task:'Seřaď pole studentů vzestupně podle bodů <code>points</code> (můžeš použít libovolný jednoduchý algoritmus). Při stejných bodech zachovej původní pořadí (stabilní řazení, např. vkládáním).',types:['Student'],
+  code:'typedef struct {\n    char name[20];\n    int points;\n} Student;\n\nvoid sortStudents(Student s[], int n)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:11,sol:'    for (int i = 1; i < n; i++) {\n        Student x = s[i];\n        int j = i - 1;\n        while (j >= 0 && s[j].points > x.points) {\n            s[j + 1] = s[j];\n            j--;\n        }\n        s[j + 1] = x;\n    }'}],
+  hints:['Struktury jde přiřazovat celé: <code>Student x = s[i];</code>.','Stabilita: posouvej jen prvky s <b>ostře</b> větším klíčem.'],
+  tests:[[['Ema',5],['Ota',3],['Eva',5],['Ivo',1]],[['A',1]],[['B',2],['A',2]],[]].map(v=>R=>{const arr=v.map(([name,points])=>({name,points}));const r=R.call('sortStudents',[arr,v.length]);if(r.error)return [false,'běhová chyba: '+esc(r.error)];const g=arr.map(x=>x.name);const e=v.map((x,i)=>[x,i]).sort((a,b)=>a[0][1]-b[0][1]||a[1]-b[1]).map(x=>x[0][0]);return [eqArr(g,e),(v.length?v.map(x=>x[0]+' '+x[1]).join(', '):'prázdné')+' → '+g.join(', ')+(eqArr(g,e)?'':'; správně '+e.join(', '))];})},
+ {id:'s14',kind:'napis',lvl:3,slot:4,title:'Počet výskytů v seřazeném poli',task:'Pole je seřazené. Vrať počet výskytů x v logaritmickém čase: najdi první a první větší index binárním vyhledáváním (pomocná funkce <code>lb</code> vrací první index s a[i] ≥ x).',
+  code:'int lb(const int a[], int n, int x)\n{\n    int lo = 0, hi = n;\n    while (lo < hi) {\n        int mid = (lo + hi) / 2;\n        if (a[mid] < x) lo = mid + 1; else hi = mid;\n    }\n    return lo;\n}\n\nint countSorted(const int a[], int n, int x)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:2,sol:'    return lb(a, n, x + 1) - lb(a, n, x);'}],
+  hints:['Všechny výskyty x leží na indexech od lb(x) do lb(x + 1) − 1.'],
+  tests:[[[1,3,3,3,5],3,3],[[1,3,3,3,5],4,0],[[2,2],2,2],[[],1,0]].map(([a,x,e])=>T.ret('countSorted',[a,a.length,x],e,`${showArr(a)}, x = ${x}`))},
+];
+
 return window;})();
 BANK[9]=(function(){const window={};
 
@@ -3228,6 +3473,63 @@ window.QUIZ=[
  {q:'Validace odpovídá na otázku:',o:['Děláme systém správně?','Děláme správný systém?','Je kód bez varování?','Prošly všechny testy?'],a:1,e:'Validace: děláme správný systém (to, co uživatel potřebuje)? Verifikace: děláme systém správně (podle specifikace)?'},
 ];
 
+
+/* ===== Sbírka úloh: kapitola 9 (jednotkové testy a ladění) ===== */
+// intro: 10 úloh na úlohu 7 (4 b): napiš jednotkový test podle specifikace, bez if a bez ternárního operátoru. Test se spustí proti správné funkci (musí projít) a proti několika chybným verzím (musí je odhalit). Každá kontrola vypíše 1 nebo 0, nebo použij assert.
+const TST=(id,o)=>Object.assign({id,kind:'napis',slot:7,forbid:{'if':'if','?':'ternární operátor'},code:'int main(void)\n{\n'+(o.setup||'')+'⟦0⟧\n    return 0;\n}'},o,{blanks:[{area:true,rows:o.rows||5,sol:o.sol}]});
+const mut=(base,a,b,label,extra={})=>Object.assign({label,impl:base.replace(a,b)},extra);
+const MAX_OK='int max3(int a, int b, int c)\n{\n    int m = a;\n    if (b > m) m = b;\n    if (c > m) m = c;\n    return m;\n}';
+const CNT_OK='int count_neg(const int *arr, int n)\n{\n    int c = 0;\n    for (int i = 0; i < n; i++)\n        c += arr[i] < 0;\n    return c;\n}';
+const GR_OK='char grade(int points)\n{\n    if (points >= 90) return \'A\';\n    if (points >= 80) return \'B\';\n    if (points >= 50) return \'E\';\n    return \'F\';\n}';
+const ISUP_OK='bool all_upper(const char *s)\n{\n    for (int i = 0; s[i] != \'\\0\'; i++)\n        if (s[i] < \'A\' || s[i] > \'Z\')\n            return false;\n    return true;\n}';
+const AVG_OK='double average(const int *arr, int n)\n{\n    if (n <= 0)\n        return 0.0;\n    int s = 0;\n    for (int i = 0; i < n; i++)\n        s += arr[i];\n    return (double)s / n;\n}';
+const IDX_OK='int index_of(const int *arr, int n, int x)\n{\n    for (int i = 0; i < n; i++)\n        if (arr[i] == x)\n            return i;\n    return -1;\n}';
+const LEAP_OK='int is_leap(int y)\n{\n    return (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;\n}';
+const CLAMP_OK='int clamp(int x, int lo, int hi)\n{\n    if (x < lo) return lo;\n    if (x > hi) return hi;\n    return x;\n}';
+
+window.SBIRKA=[
+ TST('s1',{lvl:1,title:'Test pro max3',task:'<code>max3(a, b, c)</code> vrací největší ze tří čísel. Napiš testy, které odhalí chybné verze (zkus maximum na každé pozici).',prelude:MAX_OK,
+  sol:'    printf("%d\\n", max3(9, 2, 3) == 9);\n    printf("%d\\n", max3(1, 9, 3) == 9);\n    printf("%d\\n", max3(1, 2, 9) == 9);',
+  hints:['Chybná verze může zapomenout na jeden z parametrů. Dej maximum jednou na první, jednou na druhé a jednou na třetí místo.'],
+  tests:mutTests(MAX_OK,[mut(MAX_OK,'    if (c > m) m = c;\n','','ignoruje c',{hint:'max3(1, 2, 9)'}),mut(MAX_OK,'    if (b > m) m = b;\n','','ignoruje b',{hint:'max3(1, 9, 3)'}),mut(MAX_OK,'int m = a;','int m = 0;','začíná od 0',{bonus:true,hint:'samá záporná čísla: max3(-5, -2, -9)'})])}),
+ TST('s2',{lvl:1,title:'Test pro count_neg',task:'<code>count_neg(arr, n)</code> vrací počet záporných prvků v prvních n prvcích. Pole <code>data</code> je připravené.',prelude:CNT_OK,setup:'    int data[] = { -1, 0, 5, -3, -7 };\n',
+  sol:'    printf("%d\\n", count_neg(data, 5) == 3);\n    printf("%d\\n", count_neg(data, 2) == 1);',
+  hints:['Nula není záporná: chybná verze s <code>&lt;=</code> by ji započítala. V data je nula, stačí s ní počítat.','Zkus i menší n, aby se ukázalo, jestli funkce nečte víc prvků.'],
+  tests:mutTests(CNT_OK,[mut(CNT_OK,'arr[i] < 0','arr[i] <= 0','počítá i nulu'),mut(CNT_OK,'i < n;','i < n - 1;','vynechá poslední prvek',{hint:'n = 5, poslední prvek je záporný'}),mut(CNT_OK,'c += arr[i] < 0;','c += arr[i] > 0;','počítá kladné')])}),
+ TST('s3',{lvl:2,title:'Test pro grade (hraniční hodnoty)',task:'<code>grade(points)</code> vrací \'A\' pro 90 a víc, \'B\' pro 80–89, \'E\' pro 50–79 a \'F\' pod 50. Testuj hranice.',prelude:GR_OK,rows:7,
+  sol:"    printf(\"%d\\n\", grade(90) == 'A');\n    printf(\"%d\\n\", grade(89) == 'B');\n    printf(\"%d\\n\", grade(80) == 'B');\n    printf(\"%d\\n\", grade(79) == 'E');\n    printf(\"%d\\n\", grade(50) == 'E');\n    printf(\"%d\\n\", grade(49) == 'F');",
+  hints:['Analýza hraničních hodnot: pro každou hranici otestuj hodnotu na ní a těsně pod ní (90/89, 80/79, 50/49).'],
+  tests:mutTests(GR_OK,[mut(GR_OK,'points >= 90','points > 90','A až od 91',{hint:'grade(90)'}),mut(GR_OK,'points >= 80','points > 80','B až od 81',{hint:'grade(80)'}),mut(GR_OK,'points >= 50','points >= 51','E až od 51',{hint:'grade(50)'}),mut(GR_OK,'points >= 50','points >= 49','E už od 49',{hint:'grade(49)'})])}),
+ TST('s4',{lvl:2,title:'Test pro all_upper (řetězce)',task:'<code>all_upper(s)</code> vrací true, když řetězec obsahuje jen velká písmena A–Z (prázdný řetězec: true).',prelude:ISUP_OK,
+  sol:'    printf("%d\\n", all_upper("IZP") == 1);\n    printf("%d\\n", all_upper("IzP") == 0);\n    printf("%d\\n", all_upper("") == 1);\n    printf("%d\\n", all_upper("AZ@") == 0);',
+  hints:['Pokryj typické třídy vstupů: samá velká, malé písmeno uprostřed, prázdný řetězec a znak hned vedle rozsahu (\'@\' je před \'A\', \'[\' za \'Z\').'],
+  tests:mutTests(ISUP_OK,[mut(ISUP_OK,"return true;\n}","return s[0] != '\\0';\n}",'prázdný řetězec vrací false',{hint:'all_upper("")'}),mut(ISUP_OK,"s[i] < 'A'","s[i] < '@'",'propustí @',{hint:'all_upper("A@")'}),mut(ISUP_OK,"for (int i = 0;","for (int i = 1;",'nekontroluje první znak',{hint:'all_upper("aBC")'}),mut(ISUP_OK,"s[i] > 'Z'","s[i] > 'z'",'propustí malá písmena')])}),
+ TST('s5',{lvl:2,title:'Test pro average (double)',task:'<code>average(arr, n)</code> vrací průměr jako double, pro n ≤ 0 vrací 0.0. Čísla typu double porovnávej s tolerancí: <code>fabs(vysledek - ocekavane) &lt; 1e-9</code>.',prelude:AVG_OK,setup:'    int data[] = { 1, 2, 3, 4 };\n',
+  sol:'    printf("%d\\n", fabs(average(data, 4) - 2.5) < 1e-9);\n    printf("%d\\n", fabs(average(data, 0) - 0.0) < 1e-9);',
+  hints:['Průměr {1, 2, 3, 4} je 2,5: chybná verze s celočíselným dělením vrátí 2.','Nezapomeň na větev specifikace n ≤ 0.'],
+  tests:mutTests(AVG_OK,[mut(AVG_OK,'(double)s / n','s / n','celočíselné dělení',{hint:'průměr s desetinnou částí, třeba {1, 2, 3, 4}'}),mut(AVG_OK,'i < n;','i < n - 1;','vynechá poslední'),mut(AVG_OK,'    if (n <= 0)\n        return 0.0;\n','    if (n <= 0)\n        return -1.0;\n','pro n ≤ 0 vrací −1',{hint:'average(data, 0)'})])}),
+ TST('s6',{lvl:1,title:'Test pro index_of s assert',task:'<code>index_of(arr, n, x)</code> vrací index prvního výskytu x, nebo −1. Napiš kontroly pomocí <code>assert</code>.',prelude:IDX_OK,setup:'    int data[] = { 4, 7, 9, 7 };\n',
+  sol:'    assert(index_of(data, 4, 7) == 1);\n    assert(index_of(data, 4, 4) == 0);\n    assert(index_of(data, 4, 5) == -1);',
+  hints:['„První“ výskyt: data obsahují 7 dvakrát. Otestuj i prvek na indexu 0 a hodnotu, která v poli není.'],
+  tests:mutTests(IDX_OK,[mut(IDX_OK,'for (int i = 0;','for (int i = 1;','přeskočí index 0',{hint:'index_of(data, 4, 4)'}),mut(IDX_OK,'return -1;','return 0;','nenalezeno vrací 0',{hint:'hodnota, která v poli není'}),mut(IDX_OK,'for (int i = 0; i < n; i++)\n        if (arr[i] == x)\n            return i;','for (int i = n - 1; i >= 0; i--)\n        if (arr[i] == x)\n            return i;','vrací poslední výskyt',{hint:'index_of(data, 4, 7) má být 1'})])}),
+ TST('s7',{lvl:2,title:'Test pro is_leap',task:'<code>is_leap(y)</code> vrací 1 pro přestupný rok (dělitelný 4 a ne 100, nebo dělitelný 400). Pokryj všechny čtyři případy.',prelude:LEAP_OK,
+  sol:'    printf("%d\\n", is_leap(2024) == 1);\n    printf("%d\\n", is_leap(2023) == 0);\n    printf("%d\\n", is_leap(1900) == 0);\n    printf("%d\\n", is_leap(2000) == 1);',
+  hints:['Čtyři třídy: dělitelný 4 (2024), nedělitelný 4 (2023), dělitelný 100 ale ne 400 (1900), dělitelný 400 (2000).'],
+  tests:mutTests(LEAP_OK,[mut(LEAP_OK,'(y % 4 == 0 && y % 100 != 0) || y % 400 == 0','y % 4 == 0','jen dělitelnost 4',{hint:'is_leap(1900)'}),mut(LEAP_OK,' || y % 400 == 0','','chybí 400',{hint:'is_leap(2000)'}),mut(LEAP_OK,'(y % 4 == 0 && y % 100 != 0) || y % 400 == 0','y % 400 == 0','jen dělitelnost 400',{hint:'is_leap(2024)'})])}),
+ TST('s8',{lvl:2,title:'Test pro clamp',task:'<code>clamp(x, lo, hi)</code> vrací x omezené do intervalu ⟨lo, hi⟩: pod lo vrací lo, nad hi vrací hi.',prelude:CLAMP_OK,
+  sol:'    printf("%d\\n", clamp(5, 0, 10) == 5);\n    printf("%d\\n", clamp(-3, 0, 10) == 0);\n    printf("%d\\n", clamp(15, 0, 10) == 10);\n    printf("%d\\n", clamp(10, 0, 10) == 10);',
+  hints:['Tři třídy (pod, uvnitř, nad) a hranice.'],
+  tests:mutTests(CLAMP_OK,[mut(CLAMP_OK,'if (x < lo) return lo;','if (x < lo) return x;','dolní mez nefunguje'),mut(CLAMP_OK,'if (x > hi) return hi;','if (x > hi) return lo;','nad hi vrací lo'),mut(CLAMP_OK,'if (x > hi) return hi;','if (x >= hi) return hi - 1;','hranice hi posunutá',{hint:'clamp(10, 0, 10)'})])}),
+ {id:'s9',kind:'oprav',lvl:2,slot:7,title:'Oprav test, který nic neověří',task:'Tenhle „test“ nikdy neselže, i když je funkce max3 chybná. Uprav ho tak, aby kontroly vypisovaly 1/0 podle porovnání s očekávanou hodnotou (bez if) a odhalily chybu.',prelude:MAX_OK,forbid:{'if':'if','?':'ternární operátor'},
+  code:'⟦0⟧',blanks:[{area:true,rows:8,init:'int main(void)\n{\n    printf("%d\\n", max3(1, 2, 9));\n    printf("%d\\n", max3(9, 1, 2));\n    printf("%d\\n", max3(1, 9, 2));\n    return 0;\n}',sol:'int main(void)\n{\n    printf("%d\\n", max3(1, 2, 9) == 9);\n    printf("%d\\n", max3(9, 1, 2) == 9);\n    printf("%d\\n", max3(1, 9, 2) == 9);\n    return 0;\n}'}],
+  hints:['Test se skládá z přípravy, provedení a <b>ověření</b>. Výpis hodnoty není ověření: chybí porovnání s očekávaným výsledkem ze specifikace.'],
+  tests:mutTests(MAX_OK,[mut(MAX_OK,'    if (c > m) m = c;\n','','ignoruje c'),mut(MAX_OK,'    if (b > m) m = b;\n','','ignoruje b')])},
+ {id:'s10',kind:'oprav',lvl:3,slot:7,title:'Oprav test s chybným očekáváním',task:'Test pro <code>count_neg</code> selhává i pro správnou funkci, protože autor má špatně očekávané hodnoty. Oprav očekávání podle specifikace (počet záporných prvků v prvních n prvcích).',prelude:CNT_OK,forbid:{'if':'if','?':'ternární operátor'},
+  code:'⟦0⟧',blanks:[{area:true,rows:8,init:'int main(void)\n{\n    int data[] = { -1, 0, 5, -3, -7 };\n    printf("%d\\n", count_neg(data, 5) == 4);\n    printf("%d\\n", count_neg(data, 3) == 2);\n    return 0;\n}',sol:'int main(void)\n{\n    int data[] = { -1, 0, 5, -3, -7 };\n    printf("%d\\n", count_neg(data, 5) == 3);\n    printf("%d\\n", count_neg(data, 3) == 1);\n    return 0;\n}'}],
+  hints:['Spočítej záporné prvky ručně. Nula záporná není.'],
+  tests:mutTests(CNT_OK,[mut(CNT_OK,'arr[i] < 0','arr[i] <= 0','počítá i nulu'),mut(CNT_OK,'i < n;','i < n - 1;','vynechá poslední')])},
+];
+
 return window;})();
 BANK[10]=(function(){const window={};
 
@@ -3327,6 +3629,43 @@ window.QUIZ=[
  {q:'Jakou složitost má <code>for (i = 1; i &lt; n; i *= 2)</code>?',o:['O(1)','O(log n)','O(n)','O(n²)'],a:1,e:'i se zdvojnásobuje, takže průchodů je asi log₂ n.'},
  {q:'Linker hlásí <code>undefined reference to sqrt</code>. Co chybí?',o:['#include &lt;math.h&gt;','přepínač -lm','-g','-Wall'],a:1,e:'Chybějící include hlásí překladač (implicitní deklarace), chybějící knihovnu linker.'},
  {q:'Která vlastnost algoritmu říká, že řeší celou třídu úloh?',o:['konečnost','determinovanost','hromadnost','rezultativnost'],a:2,e:'Hromadnost (obecnost).'},
+];
+
+
+/* ===== Sbírka úloh: kapitola 10 (algoritmy, numerika) ===== */
+// intro: 8 úloh na numerické výpočty a iterace: součet řady s přesností epsilon, půlení intervalu, porovnání double, Hornerovo schéma a opravy typických chyb (== u double, celočíselné dělení v řadě).
+const nearT=(fn,args,exp,label,eps=1e-6)=>T.ret(fn,args,v=>Math.abs(v-exp)<=eps*Math.max(1,Math.abs(exp)),`${label} (čekám ≈ ${+exp.toPrecision(8)})`);
+const N10=(id,o)=>Object.assign({id,kind:'napis',slot:0},o);
+
+window.SBIRKA=[
+ N10('s1',{lvl:2,title:'Odmocnina půlením intervalu',task:'Spočítej √x pro x ≥ 1 metodou půlení intervalu ⟨0, x⟩: opakuj, dokud je interval delší než <code>eps</code>. Nepoužívej sqrt ani pow.',forbid:{'sqrt':'sqrt','pow':'pow'},
+  code:'double mysqrt(double x, double eps)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:10,sol:'    double lo = 0, hi = x;\n    while (hi - lo > eps) {\n        double mid = (lo + hi) / 2;\n        if (mid * mid > x)\n            hi = mid;\n        else\n            lo = mid;\n    }\n    return (lo + hi) / 2;'}],
+  hints:['Invariant: lo² ≤ x ≤ hi². Podle mid² rozhodni, kterou polovinu zahodit.'],
+  tests:[[2],[9],[1],[1000]].map(([x])=>nearT('mysqrt',[new MiniC.Dbl(x),new MiniC.Dbl(1e-9)],Math.sqrt(x),`mysqrt(${x})`))}),
+ N10('s2',{lvl:2,title:'Řada pro e s přesností epsilon',task:'Spočítej e = 1 + 1/1! + 1/2! + 1/3! + … Sčítej, dokud je přidávaný člen větší než <code>eps</code>. Člen počítej z předchozího (nepočítej faktoriál znovu).',
+  code:'double euler(double eps)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:9,sol:'    double sum = 1.0, term = 1.0;\n    int k = 1;\n    while (term > eps) {\n        term = term / k;\n        sum += term;\n        k++;\n    }\n    return sum;'}],
+  hints:['Další člen = předchozí / k. Tak se vyhneš přetečení faktoriálu.'],
+  tests:[1e-6,1e-12].map(e=>nearT('euler',[new MiniC.Dbl(e)],Math.E,`eps = ${e}`,Math.max(e*10,1e-11)))}),
+ N10('s3',{lvl:1,title:'Porovnání double s tolerancí',task:'Vrať true, když se a a b liší nejvýš o <code>eps</code> násobek větší z absolutních hodnot (relativní přesnost). Pro dvě nuly vrať true.',
+  code:'bool nearlyEqual(double a, double b, double eps)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:3,sol:'    double m = fabs(a) > fabs(b) ? fabs(a) : fabs(b);\n    return fabs(a - b) <= eps * m;'}],
+  tests:[[0.1+0.2,0.3,1],[1e9,1e9+1,1],[1,1.001,0],[0,0,1],[-2,2,0]].map(([a,b,e])=>T.ret('nearlyEqual',[new MiniC.Dbl(a),new MiniC.Dbl(b),new MiniC.Dbl(1e-6)],e,`${a} a ${b}`,BOOLS))}),
+ N10('s4',{lvl:2,title:'Hodnota polynomu Hornerovým schématem',task:'Koeficienty jsou od nejvyššího stupně: p(x) = c[0]·xⁿ + … + c[n]. Spočítej p(x) s jedním násobením na koeficient.',forbid:{'pow':'pow'},
+  code:'double horner(const double c[], int n, double x)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:5,sol:'    double y = 0;\n    for (int i = 0; i <= n; i++)\n        y = y * x + c[i];\n    return y;'}],
+  tests:[[[1,0,-1],2,2],[[2,-3,0,5],1.5,3],[[7],3,0],[[1,1,1,1],-1,3]].map(([c,x,n])=>nearT('horner',[c.map(v=>new MiniC.Dbl(v)),n,new MiniC.Dbl(x)],c.reduce((y,v)=>y*x+v,0),`p(${x})`))}),
+ N10('s5',{lvl:2,title:'Collatzova posloupnost: počet kroků',task:'Pro n ≥ 1 opakuj: je-li n sudé, n = n / 2, jinak n = 3n + 1. Vrať počet kroků do dosažení 1.',
+  code:'int collatz(unsigned long n)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:8,sol:'    int steps = 0;\n    while (n != 1) {\n        if (n % 2 == 0)\n            n = n / 2;\n        else\n            n = 3 * n + 1;\n        steps++;\n    }\n    return steps;'}],
+  tests:[[1,0],[2,1],[6,8],[27,111]].map(([n,e])=>T.ret('collatz',[n],e,`collatz(${n})`))}),
+ N10('s6',{lvl:1,title:'Je číslo prvočíslo?',task:'Vrať true, když je n prvočíslo. Zkoušej dělitele jen do √n (podmínka <code>d * d &lt;= n</code>).',
+  code:'bool isPrime(unsigned n)\n{\n⟦0⟧\n}',blanks:[{area:true,rows:6,sol:'    if (n < 2)\n        return false;\n    for (unsigned d = 2; d * d <= n; d++)\n        if (n % d == 0)\n            return false;\n    return true;'}],
+  tests:[[0,0],[1,0],[2,1],[9,0],[13,1],[97,1],[221,0]].map(([n,e])=>T.ret('isPrime',[n],e,`isPrime(${n})`,BOOLS))}),
+ {id:'s7',kind:'oprav',lvl:1,slot:0,title:'Oprav porovnání double přes ==',task:'Funkce má zjistit, zda bod (x, y) leží na jednotkové kružnici. Pro bod (0,6; 0,8) ale vrací false. Oprav ji (tolerance 1e-9).',
+  code:'⟦0⟧',blanks:[{area:true,rows:5,init:'bool onCircle(double x, double y)\n{\n    return x * x + y * y == 1.0;\n}',sol:'bool onCircle(double x, double y)\n{\n    return fabs(x * x + y * y - 1.0) < 1e-9;\n}'}],
+  hints:['0,6 ani 0,8 nejdou ve dvojkové soustavě zapsat přesně, výsledek je 0,9999999999999999.'],
+  tests:[[0.6,0.8,1],[1,0,1],[0.5,0.5,0],[0,0,0]].map(([x,y,e])=>T.ret('onCircle',[new MiniC.Dbl(x),new MiniC.Dbl(y)],e,`(${x}, ${y})`,BOOLS))},
+ {id:'s8',kind:'oprav',lvl:2,slot:0,title:'Oprav harmonickou řadu (celočíselné dělení)',task:'Funkce má vrátit 1 + 1/2 + 1/3 + … + 1/n, ale pro každé n &gt; 1 vrací 1. Oprav ji.',
+  code:'⟦0⟧',blanks:[{area:true,rows:7,init:'double harmonic(int n)\n{\n    double s = 0;\n    for (int k = 1; k <= n; k++)\n        s += 1 / k;\n    return s;\n}',sol:'double harmonic(int n)\n{\n    double s = 0;\n    for (int k = 1; k <= n; k++)\n        s += 1.0 / k;\n    return s;\n}'}],
+  hints:['<code>1 / k</code> jsou dva inty: výsledek je 0 pro každé k &gt; 1.'],
+  tests:[[1,1],[2,1.5],[4,25/12],[10,7381/2520]].map(([n,e])=>nearT('harmonic',[n],e,`harmonic(${n})`))},
 ];
 
 return window;})();
