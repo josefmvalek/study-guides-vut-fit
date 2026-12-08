@@ -1181,6 +1181,13 @@ window.QUIZ=[
  {q:'Jakou složitost má <code>for (i = 1; i &lt; n; i *= 2)</code>?',o:['O(1)','O(log n)','O(n)','O(n²)'],a:1,e:'i se zdvojnásobuje, takže průchodů je asi log₂ n.'},
  {q:'Linker hlásí <code>undefined reference to sqrt</code>. Co chybí?',o:['#include &lt;math.h&gt;','přepínač -lm','-g','-Wall'],a:1,e:'Chybějící include hlásí překladač (implicitní deklarace), chybějící knihovnu linker.'},
  {q:'Která vlastnost algoritmu říká, že řeší celou třídu úloh?',o:['konečnost','determinovanost','hromadnost','rezultativnost'],a:2,e:'Hromadnost (obecnost).'},
+ {q:'Co je <i>kardinalita</i> datového typu?',o:['velikost v bajtech','počet různých hodnot, které typ může mít','počet operací nad typem','počet proměnných toho typu'],a:1,e:'Např. bool má kardinalitu 2, unsigned char 256.'},
+ {q:'Jaký je rozdíl mezi syntaxí a sémantikou jazyka?',o:['žádný','syntaxe určuje přípustné tvary zápisu, sémantika jejich význam','syntaxe je význam, sémantika zápis','sémantika se týká jen komentářů'],a:1,e:'Syntakticky správný program může mít špatnou sémantiku (dělá něco jiného, než chceme).'},
+ {q:'Které jsou tři základní řídicí struktury?',o:['if, for, return','sekvence, selekce (větvení), iterace (cyklus)','funkce, pole, struktura','vstup, výpočet, výstup'],a:1,e:'Sekvence: příkazy po sobě. Selekce: if, switch. Iterace: for, while, do-while.'},
+ {q:'Co platí pro zásobník (LIFO)?',o:['první vložený se čte první','poslední vložený prvek se čte první; ukazatel zásobníku ukazuje na vrchol','prvky jsou seřazené','přístup je náhodný indexem'],a:1,e:'Last In, First Out. Fronta je naopak FIFO.'},
+ {q:'Co patří do hlavičkového souboru (.h) modulu?',o:['definice funkcí','prototypy funkcí, deklarace typů, makra, deklarace (extern) globálních proměnných','main','jen komentáře'],a:1,e:'Definice (těla) funkcí jsou v .c. Hlavička popisuje rozhraní, tedy export modulu.'},
+ {q:'Co je <i>export</i> a <i>import</i> modulu?',o:['kopírování souborů','export = co modul poskytuje (funkce, typy), import = co modul ke své práci potřebuje od jiných','formáty souborů','příkazy překladače'],a:1,e:'Export popisuje hlavičkový soubor modulu, import jsou hlavičky, které modul vkládá (#include).'},
+ {q:'Jaká je časová složitost výpisu prvků po obvodu čtvercové matice řádu n?',o:['O(1)','lineární, O(n): vypíše se 4(n − 1) prvků','O(n²)','O(log n)'],a:1,e:'Obvod má 4(n − 1) prvků, roste lineárně s n (vnitřek se neprochází).'},
 ];
 </script>
 

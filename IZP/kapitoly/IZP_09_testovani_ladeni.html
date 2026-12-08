@@ -1249,6 +1249,10 @@ window.QUIZ=[
  {q:'Jaké vstupy zvolíš analýzou mezí pro podmínku <code>x &gt;= 10</code>?',o:['10','0, 10, 100','9, 10, 11','−∞, 10, ∞'],a:2,e:'Pro mez M = 10 testuješ M − 1, M, M + 1.'},
  {q:'<code>if (x = 0)</code> se přeloží. Jaká je to chyba?',o:['syntaktická','chyba sestavení','sémantická (logická)','žádná'],a:2,e:'Syntakticky je to správně (přiřazení má hodnotu), logicky špatně. -Wall na to upozorní.'},
  {q:'Validace odpovídá na otázku:',o:['Děláme systém správně?','Děláme správný systém?','Je kód bez varování?','Prošly všechny testy?'],a:1,e:'Validace: děláme správný systém (to, co uživatel potřebuje)? Verifikace: děláme systém správně (podle specifikace)?'},
+ {q:'Jaké jsou fáze ladění programu (v pořadí)?',o:['psaní, překlad, spuštění','lokalizace chyby, klasifikace, pochopení, reportování, oprava','testování, dokumentace, nasazení','analýza, návrh, implementace'],a:1,e:'Lokalizace (kde je defekt), klasifikace (jaká chyba), pochopení (proč), reportování (bug report), oprava (bug fix).'},
+ {q:'Co je <i>instrumentace</i> programu?',o:['překlad s -O2','doplnění kontrolních (ladicích) výpisů do programu','spuštění pod valgrindem','refaktorizace kódu'],a:1,e:'Instrumentace = přidání ladicích tisků nebo záznamů, typicky na stderr.'},
+ {q:'Které dvě základní techniky ladění existují?',o:['ruční a automatické','statická analýza (bez spuštění, např. code review) a dynamická analýza (za běhu, např. krokování, ladicí výpisy)','unit a integrační','black box a white box'],a:1,e:'Statická analýza zkoumá zdrojový kód bez spuštění, dynamická sleduje běžící program.'},
+ {q:'Jaká je výhoda a nevýhoda testování oproti formální verifikaci?',o:['testování dokáže, že chyby nejsou','testování je rychlé a levné, ale nepotvrdí nepřítomnost chyb','testování je pomalejší','verifikace nepotřebuje specifikaci'],a:1,e:'Testy mohou chybu jen najít. Formální verifikace dokáže (ne)přítomnost chyby vůči specifikaci, ale je náročná.'},
 ];
 </script>
 

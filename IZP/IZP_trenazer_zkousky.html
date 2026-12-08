@@ -902,7 +902,7 @@ document.addEventListener('DOMContentLoaded',initAll);
 </head>
 <body>
 <div class="topbar"><span class="brand">IZP · Trenažér</span><span class="timer" id="timer">90:00</span>
-  <a href="#uvod">Úvod</a><a href="#zkouska">Zkouška</a><a href="#vysledek">Vyhodnocení</a><a href="#dril">Trénink úlohy</a><a href="#banka">Banka úloh</a><a href="index.html">← Přehled IZP</a></div>
+  <a href="#uvod">Úvod</a><a href="#pripravenost">Připravenost</a><a href="#zkouska">Zkouška</a><a href="#vysledek">Vyhodnocení</a><a href="#dril">Trénink úlohy</a><a href="#banka">Banka úloh</a><a href="index.html">← Přehled IZP</a></div>
 <main class="tr">
 <section id="uvod" class="wrap" style="max-width:none">
   <div class="hero">
@@ -921,9 +921,17 @@ document.addEventListener('DOMContentLoaded',initAll);
   </div>
 </section>
 
+<section id="pripravenost">
+  <h2><span class="num">01</span>Připravenost a chytrý trénink</h2>
+  <p class="muted">Odhad vychází z úloh, které jsi vyřešil v kapitolách, sbírkách i tady. Vyřešená úloha se ti po 1, 3, 7, 16 a 35 dnech vrátí k opakování; když ji vyřešíš bez nápovědy, interval se prodlouží, když ne, začíná znovu. Chytrý trénink míchá úlohy k opakování s úlohami z typů, které ti jdou nejhůř.</p>
+  <div id="ready"></div>
+  <div class="choose" id="smartpick" style="margin-top:14px"><span class="muted">Chytrý trénink:</span><button class="pill" data-n="5">5 úloh</button><button class="pill sel" data-n="8">8 úloh</button><button class="pill" data-n="12">12 úloh</button><button class="primary" id="smartgo">▶ Začít</button></div>
+  <div id="smart"></div>
+</section>
+
 <section id="zkouska">
-  <h2><span class="num">01</span>Modelová zkouška</h2>
-  <div class="choose" id="pickex"><button class="pill sel" data-x="A">Zkouška A</button><button class="pill" data-x="B">Zkouška B</button><button class="pill" data-x="R">🎲 Nová náhodná</button>
+  <h2><span class="num">02</span>Modelová zkouška</h2>
+  <div class="choose" id="pickex"><button class="pill sel" data-x="A">Zkouška A</button><button class="pill" data-x="B">Zkouška B</button><button class="pill" data-x="C">Zkouška C</button><button class="pill" data-x="D">Zkouška D</button><button class="pill" data-x="E">Zkouška E</button><button class="pill" data-x="R">🎲 Nová náhodná</button>
     <label style="margin-left:8px">čas (min) <input type="number" id="mins" value="90" min="5" max="240" style="width:70px"></label>
     <button class="primary" id="start">▶ Spustit</button></div>
   <p class="muted" id="exinfo"></p>
@@ -932,12 +940,12 @@ document.addEventListener('DOMContentLoaded',initAll);
 </section>
 
 <section id="vysledek">
-  <h2><span class="num">02</span>Vyhodnocení</h2>
+  <h2><span class="num">03</span>Vyhodnocení</h2>
   <div id="result"><p class="muted">Vyhodnocení se objeví po odevzdání modelové zkoušky.</p></div>
 </section>
 
 <section id="dril">
-  <h2><span class="num">03</span>Trénink jedné úlohy</h2>
+  <h2><span class="num">04</span>Trénink jedné úlohy</h2>
   <p class="muted">Vyber typ úlohy. Každé kliknutí na „Další úloha“ vybere náhodnou úlohu tohoto typu (pevné úlohy z kapitol i nově generované). Kontrola je okamžitá.</p>
   <div class="choose" id="drillpick"></div>
   <div id="drill"></div>
@@ -945,7 +953,7 @@ document.addEventListener('DOMContentLoaded',initAll);
 </section>
 
 <section id="banka">
-  <h2><span class="num">04</span>Banka úloh ze zkoušek</h2>
+  <h2><span class="num">05</span>Banka úloh ze zkoušek</h2>
   <p class="muted">Zadání podle přepisů studentů (ty se od originálu mohou lišit, typy úloh jsou ale stálé) a podle oficiální ukázky 2025. Tlačítkem „Vyzkoušet“ se úloha nebo její nejbližší varianta otevře přímo tady.</p>
   <div id="bank"></div>
 </section>
@@ -1916,6 +1924,9 @@ window.QUIZ=[
  {q:'<code>int *a, b;</code> Jakého typu je b?',o:['int *','int','int **','chyba'],a:1,e:'Hvězdička patří k názvu proměnné, ne k typu.'},
  {q:'<code>float b = 2; float *d = &amp;b; d = 5 + d;</code> Co platí po posledním řádku?',o:['b = 7','*d = 7','d ukazuje 5 floatů za b','d = 5'],a:2,e:'Mění se ukazatel, ne hodnota. b zůstává 2 a *d je teď neplatná paměť.'},
  {q:'<code>int a[6]; int *p = &amp;a[1], *q = &amp;a[4];</code> Kolik je <code>q - p</code>?',o:['3','12','4','záleží na sizeof(int)'],a:0,e:'Rozdíl ukazatelů je v počtu prvků, ne bajtů.'},
+ {q:'Co je <code>Pmzda</code> v deklaraci <code>typedef float (*Pmzda)(double, int);</code>?',o:['funkce vracející ukazatel na float','typ ukazatele na funkci s parametry double a int, která vrací float','pole floatů','makro'],a:1,e:'Závorky kolem *Pmzda dělají z Pmzda ukazatel na funkci. Parametry se předávají hodnotou, návratový typ je float.'},
+ {q:'Co je <i>dereference</i>?',o:['zjištění adresy proměnné','přístup k hodnotě, na kterou ukazatel ukazuje (operátor *)','uvolnění paměti','přetypování ukazatele'],a:1,e:'Reference (&amp;x) je adresa, dereference (*p) je přístup přes adresu k hodnotě.'},
+ {q:'Proč funkce nesmí vrátit adresu své lokální proměnné?',o:['překladač to zakazuje','lokální proměnná po návratu z funkce zanikne a adresa ukazuje do neplatné paměti','adresy nejde vracet','lokální proměnné jsou konstantní'],a:1,e:'Lokální proměnné žijí na zásobníku jen do konce funkce. Data, která mají přežít, patří na haldu (malloc).'},
 ];
 
 
@@ -3221,6 +3232,10 @@ window.QUIZ=[
  {q:'Které řazení je stabilní?',o:['výběrem','bublinkové','obě','ani jedno'],a:1,e:'Bublinkové prohazuje jen sousedy s a[j] &gt; a[j+1], stejné prvky nikdy nepřeskočí. Výběrem může prohodit prvek přes jiný stejný.'},
  {q:'Po k průchodech bublinkového řazení platí:',o:['prvních k prvků je seřazených','posledních k prvků jsou největší prvky na správném místě','pole je seřazené','nic'],a:1,e:'V každém průchodu „vybublá“ největší ze zbývajících na konec.'},
  {q:'Proč je v řazení vkládáním podmínka <code>j &gt;= 0 &amp;&amp; a[j] &gt; x</code> v tomto pořadí?',o:['je to rychlejší','zkrácené vyhodnocení zabrání čtení a[−1]','kvůli stabilitě','je to jedno'],a:1,e:'Když j = −1, levá část je nepravda a a[j] se vůbec nevyhodnotí.'},
+ {q:'Co je <i>stabilita</i> řadicího algoritmu?',o:['nikdy nespadne','zachovává vzájemné pořadí prvků se stejným klíčem','má vždy stejnou složitost','neřadí již seřazené pole'],a:1,e:'Stabilní je např. řazení vkládáním nebo bublinkové; řazení výběrem stabilní není.'},
+ {q:'Co je <i>přirozenost</i> řadicího algoritmu?',o:['algoritmus je napsaný v přirozeném jazyce','seřazená data řadí rychleji než náhodná a ta rychleji než opačně seřazená','řadí bez pomocné paměti','řadí podle přirozených čísel'],a:1,e:'Přirozené je např. řazení vkládáním: na seřazeném poli je lineární.'},
+ {q:'K čemu je zarážka (sentinel) při lineárním vyhledávání?',o:['zastaví program při chybě','hledaná hodnota uložená za konec pole: cyklus pak nemusí testovat konec pole','označuje seřazenou část','urychlí binární vyhledávání'],a:1,e:'Cyklus má jen podmínku a[i] != x; skončí nejpozději na zarážce. Pole musí mít o jedno místo navíc.'},
+ {q:'Jaká je časová složitost binárního vyhledávání v seřazeném poli n prvků?',o:['O(1)','O(log n)','O(n)','O(n log n)'],a:1,e:'Každý krok rozpůlí interval.'},
 ];
 
 
@@ -3471,6 +3486,10 @@ window.QUIZ=[
  {q:'Jaké vstupy zvolíš analýzou mezí pro podmínku <code>x &gt;= 10</code>?',o:['10','0, 10, 100','9, 10, 11','−∞, 10, ∞'],a:2,e:'Pro mez M = 10 testuješ M − 1, M, M + 1.'},
  {q:'<code>if (x = 0)</code> se přeloží. Jaká je to chyba?',o:['syntaktická','chyba sestavení','sémantická (logická)','žádná'],a:2,e:'Syntakticky je to správně (přiřazení má hodnotu), logicky špatně. -Wall na to upozorní.'},
  {q:'Validace odpovídá na otázku:',o:['Děláme systém správně?','Děláme správný systém?','Je kód bez varování?','Prošly všechny testy?'],a:1,e:'Validace: děláme správný systém (to, co uživatel potřebuje)? Verifikace: děláme systém správně (podle specifikace)?'},
+ {q:'Jaké jsou fáze ladění programu (v pořadí)?',o:['psaní, překlad, spuštění','lokalizace chyby, klasifikace, pochopení, reportování, oprava','testování, dokumentace, nasazení','analýza, návrh, implementace'],a:1,e:'Lokalizace (kde je defekt), klasifikace (jaká chyba), pochopení (proč), reportování (bug report), oprava (bug fix).'},
+ {q:'Co je <i>instrumentace</i> programu?',o:['překlad s -O2','doplnění kontrolních (ladicích) výpisů do programu','spuštění pod valgrindem','refaktorizace kódu'],a:1,e:'Instrumentace = přidání ladicích tisků nebo záznamů, typicky na stderr.'},
+ {q:'Které dvě základní techniky ladění existují?',o:['ruční a automatické','statická analýza (bez spuštění, např. code review) a dynamická analýza (za běhu, např. krokování, ladicí výpisy)','unit a integrační','black box a white box'],a:1,e:'Statická analýza zkoumá zdrojový kód bez spuštění, dynamická sleduje běžící program.'},
+ {q:'Jaká je výhoda a nevýhoda testování oproti formální verifikaci?',o:['testování dokáže, že chyby nejsou','testování je rychlé a levné, ale nepotvrdí nepřítomnost chyb','testování je pomalejší','verifikace nepotřebuje specifikaci'],a:1,e:'Testy mohou chybu jen najít. Formální verifikace dokáže (ne)přítomnost chyby vůči specifikaci, ale je náročná.'},
 ];
 
 
@@ -3629,6 +3648,13 @@ window.QUIZ=[
  {q:'Jakou složitost má <code>for (i = 1; i &lt; n; i *= 2)</code>?',o:['O(1)','O(log n)','O(n)','O(n²)'],a:1,e:'i se zdvojnásobuje, takže průchodů je asi log₂ n.'},
  {q:'Linker hlásí <code>undefined reference to sqrt</code>. Co chybí?',o:['#include &lt;math.h&gt;','přepínač -lm','-g','-Wall'],a:1,e:'Chybějící include hlásí překladač (implicitní deklarace), chybějící knihovnu linker.'},
  {q:'Která vlastnost algoritmu říká, že řeší celou třídu úloh?',o:['konečnost','determinovanost','hromadnost','rezultativnost'],a:2,e:'Hromadnost (obecnost).'},
+ {q:'Co je <i>kardinalita</i> datového typu?',o:['velikost v bajtech','počet různých hodnot, které typ může mít','počet operací nad typem','počet proměnných toho typu'],a:1,e:'Např. bool má kardinalitu 2, unsigned char 256.'},
+ {q:'Jaký je rozdíl mezi syntaxí a sémantikou jazyka?',o:['žádný','syntaxe určuje přípustné tvary zápisu, sémantika jejich význam','syntaxe je význam, sémantika zápis','sémantika se týká jen komentářů'],a:1,e:'Syntakticky správný program může mít špatnou sémantiku (dělá něco jiného, než chceme).'},
+ {q:'Které jsou tři základní řídicí struktury?',o:['if, for, return','sekvence, selekce (větvení), iterace (cyklus)','funkce, pole, struktura','vstup, výpočet, výstup'],a:1,e:'Sekvence: příkazy po sobě. Selekce: if, switch. Iterace: for, while, do-while.'},
+ {q:'Co platí pro zásobník (LIFO)?',o:['první vložený se čte první','poslední vložený prvek se čte první; ukazatel zásobníku ukazuje na vrchol','prvky jsou seřazené','přístup je náhodný indexem'],a:1,e:'Last In, First Out. Fronta je naopak FIFO.'},
+ {q:'Co patří do hlavičkového souboru (.h) modulu?',o:['definice funkcí','prototypy funkcí, deklarace typů, makra, deklarace (extern) globálních proměnných','main','jen komentáře'],a:1,e:'Definice (těla) funkcí jsou v .c. Hlavička popisuje rozhraní, tedy export modulu.'},
+ {q:'Co je <i>export</i> a <i>import</i> modulu?',o:['kopírování souborů','export = co modul poskytuje (funkce, typy), import = co modul ke své práci potřebuje od jiných','formáty souborů','příkazy překladače'],a:1,e:'Export popisuje hlavičkový soubor modulu, import jsou hlavičky, které modul vkládá (#include).'},
+ {q:'Jaká je časová složitost výpisu prvků po obvodu čtvercové matice řádu n?',o:['O(1)','lineární, O(n): vypíše se 4(n − 1) prvků','O(n²)','O(log n)'],a:1,e:'Obvod má 4(n − 1) prvků, roste lineárně s n (vnitřek se neprochází).'},
 ];
 
 
@@ -3693,7 +3719,10 @@ const SLOTS=[
  {n:8,pts:6,name:'Ladění: postup a oprava',ch:9,pool:[['o',9,'o1'],['o',9,'o2'],['f',9,'f4']]},
 ];
 const FIXED={A:[['f',1,'f5'],['f',3,'f5'],['f',6,'f5'],['f',5,'f6'],['f',7,'f4'],['f',5,'f5'],['t','parts'],['o',9,'o1']],
-             B:[['f',1,'f6'],['f',3,'f7'],['f',6,'f7'],['f',5,'f2'],['f',7,'f3'],['g',4,'Hodnoty po provedení'],['f',9,'f2'],['o',9,'o2']]};
+             B:[['f',1,'f6'],['f',3,'f7'],['f',6,'f7'],['f',5,'f2'],['f',7,'f3'],['g',4,'Hodnoty po provedení'],['f',9,'f2'],['o',9,'o2']],
+             C:[['f',1,'s5'],['f',3,'s8'],['f',6,'s6'],['f',5,'s4'],['f',7,'s8'],['f',5,'s13'],['f',9,'s3'],['o',9,'o2']],
+             D:[['f',1,'s10'],['f',3,'s1'],['f',6,'s5'],['f',8,'s1'],['f',7,'s13'],['g',4,'Hodnoty po provedení'],['f',9,'s2'],['o',9,'o1']],
+             E:[['f',1,'s3'],['f',3,'s15'],['f',6,'s13'],['f',5,'s7'],['f',7,'s5'],['f',5,'s12'],['f',9,'s7'],['t','parts']]};
 const REAL=[
  {ex:'Ukázka zkoušky 2025 (oficiální)',t:[[1,'non2357: true, pokud číslo není dělitelné žádným z 2, 3, 5, 7; bez ternárního operátoru',['f',1,'f4']],[2,'insertArrayItem: vložit prvek na index idx',['f',3,'f1']],[3,'rekfoo (Fibonacci): význam podmínek, problém velkého n',['t','rekfoo']],[4,'printMainDiagRev_A a _B: hlavní diagonála pozpátku',['f',5,'f1']],[5,'listFindOppositeSign: první položka s a, b opačného znaménka',['f',7,'f4']],[6,'mkIdentityMatrix: jednotková matice v 1D poli',['f',5,'f5']],[7,'Z jakých částí se skládá jednotkový test',['t','parts']],[8,'Uspořádat aktivity ověřování správnosti programu',['o',9,'o1']]]},
  {ex:'Zkouška 2024/25, 1. termín',t:[[1,'getTomorrow, getYesterday s enum MON = 0 … SUN',['f',1,'f3']],[2,'insert: vložit pole arr2 do arr1 na pozici idx',['f',3,'f2']],[3,'zavorky(n): n× „(“ a n× „)“ rekurzí',['f',6,'f1']],[4,'Prvky matice nad vedlejší diagonálou',['f',5,'f2']],[5,'findMax: položka s největším pay, při shodě poslední, prázdný → NULL',['f',7,'f1']],[6,'Ukazatel na prvek [row][col] matice v 1D poli',['f',4,'f2']],[7,'Jednotkový test podle specifikace',['f',9,'f1']],[8,'Postup ladění (jako v ukázce)',['o',9,'o1']]]},
@@ -3704,7 +3733,7 @@ const REAL=[
 /* ---------- vykreslení jedné úlohy; vrací {grade(), reveal()} ---------- */
 function getFill(c,id){const B=BANK[c]||{};const s=(B.FILL_SPECS||[]).concat(B.SBIRKA||[]).find(x=>x.id===id);if(!s)throw new Error('chybí úloha '+c+'/'+id);if(!s._key)s._key='IZP/'+String(c).padStart(2,'0')+'/'+id;return s;}
 /* sbírky kapitol rozšiřují zásobník úloh pro náhodnou zkoušku a trénink */
-for(const [c,B] of Object.entries(BANK))(B.SBIRKA||[]).forEach(x=>{if(x.slot&&SLOTS[x.slot-1])SLOTS[x.slot-1].pool.push(['f',+c,x.id]);});
+for(const [c,B] of Object.entries(BANK))(B.SBIRKA||[]).forEach(x=>{if(x.slot&&SLOTS[x.slot-1])SLOTS[x.slot-1].pool.push(['f',+c,x.id]);if(x.kind==='oprav'&&(+c===8||+c===2||+c===10))SLOTS[7].pool.push(['f',+c,x.id]);});
 function getGen(c,name){const g=BANK[c].GEN_TYPES.find(x=>x.name===name);if(!g)throw new Error('chybí generátor '+c+'/'+name);return g;}
 function itemTitle(it){if(it[0]==='f')return getFill(it[1],it[2]).title;if(it[0]==='g')return it[2];if(it[0]==='o')return 'Seřazení kroků ladění';return TXT[it[1]].title;}
 function renderItem(host,it,pts,exam){
@@ -3713,14 +3742,14 @@ function renderItem(host,it,pts,exam){
     const api=Fill(d,Object.assign({},spec,{pts:exam?undefined:spec.pts,lvl:exam?0:spec.lvl,onResult(all,ok,tot){last={all,ok,tot};}}));
     return {grade(){const vals=api.values();if(spec.blanks.some(b=>b.init)&&spec.blanks.every((b,i)=>(vals[i]||'').trim()===(b.init||'').trim()))return {p:0,note:'kód beze změny'};last=null;api.check();if(!last)return {p:0,note:'nevyplněno'};const p=last.all?pts:Math.min(pts-0.5,Math.floor(2*pts*last.ok/last.tot)/2);return {p,note:`testy ${last.ok}/${last.tot}`};},reveal(){},ch:c};};
   if(it[0]==='f')return fillTask(getFill(it[1],it[2]),it[1]);
-  if(it[0]==='g'){const made=getGen(it[1],it[2]).make();if(made.fill)return fillTask(made.fill,it[1]);
+  if(it[0]==='g'){const made=getGen(it[1],it[2]).make();if(made.fill)return fillTask(Object.assign({},made.fill,{_key:keyOf(it)}),it[1]);let recd=false,solSeen=false;
     const box=document.createElement('div');host.appendChild(box);
     box.innerHTML=`<div class="task">${made.html}</div>${made.code?codeBlock(made.code):''}<div class="ansgrid">${made.answers.map((a,i)=>`<label>${a.label} <input type="text" data-i="${i}" spellcheck="false" autocomplete="off" style="width:${(a.w||10)+2}ch"></label>`).join('')}</div>
       <div class="row arow"><button class="primary" data-a="chk">Zkontrolovat</button><button data-a="sol">Ukázat postup</button></div><div class="fb"></div><div class="gsol" hidden></div>`;
     initCode(box);
     const res=()=>made.answers.map((a,i)=>{const v=box.querySelector(`input[data-i="${i}"]`).value;return v.trim()!==''&&(a.check?a.check(v,normAns(v)):a.accept.map(normAns).includes(normAns(v)));});
-    const mark=()=>{const r=res();box.querySelectorAll('.ansgrid input').forEach((x,i)=>{x.classList.toggle('okin',r[i]);x.classList.toggle('badin',!r[i]);});box.querySelector('.fb').innerHTML=r.every(Boolean)?'<span class="ok">✓ Správně</span>':`<span class="bad">✗ Správně ${r.filter(Boolean).length} z ${r.length}</span>`;return r;};
-    const sol=()=>{const g=box.querySelector('.gsol');if(!g.hidden&&g.innerHTML)return;g.hidden=false;g.innerHTML=`<div class="box postup"><div class="lbl">Řešení</div>${made.sol||''}</div>`;if(made.trace){const t=document.createElement('div');g.appendChild(t);Tracer(t,made.trace);}};
+    const mark=()=>{const r=res();box.querySelectorAll('.ansgrid input').forEach((x,i)=>{x.classList.toggle('okin',r[i]);x.classList.toggle('badin',!r[i]);});box.querySelector('.fb').innerHTML=r.every(Boolean)?'<span class="ok">✓ Správně</span>':`<span class="bad">✗ Správně ${r.filter(Boolean).length} z ${r.length}</span>`;if(!recd&&r.some(Boolean)||!recd&&r.every(Boolean)){recd=true;IZPStore.result(keyOf(it),{ok:r.every(Boolean)&&!solSeen,checks:1});}return r;};
+    const sol=()=>{solSeen=true;const g=box.querySelector('.gsol');if(!g.hidden&&g.innerHTML)return;g.hidden=false;g.innerHTML=`<div class="box postup"><div class="lbl">Řešení</div>${made.sol||''}</div>`;if(made.trace){const t=document.createElement('div');g.appendChild(t);Tracer(t,made.trace);}};
     box.querySelector('[data-a=chk]').onclick=mark;box.querySelector('[data-a=sol]').onclick=sol;
     return {grade(){const r=mark();const p=Math.floor(2*pts*r.filter(Boolean).length/r.length)/2;return {p,note:`odpovědi ${r.filter(Boolean).length}/${r.length}`};},reveal:sol,ch:it[1]};}
   if(it[0]==='o'){const spec=BANK[it[1]].ORDER_SPECS.find(x=>x.id===it[2]);const d=document.createElement('div');host.appendChild(d);const api=Order(d,spec);
@@ -3740,7 +3769,7 @@ function renderItem(host,it,pts,exam){
 /* ---------- modelová zkouška ---------- */
 let exSel='A',cur=null,timerId=null,endAt=0;
 $('#pickex').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;exSel=b.dataset.x;$$('#pickex [data-x]').forEach(x=>x.classList.toggle('sel',x===b));info();};
-function info(){$('#exinfo').innerHTML=exSel==='R'?'<b>Nová náhodná</b> vybere ke každé z 8 úloh náhodnou úlohu stejného typu: z pevných úloh v kapitolách i z generátorů (nová čísla a varianty). Každé spuštění je jiná zkouška.':`<b>Zkouška ${exSel}</b> je pevná sada osmi úloh ve stylu skutečných zadání (u úlohy 6 se čísla generují znovu).`;}
+function info(){$('#exinfo').innerHTML=exSel>'B'&&exSel!=='R'?`<b>Zkouška ${exSel}</b> je pevná sada osmi úloh složená ze sbírek kapitol: stejné typy a bodování jako skutečná zkouška, jiná zadání než A a B.`:exSel==='R'?'<b>Nová náhodná</b> vybere ke každé z 8 úloh náhodnou úlohu stejného typu: z pevných úloh v kapitolách i z generátorů (nová čísla a varianty). Každé spuštění je jiná zkouška.':`<b>Zkouška ${exSel}</b> je pevná sada osmi úloh ve stylu skutečných zadání (u úlohy 6 se čísla generují znovu).`;}
 info();
 function fmt(s){s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
 function tick(){const left=(endAt-Date.now())/1000;$('#timer').textContent=fmt(left);$('#timer').classList.toggle('low',left<600);if(left<=0)submit(true);}
@@ -3787,6 +3816,41 @@ $('#bank').innerHTML=REAL.map((e,ei)=>`<details class="bankex"${ei?'':' open'}><
   return `<li><b>${SLOTS[t[0]-1].pts} b</b> · ${t[1]} <span class="muted" style="font-size:14px">(${chLink(c)})</span><br><button class="ghost" data-e="${ei}" data-t="${ti}">Vyzkoušet</button><div class="play"></div></li>`;}).join('')}</ol></details>`).join('');
 $('#bank').onclick=e=>{const b=e.target.closest('button[data-e]');if(!b)return;const t=REAL[+b.dataset.e].t[+b.dataset.t];const play=b.nextElementSibling;
   if(play.innerHTML){play.innerHTML='';b.textContent='Vyzkoušet';return;}b.textContent='Skrýt';renderItem(play,t[2],SLOTS[t[0]-1].pts,false);};
+
+/* ---------- připravenost a chytrý trénink (rozložené opakování + míchání typů) ---------- */
+function keyOf(it){return it[0]==='f'?getFill(it[1],it[2])._key:it[0]==='g'?'IZP/'+String(it[1]).padStart(2,'0')+'/g:'+it[2]:null;}
+const SCORE={master:1,good:.85,ok:.6,tried:.15,new:0};
+function slotItems(si){const seen=new Set();return SLOTS[si].pool.filter(it=>{const k=keyOf(it);if(!k||seen.has(k))return false;seen.add(k);return true;});}
+function slotStat(si){const its=slotItems(si);const st=its.map(it=>IZPStore.state(IZPStore.get(keyOf(it))));const m=its.length?st.reduce((a,x)=>a+SCORE[x],0)/its.length:0;
+  return {n:its.length,solved:st.filter(x=>x==='ok'||x==='good'||x==='master').length,mast:st.filter(x=>x==='master').length,m};}
+const dnu=n=>n===1?'den':n>=2&&n<=4?'dny':'dní';
+function paintReady(){const rows=SLOTS.map((s,i)=>Object.assign({s},slotStat(i)));const tot=rows.reduce((a,r)=>a+r.s.pts*Math.min(1,r.m*1.25),0);
+  const day=IZPStore.day(),all=IZPStore.all();const due=Object.entries(all).filter(([k,r])=>k.startsWith('IZP/')&&r.due!==undefined&&r.due<=day).length;
+  const est=Math.round(tot);const col=est>=23?'var(--postup)':est>=15?'var(--tip)':'var(--past)';const stk=IZPStore.streak();
+  $('#ready').innerHTML=`<div class="kpis"><div class="kpi"><div class="muted">Odhad bodů z procvičených úloh</div><div class="big" style="color:${col}">${est}</div><div class="muted">z 54 b, minimum 23 b</div></div>
+    <div class="kpi"><div class="muted">K opakování dnes</div><div class="big">${due}</div><div class="muted">úloh</div></div><div class="kpi"><div class="muted">Dnes vyřešeno</div><div class="big">${IZPStore.today()}</div><div class="muted">série ${stk} ${dnu(stk)}</div></div></div>
+    <table class="sc ready"><tr><th>Úloha</th><th>Zvládnutí</th><th>Odhad</th></tr>${rows.map(r=>`<tr><td>${r.s.n}. ${r.s.name}<br><span class="muted" style="font-size:13px">vyřešeno ${r.solved} z ${r.n} · zvládnuto ${r.mast} · ${chLink(r.s.ch)}</span></td><td style="min-width:140px"><div class="sb-bar"><i style="width:${100*r.solved/Math.max(1,r.n)}%"></i><i class="m" style="width:${100*r.mast/Math.max(1,r.n)}%"></i></div></td><td><b>${Math.round(r.s.pts*Math.min(1,r.m*1.25)*2)/2}</b> / ${r.s.pts}</td></tr>`).join('')}</table>
+    <p class="muted" style="font-size:13.5px">Odhad je hrubý: úloha se počítá naplno, až když ji vyřešíš opakovaně s odstupem dní. Skutečnou formu nejlíp ukáže modelová zkouška na čas.</p>`;}
+let smartN=8;
+$('#smartpick').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;smartN=+b.dataset.n;$$('#smartpick .pill').forEach(x=>x.classList.toggle('sel',x===b));};
+function buildSmart(n){const day=IZPStore.day();const q=[];const used=new Set();
+  const cand=SLOTS.flatMap((s,si)=>slotItems(si).map(it=>({it,si,k:keyOf(it),r:IZPStore.get(keyOf(it))})));
+  const due=cand.filter(c=>c.r&&c.r.due!==undefined&&c.r.due<=day).sort((a,b)=>a.r.due-b.r.due);
+  for(const c of due){if(q.length>=Math.ceil(n*0.6))break;q.push(c);used.add(c.k);}
+  const w=SLOTS.map((s,si)=>s.pts*(1.05-slotStat(si).m));
+  let guard=0;while(q.length<n&&guard++<500){let r=Math.random()*w.reduce((a,x)=>a+x,0),si=0;for(;si<w.length-1;si++){r-=w[si];if(r<=0)break;}
+    const pool=cand.filter(c=>c.si===si&&!used.has(c.k));if(!pool.length){w[si]=0;if(w.every(x=>!x))break;continue;}
+    const fresh=pool.filter(c=>!c.r||!c.r.s);const p1=pick(fresh.length?fresh:pool);q.push(p1);used.add(p1.k);}
+  /* proložení typů: pokud to jde, nikdy dva stejné typy úloh za sebou */
+  const out=[];while(q.length){let k=q.findIndex(c=>!out.length||c.si!==out[out.length-1].si);if(k<0)k=0;out.push(q.splice(k,1)[0]);}
+  return out;}
+let smartQ=[],smartI=0;
+function smartShow(){const box=$('#smart');if(smartI>=smartQ.length){box.innerHTML=`<div class="box postup"><div class="lbl">Hotovo</div>Trénink je u konce. Výsledky se uložily a odhad nahoře se přepočítal. Úlohy, které ti dnes nešly, se vrátí zítra.</div>`;paintReady();return;}
+  const c=smartQ[smartI];const s=SLOTS[c.si];
+  box.innerHTML=`<div class="slot"><div class="sh"><b>${smartI+1} / ${smartQ.length} · ${s.n}. ${s.name}</b><span class="badge">${s.pts} b</span><span class="muted" style="font-size:14px">${c.r&&c.r.s?'opakování':'nová'} · ${itemTitle(c.it)} · ${chLink(c.it[1])}</span></div><div class="sb"></div></div><div class="row"><button class="primary" id="smartnext">${smartI+1<smartQ.length?'Další úloha →':'Dokončit'}</button><span class="muted" style="font-size:14px">Ctrl+Enter spustí testy. Přeskočená úloha se nepočítá.</span></div>`;
+  renderItem(box.querySelector('.sb'),c.it,s.pts,false);$('#smartnext').onclick=()=>{smartI++;smartShow();box.scrollIntoView({block:'start'});};}
+$('#smartgo').onclick=()=>{smartQ=buildSmart(smartN);smartI=0;smartShow();};
+window.addEventListener('izp-result',paintReady);paintReady();
 </script>
 
 <script src="../postup.js" data-page="IZP/trenazer"></script>

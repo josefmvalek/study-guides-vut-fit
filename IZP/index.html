@@ -51,6 +51,9 @@ h2{font-size:24px;margin:0 0 16px}
 .order a:hover{border-color:var(--def)}
 .order span{color:var(--muted)}
 .muted{color:var(--muted);font-size:15px}
+.how{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:8px;max-width:900px}.how li{color:var(--muted)}.how b{color:var(--ink)}
+.rdy{font-size:14px;color:var(--muted)}.rdy b{color:var(--postup)}
+.row .m i{display:block;font-style:normal;font-size:13px;color:var(--muted)}
 footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
 @media(max-width:700px){.bar{height:auto;flex-wrap:wrap}.bar a{flex:1 1 calc(20% - 4px);min-height:56px}.bar a small{display:none}.row{grid-template-columns:40px minmax(0,1fr)}.row .m{grid-column:2;text-align:left}.row .m b{display:inline;margin-right:8px}}
 @media(prefers-reduced-motion:reduce){.bar a{transition:none}.bar a:hover{transform:none}}
@@ -75,12 +78,23 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
 <main>
 <section class="band" style="padding-top:0">
   <div class="acts">
-    <a class="act" style="--ac:var(--def)" href="IZP_trenazer_zkousky.html"><h3>Trenažér zkoušky</h3><p>Modelové zkoušky A a B a tlačítko „Nová náhodná“: pokaždé jiných 8 úloh ve složení skutečné zkoušky, 90 minut, doplněný kód se po odevzdání spustí proti testům. K tomu trénink jednoho typu úlohy a banka 32 úloh ze zkoušek 2024–2026.</p><span class="go">Otevřít trenažér →</span></a>
+    <a class="act" style="--ac:var(--def)" href="IZP_trenazer_zkousky.html"><h3>Trenažér zkoušky</h3><p>Odhad bodů podle toho, co máš procvičené, a chytrý trénink, který míchá úlohy k opakování s typy, které ti nejdou. Pět pevných modelových zkoušek (A až E) a „Nová náhodná“ ze stovek úloh, 90 minut, kód se po odevzdání spustí proti testům.</p><span class="go">Otevřít trenažér →</span><span id="rdy" class="rdy"></span></a>
     <a class="act" style="--ac:var(--veta)" href="IZP_tahak.html"><h3>Tahák</h3><p>Šablony kódu pro všech osm typů úloh na dvou stránkách A4. Seznam „Poslední večer“ a 10 nejčastějších chyb. Dá se vytisknout.</p><span class="go">Otevřít tahák →</span></a>
   </div>
 </section>
 <section class="band" style="padding-top:0">
+  <h2>Jak se na IZP učit</h2>
+  <ol class="how">
+    <li><b>Kapitolu jen proleť, pak hned piš kód.</b> Přečti „Co musíš umět“ a řešené příklady, a pak rovnou do sbírky úloh. Opakované čtení vytváří falešný pocit, že látku umíš; pamatuje se to, co si vybavíš sám.</li>
+    <li><b>Nejdřív pokus, pak nápověda, až nakonec řešení.</b> Nápovědy jsou odstupňované. I neúspěšný pokus se počítá: mozek si pak řešení zapamatuje líp, než kdybys ho jen četl.</li>
+    <li><b>Každý den chytrý trénink v trenažéru</b> (8 úloh, asi 25 minut). Vrací ti vyřešené úlohy po 1, 3, 7, 16 a 35 dnech a míchá typy úloh, jako to dělá zkouška.</li>
+    <li><b>Týden před zkouškou</b> napiš aspoň dvě modelové zkoušky na čas, ideálně ručně na papír (tlačítko Vytisknout), a pak je přepiš do trenažéru a nech zkontrolovat.</li>
+    <li><b>Seznam (úloha 5) a úlohy 7 a 8 jsou 20 bodů.</b> Seznam trénuj nejvíc, testy a ladění se naučíš za večer.</li>
+  </ol>
+</section>
+<section class="band" style="padding-top:0">
   <h2>Kapitoly</h2>
+  <p class="muted" style="margin-top:-6px">Každá kapitola má sbírku úloh s automatickou kontrolou (celkem 160 úloh). Číslo vpravo ukazuje, kolik z nich máš vyřešených.</p>
   <div class="list" id="list"></div>
 </section>
 <section class="band" style="padding-top:0">
@@ -107,7 +121,11 @@ const K=[
 const pc=p=>p===3?'var(--postup)':p===2?'var(--tip)':'#6b7385';const href=f=>'kapitoly/'+f+'.html';
 document.getElementById('tot').textContent=K.reduce((s,k)=>s+k[5],0);
 document.getElementById('bar').innerHTML=K.map(k=>`<a href="${href(k[2])}" style="--h:${k[5]};--pc:${pc(k[4])}" title="${k[0]} · ${k[1]} (${k[5]} h)"><span>${k[0]}</span><small>${k[5]} h</small></a>`).join('');
-document.getElementById('list').innerHTML=K.map(k=>`<a class="row" href="${href(k[2])}" style="--pc:${pc(k[4])}"><span class="n">${k[0]}</span><span><span class="t">${k[1]}</span><br><span class="d">${k[3]}</span></span><span class="m"><b>${'★'.repeat(k[4])}</b>${k[5]} h</span></a>`).join('');
+const SB={1:20,2:14,3:20,4:12,5:18,6:20,7:24,8:14,9:10,10:8};let ST={};try{ST=JSON.parse(localStorage.getItem('izp-ulohy-v1')||'{}')||{};}catch(e){}
+const solvedIn=n=>Object.entries(ST).filter(([k,r])=>k.startsWith('IZP/'+String(n).padStart(2,'0')+'/s')&&r&&r.s).length;
+document.getElementById('list').innerHTML=K.map(k=>`<a class="row" href="${href(k[2])}" style="--pc:${pc(k[4])}"><span class="n">${k[0]}</span><span><span class="t">${k[1]}</span><br><span class="d">${k[3]}</span></span><span class="m"><b>${'★'.repeat(k[4])}</b>${k[5]} h<i>sbírka ${solvedIn(k[0])}/${SB[k[0]]}</i></span></a>`).join('');
+{const d=new Date(),day=Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5);const ks=Object.entries(ST).filter(([k])=>k.startsWith('IZP/'));const sol=ks.filter(([k,r])=>r&&r.s).length,due=ks.filter(([k,r])=>r&&r.due!==undefined&&r.due<=day).length;
+ if(sol)document.getElementById('rdy').innerHTML=`Vyřešeno <b>${sol}</b> úloh${due?` · <b style="color:var(--tip)">${due}</b> k opakování dnes`:''}`;}
 const O=[7,3,5,6,4,9,1,2,8,10];
 document.getElementById('order').innerHTML=O.map((n,i)=>`<a href="${href(K[n-1][2])}" title="${K[n-1][1]}">${n}</a>${i<O.length-1?'<span>→</span>':''}`).join('');
 }

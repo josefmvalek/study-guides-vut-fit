@@ -1195,6 +1195,9 @@ window.QUIZ=[
  {q:'<code>int *a, b;</code> Jakého typu je b?',o:['int *','int','int **','chyba'],a:1,e:'Hvězdička patří k názvu proměnné, ne k typu.'},
  {q:'<code>float b = 2; float *d = &amp;b; d = 5 + d;</code> Co platí po posledním řádku?',o:['b = 7','*d = 7','d ukazuje 5 floatů za b','d = 5'],a:2,e:'Mění se ukazatel, ne hodnota. b zůstává 2 a *d je teď neplatná paměť.'},
  {q:'<code>int a[6]; int *p = &amp;a[1], *q = &amp;a[4];</code> Kolik je <code>q - p</code>?',o:['3','12','4','záleží na sizeof(int)'],a:0,e:'Rozdíl ukazatelů je v počtu prvků, ne bajtů.'},
+ {q:'Co je <code>Pmzda</code> v deklaraci <code>typedef float (*Pmzda)(double, int);</code>?',o:['funkce vracející ukazatel na float','typ ukazatele na funkci s parametry double a int, která vrací float','pole floatů','makro'],a:1,e:'Závorky kolem *Pmzda dělají z Pmzda ukazatel na funkci. Parametry se předávají hodnotou, návratový typ je float.'},
+ {q:'Co je <i>dereference</i>?',o:['zjištění adresy proměnné','přístup k hodnotě, na kterou ukazatel ukazuje (operátor *)','uvolnění paměti','přetypování ukazatele'],a:1,e:'Reference (&amp;x) je adresa, dereference (*p) je přístup přes adresu k hodnotě.'},
+ {q:'Proč funkce nesmí vrátit adresu své lokální proměnné?',o:['překladač to zakazuje','lokální proměnná po návratu z funkce zanikne a adresa ukazuje do neplatné paměti','adresy nejde vracet','lokální proměnné jsou konstantní'],a:1,e:'Lokální proměnné žijí na zásobníku jen do konce funkce. Data, která mají přežít, patří na haldu (malloc).'},
 ];
 </script>
 

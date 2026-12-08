@@ -1206,6 +1206,10 @@ window.QUIZ=[
  {q:'Které řazení je stabilní?',o:['výběrem','bublinkové','obě','ani jedno'],a:1,e:'Bublinkové prohazuje jen sousedy s a[j] &gt; a[j+1], stejné prvky nikdy nepřeskočí. Výběrem může prohodit prvek přes jiný stejný.'},
  {q:'Po k průchodech bublinkového řazení platí:',o:['prvních k prvků je seřazených','posledních k prvků jsou největší prvky na správném místě','pole je seřazené','nic'],a:1,e:'V každém průchodu „vybublá“ největší ze zbývajících na konec.'},
  {q:'Proč je v řazení vkládáním podmínka <code>j &gt;= 0 &amp;&amp; a[j] &gt; x</code> v tomto pořadí?',o:['je to rychlejší','zkrácené vyhodnocení zabrání čtení a[−1]','kvůli stabilitě','je to jedno'],a:1,e:'Když j = −1, levá část je nepravda a a[j] se vůbec nevyhodnotí.'},
+ {q:'Co je <i>stabilita</i> řadicího algoritmu?',o:['nikdy nespadne','zachovává vzájemné pořadí prvků se stejným klíčem','má vždy stejnou složitost','neřadí již seřazené pole'],a:1,e:'Stabilní je např. řazení vkládáním nebo bublinkové; řazení výběrem stabilní není.'},
+ {q:'Co je <i>přirozenost</i> řadicího algoritmu?',o:['algoritmus je napsaný v přirozeném jazyce','seřazená data řadí rychleji než náhodná a ta rychleji než opačně seřazená','řadí bez pomocné paměti','řadí podle přirozených čísel'],a:1,e:'Přirozené je např. řazení vkládáním: na seřazeném poli je lineární.'},
+ {q:'K čemu je zarážka (sentinel) při lineárním vyhledávání?',o:['zastaví program při chybě','hledaná hodnota uložená za konec pole: cyklus pak nemusí testovat konec pole','označuje seřazenou část','urychlí binární vyhledávání'],a:1,e:'Cyklus má jen podmínku a[i] != x; skončí nejpozději na zarážce. Pole musí mít o jedno místo navíc.'},
+ {q:'Jaká je časová složitost binárního vyhledávání v seřazeném poli n prvků?',o:['O(1)','O(log n)','O(n)','O(n log n)'],a:1,e:'Každý krok rozpůlí interval.'},
 ];
 </script>
 
