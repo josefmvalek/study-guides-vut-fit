@@ -201,6 +201,7 @@ table.mat.click td{cursor:pointer}
 .terms .t.plus{border-left:4px solid var(--postup)}.terms .t.minus{border-left:4px solid var(--past)}
 table.mat td.c1{background:rgba(158,206,106,.25)}table.mat td.c2{background:rgba(247,118,142,.25)}
 table.mat td.cross{color:#4b5570;text-decoration:line-through}
+ol.kroky{margin:.3em 0;padding-left:1.4em}ol.kroky>li{margin:.45em 0;padding-left:.2em}ol.kroky>li::marker{color:var(--postup);font-weight:700}ol.kroky .pr{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -411,28 +412,48 @@ table.mat td.cross{color:#4b5570;text-decoration:line-through}
   <div class="box tip"><div class="lbl">Ze skutečných zkoušek</div><p style="margin:.2em 0 .4em">Tahle kapitola v archivu zkoušek 2021–2026, každý příklad s nápovědou, postupem po krocích a sebehodnocením:</p><ul><li><a href="../ILG_archiv.html#typ=det"><b>Determinanty</b></a>: 8 příkladů z písemek, byl v 8 z 22 zadání</li><li>24 testových otázek k této kapitole: <a href="../ILG_archiv.html#testy">archiv, část Testové otázky</a></li></ul><p class="muted" style="margin:.3em 0 0;font-size:14.5px">Postup: nejdřív příklady níže, pak 2 až 3 zkouškové stejného typu v archivu. Další dny už jen v <a href="../ILG_archiv.html#denni">denní dávce</a> napřeskáčku s ostatními typy.</p></div>
 <!--/archiv:odkaz-->
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>$A=\begin{pmatrix}2&3\\-1&4\end{pmatrix}$. Určete $|A|$, $|-A|$, $|2A|$. <span class="badge src">cvičení 3, př. 1</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>$11$, $11$, $44$.</div></details></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$|A|=11$, $|-A|=11$, $|2A|=44$.</div></details>
+    <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>$|A|$ pro $2\times2$</b>: hlavní diagonála minus vedlejší. $|A|=2\cdot4-3\cdot(-1)=8+3=11$.</li><li><b>Pravidlo pro násobek.</b> Vynásobit matici číslem $k$ znamená vynásobit <b>každý řádek</b> číslem $k$. Každý řádek vytkne z determinantu jedno $k$, takže pro matici $n\times n$ platí $|kA|=k^n|A|$.</li><li><b>$|-A|$</b>: $k=-1$, $n=2$: $(-1)^2\cdot11=11$. Kontrola přímo: $(-2)(-4)-(-3)\cdot1=8+3=11$ ✓</li><li><b>$|2A|$</b>: $2^2\cdot11=44$. Pozor, <b>ne</b> $2\cdot11$. Kontrola: $4\cdot8-6\cdot(-2)=32+12=44$ ✓</li></ol></div></details>
+  </div>
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>$\begin{vmatrix}1&2&2\\3&2&1\\1&1&3\end{vmatrix}$ <span class="badge src">cvičení 3, př. 2</span></div>
-    <details class="reveal"><summary>Postup</summary><div>$6+2+6-(4+1+18)=14-23$.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>$-9$</div></details></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$-9$</div></details>
+    <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Sarrusovo pravidlo</b> (jen pro $3\times3$): opiš si pod matici její první dva řádky. Sečti součiny tří prvků na třech diagonálách směrem ↘ a odečti součiny na třech diagonálách směrem ↙.</li><li><b>Diagonály ↘</b>: $1\cdot2\cdot3+2\cdot1\cdot1+2\cdot3\cdot1=6+2+6=14$.</li><li><b>Diagonály ↙</b>: $2\cdot2\cdot1+1\cdot1\cdot1+2\cdot3\cdot3=4+1+18=23$.</li><li><b>Výsledek</b>: $14-23=-9$.</li></ol></div></details>
+  </div>
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>$A=\begin{pmatrix}1&2\\1&0\end{pmatrix}$, $B=\begin{pmatrix}1&2\\2&4\end{pmatrix}$. Určete $|AB|$. <span class="badge src">test 2024 3. t.</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>$|A||B|=(-2)\cdot0=0$.</div></details></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$|AB|=0$</div></details>
+    <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Věta o součinu.</b> $|AB|=|A|\cdot|B|$. Nemusíš násobit matice.</li><li><b>$|A|$</b> $=1\cdot0-2\cdot1=-2$. <b>$|B|$</b> $=1\cdot4-2\cdot2=0$ (druhý řádek je dvojnásobek prvního, proto nula).</li><li><b>Součin</b>: $(-2)\cdot0=0$.</li></ol></div></details>
+  </div>
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>$B=\begin{pmatrix}3&2\\1&0\\2&1\end{pmatrix}$. Určete $|B|$. <span class="badge src">test 2025/26 2. t.</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>Neexistuje, $B$ není čtvercová.</div></details></div>
+    <details class="reveal"><summary>Výsledek</summary><div>Neexistuje, $B$ není čtvercová.</div></details>
+    <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Podívej se na rozměry.</b> $B$ má 3 řádky a 2 sloupce, je typu $3\times2$.</li><li><b>Determinant je definovaný jen pro čtvercové matice</b> ($n\times n$). Tady tedy neexistuje. V testu je to chyták, nic nepočítej.</li></ol></div></details>
+  </div>
   <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>$|X|=-8$, $X=\begin{pmatrix}2&2&0\\1&-1&-2\\2a&a&3b\end{pmatrix}$, $Y=\begin{pmatrix}-a&-2&3\\2a&0&1\\-3b&-2&4\end{pmatrix}$. Určete $|Y|$. <span class="badge src">zkouška 2024 2. t., var. B</span></div>
-    <details class="reveal"><summary>Nápověda</summary><div>Začni transpozicí $X$; pak hledej prohození, násobení a přičítání sloupců.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>$|Y|=-\tfrac12|X|=4$.</div></details></div>
+    <details class="reveal"><summary>Nápověda</summary><div>Spočítej Sarrusem oba determinanty s parametry $a,b$. Z $|X|=-8$ dostaneš vztah mezi $a$ a $b$ a ten dosadíš do $|Y|$.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$|Y|=-\tfrac12|X|=4$.</div></details>
+    <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Proč to jde.</b> Neznáme $a$ ani $b$ zvlášť, ale oba determinanty vyjdou jako výraz v $a,b$. Stačí, když $|Y|$ půjde vyjádřit pomocí $|X|$.</li><li><b>$|X|$ Sarrusem.</b> ↘: $2\cdot(-1)\cdot3b+2\cdot(-2)\cdot2a+0=-6b-8a$. ↙: $0+2\cdot(-2)\cdot a+2\cdot1\cdot3b=-4a+6b$. $|X|=-6b-8a-(-4a+6b)=-4a-12b=-4(a+3b)$.</li><li><b>Podmínka.</b> $-4(a+3b)=-8\Rightarrow a+3b=2$.</li><li><b>$|Y|$ Sarrusem.</b> ↘: $(-a)\cdot0\cdot4+(-2)\cdot1\cdot(-3b)+3\cdot2a\cdot(-2)=6b-12a$. ↙: $3\cdot0\cdot(-3b)+(-a)\cdot1\cdot(-2)+(-2)\cdot2a\cdot4=2a-16a=-14a$. $|Y|=6b-12a+14a=2a+6b=2(a+3b)$.</li><li><b>Dosaď.</b> $|Y|=2\cdot2=4$. Vidíš i vztah $|Y|=-\tfrac12|X|$.</li><li><b>Druhá cesta</b> (rychlejší, když ji vidíš): $Y$ vznikne z $X^T$ prohozením, násobením a přičítáním řádků/sloupců. Prohození mění znaménko, násobení číslem $k$ násobí determinant $k$, přičtení násobku jiného řádku ho nemění. Výpočet Sarrusem je ale jistota.</li></ol></div></details>
+  </div>
   <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>$|X|=-1$, $X=\begin{pmatrix}1&0&2\\1&2&3\\a&2b&a\end{pmatrix}$, $Y=\begin{pmatrix}1&4&2\\1&3&1\\a&a&b\end{pmatrix}$. Určete $|Y|$. <span class="badge src">cvičení 3, př. 7</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>$|Y|=\tfrac12|X|=-\tfrac12$.</div></details></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$|Y|=\tfrac12|X|=-\tfrac12$.</div></details>
+    <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Stejný postup jako v předchozí úloze</b>: oba determinanty v $a,b$, pak porovnat.</li><li><b>$|X|$.</b> ↘: $1\cdot2\cdot a+0\cdot3\cdot a+2\cdot1\cdot2b=2a+4b$. ↙: $2\cdot2\cdot a+1\cdot3\cdot2b+0=4a+6b$. $|X|=2a+4b-4a-6b=-2a-2b=-2(a+b)$.</li><li><b>Podmínka.</b> $-2(a+b)=-1\Rightarrow a+b=\tfrac12$.</li><li><b>$|Y|$.</b> ↘: $1\cdot3\cdot b+4\cdot1\cdot a+2\cdot1\cdot a=3b+6a$. ↙: $2\cdot3\cdot a+1\cdot1\cdot a+4\cdot1\cdot b=7a+4b$. $|Y|=3b+6a-7a-4b=-a-b=-(a+b)$.</li><li><b>Dosaď.</b> $|Y|=-\tfrac12$, tedy $|Y|=\tfrac12|X|$.</li></ol></div></details>
+  </div>
   <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Určete $c$, aby $\begin{vmatrix}c&2&1\\2&c&1\\1&2&1\end{vmatrix}=0$, a $a$, aby $\begin{vmatrix}a&2&2\\3&2&a\\1&1&3\end{vmatrix}=-4$. <span class="badge src">cvičení 3, př. 5 a 6</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>$(c-1)(c-2)=0\Rightarrow c\in\{1,2\}$; $\ a\in\{2,6\}$.</div></details></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$(c-1)(c-2)=0\Rightarrow c\in\{1,2\}$; $\ a\in\{2,6\}$.</div></details>
+    <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>První determinant</b> Sarrusem. ↘: $c\cdot c\cdot1+2\cdot1\cdot1+1\cdot2\cdot2=c^2+6$. ↙: $1\cdot c\cdot1+c\cdot1\cdot2+2\cdot2\cdot1=3c+4$. Celkem $c^2-3c+2$.</li><li><b>Rovnice</b> $c^2-3c+2=0$: hledáš dvě čísla se součinem $2$ a součtem $-3$, to jsou $-1,-2$. $(c-1)(c-2)=0\Rightarrow c=1$ nebo $c=2$.</li><li><b>Druhý determinant.</b> ↘: $a\cdot2\cdot3+2\cdot a\cdot1+2\cdot3\cdot1=8a+6$. ↙: $2\cdot2\cdot1+a\cdot a\cdot1+2\cdot3\cdot3=a^2+22$. Celkem $-a^2+8a-16$.</li><li><b>Rovnice</b> $-a^2+8a-16=-4\Rightarrow a^2-8a+12=0\Rightarrow(a-2)(a-6)=0$, tedy $a=2$ nebo $a=6$.</li><li><b>Zkouška</b> $a=2$: $\begin{vmatrix}2&2&2\\3&2&2\\1&1&3\end{vmatrix}=12+4+6-(4+4+18)=-4$ ✓</li></ol></div></details>
+  </div>
   <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>$A=\begin{pmatrix}2&2&1\\2&3&1\\2&2&0\end{pmatrix}$. Určete $|AA^{-1}|$, $|A^TA|$, $|A^{-1}A^T|$. <span class="badge src">cvičení 4, př. 4</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>$|A|=-2$: $|AA^{-1}|=1$, $|A^TA|=4$, $|A^{-1}A^T|=1$.</div></details></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$|A|=-2$: $|AA^{-1}|=1$, $|A^TA|=4$, $|A^{-1}A^T|=1$.</div></details>
+    <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Stačí $|A|$.</b> Sarrus: ↘ $2\cdot3\cdot0+2\cdot1\cdot2+1\cdot2\cdot2=8$, ↙ $1\cdot3\cdot2+2\cdot1\cdot2+2\cdot2\cdot0=10$, $|A|=8-10=-2$.</li><li><b>Pravidla</b>: $|AB|=|A||B|$, $\ |A^T|=|A|$, $\ |A^{-1}|=\dfrac1{|A|}$.</li><li><b>$|AA^{-1}|$</b> $=|I|=1$ (nebo $-2\cdot\tfrac1{-2}=1$).</li><li><b>$|A^TA|$</b> $=|A|\cdot|A|=(-2)^2=4$.</li><li><b>$|A^{-1}A^T|$</b> $=\tfrac1{|A|}\cdot|A|=1$.</li></ol></div></details>
+  </div>
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>$\begin{vmatrix}2&1&0&0\\1&2&1&0\\0&1&2&1\\0&0&1&2\end{vmatrix}$ a $\begin{vmatrix}1&-2&1&0\\-1&2&-4&2\\1&-4&1&1\\-2&2&1&0\end{vmatrix}$ <span class="badge src">cvičení 3, př. 9</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>$5$ a $-6$. (Ověř v kalkulačce B, režim Eliminace.)</div></details></div>
+    <details class="reveal"><summary>Nápověda</summary><div>Pro $4\times4$ Sarrus neplatí. Gaussem převeď na horní trojúhelníkovou, determinant je pak součin diagonály (pozor na prohození řádků, každé otočí znaménko).</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$5$ a $-6$. (Ověř v kalkulačce B, režim Eliminace.)</div></details>
+    <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Proč Gauss.</b> Přičtení násobku jiného řádku determinant nemění. Prohození dvou řádků změní znaménko. U trojúhelníkové matice je determinant součin čísel na diagonále.</li><li><b>První matice.</b> $II-\tfrac12 I$: $(0,\tfrac32,1,0)$. Pak $III-\tfrac23 II$: $(0,0,\tfrac43,1)$. Pak $IV-\tfrac34 III$: $(0,0,0,\tfrac54)$. Diagonála $2,\tfrac32,\tfrac43,\tfrac54$.</li><li><b>Součin</b> $2\cdot\tfrac32\cdot\tfrac43\cdot\tfrac54=5$ (zlomky se zkrátí jako řetízek).</li><li><b>Druhá matice.</b> Nuly v 1. sloupci: $II+I=(0,0,-3,2)$, $\ III-I=(0,-2,0,1)$, $\ IV+2I=(0,-2,3,0)$.</li><li><b>Prohoď $II\leftrightarrow III$</b> (na pozici $(2,2)$ je nula), znaménko se otočí. Teď $II=(0,-2,0,1)$, $III=(0,0,-3,2)$.</li><li><b>Dál.</b> $IV-II=(0,0,3,-1)$, pak $IV+III=(0,0,0,1)$. Diagonála $1,-2,-3,1$, součin $6$.</li><li><b>Se znaménkem za prohození</b>: $-6$.</li></ol></div></details>
+  </div>
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Pomocí determinantu určete obsah rovnoběžníku $ABCD$, $A=[0,2]$, $B=[-1,0]$, $C=[2,1]$. <span class="badge src">cvičení 3, př. 11</span></div>
     <details class="reveal"><summary>Nápověda</summary><div>$D$ nepotřebuješ: stačí $\vec{BA}$ a $\vec{BC}$ (vrchol $B$ sousedí s $A$ i $C$).</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>$\vec{BA}=(1,2)$, $\vec{BC}=(3,1)$, $|1\cdot1-2\cdot3|=5$.</div></details></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$\vec{BA}=(1,2)$, $\vec{BC}=(3,1)$, $|1\cdot1-2\cdot3|=5$.</div></details>
+    <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Myšlenka.</b> Obsah rovnoběžníku napnutého vektory $\vec u,\vec v$ je $\left|\det\begin{pmatrix}u_1&u_2\\v_1&v_2\end{pmatrix}\right|$ (absolutní hodnota, obsah nemůže být záporný).</li><li><b>Které vektory.</b> V rovnoběžníku $ABCD$ jdou vrcholy po obvodu, takže $B$ sousedí s $A$ i s $C$. Strany z $B$ jsou $\vec{BA}$ a $\vec{BC}$, bod $D$ nepotřebuješ.</li><li><b>Vektory</b> (konec minus začátek): $\vec{BA}=A-B=(0-(-1),\,2-0)=(1,2)$, $\ \vec{BC}=C-B=(2-(-1),\,1-0)=(3,1)$.</li><li><b>Determinant</b>: $\begin{vmatrix}1&2\\3&1\end{vmatrix}=1\cdot1-2\cdot3=-5$, obsah $|-5|=5$.</li></ol></div></details>
+  </div>
 <!--archiv:chyby-->
   <h3 id="najdi-chybu">Najdi chybu</h3>
   <p class="muted" style="font-size:15px">Tyhle chyby se na zkouškách opakují nejčastěji. Nejdřív sám najdi, kde řešení selhalo, teprve pak rozbal. Hledání cizí chyby trénuje přesně tu kontrolu, kterou potřebuješ na konci písemky.</p>
