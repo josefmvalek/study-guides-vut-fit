@@ -335,24 +335,24 @@ table.t.it tr.last td{color:var(--postup)}
 
   <div class="steps">
     <div class="head"><div class="title">Příklad 1 · LU rozklad eliminací a řešení soustavy</div><span class="badge src">zkouška 2024 1. termín, př. 5 (var. A)</span></div>
-    <p>Najděte LU rozklad $A=\begin{pmatrix}2&-1&0\\-4&3&-3\\6&-1&-3\end{pmatrix}$ a vyřešte $Ax=b$, $b=[-1,2,0]^T$.</p>
+    <p>Najděte LU rozklad $A=\begin{pmatrix}2&-1&0\\-4&3&-3\\6&-1&-3\end{pmatrix}$ a vyřešte $Ax=b$, $b=(-1,2,0)^T$.</p>
     <div class="step" data-n="1">1. sloupec: $\text{II}+2\cdot\text{I}$, $\text{III}-3\cdot\text{I}$: $$\begin{pmatrix}2&-1&0\\-4&3&-3\\6&-1&-3\end{pmatrix}\sim\begin{pmatrix}2&-1&0\\0&1&-3\\0&2&-3\end{pmatrix}\qquad \ell_{21}=-2,\ \ell_{31}=3.$$ <span class="muted">Přičítali jsme 2× řádek, proto $\ell_{21}=-2$ (opačné znaménko).</span></div>
     <div class="step" data-n="2">2. sloupec: $\text{III}-2\cdot\text{II}$: $$\sim\begin{pmatrix}2&-1&0\\0&1&-3\\0&0&3\end{pmatrix}=U,\qquad \ell_{32}=2.$$</div>
-    <div class="step" data-n="3">$$L=\begin{pmatrix}1&0&0\\-2&1&0\\3&2&1\end{pmatrix},\quad U=\begin{pmatrix}2&-1&0\\0&1&-3\\0&0&3\end{pmatrix}.$$ Kontrola: 3. řádek $LU$ je $3\cdot[2,-1,0]+2\cdot[0,1,-3]+[0,0,3]=[6,-1,-3]$ ✓.</div>
+    <div class="step" data-n="3">$$L=\begin{pmatrix}1&0&0\\-2&1&0\\3&2&1\end{pmatrix},\quad U=\begin{pmatrix}2&-1&0\\0&1&-3\\0&0&3\end{pmatrix}.$$ Kontrola: 3. řádek $LU$ je $3\cdot(2,-1,0)+2\cdot(0,1,-3)+(0,0,3)=(6,-1,-3)$ ✓.</div>
     <div class="step" data-n="4">$Ly=b$ (shora): $y_1=-1$; $\ -2y_1+y_2=2\Rightarrow y_2=0$; $\ 3y_1+2y_2+y_3=0\Rightarrow y_3=3$.</div>
     <div class="step" data-n="5">$Ux=y$ (zdola): $3z=3\Rightarrow z=1$; $\ y-3z=0\Rightarrow y=3$; $\ 2x-y=-1\Rightarrow x=1$.</div>
-    <div class="step final" data-n="6"><b>Výsledek:</b> $x=[1,3,1]^T$. Kontrola v původní soustavě: $2-3=-1$ ✓, $-4+9-3=2$ ✓, $6-3-3=0$ ✓. <span class="muted">Var. B $\begin{pmatrix}-1&2&0\\3&-4&3\\-1&6&3\end{pmatrix}$: $L=\begin{pmatrix}1&0&0\\-3&1&0\\1&2&1\end{pmatrix}$, $U=\begin{pmatrix}-1&2&0\\0&2&3\\0&0&-3\end{pmatrix}$, $y=[-1,-1,3]^T$, $x=[3,1,-1]^T$.</span></div>
+    <div class="step final" data-n="6"><b>Výsledek:</b> $x=(1,3,1)^T$. Kontrola v původní soustavě: $2-3=-1$ ✓, $-4+9-3=2$ ✓, $6-3-3=0$ ✓. <span class="muted">Var. B $\begin{pmatrix}-1&2&0\\3&-4&3\\-1&6&3\end{pmatrix}$: $L=\begin{pmatrix}1&0&0\\-3&1&0\\1&2&1\end{pmatrix}$, $U=\begin{pmatrix}-1&2&0\\0&2&3\\0&0&-3\end{pmatrix}$, $y=(-1,-1,3)^T$, $x=(3,1,-1)^T$.</span></div>
   </div>
 
   <div class="steps">
     <div class="head"><div class="title">Příklad 2 · LU rozklad přes pomůcku ze zadání</div><span class="badge src">zkouška 2025/26 předtermín, př. 7 (var. A)</span></div>
-    <p>$A=\begin{pmatrix}1&-3&2\\2&-4&5\\-3&11&-6\end{pmatrix}=\begin{pmatrix}1&0&0\\a&1&0\\b&c&1\end{pmatrix}\begin{pmatrix}x&y&z\\0&t&u\\0&0&v\end{pmatrix}$, $b=[1,5,-1]^T$.</p>
-    <div class="step" data-n="1">1. řádek součinu je $[x,y,z]$, tedy $x=1$, $y=-3$, $z=2$.</div>
-    <div class="step" data-n="2">2. řádek: $[ax,\ ay+t,\ az+u]=[2,-4,5]$ → $a=2$, $-6+t=-4\Rightarrow t=2$, $4+u=5\Rightarrow u=1$.</div>
-    <div class="step" data-n="3">3. řádek: $[bx,\ by+ct,\ bz+cu+v]=[-3,11,-6]$ → $b=-3$, $9+2c=11\Rightarrow c=1$, $-6+1+v=-6\Rightarrow v=-1$.</div>
+    <p>$A=\begin{pmatrix}1&-3&2\\2&-4&5\\-3&11&-6\end{pmatrix}=\begin{pmatrix}1&0&0\\a&1&0\\b&c&1\end{pmatrix}\begin{pmatrix}x&y&z\\0&t&u\\0&0&v\end{pmatrix}$, $b=(1,5,-1)^T$.</p>
+    <div class="step" data-n="1">1. řádek součinu je $(x,y,z)$, tedy $x=1$, $y=-3$, $z=2$.</div>
+    <div class="step" data-n="2">2. řádek: $(ax,\ ay+t,\ az+u)=(2,-4,5)$ → $a=2$, $-6+t=-4\Rightarrow t=2$, $4+u=5\Rightarrow u=1$.</div>
+    <div class="step" data-n="3">3. řádek: $(bx,\ by+ct,\ bz+cu+v)=(-3,11,-6)$ → $b=-3$, $9+2c=11\Rightarrow c=1$, $-6+1+v=-6\Rightarrow v=-1$.</div>
     <div class="step" data-n="4">$$L=\begin{pmatrix}1&0&0\\2&1&0\\-3&1&1\end{pmatrix},\quad U=\begin{pmatrix}1&-3&2\\0&2&1\\0&0&-1\end{pmatrix}.$$</div>
     <div class="step" data-n="5">$Ly=b$: $y_1=1$, $y_2=5-2=3$, $y_3=-1+3-3=-1$. $\ Ux=y$: $-z=-1\Rightarrow z=1$; $2y+1=3\Rightarrow y=1$; $x-3+2=1\Rightarrow x=2$.</div>
-    <div class="step final" data-n="6"><b>Výsledek:</b> $x=[2,1,1]^T$. <span class="muted">Var. B $\begin{pmatrix}1&3&-2\\3&11&-5\\-2&-4&3\end{pmatrix}$, $b=[2,2,-4]^T$: $L=\begin{pmatrix}1&0&0\\3&1&0\\-2&1&1\end{pmatrix}$, $U=\begin{pmatrix}1&3&-2\\0&2&1\\0&0&-2\end{pmatrix}$, $y=[2,-4,4]^T$, $x=[1,-1,-2]^T$.</span></div>
+    <div class="step final" data-n="6"><b>Výsledek:</b> $x=(2,1,1)^T$. <span class="muted">Var. B $\begin{pmatrix}1&3&-2\\3&11&-5\\-2&-4&3\end{pmatrix}$, $b=(2,2,-4)^T$: $L=\begin{pmatrix}1&0&0\\3&1&0\\-2&1&1\end{pmatrix}$, $U=\begin{pmatrix}1&3&-2\\0&2&1\\0&0&-2\end{pmatrix}$, $y=(2,-4,4)^T$, $x=(1,-1,-2)^T$.</span></div>
   </div>
 
   <div class="steps">
@@ -415,19 +415,19 @@ table.t.it tr.last td{color:var(--postup)}
     <details class="reveal"><summary>Výsledek</summary><div>První <b>ano</b>: $10>3$, $8>4$, $5>3$. Druhá (tytéž rovnice jinak seřazené) <b>ne</b>, už $|1|<|-8|+|3|$. S tímto pořadím Jacobi diverguje.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Pro soustavu $10x+y-2z=-8$, $x-8y+3z=-17$, $2x+y+5z=0$ proveďte z bodu $(0,0,0)$ dva kroky Jacobiho a dva kroky Gauss-Seidelovy metody. <span class="badge src">přednáška 9</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>Jacobi: $(-0{,}8;\ 2{,}125;\ 0)$, $(-1{,}0125;\ 2{,}025;\ -0{,}105)$. Gauss-Seidel: $(-0{,}8;\ 2{,}025;\ -0{,}085)$, $(-1{,}0195;\ 1{,}9657;\ 0{,}0147)$. Přesné řešení $(-1,2,0)$.</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Najděte LU rozklad $\begin{pmatrix}1&-4&2\\-2&10&-5\\1&2&-2\end{pmatrix}$ a vyřešte soustavu s pravou stranou $[0,1,2]^T$. <span class="badge src">cvičení NumMet #4</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>$L=\begin{pmatrix}1&0&0\\-2&1&0\\1&3&1\end{pmatrix}$, $U=\begin{pmatrix}1&-4&2\\0&2&-1\\0&0&-1\end{pmatrix}$, $y=[0,1,-1]^T$, $x=[2,1,1]^T$.</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>LU rozklad $\begin{pmatrix}-1&2&0\\3&-4&3\\-1&6&3\end{pmatrix}$ a řešení pro $b=[-1,2,0]^T$. <span class="badge src">zkouška 2024 1. t. #5, var. B</span></div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Najděte LU rozklad $\begin{pmatrix}1&-4&2\\-2&10&-5\\1&2&-2\end{pmatrix}$ a vyřešte soustavu s pravou stranou $(0,1,2)^T$. <span class="badge src">cvičení NumMet #4</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$L=\begin{pmatrix}1&0&0\\-2&1&0\\1&3&1\end{pmatrix}$, $U=\begin{pmatrix}1&-4&2\\0&2&-1\\0&0&-1\end{pmatrix}$, $y=(0,1,-1)^T$, $x=(2,1,1)^T$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>LU rozklad $\begin{pmatrix}-1&2&0\\3&-4&3\\-1&6&3\end{pmatrix}$ a řešení pro $b=(-1,2,0)^T$. <span class="badge src">zkouška 2024 1. t. #5, var. B</span></div>
     <details class="reveal"><summary>Nápověda</summary><div>$\text{II}+3\cdot\text{I}$ → $\ell_{21}=-3$; $\ \text{III}-\text{I}$ → $\ell_{31}=1$.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>$L=\begin{pmatrix}1&0&0\\-3&1&0\\1&2&1\end{pmatrix}$, $U=\begin{pmatrix}-1&2&0\\0&2&3\\0&0&-3\end{pmatrix}$, $y=[-1,-1,3]^T$, $x=[3,1,-1]^T$.</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>LU rozklad $\begin{pmatrix}1&3&-2\\3&11&-5\\-2&-4&3\end{pmatrix}$ a řešení pro $b=[2,2,-4]^T$. <span class="badge src">zkouška 2025/26 předt. #7, var. B</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>$L=\begin{pmatrix}1&0&0\\3&1&0\\-2&1&1\end{pmatrix}$, $U=\begin{pmatrix}1&3&-2\\0&2&1\\0&0&-2\end{pmatrix}$, $y=[2,-4,4]^T$, $x=[1,-1,-2]^T$.</div></details></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$L=\begin{pmatrix}1&0&0\\-3&1&0\\1&2&1\end{pmatrix}$, $U=\begin{pmatrix}-1&2&0\\0&2&3\\0&0&-3\end{pmatrix}$, $y=(-1,-1,3)^T$, $x=(3,1,-1)^T$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>LU rozklad $\begin{pmatrix}1&3&-2\\3&11&-5\\-2&-4&3\end{pmatrix}$ a řešení pro $b=(2,2,-4)^T$. <span class="badge src">zkouška 2025/26 předt. #7, var. B</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$L=\begin{pmatrix}1&0&0\\3&1&0\\-2&1&1\end{pmatrix}$, $U=\begin{pmatrix}1&3&-2\\0&2&1\\0&0&-2\end{pmatrix}$, $y=(2,-4,4)^T$, $x=(1,-1,-2)^T$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Gauss-Seidel: $3x-y+5z=3$, $2x-10y+3z=15$, $8x+2y-z=3$. Zajistěte konvergenci, zapište vztahy, jeden krok z $(2,-2,1)$. <span class="badge src">zkouška 2024 předt. #7, var. B</span></div>
     <details class="reveal"><summary>Nápověda</summary><div>$x$ ze 3. rovnice ($8>3$), $y$ z 2. ($10>5$), $z$ z 1. ($5>4$).</div></details>
     <details class="reveal"><summary>Výsledek</summary><div>$x_{n+1}=\frac18(3-2y_n+z_n)$, $y_{n+1}=\frac1{-10}(15-2x_{n+1}-3z_n)$, $z_{n+1}=\frac15(3-3x_{n+1}+y_{n+1})$. Krok: $(1;\ -1;\ -0{,}2)$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Gaussovou eliminací <b>s částečným výběrem hlavního prvku</b> vyřešte $2x+2y-4z=-2$, $5x+2y+3z=2$, $25x+5y+10z=-5$. <span class="badge src">cvičení NumMet #1</span></div>
     <details class="reveal"><summary>Nápověda</summary><div>Pivot v 1. sloupci je $25$ (řádek III nahoru). Zkus to ve vizualizaci A se zapnutým pivotováním.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>$[x,y,z]^T=[-1,2,1]^T$.</div></details></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$(x,y,z)^T=(-1,2,1)^T$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Jacobiho metodou s $\varepsilon=0{,}01$ z bodu $(3;\,-1{,}5;\,2)$: $x-200y+2z=276$, $100x-3y+4z=314$, $x-y+500z=983$. <span class="badge src">cvičení NumMet #7</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>Pořadí rovnic 2, 1, 3. Iterace: $(3{,}0150;\ -1{,}3450;\ 1{,}9570)$, $(3{,}0214;\ -1{,}3454;\ 1{,}9573)$; rozdíly už jsou pod $0{,}01$, řešení $\approx(3{,}02;\ -1{,}35;\ 1{,}96)$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Proč konverguje Gauss-Seidel pro soustavu $A^TAx=A^Tb$ vždy (pro regulární $A$)? <span class="badge src">přednáška 9</span></div>
@@ -701,9 +701,9 @@ function backTex(U,y,x){const n=U.length;const out=[];for(let i=n-1;i>=0;i--){le
     if(R.fail&&done){log+=`<div class="evblk"><div class="h" style="color:var(--past)">Stop</div>${R.fail}</div>`;}
     if(!R.fail){if(k>=R.st.length)log+=`<div class="evblk"><div class="h">Kontrola</div>$$${piv?'PA':'A'}=LU=${LTex(R.L)}${uTex(R.U)}=${matTex(mmul(R.L,R.U))}$$</div>`;
       if(k>=R.st.length+1)log+=`<div class="evblk"><div class="h">$Ly=${piv?'Pb':'b'}$ (shora dolů)</div>$$\\begin{aligned}${fwdTex(R.L,R.Pb,R.y).replace(/=/,'&=').replace(/\\\\([^&]*?)=/g,'\\\\$1&=')}\\end{aligned}$$</div>`;
-      if(k>=R.st.length+2)log+=`<div class="evblk"><div class="h">$Ux=y$ (zdola nahoru)</div>$$\\begin{aligned}${backTex(R.U,R.y,R.x).replace(/=/,'&=').replace(/\\\\([^&]*?)=/g,'\\\\$1&=')}\\end{aligned}$$<b>Řešení:</b> $[${R.x.map(Ftex).join(',')}]^T$</div>`;}
+      if(k>=R.st.length+2)log+=`<div class="evblk"><div class="h">$Ux=y$ (zdola nahoru)</div>$$\\begin{aligned}${backTex(R.U,R.y,R.x).replace(/=/,'&=').replace(/\\\\([^&]*?)=/g,'\\\\$1&=')}\\end{aligned}$$<b>Řešení:</b> $(${R.x.map(Ftex).join(',')})^T$</div>`;}
     $('#luLog').innerHTML=log;
-    const st=$('#luSt');if(R.fail&&done){st.className='status warn';st.textContent='Rozklad bez výměny řádků nejde. Zapni výběr hlavního prvku.';}else if(k>=total-1){st.className='status good';st.textContent='Hotovo: x = ['+R.x.map(Fstr).join(', ')+']';}else{st.className='status';st.textContent=`Krok ${k+1} / ${total}: `+(k<R.st.length?s.title:['kontrola LU','dopředná substituce','zpětná substituce'][k-R.st.length]);}
+    const st=$('#luSt');if(R.fail&&done){st.className='status warn';st.textContent='Rozklad bez výměny řádků nejde. Zapni výběr hlavního prvku.';}else if(k>=total-1){st.className='status good';st.textContent='Hotovo: x = ('+R.x.map(Fstr).join(', ')+')';}else{st.className='status';st.textContent=`Krok ${k+1} / ${total}: `+(k<R.st.length?s.title:['kontrola LU','dopředná substituce','zpětná substituce'][k-R.st.length]);}
     $('#luR').innerHTML=R.fail||k<R.st.length?'<span class="k">výsledky</span><span>po dokončení eliminace</span>':`<span class="k">ℓ pod diagonálou</span><span>${R.L.flatMap((r,i)=>r.slice(0,i).map((x,j)=>'ℓ'+(i+1)+(j+1)+' = '+Fstr(x))).join(', ')}</span><span class="k">diag U</span><span>${R.U.map((r,i)=>Fstr(r[i])).join(', ')}</span><span class="k">det A</span><span>${Fstr(Fmul(F(R.P.reduce((sg,p,i)=>sg*R.P.slice(i+1).reduce((t,q)=>t*(q<p?-1:1),1),1)),R.U.reduce((p,r,i)=>Fmul(p,r[i]),F(1))))}</span>`;
     $('#luNext').disabled=k>=total-1;renderMath($('#lu'));}
   $('#luNext').onclick=()=>{k=Math.min(k+1,total-1);show();};$('#luAll').onclick=()=>{k=total-1;show();};$('#luReset').onclick=reset;
@@ -764,7 +764,7 @@ function backTex(U,y,x){const n=U.length;const out=[];for(let i=n-1;i>=0;i--){le
   const types=[{id:'lu',name:'LU rozklad'},{id:'sol',name:'Řešení pomocí LU'},{id:'dd',name:'Přerovnání pro dominanci'},{id:'jac',name:'Krok Jacobi'},{id:'gs',name:'Krok Gauss-Seidel'}];
   let cur='lu',prob=null,streak=0,answered=false;
   types.forEach(t=>{const b=document.createElement('button');b.className='typebtn';b.textContent=t.name;b.dataset.id=t.id;b.onclick=()=>{cur=t.id;newProb();};$('#gtypes').appendChild(b);});
-  const mT=M=>matTex(M);const vt=v=>'['+v.map(x=>typeof x==='object'?Ftex(x):x).join(',')+']^T';
+  const mT=M=>matTex(M);const vt=v=>'('+v.map(x=>typeof x==='object'?Ftex(x):x).join(',')+')^T';
   const randLU=()=>{const L=[[1,0,0],[rndNZ(-3,3),1,0],[rnd(-3,3),rndNZ(-2,2),1]];const U=[[rndNZ(-2,2),rnd(-3,3),rnd(-3,3)],[0,rndNZ(-3,3),rnd(-3,3)],[0,0,rndNZ(-3,3)]];return {L,U,A:mmul(L,U).map(r=>r.map(fv))};};
   const sysTex=(A,b)=>'\\begin{aligned}'+A.map((r,i)=>{let s='';r.forEach((c,j)=>{if(c===0)return;const a=Math.abs(c);s+=(c<0?'-':(s?'+':''))+(a===1?'':a)+VN[j];});return s.replace(/^(.*?)$/,'$1')+'&='+b[i];}).join('\\\\')+'\\end{aligned}';
   const close=(s,v)=>{const f=parseF(s);return f&&Math.abs(fv(f)-v)<0.0101;};
@@ -800,7 +800,7 @@ initQuiz([
   {q:'Při LU rozkladu jsme udělali úpravu $\\text{III}+3\\cdot\\text{I}$. Co je $\\ell_{31}$?',o:['$3$','$-3$','$\\frac13$','$1$'],a:1,e:'Do $L$ jde $m$ z úpravy „řádek minus $m\\cdot$ řádek“: $\\text{III}-(-3)\\cdot\\text{I}$, tedy $\\ell_{31}=-3$.'},
   {q:'Co je na diagonále $L$ v rozkladu $A=LU$ (Doolittle, jak na přednášce)?',o:['jedničky','pivoty','nuly','vlastní čísla'],a:0,e:'$L$ má jedničky na diagonále, pivoty zůstávají v $U$.'},
   {q:'V jakém pořadí se řeší $Ly=b$ a $Ux=y$?',o:['nejdřív $Ux=y$','nejdřív $Ly=b$ shora, pak $Ux=y$ zdola','obojí zároveň Cramerem'],a:1,e:'$y$ zatím neznáme, získáme ho z $Ly=b$ dopřednou substitucí.'},
-  {q:'Řádek $[3,\\ -1,\\ 2]$ s diagonálním prvkem $3$ je ostře diagonálně dominantní?',o:['ano','ne','záleží na pravé straně'],a:1,e:'$|3|=|-1|+|2|$, nerovnost musí být ostrá.'},
+  {q:'Řádek $(3,\\ -1,\\ 2)$ s diagonálním prvkem $3$ je ostře diagonálně dominantní?',o:['ano','ne','záleží na pravé straně'],a:1,e:'$|3|=|-1|+|2|$, nerovnost musí být ostrá.'},
   {q:'Jaký je rozdíl mezi Jacobiho a Gauss-Seidelovou metodou?',o:['GS používá nejnovější hodnoty už v rámci kroku','Jacobi potřebuje LU rozklad','GS funguje jen pro 2×2'],a:0,e:'Jacobi dosazuje celý starý vektor, GS průběžně aktualizuje.'},
   {q:'Matice soustavy je ostře řádkově diagonálně dominantní. Pak Jacobiho metoda…',o:['konverguje pro libovolný start','konverguje jen ze startu $o$','může divergovat'],a:0,e:'To je postačující podmínka z přednášky (pro J i GS).'},
   {q:'Iterace skončila, protože $|x^{(k+1)}-x^{(k)}|<\\varepsilon$. Je chyba proti přesnému řešení jistě menší než $\\varepsilon$?',o:['ano','ne, kritérium to nezaručuje'],a:1,e:'Přednáška to výslovně zdůrazňuje: ustálení neznamená přesnost $\\varepsilon$.'},

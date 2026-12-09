@@ -823,7 +823,7 @@ def eigparam(A, v, syms, rest=False):
     vv = sp.Matrix([sp.sympify(x, locals=loc) if isinstance(x, str) else S(x) for x in v])
     Av = Am * vv
     L = sp.Symbol('lambda')
-    st = [f"Spočítáme $A\\bar v$ s parametry ($\\bar v={lt(vv.T)}^T$)".replace('\\left[', '[').replace('\\right]', ']').replace('\\begin{matrix}', '').replace('\\end{matrix}', '').replace('&', ',\\ ') + f": $A\\bar v: $A\\bar v={lt(Av.T)}^T$.".replace('\\left[', '[').replace('\\right]', ']').replace('\\begin{matrix}', '').replace('\\end{matrix}', '').replace('&', ',\\ ')]
+    st = [f"Spočítáme $A\\bar v$ s parametry ($\\bar v={lt(vv.T)}^T$)".replace('\\left[', '[').replace('\\right]', ']').replace('\\begin{matrix}', '').replace('\\end{matrix}', '').replace('&', ',\\ ') + f": $A\\bar v={lt(Av.T)}^T$.".replace('\\left[', '[').replace('\\right]', ']').replace('\\begin{matrix}', '').replace('\\end{matrix}', '').replace('&', ',\\ ')]
     pairs = [(Av[i], L * vv[i]) for i in range(len(v))]
     eqs = [a - b for a, b in pairs]
     st.append("Má platit $A\\bar v=\\lambda\\bar v$, po složkách: " + ", ".join(f"${lt(a)}={lt(b)}$" for a, b in pairs) + ".")

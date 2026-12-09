@@ -327,10 +327,10 @@ table.t td.l{text-align:left}
     <div class="why">$|A|=6-5=1$. Pro 2×2: prohodit diagonálu, změnit znaménka mimo ni, vydělit $|A|$: $A^{-1}=\begin{pmatrix}3&-1\\-5&2\end{pmatrix}$. Zkouška: $AA^{-1}=I$ ✓.</div></div>
   <div class="tq" data-kind="yn" data-ans="ano"><span class="n">3.</span>Leží bod $B=[1,4,-1]$ na přímce $p:\ x=2+t,\ y=1-3t,\ z=t,\ t\in\mathbb R$?
     <div class="why">Z $z$: $t=-1$. Pak $x=2-1=1$ ✓, $y=1+3=4$ ✓. <b>Ano</b>, pro $t=-1$.</div></div>
-  <div class="tq" data-kind="vec" data-ans="2,-7,9"><span class="n">4.</span>Víme, že $f$ je lineární zobrazení, pro které $f(u)=[1,-2,3]^T$, $f(v)=[0,1,-1]^T$. Určete $f(2u-3v)$.
-    <div class="why">Linearita: $f(2u-3v)=2f(u)-3f(v)=[2,-4,6]^T-[0,3,-3]^T=[2,-7,9]^T$.</div></div>
-  <div class="tq" data-kind="yn" data-ans="ano"><span class="n">5.</span>Je vektor $u=[3,1,4]$ lineární kombinací vektorů $[1,1,2]$, $[1,-1,0]$?
-    <div class="why">$a[1,1,2]+b[1,-1,0]=[3,1,4]$: $a+b=3$, $a-b=1$, $2a=4$ → $a=2$, $b=1$, všechny rovnice sedí. <b>Ano</b>: $u=2[1,1,2]+[1,-1,0]$.</div></div>
+  <div class="tq" data-kind="vec" data-ans="2,-7,9"><span class="n">4.</span>Víme, že $f$ je lineární zobrazení, pro které $f(u)=(1,-2,3)^T$, $f(v)=(0,1,-1)^T$. Určete $f(2u-3v)$.
+    <div class="why">Linearita: $f(2u-3v)=2f(u)-3f(v)=(2,-4,6)^T-(0,3,-3)^T=(2,-7,9)^T$.</div></div>
+  <div class="tq" data-kind="yn" data-ans="ano"><span class="n">5.</span>Je vektor $u=(3,1,4)$ lineární kombinací vektorů $(1,1,2)$, $(1,-1,0)$?
+    <div class="why">$a(1,1,2)+b(1,-1,0)=(3,1,4)$: $a+b=3$, $a-b=1$, $2a=4$ → $a=2$, $b=1$, všechny rovnice sedí. <b>Ano</b>: $u=2(1,1,2)+(1,-1,0)$.</div></div>
 
   <div class="pq" data-kap="2" data-topic="Soustava s parametrem"><span class="n">1.</span>Určete všechna $a\in\mathbb R$, pro která má soustava
     $$\begin{aligned}ax+y+z&=1\\x+ay+z&=1\\x+y+az&=1\end{aligned}$$
@@ -339,7 +339,7 @@ table.t td.l{text-align:left}
       <div class="st"><b>Determinant.</b> Sečti všechny řádky do prvního: $|A|=(a+2)\begin{vmatrix}1&1&1\\1&a&1\\1&1&a\end{vmatrix}=(a+2)\begin{vmatrix}1&1&1\\0&a-1&0\\0&0&a-1\end{vmatrix}=(a+2)(a-1)^2$.</div>
       <div class="st"><b>(a)</b> $|A|\ne0\iff a\ne1\wedge a\ne-2$: právě jedno řešení (Cramer, regulární matice). Ze symetrie $x=y=z=\frac1{a+2}$.</div>
       <div class="st"><b>$a=-2$:</b> součet všech tří rovnic dá $0=3$, spor. $h(A)=2$, $h(A|b)=3$ → <b>(b) žádné řešení</b> (Frobeniova věta).</div>
-      <div class="st"><b>$a=1$:</b> všechny rovnice jsou $x+y+z=1$, $h(A)=h(A|b)=1<3$ → <b>(c) nekonečně mnoho</b>: $[x,y,z]=[1-s-t,\ s,\ t]$, $s,t\in\mathbb R$.</div>
+      <div class="st"><b>$a=1$:</b> všechny rovnice jsou $x+y+z=1$, $h(A)=h(A|b)=1<3$ → <b>(c) nekonečně mnoho</b>: $(x,y,z)=(1-s-t,\ s,\ t)$, $s,t\in\mathbb R$.</div>
     </div>
     <ul class="rub"><li data-p="3">determinant / eliminace s parametrem, kritické hodnoty $1$, $-2$</li><li data-p="2">(a) $a\in\mathbb R\setminus\{1,-2\}$</li><li data-p="2">(b) $a=-2$ se zdůvodněním hodností</li><li data-p="1">(c) $a=1$</li><li data-p="2">řešení pro $a=1$ se dvěma parametry</li></ul></div>
 
@@ -352,31 +352,31 @@ table.t td.l{text-align:left}
     </div>
     <ul class="rub"><li data-p="3">převod na $X(A^T-2I)=B$, správná strana násobení</li><li data-p="1">$A^T-2I$</li><li data-p="3">inverze</li><li data-p="2">součin, výsledek $X$</li><li data-p="1">zkouška</li></ul></div>
 
-  <div class="pq" data-kap="5" data-topic="Podprostory"><span class="n">3.</span>V $\mathbb R^4$ jsou dány $L_1=\langle[1,0,1,2],[0,1,1,-1],[1,1,2,1]\rangle$, $L_2=\langle[1,1,0,1],[2,1,1,3]\rangle$. Určete dimenzi a bázi $L_1$, $L_2$, $L_1+L_2$, $L_1\cap L_2$.
+  <div class="pq" data-kap="5" data-topic="Podprostory"><span class="n">3.</span>V $\mathbb R^4$ jsou dány $L_1=\langle(1,0,1,2),(0,1,1,-1),(1,1,2,1)\rangle$, $L_2=\langle(1,1,0,1),(2,1,1,3)\rangle$. Určete dimenzi a bázi $L_1$, $L_2$, $L_1+L_2$, $L_1\cap L_2$.
     <div class="sol">
-      <div class="st"><b>$L_1$:</b> $[1,1,2,1]=[1,0,1,2]+[0,1,1,-1]$ → $\dim L_1=2$, báze $[1,0,1,2],[0,1,1,-1]$.</div>
-      <div class="st"><b>$L_2$:</b> vektory nejsou násobky → $\dim L_2=2$, báze $[1,1,0,1],[2,1,1,3]$.</div>
-      <div class="st"><b>$L_1+L_2$:</b> všechny čtyři vektory do řádků a Gauss → hodnost 3. $\dim(L_1+L_2)=3$, báze např. $[1,0,1,2],[0,1,1,-1],[1,1,0,1]$ (RREF: $[1,0,0,2],[0,1,0,-1],[0,0,1,0]$).</div>
-      <div class="st"><b>$L_1\cap L_2$:</b> $\dim=2+2-3=1$. $[2,1,1,3]-[1,1,0,1]=[1,0,1,2]\in L_1$, tedy $L_1\cap L_2=\langle[1,0,1,2]\rangle$.</div>
+      <div class="st"><b>$L_1$:</b> $(1,1,2,1)=(1,0,1,2)+(0,1,1,-1)$ → $\dim L_1=2$, báze $(1,0,1,2),(0,1,1,-1)$.</div>
+      <div class="st"><b>$L_2$:</b> vektory nejsou násobky → $\dim L_2=2$, báze $(1,1,0,1),(2,1,1,3)$.</div>
+      <div class="st"><b>$L_1+L_2$:</b> všechny čtyři vektory do řádků a Gauss → hodnost 3. $\dim(L_1+L_2)=3$, báze např. $(1,0,1,2),(0,1,1,-1),(1,1,0,1)$ (RREF: $(1,0,0,2),(0,1,0,-1),(0,0,1,0)$).</div>
+      <div class="st"><b>$L_1\cap L_2$:</b> $\dim=2+2-3=1$. $(2,1,1,3)-(1,1,0,1)=(1,0,1,2)\in L_1$, tedy $L_1\cap L_2=\langle(1,0,1,2)\rangle$.</div>
     </div>
     <ul class="rub"><li data-p="2">$\dim L_1=2$ a báze (závislost zdůvodněná)</li><li data-p="1">$L_2$</li><li data-p="3">$L_1+L_2$: dimenze 3 a báze</li><li data-p="2">$\dim(L_1\cap L_2)$ přes $\dim L_1+\dim L_2-\dim(L_1+L_2)$</li><li data-p="2">báze průniku</li></ul></div>
 
-  <div class="pq" data-kap="6" data-topic="Souřadnice a matice přechodu"><span class="n">4.</span>Jsou dány báze $V_2(\mathbb R)$: $A=([1,2]^T,[1,3]^T)$, $B=([2,1]^T,[1,1]^T)$. Najděte obě matice přechodu. K vektoru s $[u]_A=[2,-1]^T$ určete $u$ a $[u]_B$. Situaci načrtněte.
+  <div class="pq" data-kap="6" data-topic="Souřadnice a matice přechodu"><span class="n">4.</span>Jsou dány báze $V_2(\mathbb R)$: $A=((1,2)^T,(1,3)^T)$, $B=((2,1)^T,(1,1)^T)$. Najděte obě matice přechodu. K vektoru s $[u]_A=(2,-1)^T$ určete $u$ a $[u]_B$. Situaci načrtněte.
     <div class="sol">
       <div class="st"><b>$C_{(A,B)}=A^{-1}B$</b> (převádí $[v]_B\mapsto[v]_A$): $(A|B)=\left(\begin{array}{cc|cc}1&1&2&1\\2&3&1&1\end{array}\right)\sim\left(\begin{array}{cc|cc}1&0&5&2\\0&1&-3&-1\end{array}\right)$, $C_{(A,B)}=\begin{pmatrix}5&2\\-3&-1\end{pmatrix}$.</div>
       <div class="st"><b>$C_{(B,A)}=C_{(A,B)}^{-1}=\begin{pmatrix}-1&-2\\3&5\end{pmatrix}$</b> (determinant $1$).</div>
-      <div class="st">$u=2[1,2]^T-[1,3]^T=[1,1]^T$. $[u]_B=C_{(B,A)}[u]_A=\begin{pmatrix}-1&-2\\3&5\end{pmatrix}\begin{pmatrix}2\\-1\end{pmatrix}=[0,1]^T$. Kontrola: $0\cdot[2,1]+1\cdot[1,1]=[1,1]$ ✓.</div>
-      <div class="st"><b>Náčrt:</b> $u=[1,1]$ je přímo druhý vektor báze $B$; v bázi $A$ jdeš 2× po $[1,2]$ a 1× zpět po $[1,3]$.</div>
+      <div class="st">$u=2(1,2)^T-(1,3)^T=(1,1)^T$. $[u]_B=C_{(B,A)}[u]_A=\begin{pmatrix}-1&-2\\3&5\end{pmatrix}\begin{pmatrix}2\\-1\end{pmatrix}=(0,1)^T$. Kontrola: $0\cdot(2,1)+1\cdot(1,1)=(1,1)$ ✓.</div>
+      <div class="st"><b>Náčrt:</b> $u=(1,1)$ je přímo druhý vektor báze $B$; v bázi $A$ jdeš 2× po $(1,2)$ a 1× zpět po $(1,3)$.</div>
     </div>
     <ul class="rub"><li data-p="3">$C_{(A,B)}$ (správný směr)</li><li data-p="2">$C_{(B,A)}$</li><li data-p="2">$u$</li><li data-p="2">$[u]_B$</li><li data-p="1">náčrt</li></ul></div>
 
-  <div class="pq" data-kap="7" data-topic="Gram-Schmidt"><span class="n">5.</span>Pomocí Gram-Schmidtova procesu najděte <b>ortonormální</b> bázi prostoru $V\subseteq\mathbb R^4$ generovaného vektory $[1,1,0,1]$, $[2,0,1,1]$, $[2,1,2,0]$. Kontrolní výpočty zapište.
+  <div class="pq" data-kap="7" data-topic="Gram-Schmidt"><span class="n">5.</span>Pomocí Gram-Schmidtova procesu najděte <b>ortonormální</b> bázi prostoru $V\subseteq\mathbb R^4$ generovaného vektory $(1,1,0,1)$, $(2,0,1,1)$, $(2,1,2,0)$. Kontrolní výpočty zapište.
     <div class="sol">
-      <div class="st">$u_1=v_1=[1,1,0,1]$, $\|u_1\|^2=3$.</div>
-      <div class="st">$u_2=v_2-\frac{v_2\cdot u_1}{u_1\cdot u_1}u_1=[2,0,1,1]-\frac33[1,1,0,1]=[1,-1,1,0]$.</div>
-      <div class="st">$u_3=v_3-\frac{v_3\cdot u_1}{3}u_1-\frac{v_3\cdot u_2}{3}u_2=[2,1,2,0]-\frac33[1,1,0,1]-\frac33[1,-1,1,0]=[0,1,1,-1]$.</div>
+      <div class="st">$u_1=v_1=(1,1,0,1)$, $\|u_1\|^2=3$.</div>
+      <div class="st">$u_2=v_2-\frac{v_2\cdot u_1}{u_1\cdot u_1}u_1=(2,0,1,1)-\frac33(1,1,0,1)=(1,-1,1,0)$.</div>
+      <div class="st">$u_3=v_3-\frac{v_3\cdot u_1}{3}u_1-\frac{v_3\cdot u_2}{3}u_2=(2,1,2,0)-\frac33(1,1,0,1)-\frac33(1,-1,1,0)=(0,1,1,-1)$.</div>
       <div class="st"><b>Kontrola:</b> $u_1\cdot u_2=1-1+0+0=0$, $u_1\cdot u_3=0+1+0-1=0$, $u_2\cdot u_3=0-1+1+0=0$ ✓.</div>
-      <div class="st"><b>Normování</b> (všechny mají normu $\sqrt3$): $\frac1{\sqrt3}[1,1,0,1]$, $\frac1{\sqrt3}[1,-1,1,0]$, $\frac1{\sqrt3}[0,1,1,-1]$.</div>
+      <div class="st"><b>Normování</b> (všechny mají normu $\sqrt3$): $\frac1{\sqrt3}(1,1,0,1)$, $\frac1{\sqrt3}(1,-1,1,0)$, $\frac1{\sqrt3}(0,1,1,-1)$.</div>
     </div>
     <ul class="rub"><li data-p="1">$u_1$</li><li data-p="3">$u_2$</li><li data-p="3">$u_3$</li><li data-p="1">kontrolní skalární součiny</li><li data-p="2">normování (zadání chce ortonormální!)</li></ul></div>
 
@@ -384,9 +384,9 @@ table.t td.l{text-align:left}
     <div class="sol">
       <div class="st">Rozvoj podle 3. řádku: $|A-\lambda I|=(2-\lambda)\begin{vmatrix}4-\lambda&0\\1&2-\lambda\end{vmatrix}=(2-\lambda)^2(4-\lambda)$.</div>
       <div class="st">$\lambda_{1,2}=2$ (dvojnásobné), $\lambda_3=4$. Kontrola: $2+2+4=8=\operatorname{tr}A$ ✓.</div>
-      <div class="st">$\lambda=2$: $A-2I=\begin{pmatrix}2&0&-2\\1&0&-1\\0&0&0\end{pmatrix}\sim\begin{pmatrix}1&0&-1\\0&0&0\\0&0&0\end{pmatrix}$ → $x=z$, $y$ volné: $p[1,0,1]^T+r[0,1,0]^T$.</div>
-      <div class="st">$\lambda=4$: $A-4I=\begin{pmatrix}0&0&-2\\1&-2&-1\\0&0&-2\end{pmatrix}$ → $z=0$, $x=2y$: $t[2,1,0]^T$.</div>
-      <div class="st"><b>Kontrola:</b> $A[2,1,0]^T=[8,4,0]^T=4[2,1,0]^T$ ✓.</div>
+      <div class="st">$\lambda=2$: $A-2I=\begin{pmatrix}2&0&-2\\1&0&-1\\0&0&0\end{pmatrix}\sim\begin{pmatrix}1&0&-1\\0&0&0\\0&0&0\end{pmatrix}$ → $x=z$, $y$ volné: $p(1,0,1)^T+r(0,1,0)^T$.</div>
+      <div class="st">$\lambda=4$: $A-4I=\begin{pmatrix}0&0&-2\\1&-2&-1\\0&0&-2\end{pmatrix}$ → $z=0$, $x=2y$: $t(2,1,0)^T$.</div>
+      <div class="st"><b>Kontrola:</b> $A(2,1,0)^T=(8,4,0)^T=4(2,1,0)^T$ ✓.</div>
     </div>
     <ul class="rub"><li data-p="3">charakteristický polynom</li><li data-p="1">vlastní čísla</li><li data-p="3">dva nezávislé vektory k $\lambda=2$</li><li data-p="2">vektor k $\lambda=4$</li><li data-p="1">kontrola / zápis s $t\ne0$</li></ul></div>
 
@@ -407,18 +407,18 @@ table.t td.l{text-align:left}
     <div class="why">$B^T$ je 3×2, výsledek 2×2. Prvek $(i,j)$ = řádek $i$ matice $A$ · řádek $j$ matice $B$: $\begin{pmatrix}2+0+0&1+0+6\\-2+1+0&-1-1+0\end{pmatrix}=\begin{pmatrix}2&7\\-1&-2\end{pmatrix}$.</div></div>
   <div class="tq" data-kind="num" data-ans="27"><span class="n">2.</span>Nechť $A=\begin{pmatrix}1&2\\-1&1\end{pmatrix}$. Určete $|3A|$.
     <div class="why">$|A|=1+2=3$, $|3A|=3^2|A|=27$ (pro $n\times n$ je $|kA|=k^n|A|$).</div></div>
-  <div class="tq" data-kind="yn" data-ans="ano"><span class="n">3.</span>Jsou vektory $u=[2,-1,3]$, $v=[1,5,1]$ ortogonální (vzhledem k obvyklému skalárnímu součinu)?
+  <div class="tq" data-kind="yn" data-ans="ano"><span class="n">3.</span>Jsou vektory $u=(2,-1,3)$, $v=(1,5,1)$ ortogonální (vzhledem k obvyklému skalárnímu součinu)?
     <div class="why">$u\cdot v=2-5+3=0$ → <b>ano</b>.</div></div>
-  <div class="tq" data-kind="yn" data-ans="ne"><span class="n">4.</span>Tvoří vektory $[1,0,1]$, $[0,2,1]$, $[1,2,2]$ bázi prostoru $V_3(\mathbb R)$?
-    <div class="why">$[1,2,2]=[1,0,1]+[0,2,1]$, vektory jsou závislé ($\det=0$) → <b>ne</b>.</div></div>
-  <div class="tq" data-kind="ch" data-opts="bod|přímka|rovina|celý prostor V₃" data-ans="1"><span class="n">5.</span>Jaký geometrický objekt je $\langle[1,2,-1],[-2,-4,2]\rangle$?
-    <div class="why">$[-2,-4,2]=-2[1,2,-1]$, obal má dimenzi 1 → <b>přímka</b> procházející počátkem.</div></div>
+  <div class="tq" data-kind="yn" data-ans="ne"><span class="n">4.</span>Tvoří vektory $(1,0,1)$, $(0,2,1)$, $(1,2,2)$ bázi prostoru $V_3(\mathbb R)$?
+    <div class="why">$(1,2,2)=(1,0,1)+(0,2,1)$, vektory jsou závislé ($\det=0$) → <b>ne</b>.</div></div>
+  <div class="tq" data-kind="ch" data-opts="bod|přímka|rovina|celý prostor V₃" data-ans="1"><span class="n">5.</span>Jaký geometrický objekt je $\langle(1,2,-1),(-2,-4,2)\rangle$?
+    <div class="why">$(-2,-4,2)=-2(1,2,-1)$, obal má dimenzi 1 → <b>přímka</b> procházející počátkem.</div></div>
 
   <div class="pq" data-kap="2" data-topic="Soustava (Gauss)"><span class="n">1.</span>Na množině reálných čísel najděte řešení soustavy $$\begin{aligned}x_1+2x_2-x_3+x_4&=2\\2x_1+4x_2+x_3-x_4&=7\\x_1+2x_2+2x_3-2x_4&=5\end{aligned}$$
     <div class="sol">
       <div class="st">$\left(\begin{array}{cccc|c}1&2&-1&1&2\\2&4&1&-1&7\\1&2&2&-2&5\end{array}\right)\sim\left(\begin{array}{cccc|c}1&2&-1&1&2\\0&0&3&-3&3\\0&0&3&-3&3\end{array}\right)\sim\left(\begin{array}{cccc|c}1&2&-1&1&2\\0&0&1&-1&1\\0&0&0&0&0\end{array}\right)$</div>
       <div class="st">$h(A)=h(A|b)=2<4$ → nekonečně mnoho řešení, $4-2=2$ parametry ($x_2=s$, $x_4=t$).</div>
-      <div class="st">$x_3=1+t$, $x_1=2-2s+x_3-x_4=3-2s$. <b>Řešení:</b> $[x_1,x_2,x_3,x_4]=[3,0,1,0]+s[-2,1,0,0]+t[0,0,1,1]$, $s,t\in\mathbb R$.</div>
+      <div class="st">$x_3=1+t$, $x_1=2-2s+x_3-x_4=3-2s$. <b>Řešení:</b> $(x_1,x_2,x_3,x_4)=(3,0,1,0)+s(-2,1,0,0)+t(0,0,1,1)$, $s,t\in\mathbb R$.</div>
       <div class="st">Zkouška pro $s=t=0$: $3-1=2$ ✓, $6+1=7$ ✓, $3+2=5$ ✓.</div>
     </div>
     <ul class="rub"><li data-p="4">Gaussova eliminace</li><li data-p="2">hodnosti a závěr (Frobeniova věta)</li><li data-p="3">parametrický zápis řešení</li><li data-p="1">zkouška</li></ul></div>
@@ -431,45 +431,45 @@ table.t td.l{text-align:left}
     </div>
     <ul class="rub"><li data-p="6">inverze (postup + výsledek)</li><li data-p="2">$|A|$</li><li data-p="1">$|A^{-1}|$</li><li data-p="1">$|2A^T|$</li></ul></div>
 
-  <div class="pq" data-kap="8" data-topic="Lineární zobrazení"><span class="n">3.</span>Lineární zobrazení $f:\mathbb R^2\to\mathbb R^3$ splňuje $f[1,2]^T=[3,1,-1]^T$, $f[1,1]^T=[2,0,1]^T$. Najděte matici a předpis $f$, $f[3,-1]^T$ a jádro $f$.
+  <div class="pq" data-kap="8" data-topic="Lineární zobrazení"><span class="n">3.</span>Lineární zobrazení $f:\mathbb R^2\to\mathbb R^3$ splňuje $f(1,2)^T=(3,1,-1)^T$, $f(1,1)^T=(2,0,1)^T$. Najděte matici a předpis $f$, $f(3,-1)^T$ a jádro $f$.
     <div class="sol">
-      <div class="st">Odečtením: $f[0,1]^T=f[1,2]^T-f[1,1]^T=[1,1,-2]^T$, $f[1,0]^T=f[1,1]^T-f[0,1]^T=[1,-1,3]^T$.</div>
-      <div class="st">Obrazy standardní báze do <b>sloupců</b>: $F=\begin{pmatrix}1&1\\-1&1\\3&-2\end{pmatrix}$, $f[x,y]^T=[x+y,\ -x+y,\ 3x-2y]^T$.</div>
-      <div class="st">$f[3,-1]^T=[2,-4,11]^T$.</div>
+      <div class="st">Odečtením: $f(0,1)^T=f(1,2)^T-f(1,1)^T=(1,1,-2)^T$, $f(1,0)^T=f(1,1)^T-f(0,1)^T=(1,-1,3)^T$.</div>
+      <div class="st">Obrazy standardní báze do <b>sloupců</b>: $F=\begin{pmatrix}1&1\\-1&1\\3&-2\end{pmatrix}$, $f(x,y)^T=(x+y,\ -x+y,\ 3x-2y)^T$.</div>
+      <div class="st">$f(3,-1)^T=(2,-4,11)^T$.</div>
       <div class="st">Jádro: $Fv=o$, $h(F)=2$ = počet neznámých → jen triviální řešení, $\ker f=\{o\}$ (zobrazení je prosté).</div>
     </div>
-    <ul class="rub"><li data-p="5">matice $F$</li><li data-p="1">předpis</li><li data-p="2">$f[3,-1]^T$</li><li data-p="2">jádro se zdůvodněním</li></ul></div>
+    <ul class="rub"><li data-p="5">matice $F$</li><li data-p="1">předpis</li><li data-p="2">$f(3,-1)^T$</li><li data-p="2">jádro se zdůvodněním</li></ul></div>
 
-  <div class="pq" data-kap="5" data-topic="Podprostory"><span class="n">4.</span>a) Určete všechna $a\in\mathbb R$, pro která má $\langle[1,a,1],[a,1,1],[1,1,a]\rangle$ dimenzi 3, 2, 1. b) Je $M=\{[x,y,z]\in\mathbb R^3;\ x=2y-z\}$ podprostor $V_3(\mathbb R)$? c) Je $N=\{[x,y,z]\in\mathbb R^3;\ xy=0\}$ podprostor? Zdůvodněte.
+  <div class="pq" data-kap="5" data-topic="Podprostory"><span class="n">4.</span>a) Určete všechna $a\in\mathbb R$, pro která má $\langle(1,a,1),(a,1,1),(1,1,a)\rangle$ dimenzi 3, 2, 1. b) Je $M=\{(x,y,z)\in\mathbb R^3;\ x=2y-z\}$ podprostor $V_3(\mathbb R)$? c) Je $N=\{(x,y,z)\in\mathbb R^3;\ xy=0\}$ podprostor? Zdůvodněte.
     <div class="sol">
       <div class="st">a) $\begin{vmatrix}1&a&1\\a&1&1\\1&1&a\end{vmatrix}=-(a-1)^2(a+2)$. Pro $a\ne1,-2$ dimenze <b>3</b>. $a=-2$: hodnost 2 → dimenze <b>2</b>. $a=1$: tři stejné vektory → dimenze <b>1</b>.</div>
       <div class="st">b) <b>Ano.</b> $o\in M$; pro $u,v\in M$ platí $u_1+v_1=2(u_2+v_2)-(u_3+v_3)$ a $ku_1=2ku_2-ku_3$. Je to množina řešení homogenní rovnice.</div>
-      <div class="st">c) <b>Ne.</b> $[1,0,0]\in N$, $[0,1,0]\in N$, ale součet $[1,1,0]\notin N$ ($1\cdot1\ne0$).</div>
+      <div class="st">c) <b>Ne.</b> $(1,0,0)\in N$, $(0,1,0)\in N$, ale součet $(1,1,0)\notin N$ ($1\cdot1\ne0$).</div>
     </div>
     <ul class="rub"><li data-p="2">determinant s parametrem</li><li data-p="3">tři případy dimenze</li><li data-p="3">b) ano s ověřením uzavřenosti</li><li data-p="2">c) ne s protipříkladem</li></ul></div>
 
-  <div class="pq" data-kap="7" data-topic="Ortogonální průmět"><span class="n">5.</span>Najděte ortogonální průmět vektoru $v=[2,6,4]$ do prostoru $W=\langle a,b\rangle$, $a=[1,0,2]$, $b=[3,1,1]$. Určete i vzdálenost $v$ od $W$.
+  <div class="pq" data-kap="7" data-topic="Ortogonální průmět"><span class="n">5.</span>Najděte ortogonální průmět vektoru $v=(2,6,4)$ do prostoru $W=\langle a,b\rangle$, $a=(1,0,2)$, $b=(3,1,1)$. Určete i vzdálenost $v$ od $W$.
     <div class="sol">
       <div class="st">$p=c_1a+c_2b$, $v-p\perp a,b$ → Gramova soustava $\begin{pmatrix}a\cdot a&a\cdot b\\b\cdot a&b\cdot b\end{pmatrix}\begin{pmatrix}c_1\\c_2\end{pmatrix}=\begin{pmatrix}v\cdot a\\v\cdot b\end{pmatrix}$: $\begin{pmatrix}5&5\\5&11\end{pmatrix}\begin{pmatrix}c_1\\c_2\end{pmatrix}=\begin{pmatrix}10\\16\end{pmatrix}$.</div>
-      <div class="st">$c_2=1$, $c_1=1$ → $p=[1,0,2]+[3,1,1]=[4,1,3]$.</div>
-      <div class="st"><b>Kontrola:</b> $v-p=[-2,5,1]$; $(v-p)\cdot a=-2+0+2=0$ ✓, $(v-p)\cdot b=-6+5+1=0$ ✓. Vzdálenost $\|v-p\|=\sqrt{30}$.</div>
+      <div class="st">$c_2=1$, $c_1=1$ → $p=(1,0,2)+(3,1,1)=(4,1,3)$.</div>
+      <div class="st"><b>Kontrola:</b> $v-p=(-2,5,1)$; $(v-p)\cdot a=-2+0+2=0$ ✓, $(v-p)\cdot b=-6+5+1=0$ ✓. Vzdálenost $\|v-p\|=\sqrt{30}$.</div>
     </div>
     <ul class="rub"><li data-p="4">Gramova soustava</li><li data-p="2">$c_1,c_2$</li><li data-p="2">průmět $p$</li><li data-p="2">kontrola kolmosti / vzdálenost</li></ul></div>
 
-  <div class="pq" data-kap="9" data-topic="Vlastní vektor s parametry"><span class="n">6.</span>Pro které $a,b$ je $v=[1,2,1]^T$ vlastním vektorem matice $A=\begin{pmatrix}1&a&2\\2&1&b\\0&1&1\end{pmatrix}$ a ke kterému vlastnímu číslu? Pro nalezené $a,b$ určete všechny vlastní vektory k tomuto číslu.
+  <div class="pq" data-kap="9" data-topic="Vlastní vektor s parametry"><span class="n">6.</span>Pro které $a,b$ je $v=(1,2,1)^T$ vlastním vektorem matice $A=\begin{pmatrix}1&a&2\\2&1&b\\0&1&1\end{pmatrix}$ a ke kterému vlastnímu číslu? Pro nalezené $a,b$ určete všechny vlastní vektory k tomuto číslu.
     <div class="sol">
-      <div class="st">$Av=[1+2a+2,\ 2+2+b,\ 0+2+1]^T=[3+2a,\ 4+b,\ 3]^T$.</div>
+      <div class="st">$Av=(1+2a+2,\ 2+2+b,\ 0+2+1)^T=(3+2a,\ 4+b,\ 3)^T$.</div>
       <div class="st">3. řádek je bez parametru: $3=\lambda\cdot1\Rightarrow\lambda=3$. 1. řádek: $3+2a=3\Rightarrow a=0$. 2. řádek: $4+b=6\Rightarrow b=2$.</div>
-      <div class="st">$A-3I=\begin{pmatrix}-2&0&2\\2&-2&2\\0&1&-2\end{pmatrix}$, hodnost 2 → jediný směr: vlastní vektory $t[1,2,1]^T$, $t\ne0$.</div>
+      <div class="st">$A-3I=\begin{pmatrix}-2&0&2\\2&-2&2\\0&1&-2\end{pmatrix}$, hodnost 2 → jediný směr: vlastní vektory $t(1,2,1)^T$, $t\ne0$.</div>
     </div>
     <ul class="rub"><li data-p="3">$Av$ s parametry</li><li data-p="2">$\lambda=3$ z řádku bez parametru</li><li data-p="3">$a=0$, $b=2$</li><li data-p="2">všechny vlastní vektory k $\lambda=3$</li></ul></div>
 
   <div class="pq" data-kap="10" data-topic="LU rozklad"><span class="n">7.</span>Najděte LU rozklad matice $\begin{pmatrix}2&1&-1\\4&1&0\\-2&2&1\end{pmatrix}$ a pomocí něj vyřešte $2x+y-z=1$, $4x+y=5$, $-2x+2y+z=2$. <span class="muted">Pomůcka: $A=\begin{pmatrix}1&0&0\\a&1&0\\b&c&1\end{pmatrix}\begin{pmatrix}x&y&z\\0&t&u\\0&0&v\end{pmatrix}$.</span>
     <div class="sol">
       <div class="st">$\text{II}-2\cdot\text{I}$, $\text{III}+\text{I}$: $\ell_{21}=2$, $\ell_{31}=-1$ → $\begin{pmatrix}2&1&-1\\0&-1&2\\0&3&0\end{pmatrix}$. $\text{III}+3\cdot\text{II}$: $\ell_{32}=-3$ → $U=\begin{pmatrix}2&1&-1\\0&-1&2\\0&0&6\end{pmatrix}$.</div>
-      <div class="st">$L=\begin{pmatrix}1&0&0\\2&1&0\\-1&-3&1\end{pmatrix}$. Kontrola 3. řádku $LU$: $-[2,1,-1]-3[0,-1,2]+[0,0,6]=[-2,2,1]$ ✓.</div>
+      <div class="st">$L=\begin{pmatrix}1&0&0\\2&1&0\\-1&-3&1\end{pmatrix}$. Kontrola 3. řádku $LU$: $-(2,1,-1)-3(0,-1,2)+(0,0,6)=(-2,2,1)$ ✓.</div>
       <div class="st">$Ly=b$: $y_1=1$, $y_2=5-2=3$, $y_3=2+1+9=12$.</div>
-      <div class="st">$Ux=y$: $6z=12\Rightarrow z=2$; $-y+4=3\Rightarrow y=1$; $2x+1-2=1\Rightarrow x=1$. <b>Řešení $[1,1,2]^T$.</b></div>
+      <div class="st">$Ux=y$: $6z=12\Rightarrow z=2$; $-y+4=3\Rightarrow y=1$; $2x+1-2=1\Rightarrow x=1$. <b>Řešení $(1,1,2)^T$.</b></div>
     </div>
     <ul class="rub"><li data-p="3">$L$</li><li data-p="3">$U$</li><li data-p="2">$Ly=b$</li><li data-p="2">$Ux=y$, výsledek</li></ul></div>
 </div>
@@ -487,35 +487,35 @@ table.t td.l{text-align:left}
   <div class="item" data-type="Soustavy" data-kap="2"><span class="badge src">2025/26 předt. #1</span> Pro která $a$ má soustava $ax+y-z=0$, $-x+ay+3z=0$, $x+2y+z=0$ (a) právě jedno řešení, (b) alespoň dvě řešení, (c) nanejvýš dvě řešení?
     <div class="res">$|A|=(a-2)(a-3)$. Homogenní soustava má vždy aspoň $o$. (a) $a\ne2,3$; (b) $a\in\{2,3\}$ (pak nekonečně mnoho); (c) $a\ne2,3$.</div></div>
   <div class="item" data-type="Soustavy" data-kap="2"><span class="badge src">2025/26 1. t. #1</span> Řešte $2x_1-2x_2+6x_3+2x_4=2$, $x_1-x_2+2x_3-x_4=0$, $4x_1-4x_2+10x_3-6x_4=0$.
-    <div class="res">$[x_1,x_2,x_3,x_4]=[-\frac13+t,\ t,\ \frac13,\ \frac13]$, $t\in\mathbb R$.</div></div>
-  <div class="item" data-type="Podprostory" data-kap="5"><span class="badge src">2025/26 předt. #3</span> $L_1=\langle[1,2,3],[2,3,1],[1,1,-2]\rangle$, $L_2=\langle[1,4,7],[1,3,5],[1,1,2]\rangle$. Rozhodněte: a) $L_1=L_2$, b) $L_1\subseteq L_2$, c) $L_2\subseteq L_1$, d) $\{o\}\subseteq L_1\cap L_2$, e) $L_1+L_2=V_3$.
+    <div class="res">$(x_1,x_2,x_3,x_4)=(-\frac13+t,\ t,\ \frac13,\ \frac13)$, $t\in\mathbb R$.</div></div>
+  <div class="item" data-type="Podprostory" data-kap="5"><span class="badge src">2025/26 předt. #3</span> $L_1=\langle(1,2,3),(2,3,1),(1,1,-2)\rangle$, $L_2=\langle(1,4,7),(1,3,5),(1,1,2)\rangle$. Rozhodněte: a) $L_1=L_2$, b) $L_1\subseteq L_2$, c) $L_2\subseteq L_1$, d) $\{o\}\subseteq L_1\cap L_2$, e) $L_1+L_2=V_3$.
     <div class="res">$\dim L_1=2$, $\dim L_2=3$ ($L_2=V_3$). a) ne, b) ano, c) ne, d) ano, e) ano.</div></div>
-  <div class="item" data-type="Podprostory" data-kap="5"><span class="badge src">2025/26 1. t. #4</span> Pro která $a$ má $\langle[a,-1,2],[-1,a,-2],[a+1,-2,4]\rangle$ dimenzi a) 3, b) 2?
+  <div class="item" data-type="Podprostory" data-kap="5"><span class="badge src">2025/26 1. t. #4</span> Pro která $a$ má $\langle(a,-1,2),(-1,a,-2),(a+1,-2,4)\rangle$ dimenzi a) 3, b) 2?
     <div class="res">$\det=2(a-1)^2$. a) $a\ne1$; b) <b>pro žádné</b> $a$ (pro $a=1$ je dimenze 1).</div></div>
-  <div class="item" data-type="Podprostory" data-kap="5"><span class="badge src">2025/26 2. t. #3</span> $L_1=\langle[1,2,3],[2,3,1],[-1,-1,2]\rangle$, $L_2=\langle[1,2,3],[3,5,5],[2,3,2]\rangle$. Dimenze a báze $L_1$, $L_2$, $L_1+L_2$, $L_1\cap L_2$; dva vektory z $L_1+L_2$, které neleží v $L_1$ ani $L_2$.
-    <div class="res">$\dim L_1=\dim L_2=2$, $L_1+L_2=V_3$, $L_1\cap L_2=\langle[1,2,3]\rangle$. Např. $[1,0,0]$, $[0,0,1]$.</div></div>
-  <div class="item" data-type="Podprostory" data-kap="5"><span class="badge src">2025/26 2. t. #5</span> Je $M=\{[a,b,c]\in\mathbb R^3;\ a+b\le100\}$ podprostor $V_3(\mathbb R)$?
-    <div class="res"><b>Ne:</b> $[100,0,0]\in M$, ale $2\cdot[100,0,0]=[200,0,0]\notin M$.</div></div>
-  <div class="item" data-type="Souřadnice" data-kap="6"><span class="badge src">2025/26 předt. #4</span> $A=([2,1]^T,[-1,2]^T)$, $B=([2,3]^T,[1,-1]^T)$, $[v]_B=[0,5]^T$. Určete $v$ a $[v]_A$, načrtněte.
-    <div class="res">$v=[5,-5]^T$, $[v]_A=[1,-3]^T$.</div></div>
+  <div class="item" data-type="Podprostory" data-kap="5"><span class="badge src">2025/26 2. t. #3</span> $L_1=\langle(1,2,3),(2,3,1),(-1,-1,2)\rangle$, $L_2=\langle(1,2,3),(3,5,5),(2,3,2)\rangle$. Dimenze a báze $L_1$, $L_2$, $L_1+L_2$, $L_1\cap L_2$; dva vektory z $L_1+L_2$, které neleží v $L_1$ ani $L_2$.
+    <div class="res">$\dim L_1=\dim L_2=2$, $L_1+L_2=V_3$, $L_1\cap L_2=\langle(1,2,3)\rangle$. Např. $(1,0,0)$, $(0,0,1)$.</div></div>
+  <div class="item" data-type="Podprostory" data-kap="5"><span class="badge src">2025/26 2. t. #5</span> Je $M=\{(a,b,c)\in\mathbb R^3;\ a+b\le100\}$ podprostor $V_3(\mathbb R)$?
+    <div class="res"><b>Ne:</b> $(100,0,0)\in M$, ale $2\cdot(100,0,0)=(200,0,0)\notin M$.</div></div>
+  <div class="item" data-type="Souřadnice" data-kap="6"><span class="badge src">2025/26 předt. #4</span> $A=((2,1)^T,(-1,2)^T)$, $B=((2,3)^T,(1,-1)^T)$, $[v]_B=(0,5)^T$. Určete $v$ a $[v]_A$, načrtněte.
+    <div class="res">$v=(5,-5)^T$, $[v]_A=(1,-3)^T$.</div></div>
   <div class="item" data-type="Geometrie" data-kap="1"><span class="badge src">2025/26 předt. #5</span> Na přímce $p:x=3-t,\ y=1+2t,\ z=-1+t$ najděte bod nejblíže k $A=[-2,2,4]$ a vzdálenost.
     <div class="res">$t=2$, bod $[1,5,1]$, vzdálenost $3\sqrt3$.</div></div>
-  <div class="item" data-type="Gram-Schmidt, průmět" data-kap="7"><span class="badge src">2025/26 1. t. #6</span> G-S ortogonální báze $V=\langle[1,-1,2,0],[0,4,-7,1],[0,0,6,-6]\rangle$, s kontrolou.
-    <div class="res">$[1,-1,2,0]$, $[3,1,-1,1]$, $[1,3,1,-5]$ (v celočíselném škálování).</div></div>
-  <div class="item" data-type="Gram-Schmidt, průmět" data-kap="7"><span class="badge src">2025/26 2. t. #6</span> Ortogonální průmět $v=[-4,7,9]$ do $W=\langle[2,-1,1],[3,-4,2]\rangle$.
-    <div class="res">$p=[0,5,-1]$.</div></div>
-  <div class="item" data-type="Lineární zobrazení" data-kap="8"><span class="badge src">2025/26 2. t. #4</span> $f[1,2,1]^T=[1,3]^T$, $f[1,1,1]^T=[2,5]^T$, $f[2,3,3]^T=[2,a]^T$. Určete $a$, aby $f[0,0,-1]^T=[1,7]^T$.
+  <div class="item" data-type="Gram-Schmidt, průmět" data-kap="7"><span class="badge src">2025/26 1. t. #6</span> G-S ortogonální báze $V=\langle(1,-1,2,0),(0,4,-7,1),(0,0,6,-6)\rangle$, s kontrolou.
+    <div class="res">$(1,-1,2,0)$, $(3,1,-1,1)$, $(1,3,1,-5)$ (v celočíselném škálování).</div></div>
+  <div class="item" data-type="Gram-Schmidt, průmět" data-kap="7"><span class="badge src">2025/26 2. t. #6</span> Ortogonální průmět $v=(-4,7,9)$ do $W=\langle(2,-1,1),(3,-4,2)\rangle$.
+    <div class="res">$p=(0,5,-1)$.</div></div>
+  <div class="item" data-type="Lineární zobrazení" data-kap="8"><span class="badge src">2025/26 2. t. #4</span> $f(1,2,1)^T=(1,3)^T$, $f(1,1,1)^T=(2,5)^T$, $f(2,3,3)^T=(2,a)^T$. Určete $a$, aby $f(0,0,-1)^T=(1,7)^T$.
     <div class="res">$a=1$.</div></div>
-  <div class="item" data-type="Lineární zobrazení" data-kap="8"><span class="badge src">2025/26 1. t. #5</span> $f_1[x,y]^T=[x-y,2x,-2y]^T$, $f_2[x,y,z]^T=[z,x,-y]^T$. Matice, $b=f_1(a)$, $c=f_2(b)$ pro $a=[1,-1]^T$, $f_2\circ f_1$, $f_1\circ f_2$.
-    <div class="res">$b=[2,2,2]^T$, $c=[2,2,-2]^T$; $f_2\circ f_1[x,y]^T=[-2y,\ x-y,\ -2x]^T$; $f_1\circ f_2$ <b>nelze</b> složit ($f_2$ jde do $\mathbb R^3$, $f_1$ bere $\mathbb R^2$).</div></div>
+  <div class="item" data-type="Lineární zobrazení" data-kap="8"><span class="badge src">2025/26 1. t. #5</span> $f_1(x,y)^T=(x-y,2x,-2y)^T$, $f_2(x,y,z)^T=(z,x,-y)^T$. Matice, $b=f_1(a)$, $c=f_2(b)$ pro $a=(1,-1)^T$, $f_2\circ f_1$, $f_1\circ f_2$.
+    <div class="res">$b=(2,2,2)^T$, $c=(2,2,-2)^T$; $f_2\circ f_1(x,y)^T=(-2y,\ x-y,\ -2x)^T$; $f_1\circ f_2$ <b>nelze</b> složit ($f_2$ jde do $\mathbb R^3$, $f_1$ bere $\mathbb R^2$).</div></div>
   <div class="item" data-type="Vlastní čísla" data-kap="9"><span class="badge src">2025/26 2. t. #7</span> Vlastní čísla a vektory $\begin{pmatrix}1&1&-2\\1&1&-2\\0&0&-2\end{pmatrix}$.
-    <div class="res">$0:[-1,1,0]^T$, $2:[1,1,0]^T$, $-2:[1,1,2]^T$.</div></div>
+    <div class="res">$0:(-1,1,0)^T$, $2:(1,1,0)^T$, $-2:(1,1,2)^T$.</div></div>
   <div class="item" data-type="Vlastní čísla" data-kap="9"><span class="badge src">2025/26 předt. #6</span> Vlastní čísla a vektory $\begin{pmatrix}2&1&0\\0&1&0\\1&1&1\end{pmatrix}$.
-    <div class="res">$\lambda=1$ (dvojnásobné): $[-1,1,0]^T$, $[0,0,1]^T$; $\lambda=2$: $[1,0,1]^T$.</div></div>
-  <div class="item" data-type="Vlastní čísla" data-kap="9"><span class="badge src">2024 1. t. #7</span> Pro která $a,b$ je $v=[1,2,3,0]^T$ vlastním vektorem $\begin{pmatrix}a&-1&2&3\\1&2&1&3\\1&-2&b&1\\2&2&-2&3\end{pmatrix}$?
+    <div class="res">$\lambda=1$ (dvojnásobné): $(-1,1,0)^T$, $(0,0,1)^T$; $\lambda=2$: $(1,0,1)^T$.</div></div>
+  <div class="item" data-type="Vlastní čísla" data-kap="9"><span class="badge src">2024 1. t. #7</span> Pro která $a,b$ je $v=(1,2,3,0)^T$ vlastním vektorem $\begin{pmatrix}a&-1&2&3\\1&2&1&3\\1&-2&b&1\\2&2&-2&3\end{pmatrix}$?
     <div class="res">$a=0$, $b=5$, $\lambda=4$.</div></div>
-  <div class="item" data-type="Numerické metody" data-kap="10"><span class="badge src">2024 1. t. #5</span> LU rozklad $\begin{pmatrix}2&-1&0\\-4&3&-3\\6&-1&-3\end{pmatrix}$ a řešení pro $b=[-1,2,0]^T$.
-    <div class="res">$L=\begin{pmatrix}1&0&0\\-2&1&0\\3&2&1\end{pmatrix}$, $U=\begin{pmatrix}2&-1&0\\0&1&-3\\0&0&3\end{pmatrix}$, $x=[1,3,1]^T$.</div></div>
+  <div class="item" data-type="Numerické metody" data-kap="10"><span class="badge src">2024 1. t. #5</span> LU rozklad $\begin{pmatrix}2&-1&0\\-4&3&-3\\6&-1&-3\end{pmatrix}$ a řešení pro $b=(-1,2,0)^T$.
+    <div class="res">$L=\begin{pmatrix}1&0&0\\-2&1&0\\3&2&1\end{pmatrix}$, $U=\begin{pmatrix}2&-1&0\\0&1&-3\\0&0&3\end{pmatrix}$, $x=(1,3,1)^T$.</div></div>
   <div class="item" data-type="Numerické metody" data-kap="10"><span class="badge src">2025/26 1. t. #7</span> Gauss-Seidel: $x-y+5z=3$, $4x-y+z=5$, $2x+10y-z=-5$, dva kroky z $(1,2,-1)$.
     <div class="res">Pořadí rovnic 2, 3, 1. Kroky $(2,-1,0)$, $(1;\,-0{,}7;\,0{,}26)$.</div></div>
 </div>
@@ -705,7 +705,7 @@ function nullBasis(M){const {R,piv}=rrefF(M);const n=R[0].length;const free=[...
 const EG=(function(){
   const R=rnd,NZ=rndNZ;const pick=a=>a[R(0,a.length-1)];
   const tx=x=>typeof x==='object'?Ftex(x):String(x);
-  const vT=v=>'['+v.map(tx).join(',')+']';
+  const vT=v=>'('+v.map(tx).join(',')+')';const pT=v=>'['+v.map(tx).join(',')+']';
   const mT=M=>matTex(M);
   const fv=f=>typeof f==='object'?f.n/f.d:f;
   const dec=f=>{const v=fv(f);return Number.isInteger(v)?String(v):(Math.round(v*1e4)/1e4).toString().replace('.','{,}');};
@@ -747,9 +747,9 @@ const EG=(function(){
     return {_d:{A0,NB:NB[0],roots,At:[At(-1),At(0),At(1),At(2),At(3)],c:[c0,c1,c2]},topic:'Soustava s parametrem',kap:2,
       q:`Určete všechna $a\\in\\mathbb R$, pro která má soustava $$\\begin{aligned}${[0,1,2].map(eq).join('\\\\')}\\end{aligned}$$ (a) právě jedno řešení, (b) nekonečně mnoho řešení. Pro $a=${ra}$ najděte všechna řešení.`,
       sol:st(`<b>Determinant matice soustavy</b> (rozvoj nebo Sarrus) jako polynom v $a$: $|A|=${polyTex([c0,c1,c2],'a')}=${c2===1?'':c2===-1?'-':c2}${roots.length===1?af(roots[0])+'^2':[r1,r2].sort((x,y)=>(x!==0)-(y!==0)).map(af).join("")}$.`)
-        +st(`Soustava je homogenní, takže má vždy aspoň řešení $o$. <b>(a)</b> $|A|\\ne0\\iff a\\notin\\{${roots.join(',')}\\}$: jen triviální řešení $[0,0,0]$.`)
+        +st(`Soustava je homogenní, takže má vždy aspoň řešení $o$. <b>(a)</b> $|A|\\ne0\\iff a\\notin\\{${roots.join(',')}\\}$: jen triviální řešení $(0,0,0)$.`)
         +st(`<b>(b)</b> $a\\in\\{${roots.join(',')}\\}$: $|A|=0$, $h(A)<3$ → nekonečně mnoho řešení.`)
-        +st(`<b>$a=${ra}$:</b> ${chain(A0.map(r=>[...r,0]))} $h(A)=2$ → jeden parametr: $[x,y,z]=t\\,${vT(NB[0])}$, $t\\in\\mathbb R$. Kontrola dosazením.`),
+        +st(`<b>$a=${ra}$:</b> ${chain(A0.map(r=>[...r,0]))} $h(A)=2$ → jeden parametr: $(x,y,z)=t\\,${vT(NB[0])}$, $t\\in\\mathbb R$. Kontrola dosazením.`),
       rub:[[3,'determinant jako polynom v $a$'],[2,'kritické hodnoty'],[2,'(a) a (b) se zdůvodněním'],[3,`řešení pro $a=${ra}$`]]};}
     return sysGauss();}
 
@@ -767,7 +767,7 @@ const EG=(function(){
     const par=['s','t'];const gen=`${vT(x0)}+${par.map((q,i)=>q+vT(NB[i])).join('+')}`;
     return {_d:{A,b,x0,NB},topic:'Soustava (Gauss)',kap:2,q:`Na množině reálných čísel najděte řešení soustavy $$${sysTex(A,b,XN)}$$`,
       sol:st(`<b>Gaussova eliminace</b> rozšířené matice: ${chain(S)}`)+st(`$h(A)=h(A|b)=2<4$ → soustava má nekonečně mnoho řešení se $4-2=2$ parametry (volné neznámé $${fr.map(j=>XN[j]).join(', ')}$).`)
-        +st(`Zpětný chod: $[x_1,x_2,x_3,x_4]=${gen}$, $s,t\\in\\mathbb R$.`)+st(`Zkouška pro $s=t=0$: dosazení $${vT(x0)}$ splní všechny rovnice ✓.`),
+        +st(`Zpětný chod: $(x_1,x_2,x_3,x_4)=${gen}$, $s,t\\in\\mathbb R$.`)+st(`Zkouška pro $s=t=0$: dosazení $${vT(x0)}$ splní všechny rovnice ✓.`),
       rub:[[4,'Gaussova eliminace'],[2,'hodnosti a závěr (Frobeniova věta)'],[3,'parametrický zápis řešení'],[1,'zkouška']]};}
     return sysParam();}
 
@@ -811,14 +811,14 @@ const EG=(function(){
       if(maxAbs(im)>9)continue;const fw=mv(F,w);
       return {_d:{F,v,im,w,fw},topic:'Lineární zobrazení',kap:8,q:`Lineární zobrazení $f:\\mathbb R^2\\to\\mathbb R^3$ splňuje $f${vT(v[0])}^T=${vT(im[0])}^T$, $f${vT(v[1])}^T=${vT(im[1])}^T$. Najděte matici a předpis $f$, obraz $f${vT(w)}^T$ a jádro $f$.`,
         sol:st(`$F\\,[v_1\\ v_2]=[f(v_1)\\ f(v_2)]\\Rightarrow F=[f(v_1)\\ f(v_2)]\\,[v_1\\ v_2]^{-1}$, kde $[v_1\\ v_2]^{-1}=${mT(V)}^{-1}=${mT(Vi)}$.`)
-          +st(`$F=${mT(T(im))}${mT(Vi)}=${mT(F)}$, tedy $f[x,y]^T=[${F.map(r=>lin(r,['x','y'])).join(',\\ ')}]^T$. Kontrola: $F${vT(v[0])}^T=${vT(im[0])}^T$ ✓.`)
+          +st(`$F=${mT(T(im))}${mT(Vi)}=${mT(F)}$, tedy $f(x,y)^T=(${F.map(r=>lin(r,['x','y'])).join(',\\ ')})^T$. Kontrola: $F${vT(v[0])}^T=${vT(im[0])}^T$ ✓.`)
           +st(`$f${vT(w)}^T=${vT(fw)}^T$.`)+st('Jádro: $Fx=o$, $h(F)=2$ = počet neznámých → $\\ker f=\\{o\\}$ (prosté zobrazení).'),
         rub:[[5,'matice $F$'],[1,'předpis'],[2,'obraz vektoru'],[2,'jádro se zdůvodněním']]};}}
     for(let g=0;g<2000;g++){const F=Array.from({length:2},()=>[R(-3,3),R(-3,3),R(-3,3)]);if(rankI(F)<2)continue;const V=unimod(3,1,4);const Vi=inv(V);const v=T(V);const im=v.map(x=>mv(F,x));if(maxAbs(im)>9)continue;
       const NB=nullBasis(F);const w=[R(-2,2),R(-2,2),R(-2,2)];const fw=mv(F,w);
       return {_d:{F,v,im,w,fw},topic:'Lineární zobrazení',kap:8,q:`Lineární zobrazení $f:\\mathbb R^3\\to\\mathbb R^2$ splňuje ${v.map((x,i)=>`$f${vT(x)}^T=${vT(im[i])}^T$`).join(', ')}. Najděte matici a předpis $f$, obraz $f${vT(w)}^T$ a jádro $f$.`,
         sol:st(`$F=[f(v_1)\\ f(v_2)\\ f(v_3)]\\,[v_1\\ v_2\\ v_3]^{-1}$, kde $${mT(V)}^{-1}=${mT(Vi)}$ (Gauss-Jordan).`)
-          +st(`$F=${mT(T(im))}${mT(Vi)}=${mT(F)}$, $f[x,y,z]^T=[${F.map(r=>lin(r,['x','y','z'])).join(',\\ ')}]^T$.`)+st(`$f${vT(w)}^T=${vT(fw)}^T$.`)
+          +st(`$F=${mT(T(im))}${mT(Vi)}=${mT(F)}$, $f(x,y,z)^T=(${F.map(r=>lin(r,['x','y','z'])).join(',\\ ')})^T$.`)+st(`$f${vT(w)}^T=${vT(fw)}^T$.`)
           +st(`Jádro: ${chain(F.map(r=>[...r,0]))} $h(F)=2$, jeden parametr: $\\ker f=\\langle${vT(NB[0])}^T\\rangle$.`),
         rub:[[5,'matice $F$'],[1,'předpis'],[1,'obraz vektoru'],[3,'jádro (Gauss, báze)']]};}return linmap();}
 
@@ -904,9 +904,9 @@ const EG=(function(){
   function near(){for(let g=0;g<3000;g++){const P=[R(-3,3),R(-3,3),R(-3,3)],s=[NZ(-2,2),R(-2,2),NZ(-2,2)];const t0=NZ(-2,2);const r=[R(-2,2),R(-2,2),R(-2,2)];const n=red(cross(s,r));if(n.every(x=>!x))continue;
       const X=P.map((x,i)=>x+t0*s[i]);const A=X.map((x,i)=>x+n[i]);const nn=dot(n,n);const rr=Math.round(Math.sqrt(nn));
       const line=['x','y','z'].map((c,i)=>{const tt=s[i]===0?'':(s[i]<0?'-':(P[i]===0?'':'+'))+(Math.abs(s[i])===1?'':Math.abs(s[i]))+'t';return `${c}=${P[i]===0&&tt?'':P[i]}${tt}`;}).join(',\\ ');
-      return {_d:{P,s,A,X,nn},topic:'Nejbližší bod na přímce',kap:1,q:`Na přímce $p:\\ ${line},\\ t\\in\\mathbb R$ najděte bod, který má minimální vzdálenost od bodu $A=${vT(A)}$. Vypočtěte i tuto vzdálenost.`,
-        sol:st(`Bod přímky $X(t)=${vT(P)}+t${vT(s)}$. Nejbližší bod: $(X(t)-A)\\perp s$, tj. $(X(t)-A)\\cdot s=0$.`)+st(`$X(t)-A=${vT(P.map((x,i)=>x-A[i]))}+t${vT(s)}$; $\\ ${dot(P.map((x,i)=>x-A[i]),s)}+${dot(s,s)}t=0\\Rightarrow t=${t0}$.`)
-          +st(`Bod $X=${vT(X)}$, vzdálenost $\\|X-A\\|=\\|${vT(n.map(x=>-x))}\\|=${rr*rr===nn?rr:'\\sqrt{'+nn+'}'}$.`),
+      return {_d:{P,s,A,X,nn},topic:'Nejbližší bod na přímce',kap:1,q:`Na přímce $p:\\ ${line},\\ t\\in\\mathbb R$ najděte bod, který má minimální vzdálenost od bodu $A=${pT(A)}$. Vypočtěte i tuto vzdálenost.`,
+        sol:st(`Bod přímky $X(t)=${pT(P)}+t${vT(s)}$. Nejbližší bod: $(X(t)-A)\\perp s$, tj. $(X(t)-A)\\cdot s=0$.`)+st(`$X(t)-A=${vT(P.map((x,i)=>x-A[i]))}+t${vT(s)}$; $\\ ${dot(P.map((x,i)=>x-A[i]),s)}+${dot(s,s)}t=0\\Rightarrow t=${t0}$.`)
+          +st(`Bod $X=${pT(X)}$, vzdálenost $\\|X-A\\|=\\|${vT(n.map(x=>-x))}\\|=${rr*rr===nn?rr:'\\sqrt{'+nn+'}'}$.`),
         rub:[[2,'parametrický bod přímky'],[3,'podmínka kolmosti'],[2,'parametr $t$ a bod'],[3,'vzdálenost']]};}return near();}
 
   const SLOTS=[[sysParam,sysGauss],[matEq,inv3],[subspace],[linmap,coords],[gs,proj],[eig,eigParam],[lu,iter,near]];
@@ -981,7 +981,7 @@ window._buildGen=buildGen;
 
 /* --- quick test generator --- */
 (function(){
-  const r=rnd,nz=rndNZ;const vt=v=>'['+v.join(',')+']';const mT=M=>'\\begin{pmatrix}'+M.map(x=>x.join('&')).join('\\\\')+'\\end{pmatrix}';
+  const r=rnd,nz=rndNZ;const vt=v=>'('+v.join(',')+')';const mT=M=>'\\begin{pmatrix}'+M.map(x=>x.join('&')).join('\\\\')+'\\end{pmatrix}';
   const dot3=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);const det3=M=>M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])-M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])+M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0]);
   const G={
     det2:()=>{const A=[[r(-5,5),r(-5,5)],[r(-5,5),r(-5,5)]];const d=A[0][0]*A[1][1]-A[0][1]*A[1][0];return {q:`Nechť $A=${mT(A)}$. Určete $|A|$.`,kind:'num',ans:String(d),why:`$|A|=${A[0][0]}\\cdot${A[1][1]<0?'('+A[1][1]+')':A[1][1]}-${A[0][1]<0?'('+A[0][1]+')':A[0][1]}\\cdot${A[1][0]<0?'('+A[1][0]+')':A[1][0]}=${d}$.`};},
@@ -996,7 +996,7 @@ window._buildGen=buildGen;
     abt:()=>{const A=[[r(-2,3),r(-2,3),r(-2,3)],[r(-2,3),r(-2,3),r(-2,3)]],B=[[r(-2,3),r(-2,3),r(-2,3)],[r(-2,3),r(-2,3),r(-2,3)]];const P=A.map(a=>B.map(b=>dot3(a,b)));
       return {q:`Nechť $A=${mT(A)}$, $B=${mT(B)}$. Určete $A\\cdot B^T$.`,kind:'mat',ans:P.map(x=>x.join(',')).join(';'),why:`Prvek $(i,j)$ = $i$-tý řádek $A$ · $j$-tý řádek $B$: $${mT(P)}$.`};},
     orth:()=>{const u=[nz(-1,1),r(-3,3),r(-3,3)],v2=r(-3,3),v3=r(-3,3);const x=-(u[1]*v2+u[2]*v3)/u[0];
-      return {q:`Nechť $u=${vt(u)}$. Doplňte $x$ tak, aby $v=[x,${v2},${v3}]$ byl ortogonální k $u$.`,kind:'num',ans:String(x+0),why:`$u\\cdot v=${u[0]}x+${u[1]*v2+u[2]*v3}=0\\Rightarrow x=${x+0}$.`};},
+      return {q:`Nechť $u=${vt(u)}$. Doplňte $x$ tak, aby $v=(x,${v2},${v3})$ byl ortogonální k $u$.`,kind:'num',ans:String(x+0),why:`$u\\cdot v=${u[0]}x+${u[1]*v2+u[2]*v3}=0\\Rightarrow x=${x+0}$.`};},
     flin:()=>{const n=Math.random()<.5?2:3;const fu=Array.from({length:n},()=>r(-3,3)),fv=Array.from({length:n},()=>r(-3,3));const a=nz(-3,3),b=nz(-3,3);const res=fu.map((x,i)=>a*x+b*fv[i]);const cf=(k,v,first)=>(k<0?'-':(first?'':'+'))+(Math.abs(k)===1?'':Math.abs(k))+v;const ex=cf(a,'u',true)+cf(b,'v',false);const exf=cf(a,'f(u)',true)+cf(b,'f(v)',false);
       return {q:`$f$ je lineární zobrazení, $f(u)=${vt(fu)}^T$, $f(v)=${vt(fv)}^T$. Určete $f(${ex})$.`,kind:'vec',ans:res.join(','),why:`$f(${ex})=${exf}=${vt(res)}^T$.`};},
     bod:()=>{const P=[r(-3,3),r(-3,3),r(-3,3)],s=[nz(-2,2),nz(-2,2),r(-2,2)],t0=nz(-2,2);const B=P.map((x,i)=>x+t0*s[i]);const yes=Math.random()<.5;if(!yes)B[r(0,2)]+=nz(-1,1);
@@ -1009,12 +1009,12 @@ window._buildGen=buildGen;
       return {q:`Tvoří vektory $${vt(u)}$, $${vt(v)}$, $${vt(w)}$ bázi prostoru $V_3(\\mathbb R)$?`,kind:'yn',ans:d!==0?'ano':'ne',why:`Determinant z vektorů je $${d}$ → ${d!==0?'nezávislé, <b>ano</b>':'závislé, <b>ne</b>'}.`};},
     soust:()=>{const x=r(-4,4),y=r(-4,4);let A;do{A=[[nz(-3,3),r(-3,3)],[r(-3,3),nz(-3,3)]];}while(A[0][0]*A[1][1]-A[0][1]*A[1][0]===0);const b=A.map(a=>a[0]*x+a[1]*y);
       const eq=(a,c)=>`${a[0]===1?'':a[0]===-1?'-':a[0]}x${a[1]===0?'':(a[1]<0?'-':'+')+(Math.abs(a[1])===1?'':Math.abs(a[1]))+'y'}&=${c}`;
-      return {q:`Na množině reálných čísel řešte soustavu $\\begin{aligned}${eq(A[0],b[0])}\\\\${eq(A[1],b[1])}\\end{aligned}$ (zapiš $[x,y]$).`,kind:'vec',ans:x+','+y,why:`Jediné řešení ($|A|\\ne0$): $[x,y]=[${x},${y}]$. Ověř dosazením.`};},
+      return {q:`Na množině reálných čísel řešte soustavu $\\begin{aligned}${eq(A[0],b[0])}\\\\${eq(A[1],b[1])}\\end{aligned}$ (zapiš $(x,y)$).`,kind:'vec',ans:x+','+y,why:`Jediné řešení ($|A|\\ne0$): $(x,y)=(${x},${y})$. Ověř dosazením.`};},
     obj:()=>{const u=[r(-3,3),r(-3,3),r(-3,3)];if(u.every(x=>!x))u[0]=1;let v;const dep=Math.random()<.5;if(dep){const k=[-2,-1,2,3][r(0,3)];v=u.map(x=>k*x);}else{do{v=[r(-3,3),r(-3,3),r(-3,3)];}while([u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]].every(x=>x===0));}
       return {q:`Jaký geometrický objekt je $\\langle${vt(u)},${vt(v)}\\rangle$?`,kind:'ch',opts:['bod','přímka','rovina','celý prostor V₃'],ans:dep?'1':'2',why:dep?'Vektory jsou násobky, dimenze 1 → <b>přímka</b> počátkem.':'Vektory jsou nezávislé, dimenze 2 → <b>rovina</b> počátkem.'};},
     tr:()=>{const m=r(2,3),n=m===2?3:2;const A=Array.from({length:m},()=>Array.from({length:n},()=>r(-4,5)));const T=A[0].map((_,j)=>A.map(x=>x[j]));
       return {q:`Nechť $A=${mT(A)}$. Určete $A^T$.`,kind:'mat',ans:T.map(x=>x.join(',')).join(';'),why:`Řádky se stanou sloupci: $A^T=${mT(T)}$ (typ ${n}×${m}).`};},
-    hom:()=>{const ch=['právě tři','aspoň tři','nejvýše tři','žádné'];return {q:`O čtvercové matici $A$ typu 3×3 víme, že $|A|=0$. Kolik řešení má soustava $A\\cdot[x,y,z]^T=[0,0,0]^T$?`,kind:'ch',opts:ch,ans:'1',why:'Homogenní soustava má vždy $o$; $|A|=0$ → $h(A)<3$ → <b>nekonečně mnoho</b>, tedy „aspoň tři“.'};},
+    hom:()=>{const ch=['právě tři','aspoň tři','nejvýše tři','žádné'];return {q:`O čtvercové matici $A$ typu 3×3 víme, že $|A|=0$. Kolik řešení má soustava $A\\cdot(x,y,z)^T=(0,0,0)^T$?`,kind:'ch',opts:ch,ans:'1',why:'Homogenní soustava má vždy $o$; $|A|=0$ → $h(A)<3$ → <b>nekonečně mnoho</b>, tedy „aspoň tři“.'};},
     pet:()=>{const p=nz(-3,4),q=nz(-3,4),c=r(-6,6),k=[2,3,-2,-1,4][r(0,4)];const swap=Math.random()<.5;
       return {q:`Doplňte $a,b\\in\\mathbb R$ tak, aby soustava $\\begin{aligned}${p}x${q<0?'':'+'}${q}y&=${c}\\\\${k*p}x+${swap?'b':'a'}y&=${swap?'a':'b'}\\end{aligned}$ měla minimálně pět řešení (zadej $a$, $b$).`,kind:'vec',ans:(swap?[k*c,k*q]:[k*q,k*c]).join(','),
         why:`Pět a víc řešení = nekonečně mnoho → 2. rovnice musí být ${k}-násobkem 1.: koeficient u $y$ je $${k*q}$, pravá strana $${k*c}$. Tedy $a=${swap?k*c:k*q}$, $b=${swap?k*q:k*c}$.`};},

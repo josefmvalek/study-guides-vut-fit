@@ -202,7 +202,7 @@ table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppe
 <!-- ================= 2. INTUICE ================= -->
 <section id="intuice" class="wrap">
   <h2><span class="num">01</span>Intuice</h2>
-  <p><b>Vektor</b> je šipka: říká „o kolik a kterým směrem se posunout“. Nemá pevné místo, šipku $[2,1]$ můžeš přiložit kamkoli. <b>Bod</b> je naopak konkrétní místo. Vektor dostaneš jako rozdíl dvou bodů: $\vec{AB} = B - A$ („kam“ mínus „odkud“).</p>
+  <p><b>Vektor</b> je šipka: říká „o kolik a kterým směrem se posunout“. Nemá pevné místo, šipku $(2,1)$ můžeš přiložit kamkoli. <b>Bod</b> je naopak konkrétní místo. Vektor dostaneš jako rozdíl dvou bodů: $\vec{AB} = B - A$ („kam“ mínus „odkud“).</p>
   <svg viewBox="0 0 640 230" style="width:100%;background:#0c0e13;border:1px solid var(--line);border-radius:14px">
     <defs>
       <marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7aa2f7"/></marker>
@@ -215,7 +215,7 @@ table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppe
     <line x1="40" y1="190" x2="120" y2="150" stroke="#7aa2f7" stroke-width="3" marker-end="url(#ah1)"/>
     <line x1="140" y1="110" x2="220" y2="70" stroke="#7aa2f7" stroke-width="3" marker-end="url(#ah1)"/>
     <line x1="200" y1="190" x2="280" y2="150" stroke="#7aa2f7" stroke-width="3" marker-end="url(#ah1)"/>
-    <text x="56" y="160" fill="#7aa2f7" font-size="15">[2, 1]</text>
+    <text x="56" y="160" fill="#7aa2f7" font-size="15">(2, 1)</text>
     <text x="22" y="22" fill="#9aa3b2" font-size="13">tři kopie téhož vektoru</text>
     <g transform="translate(330,0)">
       <g stroke="#1d2230"><path d="M20 0V230M60 0V230M100 0V230M140 0V230M180 0V230M220 0V230M260 0V230M300 0V230"/><path d="M0 30H310M0 70H310M0 110H310M0 150H310M0 190H310"/></g>
@@ -241,24 +241,24 @@ table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppe
 
   <h3>Vektory a operace</h3>
   <div class="box def"><div class="lbl">Definice · aritmetický vektor</div>
-    Prostor $V_n(\mathbb R)$ (také $\mathbb R^n$) tvoří uspořádané $n$-tice reálných čísel $u=[u_1,\dots,u_n]$. Sčítá se a násobí číslem po složkách:
-    $$u+v=[u_1+v_1,\dots,u_n+v_n],\qquad c\,u=[c\,u_1,\dots,c\,u_n].$$
-    <div class="ex"><b>Příklad:</b> $[1,2,3]+2\cdot[0,1,-1]=[1,4,1]$. <b>Pozor:</b> $[1,2]+[1,2,3]$ není definováno (různé dimenze).</div>
+    Prostor $V_n(\mathbb R)$ (také $\mathbb R^n$) tvoří uspořádané $n$-tice reálných čísel $u=(u_1,\dots,u_n)$. Sčítá se a násobí číslem po složkách:
+    $$u+v=(u_1+v_1,\dots,u_n+v_n),\qquad c\,u=(c\,u_1,\dots,c\,u_n).$$
+    <div class="ex"><b>Příklad:</b> $(1,2,3)+2\cdot(0,1,-1)=(1,4,1)$. <b>Pozor:</b> $(1,2)+(1,2,3)$ není definováno (různé dimenze).</div>
   </div>
-  <p class="muted">Ve zkouškách se vektory píší řádkově $[1,2,3]$ i sloupcově $[1,2,3]^T$. Pro tuhle kapitolu je to jedno; u matic a zobrazení (kap. 3, 8) na tom záleží.</p>
+  <p class="muted">Ve zkouškách se vektory píší řádkově $(1,2,3)$ i sloupcově $(1,2,3)^T$. Pro tuhle kapitolu je to jedno; u matic a zobrazení (kap. 3, 8) na tom záleží.</p>
 
   <h3>Skalární součin, norma, úhel</h3>
   <div class="box def"><div class="lbl">Definice · obvyklý skalární součin (dot product)</div>
     $$u\cdot v = u_1v_1+u_2v_2+\dots+u_nv_n \quad(\text{výsledek je číslo})$$
-    <div class="ex"><b>Příklad:</b> $[1,2,5]\cdot[-2,-1,1] = -2-2+5 = 1$. <b>Protipříklad:</b> $u\cdot v$ není vektor $[u_1v_1, u_2v_2,\dots]$.</div>
+    <div class="ex"><b>Příklad:</b> $(1,2,5)\cdot(-2,-1,1) = -2-2+5 = 1$. <b>Protipříklad:</b> $u\cdot v$ není vektor $(u_1v_1, u_2v_2,\dots)$.</div>
   </div>
   <div class="box def"><div class="lbl">Definice · norma (velikost) a vzdálenost</div>
     $$\|u\|=\sqrt{u\cdot u}=\sqrt{u_1^2+\dots+u_n^2},\qquad \rho(A,B)=\|B-A\|.$$
     Vektor s normou 1 je <b>jednotkový</b>; z libovolného nenulového ho dostaneš jako $\dfrac{u}{\|u\|}$ (normalizace).
-    <div class="ex"><b>Příklad:</b> $\|[1,-3,7]\|=\sqrt{1+9+49}=\sqrt{59}$ (cvičení 6, př. 1). <b>Pozor:</b> $\|[-1,3,-2]\| \ne -1+3-2$; zápornou složku umocni: $\sqrt{1+9+4}=\sqrt{14}$.</div>
+    <div class="ex"><b>Příklad:</b> $\|(1,-3,7)\|=\sqrt{1+9+49}=\sqrt{59}$ (cvičení 6, př. 1). <b>Pozor:</b> $\|(-1,3,-2)\| \ne -1+3-2$; zápornou složku umocni: $\sqrt{1+9+4}=\sqrt{14}$.</div>
   </div>
   <div class="box veta"><div class="lbl">Vzorec · úhel dvou vektorů</div>
-    $$\cos\varphi=\frac{u\cdot v}{\|u\|\,\|v\|},\qquad \varphi\in[0^\circ,180^\circ].$$
+    $$\cos\varphi=\frac{u\cdot v}{\|u\|\,\|v\|},\qquad \varphi\in(0^\circ,180^\circ).$$
     <b>Kolmost (ortogonalita):</b> $u\perp v \iff u\cdot v=0$. Nulový vektor je kolmý na všechno.
   </div>
   <table class="t">
@@ -266,7 +266,7 @@ table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppe
     <tr><th>$\varphi$</th><td>$0^\circ$</td><td>$30^\circ$</td><td>$45^\circ$</td><td>$60^\circ$</td><td>$90^\circ$</td><td>$120^\circ$</td><td>$135^\circ$</td><td>$180^\circ$</td></tr>
   </table>
   <div class="box veta"><div class="lbl">Věta · Cauchyho–Schwarzova a trojúhelníková nerovnost</div>
-    $|u\cdot v|\le\|u\|\,\|v\|$ a $\|u+v\|\le\|u\|+\|v\|$. První zaručuje, že zlomek pro $\cos\varphi$ leží v $[-1,1]$.
+    $|u\cdot v|\le\|u\|\,\|v\|$ a $\|u+v\|\le\|u\|+\|v\|$. První zaručuje, že zlomek pro $\cos\varphi$ leží v $(-1,1)$.
   </div>
   <div class="box tip"><div class="lbl">Tip ke zkoušce · jiný skalární součin</div>
     Na cvičení 6 se objevuje i „neobvyklý“ skalární součin, např. $\langle x,y\rangle = 3x_1y_1+x_2y_2+2x_3y_3$. Všechny vzorce výše platí dál, jen místo $u\cdot v$ dosadíš tuto formuli. Podrobně se mu věnuje kapitola 7.
@@ -276,12 +276,12 @@ table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppe
   <div class="box def"><div class="lbl">Definice · parametrická rovnice přímky (v $\mathbb R^2$ i $\mathbb R^3$)</div>
     Přímka bodem $A$ se směrovým vektorem $s\neq o$:
     $$p:\ X = A + t\,s,\ t\in\mathbb R \qquad\text{tj. v } \mathbb R^3:\ \begin{cases}x=a_1+t s_1\\ y=a_2+t s_2\\ z=a_3+t s_3\end{cases}$$
-    <div class="ex"><b>Příklad:</b> $p: x=3-t,\ y=1+2t,\ z=-1+t$ má $A=[3,1,-1]$ a $s=[-1,2,1]$ (koeficienty u $t$). <b>Pozor:</b> směr je určen jen „až na násobek“: $s$ i $-2s$ popisují tutéž přímku.</div>
+    <div class="ex"><b>Příklad:</b> $p: x=3-t,\ y=1+2t,\ z=-1+t$ má $A=[3,1,-1]$ a $s=(-1,2,1)$ (koeficienty u $t$). <b>Pozor:</b> směr je určen jen „až na násobek“: $s$ i $-2s$ popisují tutéž přímku.</div>
   </div>
   <div class="box def"><div class="lbl">Definice · obecná rovnice přímky v $\mathbb R^2$</div>
-    $$p:\ ax+by+c=0,\qquad n=[a,b]\ \text{je normálový (kolmý) vektor přímky.}$$
-    Převod: ze směru $s=[s_1,s_2]$ je normála $n=[-s_2,s_1]$ (prohoď a jedno znaménko otoč), pak $c$ dopočítáš dosazením bodu.
-    <div class="ex"><b>Příklad:</b> $2x+3y=4$ má normálu $[2,3]$, směr $[3,-2]$. <b>Pozor:</b> v $\mathbb R^3$ jedna rovnice $ax+by+cz+d=0$ <i>není</i> přímka, ale rovina!</div>
+    $$p:\ ax+by+c=0,\qquad n=(a,b)\ \text{je normálový (kolmý) vektor přímky.}$$
+    Převod: ze směru $s=(s_1,s_2)$ je normála $n=(-s_2,s_1)$ (prohoď a jedno znaménko otoč), pak $c$ dopočítáš dosazením bodu.
+    <div class="ex"><b>Příklad:</b> $2x+3y=4$ má normálu $(2,3)$, směr $(3,-2)$. <b>Pozor:</b> v $\mathbb R^3$ jedna rovnice $ax+by+cz+d=0$ <i>není</i> přímka, ale rovina!</div>
   </div>
   <div class="box postup"><div class="lbl">Postup · leží bod $B$ na přímce $p: X=A+ts$?</div>
     <ol>
@@ -294,11 +294,11 @@ table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppe
   <h3>Rovina</h3>
   <div class="box def"><div class="lbl">Definice · rovina v $\mathbb R^3$</div>
     Parametricky: $\rho:\ X = A + t\,u + r\,v$, kde $u, v$ jsou <b>lineárně nezávislé</b> (ne rovnoběžné).<br>
-    Obecně: $\rho:\ ax+by+cz+d=0$, kde $n=[a,b,c]$ je normálový vektor (kolmý na $u$ i $v$).
-    <div class="ex"><b>Příklad:</b> rovina bodů $[1,0,0],[0,2,0],[0,0,3]$ je $6x+3y+2z=6$. <b>Protipříklad:</b> $X=A+t[1,2,0]+r[2,4,0]$ není rovina, jen přímka (směry jsou násobky).</div>
+    Obecně: $\rho:\ ax+by+cz+d=0$, kde $n=(a,b,c)$ je normálový vektor (kolmý na $u$ i $v$).
+    <div class="ex"><b>Příklad:</b> rovina bodů $[1,0,0],[0,2,0],[0,0,3]$ je $6x+3y+2z=6$. <b>Protipříklad:</b> $X=A+t(1,2,0)+r(2,4,0)$ není rovina, jen přímka (směry jsou násobky).</div>
   </div>
   <div class="box veta"><div class="lbl">Vzorec · vektorový součin (jen $\mathbb R^3$)</div>
-    $$u\times v=\big[\,u_2v_3-u_3v_2,\ \ u_3v_1-u_1v_3,\ \ u_1v_2-u_2v_1\,\big]$$
+    $$u\times v=\big(\,u_2v_3-u_3v_2,\ \ u_3v_1-u_1v_3,\ \ u_1v_2-u_2v_1\,\big)$$
     Výsledek je kolmý na $u$ i $v$ (normála roviny), $\|u\times v\|$ = obsah rovnoběžníku nad $u,v$. Kontrola: $(u\times v)\cdot u=0$.
   </div>
   <div class="box veta"><div class="lbl">Vzorce · vzdálenosti, obsahy, objemy</div>
@@ -312,14 +312,14 @@ table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppe
 
   <h3>Odchylka přímek a vzájemná poloha</h3>
   <div class="box veta"><div class="lbl">Vzorec · odchylka dvou přímek</div>
-    $$\cos\alpha=\frac{|s_1\cdot s_2|}{\|s_1\|\,\|s_2\|},\qquad \alpha\in[0^\circ,90^\circ].$$
+    $$\cos\alpha=\frac{|s_1\cdot s_2|}{\|s_1\|\,\|s_2\|},\qquad \alpha\in(0^\circ,90^\circ).$$
     Absolutní hodnota, protože přímky nemají „orientaci“: odchylka je vždy ostrý nebo pravý úhel. <b>Rovnoběžné</b> přímky mají směry násobkem, <b>kolmé</b> mají $s_1\cdot s_2=0$.
   </div>
 
   <h3>Spojení s lineárním obalem (most do kapitoly 5)</h3>
   <div class="box def"><div class="lbl">Definice · geometrický význam $\langle\,\cdot\,\rangle$</div>
     $\langle u\rangle=\{t\,u\}$ je <b>přímka procházející počátkem</b> (pro $u\ne o$). $\langle u,v\rangle=\{t\,u+r\,v\}$ je <b>rovina procházející počátkem</b>, pokud $u,v$ nejsou násobky; jinak jen přímka.
-    <div class="ex"><b>Příklad (test 2024, 3. t.):</b> $\langle[-1,2,3],[0,1,2]\rangle$ je <b>rovina</b> (vektory nejsou násobky). Rovnoběžník, úsečka ani trojúhelník to být nemůže: obal je vždy nekonečný.</div>
+    <div class="ex"><b>Příklad (test 2024, 3. t.):</b> $\langle(-1,2,3),(0,1,2)\rangle$ je <b>rovina</b> (vektory nejsou násobky). Rovnoběžník, úsečka ani trojúhelník to být nemůže: obal je vždy nekonečný.</div>
   </div>
 </section>
 
@@ -342,7 +342,7 @@ table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppe
         <div class="readout" id="ro1"></div>
         <div class="status" id="st1"></div>
         <p class="muted" style="font-size:14px;margin-top:10px">Zkus: najdi polohu, kde je $u\cdot v=0$. Pak otoč $v$ přes kolmici a sleduj, jak se mění znaménko. Rovnoběžník má obsah $|\det|$; kdy je nulový?</p>
-        <div class="toggles"><button id="r1a">u = [3, 1], v = [1, 2]</button><button id="r1b">kolmé</button><button id="r1c">opačné</button></div>
+        <div class="toggles"><button id="r1a">u = (3, 1), v = (1, 2)</button><button id="r1b">kolmé</button><button id="r1c">opačné</button></div>
       </div>
     </div>
   </div>
@@ -387,12 +387,12 @@ table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppe
   <div class="steps">
     <div class="head"><div class="title">Příklad 1 · nejbližší bod a vzdálenost</div><span class="badge src">zkouška 2025/26 předtermín, př. 5</span></div>
     <div class="task">Na přímce $p: x=3-t,\ y=1+2t,\ z=-1+t,\ t\in\mathbb R$ najděte bod, který má minimální vzdálenost od bodu $A=[-2,2,4]$. Vypočtěte i tuto vzdálenost.</div>
-    <div class="step" data-n="1">Bod a směr přímky: $P_0=[3,1,-1]$, $\ s=[-1,2,1]$.</div>
-    <div class="step" data-n="2">Obecný bod: $X(t)=[3-t,\ 1+2t,\ -1+t]$.<br>Spojnice: $w(t)=X(t)-A=[3-t+2,\ 1+2t-2,\ -1+t-4]=[5-t,\ -1+2t,\ -5+t]$.</div>
+    <div class="step" data-n="1">Bod a směr přímky: $P_0=[3,1,-1]$, $\ s=(-1,2,1)$.</div>
+    <div class="step" data-n="2">Obecný bod: $X(t)=[3-t,\ 1+2t,\ -1+t]$.<br>Spojnice: $w(t)=X(t)-A=(3-t+2,\ 1+2t-2,\ -1+t-4)=(5-t,\ -1+2t,\ -5+t)$.</div>
     <div class="step" data-n="3">Kolmost na směr: $$w(t)\cdot s=-(5-t)+2(-1+2t)+(-5+t)=-5+t-2+4t-5+t=6t-12=0\ \Rightarrow\ t_0=2.$$</div>
     <div class="step" data-n="4">Bod: $X=X(2)=[3-2,\ 1+4,\ -1+2]=[1,5,1]$.</div>
-    <div class="step" data-n="5">Vzdálenost: $X-A=[3,3,-3]$, $\ \|X-A\|=\sqrt{9+9+9}=\sqrt{27}=3\sqrt3\approx5{,}196$.</div>
-    <div class="step final" data-n="6"><b>Kontrola:</b> $[3,3,-3]\cdot[-1,2,1]=-3+6-3=0$ ✓.<br><b>Výsledek:</b> nejbližší bod $X=[1,5,1]$, vzdálenost $3\sqrt3$.</div>
+    <div class="step" data-n="5">Vzdálenost: $X-A=(3,3,-3)$, $\ \|X-A\|=\sqrt{9+9+9}=\sqrt{27}=3\sqrt3\approx5{,}196$.</div>
+    <div class="step final" data-n="6"><b>Kontrola:</b> $(3,3,-3)\cdot(-1,2,1)=-3+6-3=0$ ✓.<br><b>Výsledek:</b> nejbližší bod $X=[1,5,1]$, vzdálenost $3\sqrt3$.</div>
   </div>
 
   <div class="steps">
@@ -405,16 +405,16 @@ table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppe
 
   <div class="steps">
     <div class="head"><div class="title">Příklad 3 · doplň souřadnici, aby byly vektory kolmé</div><span class="badge src">test 2025/26, ot. 4</span></div>
-    <div class="task">Nechť $u=[1,2,3]$. Doplňte souřadnici vektoru $v=[x,2,-2]$ tak, aby $v\perp u$ vzhledem k obvyklému skalárnímu součinu.</div>
+    <div class="task">Nechť $u=(1,2,3)$. Doplňte souřadnici vektoru $v=(x,2,-2)$ tak, aby $v\perp u$ vzhledem k obvyklému skalárnímu součinu.</div>
     <div class="step" data-n="1">Kolmost: $u\cdot v=0$.</div>
     <div class="step" data-n="2">$1\cdot x+2\cdot2+3\cdot(-2)=x+4-6=x-2=0$.</div>
-    <div class="step final" data-n="3">$x=2$, tedy $v=[2,2,-2]$. Kontrola: $2+4-6=0$ ✓.</div>
+    <div class="step final" data-n="3">$x=2$, tedy $v=(2,2,-2)$. Kontrola: $2+4-6=0$ ✓.</div>
   </div>
 
   <div class="steps">
     <div class="head"><div class="title">Příklad 4 · odchylka přímek</div><span class="badge src">cvičení 6, př. 3</span></div>
     <div class="task">Určete odchylku přímek $p: x=1+t,\ y=1+t,\ z=1$ a $q: x=2s,\ y=3+9s,\ z=-1+6s$.</div>
-    <div class="step" data-n="1">Směry: $s_1=[1,1,0]$ (u $z$ žádné $t$ → nula), $s_2=[2,9,6]$.</div>
+    <div class="step" data-n="1">Směry: $s_1=(1,1,0)$ (u $z$ žádné $t$ → nula), $s_2=(2,9,6)$.</div>
     <div class="step" data-n="2">$s_1\cdot s_2=2+9+0=11$, $\ \|s_1\|=\sqrt2$, $\ \|s_2\|=\sqrt{4+81+36}=\sqrt{121}=11$.</div>
     <div class="step" data-n="3">$\cos\alpha=\dfrac{|11|}{\sqrt2\cdot11}=\dfrac1{\sqrt2}$.</div>
     <div class="step final" data-n="4">$\alpha=45^\circ$.</div>
@@ -423,8 +423,8 @@ table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppe
   <div class="steps">
     <div class="head"><div class="title">Příklad 5 · přímka kolmá na danou (v rovině)</div><span class="badge src">cvičení 1, př. 2c</span></div>
     <div class="task">Napište rovnici přímky $p$, která prochází bodem $A=[2,3]$ a je kolmá na přímku $2x+3y=4$.</div>
-    <div class="step" data-n="1">Normála dané přímky $n=[2,3]$ je kolmá na danou přímku, takže je to <b>směr</b> hledané přímky $p$.</div>
-    <div class="step" data-n="2">Normála $p$: ze směru $[2,3]$ prohodíme a otočíme znaménko → $[3,-2]$. Tedy $p: 3x-2y+c=0$.</div>
+    <div class="step" data-n="1">Normála dané přímky $n=(2,3)$ je kolmá na danou přímku, takže je to <b>směr</b> hledané přímky $p$.</div>
+    <div class="step" data-n="2">Normála $p$: ze směru $(2,3)$ prohodíme a otočíme znaménko → $(3,-2)$. Tedy $p: 3x-2y+c=0$.</div>
     <div class="step" data-n="3">Dosadíme $A$: $3\cdot2-2\cdot3+c=0\Rightarrow c=0$.</div>
     <div class="step final" data-n="4">$p: 3x-2y=0$, parametricky $x=2+2t,\ y=3+3t$.</div>
   </div>
@@ -432,8 +432,8 @@ table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppe
   <div class="steps">
     <div class="head"><div class="title">Příklad 6 · obsah trojúhelníka v prostoru</div><span class="badge src">cvičení 6, př. 9</span></div>
     <div class="task">Vypočítejte obsah trojúhelníka $ABC$, kde $A=[1,-2,0],\ B=[2,-1,0],\ C=[2,0,2]$.</div>
-    <div class="step" data-n="1">Strany jako vektory: $u=B-A=[1,1,0]$, $\ v=C-A=[1,2,2]$.</div>
-    <div class="step" data-n="2">$u\times v=[1\cdot2-0\cdot2,\ 0\cdot1-1\cdot2,\ 1\cdot2-1\cdot1]=[2,-2,1]$.</div>
+    <div class="step" data-n="1">Strany jako vektory: $u=B-A=(1,1,0)$, $\ v=C-A=(1,2,2)$.</div>
+    <div class="step" data-n="2">$u\times v=(1\cdot2-0\cdot2,\ 0\cdot1-1\cdot2,\ 1\cdot2-1\cdot1)=(2,-2,1)$.</div>
     <div class="step" data-n="3">Obsah rovnoběžníku $\|u\times v\|=\sqrt{4+4+1}=3$.</div>
     <div class="step final" data-n="4">Trojúhelník je polovina: $S=\dfrac32$.</div>
   </div>
@@ -446,7 +446,7 @@ table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppe
     Z první rovnice dostaneš vždycky nějaké $t$. Rozhoduje až to, jestli <b>stejné</b> $t$ sedí i ve zbylých. V testu 2025/26 (varianta B) bod seděl v rovnici pro $x$ i $y$ a selhal až v $z$.
   </div>
   <div class="box past"><div class="lbl">Past · znaménka v normě</div>
-    $\|[-1,3,-2]\|=\sqrt{(-1)^2+3^2+(-2)^2}=\sqrt{14}$. Nejčastější chyba: $-1^2$ na kalkulačce = $-1$. A $\sqrt{a^2+b^2}\ne a+b$.
+    $\|(-1,3,-2)\|=\sqrt{(-1)^2+3^2+(-2)^2}=\sqrt{14}$. Nejčastější chyba: $-1^2$ na kalkulačce = $-1$. A $\sqrt{a^2+b^2}\ne a+b$.
   </div>
   <div class="box past"><div class="lbl">Past · směrový vektor u chybějícího $t$</div>
     $z=1$ znamená, že $s_3=0$, ne $1$. U $x=2s$ je bod $0$, ne $2$.
@@ -458,7 +458,7 @@ table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppe
     $x+2y-z=3$ v prostoru <b>není přímka</b>, ale rovina. Přímku v $\mathbb R^3$ zapisuj parametricky.
   </div>
   <div class="box past"><div class="lbl">Past · úhel vektorů vs. odchylka přímek</div>
-    Úhel vektorů může být tupý ($\cos<0$). Odchylka přímek nikdy: bere se $|s_1\cdot s_2|$, výsledek je v $[0^\circ,90^\circ]$.
+    Úhel vektorů může být tupý ($\cos<0$). Odchylka přímek nikdy: bere se $|s_1\cdot s_2|$, výsledek je v $(0^\circ,90^\circ)$.
   </div>
   <div class="box tip"><div class="lbl">Tip ke zkoušce · test 7/10</div>
     Test má minimum 7 bodů, jinak se písemka vůbec neopravuje. U každé odpovědi napiš jeden řádek výpočtu (zadání to výslovně chce) a <b>vždy udělej zkoušku</b>: dosaď výsledek zpět. Stojí to 10 sekund a zachrání to celou zkoušku.
@@ -475,56 +475,56 @@ table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppe
 <!--/archiv:odkaz-->
   <p class="muted">Řešení odkrývej postupně: nejdřív nápověda, pak postup, nakonec výsledek.</p>
 
-  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Určete $\|v\|$ pro $v=[-1,3,-2]$. <span class="badge src">test 2024 předtermín</span></div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Určete $\|v\|$ pro $v=(-1,3,-2)$. <span class="badge src">test 2024 předtermín</span></div>
     <details class="reveal"><summary>Nápověda</summary><div>Součet čtverců složek, pak odmocnina.</div></details>
     <details class="reveal"><summary>Výsledek</summary><div>$\sqrt{1+9+4}=\sqrt{14}$</div></details>
   </div>
-  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Jsou $u=[1,2,5]$ a $v=[-2,-1,1]$ ortogonální? A co $u=[1,2,4]$, $v=[-2,-1,1]$? <span class="badge src">test 2024 2. termín (obě varianty)</span></div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Jsou $u=(1,2,5)$ a $v=(-2,-1,1)$ ortogonální? A co $u=(1,2,4)$, $v=(-2,-1,1)$? <span class="badge src">test 2024 2. termín (obě varianty)</span></div>
     <details class="reveal"><summary>Postup</summary><div>Spočítej $u\cdot v$ a porovnej s nulou.</div></details>
     <details class="reveal"><summary>Výsledek</summary><div>$-2-2+5=1\ne0$ → <b>ne</b>. Druhá varianta: $-2-2+4=0$ → <b>ano</b>.</div></details>
   </div>
-  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Tvoří $u=[1,2]$, $v=[-2,-1]$ ortogonální bázi $V_2(\mathbb R)$? <span class="badge src">test 2024 3. termín</span></div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Tvoří $u=(1,2)$, $v=(-2,-1)$ ortogonální bázi $V_2(\mathbb R)$? <span class="badge src">test 2024 3. termín</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>$u\cdot v=-2-2=-4\ne0$ → <b>ne</b>, nejsou kolmé (bázi sice tvoří, ale ne ortogonální).</div></details>
   </div>
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Leží bod $B=[4,-2,2]$ na přímce $p: x=-1+t,\ y=3-t,\ z=1+2t$? <span class="badge src">test 2025/26 předtermín, var. B</span></div>
     <details class="reveal"><summary>Postup</summary><div>Z $x$: $4=-1+t\Rightarrow t=5$. Pak $y=3-5=-2$ ✓, $z=1+10=11\ne2$.</div></details>
     <details class="reveal"><summary>Výsledek</summary><div><b>Ne.</b> Pozor, $x$ i $y$ sedí, chyba je až v $z$.</div></details>
   </div>
-  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Určete $c$ tak, aby $a=[-2,3,c]$ a $b=[5,c,-8]$ byly kolmé. <span class="badge src">cvičení 6, př. 4</span></div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Určete $c$ tak, aby $a=(-2,3,c)$ a $b=(5,c,-8)$ byly kolmé. <span class="badge src">cvičení 6, př. 4</span></div>
     <details class="reveal"><summary>Postup</summary><div>$-10+3c-8c=-10-5c=0$.</div></details>
     <details class="reveal"><summary>Výsledek</summary><div>$c=-2$</div></details>
   </div>
 
   <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Na přímce $p: x=1-t,\ y=2+3t,\ z=3-2t$ najděte bod nejblíže bodu $A=[0,3,-9]$. <span class="badge src">zkouška 2024 1. termín, př. 4</span></div>
-    <details class="reveal"><summary>Nápověda</summary><div>$s=[-1,3,-2]$. Sestav $X(t)-A$ a vynásob skalárně s $s$.</div></details>
-    <details class="reveal"><summary>Postup</summary><div>$X(t)-A=[1-t,\ -1+3t,\ 12-2t]$.<br>$(X-A)\cdot s=-(1-t)+3(-1+3t)-2(12-2t)=14t-28=0\Rightarrow t=2$.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>$X=[-1,8,-1]$, vzdálenost $\|[-1,5,8]\|=\sqrt{90}=3\sqrt{10}$. Kontrola: $1+15-16=0$ ✓.</div></details>
+    <details class="reveal"><summary>Nápověda</summary><div>$s=(-1,3,-2)$. Sestav $X(t)-A$ a vynásob skalárně s $s$.</div></details>
+    <details class="reveal"><summary>Postup</summary><div>$X(t)-A=(1-t,\ -1+3t,\ 12-2t)$.<br>$(X-A)\cdot s=-(1-t)+3(-1+3t)-2(12-2t)=14t-28=0\Rightarrow t=2$.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$X=[-1,8,-1]$, vzdálenost $\|(-1,5,8)\|=\sqrt{90}=3\sqrt{10}$. Kontrola: $1+15-16=0$ ✓.</div></details>
   </div>
   <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Na přímce $p: x=5+2t,\ y=-4-t,\ z=3+t$ najděte bod nejblíže bodu $B=[3,1,0]$. <span class="badge src">cvičení 6, př. 7</span></div>
-    <details class="reveal"><summary>Postup</summary><div>$X-B=[2+2t,\ -5-t,\ 3+t]$, $\ \cdot[2,-1,1]=4+4t+5+t+3+t=6t+12=0\Rightarrow t=-2$.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>$X=[1,-2,1]$, vzdálenost $\|[-2,-3,1]\|=\sqrt{14}$.</div></details>
+    <details class="reveal"><summary>Postup</summary><div>$X-B=(2+2t,\ -5-t,\ 3+t)$, $\ \cdot(2,-1,1)=4+4t+5+t+3+t=6t+12=0\Rightarrow t=-2$.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$X=[1,-2,1]$, vzdálenost $\|(-2,-3,1)\|=\sqrt{14}$.</div></details>
   </div>
-  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Určete úhel vektorů $u=[1,0,1]$, $v=[0,1,1]$. <span class="badge src">cvičení 6, př. 2</span></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Určete úhel vektorů $u=(1,0,1)$, $v=(0,1,1)$. <span class="badge src">cvičení 6, př. 2</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>$\cos\varphi=\dfrac{1}{\sqrt2\sqrt2}=\dfrac12\Rightarrow\varphi=60^\circ$.</div></details>
   </div>
   <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Napište rovnici osy úsečky $AB$, $A=[2,1]$, $B=[4,7]$. <span class="badge src">cvičení 1, př. 5</span></div>
     <details class="reveal"><summary>Nápověda</summary><div>Osa prochází středem $AB$ a je na $AB$ kolmá, takže $\vec{AB}$ je její normála.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>Střed $[3,4]$, normála $[2,6]\sim[1,3]$: $x+3y+c=0$, $3+12+c=0$ → $x+3y-15=0$.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>Střed $[3,4]$, normála $(2,6)\sim(1,3)$: $x+3y+c=0$, $3+12+c=0$ → $x+3y-15=0$.</div></details>
   </div>
-  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Jaký geometrický objekt je $\langle[2,-4,6],[-1,2,-3]\rangle$? A $\langle[1,0,0],[0,1,1]\rangle$?</div>
-    <details class="reveal"><summary>Výsledek</summary><div>První: $[2,-4,6]=-2\cdot[-1,2,-3]$ → jen <b>přímka</b> počátkem. Druhý: nejsou násobky → <b>rovina</b> počátkem.</div></details>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Jaký geometrický objekt je $\langle(2,-4,6),(-1,2,-3)\rangle$? A $\langle(1,0,0),(0,1,1)\rangle$?</div>
+    <details class="reveal"><summary>Výsledek</summary><div>První: $(2,-4,6)=-2\cdot(-1,2,-3)$ → jen <b>přímka</b> počátkem. Druhý: nejsou násobky → <b>rovina</b> počátkem.</div></details>
   </div>
 
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Najděte obecnou rovnici roviny bodů $A=[1,0,0]$, $B=[0,2,0]$, $C=[0,0,3]$ a vzdálenost počátku od ní.</div>
     <details class="reveal"><summary>Nápověda</summary><div>Normála $n=(B-A)\times(C-A)$.</div></details>
-    <details class="reveal"><summary>Postup</summary><div>$u=[-1,2,0]$, $v=[-1,0,3]$, $u\times v=[6,3,2]$. $6x+3y+2z+d=0$, dosaď $A$: $d=-6$.</div></details>
+    <details class="reveal"><summary>Postup</summary><div>$u=(-1,2,0)$, $v=(-1,0,3)$, $u\times v=(6,3,2)$. $6x+3y+2z+d=0$, dosaď $A$: $d=-6$.</div></details>
     <details class="reveal"><summary>Výsledek</summary><div>$6x+3y+2z=6$; $\ \rho=\dfrac{|-6|}{\sqrt{36+9+4}}=\dfrac67$.</div></details>
   </div>
-  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Najděte všechny vektory z $V_3(\mathbb R)$ kolmé na $u=[2,1,-3]$. Co tvoří geometricky? <span class="badge src">cvičení 6, př. 5</span></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Najděte všechny vektory z $V_3(\mathbb R)$ kolmé na $u=(2,1,-3)$. Co tvoří geometricky? <span class="badge src">cvičení 6, př. 5</span></div>
     <details class="reveal"><summary>Postup</summary><div>$2x+y-3z=0$. Volíme $y=s$, $z=t$: $x=\tfrac{3t-s}{2}$.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>$\left\{\left[\tfrac{3t-s}{2},s,t\right]\right\}$ = rovina počátkem s normálou $u$, např. $\langle[3,0,2],[-1,2,0]\rangle$. Je to podprostor dimenze 2.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$\left\{\left(\tfrac{3t-s}{2},s,t\right)\right\}$ = rovina počátkem s normálou $u$, např. $\langle(3,0,2),(-1,2,0)\rangle$. Je to podprostor dimenze 2.</div></details>
   </div>
-  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Objem rovnoběžnostěnu nad $[2,1,1],[1,2,1],[3,2,1]$. <span class="badge src">cvičení 6, př. 10</span></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Objem rovnoběžnostěnu nad $(2,1,1),(1,2,1),(3,2,1)$. <span class="badge src">cvičení 6, př. 10</span></div>
     <details class="reveal"><summary>Postup</summary><div>$\det=2(2-2)-1(1-3)+1(2-6)=0+2-4=-2$.</div></details>
     <details class="reveal"><summary>Výsledek</summary><div>$V=|-2|=2$.</div></details>
   </div>
@@ -533,9 +533,9 @@ table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppe
   <p class="muted" style="font-size:15px">Tyhle chyby se na zkouškách opakují nejčastěji. Nejdřív sám najdi, kde řešení selhalo, teprve pak rozbal. Hledání cizí chyby trénuje přesně tu kontrolu, kterou potřebuješ na konci písemky.</p>
   <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Vzdálenost bodu $P=[1,2,3]$ od roviny $2x-y+2z-3=0$. Student: $d=\dfrac{2-2+6-3}{4+1+4}=\dfrac{3}{9}=\dfrac13$. Kde je chyba a jak je to správně?</div>
     <details class="reveal"><summary>Chyba a správné řešení</summary><div>Ve jmenovateli chybí odmocnina: délka normály je $\sqrt{4+1+4}=3$. Správně $d=\dfrac{|3|}{3}=1$. A absolutní hodnotu v čitateli piš vždy.</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Přímka $X=[1,0,2]+t[2,1,-1]$, rovina $x+y+3z=4$. Student: „$[2,1,-1]\cdot[1,1,3]=0$, takže přímka je <b>kolmá</b> na rovinu.“ Kde je chyba a jak je to správně?</div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Přímka $X=[1,0,2]+t(2,1,-1)$, rovina $x+y+3z=4$. Student: „$(2,1,-1)\cdot(1,1,3)=0$, takže přímka je <b>kolmá</b> na rovinu.“ Kde je chyba a jak je to správně?</div>
     <details class="reveal"><summary>Chyba a správné řešení</summary><div>Nulový skalární součin znamená, že směr je kolmý na <b>normálu</b>, tedy přímka je s rovinou <b>rovnoběžná</b> (nebo v ní leží). Bod $[1,0,2]$: $1+0+6=7\ne4$, takže přímka je rovnoběžná a průsečík nemá.</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Rovina bodů $A=[1,0,0]$, $B=[0,1,0]$, $C=[0,0,1]$. Student: $\bar n=\overrightarrow{AB}\times\overrightarrow{AC}=[1,1,1]$, tedy $x+y+z=0$. Kde je chyba a jak je to správně?</div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Rovina bodů $A=[1,0,0]$, $B=[0,1,0]$, $C=[0,0,1]$. Student: $\bar n=\overrightarrow{AB}\times\overrightarrow{AC}=(1,1,1)$, tedy $x+y+z=0$. Kde je chyba a jak je to správně?</div>
     <details class="reveal"><summary>Chyba a správné řešení</summary><div>Normála je správně, ale $d$ se musí dopočítat dosazením bodu: $1+0+0+d=0\Rightarrow d=-1$. Správně $x+y+z=1$ (rovina počátkem neprochází).</div></details></div>
 <!--/archiv:chyby-->
 </section>
@@ -573,7 +573,7 @@ table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppe
     </div>
     <div class="box def"><div class="lbl">Objekty</div>
       přímka: $X=A+ts$<br>
-      v $\mathbb R^2$ také $ax+by+c=0$, $n=[a,b]$<br>
+      v $\mathbb R^2$ také $ax+by+c=0$, $n=(a,b)$<br>
       rovina: $X=A+tu+rv$ nebo $ax+by+cz+d=0$<br>
       $\langle u\rangle$ přímka, $\langle u,v\rangle$ rovina počátkem
     </div>
@@ -617,7 +617,7 @@ function sqrtTex(n){ // simplify sqrt(n) as a√b
   for(let k=Math.floor(Math.sqrt(n));k>1;k--){if(n%(k*k)===0){a=k;b=n/(k*k);break;}}
   if(b===1)return String(a); return (a===1?'':a)+'\\sqrt{'+b+'}';
 }
-const vt=v=>'['+v.join(',\\ ')+']';
+const vt=v=>'('+v.join(',\\ ')+')';const pt=v=>'['+v.join(',\\ ')+']';
 const sg=(x)=>x<0?'- '+(-x):'+ '+x;
 function parseNum(str){
   if(str==null)return NaN; let s=String(str).trim().replace(/,/g,'.').replace(/\s+/g,'');
@@ -844,7 +844,7 @@ window.addEventListener('beforeprint',()=>$$('details').forEach(d=>d.open=true))
       let sol=`Z rovnice pro $x$: $${B[0]}=${P[0]}${sg(s[0])}t\\Rightarrow t=${fmt(tt)}$.<br>`;
       ['y','z'].forEach((c,k)=>{const i=k+1;const val=P[i]+tt*s[i];sol+=`$${c}=${P[i]}${sg(s[i])}\\cdot${fmt(tt)}=${fmt(val)}$ ${Math.abs(val-B[i])<1e-9?'✓':'$\\ne '+B[i]+'$ ✗'}<br>`;});
       sol+=yes?'<b>Bod leží na přímce.</b>':'<b>Bod na přímce neleží.</b>';
-      return {task:`Leží bod $B=${vt(B)}$ na přímce $p: ${mkLine(P,s)},\\ t\\in\\mathbb R$?`,in:null,yesno:true,ans:yes,sol};
+      return {task:`Leží bod $B=${pt(B)}$ na přímce $p: ${mkLine(P,s)},\\ t\\in\\mathbb R$?`,in:null,yesno:true,ans:yes,sol};
     }
     if(cur==='angle'){
       const base=[[[1,0,1],[0,1,1],60],[[1,1,0],[1,0,0],45],[[1,2,2],[2,1,-2],90],[[1,0,0],[-1,1,0],135],[[1,1,0],[-1,0,1],120],[[2,0,0],[1,1,0],45],[[1,1,1],[1,1,-2],90],[[0,2,2],[1,0,1],60],[[1,-1,0],[0,1,-1],120]];
@@ -867,10 +867,10 @@ window.addEventListener('beforeprint',()=>$$('details').forEach(d=>d.open=true))
     const c0=dot(wt0,s);
     const comp=i=>{const a=wt0[i],b=s[i];let r='';if(a!==0)r+=a;if(b!==0)r+=(b<0?'-':(r?'+':''))+(Math.abs(b)===1?'':Math.abs(b))+'t';return r||'0';};
     const n2=dot(w,w);
-    return {task:`Na přímce $p: ${mkLine(P,s)},\\ t\\in\\mathbb R$ najděte bod, který má minimální vzdálenost od bodu $A=${vt(A)}$. Vypočtěte i tuto vzdálenost.`,
+    return {task:`Na přímce $p: ${mkLine(P,s)},\\ t\\in\\mathbb R$ najděte bod, který má minimální vzdálenost od bodu $A=${pt(A)}$. Vypočtěte i tuto vzdálenost.`,
       in:['x =','y =','z =','vzdálenost ='],
       check:a=>{const v=a.map(parseNum);return Math.abs(v[0]-X[0])<1e-6&&Math.abs(v[1]-X[1])<1e-6&&Math.abs(v[2]-X[2])<1e-6&&Math.abs(v[3]-Math.sqrt(n2))<0.01;},
-      sol:`<b>1.</b> $P_0=${vt(P)}$, $s=${vt(s)}$<br><b>2.</b> $X(t)-A=[${comp(0)},\\ ${comp(1)},\\ ${comp(2)}]$<br><b>3.</b> $(X(t)-A)\\cdot s=${ss}t${sg(c0)}=0\\Rightarrow t_0=${t0}$<br><b>4.</b> $X=${vt(X)}$<br><b>5.</b> $X-A=${vt(w)}$, $\\ \\rho=\\sqrt{${n2}}${sqrtEq(n2)}$<br><b>Kontrola:</b> $${vt(w)}\\cdot${vt(s)}=0$ ✓`};
+      sol:`<b>1.</b> $P_0=${pt(P)}$, $s=${vt(s)}$<br><b>2.</b> $X(t)-A=(${comp(0)},\\ ${comp(1)},\\ ${comp(2)})$<br><b>3.</b> $(X(t)-A)\\cdot s=${ss}t${sg(c0)}=0\\Rightarrow t_0=${t0}$<br><b>4.</b> $X=${pt(X)}$<br><b>5.</b> $X-A=${pt(w)}$, $\\ \\rho=\\sqrt{${n2}}${sqrtEq(n2)}$<br><b>Kontrola:</b> $${vt(w)}\\cdot${vt(s)}=0$ ✓`};
   }
   function newProb(){
     $$('#gtypes button').forEach(b=>b.classList.toggle('sel',b.dataset.id===cur));
@@ -896,16 +896,16 @@ window.addEventListener('beforeprint',()=>$$('details').forEach(d=>d.open=true))
 /* ---------- KVÍZ ---------- */
 (function(){
   const Q=[
-    {q:'Jaký geometrický objekt je $\\langle[-1,2,3],[0,1,2]\\rangle$?',o:['přímka','rovina','rovnoběžník','úsečka'],a:1,e:'Vektory nejsou násobky, takže jejich lineární obal je rovina procházející počátkem. Obal je vždy nekonečný, proto ne rovnoběžník ani úsečka. (Test 2024, 3. termín.)'},
-    {q:'$u=[1,2,4]$, $v=[-2,-1,1]$. Jsou ortogonální?',o:['ano','ne'],a:0,e:'$u\\cdot v=-2-2+4=0$ → ano.'},
-    {q:'Kolik je $\\|[2,-1,2]\\|$?',o:['$3$','$\\sqrt5$','$9$','$1$'],a:0,e:'$\\sqrt{4+1+4}=\\sqrt9=3$.'},
-    {q:'Přímka $p: x=2,\\ y=1-t,\\ z=3t$. Jaký je její směrový vektor?',o:['$[2,1,0]$','$[0,-1,3]$','$[2,-1,3]$','$[1,-1,3]$'],a:1,e:'Bereš jen koeficienty u $t$. U $x$ žádné $t$ není → $0$.'},
-    {q:'Co v $\\mathbb R^3$ popisuje rovnice $x+2y-z=3$?',o:['přímku','rovinu','bod','nic z toho'],a:1,e:'Jedna lineární rovnice ve třech neznámých = rovina s normálou $[1,2,-1]$.'},
+    {q:'Jaký geometrický objekt je $\\langle(-1,2,3),(0,1,2)\\rangle$?',o:['přímka','rovina','rovnoběžník','úsečka'],a:1,e:'Vektory nejsou násobky, takže jejich lineární obal je rovina procházející počátkem. Obal je vždy nekonečný, proto ne rovnoběžník ani úsečka. (Test 2024, 3. termín.)'},
+    {q:'$u=(1,2,4)$, $v=(-2,-1,1)$. Jsou ortogonální?',o:['ano','ne'],a:0,e:'$u\\cdot v=-2-2+4=0$ → ano.'},
+    {q:'Kolik je $\\|(2,-1,2)\\|$?',o:['$3$','$\\sqrt5$','$9$','$1$'],a:0,e:'$\\sqrt{4+1+4}=\\sqrt9=3$.'},
+    {q:'Přímka $p: x=2,\\ y=1-t,\\ z=3t$. Jaký je její směrový vektor?',o:['$(2,1,0)$','$(0,-1,3)$','$(2,-1,3)$','$(1,-1,3)$'],a:1,e:'Bereš jen koeficienty u $t$. U $x$ žádné $t$ není → $0$.'},
+    {q:'Co v $\\mathbb R^3$ popisuje rovnice $x+2y-z=3$?',o:['přímku','rovinu','bod','nic z toho'],a:1,e:'Jedna lineární rovnice ve třech neznámých = rovina s normálou $(1,2,-1)$.'},
     {q:'Při hledání nejbližšího bodu $X$ na přímce $X=P_0+ts$ k bodu $A$ řešíš rovnici…',o:['$(X(t)-A)\\cdot s=0$','$(X(t)-A)\\cdot A=0$','$X(t)\\cdot s=0$','$\\|X(t)-A\\|=0$'],a:0,e:'Spojnice $X-A$ musí být kolmá na <b>směr</b> přímky $s$.'},
     {q:'Vektory $u,v$ splňují $u\\cdot v<0$. Úhel mezi nimi je…',o:['ostrý','pravý','tupý','nelze říct'],a:2,e:'$\\cos\\varphi$ má stejné znaménko jako $u\\cdot v$; záporný kosinus = tupý úhel.'},
     {q:'Odchylka přímek se směry $s_1$, $s_2$, kde $s_1\\cdot s_2=-5$, $\\|s_1\\|\\|s_2\\|=10$, je…',o:['$120^\\circ$','$60^\\circ$','$30^\\circ$','$150^\\circ$'],a:1,e:'U přímek bereš absolutní hodnotu: $\\cos\\alpha=5/10=1/2$ → $60^\\circ$. Úhel <i>vektorů</i> by byl $120^\\circ$.'},
-    {q:'Obsah rovnoběžníku nad $[2,1]$ a $[1,2]$ je…',o:['$3$','$5$','$4$','$\\sqrt5$'],a:0,e:'$|\\det|=|2\\cdot2-1\\cdot1|=3$ (cvičení 6, př. 8).'},
-    {q:'Leží $[1,3,5]$ na přímce $x=t,\\ y=1+2t,\\ z=2+3t$?',o:['ano','ne'],a:0,e:'Z $x$: $t=1$. $y=3$ ✓, $z=5$ ✓ → leží.'}
+    {q:'Obsah rovnoběžníku nad $(2,1)$ a $(1,2)$ je…',o:['$3$','$5$','$4$','$\\sqrt5$'],a:0,e:'$|\\det|=|2\\cdot2-1\\cdot1|=3$ (cvičení 6, př. 8).'},
+    {q:'Leží $(1,3,5)$ na přímce $x=t,\\ y=1+2t,\\ z=2+3t$?',o:['ano','ne'],a:0,e:'Z $x$: $t=1$. $y=3$ ✓, $z=5$ ✓ → leží.'}
   ];
   const box=$('#quiz');let score=0,done=0;
   Q.forEach((it,qi)=>{const d=document.createElement('div');d.className='qitem';

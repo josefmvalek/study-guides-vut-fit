@@ -291,7 +291,7 @@ table.mat.click td{cursor:pointer}
     </table>
   </div>
   <div class="box veta"><div class="lbl">Věta · homogenní soustava</div>
-    Homogenní soustava $Ax=o$ má <b>vždy</b> aspoň triviální řešení $o=[0,\dots,0]$, takže nikdy „žádné“. Buď právě jedno (jen nulové), nebo nekonečně mnoho. Součet i násobek řešení je zase řešení.
+    Homogenní soustava $Ax=o$ má <b>vždy</b> aspoň triviální řešení $o=(0,\dots,0)$, takže nikdy „žádné“. Buď právě jedno (jen nulové), nebo nekonečně mnoho. Součet i násobek řešení je zase řešení.
   </div>
   <div class="box veta"><div class="lbl">Věta · čtvercová soustava (most do kap. 4)</div>
     Pro $n$ rovnic o $n$ neznámých: <b>$|A|\ne0\iff$ právě jedno řešení</b>. Když $|A|=0$, je řešení buď žádné, nebo nekonečně mnoho, a rozhodne Gauss. U parametru to zkracuje práci: spočítej $|A|$, najdi „zlé“ hodnoty, a jen pro ně dělej eliminaci.
@@ -392,8 +392,8 @@ table.mat.click td{cursor:pointer}
     <div class="step" data-n="3">$\mathrm{III}-3\,\mathrm{II}$: $$\sim\begin{pmatrix}1&2&2\\0&-5&-3\\0&0&0\end{pmatrix}$$ $h(A)=2<3=n$ → nekonečně mnoho řešení s $3-2=1$ parametrem.</div>
     <div class="step" data-n="4">Volná je neznámá bez pivotu, tedy $z$. Aby nevyšly zlomky, zvolíme rovnou $z=5t$:<br>
       $-5y-3\cdot5t=0\Rightarrow y=-3t$,<br>$x+2(-3t)+2(5t)=0\Rightarrow x=-4t$.</div>
-    <div class="step" data-n="5">Zkouška ($t=1$, tedy $[-4,-3,5]$): $-8+3+5=0$ ✓, $\ -4-6+10=0$ ✓, $\ -20+15+5=0$ ✓.</div>
-    <div class="step final" data-n="6"><b>Výsledek:</b> $\{[-4t,\,-3t,\,5t];\ t\in\mathbb R\}$. <span class="muted">Ekvivalentně $\{[-\tfrac45t,-\tfrac35t,t]\}$, obojí je správně.</span></div>
+    <div class="step" data-n="5">Zkouška ($t=1$, tedy $(-4,-3,5)$): $-8+3+5=0$ ✓, $\ -4-6+10=0$ ✓, $\ -20+15+5=0$ ✓.</div>
+    <div class="step final" data-n="6"><b>Výsledek:</b> $\{(-4t,\,-3t,\,5t);\ t\in\mathbb R\}$. <span class="muted">Ekvivalentně $\{(-\tfrac45t,-\tfrac35t,t)\}$, obojí je správně.</span></div>
   </div>
 
   <div class="steps">
@@ -410,8 +410,8 @@ table.mat.click td{cursor:pointer}
     <div class="step" data-n="4">Zpětný chod: $-6x_4=-2\Rightarrow x_4=\tfrac13$.<br>
       $x_3+2\cdot\tfrac13=1\Rightarrow x_3=\tfrac13$.<br>
       $x_1-t+\tfrac23-\tfrac13=0\Rightarrow x_1=t-\tfrac13$.</div>
-    <div class="step" data-n="5">Zkouška pro $t=0$, tj. $[-\tfrac13,0,\tfrac13,\tfrac13]$: $\ -\tfrac23+2+\tfrac23=2$ ✓, $\ -\tfrac13+\tfrac23-\tfrac13=0$ ✓, $\ -\tfrac43+\tfrac{10}3-2=0$ ✓.</div>
-    <div class="step final" data-n="6"><b>Výsledek:</b> $\left\{\left[t-\tfrac13,\ t,\ \tfrac13,\ \tfrac13\right];\ t\in\mathbb R\right\}$.</div>
+    <div class="step" data-n="5">Zkouška pro $t=0$, tj. $(-\tfrac13,0,\tfrac13,\tfrac13)$: $\ -\tfrac23+2+\tfrac23=2$ ✓, $\ -\tfrac13+\tfrac23-\tfrac13=0$ ✓, $\ -\tfrac43+\tfrac{10}3-2=0$ ✓.</div>
+    <div class="step final" data-n="6"><b>Výsledek:</b> $\left\{\left(t-\tfrac13,\ t,\ \tfrac13,\ \tfrac13\right);\ t\in\mathbb R\right\}$.</div>
   </div>
 
   <div class="steps">
@@ -421,7 +421,7 @@ table.mat.click td{cursor:pointer}
     <div class="step" data-n="2">Sarrusovo pravidlo:
       $$|A|=\begin{vmatrix}a&1&-1\\-1&a&3\\1&2&1\end{vmatrix}=a^2+3+2-(-a+6a-1)=a^2-5a+6=(a-2)(a-3).$$</div>
     <div class="step" data-n="3">$|A|\ne0\iff a\ne2\wedge a\ne3$ → právě jedno (nulové) řešení.<br>$a\in\{2,3\}$ → $|A|=0$ → nekonečně mnoho (homogenní nemůže mít žádné).</div>
-    <div class="step" data-n="4">Pro kontrolu řešení: $a=2$: $\{[t,-t,t]\}$; $\ a=3$: $\{[3t,-4t,5t]\}$ (ověř dosazením).</div>
+    <div class="step" data-n="4">Pro kontrolu řešení: $a=2$: $\{(t,-t,t)\}$; $\ a=3$: $\{(3t,-4t,5t)\}$ (ověř dosazením).</div>
     <div class="step final" data-n="5"><b>(a)</b> $a\in\mathbb R\setminus\{2,3\}$. <b>(b)</b> „alespoň dvě“ = ∞ → $a\in\{2,3\}$. <b>(c)</b> „nanejvýš dvě“ = 0 nebo 1, žádné nenastane → $a\in\mathbb R\setminus\{2,3\}$.</div>
   </div>
 
@@ -431,7 +431,7 @@ table.mat.click td{cursor:pointer}
     <div class="step" data-n="1">Překlad: (a) „nanejvýš pět“ = 0 nebo 1 řešení; (b) „minimálně pět“ = ∞.</div>
     <div class="step" data-n="2">$$|A|=\begin{vmatrix}2&-1&1\\1&c&-1\\3&-1&c\end{vmatrix}=2c^2+3-1-(3c+2-c)=2c^2-2c=2c(c-1).$$ Pro $c\notin\{0,1\}$ je právě jedno řešení.</div>
     <div class="step" data-n="3">$c=0$: $$\left(\begin{array}{ccc|c}2&-1&1&2\\1&0&-1&1\\3&-1&0&0\end{array}\right)\sim\ \mathrm{III}-\mathrm{I}-\mathrm{II}:\ (0\ \ 0\ \ 0\,|\,-3)$$ Spor $0=-3$ → <b>žádné</b> řešení.</div>
-    <div class="step" data-n="4">$c=1$: $$\left(\begin{array}{ccc|c}2&-1&1&2\\1&1&-1&1\\3&-1&1&3\end{array}\right)\ \ \mathrm{III}-\mathrm{I}:\ (1\ 0\ 0\,|\,1)\Rightarrow x=1$$ z I: $2-y+z=2\Rightarrow y=z$. Řádek II pak platí taky → <b>nekonečně mnoho</b>: $\{[1,t,t];\ t\in\mathbb R\}$.</div>
+    <div class="step" data-n="4">$c=1$: $$\left(\begin{array}{ccc|c}2&-1&1&2\\1&1&-1&1\\3&-1&1&3\end{array}\right)\ \ \mathrm{III}-\mathrm{I}:\ (1\ 0\ 0\,|\,1)\Rightarrow x=1$$ z I: $2-y+z=2\Rightarrow y=z$. Řádek II pak platí taky → <b>nekonečně mnoho</b>: $\{(1,t,t);\ t\in\mathbb R\}$.</div>
     <div class="step final" data-n="5"><b>(a)</b> 0 nebo 1 řešení: $c\in\mathbb R\setminus\{1\}$ (tj. $c=0$ žádné, $c\notin\{0,1\}$ jedno). <b>(b)</b> $c=1$.</div>
   </div>
 </section>
@@ -455,7 +455,7 @@ table.mat.click td{cursor:pointer}
     Úpravu dělej i ve sloupci za čárou. Nejčastější ztráta bodů v písemce je numerická chyba, proto <b>vždy zkouška dosazením do původních rovnic</b>.
   </div>
   <div class="box tip"><div class="lbl">Tip ke zkoušce · zápis</div>
-    U každé úpravy piš vpravo od matice, co jsi udělal ($\mathrm{II}-2\mathrm{I}$). Výsledek napiš jako množinu: $\{[\dots];\ t\in\mathbb R\}$, $\{[1,0,-1,1]\}$ nebo $\emptyset$, a jasně ho označ.
+    U každé úpravy piš vpravo od matice, co jsi udělal ($\mathrm{II}-2\mathrm{I}$). Výsledek napiš jako množinu: $\{[\dots];\ t\in\mathbb R\}$, $\{(1,0,-1,1)\}$ nebo $\emptyset$, a jasně ho označ.
   </div>
 <!--archiv:papir-->
   <div class="box postup"><div class="lbl">Na papíře za plné body</div><p style="margin:.2em 0">Zkoušející boduje postup, ne jen výsledek. U příkladů z této kapitoly musí být vidět:</p><ul><li>Rozšířená matice a každá úprava Gaussovy eliminace napsaná ($\text{II}-2\cdot\text{I}$ …).</li><li>Hodnosti $h(A)$, $h(A\mid b)$ a Frobeniova věta: proč řešení existuje a kolik je parametrů ($n-h$).</li><li>Obecné řešení s parametry u <b>nepivotních</b> proměnných, zkouška dosazením.</li><li>S parametrem: $|A|$ rozložený na součin, každou kritickou hodnotu zvlášť dosadit a rozhodnout hodnostmi, odpověď pro <b>všechna</b> $a$.</li></ul></div>
@@ -469,18 +469,18 @@ table.mat.click td{cursor:pointer}
 <!--/archiv:odkaz-->
   <p class="muted">Ověřit si výpočet můžeš i v laboratoři výše (zadej úpravy ručně).</p>
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Kolik řešení má rovnice $x+y=0$ na $\mathbb R$? Zapište je. <span class="badge src">test 2024 3. termín</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>Nekonečně mnoho: $\{[t,-t];\ t\in\mathbb R\}$ (1 rovnice, 2 neznámé, $h=1$, 1 parametr).</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>Nekonečně mnoho: $\{(t,-t);\ t\in\mathbb R\}$ (1 rovnice, 2 neznámé, $h=1$, 1 parametr).</div></details>
   </div>
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>$-9x+3y+2z=1,\ -2x+y+z=0,\ 2x+2y+2z=2$. <span class="badge src">cvičení 2, 6a</span></div>
     <details class="reveal"><summary>Nápověda</summary><div>Začni řádkem III vyděleným dvěma: $x+y+z=1$.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>$\left[\tfrac13,\tfrac83,-2\right]$. Zkouška: $-3+8-4=1$ ✓.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$\left(\tfrac13,\tfrac83,-2\right)$. Zkouška: $-3+8-4=1$ ✓.</div></details>
   </div>
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>$2x+y+3z=2,\ 3x+2y+4z=2,\ x+y+z=1$. <span class="badge src">cvičení 2, 6b</span></div>
     <details class="reveal"><summary>Postup</summary><div>$\mathrm{III}$ nahoru, eliminace dá řádky $(0,-1,1\,|\,0)$ a $(0,-1,1\,|\,-1)$, rozdíl je $0=1$.</div></details>
     <details class="reveal"><summary>Výsledek</summary><div>Nemá řešení, $\emptyset$.</div></details>
   </div>
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>$x+2y+z=2,\ 2x+3y+2z=3,\ x+y+z=1$. <span class="badge src">cvičení 2, 6c</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>$\{[-t,1,t];\ t\in\mathbb R\}$.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$\{(-t,1,t);\ t\in\mathbb R\}$.</div></details>
   </div>
 
   <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Určete všechna $b$, pro která má $-x+y+bz=0,\ 3x+by-z=0,\ x+2y+z=0$ (a) právě jedno, (b) alespoň tři, (c) nanejvýš pět řešení. <span class="badge src">zkouška 2025/26 předt., var. B</span></div>
@@ -489,12 +489,12 @@ table.mat.click td{cursor:pointer}
     <details class="reveal"><summary>Výsledek</summary><div>(a) $b\in\mathbb R\setminus\{2,3\}$, (b) $b\in\{2,3\}$, (c) $b\in\mathbb R\setminus\{2,3\}$.</div></details>
   </div>
   <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Určete všechna $c$, pro která má $2x+y-z=2,\ x-cy+z=1,\ 3x+y-cz=3c$ (a) nanejvýš šest, (b) minimálně šest řešení. <span class="badge src">zkouška 2024 předt., var. B</span></div>
-    <details class="reveal"><summary>Postup</summary><div>$|A|=2c(c-1)$. $c=0$: spor → žádné. $c=1$: $\{[1,t,t]\}$.</div></details>
+    <details class="reveal"><summary>Postup</summary><div>$|A|=2c(c-1)$. $c=0$: spor → žádné. $c=1$: $\{(1,t,t)\}$.</div></details>
     <details class="reveal"><summary>Výsledek</summary><div>(a) $c\in\mathbb R\setminus\{1\}$, (b) $c=1$.</div></details>
   </div>
   <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>$3x_1+2x_2-2x_3-3x_4=2,\ x_1+x_2-x_3-3x_4=0,\ 5x_1+4x_2-4x_3-3x_4=0$. <span class="badge src">zkouška 2025/26 1. t., var. B</span></div>
     <details class="reveal"><summary>Postup</summary><div>Začni řádkem II. Po eliminaci $x_3$ nemá pivot → $x_3=t$. Vyjde $x_4=-\tfrac13$.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>$\{[3,\ t-4,\ t,\ -\tfrac13];\ t\in\mathbb R\}$.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$\{(3,\ t-4,\ t,\ -\tfrac13);\ t\in\mathbb R\}$.</div></details>
   </div>
   <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Najděte průsečnici rovin $2x-y+5z-3=0$ a $3x-y+2z+1=0$ a dva její body. <span class="badge src">cvičení 2, př. 9</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>$z=t$: $x=3t-4,\ y=11t-11$. Body $[-4,-11,0]$, $[-1,0,1]$.</div></details>
@@ -502,11 +502,11 @@ table.mat.click td{cursor:pointer}
 
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Řešte s parametrem $c$: $x+cy-z=6,\ y+z=3,\ cx-6z=0$. <span class="badge src">cvičení 2, 7a</span></div>
     <details class="reveal"><summary>Nápověda</summary><div>$|A|=(c-2)(c+3)$.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>$c=2$: $\{[3t,3-t,t]\}$; $\ c=-3$: žádné; jinak $\left[\tfrac{18}{c+3},\tfrac{9}{c+3},\tfrac{3c}{c+3}\right]$.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$c=2$: $\{(3t,3-t,t)\}$; $\ c=-3$: žádné; jinak $\left(\tfrac{18}{c+3},\tfrac{9}{c+3},\tfrac{3c}{c+3}\right)$.</div></details>
   </div>
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>$x_1-x_2+2x_3+3x_5=0,\ 2x_1-2x_2+6x_3+2x_4+2x_5=2,\ 3x_1-3x_2+6x_3+x_4+7x_5=4$. <span class="badge src">cvičení 2, př. 10</span></div>
     <details class="reveal"><summary>Postup</summary><div>Pivoty vyjdou u $x_1,x_3,x_4$; parametry $x_2=s$, $x_5=t$.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>$\{[s-3t+6,\ s,\ -3,\ 4+2t,\ t];\ s,t\in\mathbb R\}$.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$\{(s-3t+6,\ s,\ -3,\ 4+2t,\ t);\ s,t\in\mathbb R\}$.</div></details>
   </div>
 <!--archiv:chyby-->
   <h3 id="najdi-chybu">Najdi chybu</h3>
@@ -806,7 +806,7 @@ function det3(A){return A[0][0]*(A[1][1]*A[2][2]-A[1][2]*A[2][1])-A[0][1]*(A[1][
   function draw(c){if(Math.abs(c-2)<0.06)c=2;if(Math.abs(c+2)<0.06)c=-2;if(Math.abs(c)<0.03)c=0;
     $('#plC').textContent=fmt(c);seg(l1,2,c,2);seg(l2,c,2,2);
     const d=4-c*c;let st,cls;
-    if(Math.abs(d)>1e-9){const x=(4-2*c)/d,y=(4-2*c)/d;pt.style.display='';pt.setAttribute('cx',X(x));pt.setAttribute('cy',Y(y));st=`|A| = ${fmt(d)} ≠ 0 → právě jedno řešení [${fmt(x)}, ${fmt(y)}]`;cls='status good';}
+    if(Math.abs(d)>1e-9){const x=(4-2*c)/d,y=(4-2*c)/d;pt.style.display='';pt.setAttribute('cx',X(x));pt.setAttribute('cy',Y(y));st=`|A| = ${fmt(d)} ≠ 0 → právě jedno řešení (${fmt(x)}, ${fmt(y)})`;cls='status good';}
     else if(c===2){pt.style.display='none';st='|A| = 0, pravé strany sedí → totožné přímky → nekonečně mnoho {[t, 1 − t]}';cls='status warn';}
     else{pt.style.display='none';st='|A| = 0 a spor → rovnoběžky → žádné řešení';cls='status';}
     $('#plRead').innerHTML=`<span class="k">|A|</span><span>2·2 − c·c = ${fmt(d)}</span><span class="k">h(A)</span><span>${Math.abs(d)>1e-9?2:1}</span><span class="k">h(A|b)</span><span>${Math.abs(d)>1e-9?2:(c===2?1:2)}</span>`;
@@ -829,7 +829,7 @@ function det3(A){return A[0][0]*(A[1][1]*A[2][2]-A[1][2]*A[2][1])-A[0][1]*(A[1][
     if(cur==='one'){let A;do{A=[0,1,2].map(()=>[rnd(-3,3),rnd(-3,3),rnd(-3,3)]);}while(det3(A)===0||A.flat().filter(x=>x===0).length>3);
       const x=[rnd(-3,3),rnd(-3,3),rnd(-3,3)];const M=A.map(r=>[...r,dot(r,x)]);
       return {task:`Na $\\mathbb R$ řešte soustavu $$${sysTex(toF(M))}$$`,in:['x =','y =','z ='],check:v=>v.every((s,i)=>{const f=parseF(s);return f&&Feq(f,F(x[i]));}),
-        sol:chainHTML(M)+`<p>Zpětný chod dá $[x,y,z]=[${x.join(',\\ ')}]$. Zkouška: ${M.map(r=>`$${r.slice(0,3).map((c,j)=>c+'\\cdot'+(x[j]<0?'('+x[j]+')':x[j])).join('+')}=${r[3]}$`).join(', ')} ✓</p>`};}
+        sol:chainHTML(M)+`<p>Zpětný chod dá $(x,y,z)=(${x.join(',\\ ')})$. Zkouška: ${M.map(r=>`$${r.slice(0,3).map((c,j)=>c+'\\cdot'+(x[j]<0?'('+x[j]+')':x[j])).join('+')}=${r[3]}$`).join(', ')} ✓</p>`};}
     if(cur==='count'){const kind=['none','one','inf'][rnd(0,2)];let M;
       if(kind==='one'){let A;do{A=[0,1,2].map(()=>[rnd(-3,3),rnd(-3,3),rnd(-3,3)]);}while(det3(A)===0);M=A.map(r=>[...r,rnd(-5,5)]);}
       else{let r1,r2;do{r1=[rnd(-3,3),rnd(-3,3),rnd(-3,3),rnd(-4,4)];r2=[rnd(-3,3),rnd(-3,3),rnd(-3,3),rnd(-4,4)];}while(Math.abs(r1[0]*r2[1]-r1[1]*r2[0])+Math.abs(r1[1]*r2[2]-r1[2]*r2[1])===0||r1.slice(0,3).every(v=>v===0));
@@ -868,7 +868,7 @@ initQuiz([
   {q:'Homogenní čtvercová soustava s $|A|=0$ má…',o:['jen nulové řešení','nekonečně mnoho řešení','žádné řešení'],a:1,e:'Řešení má vždy (nulové) a jediné být nemůže → ∞.'},
   {q:'Co <b>není</b> elementární řádková úprava?',o:['prohození dvou řádků','vynásobení řádku číslem $-3$','vynásobení řádku nulou','přičtení dvojnásobku jiného řádku'],a:2,e:'Násobit lze jen nenulovým číslem, jinak ztratíš informaci.'},
   {q:'Která matice je ve schodovitém tvaru?',o:['$\\begin{pmatrix}1&2\\\\1&0\\end{pmatrix}$','$\\begin{pmatrix}0&0\\\\1&3\\end{pmatrix}$','$\\begin{pmatrix}2&1&3\\\\0&0&4\\end{pmatrix}$','$\\begin{pmatrix}1&2&0\\\\0&3&1\\\\0&1&2\\end{pmatrix}$'],a:2,e:'Pivot 2. řádku (4) je víc vpravo než pivot 1. řádku (2). Ve (B) je nulový řádek nahoře, v (D) jsou pivoty pod sebou.'},
-  {q:'Soustava $x+y=1,\\ 2x+2y=2$ má množinu řešení…',o:['$\\{[1,0]\\}$','$\\emptyset$','$\\{[t,1-t];\\ t\\in\\mathbb R\\}$','$\\{[t,t]\\}$'],a:2,e:'Druhá rovnice je dvojnásobek první, zbude 1 rovnice o 2 neznámých → 1 parametr.'}
+  {q:'Soustava $x+y=1,\\ 2x+2y=2$ má množinu řešení…',o:['$\\{(1,0)\\}$','$\\emptyset$','$\\{(t,1-t);\\ t\\in\\mathbb R\\}$','$\\{(t,t)\\}$'],a:2,e:'Druhá rovnice je dvojnásobek první, zbude 1 rovnice o 2 neznámých → 1 parametr.'}
 ]);
 
 window.addEventListener('load',()=>{renderMath(document.body);window._glLoad&&window._glLoad();window._genInit&&window._genInit();onScroll();});

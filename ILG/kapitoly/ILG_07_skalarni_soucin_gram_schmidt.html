@@ -260,13 +260,13 @@ table.mat.click td{cursor:pointer}
   <h2><span class="num">02</span>Teorie</h2>
   <div class="box def"><div class="lbl">Definice · standardní skalární součin, norma</div>
     $$u\cdot v=u_1v_1+\dots+u_nv_n,\qquad \|u\|=\sqrt{u\cdot u}=\sqrt{u_1^2+\dots+u_n^2}.$$
-    Vektor je <b>jednotkový</b>, když $\|u\|=1$. <b>Normování:</b> $u^0=\frac1{\|u\|}u$. Např. $\|[-1,3,-2]\|=\sqrt{1+9+4}=\sqrt{14}$.</div>
+    Vektor je <b>jednotkový</b>, když $\|u\|=1$. <b>Normování:</b> $u^0=\frac1{\|u\|}u$. Např. $\|(-1,3,-2)\|=\sqrt{1+9+4}=\sqrt{14}$.</div>
   <div class="box veta"><div class="lbl">Věta · úhel a kolmost</div>Pro nenulové $u,v$: $\ u\cdot v=\|u\|\,\|v\|\cos\varphi$, $\varphi\in\langle0,\pi\rangle$.
     $$u\perp v\iff u\cdot v=0.$$
     $u$ je kolmý na podprostor $L=\langle a_1,\dots,a_k\rangle$, právě když je kolmý na všechny generátory $a_i$.</div>
   <div class="box def"><div class="lbl">Definice · obecný skalární součin</div>Zobrazení $V\times V\to\mathbb R$ je skalární součin, když pro všechna $u,v,w$ a $\alpha$:
     (1) $u\cdot u>0$ pro $u\ne o$; (2) $u\cdot v=v\cdot u$; (3) $(\alpha u)\cdot v=\alpha(u\cdot v)$; (4) $u\cdot(v+w)=u\cdot v+u\cdot w$.<br>
-    <span class="muted">U předpisů typu $k u_1v_1+l(u_1v_2+u_2v_1)+n u_2v_2$ platí (2)–(4) vždy. Rozhoduje (1): doplň $u\cdot u$ na čtverec. Např. $u_1^2-2u_1u_2+4u_2^2=(u_1-u_2)^2+3u_2^2>0$ ✓, ale $u_1v_1-u_2v_2$ dá pro $u=[1,2]$ hodnotu $-3$ ✗.</span></div>
+    <span class="muted">U předpisů typu $k u_1v_1+l(u_1v_2+u_2v_1)+n u_2v_2$ platí (2)–(4) vždy. Rozhoduje (1): doplň $u\cdot u$ na čtverec. Např. $u_1^2-2u_1u_2+4u_2^2=(u_1-u_2)^2+3u_2^2>0$ ✓, ale $u_1v_1-u_2v_2$ dá pro $u=(1,2)$ hodnotu $-3$ ✗.</span></div>
   <div class="box def"><div class="lbl">Definice · ortogonální průmět</div>Průmět $u$ do podprostoru $L$ je vektor $p$, pro který $\ p\in L\ $ a $\ (u-p)\perp L$. Je to bod $L$ nejbližší k $u$: $\|u-p\|=\min_{w\in L}\|u-w\|$ (vzdálenost $u$ od $L$).</div>
   <div class="box postup"><div class="lbl">Postup · průmět do přímky $\langle a\rangle$</div>
     $$p=\alpha a,\qquad \alpha=\frac{u\cdot a}{a\cdot a}.$$
@@ -335,52 +335,52 @@ table.mat.click td{cursor:pointer}
 
   <div class="steps">
     <div class="head"><div class="title">Příklad 1 · Gram-Schmidt s kontrolou</div><span class="badge src">zkouška 2025/26 1. termín, př. 6</span></div>
-    <p>Najděte ortogonální bázi $V\subseteq\mathbb R^4$ generovaného $a_1=[1,-1,2,0]$, $a_2=[0,4,-7,1]$, $a_3=[0,0,6,-6]$. Ověřte ortogonalitu, kontrolní výpočty zapište.</p>
-    <div class="step" data-n="1">$b_1=a_1=[1,-1,2,0]$, $\ b_1\cdot b_1=1+1+4+0=6$.</div>
-    <div class="step" data-n="2">$a_2\cdot b_1=0-4-14+0=-18$, $\ \beta_{21}=-\frac{-18}{6}=3$.<br>$b_2=a_2+3b_1=[0,4,-7,1]+[3,-3,6,0]=[3,1,-1,1]$, $\ b_2\cdot b_2=12$.</div>
+    <p>Najděte ortogonální bázi $V\subseteq\mathbb R^4$ generovaného $a_1=(1,-1,2,0)$, $a_2=(0,4,-7,1)$, $a_3=(0,0,6,-6)$. Ověřte ortogonalitu, kontrolní výpočty zapište.</p>
+    <div class="step" data-n="1">$b_1=a_1=(1,-1,2,0)$, $\ b_1\cdot b_1=1+1+4+0=6$.</div>
+    <div class="step" data-n="2">$a_2\cdot b_1=0-4-14+0=-18$, $\ \beta_{21}=-\frac{-18}{6}=3$.<br>$b_2=a_2+3b_1=(0,4,-7,1)+(3,-3,6,0)=(3,1,-1,1)$, $\ b_2\cdot b_2=12$.</div>
     <div class="step" data-n="3">$a_3\cdot b_1=0+0+12+0=12\Rightarrow\beta_{31}=-\frac{12}6=-2$; $\ a_3\cdot b_2=0+0-6-6=-12\Rightarrow\beta_{32}=-\frac{-12}{12}=1$.</div>
-    <div class="step" data-n="4">$b_3=a_3-2b_1+b_2=[0,0,6,-6]+[-2,2,-4,0]+[3,1,-1,1]=[1,3,1,-5]$.</div>
+    <div class="step" data-n="4">$b_3=a_3-2b_1+b_2=(0,0,6,-6)+(-2,2,-4,0)+(3,1,-1,1)=(1,3,1,-5)$.</div>
     <div class="step" data-n="5"><b>Kontrola:</b> $b_1\cdot b_2=3-1-2+0=0$ ✓, $\ b_1\cdot b_3=1-3+2+0=0$ ✓, $\ b_2\cdot b_3=3+3-1-5=0$ ✓.</div>
-    <div class="step final" data-n="6"><b>Výsledek:</b> ortogonální báze $\{[1,-1,2,0],\ [3,1,-1,1],\ [1,3,1,-5]\}$. <span class="muted">Var. B ($[1,0,1,-1],[0,1,-3,3],[0,0,-9,12]$): $[1,0,1,-1],[2,1,-1,1],[1,-3,1,2]$.</span></div>
+    <div class="step final" data-n="6"><b>Výsledek:</b> ortogonální báze $\{(1,-1,2,0),\ (3,1,-1,1),\ (1,3,1,-5)\}$. <span class="muted">Var. B ($(1,0,1,-1),(0,1,-3,3),(0,0,-9,12)$): $(1,0,1,-1),(2,1,-1,1),(1,-3,1,2)$.</span></div>
   </div>
 
   <div class="steps">
     <div class="head"><div class="title">Příklad 2 · ortonormální báze</div><span class="badge src">zkouška 2024 předtermín, př. 6</span></div>
-    <p>Ortonormální báze prostoru generovaného $[1,-1,2,0]$, $[0,2,-5,1]$, $[0,0,9,-3]$.</p>
-    <div class="step" data-n="1">$b_1=[1,-1,2,0]$, $b_1\cdot b_1=6$. $\ a_2\cdot b_1=-2-10=-12\Rightarrow\beta_{21}=2$, $\ b_2=[0,2,-5,1]+2[1,-1,2,0]=[2,0,-1,1]$, $b_2\cdot b_2=6$.</div>
-    <div class="step" data-n="2">$a_3\cdot b_1=18\Rightarrow\beta_{31}=-3$; $\ a_3\cdot b_2=-9-3=-12\Rightarrow\beta_{32}=2$.<br>$b_3=[0,0,9,-3]-3[1,-1,2,0]+2[2,0,-1,1]=[1,3,1,-1]$, $b_3\cdot b_3=12$.</div>
+    <p>Ortonormální báze prostoru generovaného $(1,-1,2,0)$, $(0,2,-5,1)$, $(0,0,9,-3)$.</p>
+    <div class="step" data-n="1">$b_1=(1,-1,2,0)$, $b_1\cdot b_1=6$. $\ a_2\cdot b_1=-2-10=-12\Rightarrow\beta_{21}=2$, $\ b_2=(0,2,-5,1)+2(1,-1,2,0)=(2,0,-1,1)$, $b_2\cdot b_2=6$.</div>
+    <div class="step" data-n="2">$a_3\cdot b_1=18\Rightarrow\beta_{31}=-3$; $\ a_3\cdot b_2=-9-3=-12\Rightarrow\beta_{32}=2$.<br>$b_3=(0,0,9,-3)-3(1,-1,2,0)+2(2,0,-1,1)=(1,3,1,-1)$, $b_3\cdot b_3=12$.</div>
     <div class="step" data-n="3">Kontrola: $b_1\cdot b_2=2+0-2+0=0$, $b_1\cdot b_3=1-3+2+0=0$, $b_2\cdot b_3=2+0-1-1=0$ ✓.</div>
     <div class="step" data-n="4">Normy: $\|b_1\|=\sqrt6$, $\|b_2\|=\sqrt6$, $\|b_3\|=\sqrt{12}=2\sqrt3$.</div>
-    <div class="step final" data-n="5"><b>Výsledek:</b> $h_1=\frac1{\sqrt6}[1,-1,2,0]$, $h_2=\frac1{\sqrt6}[2,0,-1,1]$, $h_3=\frac1{2\sqrt3}[1,3,1,-1]$.</div>
+    <div class="step final" data-n="5"><b>Výsledek:</b> $h_1=\frac1{\sqrt6}(1,-1,2,0)$, $h_2=\frac1{\sqrt6}(2,0,-1,1)$, $h_3=\frac1{2\sqrt3}(1,3,1,-1)$.</div>
   </div>
 
   <div class="steps">
     <div class="head"><div class="title">Příklad 3 · průmět do roviny</div><span class="badge src">zkouška 2024 2. termín, př. 6 (var. A)</span></div>
-    <p>Ortogonální průmět $v=[2,9,2]$ do $W=\langle a,b\rangle$, $a=[3,0,-1]$, $b=[0,1,2]$.</p>
+    <p>Ortogonální průmět $v=(2,9,2)$ do $W=\langle a,b\rangle$, $a=(3,0,-1)$, $b=(0,1,2)$.</p>
     <div class="step" data-n="1">Skalární součiny: $a\cdot a=10$, $a\cdot b=0+0-2=-2$, $b\cdot b=5$, $v\cdot a=6+0-2=4$, $v\cdot b=0+9+4=13$.</div>
     <div class="step" data-n="2">Soustava $p=\alpha_1a+\alpha_2b$, $(v-p)\perp a,b$: $$\begin{aligned}10\alpha_1-2\alpha_2&=4\\-2\alpha_1+5\alpha_2&=13\end{aligned}$$</div>
     <div class="step" data-n="3">Z první $\alpha_1=\frac{4+2\alpha_2}{10}$; dosazení (nebo $\mathrm{I}+5\cdot\mathrm{II}$: $23\alpha_2=69$) dá $\alpha_2=3$, $\alpha_1=1$.</div>
-    <div class="step" data-n="4">$p=1\cdot[3,0,-1]+3\cdot[0,1,2]=[3,3,5]$.</div>
-    <div class="step" data-n="5"><b>Kontrola:</b> $v-p=[-1,6,-3]$; $(v-p)\cdot a=-3+0+3=0$ ✓, $(v-p)\cdot b=0+6-6=0$ ✓.</div>
-    <div class="step final" data-n="6"><b>Výsledek:</b> $p=[3,3,5]$ (vzdálenost $v$ od $W$ je $\|v-p\|=\sqrt{46}$). <span class="muted">Var. B: $v=[4,3,10]$, $a=[1,2,-1]$, $b=[0,5,-2]$ → $p=[2,-1,0]$.</span></div>
+    <div class="step" data-n="4">$p=1\cdot(3,0,-1)+3\cdot(0,1,2)=(3,3,5)$.</div>
+    <div class="step" data-n="5"><b>Kontrola:</b> $v-p=(-1,6,-3)$; $(v-p)\cdot a=-3+0+3=0$ ✓, $(v-p)\cdot b=0+6-6=0$ ✓.</div>
+    <div class="step final" data-n="6"><b>Výsledek:</b> $p=(3,3,5)$ (vzdálenost $v$ od $W$ je $\|v-p\|=\sqrt{46}$). <span class="muted">Var. B: $v=(4,3,10)$, $a=(1,2,-1)$, $b=(0,5,-2)$ → $p=(2,-1,0)$.</span></div>
   </div>
 
   <div class="steps">
     <div class="head"><div class="title">Příklad 4 · průmět, když generátory nejsou kolmé</div><span class="badge src">zkouška 2025/26 2. termín, př. 6</span></div>
-    <p>Průmět $v=[-4,7,9]$ do $W=\langle a,b\rangle$, $a=[2,-1,1]$, $b=[3,-4,2]$.</p>
+    <p>Průmět $v=(-4,7,9)$ do $W=\langle a,b\rangle$, $a=(2,-1,1)$, $b=(3,-4,2)$.</p>
     <div class="step" data-n="1">$a\cdot a=6$, $a\cdot b=6+4+2=12$, $b\cdot b=29$, $v\cdot a=-8-7+9=-6$, $v\cdot b=-12-28+18=-22$.</div>
     <div class="step" data-n="2">$$\left(\begin{array}{cc|c}6&12&-6\\12&29&-22\end{array}\right)\sim\left(\begin{array}{cc|c}1&2&-1\\12&29&-22\end{array}\right)\sim\left(\begin{array}{cc|c}1&2&-1\\0&5&-10\end{array}\right)$$ ($\mathrm I:6$, pak $\mathrm{II}-12\,\mathrm I$) → $\alpha_2=-2$, $\alpha_1=-1-2\alpha_2=3$.</div>
-    <div class="step" data-n="3">$p=3[2,-1,1]-2[3,-4,2]=[0,5,-1]$.</div>
-    <div class="step" data-n="4"><b>Kontrola:</b> $v-p=[-4,2,10]$; $\cdot a=-8-2+10=0$ ✓; $\cdot b=-12-8+20=0$ ✓.</div>
-    <div class="step final" data-n="5"><b>Výsledek:</b> $p=[0,5,-1]$.</div>
+    <div class="step" data-n="3">$p=3(2,-1,1)-2(3,-4,2)=(0,5,-1)$.</div>
+    <div class="step" data-n="4"><b>Kontrola:</b> $v-p=(-4,2,10)$; $\cdot a=-8-2+10=0$ ✓; $\cdot b=-12-8+20=0$ ✓.</div>
+    <div class="step final" data-n="5"><b>Výsledek:</b> $p=(0,5,-1)$.</div>
   </div>
 
   <div class="steps">
     <div class="head"><div class="title">Příklad 5 · testové otázky (1 bod za kus)</div><span class="badge src">testy 2024 předt., 2. t., 3. t., 2025/26 1. t.</span></div>
-    <div class="step" data-n="1">$\|[-1,3,-2]\|=\sqrt{1+9+4}=\sqrt{14}$.</div>
-    <div class="step" data-n="2">$u=[1,2,5]$, $v=[-2,-1,1]$: $u\cdot v=-2-2+5=1\ne0$ → <b>nejsou</b> ortogonální. (Var. $[1,2,4]$: $-2-2+4=0$ → jsou.)</div>
-    <div class="step" data-n="3">$u=[1,2]$, $v=[-2,-1]$: $u\cdot v=-4\ne0$ → <b>netvoří</b> ortogonální bázi (bázi ano, ale ne ortogonální).</div>
-    <div class="step final" data-n="4">$u=[1,2,3]$, $v=[x,2,-2]$: $x+4-6=0\Rightarrow x=2$. (Var. $u=[-3,2,1]$, $v=[2,2,z]$: $-6+4+z=0\Rightarrow z=2$.)</div>
+    <div class="step" data-n="1">$\|(-1,3,-2)\|=\sqrt{1+9+4}=\sqrt{14}$.</div>
+    <div class="step" data-n="2">$u=(1,2,5)$, $v=(-2,-1,1)$: $u\cdot v=-2-2+5=1\ne0$ → <b>nejsou</b> ortogonální. (Var. $(1,2,4)$: $-2-2+4=0$ → jsou.)</div>
+    <div class="step" data-n="3">$u=(1,2)$, $v=(-2,-1)$: $u\cdot v=-4\ne0$ → <b>netvoří</b> ortogonální bázi (bázi ano, ale ne ortogonální).</div>
+    <div class="step final" data-n="4">$u=(1,2,3)$, $v=(x,2,-2)$: $x+4-6=0\Rightarrow x=2$. (Var. $u=(-3,2,1)$, $v=(2,2,z)$: $-6+4+z=0\Rightarrow z=2$.)</div>
   </div>
 </section>
 
@@ -390,7 +390,7 @@ table.mat.click td{cursor:pointer}
   <div class="box past"><div class="lbl">Past · zapomenuté znaménko</div>$b_k=a_k+\beta b_j$ s $\beta=-\frac{\cdots}{\cdots}$, nebo ekvivalentně $b_k=a_k-\frac{a_k\cdot b_j}{b_j\cdot b_j}b_j$. Míchat oba zápisy je nejčastější zdroj chyby ve znaménku.</div>
   <div class="box past"><div class="lbl">Past · chybějící kontrola</div>Zadání 2024 3. t. a 2025/26 1. t.: „kontrolní výpočty zapište!“. Bez tabulky $b_i\cdot b_j=0$ přijdeš o body, i když je výsledek správně.</div>
   <div class="box past"><div class="lbl">Past · průmět jako součet stínů u nekolmých generátorů</div>$p=\frac{v\cdot a}{a\cdot a}a+\frac{v\cdot b}{b\cdot b}b$ platí <b>jen když $a\perp b$</b>. V příkladu 4 ($a\cdot b=12$) by dal špatný výsledek. Obecně řeš soustavu s Gramovou maticí.</div>
-  <div class="box past"><div class="lbl">Past · ortonormální = jen kolmá</div>Když zadání chce <b>ortonormální</b> bázi, musíš na konci normovat. $\|[1,3,1,-1]\|=\sqrt{12}=2\sqrt3$, ne $12$.</div>
+  <div class="box past"><div class="lbl">Past · ortonormální = jen kolmá</div>Když zadání chce <b>ortonormální</b> bázi, musíš na konci normovat. $\|(1,3,1,-1)\|=\sqrt{12}=2\sqrt3$, ne $12$.</div>
   <div class="box tip"><div class="lbl">Tip · zkouška má „hezká“ čísla</div>Ve všech zkouškových zadáních G-S vyšla celá $\beta$. Vyjde-li ti ošklivý zlomek, nejspíš máš chybu v $a_k\cdot b_j$.</div>
 <!--archiv:papir-->
   <div class="box postup"><div class="lbl">Na papíře za plné body</div><p style="margin:.2em 0">Zkoušející boduje postup, ne jen výsledek. U příkladů z této kapitoly musí být vidět:</p><ul><li>Vzorec Gram-Schmidta napsaný a dosazený: $\bar w_k=\bar v_k-\sum_i\frac{\bar v_k\cdot\bar w_i}{\bar w_i\cdot\bar w_i}\bar w_i$.</li><li>Kontrola kolmosti všech dvojic $\bar w_i\cdot\bar w_j=0$.</li><li>Průmět: $\bar p=\alpha\bar a+\beta\bar b$ a podmínky $(\bar v-\bar p)\perp\bar a,\bar b$ (Gramova soustava), kontrola kolmosti zbytku.</li></ul></div>
@@ -401,33 +401,33 @@ table.mat.click td{cursor:pointer}
   <h2><span class="num">06</span>Procvičování</h2><!--archiv:odkaz-->
   <div class="box tip"><div class="lbl">Ze skutečných zkoušek</div><p style="margin:.2em 0 .4em">Tahle kapitola v archivu zkoušek 2021–2026, každý příklad s nápovědou, postupem po krocích a sebehodnocením:</p><ul><li><a href="../ILG_archiv.html#typ=gs"><b>Gram-Schmidt</b></a>: 8 příkladů z písemek, byl v 8 z 22 zadání</li><li><a href="../ILG_archiv.html#typ=proj"><b>Ortogonální průmět</b></a>: 7 příkladů z písemek, byl v 7 z 22 zadání</li><li>1 testová otázka k této kapitole: <a href="../ILG_archiv.html#testy">archiv, část Testové otázky</a></li></ul><p class="muted" style="margin:.3em 0 0;font-size:14.5px">Postup: nejdřív příklady níže, pak 2 až 3 zkouškové stejného typu v archivu. Další dny už jen v <a href="../ILG_archiv.html#denni">denní dávce</a> napřeskáčku s ostatními typy.</p></div>
 <!--/archiv:odkaz-->
-  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Úhel mezi $u=[1,0,1]$ a $v=[0,1,1]$. <span class="badge src">cvičení 6, #2</span></div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Úhel mezi $u=(1,0,1)$ a $v=(0,1,1)$. <span class="badge src">cvičení 6, #2</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>$\cos\varphi=\frac{1}{\sqrt2\sqrt2}=\frac12$ → $\varphi=60^\circ$.</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Určete $c$, aby $a=[-2,3,c]\perp b=[5,c,-8]$. <span class="badge src">cvičení 6, #4</span></div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Určete $c$, aby $a=(-2,3,c)\perp b=(5,c,-8)$. <span class="badge src">cvičení 6, #4</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>$-10+3c-8c=0\Rightarrow c=-2$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Je $u\cdot v=u_1v_1-2u_1v_2-2u_2v_1+3u_2v_2$ skalární součin na $\mathbb R^2$? <span class="badge src">cvičení 6, #11c</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>Ne. $u\cdot u=u_1^2-4u_1u_2+3u_2^2=(u_1-u_2)(u_1-3u_2)$; pro $u=[2,1]$ je to $1\cdot(-1)=-1<0$.</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>G-S: ortogonální báze z $[1,2,-3,0]$, $[0,-2,8,1]$, $[0,0,28,9]$, s kontrolou. <span class="badge src">zkouška 2024 3. t., př. 6</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>Ne. $u\cdot u=u_1^2-4u_1u_2+3u_2^2=(u_1-u_2)(u_1-3u_2)$; pro $u=(2,1)$ je to $1\cdot(-1)=-1<0$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>G-S: ortogonální báze z $(1,2,-3,0)$, $(0,-2,8,1)$, $(0,0,28,9)$, s kontrolou. <span class="badge src">zkouška 2024 3. t., př. 6</span></div>
     <details class="reveal"><summary>Nápověda</summary><div>$b_1\cdot b_1=14$, $\beta_{21}=2$, $b_2\cdot b_2=13$.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>$b_1=[1,2,-3,0]$, $b_2=[2,2,2,1]$, $b_3=a_3+6b_1-5b_2=[-4,2,0,4]$ (nebo násobek $[-2,1,0,2]$). Kontrola: $b_1\cdot b_2=2+4-6=0$, $b_1\cdot b_3=-4+4+0=0$, $b_2\cdot b_3=-8+4+0+4=0$ ✓.</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Ortonormální báze z $[1,-1,0,2]$, $[0,-2,-1,5]$, $[0,0,3,-9]$. <span class="badge src">zkouška 2024 předt., př. 6, var. B</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>$b_1=[1,-1,0,2]$, $b_2=a_2-2b_1=[-2,0,-1,1]$, $b_3=a_3+3b_1+2b_2=[-1,-3,1,-1]$; normy $\sqrt6,\sqrt6,2\sqrt3$. $h_1=\frac1{\sqrt6}[1,-1,0,2]$, $h_2=\frac1{\sqrt6}[-2,0,-1,1]$, $h_3=\frac1{2\sqrt3}[-1,-3,1,-1]$.</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Průmět $v=[1,3,2]$ do $W=\langle[-1,1,1],[1,1,1]\rangle$. <span class="badge src">cvičení 6, #6</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>Soustava $3\alpha_1+\alpha_2=4$, $\alpha_1+3\alpha_2=6$ → $\alpha_1=\frac34$, $\alpha_2=\frac74$; $p=[1,\frac52,\frac52]$. Kontrola: $v-p=[0,\frac12,-\frac12]$ je kolmý na oba.</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>G-S na $[1,0,1,0]$, $[2,-1,0,1]$, $[0,1,2,-1]$. Co je „divně“ a jaká je dimenze? <span class="badge src">cvičení 6, #16</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>$b_2=a_2-b_1=[1,-1,-1,1]$, $b_3=a_3-b_1+b_2=o$. Třetí vektor je kombinací prvních dvou ($a_3=2a_1-a_2$), $\dim V=2$. Ortonormální báze $\frac1{\sqrt2}[1,0,1,0]$, $\frac12[1,-1,-1,1]$.</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Najděte ortogonální bázi $\mathbb R^3$ obsahující $[1,2,-1]$. <span class="badge src">cvičení 6, #17</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$b_1=(1,2,-3,0)$, $b_2=(2,2,2,1)$, $b_3=a_3+6b_1-5b_2=(-4,2,0,4)$ (nebo násobek $(-2,1,0,2)$). Kontrola: $b_1\cdot b_2=2+4-6=0$, $b_1\cdot b_3=-4+4+0=0$, $b_2\cdot b_3=-8+4+0+4=0$ ✓.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Ortonormální báze z $(1,-1,0,2)$, $(0,-2,-1,5)$, $(0,0,3,-9)$. <span class="badge src">zkouška 2024 předt., př. 6, var. B</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$b_1=(1,-1,0,2)$, $b_2=a_2-2b_1=(-2,0,-1,1)$, $b_3=a_3+3b_1+2b_2=(-1,-3,1,-1)$; normy $\sqrt6,\sqrt6,2\sqrt3$. $h_1=\frac1{\sqrt6}(1,-1,0,2)$, $h_2=\frac1{\sqrt6}(-2,0,-1,1)$, $h_3=\frac1{2\sqrt3}(-1,-3,1,-1)$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Průmět $v=(1,3,2)$ do $W=\langle(-1,1,1),(1,1,1)\rangle$. <span class="badge src">cvičení 6, #6</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>Soustava $3\alpha_1+\alpha_2=4$, $\alpha_1+3\alpha_2=6$ → $\alpha_1=\frac34$, $\alpha_2=\frac74$; $p=(1,\frac52,\frac52)$. Kontrola: $v-p=(0,\frac12,-\frac12)$ je kolmý na oba.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>G-S na $(1,0,1,0)$, $(2,-1,0,1)$, $(0,1,2,-1)$. Co je „divně“ a jaká je dimenze? <span class="badge src">cvičení 6, #16</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$b_2=a_2-b_1=(1,-1,-1,1)$, $b_3=a_3-b_1+b_2=o$. Třetí vektor je kombinací prvních dvou ($a_3=2a_1-a_2$), $\dim V=2$. Ortonormální báze $\frac1{\sqrt2}(1,0,1,0)$, $\frac12(1,-1,-1,1)$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Najděte ortogonální bázi $\mathbb R^3$ obsahující $(1,2,-1)$. <span class="badge src">cvičení 6, #17</span></div>
     <details class="reveal"><summary>Nápověda</summary><div>Najdi jeden kolmý vektor (vyřeš $x+2y-z=0$), třetí jako vektorový součin prvních dvou.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>Např. $[1,2,-1]$, $[1,0,1]$, $[-1,1,1]$. Řešení je nekonečně mnoho.</div></details></div>
+    <details class="reveal"><summary>Výsledek</summary><div>Např. $(1,2,-1)$, $(1,0,1)$, $(-1,1,1)$. Řešení je nekonečně mnoho.</div></details></div>
 <!--archiv:chyby-->
   <h3 id="najdi-chybu">Najdi chybu</h3>
   <p class="muted" style="font-size:15px">Tyhle chyby se na zkouškách opakují nejčastěji. Nejdřív sám najdi, kde řešení selhalo, teprve pak rozbal. Hledání cizí chyby trénuje přesně tu kontrolu, kterou potřebuješ na konci písemky.</p>
-  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Gram-Schmidt pro $\bar v_1=[1,1,0]$, $\bar v_2=[2,0,1]$. Student: $\bar w_2=\bar v_2-\frac{\bar v_2\cdot\bar v_1}{\bar v_2\cdot\bar v_2}\bar v_1=[2,0,1]-\tfrac25[1,1,0]$. Kde je chyba a jak je to správně?</div>
-    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Ve jmenovateli má být $\bar w_1\cdot\bar w_1=2$ (vektor, <b>na který</b> se promítá). Správně $\bar w_2=[2,0,1]-\tfrac22[1,1,0]=[1,-1,1]$. Kontrola $\bar w_1\cdot\bar w_2=1-1+0=0$ ✓ (u studenta vyjde $\tfrac65\ne0$).</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Průmět $\bar v=[1,2,3]$ do $W=\langle[1,0,0],[1,1,0]\rangle$. Student sečte průměty na oba generátory: $[1,0,0]+\tfrac32[1,1,0]=[\tfrac52,\tfrac32,0]$. Kde je chyba a jak je to správně?</div>
-    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Sčítat průměty smíš jen pro <b>ortogonální</b> generátory, tyhle nejsou ($[1,0,0]\cdot[1,1,0]=1$). $W$ je rovina $z=0$, průmět je $[1,2,0]$. Obecně: Gramova soustava, nebo nejdřív Gram-Schmidt.</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Normalizace $\bar w=[1,-1,2]$. Student: $\frac{\bar w}{6}=[\tfrac16,-\tfrac16,\tfrac13]$. Kde je chyba a jak je to správně?</div>
-    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Dělí se <b>normou</b>, ne jejím čtvercem: $\|\bar w\|=\sqrt{1+1+4}=\sqrt6$, tedy $\frac{1}{\sqrt6}[1,-1,2]$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Gram-Schmidt pro $\bar v_1=(1,1,0)$, $\bar v_2=(2,0,1)$. Student: $\bar w_2=\bar v_2-\frac{\bar v_2\cdot\bar v_1}{\bar v_2\cdot\bar v_2}\bar v_1=(2,0,1)-\tfrac25(1,1,0)$. Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Ve jmenovateli má být $\bar w_1\cdot\bar w_1=2$ (vektor, <b>na který</b> se promítá). Správně $\bar w_2=(2,0,1)-\tfrac22(1,1,0)=(1,-1,1)$. Kontrola $\bar w_1\cdot\bar w_2=1-1+0=0$ ✓ (u studenta vyjde $\tfrac65\ne0$).</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Průmět $\bar v=(1,2,3)$ do $W=\langle(1,0,0),(1,1,0)\rangle$. Student sečte průměty na oba generátory: $(1,0,0)+\tfrac32(1,1,0)=(\tfrac52,\tfrac32,0)$. Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Sčítat průměty smíš jen pro <b>ortogonální</b> generátory, tyhle nejsou ($(1,0,0)\cdot(1,1,0)=1$). $W$ je rovina $z=0$, průmět je $(1,2,0)$. Obecně: Gramova soustava, nebo nejdřív Gram-Schmidt.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Normalizace $\bar w=(1,-1,2)$. Student: $\frac{\bar w}{6}=(\tfrac16,-\tfrac16,\tfrac13)$. Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Dělí se <b>normou</b>, ne jejím čtvercem: $\|\bar w\|=\sqrt{1+1+4}=\sqrt6$, tedy $\frac{1}{\sqrt6}(1,-1,2)$.</div></details></div>
 <!--/archiv:chyby-->
 </section>
 
@@ -647,7 +647,7 @@ const parseVec=s=>s.split(/[,;\s]+/).filter(Boolean).map(parseF);
 const lcT=(cs,names)=>{let t='';cs.forEach((x,i)=>{if(Fz(x))return;const ab=F(Math.abs(x.n),x.d);t+=(x.n<0?'-':(t?'+':''))+(ab.n===1&&ab.d===1?'':Ftex(ab)+'\\,')+names[i];});return t||'o';};
 const pq=x=>x<0?"("+x+")":String(x);
 const dotF=(u,v)=>u.reduce((s,x,i)=>Fadd(s,Fmul(x,v[i])),F(0));
-const vF=v=>'['+v.map(Ftex).join(',')+']';
+const vF=v=>'('+v.map(Ftex).join(',')+')';
 const axpy=(a,x,y)=>y.map((t,i)=>Fadd(t,Fmul(a,x[i]))); // y + a x
 const lcmD=v=>v.reduce((l,x)=>l*x.d/gcd(l,x.d),1);
 function intScale(v){const L=lcmD(v);let w=v.map(x=>x.n*L/x.d);const g=w.reduce((a,b)=>gcd(a,Math.abs(b)),0)||1;w=w.map(x=>x/g);return {w:w.map(x=>F(x)),k:F(L,g)};}
@@ -679,7 +679,7 @@ function sqrtTex(N){if(N===0)return '0';let k=1,m=N;for(let f=2;f*f<=m;f++){whil
     [['u','#f7768e'],['a','#7aa2f7']].forEach(([k,c])=>{const q=P(st[k]);el('circle',{cx:q[0],cy:q[1],r:11,fill:c,'fill-opacity':.18,stroke:c,'stroke-width':1.5,class:'handle','data-k':k},g);});
     const uu=u[0]*u[0]+u[1]*u[1];const pF=a.map(x=>Fmul(al,F(x)));const rF=u.map((x,i)=>Fsub(F(x),pF[i]));
     const cos=uu&&aa?ua/Math.sqrt(uu*aa):NaN;const ang=Math.acos(Math.max(-1,Math.min(1,cos)))*180/Math.PI;
-    $('#pjR').innerHTML=`<span class="k">u · a</span><span>${pq(u[0])}·${pq(a[0])} + ${pq(u[1])}·${pq(a[1])} = <b>${ua}</b></span><span class="k">a · a</span><span>${aa}</span><span class="k">α</span><span>${ua}/${aa} = <b>${Fstr(al)}</b></span><span class="k">p = αa</span><span style="color:#9ece6a"><b>[${pF.map(Fstr).join(', ')}]</b></span><span class="k">u − p</span><span style="color:#e0af68">[${rF.map(Fstr).join(', ')}]</span><span class="k">(u−p)·a</span><span>${Fstr(dotF(rF,a.map(x=>F(x))))} ✓</span><span class="k">úhel φ</span><span>${isNaN(ang)?'—':fmt(ang)+'°'}</span>`;
+    $('#pjR').innerHTML=`<span class="k">u · a</span><span>${pq(u[0])}·${pq(a[0])} + ${pq(u[1])}·${pq(a[1])} = <b>${ua}</b></span><span class="k">a · a</span><span>${aa}</span><span class="k">α</span><span>${ua}/${aa} = <b>${Fstr(al)}</b></span><span class="k">p = αa</span><span style="color:#9ece6a"><b>(${pF.map(Fstr).join(', ')})</b></span><span class="k">u − p</span><span style="color:#e0af68">(${rF.map(Fstr).join(', ')})</span><span class="k">(u−p)·a</span><span>${Fstr(dotF(rF,a.map(x=>F(x))))} ✓</span><span class="k">úhel φ</span><span>${isNaN(ang)?'—':fmt(ang)+'°'}</span>`;
     const dist2=Fsub(F(uu),Fmul(al,F(ua)));// |u-p|^2 = u·u - (u·a)^2/(a·a)
     let tex=`p=\\frac{u\\cdot a}{a\\cdot a}\\,a=\\frac{${ua}}{${aa}}\\,a,\\qquad \\|u-p\\|=\\sqrt{${Ftex(dist2)}}`;
     if(dist2.d===1)tex+='='+sqrtTex(dist2.n);
@@ -752,7 +752,7 @@ function sqrtTex(N){if(N===0)return '0';let k=1,m=N;for(let f=2;f*f<=m;f++){whil
     const p=a.map((x,i)=>Fadd(Fmul(a1,x),Fmul(a2,b[i])));const r=v.map((x,i)=>Fsub(x,p[i]));
     res={v,a,b,p,r};
     const n2=dotF(r,r);
-    let h=`<div class="readout" style="margin-top:8px"><span class="k">a·a, a·b, b·b</span><span>${Fstr(aa)}, ${Fstr(ab)}, ${Fstr(bb)}</span><span class="k">v·a, v·b</span><span>${Fstr(va)}, ${Fstr(vb)}</span><span class="k">α₁, α₂</span><span><b>${Fstr(a1)}, ${Fstr(a2)}</b></span><span class="k">p</span><span style="color:#9ece6a"><b>[${p.map(Fstr).join(', ')}]</b></span><span class="k">v − p</span><span>[${r.map(Fstr).join(', ')}]</span><span class="k">kontrola</span><span>(v−p)·a = ${Fstr(dotF(r,a))}, (v−p)·b = ${Fstr(dotF(r,b))} ✓</span></div>`;
+    let h=`<div class="readout" style="margin-top:8px"><span class="k">a·a, a·b, b·b</span><span>${Fstr(aa)}, ${Fstr(ab)}, ${Fstr(bb)}</span><span class="k">v·a, v·b</span><span>${Fstr(va)}, ${Fstr(vb)}</span><span class="k">α₁, α₂</span><span><b>${Fstr(a1)}, ${Fstr(a2)}</b></span><span class="k">p</span><span style="color:#9ece6a"><b>(${p.map(Fstr).join(', ')})</b></span><span class="k">v − p</span><span>[${r.map(Fstr).join(', ')}]</span><span class="k">kontrola</span><span>(v−p)·a = ${Fstr(dotF(r,a))}, (v−p)·b = ${Fstr(dotF(r,b))} ✓</span></div>`;
     h+=`<div style="margin-top:8px;overflow-x:auto">$\\left(\\begin{array}{cc|c}${Ftex(aa)}&${Ftex(ab)}&${Ftex(va)}\\\\${Ftex(ab)}&${Ftex(bb)}&${Ftex(vb)}\\end{array}\\right)$ → $p=${lcT([a1,a2],['a','b'])}$, $\\ \\|v-p\\|=${n2.d===1?sqrtTex(n2.n):'\\sqrt{'+Ftex(n2)+'}'}$</div>`;
     if(Fz(ab))h+='<div class="status good">a ⊥ b: soustava je diagonální, α_i = v·a_i / a_i·a_i.</div>';
     $('#p3Out').innerHTML=h;renderMath($('#p3Out'));
@@ -784,7 +784,7 @@ function sqrtTex(N){if(N===0)return '0';let k=1,m=N;for(let f=2;f*f<=m;f++){whil
   let cur='plane',prob=null,streak=0,answered=false;
   types.forEach(t=>{const b=document.createElement('button');b.className='typebtn';b.textContent=t.name;b.dataset.id=t.id;b.onclick=()=>{cur=t.id;newProb();};$('#gtypes').appendChild(b);});
   const rv=(n,a=-3,b=3)=>Array.from({length:n},()=>rnd(a,b));
-  const vt=v=>'['+v.join(',')+']';
+  const vt=v=>'('+v.join(',')+')';
   const idot=(u,v)=>u.reduce((s,x,i)=>s+x*v[i],0);
   const dsum=(u,v)=>u.map((x,i)=>`${i?(x*v[i]<0?'-':'+'):(x*v[i]<0?'-':'')}${Math.abs(x*v[i])}`).join('');
   const chk=ans=>a=>a.every((x,i)=>{const f=parseF(x);return f&&Feq(f,ans[i]);});
@@ -793,7 +793,7 @@ function sqrtTex(N){if(N===0)return '0';let k=1,m=N;for(let f=2;f*f<=m;f++){whil
   function parseSqrt(s){s=String(s).replace(/\s/g,'').replace('√','sqrt').replace(',','.');let m=s.match(/^(\d*)\*?sqrt\(?(\d+)\)?$/);if(m)return (m[1]?+m[1]:1)*Math.sqrt(+m[2]);const f=parseF(s);return f?f.n/f.d:NaN;}
   function gen(){
     if(cur==='perp'){const u=rv(3,-4,4);if(u.every(x=>!x))return gen();const k=[0,1,2].filter(i=>u[i]!==0)[rnd(0,[0,1,2].filter(i=>u[i]!==0).length-1)];let v=rv(3,-4,4);const rest=idot(u,v)-u[k]*v[k];if(rest%u[k]!==0)return gen();const x=-rest/u[k];v[k]=x;const vs=v.map((y,i)=>i===k?'x':y);
-      return {task:`$u=${vt(u)}$. Doplňte souřadnici $x$ vektoru $v=[${vs.join(',')}]$ tak, aby $v\\perp u$ (obvyklý skalární součin).`,in:['x ='],check:chk([F(x)]),
+      return {task:`$u=${vt(u)}$. Doplňte souřadnici $x$ vektoru $v=(${vs.join(',')})$ tak, aby $v\\perp u$ (obvyklý skalární součin).`,in:['x ='],check:chk([F(x)]),
         sol:`$u\\cdot v=${u.map((y,i)=>i===k?`${y}x`:`${y}\\cdot(${v[i]})`).join('+')}=${u[k]}x${rest<0?'':'+'}${rest}=0\\Rightarrow x=${x}$.`};}
     if(cur==='norm'){const n=rnd(3,5);const v=rv(n,-4,4);const N=idot(v,v);if(!N)return gen();
       return {task:`Určete $\\|v\\|$ pro $v=${vt(v)}$ (obvyklý skalární součin). Odmocninu piš jako <code>sqrt(14)</code>, <code>3sqrt(2)</code> nebo číslem.`,in:['‖v‖ ='],check:a=>Math.abs(parseSqrt(a[0])-Math.sqrt(N))<1e-6,
@@ -829,13 +829,13 @@ function sqrtTex(N){if(N===0)return '0';let k=1,m=N;for(let f=2;f*f<=m;f++){whil
 
 initQuiz([
   {q:'$u\\cdot v<0$ znamená, že $u$ a $v$ svírají…',o:['ostrý úhel','pravý úhel','tupý úhel'],a:2,e:'$\\cos\\varphi<0$ → $\\varphi>90^\\circ$.'},
-  {q:'$\\|[2,-1,0,2]\\|=$',o:['3','9','$\\sqrt3$','5'],a:0,e:'$\\sqrt{4+1+0+4}=\\sqrt9=3$.'},
+  {q:'$\\|(2,-1,0,2)\\|=$',o:['3','9','$\\sqrt3$','5'],a:0,e:'$\\sqrt{4+1+0+4}=\\sqrt9=3$.'},
   {q:'V Gram-Schmidtovi je $\\beta_{32}=$',o:['$-\\frac{a_3\\cdot a_2}{a_2\\cdot a_2}$','$-\\frac{a_3\\cdot b_2}{b_2\\cdot b_2}$','$-\\frac{b_3\\cdot b_2}{b_2\\cdot b_2}$','$-\\frac{a_2\\cdot b_3}{b_3\\cdot b_3}$'],a:1,e:'Čitatel: nový vektor $a_3$, jmenovatel: už hotový $b_2$.'},
   {q:'Při G-S vyšel $b_3=o$. Co to znamená?',o:['chybu ve výpočtu','$a_3$ je kombinací $a_1,a_2$, dimenze je menší','$a_3\\perp a_1$'],a:1,e:'Průmět $a_3$ do $\\langle b_1,b_2\\rangle$ je $a_3$ sám.'},
   {q:'Průmět $p$ vektoru $u$ do $W$ splňuje…',o:['$p\\perp W$','$u-p\\perp W$','$u\\perp W$','$\\|p\\|=\\|u\\|$'],a:1,e:'$p\\in W$ a zbytek $u-p$ je kolmý na $W$.'},
   {q:'Kdy smíš průmět do $\\langle a,b\\rangle$ počítat jako $\\frac{u\\cdot a}{a\\cdot a}a+\\frac{u\\cdot b}{b\\cdot b}b$?',o:['vždy','jen když $a\\perp b$','jen když $\\|a\\|=\\|b\\|=1$'],a:1,e:'Jinak je Gramova matice nediagonální a musíš řešit soustavu.'},
-  {q:'$b_2=[1,\\frac12,-1]$ vyšlo se zlomkem. Smím dál počítat s $[2,1,-2]$?',o:['ano','ne'],a:0,e:'Násobek kolmého vektoru je pořád kolmý a leží ve stejném prostoru.'},
-  {q:'Je $u\\cdot v=u_1v_1-u_2v_2$ skalární součin na $\\mathbb R^2$?',o:['ano','ne'],a:1,e:'$[0,1]\\cdot[0,1]=-1<0$, porušena kladnost.'}
+  {q:'$b_2=(1,\\frac12,-1)$ vyšlo se zlomkem. Smím dál počítat s $(2,1,-2)$?',o:['ano','ne'],a:0,e:'Násobek kolmého vektoru je pořád kolmý a leží ve stejném prostoru.'},
+  {q:'Je $u\\cdot v=u_1v_1-u_2v_2$ skalární součin na $\\mathbb R^2$?',o:['ano','ne'],a:1,e:'$(0,1)\\cdot(0,1)=-1<0$, porušena kladnost.'}
 ]);
 window.addEventListener('load',()=>{renderMath(document.body);window._pjInit();window._gsInit();window._p3Init();window._genInit();onScroll();});
 </script>

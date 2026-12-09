@@ -3,6 +3,7 @@ Idempotentní (bloky mezi značkami <!--archiv:*-->). Spouštět: cd ILG/_gen &&
 import os, re, json, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import data
+from notation import conv_text as C  # vektory (…), body […]
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'kapitoly')
 FILES = {1: 'ILG_01_vektory_primky_roviny', 2: 'ILG_02_soustavy_rovnic', 3: 'ILG_03_matice_inverze', 4: 'ILG_04_determinanty',
@@ -187,7 +188,7 @@ for ch, fn in FILES.items():
     # Najdi chybu: na konec #procvic
     probs = ''.join(
         f'\n  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>{q} Kde je chyba a jak je to správně?</div>'
-        f'\n    <details class="reveal"><summary>Chyba a správné řešení</summary><div>{a}</div></details></div>' for q, a in CHYBY[ch])
+        f'\n    <details class="reveal"><summary>Chyba a správné řešení</summary><div>{a}</div></details></div>' for q, a in [(C(q), C(a)) for q, a in CHYBY[ch]])
     block = ('\n  <h3 id="najdi-chybu">Najdi chybu</h3>\n  <p class="muted" style="font-size:15px">Tyhle chyby se na zkouškách opakují nejčastěji. '
              'Nejdřív sám najdi, kde řešení selhalo, teprve pak rozbal. Hledání cizí chyby trénuje přesně tu kontrolu, kterou potřebuješ na konci písemky.</p>' + probs + '\n')
     sec = re.search(r'<section id="procvic"[\s\S]*?</section>', src)
@@ -199,7 +200,7 @@ for ch, fn in FILES.items():
     # Na papíře za plné body: na konec #pasti
     pb = ('\n  <div class="box postup"><div class="lbl">Na papíře za plné body</div>'
           '<p style="margin:.2em 0">Zkoušející boduje postup, ne jen výsledek. U příkladů z této kapitoly musí být vidět:</p><ul>'
-          + ''.join(f'<li>{x}</li>' for x in PAPIR[ch]) + '</ul></div>\n')
+          + ''.join(f'<li>{C(x)}</li>' for x in PAPIR[ch]) + '</ul></div>\n')
     if '<!--archiv:papir-->' in src:
         src = put(src, 'papir', pb, None)
     else:

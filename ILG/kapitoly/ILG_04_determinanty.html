@@ -348,7 +348,7 @@ table.mat td.cross{color:#4b5570;text-decoration:line-through}
       $$|X^T|=\begin{vmatrix}2&1&a\\2&-1&2a\\0&2&3b\end{vmatrix}=4.$$</div>
     <div class="step" data-n="2">V $Y$ je $-2a$ místo $2a$ → vynásobíme 2. řádek číslem $-1$ (determinant $\cdot(-1)$):
       $$\begin{vmatrix}2&1&a\\-2&1&-2a\\0&2&3b\end{vmatrix}=-4.$$</div>
-    <div class="step" data-n="3">Druhý a třetí sloupec už sedí s $Y$. První sloupec $Y$ je $[3,1,4]^T$. Hledáme ho jako $\alpha\,[2,-2,0]^T+\beta\,[1,1,2]^T$: z třetí složky $\beta=2$, z první $2\alpha+2=3\Rightarrow\alpha=\tfrac12$. Kontrola druhé: $-1+2=1$ ✓.</div>
+    <div class="step" data-n="3">Druhý a třetí sloupec už sedí s $Y$. První sloupec $Y$ je $(3,1,4)^T$. Hledáme ho jako $\alpha\,(2,-2,0)^T+\beta\,(1,1,2)^T$: z třetí složky $\beta=2$, z první $2\alpha+2=3\Rightarrow\alpha=\tfrac12$. Kontrola druhé: $-1+2=1$ ✓.</div>
     <div class="step" data-n="4">Tedy: 1. sloupec $\cdot\tfrac12$ (determinant $\cdot\tfrac12$), pak k 1. sloupci přičteme $2\times$ 2. sloupec (beze změny):
       $$|Y|=\tfrac12\cdot(-4)=-2.$$</div>
     <div class="step final" data-n="5"><b>Výsledek:</b> $|Y|=-2$. <span class="muted">Kontrola přímým výpočtem: $|X|=-4(a+3b)$, $|Y|=2(a+3b)=-\tfrac12|X|$ ✓.</span></div>
@@ -432,7 +432,7 @@ table.mat td.cross{color:#4b5570;text-decoration:line-through}
     <details class="reveal"><summary>Výsledek</summary><div>$5$ a $-6$. (Ověř v kalkulačce B, režim Eliminace.)</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Pomocí determinantu určete obsah rovnoběžníku $ABCD$, $A=[0,2]$, $B=[-1,0]$, $C=[2,1]$. <span class="badge src">cvičení 3, př. 11</span></div>
     <details class="reveal"><summary>Nápověda</summary><div>$D$ nepotřebuješ: stačí $\vec{BA}$ a $\vec{BC}$ (vrchol $B$ sousedí s $A$ i $C$).</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>$\vec{BA}=[1,2]$, $\vec{BC}=[3,1]$, $|1\cdot1-2\cdot3|=5$.</div></details></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$\vec{BA}=(1,2)$, $\vec{BC}=(3,1)$, $|1\cdot1-2\cdot3|=5$.</div></details></div>
 <!--archiv:chyby-->
   <h3 id="najdi-chybu">Najdi chybu</h3>
   <p class="muted" style="font-size:15px">Tyhle chyby se na zkouškách opakují nejčastěji. Nejdřív sám najdi, kde řešení selhalo, teprve pak rozbal. Hledání cizí chyby trénuje přesně tu kontrolu, kterou potřebuješ na konci písemky.</p>

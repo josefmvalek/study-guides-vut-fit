@@ -274,7 +274,7 @@ table.mat td.pcol{background:rgba(158,206,106,.18)}
   <div class="box def"><div class="lbl">Definice · vektorový prostor a podprostor</div>
     Vektorový prostor $V$ nad $\mathbb R$: množina, kde umíme sčítat a násobit reálným číslem tak, že výsledek zůstává ve $V$ (a platí obvyklé zákony). Příklady: $\mathbb R^n=V_n(\mathbb R)$, matice $\mathbb R^{2\times2}$, polynomy $P_2$.<br>
     $W\subseteq V$ je <b>podprostor</b>, když je neprázdný a <b>uzavřený na sčítání a násobení</b>: $u,v\in W\Rightarrow u+v\in W$, $\ \alpha u\in W$.
-    <div class="ex"><b>Příklad:</b> $\{[a,b,c];\ a=2b\}$ je podprostor (cvičení 5). <b>Protipříklad:</b> $\{[a,b,c];\ b=a+1\}$ není: neobsahuje $[0,0,0]$.</div>
+    <div class="ex"><b>Příklad:</b> $\{(a,b,c);\ a=2b\}$ je podprostor (cvičení 5). <b>Protipříklad:</b> $\{(a,b,c);\ b=a+1\}$ není: neobsahuje $(0,0,0)$.</div>
   </div>
   <div class="box postup"><div class="lbl">Postup · je $M$ podprostor?</div>
     <ol>
@@ -282,7 +282,7 @@ table.mat td.pcol{background:rgba(158,206,106,.18)}
       <li>Je popsán <b>homogenními lineárními rovnicemi</b> (např. $a=b+c$, $2a-b=0$)? → <b>je</b>; ukaž uzavřenost: pro $u,v\in M$ sečti podmínky.</li>
       <li>Nerovnost, druhá mocnina, součin, absolutní hodnota, „+1“ → skoro jistě <b>není</b>; najdi <b>konkrétní protipříklad</b> s čísly.</li>
     </ol>
-    <div class="ex"><b>Zkouška 2025/26:</b> $M=\{[a,b,c];\ a+b\le100\}$. $[100,0,0]\in M$, ale $2\cdot[100,0,0]=[200,0,0]\notin M$ (200 &gt; 100) → <b>není</b> podprostor.</div>
+    <div class="ex"><b>Zkouška 2025/26:</b> $M=\{(a,b,c);\ a+b\le100\}$. $(100,0,0)\in M$, ale $2\cdot(100,0,0)=(200,0,0)\notin M$ (200 &gt; 100) → <b>není</b> podprostor.</div>
   </div>
   <div class="box def"><div class="lbl">Definice · lineární kombinace a obal</div>
     $v$ je lineární kombinací $u_1,\dots,u_m$, když $v=c_1u_1+\dots+c_mu_m$ pro nějaká čísla $c_i$. Lineární obal $\langle u_1,\dots,u_m\rangle$ je množina všech lineárních kombinací; je to vždy podprostor (nejmenší, který vektory obsahuje).
@@ -292,7 +292,7 @@ table.mat td.pcol{background:rgba(158,206,106,.18)}
     <div class="ex"><b>Rychlé testy:</b> obsahuje $o$ → závislé. Dva vektory: závislé ⟺ jeden je násobek druhého. Víc než $n$ vektorů v $\mathbb R^n$ → vždy závislé. $n$ vektorů v $\mathbb R^n$: nezávislé ⟺ $\det\ne0$.</div>
   </div>
   <div class="box def"><div class="lbl">Definice · báze a dimenze</div>
-    <b>Báze</b> prostoru $V$ = lineárně nezávislé vektory, které generují $V$. Všechny báze mají stejný počet prvků = <b>dimenze</b> $\dim V$. Standardní báze $\mathbb R^3$: $e_1=[1,0,0]$, $e_2=[0,1,0]$, $e_3=[0,0,1]$.
+    <b>Báze</b> prostoru $V$ = lineárně nezávislé vektory, které generují $V$. Všechny báze mají stejný počet prvků = <b>dimenze</b> $\dim V$. Standardní báze $\mathbb R^3$: $e_1=(1,0,0)$, $e_2=(0,1,0)$, $e_3=(0,0,1)$.
   </div>
   <div class="box postup"><div class="lbl">Postup · dimenze a báze obalu, doplnění na bázi</div>
     <ol>
@@ -363,48 +363,48 @@ table.mat td.pcol{background:rgba(158,206,106,.18)}
 
   <div class="steps">
     <div class="head"><div class="title">Příklad 1 · dimenze, báze, součet a průnik</div><span class="badge src">zkouška 2025/26 2. termín, př. 3</span></div>
-    <div class="task">$L_1=\langle[1,2,3],[2,3,1],[-1,-1,2]\rangle$, $L_2=\langle[1,2,3],[3,5,5],[2,3,2]\rangle$. Určete dimenzi a bázi $L_1$, $L_2$, $L_1+L_2$, $L_1\cap L_2$. Uveďte dva vektory z $L_1+L_2$, které neleží v $L_1$ ani v $L_2$.</div>
-    <div class="step" data-n="1">$L_1$: $\begin{pmatrix}1&2&3\\2&3&1\\-1&-1&2\end{pmatrix}\sim\begin{pmatrix}1&2&3\\0&-1&-5\\0&1&5\end{pmatrix}\sim\begin{pmatrix}1&2&3\\0&-1&-5\\0&0&0\end{pmatrix}$ → $\dim L_1=2$, báze $\{[1,2,3],[2,3,1]\}$.</div>
-    <div class="step" data-n="2">$L_2$: $\begin{pmatrix}1&2&3\\3&5&5\\2&3&2\end{pmatrix}\sim\begin{pmatrix}1&2&3\\0&-1&-4\\0&-1&-4\end{pmatrix}\sim\begin{pmatrix}1&2&3\\0&-1&-4\\0&0&0\end{pmatrix}$ → $\dim L_2=2$, báze $\{[1,2,3],[3,5,5]\}$.</div>
-    <div class="step" data-n="3">$L_1+L_2=\langle[1,2,3],[2,3,1],[3,5,5]\rangle$: $\begin{vmatrix}1&2&3\\2&3&1\\3&5&5\end{vmatrix}=15+6+30-27-5-20=-1\ne0$ → $\dim=3$, $L_1+L_2=V_3(\mathbb R)$, báze např. tyto tři vektory.</div>
-    <div class="step" data-n="4">Průnik: $\dim(L_1\cap L_2)=2+2-3=1$. Vektor $[1,2,3]$ leží v obou → báze průniku $\{[1,2,3]\}$, $L_1\cap L_2=\langle[1,2,3]\rangle$.</div>
-    <div class="step" data-n="5">Vektory v součtu, ale v žádném z $L_i$: $L_1$ je rovina $7x-5y+z=0$, $L_2$ rovina $5x-4y+z=0$ (normály z kolmosti na bázi). $[2,3,1]+[3,5,5]=[5,8,6]$: $35-40+6=1\ne0$, $25-32+6=-1\ne0$ ✓. Druhý: $[2,3,1]-[3,5,5]=[-1,-2,-4]$: $-7+10-4=-1\ne0$, $-5+8-4=-1\ne0$ ✓.</div>
-    <div class="step final" data-n="6"><b>Výsledek:</b> $\dim L_1=\dim L_2=2$, $\dim(L_1+L_2)=3$, $\dim(L_1\cap L_2)=1$; báze viz výše; příklady $[5,8,6]$, $[-1,-2,-4]$. <span class="muted">Zadání říká „všechno zdůvodněte“: u každého tvrzení napiš, z čeho plyne.</span></div>
+    <div class="task">$L_1=\langle(1,2,3),(2,3,1),(-1,-1,2)\rangle$, $L_2=\langle(1,2,3),(3,5,5),(2,3,2)\rangle$. Určete dimenzi a bázi $L_1$, $L_2$, $L_1+L_2$, $L_1\cap L_2$. Uveďte dva vektory z $L_1+L_2$, které neleží v $L_1$ ani v $L_2$.</div>
+    <div class="step" data-n="1">$L_1$: $\begin{pmatrix}1&2&3\\2&3&1\\-1&-1&2\end{pmatrix}\sim\begin{pmatrix}1&2&3\\0&-1&-5\\0&1&5\end{pmatrix}\sim\begin{pmatrix}1&2&3\\0&-1&-5\\0&0&0\end{pmatrix}$ → $\dim L_1=2$, báze $\{(1,2,3),(2,3,1)\}$.</div>
+    <div class="step" data-n="2">$L_2$: $\begin{pmatrix}1&2&3\\3&5&5\\2&3&2\end{pmatrix}\sim\begin{pmatrix}1&2&3\\0&-1&-4\\0&-1&-4\end{pmatrix}\sim\begin{pmatrix}1&2&3\\0&-1&-4\\0&0&0\end{pmatrix}$ → $\dim L_2=2$, báze $\{(1,2,3),(3,5,5)\}$.</div>
+    <div class="step" data-n="3">$L_1+L_2=\langle(1,2,3),(2,3,1),(3,5,5)\rangle$: $\begin{vmatrix}1&2&3\\2&3&1\\3&5&5\end{vmatrix}=15+6+30-27-5-20=-1\ne0$ → $\dim=3$, $L_1+L_2=V_3(\mathbb R)$, báze např. tyto tři vektory.</div>
+    <div class="step" data-n="4">Průnik: $\dim(L_1\cap L_2)=2+2-3=1$. Vektor $(1,2,3)$ leží v obou → báze průniku $\{(1,2,3)\}$, $L_1\cap L_2=\langle(1,2,3)\rangle$.</div>
+    <div class="step" data-n="5">Vektory v součtu, ale v žádném z $L_i$: $L_1$ je rovina $7x-5y+z=0$, $L_2$ rovina $5x-4y+z=0$ (normály z kolmosti na bázi). $(2,3,1)+(3,5,5)=(5,8,6)$: $35-40+6=1\ne0$, $25-32+6=-1\ne0$ ✓. Druhý: $(2,3,1)-(3,5,5)=(-1,-2,-4)$: $-7+10-4=-1\ne0$, $-5+8-4=-1\ne0$ ✓.</div>
+    <div class="step final" data-n="6"><b>Výsledek:</b> $\dim L_1=\dim L_2=2$, $\dim(L_1+L_2)=3$, $\dim(L_1\cap L_2)=1$; báze viz výše; příklady $(5,8,6)$, $(-1,-2,-4)$. <span class="muted">Zadání říká „všechno zdůvodněte“: u každého tvrzení napiš, z čeho plyne.</span></div>
   </div>
 
   <div class="steps">
     <div class="head"><div class="title">Příklad 2 · pravdivostní hodnoty tvrzení</div><span class="badge src">zkouška 2025/26 předtermín, př. 3</span></div>
-    <div class="task">$L_1=\langle[1,2,3],[2,3,1],[1,1,-2]\rangle$, $L_2=\langle[1,4,7],[1,3,5],[1,1,2]\rangle$. Rozhodněte a zdůvodněte: a) $L_1=L_2$, b) $L_1\subseteq L_2$, c) $L_2\subseteq L_1$, d) $\{[0,0,0]\}\subseteq L_1\cap L_2$, e) $L_1+L_2=V_3(\mathbb R)$.</div>
-    <div class="step" data-n="1">$L_1$: třetí vektor $[1,1,-2]=[2,3,1]-[1,2,3]$ → $\dim L_1=2$ (první dva nejsou násobky).</div>
+    <div class="task">$L_1=\langle(1,2,3),(2,3,1),(1,1,-2)\rangle$, $L_2=\langle(1,4,7),(1,3,5),(1,1,2)\rangle$. Rozhodněte a zdůvodněte: a) $L_1=L_2$, b) $L_1\subseteq L_2$, c) $L_2\subseteq L_1$, d) $\{(0,0,0)\}\subseteq L_1\cap L_2$, e) $L_1+L_2=V_3(\mathbb R)$.</div>
+    <div class="step" data-n="1">$L_1$: třetí vektor $(1,1,-2)=(2,3,1)-(1,2,3)$ → $\dim L_1=2$ (první dva nejsou násobky).</div>
     <div class="step" data-n="2">$L_2$: $\begin{vmatrix}1&4&7\\1&3&5\\1&1&2\end{vmatrix}=6+20+7-21-5-8=-1\ne0$ → $\dim L_2=3$, tedy $L_2=V_3(\mathbb R)$.</div>
     <div class="step final" data-n="3">a) <b>Ne</b> (různé dimenze 2 ≠ 3). b) <b>Ano</b> (každý podprostor $V_3$ je v $L_2=V_3$). c) <b>Ne</b> (prostor dimenze 3 se nevejde do dimenze 2). d) <b>Ano</b>, nulový vektor je v každém podprostoru. e) <b>Ano</b>, už $L_2$ samo je $V_3$.</div>
   </div>
 
   <div class="steps">
     <div class="head"><div class="title">Příklad 3 · parametr: dimenze a inkluze</div><span class="badge src">zkouška 2024 1. termín, př. 3</span></div>
-    <div class="task">$L_1=\langle[a,1,0]\rangle$, $L_2=\langle[1,a,-1],[a,4,-2]\rangle$. (a) Rozhodněte o $\dim L_2$ v závislosti na $a$. (b) Určete všechna $a$, aby $L_1\subseteq L_2$.</div>
-    <div class="step" data-n="1">(a) Dva vektory jsou závislé ⟺ jsou násobky. Z 3. složky: $[a,4,-2]=2\cdot[1,a,-1]$ by vyžadovalo $a=2$ a $4=2a$ → $a=2$. Pro $a=2$: $[2,4,-2]=2[1,2,-1]$ ✓.</div>
+    <div class="task">$L_1=\langle(a,1,0)\rangle$, $L_2=\langle(1,a,-1),(a,4,-2)\rangle$. (a) Rozhodněte o $\dim L_2$ v závislosti na $a$. (b) Určete všechna $a$, aby $L_1\subseteq L_2$.</div>
+    <div class="step" data-n="1">(a) Dva vektory jsou závislé ⟺ jsou násobky. Z 3. složky: $(a,4,-2)=2\cdot(1,a,-1)$ by vyžadovalo $a=2$ a $4=2a$ → $a=2$. Pro $a=2$: $(2,4,-2)=2(1,2,-1)$ ✓.</div>
     <div class="step" data-n="2">$\dim L_2=1$ pro $a=2$, $\ \dim L_2=2$ pro $a\ne2$.</div>
-    <div class="step" data-n="3">(b) $a\ne2$: $L_1\subseteq L_2\iff[a,1,0]$ leží v rovině $L_2\iff$ tři vektory jsou závislé:
+    <div class="step" data-n="3">(b) $a\ne2$: $L_1\subseteq L_2\iff(a,1,0)$ leží v rovině $L_2\iff$ tři vektory jsou závislé:
       $$\begin{vmatrix}a&1&0\\1&a&-1\\a&4&-2\end{vmatrix}=-2a^2-a+0-0+4a+2=-2a^2+3a+2=-(a-2)(2a+1)=0.$$ S $a\ne2$ zbývá $a=-\tfrac12$.</div>
-    <div class="step" data-n="4">$a=2$: $L_2=\langle[1,2,-1]\rangle$, $[2,1,0]$ není násobek → $L_1\not\subseteq L_2$.</div>
-    <div class="step final" data-n="5"><b>Výsledek:</b> (a) $\dim L_2=1$ pro $a=2$, jinak 2. (b) $a=-\tfrac12$. Kontrola: $-0{,}4\,[1,-\tfrac12,-1]+0{,}2\,[-\tfrac12,4,-2]=[-\tfrac12,1,0]$ ✓.</div>
+    <div class="step" data-n="4">$a=2$: $L_2=\langle(1,2,-1)\rangle$, $(2,1,0)$ není násobek → $L_1\not\subseteq L_2$.</div>
+    <div class="step final" data-n="5"><b>Výsledek:</b> (a) $\dim L_2=1$ pro $a=2$, jinak 2. (b) $a=-\tfrac12$. Kontrola: $-0{,}4\,(1,-\tfrac12,-1)+0{,}2\,(-\tfrac12,4,-2)=(-\tfrac12,1,0)$ ✓.</div>
   </div>
 
   <div class="steps">
     <div class="head"><div class="title">Příklad 4 · dimenze a doplnění na bázi $V_4$</div><span class="badge src">zkouška 2024 3. termín, př. 4</span></div>
-    <div class="task">$M=\{[1,2,1,2],[4,4,1,3],[9,2,-1,0]\}$. Určete dimenzi $\langle M\rangle$ a doplňte $M$ na bázi $V_4(\mathbb R)$.</div>
+    <div class="task">$M=\{(1,2,1,2),(4,4,1,3),(9,2,-1,0)\}$. Určete dimenzi $\langle M\rangle$ a doplňte $M$ na bázi $V_4(\mathbb R)$.</div>
     <div class="step" data-n="1">$$\begin{pmatrix}1&2&1&2\\4&4&1&3\\9&2&-1&0\end{pmatrix}\sim\begin{pmatrix}1&2&1&2\\0&-4&-3&-5\\0&-16&-10&-18\end{pmatrix}\sim\begin{pmatrix}1&2&1&2\\0&-4&-3&-5\\0&0&2&2\end{pmatrix}$$ ($\mathrm{II}-4\mathrm{I}$, $\mathrm{III}-9\mathrm{I}$, pak $\mathrm{III}-4\mathrm{II}$)</div>
     <div class="step" data-n="2">Tři nenulové řádky → $\dim\langle M\rangle=3$, vektory jsou nezávislé.</div>
-    <div class="step" data-n="3">Pivoty jsou ve sloupcích 1, 2, 3; chybí ve 4. → přidáme $e_4=[0,0,0,1]$. Pak je matice 4×4 trojúhelníková s diagonálou $1,-4,2,1$ → nenulový determinant.</div>
-    <div class="step final" data-n="4"><b>Výsledek:</b> $\dim=3$, báze $V_4$: $\{[1,2,1,2],[4,4,1,3],[9,2,-1,0],[0,0,0,1]\}$. <span class="muted">Pozor: $e_1$ by nefungoval (pivot ve sloupci 1 už je).</span></div>
+    <div class="step" data-n="3">Pivoty jsou ve sloupcích 1, 2, 3; chybí ve 4. → přidáme $e_4=(0,0,0,1)$. Pak je matice 4×4 trojúhelníková s diagonálou $1,-4,2,1$ → nenulový determinant.</div>
+    <div class="step final" data-n="4"><b>Výsledek:</b> $\dim=3$, báze $V_4$: $\{(1,2,1,2),(4,4,1,3),(9,2,-1,0),(0,0,0,1)\}$. <span class="muted">Pozor: $e_1$ by nefungoval (pivot ve sloupci 1 už je).</span></div>
   </div>
 
   <div class="steps">
     <div class="head"><div class="title">Příklad 5 · je M podprostor?</div><span class="badge src">zkouška 2025/26 2. termín, př. 5</span></div>
-    <div class="task">Zjistěte, zda $M=\{[a,b,c]\in\mathbb R^3;\ a+b\le100\}$ je vektorový podprostor $V_3(\mathbb R)$. Tvrzení řádně zdůvodněte.</div>
+    <div class="task">Zjistěte, zda $M=\{(a,b,c)\in\mathbb R^3;\ a+b\le100\}$ je vektorový podprostor $V_3(\mathbb R)$. Tvrzení řádně zdůvodněte.</div>
     <div class="step" data-n="1">Nulový vektor: $0+0\le100$ ✓, to nestačí. Nerovnost naznačuje, že uzavřenost na násobení selže.</div>
-    <div class="step" data-n="2">Protipříklad: $u=[100,0,0]\in M$ ($100\le100$). Ale $2u=[200,0,0]$: $200\le100$ neplatí → $2u\notin M$.</div>
+    <div class="step" data-n="2">Protipříklad: $u=(100,0,0)\in M$ ($100\le100$). Ale $2u=(200,0,0)$: $200\le100$ neplatí → $2u\notin M$.</div>
     <div class="step final" data-n="3"><b>Závěr:</b> $M$ není uzavřená na násobení skalárem → <b>není</b> podprostor. (Stačí jeden konkrétní protipříklad.)</div>
   </div>
 </section>
@@ -414,7 +414,7 @@ table.mat td.pcol{background:rgba(158,206,106,.18)}
   <div class="box past"><div class="lbl">Past · „podprostor, protože obsahuje nulu“</div>Nula je nutná podmínka, ne dostačující. $a+b\le100$ nulu obsahuje, a podprostor to není.</div>
   <div class="box past"><div class="lbl">Past · doplnění špatným vektorem</div>Doplňuj vektory pro sloupce <b>bez pivotu</b> a výsledek ověř (determinant nebo schody). Jen „přidám $e_1$“ bez kontroly často nefunguje.</div>
   <div class="box past"><div class="lbl">Past · báze po prohazování řádků</div>Když prohodíš řádky a chceš vybrat <i>původní</i> vektory, pamatuj si, který je který. Bezpečné je vzít za bázi přímo nenulové řádky upravené matice (to je taky báze téhož obalu).</div>
-  <div class="box past"><div class="lbl">Past · parametr, který „nevychází“</div>Zkouška 2024 2. t.: vektory $[b,-1,b+1],[-1,b,-2],[2,-2,4]$, dimenze 2? $\det=2(b-1)^2$, ale pro $b=1$ jsou všechny tři násobky → dimenze 1. Dimenze 2 <b>nenastane pro žádné $b$</b>. Vždy dosaď kritickou hodnotu a spočítej hodnost.</div>
+  <div class="box past"><div class="lbl">Past · parametr, který „nevychází“</div>Zkouška 2024 2. t.: vektory $(b,-1,b+1),(-1,b,-2),(2,-2,4)$, dimenze 2? $\det=2(b-1)^2$, ale pro $b=1$ jsou všechny tři násobky → dimenze 1. Dimenze 2 <b>nenastane pro žádné $b$</b>. Vždy dosaď kritickou hodnotu a spočítej hodnost.</div>
   <div class="box past"><div class="lbl">Past · $\{o\}\subseteq$ vs. $=$</div>$\{o\}\subseteq L_1\cap L_2$ je pravda vždy. $\{o\}=L_1\cap L_2$ jen když je průnik triviální.</div>
   <div class="box tip"><div class="lbl">Tip ke zkoušce · zdůvodnění</div>Písemka často říká „vždy zdůvodněte“. U každého ano/ne napiš jednu větu: „$\dim L_1=2\ne3=\dim L_2$, proto…“.</div>
 <!--archiv:papir-->
@@ -426,39 +426,39 @@ table.mat td.pcol{background:rgba(158,206,106,.18)}
   <h2><span class="num">06</span>Procvičování</h2><!--archiv:odkaz-->
   <div class="box tip"><div class="lbl">Ze skutečných zkoušek</div><p style="margin:.2em 0 .4em">Tahle kapitola v archivu zkoušek 2021–2026, každý příklad s nápovědou, postupem po krocích a sebehodnocením:</p><ul><li><a href="../ILG_archiv.html#typ=sub"><b>Podprostory, báze, dimenze</b></a>: 26 příkladů z písemek, byl v 22 z 22 zadání</li><li>17 testových otázek k této kapitole: <a href="../ILG_archiv.html#testy">archiv, část Testové otázky</a></li></ul><p class="muted" style="margin:.3em 0 0;font-size:14.5px">Postup: nejdřív příklady níže, pak 2 až 3 zkouškové stejného typu v archivu. Další dny už jen v <a href="../ILG_archiv.html#denni">denní dávce</a> napřeskáčku s ostatními typy.</p></div>
 <!--/archiv:odkaz-->
-  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Je $u=[1,2,3]$ lineární kombinací $[-1,-1,2]$, $[1,1,-2]$? <span class="badge src">test 2025/26 předt.</span></div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Je $u=(1,2,3)$ lineární kombinací $(-1,-1,2)$, $(1,1,-2)$? <span class="badge src">test 2025/26 předt.</span></div>
     <details class="reveal"><summary>Nápověda</summary><div>Druhý vektor je $-1\times$ první.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>Ne. Obal je jen přímka $\langle[-1,-1,2]\rangle$ a $[1,2,3]$ není násobkem $[-1,-1,2]$.</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Doplňte $\{[-1,2,7],[0,0,3]\}$ na bázi $V_3(\mathbb R)$. <span class="badge src">test 2024 1. t.</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>Např. $[1,0,0]$ (nebo $[0,1,0]$): $\det\begin{pmatrix}-1&2&7\\0&0&3\\1&0&0\end{pmatrix}=6\ne0$.</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>$L_1=\langle[3,1,-2]\rangle$, $L_2=\langle[6,2,-4]\rangle$. Co platí: a) $L_2=2L_1$, b) $L_2=\tfrac12L_1$, c) $L_1=L_2$, d) nic? <span class="badge src">test 2024 1. t.</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>Ne. Obal je jen přímka $\langle(-1,-1,2)\rangle$ a $(1,2,3)$ není násobkem $(-1,-1,2)$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Doplňte $\{(-1,2,7),(0,0,3)\}$ na bázi $V_3(\mathbb R)$. <span class="badge src">test 2024 1. t.</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>Např. $(1,0,0)$ (nebo $(0,1,0)$): $\det\begin{pmatrix}-1&2&7\\0&0&3\\1&0&0\end{pmatrix}=6\ne0$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>$L_1=\langle(3,1,-2)\rangle$, $L_2=\langle(6,2,-4)\rangle$. Co platí: a) $L_2=2L_1$, b) $L_2=\tfrac12L_1$, c) $L_1=L_2$, d) nic? <span class="badge src">test 2024 1. t.</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>c) $L_1=L_2$ (generátory jsou násobky, je to tatáž přímka).</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Tvoří $[0,0,7],[0,1,2],[1,2,3]$ bázi $V_3$? A $[0,0,7],[0,0,2],[1,2,3]$? <span class="badge src">test 2024 2. t.</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>První: $\det=-7\ne0$ → ano. Druhá: $[0,0,7]$ a $[0,0,2]$ jsou násobky → ne.</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Určete $b$ tak, aby $\langle[b,-1,b+1],[-1,b,-2],[2,-2,4]\rangle$ měl dimenzi a) 3, b) 2. <span class="badge src">zkouška 2024 2. t., př. 3</span></div>
-    <details class="reveal"><summary>Postup</summary><div>$\det=2(b-1)^2$. Pro $b=1$: všechny tři vektory jsou násobky $[1,-1,2]$.</div></details>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Tvoří $(0,0,7),(0,1,2),(1,2,3)$ bázi $V_3$? A $(0,0,7),(0,0,2),(1,2,3)$? <span class="badge src">test 2024 2. t.</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>První: $\det=-7\ne0$ → ano. Druhá: $(0,0,7)$ a $(0,0,2)$ jsou násobky → ne.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Určete $b$ tak, aby $\langle(b,-1,b+1),(-1,b,-2),(2,-2,4)\rangle$ měl dimenzi a) 3, b) 2. <span class="badge src">zkouška 2024 2. t., př. 3</span></div>
+    <details class="reveal"><summary>Postup</summary><div>$\det=2(b-1)^2$. Pro $b=1$: všechny tři vektory jsou násobky $(1,-1,2)$.</div></details>
     <details class="reveal"><summary>Výsledek</summary><div>a) $b\ne1$; b) <b>žádné</b> $b$ (pro $b=1$ je dimenze 1).</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Pro která $b$ jsou $[1,b,2],[b,1,2],[2,1,b]$ závislé? <span class="badge src">cvičení 5, př. 7</span></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Pro která $b$ jsou $(1,b,2),(b,1,2),(2,1,b)$ závislé? <span class="badge src">cvičení 5, př. 7</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>$\det=-(b-1)(b-2)(b+3)=0\Rightarrow b\in\{1,2,-3\}$.</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Jsou podprostory? $M_1=\{[a,b,c];\ a=2b\}$, $M_2=\{a=b+c\}$, $M_3=\{b=a+1\}$. <span class="badge src">cvičení 5, př. 11</span></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Jsou podprostory? $M_1=\{(a,b,c);\ a=2b\}$, $M_2=\{a=b+c\}$, $M_3=\{b=a+1\}$. <span class="badge src">cvičení 5, př. 11</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>$M_1$ ano, $M_2$ ano (homogenní lineární podmínky), $M_3$ ne ($o\notin M_3$).</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>$L_1=\langle[1,0,-1],[1,2,3]\rangle$, $L_2=\langle[0,1,2],[2,1,0]\rangle$. Platí $L_1=L_2$? <span class="badge src">cvičení 5, př. 13</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>Ano: $[0,1,2]=\tfrac12([1,2,3]-[1,0,-1])$, $[2,1,0]=\tfrac12([1,2,3]+3[1,0,-1])$, obě dimenze 2.</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Najděte bázi $L_1\cap L_2$ pro $L_1=\langle[1,0,-1],[1,2,3]\rangle$, $L_2=\langle[1,0,1],[2,-1,0]\rangle$. <span class="badge src">cvičení 5, př. 14</span></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>$L_1=\langle(1,0,-1),(1,2,3)\rangle$, $L_2=\langle(0,1,2),(2,1,0)\rangle$. Platí $L_1=L_2$? <span class="badge src">cvičení 5, př. 13</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>Ano: $(0,1,2)=\tfrac12((1,2,3)-(1,0,-1))$, $(2,1,0)=\tfrac12((1,2,3)+3(1,0,-1))$, obě dimenze 2.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Najděte bázi $L_1\cap L_2$ pro $L_1=\langle(1,0,-1),(1,2,3)\rangle$, $L_2=\langle(1,0,1),(2,-1,0)\rangle$. <span class="badge src">cvičení 5, př. 14</span></div>
     <details class="reveal"><summary>Nápověda</summary><div>Rovnice rovin: $L_1$: $x-2y+z=0$, $L_2$: $x+2y-z=0$.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>Sečtením $2x=0$, pak $z=2y$: $L_1\cap L_2=\langle[0,1,2]\rangle$.</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>$L_1=\langle[0,a,1]\rangle$, $L_2=\langle[1,a,-3],[a,4,6]\rangle$. Dimenze $L_2$ podle $a$ a kdy $L_1\subseteq L_2$. <span class="badge src">zkouška 2024 1. t., var. B</span></div>
-    <details class="reveal"><summary>Postup</summary><div>Generátory $L_2$ jsou násobky ⟺ $a=-2$ ($[-2,4,6]=-2[1,-2,-3]$). Pro $a\ne-2$ je $\dim L_2=2$ a $L_1\subseteq L_2$ ⟺ tři vektory jsou závislé: $\det\begin{pmatrix}0&a&1\\1&a&-3\\a&4&6\end{pmatrix}=-4a^2-6a+4=-2(a+2)(2a-1)=0$. Případ $a=-2$ vyšetři zvlášť: $L_2=\langle[1,-2,-3]\rangle$ a $[0,-2,1]$ není jeho násobek.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>Sečtením $2x=0$, pak $z=2y$: $L_1\cap L_2=\langle(0,1,2)\rangle$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>$L_1=\langle(0,a,1)\rangle$, $L_2=\langle(1,a,-3),(a,4,6)\rangle$. Dimenze $L_2$ podle $a$ a kdy $L_1\subseteq L_2$. <span class="badge src">zkouška 2024 1. t., var. B</span></div>
+    <details class="reveal"><summary>Postup</summary><div>Generátory $L_2$ jsou násobky ⟺ $a=-2$ ($(-2,4,6)=-2(1,-2,-3)$). Pro $a\ne-2$ je $\dim L_2=2$ a $L_1\subseteq L_2$ ⟺ tři vektory jsou závislé: $\det\begin{pmatrix}0&a&1\\1&a&-3\\a&4&6\end{pmatrix}=-4a^2-6a+4=-2(a+2)(2a-1)=0$. Případ $a=-2$ vyšetři zvlášť: $L_2=\langle(1,-2,-3)\rangle$ a $(0,-2,1)$ není jeho násobek.</div></details>
     <details class="reveal"><summary>Výsledek</summary><div>$\dim L_2=1$ pro $a=-2$, jinak $\dim L_2=2$. $L_1\subseteq L_2$ právě pro $a=\tfrac12$.</div></details></div>
 <!--archiv:chyby-->
   <h3 id="najdi-chybu">Najdi chybu</h3>
   <p class="muted" style="font-size:15px">Tyhle chyby se na zkouškách opakují nejčastěji. Nejdřív sám najdi, kde řešení selhalo, teprve pak rozbal. Hledání cizí chyby trénuje přesně tu kontrolu, kterou potřebuješ na konci písemky.</p>
-  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>$L_1=\langle[1,0,1],[0,1,1]\rangle$, $L_2=\langle[1,1,2],[1,0,0]\rangle$. Student: „$\dim L_1=\dim L_2=2$, tedy $L_1=L_2$.“ Kde je chyba a jak je to správně?</div>
-    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Stejná dimenze nestačí, potřebuješ i inkluzi. $[1,0,0]=a[1,0,1]+b[0,1,1]=[a,b,a+b]$ dá $a=1$, $b=0$, ale $a+b=1\ne0$. Takže $[1,0,0]\notin L_1$ a $L_1\ne L_2$ (dvě různé roviny).</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Student: „$M=\{[x,y,z];\ x+y=1\}$ je podprostor, protože je to rovina.“ Kde je chyba a jak je to správně?</div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>$L_1=\langle(1,0,1),(0,1,1)\rangle$, $L_2=\langle(1,1,2),(1,0,0)\rangle$. Student: „$\dim L_1=\dim L_2=2$, tedy $L_1=L_2$.“ Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Stejná dimenze nestačí, potřebuješ i inkluzi. $(1,0,0)=a(1,0,1)+b(0,1,1)=(a,b,a+b)$ dá $a=1$, $b=0$, ale $a+b=1\ne0$. Takže $(1,0,0)\notin L_1$ a $L_1\ne L_2$ (dvě různé roviny).</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Student: „$M=\{(x,y,z);\ x+y=1\}$ je podprostor, protože je to rovina.“ Kde je chyba a jak je to správně?</div>
     <details class="reveal"><summary>Chyba a správné řešení</summary><div>Podprostor musí obsahovat nulový vektor: $0+0=0\ne1$, takže $M$ podprostor <b>není</b>. Rovina je podprostor jen tehdy, když prochází počátkem (homogenní rovnice).</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Student: „$\langle[1,2,3],[2,4,6],[0,1,1]\rangle$ má dimenzi 3, protože jsou to tři vektory.“ Kde je chyba a jak je to správně?</div>
-    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Dimenze je hodnost, ne počet generátorů. $[2,4,6]=2\cdot[1,2,3]$, zbylé dva jsou nezávislé, takže dimenze je <b>2</b>.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Student: „$\langle(1,2,3),(2,4,6),(0,1,1)\rangle$ má dimenzi 3, protože jsou to tři vektory.“ Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Dimenze je hodnost, ne počet generátorů. $(2,4,6)=2\cdot(1,2,3)$, zbylé dva jsou nezávislé, takže dimenze je <b>2</b>.</div></details></div>
 <!--/archiv:chyby-->
 </section>
 
@@ -709,7 +709,7 @@ function rankInt(L){return rankOf(gaussAll(L).M);}
       const den=n.map(x=>{let d=1;while(Math.abs(x*d-Math.round(x*d))>1e-9&&d<1e4)d++;return d;}).reduce((a,b)=>a*b/gcd(a,b),1);n=n.map(x=>Math.round(x*den));const g=n.reduce((a,b)=>gcd(a,b),0)||1;n=n.map(x=>x/g);if(n.find(x=>x!==0)<0)n=n.map(x=>-x);
       let eq='';['x','y','z'].forEach((v,k)=>{const c=n[k];if(!c)return;const co=Math.abs(c)===1?'':Math.abs(c);eq+=eq?(c<0?' − ':' + ')+co+v:(c<0?'−':'')+co+v;});
       normal=`<span class="k">rovnice</span><span>${eq} = 0</span>`;}
-    $('#r3').innerHTML=`<span class="k">dim</span><span><b>${r}</b></span><span class="k">obal</span><span>${kind}</span><span class="k">báze</span><span>${B.map(b=>'['+b.map(x=>fmt(x)).join(', ')+']').join(', ')||'∅'}</span>${normal}<span class="k">závislost</span><span>${U.length>r?'vektory jsou ZÁVISLÉ ('+U.length+' vektorů, dim '+r+')':'vektory jsou nezávislé'}</span>`;
+    $('#r3').innerHTML=`<span class="k">dim</span><span><b>${r}</b></span><span class="k">obal</span><span>${kind}</span><span class="k">báze</span><span>${B.map(b=>'('+b.map(x=>fmt(x)).join(', ')+')').join(', ')||'∅'}</span>${normal}<span class="k">závislost</span><span>${U.length>r?'vektory jsou ZÁVISLÉ ('+U.length+' vektorů, dim '+r+')':'vektory jsou nezávislé'}</span>`;
     const st=$('#st3');if(hasV){st.className='status '+(inSpan?'good':'warn');st.textContent=inSpan?'v LEŽÍ v obalu (přidáním se hodnost nezvýší) → je lineární kombinací.':'v NELEŽÍ v obalu (hodnost by stoupla na '+(r+1)+').';}else{st.className='status';st.textContent='';}
   }
   let drag=null;svg.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,yaw,pitch];svg.setPointerCapture(e.pointerId);});
@@ -745,21 +745,21 @@ function rankInt(L){return rankOf(gaussAll(L).M);}
   let cur='dim',prob=null,streak=0,answered=false;
   types.forEach(t=>{const b=document.createElement('button');b.className='typebtn';b.textContent=t.name;b.dataset.id=t.id;b.onclick=()=>{cur=t.id;newProb();};$('#gtypes').appendChild(b);});
   const rv=(n,a=-3,b=3)=>Array.from({length:n},()=>rnd(a,b));
-  const vt=v=>'['+v.join(',')+']';
+  const vt=v=>'('+v.join(',')+')';
   function chain(M){const {steps}=gaussAll(M);return '<div class="chain"><span>$'+augTex(toF(M),false)+'$</span>'+steps.map(s=>`<span class="lab">∼<br>${s.label}</span><span>$${augTex(s.M,false)}$</span>`).join('')+'</div>';}
   const SUB=[
     ['a=2b',true,'Homogenní lineární podmínka: $u,v\\in M\\Rightarrow (a_1+a_2)=2(b_1+b_2)$, $\\alpha a=2\\alpha b$.'],
     ['a=b+c',true,'Homogenní lineární podmínka, uzavřenost se ověří sečtením rovnic.'],
-    ['b=a+1',false,'$[0,0,0]\\notin M$ ($0\\ne1$).'],
-    ['a+b\\le100',false,'$[100,0,0]\\in M$, ale $2\\cdot[100,0,0]\\notin M$.'],
-    ['a\\cdot b=0',false,'$[1,0,0],[0,1,0]\\in M$, součet $[1,1,0]\\notin M$ ($1\\cdot1\\ne0$).'],
-    ['a\\ge0',false,'$[1,0,0]\\in M$, ale $-1\\cdot[1,0,0]\\notin M$.'],
-    ['a=b=c',true,'Dvě homogenní lineární rovnice $a-b=0$, $b-c=0$; je to přímka $\\langle[1,1,1]\\rangle$.'],
-    ['a^2=b',false,'$[1,1,0]\\in M$, ale $2\\cdot[1,1,0]=[2,2,0]$: $4\\ne2$.'],
+    ['b=a+1',false,'$(0,0,0)\\notin M$ ($0\\ne1$).'],
+    ['a+b\\le100',false,'$(100,0,0)\\in M$, ale $2\\cdot(100,0,0)\\notin M$.'],
+    ['a\\cdot b=0',false,'$(1,0,0),(0,1,0)\\in M$, součet $(1,1,0)\\notin M$ ($1\\cdot1\\ne0$).'],
+    ['a\\ge0',false,'$(1,0,0)\\in M$, ale $-1\\cdot(1,0,0)\\notin M$.'],
+    ['a=b=c',true,'Dvě homogenní lineární rovnice $a-b=0$, $b-c=0$; je to přímka $\\langle(1,1,1)\\rangle$.'],
+    ['a^2=b',false,'$(1,1,0)\\in M$, ale $2\\cdot(1,1,0)=(2,2,0)$: $4\\ne2$.'],
     ['2a-3b+c=0',true,'Rovina počátkem, homogenní lineární rovnice.'],
     ['c=0',true,'Rovina $xy$; součet i násobek mají třetí složku 0.'],
-    ['|a|=|b|',false,'$[1,1,0],[1,-1,0]\\in M$, součet $[2,0,0]\\notin M$.'],
-    ['a+b+c=1',false,'$[0,0,0]\\notin M$.']
+    ['|a|=|b|',false,'$(1,1,0),(1,-1,0)\\in M$, součet $(2,0,0)\\notin M$.'],
+    ['a+b+c=1',false,'$(0,0,0)\\notin M$.']
   ];
   function gen(){
     if(cur==='lc'){const u1=rv(3),u2=rv(3);if(rankInt([u1,u2])<2)return gen();const yes=Math.random()<.6;let c1=rndNZ(-3,3),c2=rndNZ(-3,3);let v=u1.map((x,i)=>c1*x+c2*u2[i]);if(!yes){const n=[u1[1]*u2[2]-u1[2]*u2[1],u1[2]*u2[0]-u1[0]*u2[2],u1[0]*u2[1]-u1[1]*u2[0]];const k=n.findIndex(x=>x!==0);v[k]+=rndNZ(-2,2);}
@@ -772,7 +772,7 @@ function rankInt(L){return rankOf(gaussAll(L).M);}
       return {task:`Určete $\\dim\\langle ${V.map(vt).join(',\\ ')}\\rangle$.`,in:['dim ='],check:a=>parseF(a[0])&&Feq(parseF(a[0]),F(rankInt(V))),sol:chain(V)+`<p>Nenulové řádky: ${rankInt(V)} → $\\dim=${rankInt(V)}$.</p>`};}
     if(cur==='basis'){let V;const want=Math.random()<.5;let tries=0;do{V=[rv(3),rv(3),rv(3)];if(!want)V[2]=V[0].map((x,i)=>rnd(-2,2)*x+rnd(-1,2)*V[1][i]);}while((rankInt(V)===3)!==want&&tries++<50);
       const d=detF(V);return {task:`Tvoří vektory ${V.map(v=>'$'+vt(v)+'$').join(', ')} bázi $V_3(\\mathbb R)$?`,yn:true,ans:!Fz(d),sol:`$\\det=${Fstr(d)}$ → ${Fz(d)?'závislé, <b>není</b> báze':'nezávislé, 3 vektory v $\\mathbb R^3$ → <b>je</b> báze'}.`};}
-    const s=SUB[rnd(0,SUB.length-1)];return {task:`Je $M=\\{[a,b,c]\\in\\mathbb R^3;\\ ${s[0]}\\}$ podprostor $V_3(\\mathbb R)$?`,yn:true,ans:s[1],sol:(s[1]?'<b>Ano.</b> ':'<b>Ne.</b> ')+s[2]};
+    const s=SUB[rnd(0,SUB.length-1)];return {task:`Je $M=\\{(a,b,c)\\in\\mathbb R^3;\\ ${s[0]}\\}$ podprostor $V_3(\\mathbb R)$?`,yn:true,ans:s[1],sol:(s[1]?'<b>Ano.</b> ':'<b>Ne.</b> ')+s[2]};
   }
   function newProb(){$$('#gtypes button').forEach(b=>b.classList.toggle('sel',b.dataset.id===cur));prob=gen();answered=false;$('#gtask').innerHTML=prob.task;$('#gfb').textContent='';$('#gsol').innerHTML='';
     if(prob.yn){$('#ginput').innerHTML='<button data-a="1">Ano</button><button data-a="0">Ne</button>';$$('#ginput button').forEach(b=>b.onclick=()=>verdict((b.dataset.a==='1')===prob.ans));$('#gcheck').style.display='none';}
@@ -787,12 +787,12 @@ function rankInt(L){return rankOf(gaussAll(L).M);}
 initQuiz([
   {q:'Čtyři vektory v $\\mathbb R^3$ jsou vždy…',o:['nezávislé','závislé','báze $\\mathbb R^3$','záleží na vektorech'],a:1,e:'Víc než $n$ vektorů v $\\mathbb R^n$ je vždy závislých.'},
   {q:'$\\dim L_1=2$, $\\dim L_2=2$, $\\dim(L_1+L_2)=3$. $\\dim(L_1\\cap L_2)=$',o:['0','1','2','3'],a:1,e:'$2+2-3=1$: průnik dvou různých rovin počátkem je přímka.'},
-  {q:'Je $\\{[a,b];\\ a\\ge0\\}$ podprostor $\\mathbb R^2$?',o:['ano','ne'],a:1,e:'$-1\\cdot[1,0]=[-1,0]$ do množiny nepatří.'},
+  {q:'Je $\\{(a,b);\\ a\\ge0\\}$ podprostor $\\mathbb R^2$?',o:['ano','ne'],a:1,e:'$-1\\cdot(1,0)=(-1,0)$ do množiny nepatří.'},
   {q:'Obsahuje-li množina vektorů nulový vektor, je…',o:['nezávislá','závislá','báze'],a:1,e:'$1\\cdot o=o$ je netriviální kombinace dávající nulu.'},
   {q:'Platí vždy $\\{o\\}\\subseteq L_1\\cap L_2$?',o:['ano','ne'],a:0,e:'Nulový vektor leží v každém podprostoru.'},
   {q:'Vektory napsané do řádků jsme upravili na schody a zbyly 2 nenulové řádky ze 4. Pak…',o:['$\\dim=4$','$\\dim=2$ a vektory jsou závislé','$\\dim=2$ a vektory jsou nezávislé'],a:1,e:'Dimenze = počet nenulových řádků; 4 vektory v dimenzi 2 jsou závislé.'},
   {q:'$L_1\\subseteq L_2$ právě když…',o:['$\\dim L_1\\le\\dim L_2$','$\\dim(L_1+L_2)=\\dim L_2$','$\\dim(L_1\\cap L_2)=0$'],a:1,e:'Přidání generátorů $L_1$ k $L_2$ nezvýší dimenzi.'},
-  {q:'Jaký geometrický objekt je $\\langle[1,2,3],[2,4,6]\\rangle$?',o:['rovina','přímka','dva vektory','bod'],a:1,e:'Vektory jsou násobky, obal je přímka počátkem.'},
+  {q:'Jaký geometrický objekt je $\\langle(1,2,3),(2,4,6)\\rangle$?',o:['rovina','přímka','dva vektory','bod'],a:1,e:'Vektory jsou násobky, obal je přímka počátkem.'},
   {q:'Kolik vektorů má každá báze $V_4(\\mathbb R)$?',o:['3','4','libovolně','16'],a:1,e:'Dimenze $V_4$ je 4.'}
 ]);
 window.addEventListener('load',()=>{renderMath(document.body);window._pvInit();window._genInit();onScroll();});

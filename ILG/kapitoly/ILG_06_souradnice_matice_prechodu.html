@@ -252,9 +252,9 @@ table.mat.click td{cursor:pointer}
   <div class="grid2" style="align-items:center">
     <svg id="isvg" viewBox="0 0 300 300" style="width:100%;max-width:380px;background:#0c0e13;border:1px solid var(--line);border-radius:14px"></svg>
     <div>
-      <p>Na obrázku: $a_1=[2,1]^T$, $a_2=[-1,2]^T$ (modrá šikmá mřížka) a vektor $v=[5,-5]^T$.</p>
-      <p>Ve standardní bázi: <b>5 doprava, 5 dolů</b>, tedy $v=[5,-5]^T$.</p>
-      <p>V bázi $A$: <b>1× $a_1$, pak −3× $a_2$</b> (čárkovaná cesta), tedy $[v]_A=[1,-3]^T$.</p>
+      <p>Na obrázku: $a_1=(2,1)^T$, $a_2=(-1,2)^T$ (modrá šikmá mřížka) a vektor $v=(5,-5)^T$.</p>
+      <p>Ve standardní bázi: <b>5 doprava, 5 dolů</b>, tedy $v=(5,-5)^T$.</p>
+      <p>V bázi $A$: <b>1× $a_1$, pak −3× $a_2$</b> (čárkovaná cesta), tedy $[v]_A=(1,-3)^T$.</p>
       <p class="muted">To je přesně předtermín 2025/26, př. 4. Celá kapitola je jen o tom, jak se mezi recepty přepočítává.</p>
     </div>
   </div>
@@ -263,8 +263,8 @@ table.mat.click td{cursor:pointer}
 
 <section id="teorie" class="wrap">
   <h2><span class="num">02</span>Teorie</h2>
-  <p class="muted">Od této kapitoly bereme vektory jako <b>sloupce</b>. Zápis $[1,2]^T$ je jen úsporný způsob, jak napsat sloupec do řádku textu.</p>
-  <div class="box def"><div class="lbl">Definice · souřadnice vektoru v bázi</div>Je-li $A=[a_1,\dots,a_n]$ <b>uspořádaná</b> báze prostoru $V$, lze každé $v\in V$ zapsat <b>jednoznačně</b> jako $v=c_1a_1+\dots+c_na_n$. Čísla $[v]_A=[c_1,\dots,c_n]^T$ jsou <b>souřadnice $v$ v bázi $A$</b>. Bez indexu ($v=[\dots]^T$) myslíme souřadnice ve standardní bázi $E=[e_1,\dots,e_n]$.</div>
+  <p class="muted">Od této kapitoly bereme vektory jako <b>sloupce</b>. Zápis $(1,2)^T$ je jen úsporný způsob, jak napsat sloupec do řádku textu.</p>
+  <div class="box def"><div class="lbl">Definice · souřadnice vektoru v bázi</div>Je-li $A=(a_1,\dots,a_n)$ <b>uspořádaná</b> báze prostoru $V$, lze každé $v\in V$ zapsat <b>jednoznačně</b> jako $v=c_1a_1+\dots+c_na_n$. Čísla $[v]_A=(c_1,\dots,c_n)^T$ jsou <b>souřadnice $v$ v bázi $A$</b>. Bez indexu ($v=(\dots)^T$) myslíme souřadnice ve standardní bázi $E=(e_1,\dots,e_n)$.</div>
   <div class="box veta"><div class="lbl">Věta · maticový zápis</div>Označme $A$ také matici, jejíž <b>sloupce</b> jsou $a_1,\dots,a_n$. Pak
     $$v=c_1a_1+\dots+c_na_n=\begin{pmatrix}a_1&\cdots&a_n\end{pmatrix}\begin{pmatrix}c_1\\\vdots\\c_n\end{pmatrix}=A\,[v]_A,\qquad [v]_A=A^{-1}v.$$</div>
   <div class="box postup"><div class="lbl">Postup · dva základní převody</div>
@@ -323,45 +323,45 @@ table.mat.click td{cursor:pointer}
 
   <div class="steps">
     <div class="head"><div class="title">Příklad 1 · $[v]_B\to v\to[v]_A$</div><span class="badge src">zkouška 2025/26 předtermín, př. 4</span></div>
-    <p>Báze $V_2$: $A=\big([2,1]^T,[-1,2]^T\big)$, $B=\big([2,3]^T,[1,-1]^T\big)$. Je dáno $[v]_B=[0,5]^T$. Najděte $v$ a $[v]_A$. Situaci načrtněte.</p>
+    <p>Báze $V_2$: $A=\big((2,1)^T,(-1,2)^T\big)$, $B=\big((2,3)^T,(1,-1)^T\big)$. Je dáno $[v]_B=(0,5)^T$. Najděte $v$ a $[v]_A$. Situaci načrtněte.</p>
     <div class="step" data-n="1"><b>$v$ ze souřadnic v $B$</b> (jen dosadit): $v=0\cdot b_1+5\cdot b_2=5\begin{pmatrix}1\\-1\end{pmatrix}=\begin{pmatrix}5\\-5\end{pmatrix}$.</div>
     <div class="step" data-n="2"><b>$[v]_A$:</b> hledáme $c_1,c_2$ s $c_1\begin{pmatrix}2\\1\end{pmatrix}+c_2\begin{pmatrix}-1\\2\end{pmatrix}=\begin{pmatrix}5\\-5\end{pmatrix}$:
       $$\left(\begin{array}{cc|c}2&-1&5\\1&2&-5\end{array}\right)\sim\left(\begin{array}{cc|c}1&2&-5\\2&-1&5\end{array}\right)\sim\left(\begin{array}{cc|c}1&2&-5\\0&-5&15\end{array}\right)$$ ($\mathrm{I}\leftrightarrow\mathrm{II}$, pak $\mathrm{II}-2\,\mathrm{I}$)</div>
-    <div class="step" data-n="3">Zpětně: $-5c_2=15\Rightarrow c_2=-3$; $c_1=-5-2c_2=1$. Tedy $[v]_A=[1,-3]^T$.</div>
-    <div class="step" data-n="4"><b>Kontrola:</b> $1\cdot[2,1]^T-3\cdot[-1,2]^T=[2+3,\ 1-6]^T=[5,-5]^T$ ✓.</div>
+    <div class="step" data-n="3">Zpětně: $-5c_2=15\Rightarrow c_2=-3$; $c_1=-5-2c_2=1$. Tedy $[v]_A=(1,-3)^T$.</div>
+    <div class="step" data-n="4"><b>Kontrola:</b> $1\cdot(2,1)^T-3\cdot(-1,2)^T=(2+3,\ 1-6)^T=(5,-5)^T$ ✓.</div>
     <div class="step" data-n="5"><b>Náčrtek:</b> $b_2$ pětkrát za sebou dá $v$; v mřížce $A$ jdeš jednou po $a_1$ a třikrát proti $a_2$. Ve vizualizaci A klikni na „2025/26 předt. #4“ a zapni obě mřížky.</div>
-    <div class="step final" data-n="6"><b>Výsledek:</b> $v=[5,-5]^T$, $[v]_A=[1,-3]^T$. <span class="muted">Druhá varianta: $[v]_A=[2,-1]^T\Rightarrow v=[5,0]^T$, $[v]_B=[1,3]^T$.</span></div>
+    <div class="step final" data-n="6"><b>Výsledek:</b> $v=(5,-5)^T$, $[v]_A=(1,-3)^T$. <span class="muted">Druhá varianta: $[v]_A=(2,-1)^T\Rightarrow v=(5,0)^T$, $[v]_B=(1,3)^T$.</span></div>
   </div>
 
   <div class="steps">
     <div class="head"><div class="title">Příklad 2 · obě matice přechodu a převody</div><span class="badge src">zkouška 2024 1. termín, př. 6 (var. A)</span></div>
-    <p>$A=\big([1,1]^T,[1,2]^T\big)$, $B=\big([2,1]^T,[0,1]^T\big)$. Najděte obě matice přechodu. a) $[u]_A=[1,2]^T$: $u=?$, $[u]_B=?$ b) $[v]_B=[3,0]^T$: $v=?$, $[v]_A=?$</p>
+    <p>$A=\big((1,1)^T,(1,2)^T\big)$, $B=\big((2,1)^T,(0,1)^T\big)$. Najděte obě matice přechodu. a) $[u]_A=(1,2)^T$: $u=?$, $[u]_B=?$ b) $[v]_B=(3,0)^T$: $v=?$, $[v]_A=?$</p>
     <div class="step" data-n="1"><b>$C_{(A,B)}$</b> (sloupce = $b_i$ v bázi $A$): $(A\mid B)\sim(I\mid C)$:
       $$\left(\begin{array}{cc|cc}1&1&2&0\\1&2&1&1\end{array}\right)\overset{\mathrm{II}-\mathrm{I}}{\sim}\left(\begin{array}{cc|cc}1&1&2&0\\0&1&-1&1\end{array}\right)\overset{\mathrm{I}-\mathrm{II}}{\sim}\left(\begin{array}{cc|cc}1&0&3&-1\\0&1&-1&1\end{array}\right)$$
-      $C_{(A,B)}=\begin{pmatrix}3&-1\\-1&1\end{pmatrix}$. Kontrola sloupce 1: $3a_1-a_2=[3-1,3-2]^T=[2,1]^T=b_1$ ✓.</div>
-    <div class="step" data-n="2"><b>$C_{(B,A)}=C_{(A,B)}^{-1}$:</b> $\det=3-1=2$, $C_{(B,A)}=\frac12\begin{pmatrix}1&1\\1&3\end{pmatrix}=\begin{pmatrix}\frac12&\frac12\\\frac12&\frac32\end{pmatrix}$. Kontrola: $\frac12b_1+\frac12b_2=[1,1]^T=a_1$ ✓.</div>
-    <div class="step" data-n="3"><b>a)</b> $u=1\cdot a_1+2\cdot a_2=[3,5]^T$. $[u]_B=C_{(B,A)}[u]_A=\begin{pmatrix}\frac12&\frac12\\\frac12&\frac32\end{pmatrix}\begin{pmatrix}1\\2\end{pmatrix}=\begin{pmatrix}\frac32\\\frac72\end{pmatrix}$. Kontrola: $\frac32[2,1]^T+\frac72[0,1]^T=[3,5]^T$ ✓.</div>
-    <div class="step" data-n="4"><b>b)</b> $v=3\cdot b_1+0\cdot b_2=[6,3]^T$. $[v]_A=C_{(A,B)}[v]_B=\begin{pmatrix}3&-1\\-1&1\end{pmatrix}\begin{pmatrix}3\\0\end{pmatrix}=\begin{pmatrix}9\\-3\end{pmatrix}$. Kontrola: $9[1,1]^T-3[1,2]^T=[6,3]^T$ ✓.</div>
-    <div class="step final" data-n="5"><b>Výsledek:</b> $C_{(A,B)}=\begin{pmatrix}3&-1\\-1&1\end{pmatrix}$, $C_{(B,A)}=\begin{pmatrix}\frac12&\frac12\\\frac12&\frac32\end{pmatrix}$; $u=[3,5]^T$, $[u]_B=[\frac32,\frac72]^T$; $v=[6,3]^T$, $[v]_A=[9,-3]^T$.</div>
+      $C_{(A,B)}=\begin{pmatrix}3&-1\\-1&1\end{pmatrix}$. Kontrola sloupce 1: $3a_1-a_2=(3-1,3-2)^T=(2,1)^T=b_1$ ✓.</div>
+    <div class="step" data-n="2"><b>$C_{(B,A)}=C_{(A,B)}^{-1}$:</b> $\det=3-1=2$, $C_{(B,A)}=\frac12\begin{pmatrix}1&1\\1&3\end{pmatrix}=\begin{pmatrix}\frac12&\frac12\\\frac12&\frac32\end{pmatrix}$. Kontrola: $\frac12b_1+\frac12b_2=(1,1)^T=a_1$ ✓.</div>
+    <div class="step" data-n="3"><b>a)</b> $u=1\cdot a_1+2\cdot a_2=(3,5)^T$. $[u]_B=C_{(B,A)}[u]_A=\begin{pmatrix}\frac12&\frac12\\\frac12&\frac32\end{pmatrix}\begin{pmatrix}1\\2\end{pmatrix}=\begin{pmatrix}\frac32\\\frac72\end{pmatrix}$. Kontrola: $\frac32(2,1)^T+\frac72(0,1)^T=(3,5)^T$ ✓.</div>
+    <div class="step" data-n="4"><b>b)</b> $v=3\cdot b_1+0\cdot b_2=(6,3)^T$. $[v]_A=C_{(A,B)}[v]_B=\begin{pmatrix}3&-1\\-1&1\end{pmatrix}\begin{pmatrix}3\\0\end{pmatrix}=\begin{pmatrix}9\\-3\end{pmatrix}$. Kontrola: $9(1,1)^T-3(1,2)^T=(6,3)^T$ ✓.</div>
+    <div class="step final" data-n="5"><b>Výsledek:</b> $C_{(A,B)}=\begin{pmatrix}3&-1\\-1&1\end{pmatrix}$, $C_{(B,A)}=\begin{pmatrix}\frac12&\frac12\\\frac12&\frac32\end{pmatrix}$; $u=(3,5)^T$, $[u]_B=(\frac32,\frac72)^T$; $v=(6,3)^T$, $[v]_A=(9,-3)^T$.</div>
   </div>
 
   <div class="steps">
     <div class="head"><div class="title">Příklad 3 · báze ve 3D</div><span class="badge src">zkouška 2024 2. termín, př. 4 (var. A)</span></div>
-    <p>Ověřte, že $A=\big([1,0,1]^T,[-1,2,0]^T,[2,1,1]^T\big)$ je báze $V_3$. a) Najděte $u$ s $[u]_A=[-1,1,0]^T$. b) Najděte $[v]_A$ pro $v=[0,1,2]^T$.</p>
+    <p>Ověřte, že $A=\big((1,0,1)^T,(-1,2,0)^T,(2,1,1)^T\big)$ je báze $V_3$. a) Najděte $u$ s $[u]_A=(-1,1,0)^T$. b) Najděte $[v]_A$ pro $v=(0,1,2)^T$.</p>
     <div class="step" data-n="1"><b>Báze?</b> Vektory do sloupců: $\begin{vmatrix}1&-1&2\\0&2&1\\1&0&1\end{vmatrix}=2-1+0-4-0-0=-3\ne0$ → nezávislé, 3 vektory ve $V_3$ → <b>báze</b>.</div>
-    <div class="step" data-n="2"><b>a)</b> $u=-1\cdot a_1+1\cdot a_2+0\cdot a_3=[-1,0,-1]^T+[-1,2,0]^T=[-2,2,-1]^T$.</div>
+    <div class="step" data-n="2"><b>a)</b> $u=-1\cdot a_1+1\cdot a_2+0\cdot a_3=(-1,0,-1)^T+(-1,2,0)^T=(-2,2,-1)^T$.</div>
     <div class="step" data-n="3"><b>b)</b> $$\left(\begin{array}{ccc|c}1&-1&2&0\\0&2&1&1\\1&0&1&2\end{array}\right)\overset{\mathrm{III}-\mathrm{I}}{\sim}\left(\begin{array}{ccc|c}1&-1&2&0\\0&2&1&1\\0&1&-1&2\end{array}\right)\overset{2\cdot\mathrm{III}-\mathrm{II}}{\sim}\left(\begin{array}{ccc|c}1&-1&2&0\\0&2&1&1\\0&0&-3&3\end{array}\right)$$</div>
     <div class="step" data-n="4">Zpětně: $c_3=-1$; $2c_2+c_3=1\Rightarrow c_2=1$; $c_1-c_2+2c_3=0\Rightarrow c_1=3$.</div>
-    <div class="step final" data-n="5"><b>Výsledek:</b> $\det=-3$ → báze; $u=[-2,2,-1]^T$; $[v]_A=[3,1,-1]^T$. Kontrola: $3[1,0,1]^T+[-1,2,0]^T-[2,1,1]^T=[0,1,2]^T$ ✓.</div>
+    <div class="step final" data-n="5"><b>Výsledek:</b> $\det=-3$ → báze; $u=(-2,2,-1)^T$; $[v]_A=(3,1,-1)^T$. Kontrola: $3(1,0,1)^T+(-1,2,0)^T-(2,1,1)^T=(0,1,2)^T$ ✓.</div>
   </div>
 
   <div class="steps">
     <div class="head"><div class="title">Příklad 4 · rychle přes inverzi 2×2</div><span class="badge src">zkouška 2024 3. termín, př. 5</span></div>
-    <p>$A=\big([5,2]^T,[1,3]^T\big)$. a) $[u]_A$ pro $u=[4,-1]^T$. b) $v$, je-li $[v]_A=[1,-2]^T$. Načrtněte.</p>
+    <p>$A=\big((5,2)^T,(1,3)^T\big)$. a) $[u]_A$ pro $u=(4,-1)^T$. b) $v$, je-li $[v]_A=(1,-2)^T$. Načrtněte.</p>
     <div class="step" data-n="1">$A=\begin{pmatrix}5&1\\2&3\end{pmatrix}$, $\det A=15-2=13$, $A^{-1}=\frac1{13}\begin{pmatrix}3&-1\\-2&5\end{pmatrix}$ (prohodit diagonálu, změnit znaménka mimo ni).</div>
-    <div class="step" data-n="2"><b>a)</b> $[u]_A=A^{-1}u=\frac1{13}\begin{pmatrix}12+1\\-8-5\end{pmatrix}=\begin{pmatrix}1\\-1\end{pmatrix}$. Kontrola: $[5,2]^T-[1,3]^T=[4,-1]^T$ ✓.</div>
-    <div class="step" data-n="3"><b>b)</b> $v=1\cdot[5,2]^T-2\cdot[1,3]^T=[3,-4]^T$.</div>
-    <div class="step final" data-n="4"><b>Výsledek:</b> $[u]_A=[1,-1]^T$, $v=[3,-4]^T$. Náčrtek: preset „2024 3. t. #5“ ve vizualizaci A.</div>
+    <div class="step" data-n="2"><b>a)</b> $[u]_A=A^{-1}u=\frac1{13}\begin{pmatrix}12+1\\-8-5\end{pmatrix}=\begin{pmatrix}1\\-1\end{pmatrix}$. Kontrola: $(5,2)^T-(1,3)^T=(4,-1)^T$ ✓.</div>
+    <div class="step" data-n="3"><b>b)</b> $v=1\cdot(5,2)^T-2\cdot(1,3)^T=(3,-4)^T$.</div>
+    <div class="step final" data-n="4"><b>Výsledek:</b> $[u]_A=(1,-1)^T$, $v=(3,-4)^T$. Náčrtek: preset „2024 3. t. #5“ ve vizualizaci A.</div>
   </div>
 </section>
 
@@ -382,30 +382,30 @@ table.mat.click td{cursor:pointer}
   <h2><span class="num">06</span>Procvičování</h2><!--archiv:odkaz-->
   <div class="box tip"><div class="lbl">Ze skutečných zkoušek</div><p style="margin:.2em 0 .4em">Tahle kapitola v archivu zkoušek 2021–2026, každý příklad s nápovědou, postupem po krocích a sebehodnocením:</p><ul><li><a href="../ILG_archiv.html#typ=coord"><b>Souřadnice v bázi</b></a>: 11 příkladů z písemek, byl v 10 z 22 zadání</li></ul><p class="muted" style="margin:.3em 0 0;font-size:14.5px">Postup: nejdřív příklady níže, pak 2 až 3 zkouškové stejného typu v archivu. Další dny už jen v <a href="../ILG_archiv.html#denni">denní dávce</a> napřeskáčku s ostatními typy.</p></div>
 <!--/archiv:odkaz-->
-  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Tvoří $[1,2]^T,[-3,2]^T$ bázi $V_2$? A $[1,2]^T,[-2,-4]^T$? Pro první bázi najděte $u$ s $[u]_A=[2,-1]^T$. <span class="badge src">cvičení 7, #1</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>a) $\det=2+6=8\ne0$ → báze. b) $[-2,-4]^T=-2[1,2]^T$ → není báze. $u=2[1,2]^T-[-3,2]^T=[5,2]^T$.</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>$A=\big([2,1]^T,[-1,2]^T\big)$, $B=\big([2,3]^T,[1,-1]^T\big)$, $[v]_A=[2,-1]^T$. Najděte $v$ a $[v]_B$. <span class="badge src">zkouška 2025/26 předt. #4, var. B</span></div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Tvoří $(1,2)^T,(-3,2)^T$ bázi $V_2$? A $(1,2)^T,(-2,-4)^T$? Pro první bázi najděte $u$ s $[u]_A=(2,-1)^T$. <span class="badge src">cvičení 7, #1</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>a) $\det=2+6=8\ne0$ → báze. b) $(-2,-4)^T=-2(1,2)^T$ → není báze. $u=2(1,2)^T-(-3,2)^T=(5,2)^T$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>$A=\big((2,1)^T,(-1,2)^T\big)$, $B=\big((2,3)^T,(1,-1)^T\big)$, $[v]_A=(2,-1)^T$. Najděte $v$ a $[v]_B$. <span class="badge src">zkouška 2025/26 předt. #4, var. B</span></div>
     <details class="reveal"><summary>Nápověda</summary><div>$v=2a_1-a_2$, pak soustava $c_1b_1+c_2b_2=v$.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>$v=[5,0]^T$, $[v]_B=[1,3]^T$. Kontrola: $[2,3]^T+3[1,-1]^T=[5,0]^T$ ✓.</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>$A=\big([1,-1]^T,[1,0]^T\big)$, $B=\big([2,1]^T,[1,1]^T\big)$. Obě matice přechodu; a) $[u]_A=[1,2]^T$: $u$, $[u]_B$; b) $[v]_B=[3,0]^T$: $v$, $[v]_A$. <span class="badge src">zkouška 2024 1. t. #6, var. B</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$v=(5,0)^T$, $[v]_B=(1,3)^T$. Kontrola: $(2,3)^T+3(1,-1)^T=(5,0)^T$ ✓.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>$A=\big((1,-1)^T,(1,0)^T\big)$, $B=\big((2,1)^T,(1,1)^T\big)$. Obě matice přechodu; a) $[u]_A=(1,2)^T$: $u$, $[u]_B$; b) $[v]_B=(3,0)^T$: $v$, $[v]_A$. <span class="badge src">zkouška 2024 1. t. #6, var. B</span></div>
     <details class="reveal"><summary>Postup</summary><div>$(A\mid B)=\left(\begin{array}{cc|cc}1&1&2&1\\-1&0&1&1\end{array}\right)\sim\left(\begin{array}{cc|cc}1&1&2&1\\0&1&3&2\end{array}\right)\sim\left(\begin{array}{cc|cc}1&0&-1&-1\\0&1&3&2\end{array}\right)$.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>$C_{(A,B)}=\begin{pmatrix}-1&-1\\3&2\end{pmatrix}$, $C_{(B,A)}=\begin{pmatrix}2&1\\-3&-1\end{pmatrix}$. a) $u=[3,-1]^T$, $[u]_B=[4,-5]^T$. b) $v=[6,3]^T$, $[v]_A=[-3,9]^T$.</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Ověřte, že $A=\big([1,1,0]^T,[0,-1,2]^T,[1,2,1]^T\big)$ je báze. a) $u$ pro $[u]_A=[0,1,1]^T$. b) $[v]_A$ pro $v=[-1,-1,3]^T$. <span class="badge src">zkouška 2024 2. t. #4, var. B</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>$\det=-3\ne0$ → báze. a) $u=[1,1,3]^T$. b) $[v]_A=[-2,1,1]^T$. Kontrola: $-2[1,1,0]^T+[0,-1,2]^T+[1,2,1]^T=[-1,-1,3]^T$ ✓.</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>$A=\big([1,0,1]^T,[1,1,0]^T,[0,0,1]^T\big)$, $B=\big([2,2,0]^T,[0,0,1]^T,[1,0,1]^T\big)$, $u=[2,4,-1]^T$. Najděte $[u]_A$ a pak $[u]_B$ <b>bez velkých výpočtů</b>. <span class="badge src">cvičení 7, #2</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$C_{(A,B)}=\begin{pmatrix}-1&-1\\3&2\end{pmatrix}$, $C_{(B,A)}=\begin{pmatrix}2&1\\-3&-1\end{pmatrix}$. a) $u=(3,-1)^T$, $[u]_B=(4,-5)^T$. b) $v=(6,3)^T$, $[v]_A=(-3,9)^T$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Ověřte, že $A=\big((1,1,0)^T,(0,-1,2)^T,(1,2,1)^T\big)$ je báze. a) $u$ pro $[u]_A=(0,1,1)^T$. b) $[v]_A$ pro $v=(-1,-1,3)^T$. <span class="badge src">zkouška 2024 2. t. #4, var. B</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$\det=-3\ne0$ → báze. a) $u=(1,1,3)^T$. b) $[v]_A=(-2,1,1)^T$. Kontrola: $-2(1,1,0)^T+(0,-1,2)^T+(1,2,1)^T=(-1,-1,3)^T$ ✓.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>$A=\big((1,0,1)^T,(1,1,0)^T,(0,0,1)^T\big)$, $B=\big((2,2,0)^T,(0,0,1)^T,(1,0,1)^T\big)$, $u=(2,4,-1)^T$. Najděte $[u]_A$ a pak $[u]_B$ <b>bez velkých výpočtů</b>. <span class="badge src">cvičení 7, #2</span></div>
     <details class="reveal"><summary>Nápověda</summary><div>Porovnej: $b_1=2a_2$, $b_2=a_3$, $b_3=a_1$.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>$[u]_A=[-2,4,1]^T$, tj. $u=-2a_1+4a_2+a_3=-2b_3+2b_1+b_2$, tedy $[u]_B=[2,1,-2]^T$.</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>$A=\big([1,1]^T,[-1,1]^T\big)$, $B=\big([2,\frac12]^T,[0,1]^T\big)$. Obě matice přechodu; a) $[u]_A=[1,2]^T$: $u$, $[u]_B$; b) $[v]_B=[3,0]^T$: $v$, $[v]_A$; c) $w=[0,1]^T$: $[w]_A$, $[w]_B$. <span class="badge src">cvičení 7, #3</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>$C_{(A,B)}=\begin{pmatrix}\frac54&\frac12\\-\frac34&\frac12\end{pmatrix}$, $C_{(B,A)}=\begin{pmatrix}\frac12&-\frac12\\\frac34&\frac54\end{pmatrix}$. a) $u=[-1,3]^T$, $[u]_B=[-\frac12,\frac{13}4]^T$. b) $v=[6,\frac32]^T$, $[v]_A=[\frac{15}4,-\frac94]^T$. c) $[w]_A=[\frac12,\frac12]^T$, $[w]_B=[0,1]^T$.</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>$A=\big([1,0,1]^T,[0,1,-1]^T,[-1,0,1]^T\big)$, $B=\big([1,1,0]^T,[2,0,0]^T,[0,1,1]^T\big)$. Najděte $C_{(A,B)}$, $C_{(B,A)}$ a pro $[v]_A=[1,-1,2]^T$ určete $[v]_B$ a $v$. <span class="badge src">přednáška Transformace souřadnic</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>$C_{(A,B)}=\begin{pmatrix}1&1&1\\1&0&1\\0&-1&1\end{pmatrix}$, $C_{(B,A)}=\begin{pmatrix}-1&2&-1\\1&-1&0\\1&-1&1\end{pmatrix}$, $[v]_B=[-5,2,4]^T$, $v=[-1,-1,4]^T$. Celý postup ukáže kalkulačka B (preset „přednáška 3D“).</div></details></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$[u]_A=(-2,4,1)^T$, tj. $u=-2a_1+4a_2+a_3=-2b_3+2b_1+b_2$, tedy $[u]_B=(2,1,-2)^T$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>$A=\big((1,1)^T,(-1,1)^T\big)$, $B=\big((2,\frac12)^T,(0,1)^T\big)$. Obě matice přechodu; a) $[u]_A=(1,2)^T$: $u$, $[u]_B$; b) $[v]_B=(3,0)^T$: $v$, $[v]_A$; c) $w=(0,1)^T$: $[w]_A$, $[w]_B$. <span class="badge src">cvičení 7, #3</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$C_{(A,B)}=\begin{pmatrix}\frac54&\frac12\\-\frac34&\frac12\end{pmatrix}$, $C_{(B,A)}=\begin{pmatrix}\frac12&-\frac12\\\frac34&\frac54\end{pmatrix}$. a) $u=(-1,3)^T$, $[u]_B=(-\frac12,\frac{13}4)^T$. b) $v=(6,\frac32)^T$, $[v]_A=(\frac{15}4,-\frac94)^T$. c) $[w]_A=(\frac12,\frac12)^T$, $[w]_B=(0,1)^T$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>$A=\big((1,0,1)^T,(0,1,-1)^T,(-1,0,1)^T\big)$, $B=\big((1,1,0)^T,(2,0,0)^T,(0,1,1)^T\big)$. Najděte $C_{(A,B)}$, $C_{(B,A)}$ a pro $[v]_A=(1,-1,2)^T$ určete $[v]_B$ a $v$. <span class="badge src">přednáška Transformace souřadnic</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$C_{(A,B)}=\begin{pmatrix}1&1&1\\1&0&1\\0&-1&1\end{pmatrix}$, $C_{(B,A)}=\begin{pmatrix}-1&2&-1\\1&-1&0\\1&-1&1\end{pmatrix}$, $[v]_B=(-5,2,4)^T$, $v=(-1,-1,4)^T$. Celý postup ukáže kalkulačka B (preset „přednáška 3D“).</div></details></div>
 <!--archiv:chyby-->
   <h3 id="najdi-chybu">Najdi chybu</h3>
   <p class="muted" style="font-size:15px">Tyhle chyby se na zkouškách opakují nejčastěji. Nejdřív sám najdi, kde řešení selhalo, teprve pak rozbal. Hledání cizí chyby trénuje přesně tu kontrolu, kterou potřebuješ na konci písemky.</p>
-  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>$B=([1,1],[1,-1])$, $\bar u=[3,1]$. Student: $[\bar u]_B=\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}3\\1\end{pmatrix}=[4,2]$. Kde je chyba a jak je to správně?</div>
-    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Matice se sloupci $\bar b_i$ převádí opačným směrem: $\bar u=B\,[\bar u]_B$. Musíš řešit $c_1[1,1]+c_2[1,-1]=[3,1]$: $c_1=2$, $c_2=1$. Zkouška $2[1,1]+[1,-1]=[3,1]$ ✓.</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Souřadnice $\bar u=[2,3]$ v bázi $B=([1,0],[1,1])$. Student: „$[\bar u]_B=[2,3]$, vektor už je v souřadnicích.“ Kde je chyba a jak je to správně?</div>
-    <details class="reveal"><summary>Chyba a správné řešení</summary><div>$[2,3]$ jsou souřadnice ve <b>standardní</b> bázi. $c_1[1,0]+c_2[1,1]=[2,3]$ dá $c_2=3$, $c_1=-1$, tedy $[\bar u]_B=[-1,3]$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>$B=((1,1),(1,-1))$, $\bar u=(3,1)$. Student: $[\bar u]_B=\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}3\\1\end{pmatrix}=(4,2)$. Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Matice se sloupci $\bar b_i$ převádí opačným směrem: $\bar u=B\,[\bar u]_B$. Musíš řešit $c_1(1,1)+c_2(1,-1)=(3,1)$: $c_1=2$, $c_2=1$. Zkouška $2(1,1)+(1,-1)=(3,1)$ ✓.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Souřadnice $\bar u=(2,3)$ v bázi $B=((1,0),(1,1))$. Student: „$[\bar u]_B=(2,3)$, vektor už je v souřadnicích.“ Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>$(2,3)$ jsou souřadnice ve <b>standardní</b> bázi. $c_1(1,0)+c_2(1,1)=(2,3)$ dá $c_2=3$, $c_1=-1$, tedy $[\bar u]_B=(-1,3)$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>$T_{A\to B}=\begin{pmatrix}1&1\\0&1\end{pmatrix}$. Student: $T_{B\to A}=T_{A\to B}^T=\begin{pmatrix}1&0\\1&1\end{pmatrix}$. Kde je chyba a jak je to správně?</div>
     <details class="reveal"><summary>Chyba a správné řešení</summary><div>Opačný přechod je <b>inverze</b>, ne transpozice: $T_{B\to A}=T_{A\to B}^{-1}=\begin{pmatrix}1&-1\\0&1\end{pmatrix}$. Kontrola $T_{A\to B}T_{B\to A}=I$.</div></details></div>
 <!--/archiv:chyby-->
@@ -625,7 +625,7 @@ function nullBasis(M){const {R,piv}=rrefF(M);const n=R[0].length;const free=[...
 
 const parseVec=s=>s.split(/[,;\s]+/).filter(Boolean).map(parseF);
 const colsOf=V=>V[0].map((_,i)=>V.map(v=>v[i])); // vectors -> matrix with them as columns
-const vecT=v=>'['+v.map(x=>typeof x==='object'?Ftex(x):x).join(',')+']^T';
+const vecT=v=>'('+v.map(x=>typeof x==='object'?Ftex(x):x).join(',')+')^T';
 const lc=(c,A)=>c.map((x,i)=>{x=typeof x==='object'?x:F(x);const a=F(Math.abs(x.n),x.d);return (x.n<0?'-':(i?'+':''))+(a.n===1&&a.d===1?'':Ftex(a)+'\\,')+colTex(A[i]);}).join('');
 const cTex=(x,i,name)=>{const a=F(Math.abs(x.n),x.d);return (x.n<0?'-':(i?'+':''))+(a.n===1&&a.d===1?'':Ftex(a)+'\\,')+name;};
 const colTex=v=>'\\begin{pmatrix}'+v.map(x=>typeof x==='object'?Ftex(x):x).join('\\\\')+'\\end{pmatrix}';
@@ -673,13 +673,13 @@ $('#isvg').setAttribute('viewBox','0 0 300 300');
 (function(){
   const svg=$('#bz');const st={a1:[2,1],a2:[-1,2],b1:[2,3],b2:[1,-1],v:[5,-5],showA:true,showB:false,decomp:true};
   const presets=[{a1:[2,1],a2:[-1,2],b1:[2,3],b2:[1,-1],v:[5,-5],B:true},{a1:[1,1],a2:[1,2],b1:[2,1],b2:[0,1],v:[6,3],B:true},{a1:[5,2],a2:[1,3],b1:[1,0],b2:[0,1],v:[4,-1],B:false},{a1:[1,2],a2:[-3,2],b1:[1,0],b2:[0,1],v:[5,2],B:false},{a1:[1,0],a2:[0,1],b1:[1,1],b2:[-1,1],v:[3,2],B:false}];
-  const fv=v=>'['+v.map(x=>Fstr(x)).join(', ')+']';
+  const fv=v=>'('+v.map(x=>Fstr(x)).join(', ')+')';
   let raf=0;
   function update(){
     drawScene(svg,st,{interactive:true});
     const cA=coords([st.a1,st.a2],st.v),cB=coords([st.b1,st.b2],st.v);
     const dA=st.a1[0]*st.a2[1]-st.a1[1]*st.a2[0],dB=st.b1[0]*st.b2[1]-st.b1[1]*st.b2[0];
-    let r=`<span class="k">v</span><span><b>[${st.v.join(', ')}]</b> (standardní báze)</span><span class="k">[v]_A</span><span style="color:#7aa2f7"><b>${cA?fv(cA):'—'}</b></span>`;
+    let r=`<span class="k">v</span><span><b>(${st.v.join(', ')})</b> (standardní báze)</span><span class="k">[v]_A</span><span style="color:#7aa2f7"><b>${cA?fv(cA):'—'}</b></span>`;
     if(st.showB)r+=`<span class="k">[v]_B</span><span style="color:#bb9af7"><b>${cB?fv(cB):'—'}</b></span>`;
     r+=`<span class="k">det A</span><span>${dA}${dA?'':' → A NENÍ báze'}</span>`;if(st.showB)r+=`<span class="k">det B</span><span>${dB}${dB?'':' → B NENÍ báze'}</span>`;
     $('#bzR').innerHTML=r;
@@ -760,7 +760,7 @@ $('#isvg').setAttribute('viewBox','0 0 300 300');
 })();
 
 initQuiz([
-  {q:'$A=\\big([1,0]^T,[1,1]^T\\big)$, $[v]_A=[2,3]^T$. Pak $v=$',o:['$[2,3]^T$','$[5,3]^T$','$[3,5]^T$','$[2,5]^T$'],a:1,e:'$v=2[1,0]^T+3[1,1]^T=[5,3]^T$.'},
+  {q:'$A=\\big((1,0)^T,(1,1)^T\\big)$, $[v]_A=(2,3)^T$. Pak $v=$',o:['$(2,3)^T$','$(5,3)^T$','$(3,5)^T$','$(2,5)^T$'],a:1,e:'$v=2(1,0)^T+3(1,1)^T=(5,3)^T$.'},
   {q:'Ve sloupcích matice $C_{(A,B)}$ jsou…',o:['vektory $A$ v bázi $B$','vektory $B$ v bázi $A$','vektory $A$ ve standardní bázi','vektory $B$ ve standardní bázi'],a:1,e:'$B=A\\,C_{(A,B)}$: $j$-tý sloupec jsou souřadnice $b_j$ v bázi $A$.'},
   {q:'Matice $C_{(A,B)}$ převádí…',o:['$[v]_A\\mapsto[v]_B$','$[v]_B\\mapsto[v]_A$','$v\\mapsto[v]_A$'],a:1,e:'$[v]_A=C_{(A,B)}[v]_B$ (dvě $B$ vedle sebe).'},
   {q:'$C_{(A,B)}$ spočítáš jako…',o:['$BA^{-1}$','$A^{-1}B$','$AB^{-1}$','$B^{-1}A$'],a:1,e:'Z $B=AC$ vynásob zleva $A^{-1}$.'},

@@ -309,10 +309,10 @@ table.mat.click td{cursor:pointer}
     <p>Vlastní čísla a vektory $A=\begin{pmatrix}4&-3\\2&-3\end{pmatrix}$ a vlastní čísla $A^{-1}$.</p>
     <div class="step" data-n="1">$|A-\lambda I|=\begin{vmatrix}4-\lambda&-3\\2&-3-\lambda\end{vmatrix}=(4-\lambda)(-3-\lambda)+6=\lambda^2-\lambda-6=(\lambda-3)(\lambda+2)$.</div>
     <div class="step" data-n="2">Vlastní čísla $\lambda_1=3$, $\lambda_2=-2$. Kontrola: $3+(-2)=1=\operatorname{tr}A$ ✓, $3\cdot(-2)=-6=|A|$ ✓.</div>
-    <div class="step" data-n="3">$\lambda=3$: $\left(\begin{array}{cc|c}1&-3&0\\2&-6&0\end{array}\right)\sim\left(\begin{array}{cc|c}1&-3&0\\0&0&0\end{array}\right)$ → $x=3t$, $y=t$, $v_1=[3,1]^T$.</div>
-    <div class="step" data-n="4">$\lambda=-2$: $\left(\begin{array}{cc|c}6&-3&0\\2&-1&0\end{array}\right)\sim\left(\begin{array}{cc|c}2&-1&0\\0&0&0\end{array}\right)$ → $y=2x$, $v_2=[1,2]^T$.</div>
-    <div class="step" data-n="5">Kontrola: $A[3,1]^T=[9,3]^T=3[3,1]^T$ ✓, $A[1,2]^T=[-2,-4]^T=-2[1,2]^T$ ✓.</div>
-    <div class="step final" data-n="6"><b>Výsledek:</b> $\lambda_1=3$, $v_1=t[3,1]^T$; $\lambda_2=-2$, $v_2=t[1,2]^T$ ($t\ne0$). $A^{-1}$ má vlastní čísla $\frac13$ a $-\frac12$ (stejné vektory). <span class="muted">Inverzi vůbec nepočítáš.</span></div>
+    <div class="step" data-n="3">$\lambda=3$: $\left(\begin{array}{cc|c}1&-3&0\\2&-6&0\end{array}\right)\sim\left(\begin{array}{cc|c}1&-3&0\\0&0&0\end{array}\right)$ → $x=3t$, $y=t$, $v_1=(3,1)^T$.</div>
+    <div class="step" data-n="4">$\lambda=-2$: $\left(\begin{array}{cc|c}6&-3&0\\2&-1&0\end{array}\right)\sim\left(\begin{array}{cc|c}2&-1&0\\0&0&0\end{array}\right)$ → $y=2x$, $v_2=(1,2)^T$.</div>
+    <div class="step" data-n="5">Kontrola: $A(3,1)^T=(9,3)^T=3(3,1)^T$ ✓, $A(1,2)^T=(-2,-4)^T=-2(1,2)^T$ ✓.</div>
+    <div class="step final" data-n="6"><b>Výsledek:</b> $\lambda_1=3$, $v_1=t(3,1)^T$; $\lambda_2=-2$, $v_2=t(1,2)^T$ ($t\ne0$). $A^{-1}$ má vlastní čísla $\frac13$ a $-\frac12$ (stejné vektory). <span class="muted">Inverzi vůbec nepočítáš.</span></div>
   </div>
 
   <div class="steps">
@@ -320,10 +320,10 @@ table.mat.click td{cursor:pointer}
     <p>$A=\begin{pmatrix}2&3&-3\\0&2&0\\0&3&-1\end{pmatrix}$.</p>
     <div class="step" data-n="1">Rozvoj podle 1. sloupce (dvě nuly): $$|A-\lambda I|=(2-\lambda)\begin{vmatrix}2-\lambda&0\\3&-1-\lambda\end{vmatrix}=(2-\lambda)^2(-1-\lambda).$$</div>
     <div class="step" data-n="2">Vlastní čísla: $\lambda_{1,2}=2$ (dvojnásobné), $\lambda_3=-1$. Kontrola: $2+2-1=3=\operatorname{tr}A$ ✓.</div>
-    <div class="step" data-n="3">$\lambda=2$: $A-2I=\begin{pmatrix}0&3&-3\\0&0&0\\0&3&-3\end{pmatrix}\sim\begin{pmatrix}0&1&-1\\0&0&0\\0&0&0\end{pmatrix}$ → $y=z$, $x$ volné. $v=[p,r,r]^T=p[1,0,0]^T+r[0,1,1]^T$.</div>
-    <div class="step" data-n="4">Hodnost 1, tedy <b>dva</b> nezávislé vlastní vektory: $[1,0,0]^T$, $[0,1,1]^T$ (číslo není defektní).</div>
-    <div class="step" data-n="5">$\lambda=-1$: $A+I=\begin{pmatrix}3&3&-3\\0&3&0\\0&3&0\end{pmatrix}\sim\begin{pmatrix}1&1&-1\\0&1&0\\0&0&0\end{pmatrix}$ → $y=0$, $x=z$: $v_3=[1,0,1]^T$.</div>
-    <div class="step final" data-n="6"><b>Výsledek:</b> $\lambda=2$: $p[1,0,0]^T+r[0,1,1]^T$ ($[p,r]\ne[0,0]$); $\lambda=-1$: $t[1,0,1]^T$. <span class="muted">Var. B $\begin{pmatrix}-1&3&0\\0&2&0\\-3&3&2\end{pmatrix}$: $\lambda=-1$: $[1,0,1]^T$; $\lambda=2$: $[1,1,0]^T,[0,0,1]^T$.</span></div>
+    <div class="step" data-n="3">$\lambda=2$: $A-2I=\begin{pmatrix}0&3&-3\\0&0&0\\0&3&-3\end{pmatrix}\sim\begin{pmatrix}0&1&-1\\0&0&0\\0&0&0\end{pmatrix}$ → $y=z$, $x$ volné. $v=(p,r,r)^T=p(1,0,0)^T+r(0,1,1)^T$.</div>
+    <div class="step" data-n="4">Hodnost 1, tedy <b>dva</b> nezávislé vlastní vektory: $(1,0,0)^T$, $(0,1,1)^T$ (číslo není defektní).</div>
+    <div class="step" data-n="5">$\lambda=-1$: $A+I=\begin{pmatrix}3&3&-3\\0&3&0\\0&3&0\end{pmatrix}\sim\begin{pmatrix}1&1&-1\\0&1&0\\0&0&0\end{pmatrix}$ → $y=0$, $x=z$: $v_3=(1,0,1)^T$.</div>
+    <div class="step final" data-n="6"><b>Výsledek:</b> $\lambda=2$: $p(1,0,0)^T+r(0,1,1)^T$ ($(p,r)\ne(0,0)$); $\lambda=-1$: $t(1,0,1)^T$. <span class="muted">Var. B $\begin{pmatrix}-1&3&0\\0&2&0\\-3&3&2\end{pmatrix}$: $\lambda=-1$: $(1,0,1)^T$; $\lambda=2$: $(1,1,0)^T,(0,0,1)^T$.</span></div>
   </div>
 
   <div class="steps">
@@ -331,25 +331,25 @@ table.mat.click td{cursor:pointer}
     <p>$A=\begin{pmatrix}1&1&-2\\1&1&-2\\0&0&-2\end{pmatrix}$.</p>
     <div class="step" data-n="1">Rozvoj podle 3. řádku: $|A-\lambda I|=(-2-\lambda)\begin{vmatrix}1-\lambda&1\\1&1-\lambda\end{vmatrix}=(-2-\lambda)\big((1-\lambda)^2-1\big)=(-2-\lambda)\,\lambda\,(\lambda-2)$.</div>
     <div class="step" data-n="2">$\lambda_1=0$, $\lambda_2=2$, $\lambda_3=-2$. Kontrola: součet $0=\operatorname{tr}A=1+1-2$ ✓; $0$ je vlastní číslo, protože $A$ má dva stejné řádky ($|A|=0$).</div>
-    <div class="step" data-n="3">$\lambda=0$: $\begin{pmatrix}1&1&-2\\1&1&-2\\0&0&-2\end{pmatrix}$ → $z=0$, $x=-y$: $v_1=[-1,1,0]^T$.</div>
-    <div class="step" data-n="4">$\lambda=2$: $\begin{pmatrix}-1&1&-2\\1&-1&-2\\0&0&-4\end{pmatrix}$ → $z=0$, $x=y$: $v_2=[1,1,0]^T$.</div>
-    <div class="step" data-n="5">$\lambda=-2$: $\begin{pmatrix}3&1&-2\\1&3&-2\\0&0&0\end{pmatrix}$: odečtením $2x-2y=0$ → $x=y$, pak $4x=2z$: $v_3=[1,1,2]^T$.</div>
-    <div class="step final" data-n="6"><b>Výsledek:</b> $0:[-1,1,0]^T$, $2:[1,1,0]^T$, $-2:[1,1,2]^T$. Kontrola: $A[1,1,2]^T=[-2,-2,-4]^T=-2[1,1,2]^T$ ✓.</div>
+    <div class="step" data-n="3">$\lambda=0$: $\begin{pmatrix}1&1&-2\\1&1&-2\\0&0&-2\end{pmatrix}$ → $z=0$, $x=-y$: $v_1=(-1,1,0)^T$.</div>
+    <div class="step" data-n="4">$\lambda=2$: $\begin{pmatrix}-1&1&-2\\1&-1&-2\\0&0&-4\end{pmatrix}$ → $z=0$, $x=y$: $v_2=(1,1,0)^T$.</div>
+    <div class="step" data-n="5">$\lambda=-2$: $\begin{pmatrix}3&1&-2\\1&3&-2\\0&0&0\end{pmatrix}$: odečtením $2x-2y=0$ → $x=y$, pak $4x=2z$: $v_3=(1,1,2)^T$.</div>
+    <div class="step final" data-n="6"><b>Výsledek:</b> $0:(-1,1,0)^T$, $2:(1,1,0)^T$, $-2:(1,1,2)^T$. Kontrola: $A(1,1,2)^T=(-2,-2,-4)^T=-2(1,1,2)^T$ ✓.</div>
   </div>
 
   <div class="steps">
     <div class="head"><div class="title">Příklad 4 · parametry, aby $v$ byl vlastní vektor</div><span class="badge src">zkouška 2024 1. termín, př. 7 (var. A)</span></div>
-    <p>$A=\begin{pmatrix}a&-1&2&3\\1&2&1&3\\1&-2&b&1\\2&2&-2&3\end{pmatrix}$, $v=[1,2,3,0]^T$.</p>
-    <div class="step" data-n="1">$Av=\big[a-2+6,\ 1+4+3,\ 1-4+3b,\ 2+4-6\big]^T=[a+4,\ 8,\ 3b-3,\ 0]^T$.</div>
-    <div class="step" data-n="2">Má platit $Av=\lambda[1,2,3,0]^T$. Řádek 2 je bez parametru: $8=2\lambda\Rightarrow\lambda=4$. Řádek 4: $0=0\cdot\lambda$ ✓.</div>
+    <p>$A=\begin{pmatrix}a&-1&2&3\\1&2&1&3\\1&-2&b&1\\2&2&-2&3\end{pmatrix}$, $v=(1,2,3,0)^T$.</p>
+    <div class="step" data-n="1">$Av=\big(a-2+6,\ 1+4+3,\ 1-4+3b,\ 2+4-6\big)^T=(a+4,\ 8,\ 3b-3,\ 0)^T$.</div>
+    <div class="step" data-n="2">Má platit $Av=\lambda(1,2,3,0)^T$. Řádek 2 je bez parametru: $8=2\lambda\Rightarrow\lambda=4$. Řádek 4: $0=0\cdot\lambda$ ✓.</div>
     <div class="step" data-n="3">Řádek 1: $a+4=4\Rightarrow a=0$. Řádek 3: $3b-3=12\Rightarrow b=5$.</div>
-    <div class="step final" data-n="4"><b>Výsledek:</b> $a=0$, $b=5$, $\lambda=4$. <span class="muted">Var. B ($v=[2,1,3,0]^T$): $a=8$, $b=9$, $\lambda=8$. 2025/26 1. t. #3 (tři parametry): $a=4$, $b=6$, $c=3$, $\lambda=7$.</span></div>
+    <div class="step final" data-n="4"><b>Výsledek:</b> $a=0$, $b=5$, $\lambda=4$. <span class="muted">Var. B ($v=(2,1,3,0)^T$): $a=8$, $b=9$, $\lambda=8$. 2025/26 1. t. #3 (tři parametry): $a=4$, $b=6$, $c=3$, $\lambda=7$.</span></div>
   </div>
 
   <div class="steps">
     <div class="head"><div class="title">Příklad 5 · parametr a zbylá vlastní čísla bez polynomu</div><span class="badge src">zkouška 2024 3. termín, př. 7</span></div>
-    <p>$A=\begin{pmatrix}4&a&1\\-2&1&0\\-2&0&1\end{pmatrix}$, $v=[-1,2,2]^T$. Pro které $a$ je $v$ vlastní? Najděte zbylá vlastní čísla.</p>
-    <div class="step" data-n="1">$Av=[-4+2a+2,\ 2+2,\ 2+2]^T=[2a-2,\ 4,\ 4]^T$. Řádek 2: $4=2\lambda\Rightarrow\lambda=2$ (řádek 3 souhlasí).</div>
+    <p>$A=\begin{pmatrix}4&a&1\\-2&1&0\\-2&0&1\end{pmatrix}$, $v=(-1,2,2)^T$. Pro které $a$ je $v$ vlastní? Najděte zbylá vlastní čísla.</p>
+    <div class="step" data-n="1">$Av=(-4+2a+2,\ 2+2,\ 2+2)^T=(2a-2,\ 4,\ 4)^T$. Řádek 2: $4=2\lambda\Rightarrow\lambda=2$ (řádek 3 souhlasí).</div>
     <div class="step" data-n="2">Řádek 1: $2a-2=-\lambda=-2\Rightarrow a=0$.</div>
     <div class="step" data-n="3">Pro $a=0$: $\operatorname{tr}A=6$, $|A|=4\cdot1\cdot1+1\cdot(0+2)=6$. Zbylá $\lambda_2,\lambda_3$: $2+\lambda_2+\lambda_3=6$, $2\lambda_2\lambda_3=6$ → součet 4, součin 3.</div>
     <div class="step final" data-n="4"><b>Výsledek:</b> $a=0$, $\lambda=2$; zbylá vlastní čísla $1$ a $3$ (kořeny $t^2-4t+3$). Ověření: $p(\lambda)=-(\lambda-1)(\lambda-2)(\lambda-3)$.</div>
@@ -373,22 +373,22 @@ table.mat.click td{cursor:pointer}
   <h2><span class="num">06</span>Procvičování</h2><!--archiv:odkaz-->
   <div class="box tip"><div class="lbl">Ze skutečných zkoušek</div><p style="margin:.2em 0 .4em">Tahle kapitola v archivu zkoušek 2021–2026, každý příklad s nápovědou, postupem po krocích a sebehodnocením:</p><ul><li><a href="../ILG_archiv.html#typ=eig"><b>Vlastní čísla a vektory</b></a>: 14 příkladů z písemek, byl v 13 z 22 zadání</li><li><a href="../ILG_archiv.html#typ=eigp"><b>Vlastní vektor s parametrem</b></a>: 9 příkladů z písemek, byl v 9 z 22 zadání</li><li>3 testové otázky k této kapitole: <a href="../ILG_archiv.html#testy">archiv, část Testové otázky</a></li></ul><p class="muted" style="margin:.3em 0 0;font-size:14.5px">Postup: nejdřív příklady níže, pak 2 až 3 zkouškové stejného typu v archivu. Další dny už jen v <a href="../ILG_archiv.html#denni">denní dávce</a> napřeskáčku s ostatními typy.</p></div>
 <!--/archiv:odkaz-->
-  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Je $[1,1]^T$ vlastním vektorem $\begin{pmatrix}-1&3\\2&0\end{pmatrix}$? A $[-1,1]^T$ vlastním vektorem $\begin{pmatrix}1&3\\-2&0\end{pmatrix}$? <span class="badge src">test 2024 1. t. (obě varianty)</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>První: $A[1,1]^T=[2,2]^T=2[1,1]^T$ → <b>ano</b>, $\lambda=2$. Druhý: $A[-1,1]^T=[2,2]^T$, není násobek $[-1,1]^T$ → <b>ne</b>.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Je $(1,1)^T$ vlastním vektorem $\begin{pmatrix}-1&3\\2&0\end{pmatrix}$? A $(-1,1)^T$ vlastním vektorem $\begin{pmatrix}1&3\\-2&0\end{pmatrix}$? <span class="badge src">test 2024 1. t. (obě varianty)</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>První: $A(1,1)^T=(2,2)^T=2(1,1)^T$ → <b>ano</b>, $\lambda=2$. Druhý: $A(-1,1)^T=(2,2)^T$, není násobek $(-1,1)^T$ → <b>ne</b>.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Vlastní čísla a vektory $\begin{pmatrix}3&0\\8&-1\end{pmatrix}$ a $\begin{pmatrix}1&4\\-1&5\end{pmatrix}$. <span class="badge src">cvičení 9, #1a, #5</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>První (trojúhelníková): $\lambda=3$, $[1,2]^T$; $\lambda=-1$, $[0,1]^T$. Druhá: $\lambda=3$ dvojnásobné, jen $[2,1]^T$ (defektní).</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>$A$ má vlastní čísla $2$ a $-1$ (vektory $[1,1]^T$, $[4,1]^T$). Jaká vlastní čísla mají $A+I$, $A^2$, $A^{-1}$? <span class="badge src">cvičení 9, #3</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>První (trojúhelníková): $\lambda=3$, $(1,2)^T$; $\lambda=-1$, $(0,1)^T$. Druhá: $\lambda=3$ dvojnásobné, jen $(2,1)^T$ (defektní).</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l1">Základ</span>$A$ má vlastní čísla $2$ a $-1$ (vektory $(1,1)^T$, $(4,1)^T$). Jaká vlastní čísla mají $A+I$, $A^2$, $A^{-1}$? <span class="badge src">cvičení 9, #3</span></div>
     <details class="reveal"><summary>Výsledek</summary><div>$A+I$: $3,0$; $A^2$: $4,1$; $A^{-1}$: $\frac12,-1$. Vlastní vektory stejné.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Vlastní čísla a vektory $A=\begin{pmatrix}-4&-2\\3&3\end{pmatrix}$ a vlastní čísla $A^{-1}$. <span class="badge src">zkouška 2024 předt. #5, var. B</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>$\lambda^2+\lambda-6=(\lambda-2)(\lambda+3)$. $\lambda=2$: $[1,-3]^T$; $\lambda=-3$: $[-2,1]^T$. $A^{-1}$: $\frac12$, $-\frac13$.</div></details></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$\lambda^2+\lambda-6=(\lambda-2)(\lambda+3)$. $\lambda=2$: $(1,-3)^T$; $\lambda=-3$: $(-2,1)^T$. $A^{-1}$: $\frac12$, $-\frac13$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Vlastní čísla a vektory $\begin{pmatrix}2&1&0\\0&1&0\\1&1&1\end{pmatrix}$. <span class="badge src">zkouška 2025/26 předt. #6, var. A</span></div>
     <details class="reveal"><summary>Nápověda</summary><div>Rozvoj podle 2. řádku: $(1-\lambda)\cdot\begin{vmatrix}2-\lambda&0\\1&1-\lambda\end{vmatrix}$.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>$p=-(\lambda-1)^2(\lambda-2)$. $\lambda=1$ (dvojnásobné): $[-1,1,0]^T$, $[0,0,1]^T$; $\lambda=2$: $[1,0,1]^T$.</div></details></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$p=-(\lambda-1)^2(\lambda-2)$. $\lambda=1$ (dvojnásobné): $(-1,1,0)^T$, $(0,0,1)^T$; $\lambda=2$: $(1,0,1)^T$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Vlastní čísla a vektory $\begin{pmatrix}4&0&1\\1&3&1\\0&0&3\end{pmatrix}$. <span class="badge src">zkouška 2025/26 předt. #6, var. B</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>$p=-(\lambda-3)^2(\lambda-4)$. $\lambda=3$: $[0,1,0]^T$, $[-1,0,1]^T$; $\lambda=4$: $[1,1,0]^T$.</div></details></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$p=-(\lambda-3)^2(\lambda-4)$. $\lambda=3$: $(0,1,0)^T$, $(-1,0,1)^T$; $\lambda=4$: $(1,1,0)^T$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Vlastní čísla a vektory $\begin{pmatrix}2&0&0\\2&1&-2\\2&1&-2\end{pmatrix}$. <span class="badge src">zkouška 2025/26 2. t. #7, var. B</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>$p=-\lambda(\lambda-2)(\lambda+1)$. $\lambda=0$: $[0,2,1]^T$; $\lambda=2$: $[3,2,2]^T$; $\lambda=-1$: $[0,1,1]^T$.</div></details></div>
-  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Pro které $a,b,c$ je $v=[1,2,1,2]^T$ vlastním vektorem $\begin{pmatrix}3&a&1&2\\1&2&-1&2\\-1&6&b&1\\2&-1&c&2\end{pmatrix}$? <span class="badge src">zkouška 2025/26 1. t. #3, var. B</span></div>
+    <details class="reveal"><summary>Výsledek</summary><div>$p=-\lambda(\lambda-2)(\lambda+1)$. $\lambda=0$: $(0,2,1)^T$; $\lambda=2$: $(3,2,2)^T$; $\lambda=-1$: $(0,1,1)^T$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Pro které $a,b,c$ je $v=(1,2,1,2)^T$ vlastním vektorem $\begin{pmatrix}3&a&1&2\\1&2&-1&2\\-1&6&b&1\\2&-1&c&2\end{pmatrix}$? <span class="badge src">zkouška 2025/26 1. t. #3, var. B</span></div>
     <details class="reveal"><summary>Nápověda</summary><div>Řádek 2 je bez parametru: $1+4-1+4=8=2\lambda$.</div></details>
     <details class="reveal"><summary>Výsledek</summary><div>$\lambda=4$; $a=-2$, $b=-9$, $c=4$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Matice $\begin{pmatrix}10&0&7&-7\\4&5&2&-2\\16&4&15&-8\\30&4&26&-19\end{pmatrix}$ má vlastní čísla $3$, $-4$, $5$. Dopočítejte čtvrté. <span class="badge src">cvičení 9, #10</span></div>
@@ -396,8 +396,8 @@ table.mat.click td{cursor:pointer}
 <!--archiv:chyby-->
   <h3 id="najdi-chybu">Najdi chybu</h3>
   <p class="muted" style="font-size:15px">Tyhle chyby se na zkouškách opakují nejčastěji. Nejdřív sám najdi, kde řešení selhalo, teprve pak rozbal. Hledání cizí chyby trénuje přesně tu kontrolu, kterou potřebuješ na konci písemky.</p>
-  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Student: „Vlastní vektory k $\lambda=3$ jsou $t[1,2]^T$, $t\in\mathbb R$.“ Kde je chyba a jak je to správně?</div>
-    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Nulový vektor <b>není</b> vlastní vektor. Správně $t[1,2]^T$, $t\ne0$. Na zkoušce se za chybějící $t\ne0$ strhává.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Student: „Vlastní vektory k $\lambda=3$ jsou $t(1,2)^T$, $t\in\mathbb R$.“ Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Nulový vektor <b>není</b> vlastní vektor. Správně $t(1,2)^T$, $t\ne0$. Na zkoušce se za chybějící $t\ne0$ strhává.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>$A$ je regulární a má vlastní číslo $2$. Student: „$A^{-1}$ má vlastní číslo $-2$ a $A+3I$ vlastní číslo $6$.“ Kde je chyba a jak je to správně?</div>
     <details class="reveal"><summary>Chyba a správné řešení</summary><div>Z $A\bar v=2\bar v$ plyne $A^{-1}\bar v=\tfrac12\bar v$ a $(A+3I)\bar v=(2+3)\bar v$. Správně $\tfrac12$ a $5$, vlastní vektor zůstává stejný.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Vlastní čísla $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$. Student: „$|A|-\lambda=3-\lambda=0$, tedy $\lambda=3$.“ Kde je chyba a jak je to správně?</div>
@@ -618,7 +618,7 @@ function nullBasis(M){const {R,piv}=rrefF(M);const n=R[0].length;const free=[...
     const L=v.reduce((l,x)=>l*x.d/gcd(l,x.d),1);let w=v.map(x=>x.n*L/x.d);const g=w.reduce((a,b)=>gcd(a,Math.abs(b)),0)||1;w=w.map(x=>x/g);return w;});}
 
 const parseVec=s=>s.split(/[,;\s]+/).filter(Boolean).map(parseF);
-const vecT=v=>'['+v.map(x=>typeof x==='object'?Ftex(x):x).join(',')+']^T';
+const vecT=v=>'('+v.map(x=>typeof x==='object'?Ftex(x):x).join(',')+')^T';
 /* ---- polynomials in lambda: arrays of F, index = power ---- */
 const pTrim=p=>{p=p.slice();while(p.length>1&&Fz(p[p.length-1]))p.pop();return p;};
 const pAdd=(p,q)=>pTrim(Array.from({length:Math.max(p.length,q.length)},(_,i)=>Fadd(p[i]||F(0),q[i]||F(0))));
@@ -676,7 +676,7 @@ function factTex(p){const {roots,rest}=pRoots(p);const lead=p[p.length-1];let s=
     const cross=x[0]*y[1]-x[1]*y[0];const ny=Math.hypot(...y);const aligned=all||ny<1e-9||Math.abs(cross)/(R*Math.max(ny,1e-9))<0.035;
     const lam=ny<1e-9?0:(x[0]*y[0]+x[1]*y[1])/(R*R);
     const fmtL=v=>fmt(v);
-    $('#evR').innerHTML=`<span class="k">p(λ)</span><span>${pl2(E.tr,E.det)}</span><span class="k">tr A, |A|</span><span>${fmt(E.tr)}, ${fmt(E.det)}</span><span class="k">diskriminant</span><span>${fmt(E.D)}</span><span class="k">vlastní čísla</span><span><b>${E.vals.length?E.vals.map(fmtL).join(', '):'žádná reálná (komplexní pár)'}</b></span><span class="k">vl. vektory</span><span>${all?'každý nenulový vektor':(E.vecs||[]).map(v=>v?'['+niceV(v).map(fmt).join(', ')+']':'—').join(', ')||'—'}</span><span class="k">x · Ax</span><span>úhel ${fmt(Math.abs(Math.atan2(cross,x[0]*y[0]+x[1]*y[1])*180/Math.PI))}°</span>`;
+    $('#evR').innerHTML=`<span class="k">p(λ)</span><span>${pl2(E.tr,E.det)}</span><span class="k">tr A, |A|</span><span>${fmt(E.tr)}, ${fmt(E.det)}</span><span class="k">diskriminant</span><span>${fmt(E.D)}</span><span class="k">vlastní čísla</span><span><b>${E.vals.length?E.vals.map(fmtL).join(', '):'žádná reálná (komplexní pár)'}</b></span><span class="k">vl. vektory</span><span>${all?'každý nenulový vektor':(E.vecs||[]).map(v=>v?'('+niceV(v).map(fmt).join(', ')+')':'—').join(', ')||'—'}</span><span class="k">x · Ax</span><span>úhel ${fmt(Math.abs(Math.atan2(cross,x[0]*y[0]+x[1]*y[1])*180/Math.PI))}°</span>`;
     const st=$('#evSt');if(aligned){st.className='status good';st.textContent=`x leží na vlastním směru: Ax = ${fmt(lam)}·x, tedy λ = ${fmt(lam)}.`;}else{st.className='status';st.textContent=E.vals.length?'Otáčej x, dokud Ax nebude ležet na stejné přímce (žluté čárkované přímky jsou vlastní směry).':'Žádný reálný směr se nezachová: Ax je vždy pootočený.';}
   }
   let drag=false;svg.addEventListener('pointerdown',e=>{if(e.target.closest('.handle')){drag=true;svg.setPointerCapture(e.pointerId);}});
@@ -702,7 +702,7 @@ function factTex(p){const {roots,rest}=pRoots(p);const lead=p[p.length-1];let s=
       h+=`<div class="evblk"><div class="h">3.${k+1} · $\\lambda=${Ftex(o.r)}$: řešíme $(A${o.r.n<0?'+':'-'}${Ftex(F(Math.abs(o.r.n),o.r.d))}I)v=o$</div><div class="chain"><span>$${augTex(aug)}$</span>${steps.map(s=>`<span class="lab">∼<br>${s.label}</span><span>$${augTex(s.M)}$</span>`).join('')}</div>
         hodnost $${rk}$ → $${n}-${rk}=${NB.length}$ nezávislý${NB.length>1?'ch':''} vlastní vektor${NB.length>1?'y':''}: ${NB.map(v=>'$'+vecT(v)+'$').join(', ')}${o.m>NB.length?` <b style="color:var(--past)">(defektní: násobnost ${o.m}, ale jen ${NB.length} vektor)</b>`:''}<br>
         <span class="muted">Kontrola: ${NB.map(v=>{const Av=mmul(A,v.map(x=>[x])).map(r=>r[0]);return `$A${vecT(v)}=${vecT(Av)}=${Ftex(o.r)}\\cdot${vecT(v)}$ ✓`;}).join(', ')}</span></div>`;
-      sm+=`<span class="k">λ = ${Fstr(o.r)}</span><span>${NB.map(v=>'['+v.join(', ')+']').join(', ')}${o.m>1?' (×'+o.m+')':''}</span>`;});
+      sm+=`<span class="k">λ = ${Fstr(o.r)}</span><span>${NB.map(v=>'('+v.join(', ')+')').join(', ')}${o.m>1?' (×'+o.m+')':''}</span>`;});
     sm+=`<span class="k">tr A, |A|</span><span>${Fstr(tr)}, ${Fstr(dt)}</span></div>`;
     const diag=roots.length&&realRest===0&&roots.every(o=>{const B=A.map((r,i)=>r.map((x,j)=>i===j?Fsub(x,o.r):x));return nullBasis(B).length===o.m;});
     sm+=`<div class="status ${diag?'good':'warn'}">${diag?'Matice je diagonalizovatelná ('+n+(n<5?' nezávislé vlastní vektory':' nezávislých vlastních vektorů')+').':(realRest?'Matice nemá všechna vlastní čísla racionální/reálná.':'Matice je defektní, nelze ji diagonalizovat.')}</div>`;
@@ -716,7 +716,7 @@ function factTex(p){const {roots,rest}=pRoots(p);const lead=p[p.length-1];let s=
   const types=[{id:'is',name:'Je v vlastní vektor?'},{id:'e2',name:'Vlastní čísla 2×2'},{id:'vec',name:'Vlastní vektor k λ'},{id:'par',name:'Parametr a'},{id:'der',name:'A², A⁻¹, A + cI'}];
   let cur='e2',prob=null,streak=0,answered=false;
   types.forEach(t=>{const b=document.createElement('button');b.className='typebtn';b.textContent=t.name;b.dataset.id=t.id;b.onclick=()=>{cur=t.id;newProb();};$('#gtypes').appendChild(b);});
-  const rv=(n,a=-3,b=3)=>Array.from({length:n},()=>rnd(a,b));const vt=v=>'['+v.join(',')+']^T';
+  const rv=(n,a=-3,b=3)=>Array.from({length:n},()=>rnd(a,b));const vt=v=>'('+v.join(',')+')^T';
   const mT=M=>'\\begin{pmatrix}'+M.map(r=>r.map(x=>typeof x==='object'?Ftex(x):x).join('&')).join('\\\\')+'\\end{pmatrix}';
   const imul=(M,v)=>M.map(r=>r.reduce((s,x,j)=>s+x*v[j],0));
   const fromPD=(P,D)=>{const Pi=gjAll(P).inv;return mmul(mmul(P,D.map((d,i)=>D.map((_,j)=>i===j?d:0))),Pi).map(r=>r.map(x=>x.n/x.d));};
