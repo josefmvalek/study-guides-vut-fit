@@ -625,7 +625,7 @@ function captureTrainer(){
 /* ---------- navigace ---------- */
 function rootPrefix(){const p=PAGE.split('/');if(PAGE==='home'||PAGE==='opakovani')return '';if(p.length===2&&/^\d+$/.test(p[1]))return '../../';return '../';}
 const ROOTP=rootPrefix();
-function pageLabel(){const p=PAGE.split('/');if(PAGE==='opakovani')return 'Trénink';if(p.length===1)return '';if(p[1]==='trenazer')return 'Trenažér zkoušky';if(p[1]==='tahak')return 'Tahák';const k=(CAT[p[0]]||[]).find(x=>x[0]===+p[1]);return k?k[0]+' · '+k[1]:'';}
+function pageLabel(){const p=PAGE.split('/');if(PAGE==='opakovani')return 'Trénink';if(p.length===1)return '';const EXTRA={trenazer:'Trenažér zkoušky',tahak:'Tahák',archiv:'Archiv zkoušek',karty:'Kartičky',dilna:'Dílna důkazů'};if(EXTRA[p[1]])return EXTRA[p[1]];const k=(CAT[p[0]]||[]).find(x=>x[0]===+p[1]);return k?k[0]+' · '+k[1]:'';}
 function navPanelHTML(sel){
   const due=rvDue().concat(srDue(null,Date.now()+1));
   const subj=ORDER.map(s=>{const st=subjStats(s),d=due.filter(c=>c.s===s).length;return `<button type="button" class="pp-ns${s===sel?' on':''}" data-s="${s}" style="--pc:${SUBJ[s].c}"><b>${s}</b><span>${esc(SUBJ[s].name)}</span><i>${st.pct} %${d?' · '+d+' k opakování':''}</i></button>`;}).join('');
