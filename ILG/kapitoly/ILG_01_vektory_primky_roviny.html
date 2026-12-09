@@ -154,6 +154,7 @@ table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppe
   .card,.box,.steps,.prob,.viz,.hero,.quiz .qitem{box-shadow:none;background:#fff}
   section{break-inside:avoid-page}
 }
+ol.kroky{margin:.3em 0;padding-left:1.4em}ol.kroky>li{margin:.45em 0;padding-left:.2em}ol.kroky>li::marker{color:var(--postup);font-weight:700}ol.kroky .pr{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -473,60 +474,71 @@ table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppe
   <h2><span class="num">06</span>Procvičování</h2><!--archiv:odkaz-->
   <div class="box tip"><div class="lbl">Ze skutečných zkoušek</div><p style="margin:.2em 0 .4em">Tahle kapitola v archivu zkoušek 2021–2026, každý příklad s nápovědou, postupem po krocích a sebehodnocením:</p><ul><li><a href="../ILG_archiv.html#typ=geo"><b>Analytická geometrie</b></a>: 7 příkladů z písemek, byl v 6 z 22 zadání</li><li>18 testových otázek k této kapitole: <a href="../ILG_archiv.html#testy">archiv, část Testové otázky</a></li></ul><p class="muted" style="margin:.3em 0 0;font-size:14.5px">Postup: nejdřív příklady níže, pak 2 až 3 zkouškové stejného typu v archivu. Další dny už jen v <a href="../ILG_archiv.html#denni">denní dávce</a> napřeskáčku s ostatními typy.</p></div>
 <!--/archiv:odkaz-->
-  <p class="muted">Řešení odkrývej postupně: nejdřív nápověda, pak postup, nakonec výsledek.</p>
+  <p class="muted">Nejdřív počítej sám. Když se zasekneš, otevři nápovědu. Výsledek si porovnej, a pokud nesedí, projdi řešení krok za krokem: u každého kroku je, <b>co</b> se dělá a <b>proč</b>.</p>
 
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Určete $\|v\|$ pro $v=(-1,3,-2)$. <span class="badge src">test 2024 předtermín</span></div>
-    <details class="reveal"><summary>Nápověda</summary><div>Součet čtverců složek, pak odmocnina.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>$\sqrt{1+9+4}=\sqrt{14}$</div></details>
+    <details class="reveal"><summary>Nápověda</summary><div>Délka vektoru: součet čtverců složek, pak odmocnina.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$\|v\|=\sqrt{14}$</div></details>
+    <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Vzorec.</b> Délka (norma) vektoru $v=(v_1,v_2,v_3)$ je $\|v\|=\sqrt{v_1^2+v_2^2+v_3^2}$. Je to Pythagorova věta v prostoru.</li><li><b>Umocni každou složku.</b> $(-1)^2=1$, $3^2=9$, $(-2)^2=4$. Po umocnění zmizí znaménka minus, proto délka nikdy nevyjde záporná.</li><li><b>Sečti a odmocni.</b> $1+9+4=14$, tedy $\|v\|=\sqrt{14}\approx3{,}74$. Odmocninu necháváme v přesném tvaru, $14$ nemá žádný čtverec, který by šel vytknout.</li></ol></div></details>
   </div>
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Jsou $u=(1,2,5)$ a $v=(-2,-1,1)$ ortogonální? A co $u=(1,2,4)$, $v=(-2,-1,1)$? <span class="badge src">test 2024 2. termín (obě varianty)</span></div>
-    <details class="reveal"><summary>Postup</summary><div>Spočítej $u\cdot v$ a porovnej s nulou.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>$-2-2+5=1\ne0$ → <b>ne</b>. Druhá varianta: $-2-2+4=0$ → <b>ano</b>.</div></details>
+    <details class="reveal"><summary>Nápověda</summary><div>Kolmé (ortogonální) jsou právě tehdy, když je skalární součin nula.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>První dvojice: $u\cdot v=1\ne0$, <b>ne</b>. Druhá: $u\cdot v=0$, <b>ano</b>.</div></details>
+    <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Kritérium.</b> Vektory jsou ortogonální (kolmé) právě tehdy, když $u\cdot v=0$.</li><li><b>Skalární součin první dvojice</b> = násob složky na stejných místech a sečti: $u\cdot v=1\cdot(-2)+2\cdot(-1)+5\cdot1=-2-2+5=1$.</li><li><b>Závěr.</b> $1\ne0$, takže $u=(1,2,5)$ a $v=(-2,-1,1)$ kolmé <b>nejsou</b>.</li><li><b>Druhá dvojice.</b> $1\cdot(-2)+2\cdot(-1)+4\cdot1=-2-2+4=0$, takže $u=(1,2,4)$ a $v$ kolmé <b>jsou</b>. Liší se jen jedna složka, a výsledek je opačný. Na testu proto počítej pečlivě.</li></ol></div></details>
   </div>
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Tvoří $u=(1,2)$, $v=(-2,-1)$ ortogonální bázi $V_2(\mathbb R)$? <span class="badge src">test 2024 3. termín</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>$u\cdot v=-2-2=-4\ne0$ → <b>ne</b>, nejsou kolmé (bázi sice tvoří, ale ne ortogonální).</div></details>
+    <details class="reveal"><summary>Nápověda</summary><div>Musí platit dvě věci: je to báze, a vektory jsou navzájem kolmé.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div><b>Ne.</b> Bázi tvoří ($\det=3\ne0$), ale $u\cdot v=-4\ne0$, nejsou kolmé.</div></details>
+    <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Co znamená ortogonální báze.</b> Musí to být báze a zároveň musí být každé dva její vektory kolmé.</li><li><b>Je to báze?</b> Dva vektory v $V_2$ tvoří bázi, když nejsou násobky jeden druhého. Ověř determinantem: $\begin{vmatrix}1&2\\-2&-1\end{vmatrix}=1\cdot(-1)-2\cdot(-2)=-1+4=3\ne0$, takže báze to <b>je</b>.</li><li><b>Jsou kolmé?</b> $u\cdot v=1\cdot(-2)+2\cdot(-1)=-4\ne0$, kolmé <b>nejsou</b>.</li><li><b>Závěr.</b> Báze ano, ale ortogonální ne. Odpověď na otázku je tedy <b>ne</b>.</li></ol></div></details>
   </div>
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Leží bod $B=[4,-2,2]$ na přímce $p: x=-1+t,\ y=3-t,\ z=1+2t$? <span class="badge src">test 2025/26 předtermín, var. B</span></div>
-    <details class="reveal"><summary>Postup</summary><div>Z $x$: $4=-1+t\Rightarrow t=5$. Pak $y=3-5=-2$ ✓, $z=1+10=11\ne2$.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div><b>Ne.</b> Pozor, $x$ i $y$ sedí, chyba je až v $z$.</div></details>
+    <details class="reveal"><summary>Nápověda</summary><div>Najdi $t$ z jedné souřadnice a ověř, že stejné $t$ sedí i ve zbylých dvou.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div><b>Ne.</b> Z $x$ vyjde $t=5$, $y$ sedí, ale $z=11\ne2$.</div></details>
+    <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Myšlenka.</b> Bod leží na přímce, když existuje <b>jedno</b> $t$, které dá najednou všechny tři jeho souřadnice.</li><li><b>Najdi $t$ z první souřadnice.</b> Rovnice pro $x$: $4=-1+t$, tedy $t=5$.</li><li><b>Ověř $y$.</b> Dosaď $t=5$: $y=3-5=-2$. Bod $B$ má $y=-2$, takže souhlasí ✓.</li><li><b>Ověř $z$.</b> $z=1+2\cdot5=11$, ale bod $B$ má $z=2$. Nesouhlasí ✗.</li><li><b>Závěr.</b> Neexistuje $t$, které by sedělo ve všech souřadnicích, takže bod na přímce <b>neleží</b>. Pozor: kdo ověří jen $x$ a $y$, odpoví špatně.</li></ol></div></details>
   </div>
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Určete $c$ tak, aby $a=(-2,3,c)$ a $b=(5,c,-8)$ byly kolmé. <span class="badge src">cvičení 6, př. 4</span></div>
-    <details class="reveal"><summary>Postup</summary><div>$-10+3c-8c=-10-5c=0$.</div></details>
+    <details class="reveal"><summary>Nápověda</summary><div>Kolmé $\iff$ skalární součin je nula. Vyjde jedna rovnice pro $c$.</div></details>
     <details class="reveal"><summary>Výsledek</summary><div>$c=-2$</div></details>
+    <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Podmínka kolmosti.</b> $a\perp b\iff a\cdot b=0$.</li><li><b>Skalární součin s neznámou.</b> $a\cdot b=(-2)\cdot5+3\cdot c+c\cdot(-8)=-10+3c-8c=-10-5c$.</li><li><b>Polož rovno nule.</b> $-10-5c=0\Rightarrow -5c=10\Rightarrow c=-2$.</li><li><b>Kontrola.</b> $a=(-2,3,-2)$, $b=(5,-2,-8)$: $a\cdot b=-10-6+16=0$ ✓.</li></ol></div></details>
   </div>
 
   <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Na přímce $p: x=1-t,\ y=2+3t,\ z=3-2t$ najděte bod nejblíže bodu $A=[0,3,-9]$. <span class="badge src">zkouška 2024 1. termín, př. 4</span></div>
-    <details class="reveal"><summary>Nápověda</summary><div>$s=(-1,3,-2)$. Sestav $X(t)-A$ a vynásob skalárně s $s$.</div></details>
-    <details class="reveal"><summary>Postup</summary><div>$X(t)-A=(1-t,\ -1+3t,\ 12-2t)$.<br>$(X-A)\cdot s=-(1-t)+3(-1+3t)-2(12-2t)=14t-28=0\Rightarrow t=2$.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>$X=[-1,8,-1]$, vzdálenost $\|(-1,5,8)\|=\sqrt{90}=3\sqrt{10}$. Kontrola: $1+15-16=0$ ✓.</div></details>
+    <details class="reveal"><summary>Nápověda</summary><div>Obecný bod přímky $X(t)$ a směr $s$ (čísla u $t$). Nejbližší bod je tam, kde $(X(t)-A)\perp s$.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$X=[-1,8,-1]$, vzdálenost $3\sqrt{10}$.</div></details>
+    <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Obecný bod a směr přímky.</b> Z rovnic $x=1-t,\ y=2+3t,\ z=3-2t$ je každý bod přímky $X(t)=[1-t,\ 2+3t,\ 3-2t]$. Koeficienty u $t$ tvoří směrový vektor $s=(-1,3,-2)$.</li><li><b>Proč kolmice.</b> Nejkratší spojnice bodu s přímkou je kolmá na přímku. Hledáme tedy $t$, pro které $(X(t)-A)\cdot s=0$.</li><li><b>Spojnice po složkách.</b> Od každé souřadnice $X(t)$ odečti souřadnici $A=[0,3,-9]$: $X(t)-A=(1-t-0,\ 2+3t-3,\ 3-2t-(-9))=(1-t,\ -1+3t,\ 12-2t)$.</li><li><b>Skalární součin se směrem.</b> První složka krát první, druhá krát druhá, třetí krát třetí: $(-1)(1-t)+3(-1+3t)+(-2)(12-2t)=-1+t-3+9t-24+4t=14t-28$.</li><li><b>Vyřeš rovnici.</b> $14t-28=0\Rightarrow t=2$.</li><li><b>Dosaď $t=2$ do obecného bodu.</b> $X=X(2)=[1-2,\ 2+6,\ 3-4]=[-1,8,-1]$.</li><li><b>Vzdálenost = délka spojnice.</b> $X-A=(-1-0,\ 8-3,\ -1+9)=(-1,5,8)$, $\ \|X-A\|=\sqrt{1+25+64}=\sqrt{90}=3\sqrt{10}$ (protože $90=9\cdot10$).</li><li><b>Kontrola kolmosti.</b> $(-1,5,8)\cdot(-1,3,-2)=1+15-16=0$ ✓</li></ol></div></details>
   </div>
   <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Na přímce $p: x=5+2t,\ y=-4-t,\ z=3+t$ najděte bod nejblíže bodu $B=[3,1,0]$. <span class="badge src">cvičení 6, př. 7</span></div>
-    <details class="reveal"><summary>Postup</summary><div>$X-B=(2+2t,\ -5-t,\ 3+t)$, $\ \cdot(2,-1,1)=4+4t+5+t+3+t=6t+12=0\Rightarrow t=-2$.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>$X=[1,-2,1]$, vzdálenost $\|(-2,-3,1)\|=\sqrt{14}$.</div></details>
+    <details class="reveal"><summary>Nápověda</summary><div>Stejně jako předchozí: $X(t)$, $s$, podmínka $(X(t)-B)\cdot s=0$.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$X=[1,-2,1]$, vzdálenost $\sqrt{14}$.</div></details>
+    <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Obecný bod a směr.</b> $X(t)=[5+2t,\ -4-t,\ 3+t]$, směr $s=(2,-1,1)$ (koeficienty u $t$; u $-t$ je to $-1$).</li><li><b>Spojnice s bodem $B=[3,1,0]$.</b> $X(t)-B=(5+2t-3,\ -4-t-1,\ 3+t-0)=(2+2t,\ -5-t,\ 3+t)$.</li><li><b>Podmínka kolmosti.</b> $(X(t)-B)\cdot s=2(2+2t)+(-1)(-5-t)+1\cdot(3+t)=4+4t+5+t+3+t=6t+12$.</li><li><b>Rovnice.</b> $6t+12=0\Rightarrow t=-2$. Záporné $t$ je v pořádku, jen jdeme po přímce opačným směrem.</li><li><b>Bod.</b> $X=X(-2)=(5-4,\ -4+2,\ 3-2)=(1,-2,1)$.</li><li><b>Vzdálenost.</b> $X-B=(1-3,\ -2-1,\ 1-0)=(-2,-3,1)$, $\ \|X-B\|=\sqrt{4+9+1}=\sqrt{14}$.</li><li><b>Kontrola.</b> $(-2,-3,1)\cdot(2,-1,1)=-4+3+1=0$ ✓</li></ol></div></details>
   </div>
   <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Určete úhel vektorů $u=(1,0,1)$, $v=(0,1,1)$. <span class="badge src">cvičení 6, př. 2</span></div>
-    <details class="reveal"><summary>Výsledek</summary><div>$\cos\varphi=\dfrac{1}{\sqrt2\sqrt2}=\dfrac12\Rightarrow\varphi=60^\circ$.</div></details>
+    <details class="reveal"><summary>Nápověda</summary><div>$\cos\varphi=\dfrac{u\cdot v}{\|u\|\,\|v\|}$.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$\varphi=60^\circ$</div></details>
+    <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Vzorec.</b> $\cos\varphi=\dfrac{u\cdot v}{\|u\|\,\|v\|}$, kde $0^\circ\le\varphi\le180^\circ$.</li><li><b>Skalární součin.</b> $u\cdot v=1\cdot0+0\cdot1+1\cdot1=1$.</li><li><b>Délky.</b> $\|u\|=\sqrt{1+0+1}=\sqrt2$, $\ \|v\|=\sqrt{0+1+1}=\sqrt2$.</li><li><b>Dosaď.</b> $\cos\varphi=\dfrac{1}{\sqrt2\cdot\sqrt2}=\dfrac12$.</li><li><b>Úhel.</b> $\cos\varphi=\tfrac12$ platí pro $\varphi=60^\circ$ (tabulková hodnota).</li></ol></div></details>
   </div>
   <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Napište rovnici osy úsečky $AB$, $A=[2,1]$, $B=[4,7]$. <span class="badge src">cvičení 1, př. 5</span></div>
     <details class="reveal"><summary>Nápověda</summary><div>Osa prochází středem $AB$ a je na $AB$ kolmá, takže $\vec{AB}$ je její normála.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>Střed $[3,4]$, normála $(2,6)\sim(1,3)$: $x+3y+c=0$, $3+12+c=0$ → $x+3y-15=0$.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$x+3y-15=0$</div></details>
+    <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Co je osa úsečky.</b> Přímka, která prochází <b>středem</b> úsečky a je na ni <b>kolmá</b>.</li><li><b>Střed.</b> Průměr souřadnic: $S=\left(\tfrac{2+4}{2},\ \tfrac{1+7}{2}\right)=(3,4)$.</li><li><b>Normálový vektor.</b> Vektor úsečky je $B-A=(4-2,\ 7-1)=(2,6)$. Osa je na něj kolmá, takže $(2,6)$ je <b>normála</b> osy. Zkrátíme dvojkou na $n=(1,3)$, směr se nezmění.</li><li><b>Obecná rovnice.</b> S normálou $(a,b)$ má přímka rovnici $ax+by+c=0$, tady $x+3y+c=0$.</li><li><b>Dopočítej $c$ dosazením středu.</b> $3+3\cdot4+c=0\Rightarrow c=-15$.</li><li><b>Kontrola.</b> Dosaď $A$ a $B$ do levé strany: $2+3-15=-10$ a $4+21-15=10$. Stejná velikost, opačné znaménko: oba body jsou stejně daleko, každý na jiné straně ✓.</li></ol></div></details>
   </div>
   <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Jaký geometrický objekt je $\langle(2,-4,6),(-1,2,-3)\rangle$? A $\langle(1,0,0),(0,1,1)\rangle$?</div>
-    <details class="reveal"><summary>Výsledek</summary><div>První: $(2,-4,6)=-2\cdot(-1,2,-3)$ → jen <b>přímka</b> počátkem. Druhý: nejsou násobky → <b>rovina</b> počátkem.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>První: <b>přímka</b> počátkem. Druhý: <b>rovina</b> počátkem.</div></details>
+    <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Co je lineární obal.</b> $\langle u,v\rangle$ jsou všechny kombinace $\alpha u+\beta v$. Když jsou $u,v$ násobky, dostaneš jen přímku. Když nejsou, rovinu. Obal vždy prochází počátkem ($\alpha=\beta=0$).</li><li><b>První obal.</b> Je $(2,-4,6)$ násobkem $(-1,2,-3)$? Zkus $k=-2$: $-2\cdot(-1,2,-3)=(2,-4,6)$ ✓. Druhý vektor nic nového nepřidá, obal je <b>přímka</b> počátkem se směrem $(-1,2,-3)$.</li><li><b>Druhý obal.</b> $(1,0,0)$ a $(0,1,1)$: kdyby $(0,1,1)=k(1,0,0)$, muselo by být $1=k\cdot0$, což nejde. Nejsou násobky, obal je <b>rovina</b> počátkem.</li></ol></div></details>
   </div>
 
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Najděte obecnou rovnici roviny bodů $A=[1,0,0]$, $B=[0,2,0]$, $C=[0,0,3]$ a vzdálenost počátku od ní.</div>
     <details class="reveal"><summary>Nápověda</summary><div>Normála $n=(B-A)\times(C-A)$.</div></details>
-    <details class="reveal"><summary>Postup</summary><div>$u=(-1,2,0)$, $v=(-1,0,3)$, $u\times v=(6,3,2)$. $6x+3y+2z+d=0$, dosaď $A$: $d=-6$.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>$6x+3y+2z=6$; $\ \rho=\dfrac{|-6|}{\sqrt{36+9+4}}=\dfrac67$.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$6x+3y+2z-6=0$, vzdálenost počátku $\tfrac67$.</div></details>
+    <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Dva vektory v rovině.</b> $u=B-A=(0-1,\ 2-0,\ 0-0)=(-1,2,0)$, $\ v=C-A=(0-1,\ 0-0,\ 3-0)=(-1,0,3)$.</li><li><b>Normála = vektorový součin</b> (je kolmý na oba): $n=u\times v=(u_2v_3-u_3v_2,\ u_3v_1-u_1v_3,\ u_1v_2-u_2v_1)=(2\cdot3-0\cdot0,\ 0\cdot(-1)-(-1)\cdot3,\ (-1)\cdot0-2\cdot(-1))=(6,3,2)$.</li><li><b>Obecná rovnice.</b> $6x+3y+2z+d=0$. Dosaď bod $A=[1,0,0]$: $6+d=0\Rightarrow d=-6$. Rovina: $6x+3y+2z-6=0$.</li><li><b>Kontrola ostatních bodů.</b> $B$: $0+6+0-6=0$ ✓, $\ C$: $0+0+6-6=0$ ✓.</li><li><b>Vzdálenost počátku.</b> $\rho=\dfrac{|6\cdot0+3\cdot0+2\cdot0-6|}{\sqrt{6^2+3^2+2^2}}=\dfrac{6}{\sqrt{49}}=\dfrac67$.</li></ol></div></details>
   </div>
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Najděte všechny vektory z $V_3(\mathbb R)$ kolmé na $u=(2,1,-3)$. Co tvoří geometricky? <span class="badge src">cvičení 6, př. 5</span></div>
-    <details class="reveal"><summary>Postup</summary><div>$2x+y-3z=0$. Volíme $y=s$, $z=t$: $x=\tfrac{3t-s}{2}$.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>$\left\{\left(\tfrac{3t-s}{2},s,t\right)\right\}$ = rovina počátkem s normálou $u$, např. $\langle(3,0,2),(-1,2,0)\rangle$. Je to podprostor dimenze 2.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$\left\{\left(\tfrac{3t-s}{2},s,t\right);\ s,t\in\mathbb R\right\}=\langle(3,0,2),(-1,2,0)\rangle$, rovina počátkem s normálou $u$.</div></details>
+    <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Podmínka.</b> Hledaný vektor $(x,y,z)$ je kolmý na $u$ právě tehdy, když $(x,y,z)\cdot(2,1,-3)=0$, tj. $2x+y-3z=0$.</li><li><b>Kolik je volných neznámých.</b> Jedna rovnice o třech neznámých, takže dvě neznámé volíme jako parametry: $y=s$, $z=t$.</li><li><b>Dopočítej $x$.</b> $2x=-y+3z=-s+3t\Rightarrow x=\dfrac{3t-s}{2}$.</li><li><b>Rozlož podle parametrů.</b> $\left(\tfrac{3t-s}{2},\ s,\ t\right)=t\left(\tfrac32,0,1\right)+s\left(-\tfrac12,1,0\right)$. Vynásobením dvěma odstraníme zlomky: báze $(3,0,2)$, $(-1,2,0)$.</li><li><b>Kontrola.</b> $(3,0,2)\cdot u=6+0-6=0$ ✓, $\ (-1,2,0)\cdot u=-2+2+0=0$ ✓.</li><li><b>Geometricky.</b> Dva nezávislé směry, takže jde o <b>rovinu počátkem</b> s normálou $u$. Je to podprostor dimenze 2.</li></ol></div></details>
   </div>
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Objem rovnoběžnostěnu nad $(2,1,1),(1,2,1),(3,2,1)$. <span class="badge src">cvičení 6, př. 10</span></div>
-    <details class="reveal"><summary>Postup</summary><div>$\det=2(2-2)-1(1-3)+1(2-6)=0+2-4=-2$.</div></details>
-    <details class="reveal"><summary>Výsledek</summary><div>$V=|-2|=2$.</div></details>
+    <details class="reveal"><summary>Výsledek</summary><div>$V=2$</div></details>
+    <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Vzorec.</b> Objem rovnoběžnostěnu nad třemi vektory je absolutní hodnota determinantu matice, jejíž řádky tvoří ty vektory.</li><li><b>Matice.</b> $\begin{vmatrix}2&1&1\\1&2&1\\3&2&1\end{vmatrix}$.</li><li><b>Rozvoj podle 1. řádku</b> (znaménka $+,-,+$): $2\cdot\begin{vmatrix}2&1\\2&1\end{vmatrix}-1\cdot\begin{vmatrix}1&1\\3&1\end{vmatrix}+1\cdot\begin{vmatrix}1&2\\3&2\end{vmatrix}$.</li><li><b>Subdeterminanty.</b> $2\cdot1-1\cdot2=0$, $\ 1\cdot1-1\cdot3=-2$, $\ 1\cdot2-2\cdot3=-4$. Celkem $2\cdot0-1\cdot(-2)+1\cdot(-4)=0+2-4=-2$.</li><li><b>Objem.</b> $V=|-2|=2$. Znaménko determinantu říká jen orientaci, objem je vždy kladný.</li></ol></div></details>
   </div>
 <!--archiv:chyby-->
   <h3 id="najdi-chybu">Najdi chybu</h3>
