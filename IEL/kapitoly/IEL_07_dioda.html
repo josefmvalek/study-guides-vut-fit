@@ -236,6 +236,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
   <a href="#teorie">Teorie</a>
   <a href="#viz">Interaktivně</a>
   <a href="#priklady">Řešené příklady</a>
+  <a href="#dril">Krok za krokem</a>
   <a href="#pasti">Časté chyby</a>
   <a href="#procvic">Procvičování</a>
   <a href="#generator">Generátor úloh</a>
@@ -247,7 +248,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
 </nav>
 <main>
 <div class="mobilebar" id="mbar">
-  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
+  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#dril">Dril</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
 </div>
 
 <section id="uvod" class="wrap">
@@ -398,10 +399,28 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
     <div class="step" data-n="2" data-hl="Z">Bez zátěže teče všechno diodou: $I_Z=31{,}8\ \text{mA}$, $P_Z=5\cdot0{,}0318=0{,}16\ \text{W}$.</div>
     <div class="step final" data-n="3" data-hl="RZ Z">Se zátěží: $I_{zátěž}=5/220=22{,}7\ \text{mA}$, diodou zbude $I_Z=31{,}8-22{,}7=9{,}1\ \text{mA}$. Výstup zůstává asi 5 V (v grafu přednášky klesne jen nepatrně, o $\Delta U$).</div>
   </div>
+
+  <div class="steps" data-added="v2">
+    <div class="head"><div class="title">Příklad 6 · dioda za děličem graficky</div><span class="badge src">zk. 2015/16 #2 (6 b)</span></div>
+    <div class="task">$U=7{,}5\ \text{V}$, $R_1=150\ \Omega$, $R_2=100\ \Omega$ (dělič), dioda paralelně k $R_2$. Urči grafickou metodou proud $i_D$.</div>
+    <figure class="fig" data-sch="d1516" data-size="340,200"></figure>
+    <div class="step" data-n="1">Diodu vyjmi. Naprázdno je to dělič: $U_i=7{,}5\cdot\dfrac{100}{250}=3\ \text{V}$.</div>
+    <div class="step" data-n="2">Zdroj zkratuj: $R_i=R_1\|R_2=\dfrac{150\cdot100}{250}=60\ \Omega$.</div>
+    <div class="step" data-n="3">Přímka: $(3\ \text{V};\,0)$ a $(0;\,3/60=50\ \text{mA})$. Bod nakrátko leží mimo graf, proto si vezmi pomocný bod, např. při $U=2{,}25\ \text{V}$ je $I=0{,}75/60=12{,}5\ \text{mA}$.</div>
+    <div class="step" data-n="4">Průsečík s charakteristikou: $U_D\approx1{,}57\ \text{V}$, $i_D\approx24\ \text{mA}$.</div>
+    <div class="step final" data-n="5"><b>Výsledek:</b> $U_i=3\ \text{V}$, $R_i=60\ \Omega$, $i_D\approx24\ \text{mA}$. Typická chyba: $R_i=R_1+R_2=250\ \Omega$ (rezistory jsou z pohledu diody paralelně).</div>
+    <div id="ex6Plot" style="max-width:540px"></div>
+  </div>
+</section>
+
+<section id="dril" class="wrap">
+  <h2><span class="num">05</span>Vyřeš sám krok za krokem</h2>
+  <p>Řešené příklady výš jsi četl, teď je počítej sám. Každá úloha má nová čísla a kontroluje <b>každý mezikrok</b>, takže hned vidíš, kde se postup rozešel. Začni na úrovni 1 (u kroků je vzorec), po dvou čistých řešeních přepni na úroveň 2 (vzorce zmizí) a nakonec na úroveň 3 (jen políčka odpovědní tabulky, jako u zkoušky). Tečka u typu ukazuje, jak ti jde: <span style="color:var(--past)">●</span> slabé, <span style="color:var(--tip)">●</span> rozjeté, <span style="color:var(--postup)">●</span> zvládnuté.</p>
+  <div id="drill"></div>
 </section>
 
 <section id="pasti" class="wrap">
-  <h2><span class="num">05</span>Časté chyby a pasti</h2>
+  <h2><span class="num">06</span>Časté chyby a pasti</h2>
   <div class="box past"><div class="lbl">Past 1 · přímka přes špatné body</div>Zatěžovací přímka jde z $(U_i;\,0)$ do $(0;\,U_i/R_i)$. Kdo dosadí $U_0$ a $R_1$ místo Théveninova zdroje, dostane jiný průsečík. Nejdřív náhradní zdroj.</div>
   <div class="box past"><div class="lbl">Past 2 · Ohmův zákon na diodu</div>Dioda nemá odpor. Proud se počítá z rezistoru: $I=(U-0{,}7)/R$, nikdy $U/R_D$.</div>
   <div class="box past"><div class="lbl">Past 3 · zapomenutých 0,7 V</div>Výstup usměrňovače má vrchol $U_m-0{,}7$, ne $U_m$. Můstek $U_m-1{,}4$. Do grafu to napiš číslem.</div>
@@ -411,7 +430,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
 </section>
 
 <section id="procvic" class="wrap">
-  <h2><span class="num">06</span>Procvičování</h2>
+  <h2><span class="num">07</span>Procvičování</h2>
   <div class="prob"><div class="q"><span class="lvl l1">základ</span>Červená LED (1,8 V), zdroj 5 V, požadovaný proud 15 mA. Jaký rezistor?</div>
     <details class="reveal"><summary>Řešení</summary><div>$R=(5-1{,}8)/0{,}015=213\ \Omega$, z řady E12 220 Ω (pak $I=14{,}5\ \text{mA}$).</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Hradlo OR jako v příkladu 3, $R=2150\ \Omega$, ale $U_A=U_B=5\ \text{V}$. Kolik je $U_Y$ a $I_R$?</div>
@@ -421,19 +440,28 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
     <details class="reveal"><summary>Řešení</summary><div>Asi $U_D\approx1{,}47\ \text{V}$, $I_D\approx6{,}3\ \text{mA}$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">těžší</span>Omezovač z přednášky: $R_o$, dioda $D_1$ z výstupu na +5 V (anodou k výstupu) a $D_2$ ze země na výstup (katodou k výstupu). V jakém rozsahu je $u_{out}$ při vstupu ±10 V?</div>
     <details class="reveal"><summary>Řešení</summary><div>$D_1$ vede nad $5{,}7\ \text{V}$, $D_2$ pod $-0{,}7\ \text{V}$: $u_{out}\in\langle-0{,}7;\,5{,}7\rangle\ \text{V}$. Tak se chrání vstupy logických obvodů.</div></details></div>
+  <div class="prob" data-added="v2"><div class="q"><span class="lvl l1">základ</span>LED $2\ \text{V}$, zdroj $5\ \text{V}$, proud $10\ \text{mA}$. Předřadný odpor?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$R=\frac{5-2}{0{,}01}=300\ \Omega$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Zenerův stabilizátor: $U=12\ \text{V}$, $R=220\ \Omega$, $U_Z=5{,}1\ \text{V}$, zátěž $1\ \text{k}\Omega$. Proudy $I_R$, $I_z$, $I_Z$ a výkon na diodě?</div>
+    <details class="reveal"><summary>Nápověda</summary><div>Na zátěži je $U_Z$, proud rezistorem se dělí mezi zátěž a diodu.</div></details>
+    <details class="reveal"><summary>Řešení</summary><div>$I_R=\frac{12-5{,}1}{220}=31{,}4\ \text{mA}$, zátěží $5{,}1\ \text{mA}$, diodou $I_Z=26{,}3\ \text{mA}$, $P_Z=5{,}1\cdot26{,}3\text{m}=134\ \text{mW}$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Graetzův můstek, sinus s amplitudou $12\ \text{V}$, diody 0,7 V. Jaké je maximum na zátěži?</div>
+    <details class="reveal"><summary>Řešení</summary><div>Proud jde vždy přes dvě diody: $12-1{,}4=10{,}6\ \text{V}$. <b>Typická chyba:</b> odečíst jen 0,7 V (to platí pro jednocestný usměrňovač).</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Diodové AND: $R=800\ \Omega$ z $+5\ \text{V}$, $U_A=0$, $U_B=5\ \text{V}$. $U_C$ a $I_R$?</div>
+    <details class="reveal"><summary>Řešení</summary><div>Dioda na A vede: $U_C=0{,}7\ \text{V}$, $I_R=\frac{4{,}3}{800}=5{,}375\ \text{mA}$. Dioda na B je zavřená.</div></details></div>
 </section>
 
 <section id="generator" class="wrap">
-  <h2><span class="num">07</span>Generátor úloh</h2>
+  <h2><span class="num">08</span>Generátor úloh</h2>
   <div class="card gen" id="gen"></div>
 </section>
 <section id="kviz" class="wrap">
-  <h2><span class="num">08</span>Rychlý kvíz</h2>
+  <h2><span class="num">09</span>Rychlý kvíz</h2>
   <div class="quiz" id="quiz"></div>
   <div class="score" id="qscore">Skóre: 0 / 0</div>
 </section>
 <section id="shrnuti" class="wrap">
-  <h2><span class="num">09</span>Tahák kapitoly</h2>
+  <h2><span class="num">10</span>Tahák kapitoly</h2>
   <div class="sumgrid">
     <div class="box veta"><div class="lbl">Dioda</div>$I=I_S(e^{U/U_T}-1)$, $U_T\approx26\ \text{mV}$<br>Si: 0,7 V, LED 1,6 až 3,3 V<br>model: otevřená = 0,7 V, zavřená = rozpojeno</div>
     <div class="box postup"><div class="lbl">Grafická metoda</div>Thévenin $U_i$, $R_i$ → přímka $(U_i;0)$–$(0;U_i/R_i)$ → průsečík s charakteristikou</div>
@@ -857,6 +885,9 @@ window.PAGE_INIT=()=>{
   $('#ex1Plot').innerHTML=plot({x:[0,4.5],y:[0,35],w:540,h:300,xl:'U [V]',yl:'I [mA]',yt:[0,5,10,15,20,25,30,35],
     series:[{pts:charPts(DLED,4.5,0.035).map(p=>[p[0],p[1]*1000]),c:'s1'},{pts:[[4,0],[0,20]],c:'s0'}],guides:[{x:op.U,y1:op.I*1000},{y:op.I*1000,x1:op.U}],
     pts:[{x:4,y:0,c:'ptU',r:4.5,l:'4 V naprázdno',dy:-10,dx:-90},{x:0,y:20,c:'ptU',r:4.5,l:'20 mA nakrátko',dx:10,dy:-4},{x:op.U,y:op.I*1000,c:'ptG',l:'≈ 1,5 V; 12 mA',dx:12,dy:-10}]});
+  if($('#ex6Plot')){const o6=opPoint(DLED,3,60);$('#ex6Plot').innerHTML=plot({x:[0,3.5],y:[0,35],w:540,h:300,xl:'U [V]',yl:'I [mA]',yt:[0,5,10,15,20,25,30,35],
+    series:[{pts:charPts(DLED,3.5,0.035).map(p=>[p[0],p[1]*1000]),c:'s1'},{pts:[[3,0],[1.25,0.0292*1000]],c:'s0'}],guides:[{x:o6.U,y1:o6.I*1000},{y:o6.I*1000,x1:o6.U}],
+    pts:[{x:3,y:0,c:'ptU',r:4.5,l:'3 V naprázdno',dy:-10,dx:-90},{x:2.25,y:12.5,c:'ptU',r:4,l:'pomocný bod 2,25 V; 12,5 mA',dx:10,dy:-8},{x:o6.U,y:o6.I*1000,c:'ptG',l:'≈ 1,57 V; 24 mA',dx:12,dy:-10}]});}
   const a=rectOut('half',5,1),b=rectOut('lim',5,1);
   const rp=(r,lbls)=>plot({x:[0,2.5],y:[-5.5,5.5],w:540,h:260,xl:'t [s]',yl:'u [V]',xt:[0,0.5,1,1.5,2,2.5],series:[{pts:r.inp,c:'sd'},{pts:r.pts,c:'s0'}],labels:lbls});
   $('#ex2aPlot').innerHTML=rp(a,[{x:0.55,y:3.2,t:'vrchol 4,3 V',c:'volt'},{x:0.62,y:-4.6,t:'u_{in} (čárkovaně)'}]);
@@ -877,6 +908,8 @@ initQuiz([
 ]);
 
 </script>
+<script src="../iel_trenink.js"></script>
+<script>addEventListener('load',()=>{IELT.drill(document.getElementById('drill'),IELT.T[7]);if(IELT.SPOT[7])IELT.spot(document.getElementById('spot'),IELT.SPOT[7]);});</script>
 <script src="../../postup.js" data-page="IEL/07"></script>
 </body>
 </html>

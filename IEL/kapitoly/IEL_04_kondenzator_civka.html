@@ -236,6 +236,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
   <a href="#teorie">Teorie</a>
   <a href="#viz">Interaktivně</a>
   <a href="#priklady">Řešené příklady</a>
+  <a href="#dril">Krok za krokem</a>
   <a href="#pasti">Časté chyby</a>
   <a href="#procvic">Procvičování</a>
   <a href="#generator">Generátor úloh</a>
@@ -247,7 +248,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
 </nav>
 <main>
 <div class="mobilebar" id="mbar">
-  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
+  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#dril">Dril</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
 </div>
 
 <section id="uvod" class="wrap">
@@ -361,8 +362,14 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
   </div>
 </section>
 
+<section id="dril" class="wrap">
+  <h2><span class="num">05</span>Vyřeš sám krok za krokem</h2>
+  <p>Řešené příklady výš jsi četl, teď je počítej sám. Každá úloha má nová čísla a kontroluje <b>každý mezikrok</b>, takže hned vidíš, kde se postup rozešel. Začni na úrovni 1 (u kroků je vzorec), po dvou čistých řešeních přepni na úroveň 2 (vzorce zmizí) a nakonec na úroveň 3 (jen políčka odpovědní tabulky, jako u zkoušky). Tečka u typu ukazuje, jak ti jde: <span style="color:var(--past)">●</span> slabé, <span style="color:var(--tip)">●</span> rozjeté, <span style="color:var(--postup)">●</span> zvládnuté.</p>
+  <div id="drill"></div>
+</section>
+
 <section id="pasti" class="wrap">
-  <h2><span class="num">05</span>Časté chyby a pasti</h2>
+  <h2><span class="num">06</span>Časté chyby a pasti</h2>
   <div class="box past"><div class="lbl">Past 1 · $\tau=R/L$</div>Správně $\tau=L/R$. Kontrola jednotkami.</div>
   <div class="box past"><div class="lbl">Past 2 · C jako R</div>Kondenzátory paralelně se <b>sčítají</b>, sériově převrácené hodnoty.</div>
   <div class="box past"><div class="lbl">Past 3 · skok napětí na C</div>Napětí na C v $t=0^+$ je stejné jako před sepnutím. Skáče proud kondenzátorem.</div>
@@ -371,7 +378,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
 </section>
 
 <section id="procvic" class="wrap">
-  <h2><span class="num">06</span>Procvičování</h2>
+  <h2><span class="num">07</span>Procvičování</h2>
   <div class="prob"><div class="q"><span class="lvl l1">základ</span>Tři kondenzátory 3 µF sériově. Celková kapacita?</div>
     <details class="reveal"><summary>Řešení</summary><div>$1\ \mu\text{F}$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l1">základ</span>$R=10\ \text{k}\Omega$, $C=47\ \mu\text{F}$. $\tau$?</div>
@@ -381,19 +388,31 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
     <details class="reveal"><summary>Řešení</summary><div>$0^+$: $i=12/8\text{k}=1{,}5\ \text{mA}$, $u_L=u_{R_2}=9\ \text{V}$. $\infty$: $i=12/2\text{k}=6\ \text{mA}$, $u_L=0$. $\tau=L/(R_1\|R_2)=0{,}5/1500=0{,}333\ \text{ms}$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">těžší</span>Kondenzátor 10 µF nabitý na 5 V připojíš paralelně k vybitému kondenzátoru 10 µF. Jaké bude napětí a kolik energie se „ztratí“?</div>
     <details class="reveal"><summary>Řešení</summary><div>Náboj $50\ \mu\text{C}$ se rozdělí na $20\ \mu\text{F}$: $U=2{,}5\ \text{V}$. Energie před: $125\ \mu\text{J}$, po: $\frac12\cdot20\mu\cdot6{,}25=62{,}5\ \mu\text{J}$. Polovina se přemění na teplo ve vodičích (a vyzáří).</div></details></div>
+  <div class="prob" data-added="v2"><div class="q"><span class="lvl l1">základ</span>Kondenzátory $10\ \mu\text{F}$ a $22\ \mu\text{F}$ paralelně. Celková kapacita?</div>
+    <details class="reveal"><summary>Řešení</summary><div>Paralelně se kapacity sčítají: $32\ \mu\text{F}$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>$C_1=2\ \mu\text{F}$ a $C_2=4\ \mu\text{F}$ v sérii na $12\ \text{V}$. Celková kapacita, náboj a napětí na každém?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$C=\frac{2\cdot4}{6}=1{,}33\ \mu\text{F}$, $Q=CU=16\ \mu\text{C}$ (stejný na obou). $U_1=Q/C_1=8\ \text{V}$, $U_2=4\ \text{V}$. Menší kapacita má větší napětí. <b>Typická chyba:</b> dělit napětí v poměru kapacit obráceně, jako u rezistorů.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l1">základ</span>Kondenzátor $470\ \mu\text{F}$ nabitý na $16\ \text{V}$. Kolik energie má?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$W=\frac12CU^2=\frac12\cdot470\cdot10^{-6}\cdot256=60{,}2\ \text{mJ}$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Na cívce $L=10\ \text{mH}$ je po dobu $2\ \text{ms}$ napětí $5\ \text{V}$. O kolik se změní proud?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$u=L\frac{di}{dt}$ → $\Delta i=\frac{U\Delta t}{L}=\frac{5\cdot0{,}002}{0{,}01}=1\ \text{A}$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Kondenzátor $10\ \mu\text{F}$ nabíjíš konstantním proudem $5\ \text{mA}$ po dobu $10\ \text{ms}$. O kolik vzroste napětí?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$\Delta U=\frac{I\Delta t}{C}=\frac{0{,}005\cdot0{,}01}{10^{-5}}=5\ \text{V}$. Při konstantním proudu roste napětí lineárně (rampa).</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l1">základ</span>Spočítej $X_C$ kondenzátoru $1\ \mu\text{F}$ a $X_L$ cívky $10\ \text{mH}$ při $1\ \text{kHz}$.</div>
+    <details class="reveal"><summary>Řešení</summary><div>$X_C=\frac1{2\pi fC}=159{,}2\ \Omega$, $X_L=2\pi fL=62{,}8\ \Omega$. S rostoucí frekvencí $X_C$ klesá a $X_L$ roste.</div></details></div>
 </section>
 
 <section id="generator" class="wrap">
-  <h2><span class="num">07</span>Generátor úloh</h2>
+  <h2><span class="num">08</span>Generátor úloh</h2>
   <div class="card gen" id="gen"></div>
 </section>
 <section id="kviz" class="wrap">
-  <h2><span class="num">08</span>Rychlý kvíz</h2>
+  <h2><span class="num">09</span>Rychlý kvíz</h2>
   <div class="quiz" id="quiz"></div>
   <div class="score" id="qscore">Skóre: 0 / 0</div>
 </section>
 <section id="shrnuti" class="wrap">
-  <h2><span class="num">09</span>Tahák kapitoly</h2>
+  <h2><span class="num">10</span>Tahák kapitoly</h2>
   <div class="sumgrid">
     <div class="box veta"><div class="lbl">C</div>$Q=CU$, $i=C\frac{du}{dt}$, $W=\frac12CU^2$<br>∥ sčítat, série převrácené</div>
     <div class="box veta"><div class="lbl">L</div>$u=L\frac{di}{dt}$, $W=\frac12LI^2$<br>série sčítat</div>
@@ -727,6 +746,8 @@ initQuiz([
 ]);
 
 </script>
+<script src="../iel_trenink.js"></script>
+<script>addEventListener('load',()=>{IELT.drill(document.getElementById('drill'),IELT.T[4]);if(IELT.SPOT[4])IELT.spot(document.getElementById('spot'),IELT.SPOT[4]);});</script>
 <script src="../../postup.js" data-page="IEL/04"></script>
 </body>
 </html>

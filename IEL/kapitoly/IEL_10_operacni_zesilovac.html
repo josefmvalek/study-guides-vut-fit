@@ -236,6 +236,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
   <a href="#teorie">Teorie</a>
   <a href="#viz">Interaktivně</a>
   <a href="#priklady">Řešené příklady</a>
+  <a href="#dril">Krok za krokem</a>
   <a href="#pasti">Časté chyby</a>
   <a href="#procvic">Procvičování</a>
   <a href="#generator">Generátor úloh</a>
@@ -247,7 +248,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
 </nav>
 <main>
 <div class="mobilebar" id="mbar">
-  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
+  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#dril">Dril</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
 </div>
 
 <section id="uvod" class="wrap">
@@ -383,10 +384,35 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
     <div class="step" data-n="2">$R_2$ teče proud $0{,}3/1000=0{,}3\ \text{mA}$, stejný proud musí téct $R_1$ (pravidlo 2).</div>
     <div class="step final" data-n="3">$u_{out}=0{,}3+9000\cdot0{,}0003=3\ \text{V}$, tedy $A_u=\dfrac{R_1+R_2}{R_2}=10$. Pro $R_1=0$ a $R_2=\infty$ je to sledovač, $A_u=1$.</div>
   </div>
+
+  <div class="steps" data-added="v2">
+    <div class="head"><div class="title">Příklad 6 · smyčka se zpětnovazebním děličem</div><span class="badge src">zk. 2015/16 #7 (6 b)</span></div>
+    <div class="task">Součtový člen: OZ se vstupy $u_1$ a $u_\beta$ přes $R$, ve ZV $R$ → $u_2$, za ním invertor ($R$, $R$) → $u_3$. Pak dva stejné invertující stupně $R$ / $2R$ → $u_4$, $u_5$. Dělič vrací $u_\beta=\beta u_5$. $u_1=0{,}3\ \text{V}$, $\beta=0{,}125$. Kolik je $u_5$?</div>
+    <div class="step" data-n="1">Sčítačka: $u_2=-(u_1+u_\beta)$. Invertor: $u_3=u_1+u_\beta$.</div>
+    <div class="step" data-n="2">Každý stupeň $R$/$2R$ má zesílení $-2$: $u_4=-2u_3$, $u_5=4u_3$.</div>
+    <div class="step" data-n="3">Smyčka: $u_5=4(u_1+\beta u_5)$ → $u_5(1-4\beta)=4u_1$.</div>
+    <div class="step" data-n="4">$u_5=\dfrac{4\cdot0{,}3}{1-0{,}5}=2{,}4\ \text{V}$.</div>
+    <div class="step final" data-n="5"><b>Výsledek:</b> $u_5=2{,}4\ \text{V}$. Pozor, kladná zpětná vazba: pro $\beta\ge0{,}25$ by jmenovatel byl nula nebo záporný a výstup by šel do saturace. Typická chyba: $u_5=4u_1=1{,}2\ \text{V}$, zpětná vazba vynechaná.</div>
+  </div>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 7 · váhový D/A převodník</div><span class="badge src">zk. 2015/16 #6 (2 b)</span></div>
+    <div class="task">Sčítačka: rezistory $R$, $2R$, $4R$, …, $64R$ přes spínače $S_1$–$S_7$ na $U_{REF}=-100\ \text{V}$, ve ZV $R_0=R$. Sepnuty $S_1$ ($R$) a $S_3$ ($4R$). Odvoď výstup sčítačky a urči $u_0$.</div>
+    <div class="step" data-n="1">Invertující vstup je virtuální nula. I. KZ v něm: $\sum\dfrac{u_i}{R_i}+\dfrac{u_0}{R_0}=0$.</div>
+    <div class="step" data-n="2">Tedy $u_0=-R_0\sum\dfrac{u_i}{R_i}$. Rozepnuté spínače nepřispívají.</div>
+    <div class="step" data-n="3">$u_0=-R\left(\dfrac{-100}{R}+\dfrac{-100}{4R}\right)=100+25=125\ \text{V}$.</div>
+    <div class="step final" data-n="4"><b>Výsledek:</b> $u_0=125\ \text{V}$ (ideální OZ, reálný by se omezil napájením). Typická chyba: zapomenout na minus u $U_{REF}$ a dostat −125 V.</div>
+  </div>
+</section>
+
+<section id="dril" class="wrap">
+  <h2><span class="num">05</span>Vyřeš sám krok za krokem</h2>
+  <p>Řešené příklady výš jsi četl, teď je počítej sám. Každá úloha má nová čísla a kontroluje <b>každý mezikrok</b>, takže hned vidíš, kde se postup rozešel. Začni na úrovni 1 (u kroků je vzorec), po dvou čistých řešeních přepni na úroveň 2 (vzorce zmizí) a nakonec na úroveň 3 (jen políčka odpovědní tabulky, jako u zkoušky). Tečka u typu ukazuje, jak ti jde: <span style="color:var(--past)">●</span> slabé, <span style="color:var(--tip)">●</span> rozjeté, <span style="color:var(--postup)">●</span> zvládnuté.</p>
+  <div id="drill"></div>
 </section>
 
 <section id="pasti" class="wrap">
-  <h2><span class="num">05</span>Časté chyby a pasti</h2>
+  <h2><span class="num">06</span>Časté chyby a pasti</h2>
   <div class="box past"><div class="lbl">Past 1 · zapomenutý minus</div>Invertující zesilovač a sčítačka mají $-$. Dva invertující stupně za sebou dají plus. Ve zk. 2021 #3 je invertor právě proto, aby vyšly kladné váhy.</div>
   <div class="box past"><div class="lbl">Past 2 · váha obráceně</div>Váha je $R_f/R_i$. Větší váha = <b>menší</b> vstupní rezistor (váha 5 → 200 Ω, ne 5 kΩ).</div>
   <div class="box past"><div class="lbl">Past 3 · neinvertující zesílení</div>$\frac{R_1+R_2}{R_2}=1+\frac{R_1}{R_2}$, nikdy ne $\frac{R_1}{R_2}$. Pozor na značení: v přednášce je $R_1$ ve zpětné vazbě, v jiných zdrojích obráceně. Rozhoduje, který rezistor je kde.</div>
@@ -396,7 +422,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
 </section>
 
 <section id="procvic" class="wrap">
-  <h2><span class="num">06</span>Procvičování</h2>
+  <h2><span class="num">07</span>Procvičování</h2>
   <div class="prob"><div class="q"><span class="lvl l1">základ</span>Invertující zesilovač $R_1=2\ \text{k}\Omega$, $R_2=10\ \text{k}\Omega$, $u_{in}=0{,}5\ \text{V}$. Výstup a vstupní odpor?</div>
     <details class="reveal"><summary>Řešení</summary><div>$u_{out}=-5\cdot0{,}5=-2{,}5\ \text{V}$, $R_{in}=2\ \text{k}\Omega$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Stejné zapojení jako zk. 2021 #3, ale $U_{out}=3u_1+u_2+4u_3$, $R=1200\ \Omega$.</div>
@@ -407,19 +433,29 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
     <details class="reveal"><summary>Řešení</summary><div>$U_{out}=-(-1-0{,}5-0{,}0625)=1{,}5625\ \text{V}$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">těžší</span>SAR, 4 bity, $U_{ref}=1\ \text{V}$, $u_{in}=0{,}6\ \text{V}$. Napiš obsah registru po každém kroku.</div>
     <details class="reveal"><summary>Řešení</summary><div>1000 (0,5 &lt; 0,6, nech) → 1100 (0,75 &gt; 0,6, shoď) → 1010 (0,625 &gt; 0,6, shoď) → 1001 (0,5625 &lt; 0,6, nech). Výsledek 1001 = 9.</div></details></div>
+  <div class="prob" data-added="v2"><div class="q"><span class="lvl l2">zkouška</span>zk. 2017/18 #5: sčítačka + invertor, $R=1\ \text{k}\Omega$, chceš $u_{out}=10u_1+5u_2+2u_3$. $R_1$, $R_2$, $R_3$?</div>
+    <details class="reveal"><summary>Řešení</summary><div>Váha $=R/R_i$ → $R_1=100\ \Omega$, $R_2=200\ \Omega$, $R_3=500\ \Omega$. Invertor za sčítačkou vrátí znaménko.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Smyčka z příkladu 6, ale $\beta=0{,}2$. Kolik je $u_5$? A co pro $\beta=0{,}25$?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$u_5=\frac{1{,}2}{1-0{,}8}=6\ \text{V}$. Pro $\beta=0{,}25$ je jmenovatel 0: zesílení by bylo nekonečné, výstup skončí v saturaci.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Dva invertující zesilovače za sebou, oba $R_1=1\ \text{k}\Omega$, $R_2=3\ \text{k}\Omega$, $u_{in}=1\ \text{V}$. Výstup?</div>
+    <details class="reveal"><summary>Řešení</summary><div>Každý $-3$, celkem $(-3)(-3)=9$, $u_{out}=9\ \text{V}$ (pokud je napájení větší než 9 V).</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Integrátor $R=10\ \text{k}\Omega$, $C=1\ \mu\text{F}$, na vstupu $0{,}5\ \text{V}$ po dobu $10\ \text{ms}$, $u_C(0)=0$. Výstup na konci?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$u_{out}=-\frac{1}{RC}\int u\,dt=-\frac{0{,}5\cdot0{,}01}{0{,}01}=-0{,}5\ \text{V}$. Při konstantním vstupu je výstup klesající rampa.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Invertující zesilovač se zesílením $-10$, napájení $\pm12\ \text{V}$, $u_{in}=1{,}5\ \text{V}$. Výstup?</div>
+    <details class="reveal"><summary>Řešení</summary><div>Vyšlo by $-15\ \text{V}$, ale OZ nedá víc než napájení: výstup je v saturaci, asi $-12\ \text{V}$ (reálně o 1–2 V méně). <b>Typická chyba:</b> psát −15 V. U zkoušky si vždy zkontroluj výsledek proti napájení.</div></details></div>
 </section>
 
 <section id="generator" class="wrap">
-  <h2><span class="num">07</span>Generátor úloh</h2>
+  <h2><span class="num">08</span>Generátor úloh</h2>
   <div class="card gen" id="gen"></div>
 </section>
 <section id="kviz" class="wrap">
-  <h2><span class="num">08</span>Rychlý kvíz</h2>
+  <h2><span class="num">09</span>Rychlý kvíz</h2>
   <div class="quiz" id="quiz"></div>
   <div class="score" id="qscore">Skóre: 0 / 0</div>
 </section>
 <section id="shrnuti" class="wrap">
-  <h2><span class="num">09</span>Tahák kapitoly</h2>
+  <h2><span class="num">10</span>Tahák kapitoly</h2>
   <div class="sumgrid">
     <div class="box veta"><div class="lbl">Pravidla</div>$u_+=u_-$ (vz = 0 V), do vstupů neteče proud<br>KZ v uzlu vz: $\sum U_k/R_k=0$</div>
     <div class="box postup"><div class="lbl">Zesilovače</div>invertující $-R_2/R_1$<br>neinvertující $(R_1+R_2)/R_2$<br>sčítačka $-R_f\sum u_i/R_i$</div>
@@ -812,6 +848,8 @@ initQuiz([
 ]);
 
 </script>
+<script src="../iel_trenink.js"></script>
+<script>addEventListener('load',()=>{IELT.drill(document.getElementById('drill'),IELT.T[10]);if(IELT.SPOT[10])IELT.spot(document.getElementById('spot'),IELT.SPOT[10]);});</script>
 <script src="../../postup.js" data-page="IEL/10"></script>
 </body>
 </html>

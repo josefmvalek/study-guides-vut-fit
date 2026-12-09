@@ -236,6 +236,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
   <a href="#teorie">Teorie</a>
   <a href="#viz">Interaktivně</a>
   <a href="#priklady">Řešené příklady</a>
+  <a href="#dril">Krok za krokem</a>
   <a href="#pasti">Časté chyby</a>
   <a href="#procvic">Procvičování</a>
   <a href="#generator">Generátor úloh</a>
@@ -247,7 +248,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
 </nav>
 <main>
 <div class="mobilebar" id="mbar">
-  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
+  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#dril">Dril</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
 </div>
 
 <section id="uvod" class="wrap">
@@ -359,19 +360,49 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
     <div class="step" data-n="3">(b) $\omega_0=\frac{1}{\sqrt{LC}}=\frac{1}{\sqrt{0{,}5}}=\sqrt2\approx1{,}41\ \text{rad/s}$.</div>
     <div class="step final" data-n="4">(c) V rezonanci je sériové L+C zkrat, větev má impedanci jen $R_2$: dělič $U_2=10\cdot\frac{4}{1+4}=8\ \text{V}$.</div>
   </div>
+
+  <div class="steps" data-added="v2">
+    <div class="head"><div class="title">Příklad 4 · rezonance sériového RLC</div><span class="badge src">zk. 2015/16 #5 (6 b)</span></div>
+    <div class="task">Sériově $R=10\ \Omega$, $L=100\ \text{H}$, $C=10^{-4}\ \text{F}$, $u=U\sin\omega t$, $U=1\ \text{V}$. (a) $\hat Z$, (b) $\omega_r$, (c) amplituda $U_C$ v rezonanci, (d) jak se změní pro $R=1\ \Omega$?</div>
+    <figure class="fig" data-sch="rlc1516" data-size="380,210"></figure>
+    <div class="step" data-n="1">(a) $\hat Z=R+j\left(\omega L-\dfrac1{\omega C}\right)=10+j\left(100\omega-\dfrac{10^4}{\omega}\right)$.</div>
+    <div class="step" data-n="2">(b) Rezonance, když se imaginární část vynuluje: $\omega_r=\dfrac1{\sqrt{LC}}=\dfrac1{\sqrt{10^{-2}}}=10\ \text{rad/s}$.</div>
+    <div class="step" data-n="3">(c) V rezonanci $\hat Z=R$, takže $I=U/R=0{,}1\ \text{A}$. $X_C=\dfrac1{\omega_rC}=\dfrac1{10\cdot10^{-4}}=1000\ \Omega$, $U_C=X_CI=100\ \text{V}$.</div>
+    <div class="step" data-n="4">(d) $R=1\ \Omega$: $I=1\ \text{A}$, $U_C=1000\ \text{V}$. Činitel jakosti $Q=X_C/R$ vzrostl desetkrát.</div>
+    <div class="step final" data-n="5"><b>Výsledek:</b> $\omega_r=10\ \text{rad/s}$, $U_C=100\ \text{V}$ ze zdroje 1 V, pro $R=1\ \Omega$ dokonce $1000\ \text{V}$. Napětí na $L$ a $C$ v rezonanci může být mnohem větší než napětí zdroje, ale navzájem se ruší. Typická chyba: myslet si, že $U_C\le U$.</div>
+  </div>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 5 · Thévenin v komplexním tvaru</div><span class="badge src">zk. 2015/16 #12 (2 b)</span></div>
+    <div class="task">$R_1=R_2=4\ \Omega$, $L_1=L_2=1\ \text{H}$, $u_1=80\sin\omega t$, $u_2=12\sin\omega t$ (V), $\omega=1$. Větve $R_1L_1u_1$ a $R_2L_2u_2$ jsou připojeny k uzlům A, B, kde je kondenzátor. Urči $\hat Z_i$ a $\hat U_i$ náhradního zdroje pro C.</div>
+    <figure class="fig" data-sch="th1516" data-size="400,210"></figure>
+    <div class="step" data-n="1">Impedance větví: $\hat Z_1=\hat Z_2=4+j\cdot1\cdot1=4+j\ \Omega$.</div>
+    <div class="step" data-n="2">$\hat Z_i$: zdroje zkratuj, větve jsou paralelně mezi A a B: $\hat Z_i=\dfrac{4+j}{2}=2+0{,}5j\ \Omega$.</div>
+    <div class="step" data-n="3">Bez C teče smyčkou proud $\hat I_x=\dfrac{80-12}{\hat Z_1+\hat Z_2}=\dfrac{68}{8+2j}=\dfrac{68(8-2j)}{68}=8-2j\ \text{A}$.</div>
+    <div class="step" data-n="4">$\hat U_i=u_1-\hat I_x\hat Z_1=80-(8-2j)(4+j)=80-(32+8j-8j+2)=80-34=46\ \text{V}$.</div>
+    <div class="step final" data-n="5"><b>Výsledek:</b> $\hat Z_i=2+0{,}5j\ \Omega$, $\hat U_i=46\ \text{V}$. Kontrola: pro dvě stejné větve je $U_i$ průměr zdrojů, $\frac{80+12}{2}=46$ ✓. Postup je stejný jako u stejnosměrného Thévenina, jen s komplexními čísly.</div>
+  </div>
+</section>
+
+<section id="dril" class="wrap">
+  <h2><span class="num">05</span>Vyřeš sám krok za krokem</h2>
+  <p>Řešené příklady výš jsi četl, teď je počítej sám. Každá úloha má nová čísla a kontroluje <b>každý mezikrok</b>, takže hned vidíš, kde se postup rozešel. Začni na úrovni 1 (u kroků je vzorec), po dvou čistých řešeních přepni na úroveň 2 (vzorce zmizí) a nakonec na úroveň 3 (jen políčka odpovědní tabulky, jako u zkoušky). Tečka u typu ukazuje, jak ti jde: <span style="color:var(--past)">●</span> slabé, <span style="color:var(--tip)">●</span> rozjeté, <span style="color:var(--postup)">●</span> zvládnuté.</p>
+  <div id="drill"></div>
 </section>
 
 <section id="pasti" class="wrap">
-  <h2><span class="num">05</span>Časté chyby a pasti</h2>
+  <h2><span class="num">06</span>Časté chyby a pasti</h2>
   <div class="box past"><div class="lbl">Past 1 · sčítání amplitud</div>$U_{R0}+U_{C0}\ne U_0$ ($1{,}41+1{,}41\ne2$). Sčítají se fázory (komplexní čísla).</div>
   <div class="box past"><div class="lbl">Past 2 · znaménko $1/j$</div>$\frac{1}{j\omega C}=-\frac{j}{\omega C}$. Kondenzátor má zápornou reaktanční složku.</div>
   <div class="box past"><div class="lbl">Past 3 · fáze proudu</div>U RC proud předbíhá (fáze +), u RL se opožďuje (fáze −). Fáze proudu = −(argument impedance).</div>
   <div class="box past"><div class="lbl">Past 4 · arctg ve 2. a 3. kvadrantu</div>Kalkulačka vrátí úhel v rozmezí ±90°. Pro záporný reálný díl přičti 180°.</div>
   <div class="box past"><div class="lbl">Past 5 · stupně vs. radiány</div>V zápisu $\sin(\omega t+\varphi)$ piš fázi v radiánech ($\pi/4$) nebo jasně označ stupně.</div>
+  <h3>Najdi chybu ve skutečném řešení</h3>
+  <div id="spot"></div>
 </section>
 
 <section id="procvic" class="wrap">
-  <h2><span class="num">06</span>Procvičování</h2>
+  <h2><span class="num">07</span>Procvičování</h2>
   <div class="prob"><div class="q"><span class="lvl l1">základ</span>Spočítej $\frac{4}{1+j}$ a jeho modul a argument.</div>
     <details class="reveal"><summary>Řešení</summary><div>$\frac{4(1-j)}{2}=2-2j$, modul $2\sqrt2\approx2{,}83$, argument $-45°$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l1">základ</span>$C=10\ \mu\text{F}$, $f=50\ \text{Hz}$. $X_C$?</div>
@@ -380,20 +411,31 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
     <details class="reveal"><summary>Řešení</summary><div>$\hat Z=2-2j$, $\hat I=\frac{4}{2-2j}=1+j$ (1,41 A, +45°), $\hat U_R=2+2j$ (2,83 V, +45°), $\hat U_C=-2j(1+j)=2-2j$ (2,83 V, −45°).</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">těžší</span>Obvod zk. 2020 #4: $R_1\|L$ v sérii s $C$ a $R_2$. Obecný vztah pro $\hat Z$ a rezonanční $\omega_r$.</div>
     <details class="reveal"><summary>Řešení</summary><div>$\hat Z=\frac{j\omega LR_1}{R_1+j\omega L}+\frac1{j\omega C}+R_2$. Imaginární část paralely: $\frac{\omega LR_1^2}{R_1^2+\omega^2L^2}$. Rezonance: $\frac{\omega LR_1^2}{R_1^2+\omega^2L^2}=\frac1{\omega C}\Rightarrow\omega_r=\frac{R_1}{\sqrt{L(R_1^2C-L)}}$ (existuje jen pro $R_1^2C&gt;L$).</div></details></div>
+  <div class="prob" data-added="v2"><div class="q"><span class="lvl l1">základ</span>Převeď $3+4j$ na modul a argument.</div>
+    <details class="reveal"><summary>Řešení</summary><div>$|z|=\sqrt{9+16}=5$, $\varphi=\arctan\frac43=53{,}13°$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l1">základ</span>RL v sérii: $R=10\ \Omega$, $X_L=10\ \Omega$. $\hat Z$, $|Z|$ a fázový posun proudu?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$\hat Z=10+10j$, $|Z|=14{,}14\ \Omega$, $\varphi=45°$. Proud se za napětím zpožďuje o 45°.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Paralelně $R=1\ \Omega$ a $C=1\ \text{F}$, $\omega=1\ \text{rad/s}$. Výsledná impedance?</div>
+    <details class="reveal"><summary>Nápověda</summary><div>U paralelního spojení sčítej admitance.</div></details>
+    <details class="reveal"><summary>Řešení</summary><div>$\hat Y=\frac1R+j\omega C=1+j$, $\hat Z=\frac1{1+j}=\frac{1-j}{2}=0{,}5-0{,}5j\ \Omega$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>zk. 2017/18 #4: sériově $R=2\ \Omega$, $L=1\ \text{H}$, $C=0{,}5\ \text{F}$, $U=1\ \text{V}$, $\omega=1$. $\hat I$, $\hat U_L$ a $\hat U_C$?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$\hat Z=2+j(1-2)=2-j$, $\hat I=\frac1{2-j}=\frac{2+j}{5}=0{,}4+0{,}2j$. $\hat U_L=j\hat I=-0{,}2+0{,}4j$ (2. kvadrant), $\hat U_C=-2j\hat I=0{,}4-0{,}8j$ (4. kvadrant). Mají opačný směr. <b>Typická chyba:</b> $\hat U_L=j\omega L$ bez násobení proudem, nebo $X_C=\omega C$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Spotřebič $\hat Z=40+30j\ \Omega$ na $230\ \text{V}$ (efektivní). Proud, činný výkon a účiník?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$|Z|=50\ \Omega$, $I=4{,}6\ \text{A}$, $P=RI^2=40\cdot21{,}16=846\ \text{W}$, $\cos\varphi=40/50=0{,}8$.</div></details></div>
 </section>
 
 <section id="generator" class="wrap">
-  <h2><span class="num">07</span>Generátor úloh</h2>
+  <h2><span class="num">08</span>Generátor úloh</h2>
   <p class="muted">Fáze zadávej ve stupních (např. <code>45</code> nebo <code>-26,6</code>), tolerance 1°.</p>
   <div class="card gen" id="gen"></div>
 </section>
 <section id="kviz" class="wrap">
-  <h2><span class="num">08</span>Rychlý kvíz</h2>
+  <h2><span class="num">09</span>Rychlý kvíz</h2>
   <div class="quiz" id="quiz"></div>
   <div class="score" id="qscore">Skóre: 0 / 0</div>
 </section>
 <section id="shrnuti" class="wrap">
-  <h2><span class="num">09</span>Tahák kapitoly</h2>
+  <h2><span class="num">10</span>Tahák kapitoly</h2>
   <div class="sumgrid">
     <div class="box veta"><div class="lbl">Impedance</div>$Z_R=R$, $Z_C=\frac1{j\omega C}=-\frac{j}{\omega C}$, $Z_L=j\omega L$</div>
     <div class="box postup"><div class="lbl">Postup</div>$\hat Z$ → $\hat I=\hat U/\hat Z$ → $\hat U_R$, $\hat U_C$ → modul, arg → $X_0\sin(\omega t+\varphi)$</div>
@@ -738,6 +780,8 @@ initQuiz([
 ]);
 
 </script>
+<script src="../iel_trenink.js"></script>
+<script>addEventListener('load',()=>{IELT.drill(document.getElementById('drill'),IELT.T[6]);if(IELT.SPOT[6])IELT.spot(document.getElementById('spot'),IELT.SPOT[6]);});</script>
 <script src="../../postup.js" data-page="IEL/06"></script>
 </body>
 </html>

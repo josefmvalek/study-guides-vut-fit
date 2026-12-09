@@ -236,6 +236,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
   <a href="#teorie">Teorie</a>
   <a href="#viz">Interaktivně</a>
   <a href="#priklady">Řešené příklady</a>
+  <a href="#dril">Krok za krokem</a>
   <a href="#pasti">Časté chyby</a>
   <a href="#procvic">Procvičování</a>
   <a href="#generator">Generátor úloh</a>
@@ -247,7 +248,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
 </nav>
 <main>
 <div class="mobilebar" id="mbar">
-  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
+  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#dril">Dril</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
 </div>
 
 <section id="uvod" class="wrap">
@@ -365,19 +366,49 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
     <div class="step" data-n="2">V $1^-$: $u_R=1-0{,}632=0{,}368\ \text{V}$.</div>
     <div class="step final" data-n="3">V $1^+$: vstup spadne na 0, $u_C=0{,}632$ zůstane → $u_R=-0{,}632\ \text{V}$. Derivační článek dává záporné špičky.</div>
   </div>
+
+  <div class="steps" data-added="v2">
+    <div class="head"><div class="title">Příklad 5 · návrh C podle průběhu</div><span class="badge src">zk. 2015/16 #10 (3 b)</span></div>
+    <div class="task">$u_C(0)=0$, $R=2\ \Omega$, $U_0=4\ \text{V}$, v $t=0$ sepne spínač. Sestav rovnici a urči $C$ tak, aby $u_C(t)=4(1-e^{-0{,}5t})$.</div>
+    <figure class="fig" data-sch="rc1516" data-size="420,210"></figure>
+    <div class="step" data-n="1">II. KZ: $U_0=Ri+u_C$, a $i=Cu_C'$. Dosazeno: $RCu_C'+u_C=U_0$, tedy $2Cu_C'+u_C=4$.</div>
+    <div class="step" data-n="2">Řešení s nulovou počáteční podmínkou: $u_C=U_0(1-e^{-t/\tau})$, kde $\tau=RC$.</div>
+    <div class="step" data-n="3">Porovnej exponent: $\frac1\tau=0{,}5$ → $\tau=2\ \text{s}$.</div>
+    <div class="step" data-n="4">$C=\tau/R=2/2=1\ \text{F}$. Kontrola dosazením: $u_C'=2e^{-0{,}5t}$, $2\cdot1\cdot2e^{-0{,}5t}+4-4e^{-0{,}5t}=4$ ✓.</div>
+    <div class="step final" data-n="5"><b>Výsledek:</b> Rovnice $2Cu_C'+u_C=4$, $C=1\ \text{F}$. Typická chyba: $C=0{,}5$ (exponent je $1/\tau$, ne $\tau$) nebo zapomenout dělit $R$.</div>
+  </div>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 6 · impulzy s krátkou časovou konstantou</div><span class="badge src">zk. 2017/18 #7 (6 b)</span></div>
+    <div class="task">$u_C(0)=0$, $R=1\ \Omega$, $C=0{,}1\ \text{F}$, $U_0$ jsou obdélníkové impulzy 1 V v intervalech 0–1, 2–3, … s. Rovnice, náčrt a $u_C$ v $t=1$ a $t=2$ s?</div>
+    <figure class="fig" data-sch="rcp01" data-size="420,210"></figure>
+    <div class="step" data-n="1">Rovnice stejně jako vždy: $RCu_C'+u_C-u_0=0$, tedy $0{,}1u_C'+u_C-u_0=0$.</div>
+    <div class="step" data-n="2">$\tau=RC=0{,}1\ \text{s}$. Za $5\tau=0{,}5\ \text{s}$ je přechod prakticky hotový (99 %).</div>
+    <div class="step" data-n="3">Impulz trvá 1 s $=10\tau$, takže na konci je $u_C(1)=1-e^{-10}\approx1\ \text{V}$. Pauza také 10τ: $u_C(2)\approx0\ \text{V}$.</div>
+    <div class="step" data-n="4">Náčrt: průběh kopíruje obdélníky, jen hrany jsou zaoblené (exponenciála, tečna v hraně protne cílovou hodnotu za $\tau=0{,}1\ \text{s}$).</div>
+    <div class="step final" data-n="5"><b>Výsledek:</b> $0{,}1u_C'+u_C=u_0$, $u_C(1)\approx1\ \text{V}$, $u_C(2)\approx0$. Porovnej s $\tau=1\ \text{s}$ (zk. 2020), kde se napětí ustálí až po mnoha periodách. Za body se kreslí hlavně správný tvar a $\tau$.</div>
+  </div>
+</section>
+
+<section id="dril" class="wrap">
+  <h2><span class="num">05</span>Vyřeš sám krok za krokem</h2>
+  <p>Řešené příklady výš jsi četl, teď je počítej sám. Každá úloha má nová čísla a kontroluje <b>každý mezikrok</b>, takže hned vidíš, kde se postup rozešel. Začni na úrovni 1 (u kroků je vzorec), po dvou čistých řešeních přepni na úroveň 2 (vzorce zmizí) a nakonec na úroveň 3 (jen políčka odpovědní tabulky, jako u zkoušky). Tečka u typu ukazuje, jak ti jde: <span style="color:var(--past)">●</span> slabé, <span style="color:var(--tip)">●</span> rozjeté, <span style="color:var(--postup)">●</span> zvládnuté.</p>
+  <div id="drill"></div>
 </section>
 
 <section id="pasti" class="wrap">
-  <h2><span class="num">05</span>Časté chyby a pasti</h2>
+  <h2><span class="num">06</span>Časté chyby a pasti</h2>
   <div class="box past"><div class="lbl">Past 1 · řešit, když se nemá</div>Zadání říká „diferenciální rovnici jen sestavte, neřešte analyticky“. Ztráta času; body jsou za správný tvar $u_C'+u_C-u_0=0$.</div>
   <div class="box past"><div class="lbl">Past 2 · každý impulz od nuly</div>Druhý impulz nezačíná od 0 V, ale od hodnoty, na kterou se C vybil. Napětí na C neskočí.</div>
   <div class="box past"><div class="lbl">Past 3 · lineární nákres</div>Průběh je exponenciála: na začátku úseku strmá, pak se zplošťuje. Nakreslit to jako přímky nebo „zuby pily“ stojí body.</div>
   <div class="box past"><div class="lbl">Past 4 · $u_R$ jen kladné</div>Na derivačním článku jde napětí po sestupné hraně do záporu.</div>
   <div class="box past"><div class="lbl">Past 5 · $\tau=R/L$</div>Znovu: $\tau=L/R$.</div>
+  <h3>Najdi chybu ve skutečném řešení</h3>
+  <div id="spot"></div>
 </section>
 
 <section id="procvic" class="wrap">
-  <h2><span class="num">06</span>Procvičování</h2>
+  <h2><span class="num">07</span>Procvičování</h2>
   <div class="prob"><div class="q"><span class="lvl l1">základ</span>$\tau=2\ \text{ms}$, nabíjení z 0 na 5 V. $u_C$ za 2 ms a za 10 ms?</div>
     <details class="reveal"><summary>Řešení</summary><div>$3{,}16\ \text{V}$ a $4{,}97\ \text{V}$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>$R=2\ \Omega$, $C=0{,}5\ \text{F}$, $U_0$ impulzy 1 V / 0 V po 1 s. Rovnice a $u_C(1)$, $u_C(2)$?</div>
@@ -387,19 +418,30 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
   <div class="prob"><div class="q"><span class="lvl l3">těžší</span>Na jakých hodnotách se ustálí maximum a minimum $u_C$ při symetrických impulzech 1 V / 0 V se šířkou $T$, když $\tau=T$?</div>
     <details class="reveal"><summary>Nápověda</summary><div>V ustáleném stavu: $u_{max}=1-(1-u_{min})e^{-1}$ a $u_{min}=u_{max}e^{-1}$.</div></details>
     <details class="reveal"><summary>Řešení</summary><div>$u_{max}=\frac{1}{1+e^{-1}}\approx0{,}731\ \text{V}$, $u_{min}=\frac{e^{-1}}{1+e^{-1}}\approx0{,}269\ \text{V}$.</div></details></div>
+  <div class="prob" data-added="v2"><div class="q"><span class="lvl l1">základ</span>$\tau=1\ \text{ms}$, nabíjení z 0 na $5\ \text{V}$. Kolik je $u_C$ za $2\ \text{ms}$?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$u_C=5(1-e^{-2})=5\cdot0{,}865=4{,}32\ \text{V}$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Za jak dlouho se kondenzátor nabije na 90 % konečné hodnoty? Kolik to je pro $\tau=10\ \text{ms}$?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$1-e^{-t/\tau}=0{,}9$ → $e^{-t/\tau}=0{,}1$ → $t=\tau\ln10=2{,}3\tau=23\ \text{ms}$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Cívkou $L=2\ \text{H}$ teče $1\ \text{A}$. V $t=0$ se zdroj odpojí a proud se uzavře přes $R=2\ \Omega$. Proud v $t=1\ \text{s}$ a napětí na $R$ hned po přepnutí?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$\tau=L/R=1\ \text{s}$. Proud cívkou nemůže skočit: $i(0^+)=1\ \text{A}$, $u_R(0^+)=2\ \text{V}$. $i(1)=e^{-1}=0{,}368\ \text{A}$. <b>Typická chyba:</b> u RL je $\tau=L/R$, ne $RL$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>$u_C(0)=2\ \text{V}$, kondenzátor se nabíjí k $10\ \text{V}$, $\tau=1\ \text{s}$. Kolik je $u_C(1\ \text{s})$?</div>
+    <details class="reveal"><summary>Nápověda</summary><div>Obecný tvar: konečná hodnota + (počáteční − konečná)·exponenciála.</div></details>
+    <details class="reveal"><summary>Řešení</summary><div>$u_C=U_\infty+(U_0-U_\infty)e^{-t/\tau}=10-8e^{-1}=7{,}06\ \text{V}$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Derivační článek: $R=1\ \Omega$, $C=1\ \text{F}$, impulzy 1 V / 0 V po 1 s, $u_C(0)=0$. Kolik je $u_R$ těsně před a těsně po $t=1\ \text{s}$?</div>
+    <details class="reveal"><summary>Řešení</summary><div>Těsně před: $u_C=0{,}632$, $u_R=1-0{,}632=0{,}368\ \text{V}$. Po hraně vstup klesne na 0, $u_C$ zůstane 0,632, takže $u_R=0-0{,}632=-0{,}632\ \text{V}$. Výstup na R má v hranách skoky o velikosti skoku vstupu. <b>Typická chyba:</b> myslet si, že $u_R$ po sestupné hraně je 0.</div></details></div>
 </section>
 
 <section id="generator" class="wrap">
-  <h2><span class="num">07</span>Generátor úloh</h2>
+  <h2><span class="num">08</span>Generátor úloh</h2>
   <div class="card gen" id="gen"></div>
 </section>
 <section id="kviz" class="wrap">
-  <h2><span class="num">08</span>Rychlý kvíz</h2>
+  <h2><span class="num">09</span>Rychlý kvíz</h2>
   <div class="quiz" id="quiz"></div>
   <div class="score" id="qscore">Skóre: 0 / 0</div>
 </section>
 <section id="shrnuti" class="wrap">
-  <h2><span class="num">09</span>Tahák kapitoly</h2>
+  <h2><span class="num">10</span>Tahák kapitoly</h2>
   <div class="sumgrid">
     <div class="box veta"><div class="lbl">Rovnice</div>RC: $RC\,u_C'+u_C-u_0=0$<br>RL: $L\,i'+Ri-u_0=0$<br>R = 1, C = 1: $u_C'+u_C-u_0=0$</div>
     <div class="box veta"><div class="lbl">Řešení</div>$x(t)=x_\infty+(x_0-x_\infty)e^{-t/\tau}$<br>$t=\tau\ln\frac{x_0-x_\infty}{x_1-x_\infty}$</div>
@@ -740,6 +782,8 @@ initQuiz([
 ]);
 
 </script>
+<script src="../iel_trenink.js"></script>
+<script>addEventListener('load',()=>{IELT.drill(document.getElementById('drill'),IELT.T[5]);if(IELT.SPOT[5])IELT.spot(document.getElementById('spot'),IELT.SPOT[5]);});</script>
 <script src="../../postup.js" data-page="IEL/05"></script>
 </body>
 </html>

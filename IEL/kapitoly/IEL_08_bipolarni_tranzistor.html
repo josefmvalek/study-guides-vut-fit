@@ -236,6 +236,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
   <a href="#teorie">Teorie</a>
   <a href="#viz">Interaktivně</a>
   <a href="#priklady">Řešené příklady</a>
+  <a href="#dril">Krok za krokem</a>
   <a href="#pasti">Časté chyby</a>
   <a href="#procvic">Procvičování</a>
   <a href="#generator">Generátor úloh</a>
@@ -247,7 +248,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
 </nav>
 <main>
 <div class="mobilebar" id="mbar">
-  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
+  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#dril">Dril</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
 </div>
 
 <section id="uvod" class="wrap">
@@ -378,20 +379,48 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
     <div class="step" data-n="2">$I_{C,max}=\dfrac{12-0{,}2}{1\ \text{k}}=11{,}8\ \text{mA}$, $\beta I_B=5{,}65\ \text{mA}\lt11{,}8$ → aktivní režim.</div>
     <div class="step final" data-n="3">$I_C=5{,}65\ \text{mA}$, $U_{CE}=12-1000\cdot0{,}00565=6{,}35\ \text{V}$. Kdyby $R_B$ bylo 47 kΩ, $\beta I_B=24\ \text{mA}>11{,}8$ → saturace, $U_{CE}=0{,}2\ \text{V}$.</div>
   </div>
+
+  <div class="steps" data-added="v2">
+    <div class="head"><div class="title">Příklad 5 · spínání LED z mikrokontroléru</div><span class="badge src">zk. 2015/16 #15 (3 b)</span></div>
+    <div class="task">LED má pracovní bod 1,7 V a 20 mA. Rozsvěcí ji pin mikrokontroléru (5 V, nejvýš 5 mA) přes NPN tranzistor: LED a $R_L$ v kolektoru na +5 V, $R_B$ z pinu do báze. $U_{BE}=0{,}7\ \text{V}$, $\beta\approx50$, $U_{CE(sat)}=0{,}2\ \text{V}$. Navrhni $R_L$ a $R_B$.</div>
+    <div class="step" data-n="1">Kolektorová smyčka: $5=R_LI_C+U_{LED}+U_{CE}$ → $R_L=\dfrac{5-1{,}7-0{,}2}{0{,}02}=155\ \Omega$.</div>
+    <div class="step" data-n="2">Aby byl tranzistor v saturaci, musí být $I_B\ge I_C/\beta=0{,}4\ \text{mA}$. Z toho $R_B\le\dfrac{5-0{,}7}{0{,}4\ \text{mA}}=10{,}75\ \text{k}\Omega$.</div>
+    <div class="step" data-n="3">Pin dá nejvýš 5 mA: $R_B\ge\dfrac{4{,}3}{5\ \text{mA}}=860\ \Omega$.</div>
+    <div class="step" data-n="4">Vol s rezervou (2–5× víc proudu do báze, než je minimum): např. $R_B=2{,}2\ \text{k}\Omega$, $I_B\approx2\ \text{mA}$.</div>
+    <div class="step final" data-n="5"><b>Výsledek:</b> $R_L=155\ \Omega$ (řada E24: 150 Ω), $R_B$ mezi 860 Ω a 10,75 kΩ, např. 2,2 kΩ. Typická chyba: zapomenout na úbytek LED nebo $U_{CE}$ v kolektorové smyčce, pak vyjde $R_L=250\ \Omega$.</div>
+  </div>
+
+  <div class="steps">
+    <div class="head"><div class="title">Příklad 6 · TTL hradlo se zátěží</div><span class="badge src">zk. 2017/18 #3 (7 b)</span></div>
+    <div class="task">TTL NAND (víceemitorový T1, T2, totem-pole T3 + D + T4, $R_1=4\ \text{k}\Omega$, $R_2=1{,}6\ \text{k}\Omega$, $R_3=1\ \text{k}\Omega$, $R_4=130\ \Omega$), vstup A je na $U_{CC}=5\ \text{V}$. Mezi $U_{CC}$ a výstup Y je $R_Z=240\ \Omega$. Stavy T1–T4 (O = otevřen, Z = zavřen) a proud $I_{RZ}$? Otevřený tranzistor $U_{CE}\approx0{,}2\ \text{V}$.</div>
+    <div class="step" data-n="1">T1: vstup je v log. 1, přechod B-E je zavřený. Proud z $R_1$ teče přechodem B-C do báze T2 (inverzní režim). Mezi C a E obvyklým směrem nic neteče → <b>Z</b>.</div>
+    <div class="step" data-n="2">T2 dostane proud do báze → <b>O</b>. Jeho emitorový proud teče do báze T4 → T4 <b>O</b>, výstup Y je na 0,2 V.</div>
+    <div class="step" data-n="3">Kolektor T2 je nízko (asi 0,9 V), na bázi T3 není dost napětí, aby T3 i dioda D vedly → T3 <b>Z</b>.</div>
+    <div class="step" data-n="4">$R_Z$ je mezi 5 V a výstupem v log. 0: $I_{RZ}=\dfrac{5-0{,}2}{240}=20\ \text{mA}$, teče do T4.</div>
+    <div class="step final" data-n="5"><b>Výsledek:</b> T1 Z, T2 O, T3 Z, T4 O, $I_{RZ}=20\ \text{mA}$. Typická chyba: T1 označit jako otevřený, protože „vede proud“. Proud teče z báze do kolektoru, ne cestou C–E.</div>
+  </div>
+</section>
+
+<section id="dril" class="wrap">
+  <h2><span class="num">05</span>Vyřeš sám krok za krokem</h2>
+  <p>Řešené příklady výš jsi četl, teď je počítej sám. Každá úloha má nová čísla a kontroluje <b>každý mezikrok</b>, takže hned vidíš, kde se postup rozešel. Začni na úrovni 1 (u kroků je vzorec), po dvou čistých řešeních přepni na úroveň 2 (vzorce zmizí) a nakonec na úroveň 3 (jen políčka odpovědní tabulky, jako u zkoušky). Tečka u typu ukazuje, jak ti jde: <span style="color:var(--past)">●</span> slabé, <span style="color:var(--tip)">●</span> rozjeté, <span style="color:var(--postup)">●</span> zvládnuté.</p>
+  <div id="drill"></div>
 </section>
 
 <section id="pasti" class="wrap">
-  <h2><span class="num">05</span>Časté chyby a pasti</h2>
+  <h2><span class="num">06</span>Časté chyby a pasti</h2>
   <div class="box past"><div class="lbl">Past 1 · $I_C=\beta I_B$ i v saturaci</div>Vyjde-li $\beta I_B$ víc, než obvod dovolí ($U_{CC}/R_C$), tranzistor je v saturaci a proud omezuje rezistor. Vždy porovnej.</div>
   <div class="box past"><div class="lbl">Past 2 · zapomenutý $R_2$ (nebo $R_1$) v bázi</div>Ve zk. 2025 #3 jde proud báze přes $R_B$ <b>i</b> $R_2$: dělit 26 kΩ, ne 20 kΩ. Vyjde přesně 350 µA, což je křivka v grafu. To je kontrola, že počítáš dobře.</div>
   <div class="box past"><div class="lbl">Past 3 · PNP a znaménka</div>Charakteristiky PNP mají záporné osy. Neplést se: počítej v absolutních hodnotách a na konci řekni směr (do emitoru teče proud dovnitř).</div>
   <div class="box past"><div class="lbl">Past 4 · zavřený tranzistor = přesně nula</div>Když zadání dává $I_{CES}=4\ \text{nA}$, odpověď je 4 nA, ne 0.</div>
   <div class="box past"><div class="lbl">Past 5 · NOR vs. NAND</div>Paralelní tranzistory = NOR (stačí jeden sepnutý), sériové = NAND (musí oba). Řádky tabulky ve zkoušce nejsou v obvyklém pořadí (1 1, 0 1, 1 0, 0 0).</div>
   <div class="box past"><div class="lbl">Past 6 · výstup 0 je 0,2 V</div>Sepnutý tranzistor má $U_{CE}\approx0{,}2\ \text{V}$, proto $I_{RC}=(5-0{,}2)/R_C$, ne $5/R_C$.</div>
+  <h3>Najdi chybu ve skutečném řešení</h3>
+  <div id="spot"></div>
 </section>
 
 <section id="procvic" class="wrap">
-  <h2><span class="num">06</span>Procvičování</h2>
+  <h2><span class="num">07</span>Procvičování</h2>
   <div class="prob"><div class="q"><span class="lvl l1">základ</span>$I_B=40\ \mu\text{A}$, $I_C=6\ \text{mA}$. Kolik je $\beta$ a $I_E$?</div>
     <details class="reveal"><summary>Řešení</summary><div>$\beta=150$, $I_E=6{,}04\ \text{mA}$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Hradlo NOR z příkladu 2, ale $U_A=U_B=5\ \text{V}$. Kolik je $U_C$ a $I_{RC}$? A pro $U_A=U_B=0$?</div>
@@ -401,19 +430,27 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
     <details class="reveal"><summary>Řešení</summary><div>Křivka 350 µA (asi 35 mA) je nad přímkou: přímka ji protne až v saturační oblasti u $|U_{CE}|\approx0{,}5\ \text{V}$, $I_C\approx23{,}5\ \text{mA}$. Tranzistor je v saturaci, $I_E\approx24\ \text{mA}$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">těžší</span>Hradlo NAND: dva NPN v sérii, $R_C=1\ \text{k}\Omega$ na 5 V, každý tranzistor v saturaci 0,2 V. Kolik je výstup a proud pro A = B = 1?</div>
     <details class="reveal"><summary>Řešení</summary><div>$U_C=2\cdot0{,}2=0{,}4\ \text{V}$, $I=(5-0{,}4)/1000=4{,}6\ \text{mA}$. Někdy se zjednodušuje na 0,2 V; drž se zadání.</div></details></div>
+  <div class="prob" data-added="v2"><div class="q"><span class="lvl l1">základ</span>$I_B=40\ \mu\text{A}$, $I_C=2{,}2\ \text{mA}$. Kolik je $\beta$?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$\beta=I_C/I_B=55$, $I_E=2{,}24\ \text{mA}$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>$U_{CC}=5\ \text{V}$, $R_C=1\ \text{k}\Omega$, $R_B=10\ \text{k}\Omega$, $U_{in}=5\ \text{V}$, $\beta=100$. Je tranzistor v saturaci? Kolik je $I_C$?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$I_B=0{,}43\ \text{mA}$, $\beta I_B=43\ \text{mA}$. Nejvíc může téct $I_{C,sat}=\frac{5-0{,}2}{1\text{k}}=4{,}8\ \text{mA}$. Protože $43>4{,}8$, je v saturaci a $I_C=4{,}8\ \text{mA}$. <b>Typická chyba:</b> napsat $I_C=43\ \text{mA}$ a $U_{CE}$ záporné. Vždy porovnej $\beta I_B$ s $I_{C,sat}$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>$U_{CC}=12\ \text{V}$, $R_B=1\ \text{M}\Omega$ z $U_{CC}$ do báze, $R_C=2{,}2\ \text{k}\Omega$, $\beta=200$. Pracovní bod?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$I_B=\frac{12-0{,}7}{1\text{M}}=11{,}3\ \mu\text{A}$, $I_C=2{,}26\ \text{mA}$, $U_{CE}=12-2{,}2\text{k}\cdot2{,}26\text{m}=7{,}03\ \text{V}$. $U_{CE}>0{,}2$, takže aktivní režim platí.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">těžší</span>Navrhni $R_B$ pro spínání: $U_{CC}=5\ \text{V}$, $R_C=470\ \Omega$, $\beta=100$, ovládání z 3,3 V, chceš dvojnásobnou rezervu proudu báze.</div>
+    <details class="reveal"><summary>Řešení</summary><div>$I_{C,sat}=\frac{4{,}8}{470}=10{,}2\ \text{mA}$, $I_{B,min}=0{,}102\ \text{mA}$, s rezervou $0{,}204\ \text{mA}$. $R_B=\frac{3{,}3-0{,}7}{0{,}204\text{m}}=12{,}7\ \text{k}\Omega$, z řady 12 kΩ.</div></details></div>
 </section>
 
 <section id="generator" class="wrap">
-  <h2><span class="num">07</span>Generátor úloh</h2>
+  <h2><span class="num">08</span>Generátor úloh</h2>
   <div class="card gen" id="gen"></div>
 </section>
 <section id="kviz" class="wrap">
-  <h2><span class="num">08</span>Rychlý kvíz</h2>
+  <h2><span class="num">09</span>Rychlý kvíz</h2>
   <div class="quiz" id="quiz"></div>
   <div class="score" id="qscore">Skóre: 0 / 0</div>
 </section>
 <section id="shrnuti" class="wrap">
-  <h2><span class="num">09</span>Tahák kapitoly</h2>
+  <h2><span class="num">10</span>Tahák kapitoly</h2>
   <div class="sumgrid">
     <div class="box veta"><div class="lbl">Vztahy</div>$I_E=I_B+I_C$, $I_C=\beta I_B$<br>$U_{BE}\approx0{,}7$, $U_{CE,sat}\approx0{,}2\ \text{V}$<br>$I_B=(U_{in}-U_{BE})/R_B$</div>
     <div class="box postup"><div class="lbl">Režim</div>$I_{C,max}=(U_{CC}-0{,}2)/R_C$<br>$\beta I_B\lt I_{C,max}$ → aktivní<br>jinak saturace</div>
@@ -795,6 +832,8 @@ initQuiz([
 ]);
 
 </script>
+<script src="../iel_trenink.js"></script>
+<script>addEventListener('load',()=>{IELT.drill(document.getElementById('drill'),IELT.T[8]);if(IELT.SPOT[8])IELT.spot(document.getElementById('spot'),IELT.SPOT[8]);});</script>
 <script src="../../postup.js" data-page="IEL/08"></script>
 </body>
 </html>

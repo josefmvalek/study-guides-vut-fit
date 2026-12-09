@@ -236,6 +236,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
   <a href="#teorie">Teorie</a>
   <a href="#viz">Interaktivně</a>
   <a href="#priklady">Řešené příklady</a>
+  <a href="#dril">Krok za krokem</a>
   <a href="#pasti">Časté chyby</a>
   <a href="#procvic">Procvičování</a>
   <a href="#generator">Generátor úloh</a>
@@ -247,7 +248,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
 </nav>
 <main>
 <div class="mobilebar" id="mbar">
-  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
+  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#dril">Dril</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
 </div>
 
 <section id="uvod" class="wrap">
@@ -356,10 +357,26 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
     <div class="step" data-n="2">Proto ampérmetr přímo v sérii s $R_x$ (měří jen proud $R_x$) a voltmetr přes oba. Úbytek na ampérmetru je proti napětí na $R_x$ zanedbatelný.</div>
     <div class="step final" data-n="3"><b>Výsledek:</b> A přímo k $R_x$, V přes A i $R_x$. Do zkoušky připiš jednu větu, proč.</div>
   </div>
+
+  <div class="steps" data-added="v2">
+    <div class="head"><div class="title">Příklad 5 · přepínač rozsahů řetězovým děličem</div><span class="badge src">typ zk. 2025 #2, rozšířený</span></div>
+    <div class="task">Přístroj má rozsah $0$–$200\ \text{mV}$ a zanedbatelný odběr. Chceš rozsahy 2 V, 20 V a 200 V přepínačem na jednom děliči se vstupním odporem $10\ \text{M}\Omega$. Navrhni odpory řetězu.</div>
+    <div class="step" data-n="1">Přístroj je vždy připojen přes přepínač na odbočku, kde je při plném rozsahu přesně $0{,}2\ \text{V}$. Pro rozsah $U_r$ musí odpor pod odbočkou být $R_{pod}=10\ \text{M}\Omega\cdot\dfrac{0{,}2}{U_r}$.</div>
+    <div class="step" data-n="2">200 V: $R_{pod}=10\text{M}\cdot0{,}001=10\ \text{k}\Omega$. 20 V: $100\ \text{k}\Omega$. 2 V: $1\ \text{M}\Omega$.</div>
+    <div class="step" data-n="3">Řetěz odspodu: $R_4=10\ \text{k}\Omega$, $R_3=100\text{k}-10\text{k}=90\ \text{k}\Omega$, $R_2=1\text{M}-100\text{k}=900\ \text{k}\Omega$, $R_1=10\text{M}-1\text{M}=9\ \text{M}\Omega$.</div>
+    <div class="step" data-n="4">Kontrola rozsahu 20 V: $20\cdot\frac{100\text{k}}{10\text{M}}=0{,}2\ \text{V}$ ✓.</div>
+    <div class="step final" data-n="5"><b>Výsledek:</b> $9\ \text{M}\Omega$, $900\ \text{k}\Omega$, $90\ \text{k}\Omega$, $10\ \text{k}\Omega$. Typická chyba: počítat každý rozsah jako samostatný dělič a sečíst odpory, takže vstupní odpor vyjde jinak než 10 MΩ.</div>
+  </div>
+</section>
+
+<section id="dril" class="wrap">
+  <h2><span class="num">05</span>Vyřeš sám krok za krokem</h2>
+  <p>Řešené příklady výš jsi četl, teď je počítej sám. Každá úloha má nová čísla a kontroluje <b>každý mezikrok</b>, takže hned vidíš, kde se postup rozešel. Začni na úrovni 1 (u kroků je vzorec), po dvou čistých řešeních přepni na úroveň 2 (vzorce zmizí) a nakonec na úroveň 3 (jen políčka odpovědní tabulky, jako u zkoušky). Tečka u typu ukazuje, jak ti jde: <span style="color:var(--past)">●</span> slabé, <span style="color:var(--tip)">●</span> rozjeté, <span style="color:var(--postup)">●</span> zvládnuté.</p>
+  <div id="drill"></div>
 </section>
 
 <section id="pasti" class="wrap">
-  <h2><span class="num">05</span>Časté chyby a pasti</h2>
+  <h2><span class="num">06</span>Časté chyby a pasti</h2>
   <div class="box past"><div class="lbl">Past 1 · předřadník bez $-1$</div>$R_p=R_V(n-1)$, ne $R_Vn$. Celkový odpor je $nR_V$, ale část z něj je přístroj.</div>
   <div class="box past"><div class="lbl">Past 2 · přehozený dělič</div>Přístroj je na <b>spodním</b> (menším) odporu. Na $R_1$ je skoro celé vstupní napětí.</div>
   <div class="box past"><div class="lbl">Past 3 · „vnitřní odpor zapojení“</div>Je to $R_1+R_2$ (co vidí zdroj měřeného napětí), ne $R_2$.</div>
@@ -368,7 +385,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
 </section>
 
 <section id="procvic" class="wrap">
-  <h2><span class="num">06</span>Procvičování</h2>
+  <h2><span class="num">07</span>Procvičování</h2>
   <div class="prob"><div class="q"><span class="lvl l1">základ</span>Voltmetr 2 V, $R_V=20\ \text{k}\Omega$, chceme rozsah 20 V. Předřadník?</div>
     <details class="reveal"><summary>Řešení</summary><div>$n=10$, $R_p=20\text{k}\cdot9=180\ \text{k}\Omega$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Vstup 0–50 V, přístroj 0–500 mV, vstupní odpor zapojení 1 MΩ. $R_1$, $R_2$?</div>
@@ -377,19 +394,30 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
     <details class="reveal"><summary>Řešení</summary><div>$n=10$, $R_p=R_V(n-1)=900\ \text{k}\Omega$. Vstupní odpor $R_p+R_V=1\ \text{M}\Omega$. Tady se vnitřní odpor přístroje zanedbat nedá, je součástí děliče.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">těžší</span>$R_A=0{,}5\ \Omega$, $R_V=2\ \text{M}\Omega$. Měříš $R_x=10\ \Omega$. Které zapojení a jakou relativní chybu dá každé?</div>
     <details class="reveal"><summary>Řešení</summary><div>V přímo na $R_x$: naměříš $R_x\|R_V\approx9{,}99995\ \Omega$, chyba $5\cdot10^{-6}$. A přímo k $R_x$: $R_x+R_A=10{,}5\ \Omega$, chyba 5 %. Lepší je V přímo na $R_x$ (malý odpor, hranice $\sqrt{0{,}5\cdot2\text{M}}=1\ \text{k}\Omega$).</div></details></div>
+  <div class="prob" data-added="v2"><div class="q"><span class="lvl l1">základ</span>Voltmetr má rozsah $1\ \text{V}$ a $R_V=10\ \text{k}\Omega$. Jaký předřadník potřebuješ pro rozsah $100\ \text{V}$?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$n=100$, $R_p=R_V(n-1)=990\ \text{k}\Omega$. Na předřadníku je 99 V, na přístroji 1 V. <b>Typická chyba:</b> $R_p=nR_V=1\ \text{M}\Omega$, pak by byl rozsah 101 V.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Ampérmetr má rozsah $1\ \text{mA}$ a $R_A=100\ \Omega$. Jaký bočník pro rozsah $1\ \text{A}$?</div>
+    <details class="reveal"><summary>Řešení</summary><div>Přístrojem 1 mA, bočníkem 999 mA, napětí stejné $0{,}1\ \text{V}$: $R_b=\frac{0{,}1}{0{,}999}=0{,}1001\ \Omega$ (vzorec $R_b=R_A/(n-1)$).</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Dělič $10\ \text{V}$, $R_1=R_2=100\ \text{k}\Omega$. Na $R_2$ měříš voltmetrem s $R_V=1\ \text{M}\Omega$. Co ukáže a jaká je relativní chyba?</div>
+    <details class="reveal"><summary>Nápověda</summary><div>Voltmetr je rezistor paralelně k měřenému místu.</div></details>
+    <details class="reveal"><summary>Řešení</summary><div>$R_2\|R_V=90{,}9\ \text{k}\Omega$, $U=10\cdot\frac{90{,}9}{190{,}9}=4{,}762\ \text{V}$. Správně 5 V, chyba $\frac{4{,}762-5}{5}=-4{,}76\ \%$. Voltmetr měří vždy méně.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l1">základ</span>V-A metodou naměříš $5\ \text{V}$ a $10\ \text{mA}$. Kolik je odpor a co ještě ovlivní výsledek?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$R=500\ \Omega$. Chybu metody dává odpor ampérmetru (zapojení s ampérmetrem uvnitř) nebo voltmetru (voltmetr uvnitř).</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Vstup $0$–$50\ \text{V}$, přístroj $0$–$2\ \text{V}$, vstupní odpor zapojení $1\ \text{M}\Omega$. $R_1$, $R_2$?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$R_2=1\text{M}\cdot\frac{2}{50}=40\ \text{k}\Omega$, $R_1=960\ \text{k}\Omega$.</div></details></div>
 </section>
 
 <section id="generator" class="wrap">
-  <h2><span class="num">07</span>Generátor úloh</h2>
+  <h2><span class="num">08</span>Generátor úloh</h2>
   <div class="card gen" id="gen"></div>
 </section>
 <section id="kviz" class="wrap">
-  <h2><span class="num">08</span>Rychlý kvíz</h2>
+  <h2><span class="num">09</span>Rychlý kvíz</h2>
   <div class="quiz" id="quiz"></div>
   <div class="score" id="qscore">Skóre: 0 / 0</div>
 </section>
 <section id="shrnuti" class="wrap">
-  <h2><span class="num">09</span>Tahák kapitoly</h2>
+  <h2><span class="num">10</span>Tahák kapitoly</h2>
   <div class="sumgrid">
     <div class="box def"><div class="lbl">Zapojení</div>V paralelně, $R_V\to\infty$<br>A do série, $R_A\to0$</div>
     <div class="box veta"><div class="lbl">Rozsah</div>$n=\frac{\text{nový}}{\text{starý}}$<br>$R_p=R_V(n-1)$, $R_b=R_A/(n-1)$</div>
@@ -729,6 +757,8 @@ initQuiz([
 ]);
 
 </script>
+<script src="../iel_trenink.js"></script>
+<script>addEventListener('load',()=>{IELT.drill(document.getElementById('drill'),IELT.T[3]);if(IELT.SPOT[3])IELT.spot(document.getElementById('spot'),IELT.SPOT[3]);});</script>
 <script src="../../postup.js" data-page="IEL/03"></script>
 </body>
 </html>

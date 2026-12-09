@@ -236,6 +236,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
   <a href="#teorie">Teorie</a>
   <a href="#viz">Interaktivně</a>
   <a href="#priklady">Řešené příklady</a>
+  <a href="#dril">Krok za krokem</a>
   <a href="#pasti">Časté chyby</a>
   <a href="#procvic">Procvičování</a>
   <a href="#generator">Generátor úloh</a>
@@ -247,7 +248,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
 </nav>
 <main>
 <div class="mobilebar" id="mbar">
-  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
+  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#dril">Dril</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
 </div>
 
 <section id="uvod" class="wrap">
@@ -381,19 +382,39 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
     <div class="step" data-n="2">Jen $U_2$ ($U_1$ zkratuj): $R_1\|R_3=5\ \Omega$, $U_A''=10\cdot\frac{5}{20+5}=2\ \text{V}$.</div>
     <div class="step final" data-n="3"><b>Výsledek:</b> $U_A=4+2=6\ \text{V}$ ✓.</div>
   </div>
+
+  <div class="steps" data-added="v2">
+    <div class="head"><div class="title">Příklad 5 · most s diodou graficky</div><span class="badge src">zk. 2017/18 #1 (7 b)</span></div>
+    <div class="task">$R_1=200\ \Omega$, $R_2=100\ \Omega$, $R_3=500\ \Omega$, $R_4=100\ \Omega$, $U_1=4\ \text{V}$, $U_2=1\ \text{V}$. Mezi uzly A a B je dioda (charakteristika jako u zk. 1/2023). Urči přibližně proud $I_D$. Doporučený postup je Théveninova věta.</div>
+    <figure class="fig" data-sch="bridge17" data-size="420,220"></figure>
+    <div class="step" data-n="1">Diodu vyjmi. Zbyde jedna smyčka: $U_1$, $R_1$, $R_3$, $U_2$, $R_4$, $R_2$. Zdroje v ní působí proti sobě, takže $I_x=\dfrac{U_1-U_2}{R_1+R_2+R_3+R_4}=\dfrac{3}{900}=3{,}33\ \text{mA}$.</div>
+    <div class="step" data-n="2">$U_i=U_{AB}$ naprázdno: od $U_1$ odečti úbytky na levé straně: $U_{AB}=U_1-I_x(R_1+R_2)=4-1=3\ \text{V}$. Kontrola z druhé strany: $U_2+I_x(R_3+R_4)=1+2=3\ \text{V}$ ✓.</div>
+    <div class="step" data-n="3">$R_i$: zdroje napětí nahraď zkratem. Mezi A a B jsou pak dvě cesty: $R_1+R_2=300\ \Omega$ a $R_3+R_4=600\ \Omega$ paralelně: $R_i=200\ \Omega$.</div>
+    <div class="step" data-n="4">Zatěžovací přímka do charakteristiky: bod naprázdno $(3\ \text{V};\,0)$ a bod nakrátko $(0;\,U_i/R_i=15\ \text{mA})$.</div>
+    <div class="step" data-n="5">Průsečík s charakteristikou: asi $U_D\approx1{,}48\ \text{V}$ a $I_D\approx7{,}6\ \text{mA}$. Kontrola: $U_D+R_iI_D=1{,}48+1{,}52=3\ \text{V}$ ✓.</div>
+    <div class="step final" data-n="6"><b>Výsledek:</b> $U_i=3\ \text{V}$, $R_i=200\ \Omega$, $I_D\approx7{,}6\ \text{mA}$. <b>Typická chyba ze skutečné písemky:</b> student napsal $I_D=15\ \text{mA}$. To je proud nakrátko (konec přímky), ne pracovní bod.</div>
+  </div>
+</section>
+
+<section id="dril" class="wrap">
+  <h2><span class="num">05</span>Vyřeš sám krok za krokem</h2>
+  <p>Řešené příklady výš jsi četl, teď je počítej sám. Každá úloha má nová čísla a kontroluje <b>každý mezikrok</b>, takže hned vidíš, kde se postup rozešel. Začni na úrovni 1 (u kroků je vzorec), po dvou čistých řešeních přepni na úroveň 2 (vzorce zmizí) a nakonec na úroveň 3 (jen políčka odpovědní tabulky, jako u zkoušky). Tečka u typu ukazuje, jak ti jde: <span style="color:var(--past)">●</span> slabé, <span style="color:var(--tip)">●</span> rozjeté, <span style="color:var(--postup)">●</span> zvládnuté.</p>
+  <div id="drill"></div>
 </section>
 
 <section id="pasti" class="wrap">
-  <h2><span class="num">05</span>Časté chyby a pasti</h2>
+  <h2><span class="num">06</span>Časté chyby a pasti</h2>
   <div class="box past"><div class="lbl">Past 1 · $R_i$ se zdroji</div>Zdroj napětí se při počítání $R_i$ <b>zkratuje</b>, zdroj proudu <b>rozpojí</b>. Obráceně to dává nesmysl.</div>
   <div class="box past"><div class="lbl">Past 2 · $U_i$ se zátěží</div>$U_i$ se počítá <b>naprázdno</b>. Když necháš zátěž připojenou, dostaneš napětí pracovního bodu, ne $U_i$.</div>
   <div class="box past"><div class="lbl">Past 3 · znaménko zdroje v MSP</div>Zdroj je na pravé straně kladný, jen když jím smyčkový proud prochází od − k +. Tady je nejvíc chyb (i ve studentských poznámkách: test 2020 má správně 0,1 A, ne 0,2 A).</div>
   <div class="box past"><div class="lbl">Past 4 · superpozice a výkon</div>Výkony se nesčítají: $P=RI^2$, ale $(I'+I'')^2\ne I'^2+I''^2$.</div>
   <div class="box past"><div class="lbl">Past 5 · $R_i$ z pohledu svorek</div>$R_i$ se zjednodušuje z místa, kde byla zátěž, ne ze zdroje. Rezistor v sérii se zátěží (např. $R_2$ u diody) patří do $R_i$.</div>
+  <h3>Najdi chybu ve skutečném řešení</h3>
+  <div id="spot"></div>
 </section>
 
 <section id="procvic" class="wrap">
-  <h2><span class="num">06</span>Procvičování</h2>
+  <h2><span class="num">07</span>Procvičování</h2>
   <div class="prob"><div class="q"><span class="lvl l1">základ</span>Dělič $U_0=12\ \text{V}$, $R_1=R_2=2\ \text{k}\Omega$, svorky na $R_2$. $U_i$, $R_i$?</div>
     <details class="reveal"><summary>Řešení</summary><div>$U_i=6\ \text{V}$, $R_i=1\ \text{k}\Omega$.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Stejný dělič zatížíš $R_z=2\ \text{k}\Omega$. Proud zátěží?</div>
@@ -403,22 +424,36 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
   <div class="prob"><div class="q"><span class="lvl l3">těžší</span>Obvod z příkladu 2, ale $U_2$ otočený (+ dole). Spočítej $U_A$ uzlovou metodou.</div>
     <details class="reveal"><summary>Nápověda</summary><div>Horní konec $R_2$ má teď napětí $-10\ \text{V}$.</div></details>
     <details class="reveal"><summary>Řešení</summary><div>$\frac{10-U_A}{10}+\frac{-10-U_A}{20}=\frac{U_A}{10}\Rightarrow 20-2U_A-10-U_A=2U_A\Rightarrow U_A=2\ \text{V}$.</div></details></div>
+  <div class="prob" data-added="v2"><div class="q"><span class="lvl l1">základ</span>Dělič $U_0=10\ \text{V}$, $R_1=R_2=4\ \text{k}\Omega$, svorky na $R_2$. Urči $U_i$, $R_i$ a proud do zátěže $R_z=3\ \text{k}\Omega$.</div>
+    <details class="reveal"><summary>Řešení</summary><div>$U_i=5\ \text{V}$, $R_i=4\text{k}\|4\text{k}=2\ \text{k}\Omega$, $I=\frac{5}{2\text{k}+3\text{k}}=1\ \text{mA}$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l1">základ</span>Převeď stejný zdroj ($U_i=5\ \text{V}$, $R_i=2\ \text{k}\Omega$) na Nortonův. Kolik je $I_N$?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$I_N=U_i/R_i=2{,}5\ \text{mA}$ (proud nakrátko), paralelně $R_i=2\ \text{k}\Omega$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Superpozice: $U_1=10\ \text{V}$ přes $R_1=1\ \text{k}\Omega$ do uzlu A, $U_2=5\ \text{V}$ přes $R_2=1\ \text{k}\Omega$ do A, z A na zem $R_3=1\ \text{k}\Omega$. Kolik je $U_A$?</div>
+    <details class="reveal"><summary>Řešení</summary><div>Jen $U_1$ ($U_2$ zkrat): $10\cdot\frac{0{,}5}{1{,}5}=3{,}33\ \text{V}$. Jen $U_2$: $5\cdot\frac13=1{,}67\ \text{V}$. Součet $U_A=5\ \text{V}$. Kontrola uzlovou metodou: $(10-U)+(5-U)=U$, $U=5$ ✓. <b>Typická chyba:</b> zdroj, který „vypínáš“, nahradit rozpojením. Napěťový zdroj se nahrazuje zkratem, proudový rozpojením.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Smyčkové proudy: smyčka 1 má $U_1=12\ \text{V}$, $R_1=1\ \text{k}\Omega$ a společný $R_3=1\ \text{k}\Omega$. Smyčka 2 má $R_3$ a $R_2=2\ \text{k}\Omega$ (bez zdroje). Urči $I_1$, $I_2$ a proud $R_3$.</div>
+    <details class="reveal"><summary>Nápověda</summary><div>Na diagonále součet odporů smyčky, mimo diagonálu minus společný odpor.</div></details>
+    <details class="reveal"><summary>Řešení</summary><div>$12=2I_1-I_2$ a $0=-I_1+3I_2$ (v kΩ a mA). Z druhé $I_1=3I_2$, dosadit: $5I_2=12$, $I_2=2{,}4\ \text{mA}$, $I_1=7{,}2\ \text{mA}$. $R_3$ teče $I_1-I_2=4{,}8\ \text{mA}$. Kontrola: $R_{celk}=1+\frac{2}{3}=\frac53\ \text{k}\Omega$, $12/\frac53=7{,}2$ ✓.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Thévenin $U_i=5\ \text{V}$, $R_i=2\ \text{k}\Omega$. Jaká zátěž z něj odebere největší výkon a kolik?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$R_z=R_i=2\ \text{k}\Omega$, $P_{max}=\frac{U_i^2}{4R_i}=\frac{25}{8000}=3{,}125\ \text{mW}$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">těžší</span>Most jako v příkladu 5, ale $R_1=R_2=100\ \Omega$, $R_3=R_4=200\ \Omega$, $U_1=6\ \text{V}$, $U_2=0$ (zkrat). Diodu nahraď modelem „0,7 V, když vede“. Urči $U_i$, $R_i$ a $I_D$.</div>
+    <details class="reveal"><summary>Nápověda</summary><div>Postup je stejný jako v příkladu 5, jen místo průsečíku s křivkou použiješ $U_D=0{,}7\ \text{V}$.</div></details>
+    <details class="reveal"><summary>Řešení</summary><div>$I_x=6/600=10\ \text{mA}$, $U_i=6-10\text{m}\cdot200=4\ \text{V}$. $R_i=200\|400=133{,}3\ \Omega$. $U_i>0{,}7$, dioda vede: $I_D=\frac{4-0{,}7}{133{,}3}=24{,}75\ \text{mA}$.</div></details></div>
 </section>
 
 <section id="generator" class="wrap">
-  <h2><span class="num">07</span>Generátor úloh</h2>
+  <h2><span class="num">08</span>Generátor úloh</h2>
   <p class="muted">Výsledky s tolerancí 2 %, předpony fungují.</p>
   <div class="card gen" id="gen"></div>
 </section>
 
 <section id="kviz" class="wrap">
-  <h2><span class="num">08</span>Rychlý kvíz</h2>
+  <h2><span class="num">09</span>Rychlý kvíz</h2>
   <div class="quiz" id="quiz"></div>
   <div class="score" id="qscore">Skóre: 0 / 0</div>
 </section>
 
 <section id="shrnuti" class="wrap">
-  <h2><span class="num">09</span>Tahák kapitoly</h2>
+  <h2><span class="num">10</span>Tahák kapitoly</h2>
   <div class="sumgrid">
     <div class="box veta"><div class="lbl">Thévenin</div>$U_i$ naprázdno<br>$R_i$: U zkrat, I rozpojit<br>$I_z=U_i/(R_i+R_z)$, $I_k=U_i/R_i$</div>
     <div class="box postup"><div class="lbl">MUN</div>zem = uzel s nejvíc větvemi<br>$\sum\frac{U_A-U_\text{konec}}{R}=0$<br>1 uzel = 1 rovnice</div>
@@ -765,6 +800,8 @@ initQuiz([
 ]);
 
 </script>
+<script src="../iel_trenink.js"></script>
+<script>addEventListener('load',()=>{IELT.drill(document.getElementById('drill'),IELT.T[2]);if(IELT.SPOT[2])IELT.spot(document.getElementById('spot'),IELT.SPOT[2]);});</script>
 <script src="../../postup.js" data-page="IEL/02"></script>
 </body>
 </html>

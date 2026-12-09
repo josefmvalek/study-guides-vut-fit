@@ -236,6 +236,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
   <a href="#teorie">Teorie</a>
   <a href="#viz">Interaktivně</a>
   <a href="#priklady">Řešené příklady</a>
+  <a href="#dril">Krok za krokem</a>
   <a href="#pasti">Časté chyby</a>
   <a href="#procvic">Procvičování</a>
   <a href="#generator">Generátor úloh</a>
@@ -247,7 +248,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
 </nav>
 <main>
 <div class="mobilebar" id="mbar">
-  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
+  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#dril">Dril</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
 </div>
 
 <section id="uvod" class="wrap">
@@ -351,10 +352,25 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
     <div class="step" data-n="2">Do hradla v ustáleném stavu <b>neteče proud</b> (izolace oxidem). Na rozdíl od bipolárního tranzistoru nepotřebuje bázový rezistor pro omezení proudu.</div>
     <div class="step final" data-n="3">Žárovka 12 V / 1 A má $R=12\ \Omega$. $I=\dfrac{12}{12+0{,}1}\approx0{,}99\ \text{A}$, ztráta $P=I^2R_{DS(on)}\approx0{,}1\ \text{W}$.</div>
   </div>
+
+  <div class="steps" data-added="v2">
+    <div class="head"><div class="title">Příklad 4 · CMOS AND ze zkoušky</div><span class="badge src">zk. 2017/18 #6 (7 b)</span></div>
+    <div class="task">Hradlo: první stupeň má nahoře dva PMOS paralelně a dole dva NMOS v sérii (vstupy A, B), výstup X. Za ním je invertor (PMOS + NMOS se spojenými hradly), jeho výstup je Q. Zapiš Q pro všechny kombinace a urči funkci.</div>
+    <div class="step" data-n="1">Dolní síť (NMOS) spojí X se zemí, jen když vedou oba sériové NMOS: $A=B=1$. Jinak horní paralelní PMOS (stačí jeden se vstupem 0) spojí X s $V_{dd}$.</div>
+    <div class="step" data-n="2">Tabulka X: 00 → 1, 01 → 1, 10 → 1, 11 → 0. To je NAND.</div>
+    <div class="step" data-n="3">Invertor otočí: Q: 00 → 0, 01 → 0, 10 → 0, 11 → 1.</div>
+    <div class="step final" data-n="4"><b>Výsledek:</b> Funkce AND (NAND + invertor, 6 tranzistorů). Postup u každého CMOS hradla: podívej se na NMOS síť, série = AND uvnitř negace, paralelně = OR uvnitř negace. Typická chyba: číst funkci z PMOS sítě a dostat opačnou operaci.</div>
+  </div>
+</section>
+
+<section id="dril" class="wrap">
+  <h2><span class="num">05</span>Vyřeš sám krok za krokem</h2>
+  <p>Řešené příklady výš jsi četl, teď je počítej sám. Každá úloha má nová čísla a kontroluje <b>každý mezikrok</b>, takže hned vidíš, kde se postup rozešel. Začni na úrovni 1 (u kroků je vzorec), po dvou čistých řešeních přepni na úroveň 2 (vzorce zmizí) a nakonec na úroveň 3 (jen políčka odpovědní tabulky, jako u zkoušky). Tečka u typu ukazuje, jak ti jde: <span style="color:var(--past)">●</span> slabé, <span style="color:var(--tip)">●</span> rozjeté, <span style="color:var(--postup)">●</span> zvládnuté.</p>
+  <div id="drill"></div>
 </section>
 
 <section id="pasti" class="wrap">
-  <h2><span class="num">05</span>Časté chyby a pasti</h2>
+  <h2><span class="num">06</span>Časté chyby a pasti</h2>
   <div class="box past"><div class="lbl">Past 1 · číst horní síť místo dolní</div>PMOS v sérii nahoře neznamená AND. Funkci urči z dolní sítě (NMOS): sériově = NAND, paralelně = NOR.</div>
   <div class="box past"><div class="lbl">Past 2 · přehlédnutý invertor</div>Ve zk. 2/2023 je za NOR ještě invertor. Kdo ho přehlédne, napíše NOR a má celou tabulku špatně.</div>
   <div class="box past"><div class="lbl">Past 3 · kolečko</div>Kolečko u G = PMOS = sepne při 0. Bez kolečka = NMOS = sepne při 1.</div>
@@ -363,7 +379,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
 </section>
 
 <section id="procvic" class="wrap">
-  <h2><span class="num">06</span>Procvičování</h2>
+  <h2><span class="num">07</span>Procvičování</h2>
   <div class="prob"><div class="q"><span class="lvl l1">základ</span>Kolik tranzistorů má CMOS NAND se 3 vstupy a kolik AND se 3 vstupy?</div>
     <details class="reveal"><summary>Řešení</summary><div>NAND3: 6 (3 PMOS paralelně, 3 NMOS v sérii). AND3: 8 (NAND3 + invertor).</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Hradlo: PMOS paralelně nahoře, NMOS v sérii dole, pak invertor. Funkce a tabulka?</div>
@@ -372,19 +388,28 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
     <details class="reveal"><summary>Řešení</summary><div>0 V: $U_{GS}=-5\ \text{V}\lt-2$ → sepnutý. 4 V: $U_{GS}=-1\ \text{V}$ → zavřený.</div></details></div>
   <div class="prob"><div class="q"><span class="lvl l3">těžší</span>Dolní síť: $N_A$ v sérii s paralelní dvojicí $N_B$, $N_C$. Jaká je funkce výstupu a jak vypadá horní síť?</div>
     <details class="reveal"><summary>Řešení</summary><div>Výstup 0 když A·(B + C) = 1: $Y=\overline{A(B+C)}$. Horní síť je duální: $P_A$ paralelně se sériovou dvojicí $P_B$, $P_C$.</div></details></div>
+  <div class="prob" data-added="v2"><div class="q"><span class="lvl l1">základ</span>Kolik tranzistorů má CMOS AND se dvěma vstupy a proč ne 4?</div>
+    <details class="reveal"><summary>Řešení</summary><div>6: NAND (4 tranzistory) + invertor (2). CMOS stupeň přirozeně neguje, proto AND a OR potřebují invertor navíc.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Nahoře dva PMOS v sérii, dole dva NMOS paralelně, za tím invertor. Funkce?</div>
+    <details class="reveal"><summary>Řešení</summary><div>První stupeň NOR (NMOS paralelně), s invertorem OR.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>CMOS obvod s kapacitou zátěže $1\ \text{nF}$ přepíná s frekvencí $1\ \text{MHz}$ při $3{,}3\ \text{V}$. Dynamický příkon?</div>
+    <details class="reveal"><summary>Řešení</summary><div>$P=CU^2f=10^{-9}\cdot10{,}89\cdot10^6=10{,}9\ \text{mW}$. Na druhé mocnině napětí: proto se snižuje napájení.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">těžší</span>Navrhni CMOS hradlo pro $Q=\overline{A+B\cdot C}$.</div>
+    <details class="reveal"><summary>Nápověda</summary><div>NMOS síť: AND = série, OR = paralelně. PMOS síť je naopak.</div></details>
+    <details class="reveal"><summary>Řešení</summary><div>Dolní síť (vodí, když $A+BC=1$): $N_A$ paralelně se sériovou dvojicí $N_B$–$N_C$. Horní síť je duální: $P_A$ v sérii s paralelní dvojicí $P_B\|P_C$. Celkem 6 tranzistorů.</div></details></div>
 </section>
 
 <section id="generator" class="wrap">
-  <h2><span class="num">07</span>Generátor úloh</h2>
+  <h2><span class="num">08</span>Generátor úloh</h2>
   <div class="card gen" id="gen"></div>
 </section>
 <section id="kviz" class="wrap">
-  <h2><span class="num">08</span>Rychlý kvíz</h2>
+  <h2><span class="num">09</span>Rychlý kvíz</h2>
   <div class="quiz" id="quiz"></div>
   <div class="score" id="qscore">Skóre: 0 / 0</div>
 </section>
 <section id="shrnuti" class="wrap">
-  <h2><span class="num">09</span>Tahák kapitoly</h2>
+  <h2><span class="num">10</span>Tahák kapitoly</h2>
   <div class="sumgrid">
     <div class="box veta"><div class="lbl">MOSFET</div>NMOS: sepne $U_{GS}>U_t$, spíná k zemi<br>PMOS (kolečko): sepne $U_{GS}\lt-U_t$, spíná k $V_{dd}$<br>do G neteče proud</div>
     <div class="box postup"><div class="lbl">Funkce hradla</div>dolní NMOS v sérii → NAND<br>dolní NMOS paralelně → NOR<br>+ invertor → AND / OR</div>
@@ -760,6 +785,8 @@ initQuiz([
 ]);
 
 </script>
+<script src="../iel_trenink.js"></script>
+<script>addEventListener('load',()=>{IELT.drill(document.getElementById('drill'),IELT.T[9]);if(IELT.SPOT[9])IELT.spot(document.getElementById('spot'),IELT.SPOT[9]);});</script>
 <script src="../../postup.js" data-page="IEL/09"></script>
 </body>
 </html>

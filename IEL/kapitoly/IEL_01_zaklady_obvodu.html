@@ -236,6 +236,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
   <a href="#teorie">Teorie</a>
   <a href="#viz">Interaktivně</a>
   <a href="#priklady">Řešené příklady</a>
+  <a href="#dril">Krok za krokem</a>
   <a href="#pasti">Časté chyby</a>
   <a href="#procvic">Procvičování</a>
   <a href="#generator">Generátor úloh</a>
@@ -247,7 +248,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
 </nav>
 <main>
 <div class="mobilebar" id="mbar">
-  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
+  <a href="#uvod">Úvod</a><a href="#intuice">Intuice</a><a href="#teorie">Teorie</a><a href="#viz">Interaktivně</a><a href="#priklady">Příklady</a><a href="#dril">Dril</a><a href="#pasti">Chyby</a><a href="#procvic">Procvičování</a><a href="#generator">Generátor</a><a href="#kviz">Kvíz</a><a href="#shrnuti">Tahák</a>
 </div>
 
 <section id="uvod" class="wrap">
@@ -409,11 +410,26 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
     <div class="step" data-n="3">$P=U_RI=3\cdot0{,}015=45\ \text{mW}$, stačí běžný rezistor 0,25 W.</div>
     <div class="step final" data-n="4"><b>Výsledek:</b> $R=200\ \Omega$, $P=45\ \text{mW}$.</div>
   </div>
+
+  <div class="steps" data-added="v2">
+    <div class="head"><div class="title">Příklad 5 · bilance výkonů jako kontrola</div><span class="badge src">kontrola u každé zkouškové úlohy</span></div>
+    <div class="task">Obvod z příkladu 2: $U=24\ \text{V}$, $R_1=4\ \Omega$, $R_2=12\ \Omega$, $R_3=2\ \Omega$, $R_4=4\ \Omega$. Spočítej výkon na každém rezistoru a ověř, že součet je výkon zdroje.</div>
+    <div class="step" data-n="1">Z příkladu 2 známe proudy: $I=3\ \text{A}$ (přes $R_1$), $I_2=1\ \text{A}$, $I_{34}=2\ \text{A}$.</div>
+    <div class="step" data-n="2">$P_1=R_1I^2=4\cdot9=36\ \text{W}$, $P_2=12\cdot1=12\ \text{W}$, $P_3=2\cdot4=8\ \text{W}$, $P_4=4\cdot4=16\ \text{W}$.</div>
+    <div class="step" data-n="3">Součet: $36+12+8+16=72\ \text{W}$. Zdroj dodává $P=UI=24\cdot3=72\ \text{W}$ ✓.</div>
+    <div class="step final" data-n="4"><b>Výsledek:</b> Výkony 36, 12, 8 a 16 W, součet 72 W = výkon zdroje. Pokud bilance nesedí, máš chybu v proudech. Tahle kontrola trvá u zkoušky 30 sekund a odhalí většinu chyb ve znaménku nebo v paralelním spojení.</div>
+  </div>
 </section>
 
 <!-- 6. PASTI -->
+<section id="dril" class="wrap">
+  <h2><span class="num">05</span>Vyřeš sám krok za krokem</h2>
+  <p>Řešené příklady výš jsi četl, teď je počítej sám. Každá úloha má nová čísla a kontroluje <b>každý mezikrok</b>, takže hned vidíš, kde se postup rozešel. Začni na úrovni 1 (u kroků je vzorec), po dvou čistých řešeních přepni na úroveň 2 (vzorce zmizí) a nakonec na úroveň 3 (jen políčka odpovědní tabulky, jako u zkoušky). Tečka u typu ukazuje, jak ti jde: <span style="color:var(--past)">●</span> slabé, <span style="color:var(--tip)">●</span> rozjeté, <span style="color:var(--postup)">●</span> zvládnuté.</p>
+  <div id="drill"></div>
+</section>
+
 <section id="pasti" class="wrap">
-  <h2><span class="num">05</span>Časté chyby a pasti</h2>
+  <h2><span class="num">06</span>Časté chyby a pasti</h2>
   <div class="box past"><div class="lbl">Past 1 · Ohmův zákon na cizí napětí</div>$I=U/R$ platí jen pro napětí <b>na tomtéž</b> rezistoru. Celé napětí zdroje vydělené jedním z několika sériových odporů je nesmysl.</div>
   <div class="box past"><div class="lbl">Past 2 · zapomenutý úbytek</div>U diody, LED a přechodu BE vždy odečti jejich napětí: $I=(U-U_D)/R$.</div>
   <div class="box past"><div class="lbl">Past 3 · vzorec $R_1R_2/(R_1+R_2)$ pro tři odpory</div>Pro tři a víc paralelních odporů sčítej převrácené hodnoty, nebo kombinuj po dvou.</div>
@@ -424,7 +440,7 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
 
 <!-- 7. PROCVIČOVÁNÍ -->
 <section id="procvic" class="wrap">
-  <h2><span class="num">06</span>Procvičování</h2>
+  <h2><span class="num">07</span>Procvičování</h2>
   <div class="prob"><div class="q"><span class="lvl l1">základ</span>$U=10\ \text{V}$, $R_1=1\ \text{k}\Omega$, $R_2=4\ \text{k}\Omega$ v sérii. Kolik je $U_2$ a proud?</div>
     <details class="reveal"><summary>Nápověda</summary><div>Dělič napětí, proud ze součtu odporů.</div></details>
     <details class="reveal"><summary>Řešení</summary><div>$I=10/5\text{k}=2\ \text{mA}$, $U_2=4\text{k}\cdot2\text{m}=8\ \text{V}$.</div></details></div>
@@ -438,25 +454,40 @@ select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--lin
   <div class="prob"><div class="q"><span class="lvl l3">těžší</span>Řetěz R-2R: zdroj $U_0=-4\ \text{V}$, za ním $R$ do uzlu A, z A vede $2R$ na zem a $R$ do uzlu B, z B $2R$ na zem a $R$ do C, z C $2R$ na zem a $2R$ na zem. Urči $U_A$, $U_B$, $U_C$ ($R=1\ \text{k}\Omega$).</div>
     <details class="reveal"><summary>Nápověda</summary><div>Začni odzadu: v C je $2R\|2R=R$. Pak $R+R=2R$ paralelně s $2R$ zase dá $R$…</div></details>
     <details class="reveal"><summary>Řešení</summary><div>Za každým uzlem „vidíš“ odpor $R$. Proto ze zdroje: $R$ v sérii s $R$ → $U_A=U_0/2=-2\ \text{V}$. Z A do B je stejný dělič: $U_B=U_A/2=-1\ \text{V}$, $U_C=-0{,}5\ \text{V}$. Přesně tohle chtěla zkouška 1/2023 #4 (pokračování v kapitole 10).</div></details></div>
+  <div class="prob" data-added="v2"><div class="q"><span class="lvl l1">základ</span>Rezistor $470\ \Omega$ je na výkon $0{,}25\ \text{W}$. Jaké nejvyšší napětí na něj smíš dát a jaký proud jím pak teče?</div>
+    <details class="reveal"><summary>Nápověda</summary><div>$P=U^2/R=RI^2$.</div></details>
+    <details class="reveal"><summary>Řešení</summary><div>$U_{max}=\sqrt{PR}=\sqrt{117{,}5}=10{,}84\ \text{V}$, $I_{max}=\sqrt{P/R}=23{,}1\ \text{mA}$. Kontrola: $10{,}84\cdot0{,}0231=0{,}25\ \text{W}$ ✓.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l1">základ</span>Do uzlu přitékají proudy $2\ \text{mA}$ a $5\ \text{mA}$, odtékají $1\ \text{mA}$ a neznámý $I_x$. Kolik je $I_x$?</div>
+    <details class="reveal"><summary>Řešení</summary><div>I. KZ: $2+5=1+I_x$, takže $I_x=6\ \text{mA}$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Tři rezistory $6\ \text{k}\Omega$ paralelně, k nim do série $1\ \text{k}\Omega$, celé na $9\ \text{V}$. Celkový proud, napětí na paralelní skupině a proud každou větví?</div>
+    <details class="reveal"><summary>Nápověda</summary><div>$n$ stejných rezistorů paralelně je $R/n$.</div></details>
+    <details class="reveal"><summary>Řešení</summary><div>$6\text{k}\|6\text{k}\|6\text{k}=2\ \text{k}\Omega$, celkem $3\ \text{k}\Omega$, $I=3\ \text{mA}$. Na skupině $2\text{k}\cdot3\text{m}=6\ \text{V}$, každou větví $1\ \text{mA}$ (souhlasí: $3\times1=3$).</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Ze zdroje $12\ \text{V}$ vede $R_1=200\ \Omega$ do uzlu A. Z uzlu A jdou na zem $R_2=600\ \Omega$ a $R_3=300\ \Omega$. Urči $U_A$ a všechny proudy.</div>
+    <details class="reveal"><summary>Řešení</summary><div>$R_2\|R_3=200\ \Omega$, takže dělič 1:1 a $U_A=6\ \text{V}$. $I_1=6/200=30\ \text{mA}$, $I_2=6/600=10\ \text{mA}$, $I_3=6/300=20\ \text{mA}$, I. KZ: $10+20=30$ ✓. <b>Typická chyba:</b> počítat $U_A$ děličem $R_1$, $R_2$ a zapomenout na $R_3$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Wheatstoneův můstek: první větev $R_1=100\ \Omega$ nahoře a $R_2=200\ \Omega$ dole, druhá větev $R_3=500\ \Omega$ nahoře a $R_4$ dole. Jaké musí být $R_4$, aby mezi středy větví bylo nulové napětí?</div>
+    <details class="reveal"><summary>Řešení</summary><div>Středy mají stejné napětí, když jsou poměry děličů stejné: $\frac{R_1}{R_2}=\frac{R_3}{R_4}$, $R_4=\frac{R_2R_3}{R_1}=\frac{200\cdot500}{100}=1000\ \Omega$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l3">těžší</span>Z $12\ \text{V}$ chceš na zátěži $R_z=1\ \text{k}\Omega$ mít $5\ \text{V}$. (a) Jaký $R_1$ do série, když není $R_2$? (b) Jaký $R_1$, když paralelně k zátěži dáš $R_2=1\ \text{k}\Omega$? (c) Proč by sis $R_2$ přidal?</div>
+    <details class="reveal"><summary>Nápověda</summary><div>Nejdřív urči proud do dolní části, pak $R_1=U_{R1}/I$.</div></details>
+    <details class="reveal"><summary>Řešení</summary><div>(a) Zátěží teče $5\ \text{mA}$, na $R_1$ zbývá $7\ \text{V}$: $R_1=1{,}4\ \text{k}\Omega$. (b) $R_2\|R_z=500\ \Omega$ potřebuje $10\ \text{mA}$, $R_1=7/0{,}01=700\ \Omega$. (c) Dělič s menším $R_2$ je „tvrdší“: když se zátěž změní, výstup se změní méně. Platíš za to větším proudem ze zdroje.</div></details></div>
 </section>
 
 <!-- GENERÁTOR -->
 <section id="generator" class="wrap">
-  <h2><span class="num">07</span>Generátor úloh</h2>
+  <h2><span class="num">08</span>Generátor úloh</h2>
   <p class="muted">Nové hodnoty pokaždé. Výsledek zadávej s jednotkou nebo bez, předpony k, m, µ fungují (např. <code>2,2k</code>, <code>4.5 mA</code>). Tolerance 2 %.</p>
   <div class="card gen" id="gen"></div>
 </section>
 
 <!-- KVÍZ -->
 <section id="kviz" class="wrap">
-  <h2><span class="num">08</span>Rychlý kvíz</h2>
+  <h2><span class="num">09</span>Rychlý kvíz</h2>
   <div class="quiz" id="quiz"></div>
   <div class="score" id="qscore">Skóre: 0 / 0</div>
 </section>
 
 <!-- SHRNUTÍ -->
 <section id="shrnuti" class="wrap">
-  <h2><span class="num">09</span>Tahák kapitoly</h2>
+  <h2><span class="num">10</span>Tahák kapitoly</h2>
   <div class="sumgrid">
     <div class="box veta"><div class="lbl">Zákony</div>$U=RI$, $P=UI=RI^2=U^2/R$<br>I. KZ: $\sum I_{do}=\sum I_{z}$<br>II. KZ: $\sum U=0$ po smyčce</div>
     <div class="box veta"><div class="lbl">Řazení</div>série: $R_1+R_2$<br>paralela: $\frac{R_1R_2}{R_1+R_2}$, $2R\|2R=R$<br>paralela &lt; nejmenší</div>
@@ -824,6 +855,8 @@ initQuiz([
 ]);
 
 </script>
+<script src="../iel_trenink.js"></script>
+<script>addEventListener('load',()=>{IELT.drill(document.getElementById('drill'),IELT.T[1]);if(IELT.SPOT[1])IELT.spot(document.getElementById('spot'),IELT.SPOT[1]);});</script>
 <script src="../../postup.js" data-page="IEL/01"></script>
 </body>
 </html>
