@@ -1,0 +1,452 @@
+<style>
+/* ---------- archiv ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.chip{font-size:14px;padding:5px 12px;border-radius:99px;background:#12151d;border:1px solid var(--line);color:var(--muted);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.chip:hover{color:var(--text);border-color:#3a4256}
+.chip.sel{color:var(--text);border-color:var(--def);background:#18203a}
+.chip .n{font-size:12px;color:var(--muted)}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:#394055}
+.chip .dot.m1{background:var(--past)}.chip .dot.m2{background:var(--tip)}.chip .dot.m3{background:var(--postup)}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin:16px 0;box-shadow:var(--sh);position:relative}
+.pc.done{border-color:#2f4523}
+.pc.failed{border-color:#4a2530}
+.pc .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.pc .meta .badge{margin:0}
+.pc .meta .src{color:var(--muted);font-size:13px}
+.pc .qq{font-size:16.5px}
+.pc .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pc .acts button{font-size:14px;padding:6px 12px}
+.pc .hint{display:none;margin-top:10px;padding:10px 14px;border-radius:10px;background:#221d12;border-left:3px solid var(--tip)}
+.pc .hint.on{display:block;animation:fade .2s}
+.pc .stp{display:none;padding:10px 0 10px 40px;position:relative;border-top:1px solid #1f2430;animation:fade .22s ease;overflow-x:auto}
+.pc .stp.on{display:block}
+.pc .stp::before{content:attr(data-n);position:absolute;left:0;top:10px;width:27px;height:27px;border-radius:50%;background:#1f2a1a;color:var(--postup);font-weight:700;font-size:13.5px;display:grid;place-items:center}
+.pc .resb{display:none;margin-top:10px;padding:10px 14px;border-radius:10px;background:#16211a;border-left:3px solid var(--postup);overflow-x:auto}
+.pc .resb.on{display:block;animation:fade .2s}
+.pc .resb .lbl,.pc .rub2 .lbl,.pc .hint .lbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--postup)}
+.pc .hint .lbl{color:var(--tip)}
+.pc .rub2{display:none;margin-top:10px;padding:10px 14px;border-radius:10px;background:#12151d;border-left:3px solid var(--def);font-size:15px}
+.pc .rub2.on{display:block}
+.pc .rub2 .lbl{color:var(--def)}
+.pc .rub2 ul{margin:.3em 0;padding-left:1.2em}
+.pc .rub2 .pst{color:var(--past)}
+.pc .grade{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);align-items:center;gap:8px;flex-wrap:wrap}
+.pc .grade.on{display:flex}
+.pc .grade .gq{font-size:14px;color:var(--muted);margin-right:4px}
+.pc .grade button.g0{border-color:#4a2530}.pc .grade button.g0:hover{background:#2a1820}
+.pc .grade button.g1{border-color:#4a3d25}.pc .grade button.g1:hover{background:#2e2716}
+.pc .grade button.g2{border-color:#2f4523}.pc .grade button.g2:hover{background:#1a2617}
+.pc .gfb{font-size:14px;color:var(--muted);width:100%}
+.pc .note{font-size:13px;color:var(--tip);margin:2px 0 6px}
+.pc .stamp{position:absolute;top:12px;right:14px;font-size:12.5px;color:var(--muted)}
+.pc .tans{display:none;margin-top:10px;padding:10px 14px;border-radius:10px;background:#16211a;border-left:3px solid var(--postup)}
+.pc .tans.on{display:block}
+.paperhd{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.mast{display:grid;grid-template-columns:minmax(150px,1.3fr) 60px minmax(120px,1.4fr) auto;gap:8px 14px;align-items:center;font-size:15px}
+.mast .bar{height:9px;border-radius:9px;background:#1f2430;overflow:hidden;display:flex}
+.mast .bar i{display:block;height:100%}
+.mast .bar i.a{background:var(--postup)}.mast .bar i.b{background:var(--tip)}.mast .bar i.c{background:var(--past)}
+.mast .fr{font-size:13px;color:var(--muted)}
+.mast .hd{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.mast button{font-size:13px;padding:4px 10px}
+.dose{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pbar{height:8px;border-radius:8px;background:#1f2430;overflow:hidden;margin:10px 0}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--postup),var(--def));transition:width .3s}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px;margin:14px 0}
+.kpi>div{background:#12151d;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.kpi b{display:block;font-size:26px;line-height:1.2}
+.kpi span{font-size:13px;color:var(--muted)}
+.simq .pts input{width:58px}
+.simq .tchk{display:none;gap:8px;align-items:center;margin-top:8px}
+.simres{display:none}
+.simres.on{display:block}
+.ssum{font-size:20px;font-weight:700}
+.pass{color:var(--postup)}.fail{color:var(--past)}
+select.sel{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 10px;max-width:100%}
+.empty{padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center}
+.typehd{background:#12151d;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+.kbd{font:12px "JetBrains Mono",monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--muted)}
+@media (max-width:900px){section{scroll-margin-top:60px}.mast{grid-template-columns:1fr 46px;}.mast .bar{grid-column:1/-1}.mast .hdx{display:none}.pc{padding:14px}.pc .stp{padding-left:34px}}
+</style>
+</head>
+<body>
+<div class="timer" id="timer">--:--</div>
+<div class="layout">
+<nav class="side" id="side">
+  <div class="brand">IDM · Diskrétní matematika</div>
+  <div class="ch">Archiv zkoušek</div>
+  <a href="index.html" style="font-size:14px">← Přehled IDM</a>
+  <a href="#denni">Denní dávka</a>
+  <a href="#typy">Podle typu příkladu</a>
+  <a href="#zadani">Celé zadání na čas</a>
+  <a href="#testy">Testové otázky</a>
+  <a href="#mapa">Mapa zvládnutí</a>
+  <a href="#jak">Proč to funguje</a>
+  <div class="progress"><i id="prog"></i></div>
+  <div class="muted" style="font-size:13px">Trenažér: <a href="IDM_trenazer_zkousky.html" style="display:inline;padding:0">modelové zkoušky</a><br>Dílna důkazů: <a href="IDM_dukazy.html" style="display:inline;padding:0">psaní na papír</a><br>Karty: <a href="IDM_karty.html" style="display:inline;padding:0">definice a věty</a></div>
+</nav>
+<main>
+<div class="mobilebar" id="mbar">
+  <a href="#denni">Dávka</a><a href="#typy">Typy</a><a href="#zadani">Zadání</a><a href="#testy">Test</a><a href="#mapa">Mapa</a><a href="#jak">Proč</a>
+</div>
+
+<section id="uvod" class="wrap">
+  <div class="hero">
+    <span class="badge star">IDM · závěrečná fáze</span><span class="badge src" id="hCount">skutečná zadání</span>
+    <h1>Archiv zkoušek s řešeními</h1>
+    <p>Všech 9 skutečných zkoušek IDM z let 2024 až 2026 na jednom místě: 60 příkladů z písemek a 60 testových otázek. Každý příklad má nápovědu, postup po krocích s vysvětlením, výsledek a seznam toho, co musí být na papíře za plné body. Výsledky jsou ověřené výpočtem (tabulky operací, grafové algoritmy a počty řešení přepočítané programem).</p>
+    <div class="kpi" id="kpi"></div>
+    <p class="muted" style="font-size:14.5px">Pracuj vždy stejně: <b>nejdřív na papír, bez nápovědy</b>. Teprve když se zasekneš, otevři nápovědu, pak jeden krok postupu a zkus pokračovat sám. Nakonec poctivě ohodnoť, jak to dopadlo. Podle toho ti archiv příklad naplánuje znovu (za 1, 3, 7, 16 a 35 dní) a slabé typy dostaneš častěji.</p>
+  </div>
+</section>
+
+<section id="denni" class="wrap">
+  <h2><span class="num">01</span>Denní dávka</h2>
+  <p>Každý den pár příkladů <b>napřeskáčku z různých typů</b>: nejdřív ty, které ti dřív nešly a jsou na řadě k opakování, pak nové. Míchání typů je záměrné, na zkoušce taky nevíš předem, „ze které kapitoly“ příklad je, a právě poznat typ úlohy je polovina práce.</p>
+  <div class="dose">
+    <label class="muted" style="font-size:15px">Příkladů z písemky: <select class="sel" id="dN"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>7</option></select></label>
+    <label class="muted" style="font-size:15px">testových otázek: <select class="sel" id="dT"><option>0</option><option>2</option><option selected>3</option><option>5</option></select></label>
+    <button class="primary" id="dNew">Sestavit novou dávku</button>
+  </div>
+  <div class="pbar"><i id="dBar" style="width:0"></i></div>
+  <div class="muted" id="dInfo" style="font-size:14.5px"></div>
+  <div id="dOut"></div>
+</section>
+
+<section id="typy" class="wrap">
+  <h2><span class="num">02</span>Podle typu příkladu</h2>
+  <p>Všechny příklady jednoho typu ze všech let pod sebou. Ideální, když se typ teprve učíš: projdi 2 až 3 za sebou, pak se vrať k dennímu míchání. Barevná tečka ukazuje, jak ti typ jde (červená: chyby, žlutá: rozpracované, zelená: zvládnuté).</p>
+  <div class="chips" id="tChips"></div>
+  <div id="tOut"><div class="empty">Vyber typ nahoře.</div></div>
+</section>
+
+<section id="zadani" class="wrap">
+  <h2><span class="num">03</span>Celé zadání na čas</h2>
+  <p>Skutečná zkouška tak, jak byla zadaná: od roku 2025 test 5 × 2 b (minimum 7 b) a písemka 7 × 10 b; zkoušky 2024 měly test 10 otázek a písemku 6 příkladů (body počítáme orientačně 10 × 1 b a 6 × 10 b). Počítej na papír, po odevzdání se ukážou řešení a sám si přidělíš body. Doporučení: poslední týden před zkouškou aspoň dvě celá zadání pod časem, nejlépe ve stejnou denní dobu jako zkouška.</p>
+  <div class="dose">
+    <select class="sel" id="sPick"></select>
+    <label class="muted" style="font-size:15px">čas (min) <input type="number" id="sMin" value="120" min="10" max="240"></label>
+    <button class="primary" id="sGo">▶ Spustit</button>
+    <button id="sView">Jen prohlédnout s řešeními</button>
+  </div>
+  <p class="muted" style="font-size:14px">Délka zkoušky v zadáních uvedená není. 120 minut je odhad, nastav si čas podle pokynů vyučujících. Cíl: 5 minut na test, 12 až 14 minut na příklad a 10 minut na kontrolu.</p>
+  <div id="sOut"></div>
+  <div class="simres card" id="sRes"></div>
+  <div id="sHist"></div>
+</section>
+
+<section id="testy" class="wrap">
+  <h2><span class="num">04</span>Testové otázky ze zkoušek</h2>
+  <p>Test je síto: pod 7 bodů se písemka vůbec neopravuje. Jsou to krátké otázky, ale jedna chyba z nepozornosti stojí 2 body. Tady jsou všechny testové otázky z archivu, filtrované podle kapitoly. Odpověz si nahlas nebo na papír, pak teprve odkryj.</p>
+  <div class="chips" id="qChips"></div>
+  <div id="qOut"></div>
+</section>
+
+<section id="mapa" class="wrap">
+  <h2><span class="num">05</span>Mapa zvládnutí</h2>
+  <p>Kolik zadání daný typ obsahovalo (čím častěji, tím víc se vyplatí) a jak ho máš zvládnutý ty. <span class="ok">Zelená</span>: plné body aspoň dvakrát v různých dnech. <span style="color:var(--tip)">Žlutá</span>: rozpracované. <span class="bad">Červená</span>: naposledy nevyšlo.</p>
+  <div class="card"><div class="mast" id="mast"></div></div>
+  <div class="dose"><button id="mReset" class="ghost" style="font-size:13px">Smazat můj postup v archivu</button></div>
+</section>
+
+<section id="jak" class="wrap">
+  <h2><span class="num">06</span>Proč je archiv postavený takhle</h2>
+  <div class="grid2">
+    <div class="box postup"><div class="lbl">Vybavování místo čtení</div>Přečíst si řešení dá pocit, že to umíš. Spočítat příklad naprázdno z hlavy si ho opravdu zapamatuje (testing effect, Roediger &amp; Karpicke 2006). Proto je řešení skryté a odkrývá se po krocích.</div>
+    <div class="box postup"><div class="lbl">Rozložené opakování</div>Stejný příklad znovu za 1, 3, 7, 16 a 35 dní si pamatuješ výrazně déle než totéž nahuštěné do jednoho večera (Cepeda a kol. 2006). Plánování se děje samo podle tvého hodnocení.</div>
+    <div class="box postup"><div class="lbl">Míchání typů</div>V matematice míchané procvičování zlepšilo výsledek testu zhruba dvojnásobně proti blokovému, protože se učíš poznat, <i>jakou metodu</i> použít (Rohrer &amp; Taylor 2007). Proto je denní dávka napřeskáčku.</div>
+    <div class="box postup"><div class="lbl">Řešený příklad, pak samostatně</div>Začátečník se nejvíc naučí z řešeného příkladu, pokročilý ze samostatného řešení (Sweller, worked-example effect). Nápověda a postup po krocích ti dovolí brát si jen tolik pomoci, kolik potřebuješ.</div>
+    <div class="box tip"><div class="lbl">Poctivé sebehodnocení</div>„Částečně“ znamená, že bys na zkoušce ztratil body. Chybějící zdůvodnění je taky chyba: „není tranzitivní“ bez protipříkladu nebo indukce bez závěru se na zkoušce strhává. Raději dej nižší známku, příklad se ti vrátí dřív.</div>
+    <div class="box tip"><div class="lbl">Zkouška nanečisto</div>Celé zadání pod časem trénuje to, co jednotlivé příklady ne: rozvržení času, přechody mezi tématy a kontrolu. Shrnutí studií: praktické testování a rozložené opakování mají nejvyšší užitečnost ze všech technik učení (Dunlosky a kol. 2013).</div>
+  </div>
+</section>
+</main>
+</div>
+
+<script src="archiv_data.js"></script>
+<script>
+(function(){
+'use strict';
+const A=window.IDM_ARCHIV;if(!A)return;
+const KAP={1:'IDM_01_logika',2:'IDM_02_mnoziny',3:'IDM_03_mnozinove_rovnice',4:'IDM_04_indukce',5:'IDM_05_relace_skladani',6:'IDM_06_vlastnosti_relaci',7:'IDM_07_ekvivalence_zobrazeni',8:'IDM_08_usporadani_svazy',9:'IDM_09_grupoidy',10:'IDM_10_kongruence_izomorfismus',11:'IDM_11_grafy_pojmy',12:'IDM_12_grafy_algoritmy'};
+const KAPN={1:'Logika',2:'Množiny',3:'Množinové rovnice',4:'Indukce',5:'Skládání relací',6:'Vlastnosti relací',7:'Ekvivalence a zobrazení',8:'Uspořádání a svazy',9:'Grupoidy',10:'Kongruence a izomorfismus',11:'Grafy: pojmy',12:'Grafy: algoritmy'};
+const kapLink=k=>`kapitoly/${KAP[k]}.html`;
+/* co musí být na papíře + nejčastější ztráta bodů, podle typu */
+const RUB={
+ mnrov:{m:['Přeložené podmínky: např. $X\\setminus Y=X\\iff X\\cap Y=\\emptyset$, $X\\cap(M\\setminus Y)=X\\setminus Y$.','Pro každý prvek, kam smí (jen $X$ / jen $Y$ / obě) a proč.','Počet řešení jako součin možností a <b>výpis všech dvojic</b> (nebo jasná parametrizace).'],p:'Zapomenuté prázdné řešení ($X=\\emptyset$) nebo prvek, který může být „v obou“.'},
+ mnop:{m:['U každé množiny vypsané prvky a jejich druh (číslo, množina, dvojice).','Mezivýsledky v závorkách zevnitř ven.','U potenční množiny všechny podmnožiny včetně $\\emptyset$ a celé množiny; kontrola počtu $2^n$.'],p:'Plést $2$, $\\{2\\}$ a $[1,2]$, nebo $\\in$ a $\\subseteq$.'},
+ mndk:{m:['„Nechť $x$ je libovolný prvek“ a rozepsání příslušnosti do formule.','Každá úprava pojmenovaná (De Morgan, distributivita) a ekvivalence $\\iff$ mezi kroky.','U vyvrácení konkrétní malé množiny a vyčíslené obě strany.'],p:'Důkaz na příkladu nebo Vennově diagramu místo obecného $x$.'},
+ ind:{m:['$V(n)$, základ s dosazením do obou stran.','Indukční předpoklad napsaný slovy „nechť platí pro $n$“.','Krok: kolik členů přibude, kde se použije IP, úprava na tvar $V(n+1)$.','Závěr „podle principu matematické indukce“.'],p:'Přičten jen jeden člen, i když řada roste o 2 nebo 3 (poslední člen se zvětší o 4 nebo 9).'},
+ rel:{m:['Výčet relací (nebo tabulka následníků).','U skládání konvence: $R\\circ S$ znamená nejdřív $S$, pak $R$.','U „najděte relace, aby…“ konkrétní relace a ověření obou stran.'],p:'Prohozené pořadí skládání, nebo protipříklad bez ověření.'},
+ vlast:{m:['Všech pět vlastností a) až e), každá s odpovědí ano/ne.','U „ano“ obecné zdůvodnění pro všechny prvky.','U „ne“ konkrétní protipříklad <b>z dané množiny</b>.'],p:'„Ne“ bez protipříkladu nebo protipříklad mimo zadanou množinu (např. číslo menší než dolní mez).'},
+ ekv:{m:['Ověření reflexivity, symetrie a tranzitivity (nebo tvar $f(a)=f(b)$).','Rozklad: všechny třídy, popsané výčtem nebo pravidlem.','U zobrazení: existence a jednoznačnost obrazu, u $f^{-1}$ všechny vzory.'],p:'Zapomenutá třída nebo nedokázaná jednoznačnost.'},
+ svaz:{m:['Výčet relace nebo pokrytí, Hasseův diagram (menší dole).','Svaz: supremum a infimum nesrovnatelných dvojic (v dané množině!).','Distributivita: nalezený $N_5$/$M_5$ s výpočtem, nebo věta. Komplement: konkrétní prvek, který ho nemá.'],p:'Supremum spočítané jako nsn, které v množině není (např. $2\\vee5=10$).'},
+ grp:{m:['Tabulka operace a uzavřenost.','Podgrupoidy: systematicky od jednoprvkových, u neuzavřených konkrétní výsledek mimo.','Asociativita: důkaz pro všechna $a,b,c$, nebo jedna trojice jako protipříklad.','Neutrální prvek a inverze z tabulky.'],p:'„Asociativní“ ověřené na pár trojicích, nebo zapomenutá podmnožina celé množiny.'},
+ kong:{m:['Ekvivalence z rozkladu výčtem.','Operace (tabulka nebo vzorec) a ověření podmínky kongruence přes třídy.','Izomorfismus: bijekce a ověření $f(x\\circ y)=f(x)\\ast f(y)$, u „ne“ zachovávaná vlastnost, která se liší.'],p:'Navržená operace bez ověření kongruence.'},
+ graf:{m:['Dijkstra: tabulka dočasných vzdáleností a pořadí uzavírání, cesta zpětně.','Kostra: hrany v pořadí přidávání, přeskočené hrany s důvodem, $n-1$ hran a váha.','Rovinnost a posloupnosti stupňů: věta 1.4 nebo $m\\le3n-6$ a konkrétní nákres.'],p:'Konec Dijkstry dřív, než je cílový vrchol uzavřený, nebo kostra s kružnicí.'},
+};
+/* ---------- úložiště ---------- */
+const KEY='idm-archiv-v1';const DAYS=[0,1,3,7,16,35];const DAY=864e5;
+let S;try{S=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+if(!S||typeof S!=='object')S={};S.p=S.p||{};S.sims=S.sims||[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const dayStart=t=>{const d=new Date(t);d.setHours(4,0,0,0);if(new Date(t).getHours()<4)d.setDate(d.getDate()-1);return d.getTime();};
+const todayKey=()=>new Date(dayStart(Date.now())).toISOString().slice(0,10);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ---------- položky ---------- */
+const ITEMS=[],BYID={};
+A.papers.forEach((P,pi)=>{
+  const lab=`${P.date} · ${P.term}`;
+  P.lab=lab;
+  P.pis.forEach((x,i)=>{const it=Object.assign({id:P.id+'#'+(i+1),kind:'p',paper:P,n:i+1,pts:10},x);ITEMS.push(it);BYID[it.id]=it;});
+  P.test.forEach((x,i)=>{const it=Object.assign({id:P.id+'#t'+(i+1),kind:'t',paper:P,n:i+1,typ:'test'},x);ITEMS.push(it);BYID[it.id]=it;});
+});
+const PIS=ITEMS.filter(x=>x.kind==='p'),TQ=ITEMS.filter(x=>x.kind==='t');
+const st=id=>S.p[id];
+function grade(it,g){
+  const now=Date.now();const o=S.p[it.id]||{b:0,n:0,h:[]};
+  o.n++;o.g=g;o.lt=now;o.h=(o.h||[]).concat([g]).slice(-12);
+  if(g===2){o.b=Math.min((o.b||0)+1,DAYS.length-1);if(!o.days)o.days=[];const dk=todayKey();if(o.days[o.days.length-1]!==dk)o.days=o.days.concat([dk]).slice(-6);}
+  else if(g===1){o.b=Math.max(0,(o.b||0)-1);}
+  else o.b=0;
+  o.due=g===0?now+10*60e3:dayStart(now)+(g===1?1:DAYS[o.b])*DAY;
+  S.p[it.id]=o;save();
+  if(g<2&&window.Postup&&Postup.addMistake){
+    try{
+      if(it.kind==='p')Postup.addMistake({s:'IDM',ch:it.kap,src:'Archiv zkoušek',kind:'task',ln:'IDM/IDM_archiv.html#typ='+it.typ,ti:`${it.paper.lab}, příklad ${it.n}`,q:it.q,sol:(it.steps||[]).join('<br>')+'<br><b>Výsledek:</b> '+it.res});
+      else Postup.addMistake({s:'IDM',ch:it.kap,src:'Archiv zkoušek',kind:'task',ln:'IDM/IDM_archiv.html#testy',ti:`${it.paper.lab}, test ${it.n}`,q:it.q,sol:'<b>'+it.a+'</b><br>'+(it.why||'')});
+    }catch(e){}
+  }
+  refreshMeta();
+  return o;
+}
+const mastered=o=>o&&o.g===2&&(o.days||[]).length>=2;
+function stateClass(o){if(!o)return 0;if(o.g===0)return 1;if(mastered(o))return 3;return 2;}
+const fmtDue=o=>{if(!o||!o.due)return '';const d=Math.round((dayStart(o.due)-dayStart(Date.now()))/DAY);return d<=0?'dnes znovu':d===1?'zítra':`za ${d} dní`;};
+/* ---------- KaTeX ---------- */
+function tex(el){figs(el);if(window.renderMathInElement)try{renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}catch(e){}}
+/* ---------- obrázky grafů ze zadání ---------- */
+const GR={
+  Z241:{vb:'0 0 858 625',V:{A:[40,293],B:[116,502],C:[195,116],D:[222,324],E:[301,585],F:[393,40],G:[420,267],H:[609,324],I:[609,559],J:[696,82],K:[818,338]},E:'A-B 1, A-C 2, A-D 1, B-D 1, B-E 3, C-D 3, C-F 2, C-G 2, D-E 3, D-G 3, E-G 3, E-I 6, F-G 2, F-H 4, F-J 2, G-I 1, H-I 2, H-J 4, H-K 3, I-K 3, J-K 4'},
+  Z242:{vb:'0 0 953 684',V:{A:[40,356],B:[680,322],C:[133,132],D:[220,381],E:[220,644],F:[338,40],G:[449,561],H:[470,278],I:[680,69],J:[777,599],K:[913,314]},E:'A-C 3, A-D 2, A-E 1, B-G 12, B-H 9, B-I 5, B-J 7, B-K 2, C-D 2, C-F 4, D-E 2, D-F 7, D-G 2, D-H 6, E-G 7, F-H 4, F-I 2, G-H 2, G-J 6, H-I 5, I-K 2, J-K 4'},
+  Z260:{vb:'0 0 822 594',V:{A:[40,308],B:[584,279],C:[119,118],D:[193,330],E:[193,554],F:[294,40],G:[406,242],H:[406,404],I:[584,65],J:[666,515],K:[782,273]},E:'A-C 1, A-D 2, A-E 6, B-G 7, B-H 6, B-I 4, B-J 3, B-K 1, C-D 3, C-F 8, D-E 1, D-F 2, D-G 3, D-H 4, E-H 2, E-J 4, F-G 1, F-I 4, G-H 2, G-I 1, H-J 2, I-K 2, J-K 1'}};
+function figs(root){root.querySelectorAll('[data-g]').forEach(d=>{if(d.firstChild)return;const g=GR[d.dataset.g];if(!g)return;
+  const E=g.E.split(', ').map(x=>{const [uv,w]=x.split(' ');const [u,v]=uv.split('-');return {u,v,w};});
+  const on=new Set();let vs=[];
+  if(d.dataset.path){vs=d.dataset.path.split(',');for(let i=1;i<vs.length;i++){on.add(vs[i-1]+'-'+vs[i]);on.add(vs[i]+'-'+vs[i-1]);}}
+  if(d.dataset.tree)d.dataset.tree.split(',').forEach(x=>{const [a,b]=x.split('-');on.add(a+'-'+b);on.add(b+'-'+a);});
+  let h=`<svg class="svgbox" viewBox="${g.vb}" role="img" aria-label="graf ze zadání">`;
+  E.forEach(e=>{const a=g.V[e.u],b=g.V[e.v];const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
+    h+=`<g class="edge${on.has(e.u+'-'+e.v)?' on':''}"><line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/><rect x="${mx-11}" y="${my-11}" width="22" height="22" rx="6"/><text x="${mx}" y="${my}">${e.w}</text></g>`;});
+  Object.entries(g.V).forEach(([id,[x,y]])=>{h+=`<g class="vertex${vs.includes(id)?' on':''}"><circle cx="${x}" cy="${y}" r="19"/><text x="${x}" y="${y}">${id}</text></g>`;});
+  d.innerHTML=h+'</svg>';});}
+/* ---------- karta příkladu ---------- */
+function card(it,opt){
+  opt=opt||{};const el=document.createElement('div');el.className='pc';el.dataset.id=it.id;
+  const o=st(it.id);const T=A.types[it.typ];
+  const sc=stateClass(o);if(sc===3)el.classList.add('done');if(sc===1)el.classList.add('failed');
+  const meta=`<div class="meta">${opt.num?`<span class="badge star">${opt.num}</span>`:''}${it.kind==='p'?`<span class="badge" style="color:var(--def)">${esc(T?T.name:it.typ)}</span><span class="badge">${it.pts} b</span>`:`<span class="badge" style="color:var(--def)">Test · ${KAPN[it.kap]||''}</span><span class="badge">2 b</span>`}<span class="src">${esc(it.paper.lab)}, ${it.kind==='p'?'příklad':'otázka'} ${it.n}</span><a class="kap" style="margin:0 0 0 auto;font-size:13px" href="${kapLink(it.kap)}">kapitola ${it.kap} ↗</a></div>`;
+  const stamp=o?`<span class="stamp">${o.g===2?'✓':o.g===1?'◐':'✗'} ${fmtDue(o)}</span>`:'';
+  if(it.kind==='t'){
+    el.innerHTML=meta+stamp+`<div class="qq">${it.q}</div><div class="acts"><button class="primary sh">Ukázat odpověď</button></div><div class="tans"><b>${it.a}</b>${it.why?'<div style="margin-top:4px">'+it.why+'</div>':''}</div><div class="grade"><span class="gq">Měl jsi to správně i s výpočtem?</span><button class="g0" data-g="0">✗ Ne</button><button class="g2" data-g="2">✓ Ano</button><div class="gfb"></div></div>`;
+    el.querySelector('.sh').onclick=e=>{el.querySelector('.tans').classList.add('on');el.querySelector('.grade').classList.add('on');e.target.disabled=true;};
+  }else{
+    const R=RUB[it.typ];
+    const steps=(it.steps||[]).map((s,i)=>`<div class="stp" data-n="${i+1}">${s}</div>`).join('');
+    el.innerHTML=meta+stamp+(it.paper.note&&it.paper.fmt!=='old'?`<div class="note">⚠ ${esc(it.paper.note)}</div>`:'')+`<div class="qq">${it.q}</div>
+      <div class="acts"><button class="bh">💡 Nápověda</button><button class="bs">Další krok ▸ <span class="muted">0/${(it.steps||[]).length}</span></button><button class="ba">Celý postup</button><button class="primary br">Výsledek</button></div>
+      <div class="hint"><div class="lbl">Nápověda: jak začít</div>${it.hint||'Urči typ úlohy a napiš první krok standardního postupu.'}</div>
+      <div class="sts">${steps}</div>
+      <div class="resb"><div class="lbl">Výsledek</div>${it.res}${it.check?'<div class="muted" style="font-size:14.5px;margin-top:4px">'+it.check+'</div>':''}</div>
+      ${R?`<div class="rub2"><div class="lbl">Na papíře za plné body</div><ul>${R.m.map(x=>'<li>'+x+'</li>').join('')}</ul><div><span class="pst"><b>Častá ztráta bodů:</b></span> ${R.p}</div></div>`:''}
+      <div class="grade"><span class="gq">Jak to dopadlo na papíře?</span><button class="g0" data-g="0">✗ Nevyšlo</button><button class="g1" data-g="1">◐ S chybou / s pomocí</button><button class="g2" data-g="2">✓ Plné body sám</button><div class="gfb"></div></div>`;
+    const ss=[...el.querySelectorAll('.stp')];let k=0;const bs=el.querySelector('.bs');
+    const showRes=()=>{el.querySelector('.resb').classList.add('on');const r=el.querySelector('.rub2');if(r)r.classList.add('on');el.querySelector('.grade').classList.add('on');};
+    const upd=()=>{bs.querySelector('span').textContent=`${k}/${ss.length}`;if(k>=ss.length){bs.disabled=true;}};
+    el.querySelector('.bh').onclick=e=>{el.querySelector('.hint').classList.add('on');e.target.disabled=true;el.dataset.help='1';};
+    bs.onclick=()=>{if(k<ss.length){ss[k].classList.add('on');k++;el.dataset.help='1';upd();if(k===ss.length)showRes();}};
+    el.querySelector('.ba').onclick=()=>{ss.forEach(s=>s.classList.add('on'));k=ss.length;el.dataset.help='1';upd();showRes();};
+    el.querySelector('.br').onclick=()=>{showRes();el.querySelector('.resb').scrollIntoView({block:'nearest',behavior:'smooth'});};
+    if(!ss.length)bs.style.display=el.querySelector('.ba').style.display='none';
+  }
+  el.querySelectorAll('.grade button').forEach(b=>b.onclick=()=>{
+    let g=+b.dataset.g;
+    const o2=grade(it,g);
+    el.classList.toggle('done',g===2);el.classList.toggle('failed',g===0);
+    const fb=el.querySelector('.gfb');
+    fb.innerHTML=g===2?`Výborně. Znovu ${fmtDue(o2)}${mastered(o2)?', typ máš u tohoto příkladu zvládnutý':''}.`:g===1?'Vrátí se zítra. Zkus si teď bez nápovědy napsat znovu jen ten krok, kde to drhlo.':`Nevadí, přesně kvůli tomu trénuješ. Vrátí se ještě dnes na konci dávky a je i v <a href="../opakovani.html">opakování chyb</a>. Projdi si <a href="${kapLink(it.kap)}">kapitolu ${it.kap}</a>.`;
+    el.querySelectorAll('.grade button').forEach(x=>x.style.opacity=x===b?1:.45);
+    if(opt.onGrade)opt.onGrade(it,g);
+  });
+  tex(el);return el;
+}
+/* ---------- denní dávka ---------- */
+function freqOf(typ){return PIS.filter(x=>x.typ===typ&&x.paper.fmt!=='old').length;}
+function typeScore(typ){/* 0 = neumím … 1 = umím */const L=PIS.filter(x=>x.typ===typ);let s=0,n=0;L.forEach(x=>{const o=st(x.id);if(o){n++;s+=o.g===2?1:o.g===1?.4:0;}});return n?s/n:0;}
+function interleave(L){/* žádné dva stejné typy za sebou, pokud to jde */
+  const out=[];const rest=L.slice();
+  while(rest.length){let i=rest.findIndex(x=>!out.length||x.typ!==out[out.length-1].typ);if(i<0)i=0;out.push(rest.splice(i,1)[0]);}
+  return out;}
+function buildDose(nP,nT){
+  const now=Date.now();
+  const pick=(pool,n)=>{
+    const due=pool.filter(x=>{const o=st(x.id);return o&&o.due<=now+3600e3;}).sort((a,b)=>(st(a.id).b-st(b.id).b)||(st(a.id).due-st(b.id).due));
+    const fresh=pool.filter(x=>!st(x.id));
+    const res=[];const used=new Set();
+    due.slice(0,Math.ceil(n*0.6)).forEach(x=>{res.push(x);used.add(x.typ);});
+    /* nové: slabé a časté typy dřív, různé typy, novější zadání dřív */
+    const w=x=>(x.kind==='p'?(1-typeScore(x.typ))*2+freqOf(x.typ)/10:0)+(+x.paper.year.slice(0,4)-2023)*0.35+Math.random()*1.2-(used.has(x.typ)?3:0);
+    while(res.length<n&&fresh.length){fresh.sort((a,b)=>w(b)-w(a));const x=fresh.shift();if(res.some(y=>y.id===x.id))continue;res.push(x);used.add(x.typ);}
+    due.slice(Math.ceil(n*0.6)).forEach(x=>{if(res.length<n)res.push(x);});
+    if(res.length<n){/* vše už viděné a nic na řadě: nejstarší */const old=pool.filter(x=>!res.includes(x)).sort((a,b)=>(st(a.id)||{}).lt-(st(b.id)||{}).lt);res.push(...old.slice(0,n-res.length));}
+    return res;};
+  const p=pick(PIS.filter(x=>x.paper.fmt!=='old'||Math.random()<.7),nP),t=pick(TQ,nT);
+  const L=interleave(p);/* testové otázky jako rozcvička na začátek a mezi příklady */
+  const out=[];t.forEach((x,i)=>{if(i<Math.ceil(t.length/2))out.push(x);});L.forEach((x,i)=>{out.push(x);const j=Math.ceil(t.length/2)+i;if(t[j])out.push(t[j]);});
+  for(let j=Math.ceil(t.length/2)+L.length;j<t.length;j++)out.push(t[j]);
+  S.day={d:todayKey(),ids:out.map(x=>x.id),done:{}};save();
+}
+function renderDose(){
+  const box=document.getElementById('dOut');box.innerHTML='';
+  if(!S.day||S.day.d!==todayKey())buildDose(+dN.value,+dT.value);
+  const ids=S.day.ids.filter(id=>BYID[id]);
+  ids.forEach((id,i)=>{box.appendChild(card(BYID[id],{num:(i+1)+'/'+ids.length,onGrade:(it,g)=>{S.day.done[it.id]=g;
+      if(g===0&&!S.day.ids.slice(i+1).includes(it.id)){/* znovu na konec */S.day.ids.push(it.id);save();box.appendChild(card(it,{num:'znovu',onGrade:(it2,g2)=>{S.day.done[it2.id+'*']=g2;save();doseInfo();}}));}
+      save();doseInfo();}}));});
+  doseInfo();
+}
+function doseInfo(){
+  const ids=S.day.ids;const total=new Set(ids).size;const done=Object.keys(S.day.done).filter(k=>!k.endsWith('*')).length;
+  const pc=total?Math.round(done/total*100):0;document.getElementById('dBar').style.width=pc+'%';
+  const due=ITEMS.filter(x=>{const o=st(x.id);return o&&o.due<=Date.now();}).length;
+  document.getElementById('dInfo').innerHTML=done>=total?`<span class="ok"><b>Dnešní dávka hotová.</b></span> Chceš víc? Sestav novou, nebo dej celé zadání na čas.`:`Hotovo ${done} z ${total}. ${due?`Na opakování čeká celkem ${due} příkladů.`:''} Dávka se drží celý den, i po zavření stránky.`;
+}
+/* ---------- podle typu ---------- */
+const TORDER=['mnop','mnrov','mndk','ind','rel','vlast','ekv','svaz','grp','kong','graf'];
+function dotCls(typ){const L=PIS.filter(x=>x.typ===typ).map(x=>st(x.id)).filter(Boolean);if(!L.length)return '';if(L.some(o=>o.g===0))return 'm1';const m=PIS.filter(x=>x.typ===typ&&mastered(st(x.id))).length;return m>=2?'m3':'m2';}
+function renderChips(){
+  const c=document.getElementById('tChips');c.innerHTML='';
+  TORDER.forEach(k=>{const T=A.types[k];if(!T)return;const n=PIS.filter(x=>x.typ===k).length;
+    const b=document.createElement('span');b.className='chip'+(curType===k?' sel':'');b.innerHTML=`<i class="dot ${dotCls(k)}"></i>${esc(T.name)}<span class="n">${n}</span>`;
+    b.onclick=()=>{history.replaceState(null,'','#typ='+k);showType(k);document.getElementById('typy').scrollIntoView({behavior:'smooth'});};c.appendChild(b);});
+}
+let curType=null;
+function showType(k){
+  curType=k;renderChips();const T=A.types[k];const out=document.getElementById('tOut');out.innerHTML='';
+  const L=PIS.filter(x=>x.typ===k).sort((a,b)=>b.paper.year.localeCompare(a.paper.year));
+  const papersWith=new Set(L.filter(x=>x.paper.fmt!=='old').map(x=>x.paper.id)).size,nStd=A.papers.filter(p=>p.fmt!=='old').length;
+  const R=RUB[k];
+  const hd=document.createElement('div');hd.className='typehd';
+  hd.innerHTML=`<b>${esc(T.name)}</b> · ${L.length} příkladů · byl v ${papersWith} z ${nStd} zadání · teorie: <a href="${kapLink(T.kap)}">kapitola ${T.kap} (${KAPN[T.kap]})</a>${R?`<div style="margin-top:8px;font-size:15px"><span class="muted">Na papíře za plné body:</span><ul style="margin:.3em 0;padding-left:1.2em">${R.m.map(x=>'<li>'+x+'</li>').join('')}</ul><span class="bad"><b>Častá ztráta bodů:</b></span> ${R.p}</div>`:''}`;
+  out.appendChild(hd);tex(hd);
+  const ord=L.slice().sort((a,b)=>{const sa=stateClass(st(a.id)),sb=stateClass(st(b.id));const pa=sa===1?0:sa===0?1:sa===2?2:3,pb=sb===1?0:sb===0?1:sb===2?2:3;return pa-pb;});
+  ord.forEach((it,i)=>out.appendChild(card(it,{num:(i+1)+'/'+L.length})));
+}
+/* ---------- testové otázky ---------- */
+let curK=0;
+function renderQ(){
+  const c=document.getElementById('qChips');c.innerHTML='';
+  [0,...Object.keys(KAPN).map(Number)].forEach(k=>{const n=TQ.filter(x=>!k||x.kap===k).length;if(!n)return;
+    const b=document.createElement('span');b.className='chip'+(curK===k?' sel':'');b.innerHTML=`${k?k+'. '+KAPN[k]:'Všechny (náhodně)'}<span class="n">${n}</span>`;b.onclick=()=>{curK=k;renderQ();};c.appendChild(b);});
+  const out=document.getElementById('qOut');out.innerHTML='';
+  let L=TQ.filter(x=>!curK||x.kap===curK);if(!curK){L=L.slice().sort(()=>Math.random()-.5).slice(0,10);}
+  L.forEach((it,i)=>out.appendChild(card(it,{num:(i+1)+'/'+L.length})));
+  if(!curK){const b=document.createElement('button');b.textContent='Dalších 10 náhodných';b.onclick=()=>{renderQ();document.getElementById('testy').scrollIntoView({behavior:'smooth'});};out.appendChild(b);}
+}
+/* ---------- celé zadání ---------- */
+let timerI=null,simStart=0,simP=null;
+function fillPick(){
+  const s=document.getElementById('sPick');
+  const ys=[...new Set(A.papers.map(p=>p.year))].sort().reverse();
+  s.innerHTML=ys.map(y=>`<optgroup label="${y}">${A.papers.filter(p=>p.year===y).map(p=>{const done=S.sims.filter(x=>x.id===p.id);return `<option value="${p.id}">${esc(p.lab)}${p.fmt==='old'?' (starší formát)':''}${done.length?' ✓ '+done[done.length-1].tot+' b':''}</option>`;}).join('')}</optgroup>`).join('');
+  /* výchozí: nejnovější neodevzdané */
+  const fresh=A.papers.slice().reverse().find(p=>p.fmt!=='old'&&!S.sims.some(x=>x.id===p.id));if(fresh)s.value=fresh.id;
+}
+function startSim(view){
+  const P=A.papers.find(p=>p.id===document.getElementById('sPick').value);if(!P)return;simP=P;
+  const out=document.getElementById('sOut');out.innerHTML='';document.getElementById('sRes').classList.remove('on');
+  const hd=document.createElement('div');hd.className='card';
+  hd.innerHTML=`<div class="paperhd"><div><b>${esc(P.lab)}</b><div class="muted" style="font-size:13px">Zdroj: ${esc(P.src)}</div></div>${view?'':'<div><button class="primary" id="sSubmit">Odevzdat</button> <button id="sCancel" class="ghost">Zrušit</button></div>'}</div>${P.note?`<div class="note" style="color:var(--tip);font-size:14px;margin-top:6px">⚠ ${esc(P.note)}</div>`:''}`;
+  out.appendChild(hd);
+  if(P.test.length){const h=document.createElement('h3');h.textContent=P.fmt==='old'?'Test (10 otázek, orientačně 10 × 1 b, minimum 7 b)':'Test (5 × 2 b, minimum 7 b)';out.appendChild(h);
+    P.test.forEach((x,i)=>{const d=document.createElement('div');d.className='tq simq';d.dataset.k='t'+i;
+      d.innerHTML=`<span class="n">${i+1}.</span>${x.q}<div class="why"><b>${x.a}</b>${x.why?'<br>'+x.why:''}</div><div class="tchk"><label><input type="checkbox" class="tok"> správně i se zdůvodněním (${P.fmt==='old'?1:2} b)</label></div>`;out.appendChild(d);});}
+  const h2=document.createElement('h3');h2.textContent=P.fmt==='old'?'Písemka (6 × 10 b, počítej na papír)':'Písemka (7 × 10 b, počítej na papír)';out.appendChild(h2);
+  P.pis.forEach((x,i)=>{const it=BYID[P.id+'#'+(i+1)];const d=document.createElement('div');d.className='pq simq';d.dataset.k='p'+i;
+    d.innerHTML=`<span class="pts">${it.pts} b</span><span class="n">${i+1}.</span>${x.q}<div class="sol"><details class="reveal"><summary>Vzorové řešení: ${esc(A.types[x.typ].name)}</summary><div>${x.steps.map((s,j)=>`<div class="st"><b>${j+1}.</b> ${s}</div>`).join('')}</div></details><div class="st" style="border-left-color:var(--postup)"><b>Výsledek:</b> ${x.res}</div>${RUB[x.typ]?`<div class="muted" style="font-size:14px">Za plné body: ${RUB[x.typ].m.join(' ')}</div>`:''}<div class="ans pts2">Moje body: <input type="number" min="0" max="${it.pts}" step="0.5" class="pin" value=""> / ${it.pts} <a class="kap" style="margin:0 0 0 8px" href="${kapLink(x.kap)}">kapitola ${x.kap} ↗</a></div></div>`;
+    out.appendChild(d);});
+  tex(out);
+  if(view){reveal(true);return;}
+  const min=Math.max(5,+document.getElementById('sMin').value||120);simStart=Date.now();const end=simStart+min*60e3;
+  const tm=document.getElementById('timer');tm.classList.add('on');clearInterval(timerI);
+  const tick=()=>{const r=Math.max(0,end-Date.now());const m=Math.floor(r/60e3),s=Math.floor(r/1e3)%60;tm.textContent=`${m}:${String(s).padStart(2,'0')}`;tm.classList.toggle('warn',r<15*60e3);tm.classList.toggle('crit',r<5*60e3);if(r<=0){clearInterval(timerI);reveal(false);}};
+  tick();timerI=setInterval(tick,1000);
+  document.getElementById('sSubmit').onclick=()=>reveal(false);
+  document.getElementById('sCancel').onclick=()=>{clearInterval(timerI);tm.classList.remove('on');out.innerHTML='';};
+  hd.scrollIntoView({behavior:'smooth'});
+}
+function reveal(view){
+  clearInterval(timerI);document.getElementById('timer').classList.remove('on');
+  const out=document.getElementById('sOut');const P=simP;
+  out.querySelectorAll('.tq').forEach(d=>{d.classList.add('graded');if(!view)d.querySelector('.tchk').style.display='flex';});
+  out.querySelectorAll('.pq').forEach(d=>{d.classList.add('res');if(view)d.querySelector('.pts2').style.display='none';});
+  const sb=document.getElementById('sSubmit');if(sb)sb.remove();const sc=document.getElementById('sCancel');if(sc)sc.remove();
+  if(view)return;
+  const used=Math.round((Date.now()-simStart)/60e3);
+  const R=document.getElementById('sRes');R.classList.add('on');
+  R.innerHTML=`<b>Vyhodnocení</b> <span class="muted">(${used} min)</span><p class="muted" style="font-size:14.5px">Odškrtni správné testové otázky a ke každému příkladu dopiš body podle vzorového řešení a seznamu „za plné body“. Buď přísný: zkoušející strhává za chybějící zdůvodnění, protipříklad nebo závěr indukce.</p><div class="ssum" id="sSum"></div><button class="primary" id="sSave">Uložit výsledek a naplánovat opakování</button>`;
+  const calc=()=>{const t=[...out.querySelectorAll('.tok')].filter(x=>x.checked).length*(P.fmt==='old'?1:2);let p=0,mx=0;out.querySelectorAll('.pin').forEach(x=>{p+=Math.min(+x.max,Math.max(0,+x.value||0));mx+=+x.max;});
+    const has=P.test.length>0;const ok=!has||t>=7;
+    document.getElementById('sSum').innerHTML=has?`Test ${t}/10 <span class="${ok?'pass':'fail'}">${ok?'(prošel)':'(pod 7: písemka by se neopravovala)'}</span> · Písemka ${p}/${mx} · <span class="${ok?'':'fail'}">Celkem ${ok?t+p:0}/${10+mx}</span>`:`Písemka ${p}/${mx}`;return {t,p,mx,ok,tot:ok?t+p:0};};
+  out.querySelectorAll('.tok,.pin').forEach(x=>x.oninput=calc);calc();
+  document.getElementById('sSave').onclick=()=>{const r=calc();
+    P.pis.forEach((x,i)=>{const inp=out.querySelectorAll('.pin')[i];if(inp.value==='')return;const it=BYID[P.id+'#'+(i+1)];const v=+inp.value/it.pts;grade(it,v>=.95?2:v>=.5?1:0);});
+    P.test.forEach((x,i)=>{const it=BYID[P.id+'#t'+(i+1)];grade(it,out.querySelectorAll('.tok')[i].checked?2:0);});
+    S.sims.push({id:P.id,d:Date.now(),t:r.t,p:r.p,mx:r.mx,tot:r.tot,min:used});S.sims=S.sims.slice(-60);save();
+    if(window.Postup&&Postup.exam){try{Postup.newAttempt&&Postup.newAttempt();Postup.exam(r.tot,10+r.mx,r.ok&&r.tot>=Math.round((10+r.mx)*0.5),'Archiv '+P.id);}catch(e){}}
+    document.getElementById('sSave').disabled=true;document.getElementById('sSave').textContent='Uloženo ✓';renderHist();fillPick();renderChips();};
+}
+function renderHist(){
+  const h=document.getElementById('sHist');if(!S.sims.length){h.innerHTML='';return;}
+  h.innerHTML=`<h3>Moje pokusy</h3><table class="t"><tr><th>Datum</th><th>Zadání</th><th>Test</th><th>Písemka</th><th>Celkem</th><th>Čas</th></tr>${S.sims.slice().reverse().map(x=>{const P=A.papers.find(p=>p.id===x.id);return `<tr><td>${new Date(x.d).toLocaleDateString('cs-CZ')}</td><td>${esc(P?P.lab:x.id)}</td><td>${x.t}/10</td><td>${x.p}/${x.mx}</td><td><b>${x.tot}</b></td><td>${x.min} min</td></tr>`;}).join('')}</table>`;
+}
+/* ---------- mapa ---------- */
+function renderMap(){
+  const m=document.getElementById('mast');const nStd=A.papers.filter(p=>p.fmt!=='old').length;
+  const rows=TORDER.filter(k=>A.types[k]).map(k=>{const L=PIS.filter(x=>x.typ===k);const inP=new Set(L.filter(x=>x.paper.fmt!=='old').map(x=>x.paper.id)).size;
+    let a=0,b=0,c=0;L.forEach(x=>{const o=st(x.id);if(!o)return;if(mastered(o))a++;else if(o.g===0)c++;else b++;});return {k,L,inP,a,b,c};}).sort((x,y)=>y.inP-x.inP);
+  m.innerHTML=`<span class="hd">Typ</span><span class="hd">Ve zkoušce</span><span class="hd hdx">Zvládnuto / rozpracováno / chyby</span><span class="hd hdx"></span>`+rows.map(r=>`<span>${esc(A.types[r.k].name)} <span class="fr">kap. ${A.types[r.k].kap}</span></span><span class="fr" title="v kolika zadáních nového formátu">${Math.round(r.inP/nStd*100)} %</span><span><span class="bar"><i class="a" style="width:${r.a/r.L.length*100}%"></i><i class="b" style="width:${r.b/r.L.length*100}%"></i><i class="c" style="width:${r.c/r.L.length*100}%"></i></span><span class="fr">${r.a}/${r.L.length} zvládnuto${r.c?`, ${r.c} s chybou`:''}</span></span><span><button data-k="${r.k}">Procvičit</button></span>`).join('');
+  m.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{history.replaceState(null,'','#typ='+b.dataset.k);showType(b.dataset.k);document.getElementById('typy').scrollIntoView({behavior:'smooth'});});
+}
+function renderKpi(){
+  const seen=Object.keys(S.p).filter(k=>BYID[k]).length;const mast=PIS.filter(x=>mastered(st(x.id))).length;const due=ITEMS.filter(x=>{const o=st(x.id);return o&&o.due<=Date.now();}).length;
+  document.getElementById('kpi').innerHTML=`<div><b>${A.papers.length}</b><span>zadání 2024–2026</span></div><div><b>${PIS.length}</b><span>příkladů z písemek s řešením</span></div><div><b>${TQ.length}</b><span>testových otázek</span></div><div><b>${mast}<span style="font-size:15px;color:var(--muted)"> / ${PIS.length}</span></b><span>tvých zvládnutých příkladů</span></div><div><b>${due}</b><span>na opakování dnes</span></div>`;
+  document.getElementById('hCount').textContent=`${A.papers.length} skutečných zadání`;
+  const pr=document.getElementById('prog');if(pr)pr.style.width=Math.round(mast/PIS.length*100)+'%';
+}
+function refreshMeta(){renderKpi();renderMap();renderChips();}
+/* ---------- start ---------- */
+let dN,dT;
+function init(){
+  dN=document.getElementById('dN');dT=document.getElementById('dT');
+  if(S.cfg){dN.value=S.cfg.n||3;dT.value=S.cfg.t!=null?S.cfg.t:3;}
+  const newDose=()=>{S.cfg={n:+dN.value,t:+dT.value};buildDose(+dN.value,+dT.value);renderDose();};
+  document.getElementById('dNew').onclick=newDose;dN.onchange=dT.onchange=()=>{S.cfg={n:+dN.value,t:+dT.value};save();};
+  renderDose();refreshMeta();renderQ();fillPick();renderHist();
+  document.getElementById('sGo').onclick=()=>startSim(false);document.getElementById('sView').onclick=()=>startSim(true);
+  document.getElementById('mReset').onclick=()=>{if(window.Postup&&Postup.ask){Postup.ask('Smazat celý tvůj postup v archivu (hodnocení, plán opakování, pokusy)?',()=>{S={p:{},sims:[]};save();location.reload();});}else{S={p:{},sims:[]};save();location.reload();}};
+  const m=location.hash.match(/typ=(\w+)/);if(m&&A.types[m[1]]){showType(m[1]);setTimeout(()=>document.getElementById('typy').scrollIntoView(),50);}
+  const pm=location.hash.match(/zadani=([\w-]+)/);if(pm&&A.papers.some(p=>p.id===pm[1])){document.getElementById('sPick').value=pm[1];setTimeout(()=>document.getElementById('zadani').scrollIntoView(),50);}
+  /* aktivní odkaz v menu */
+  const secs=[...document.querySelectorAll('main section[id]')];const links=[...document.querySelectorAll('nav.side a[href^="#"],.mobilebar a')];
+  const onS=()=>{let cur=secs[0].id;secs.forEach(s=>{if(s.getBoundingClientRect().top<140)cur=s.id;});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));};
+  addEventListener('scroll',onS,{passive:true});onS();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+window.addEventListener('hashchange',()=>{const m=location.hash.match(/typ=(\w+)/);if(m&&A.types[m[1]])showType(m[1]);});
+})();
+</script>
+<script src="../postup.js" data-page="IDM/archiv"></script>
+</body>
+</html>

@@ -82,6 +82,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
 <section class="band" style="padding-top:0">
   <div class="acts">
     <a class="act" style="--ac:var(--def)" href="IDM_trenazer_zkousky.html"><h3>Trenažér zkoušky</h3><p>Modelové zkoušky A a B ve stylu skutečných zadání a tlačítko „Nová náhodná“: pokaždé jiná zkouška se vzorovým řešením a bodovací šablonou. K tomu rychlý test 7/10 ze 13 typů otázek a banka 120 úloh ze všech 9 zkoušek 2024–2026.</p><span class="go">Otevřít trenažér →</span></a>
+    <a class="act" style="--ac:var(--past)" href="IDM_archiv.html"><h3>Archiv zkoušek s řešeními</h3><p>Všech 9 skutečných zkoušek 2024–2026: 60 příkladů z písemek, každý s nápovědou, postupem po krocích a seznamem „za plné body“, a 60 testových otázek. Denní dávka napřeskáčku s opakováním podle toho, jak ti to šlo, a celá zadání na čas.</p><span class="go">Otevřít archiv →</span></a>
     <a class="act" style="--ac:var(--postup)" href="IDM_dukazy.html"><h3>Dílna důkazů a zápisu</h3><p>Jak psát řešení za plný počet bodů: šablony pro 9 typů písemkových příkladů, 14 řešení „najdi chybu“, 8 důkazů „doplň krok“ a 13 nových úloh, které napíšeš na papír a obodujete podle šablony.</p><span class="go">Otevřít dílnu →</span></a>
     <a class="act" style="--ac:var(--tip)" href="IDM_karty.html"><h3>Karty</h3><p>145 otázek na vybavení z hlavy: definice, věty, pasti a rychlé výpočty ze všech kapitol. Opakují se s rostoucím odstupem podle termínu tvé zkoušky.</p><span class="go">Otevřít karty →</span></a>
     <a class="act" style="--ac:var(--veta)" href="IDM_tahak.html"><h3>Tahák</h3><p>Celý předmět na dvou stránkách A4, seřazený podle toho, co přináší nejvíc bodů. Seznam „Poslední večer“ a 10 nejčastějších chyb. Dá se vytisknout.</p><span class="go">Otevřít tahák →</span></a>
@@ -103,7 +104,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
       <li>Nové kapitoly střídej se staršími, ne „celý týden jen relace“.</li></ul></div>
     <div><h3>3 · Každý týden</h3><ul>
       <li><b>2× <a href="IDM_trenazer_zkousky.html#rtest">rychlý test 7/10</a></b>: test je síto, dvě chyby a písemka se neopravuje.</li>
-      <li><b>3–4 úlohy z <a href="IDM_trenazer_zkousky.html#banka">banky zkoušek</a></b> náhodně napříč tématy (míchání učí poznat, jaký postup na úlohu patří).</li>
+      <li><b>3–4 úlohy z <a href="IDM_archiv.html#denni">denní dávky archivu</a></b> náhodně napříč tématy (míchání učí poznat, jaký postup na úlohu patří).</li>
       <li><b>1× <a href="IDM_trenazer_zkousky.html#zkouska">modelová zkouška</a></b> s časem, na papír, pak bodování podle šablony.</li></ul></div>
   </div>
   <div class="phase" id="phase"><span data-p="1">Fáze 1 · kapitoly podle priority</span><span data-p="2">Fáze 2 · míchané úlohy a dílna</span><span data-p="3">Fáze 3 · zkoušky nanečisto</span><span data-p="4">Den před</span></div>
@@ -154,7 +155,7 @@ window.addEventListener('load',()=>{const P=window.Postup;if(!P||!P.examDays)ret
     const kdy=d===0?'dnes':d===1?'zítra':'za '+d+(d<5?' dny':' dní');
     const tr='<a href="../opakovani.html#IDM">Denní trénink</a>'+(due?' ('+due+' na řadě)':'');
     const T={1:`Zkouška ${kdy}. Zbývá ${left} kapitol: jedna až dvě kapitoly denně v pořadí podle priority (níže „Když je málo času“), k tomu ${tr}.`,
-      2:`Zkouška ${kdy}. Nové kapitoly dokonči a přidej každý den 2 úlohy z <a href="IDM_dukazy.html#napis">Dílny</a> nebo <a href="IDM_trenazer_zkousky.html#banka">banky zkoušek</a>, ${tr} a obden <a href="IDM_trenazer_zkousky.html#rtest">rychlý test 7/10</a>.`,
+      2:`Zkouška ${kdy}. Nové kapitoly dokonči a přidej každý den 2 úlohy z <a href="IDM_dukazy.html#napis">Dílny</a> nebo <a href="IDM_archiv.html#denni">archivu zkoušek</a>, ${tr} a obden <a href="IDM_trenazer_zkousky.html#rtest">rychlý test 7/10</a>.`,
       3:`Zkouška ${kdy}. Obden celá <a href="IDM_trenazer_zkousky.html#zkouska">modelová zkouška</a> s časem, mezi tím oprava chyb (${tr}) a <a href="IDM_tahak.html">tahák</a>. Nové látky už jen to, co chybí v ★★★.`,
       4:`Zkouška ${kdy}. Jen lehce: <a href="IDM_tahak.html">tahák</a>, <a href="IDM_dukazy.html#kontrola">kontrola před odevzdáním</a> a jeden rychlý test. Pak spát, spánek upevní, co ses naučil(a).`};
     box.innerHTML=T[p];}

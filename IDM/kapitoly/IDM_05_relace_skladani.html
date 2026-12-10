@@ -388,7 +388,9 @@ ol.kroky{margin:.3em 0;padding-left:1.4em}ol.kroky>li{margin:.45em 0;padding-lef
 </section>
 
 <section id="procvic" class="wrap" data-nav="Procvičování">
-  <h2><span class="num">06</span>Procvičování</h2>
+  <h2><span class="num">06</span>Procvičování</h2><!--archiv:odkaz-->
+  <div class="box tip"><div class="lbl">Ze skutečných zkoušek</div><p style="margin:.2em 0 .4em">Tahle kapitola v archivu zkoušek 2024–2026, každý příklad s nápovědou, postupem po krocích a sebehodnocením:</p><ul><li><a href="../IDM_archiv.html#typ=rel"><b>Skládání relací a konstrukce relací</b></a>: 6 příkladů z písemek, byl v 5 z 9 zkoušek</li><li>6 testových otázek k této kapitole: <a href="../IDM_archiv.html#testy">archiv, část Testové otázky</a></li></ul><p class="muted" style="margin:.3em 0 0;font-size:14.5px">Postup: nejdřív úlohy níže, pak 2 až 3 zkouškové stejného typu v archivu. Další dny už jen v <a href="../IDM_archiv.html#denni">denní dávce</a> napřeskáčku s ostatními typy.</p></div>
+<!--/archiv:odkaz-->
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>$R=\{[1,2],\allowbreak [2,2],\allowbreak [2,3]\}$. Určete $R\circ R$. <span class="badge src">test 24-3/7</span></div>
     <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Konvence skládání.</b> $R\circ S=\{[a,c]:\exists b\ [a,b]\in S\wedge[b,c]\in R\}$: <b>nejdřív $S$, pak $R$</b> (čte se zprava jako u funkcí). Prakticky: pro každou šipku $a\to b$ z $S$ pokračuj všemi šipkami $b\to c$ z $R$.</li><li><b>Tabulka následníků</b> $R$: $1\to\{2\}$, $2\to\{2,3\}$, $3\to\emptyset$.</li><li><b>Z $1$</b>: $1\to2$, z $2$ dál do $2$ a $3$. Dvojice $[1,2],[1,3]$.</li><li><b>Z $2$</b>: $2\to2$ pokračuje do $2,3$; $2\to3$ nepokračuje. Dvojice $[2,2],[2,3]$.</li><li><b>Z $3$</b>: nic. Výsledek $R\circ R=\{[1,2],[1,3],[2,2],[2,3]\}$.</li><li><b>Kontrola</b>: $R\subseteq R\circ R$ tady platí díky smyčce $[2,2]$, ale obecně to neplatí.</li></ol></div></details>
     <details class="reveal"><summary>Výsledek</summary><div>$\{[1,2],\allowbreak [1,3],\allowbreak [2,2],\allowbreak [2,3]\}$.</div></details></div>
