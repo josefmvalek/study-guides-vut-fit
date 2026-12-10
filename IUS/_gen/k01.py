@@ -1,0 +1,36 @@
+STEPS = [
+ ('Útulek pro psy', [
+  '<b>Podtrhni podstatná jména s vlastními údaji.</b> Pes (číslo, jméno, plemeno…), výdaj (typ, datum, doklad, částka), majitel a ten, kdo psa přivedl (jméno, RČ, adresa…), kontrola u majitele. To jsou kandidáti na entitní množiny (EM).',
+  '<b>Slouč role do jedné EM.</b> Majitel i „kdo psa přivedl“ mají <b>stejné</b> údaje a tentýž člověk může být obojím. Jedna EM Osoba a dva vztahy (přivedla, majitel). Dvě EM se stejnými atributy jsou duplicita a zkoušející za ni strhává.',
+  '<b>Primární klíče.</b> Pes: číslo psa (přidělí IS, unikátní). Osoba: RČ (zadání říká unikátní). Výdaj: číslo výdaje (jedna číselná řada). Kontrola vlastní identifikátor nemá.',
+  '<b>Slabá EM.</b> Kontrola existuje jen u konkrétního psa a odliší se datem (mezi kontrolami je aspoň týden). Proto Kontrola &lt;&lt;weak&gt;&gt; s diskriminátorem &lt;&lt;D&gt;&gt; datum a identifikační vztah k Psovi.',
+  '<b>Údaje adopce.</b> Adopční poplatek, čas vyzvednutí a uhrazená částka se týkají psa a jeho jediného majitele, pes se adoptuje jednou. Mohou být atributy Psa (nebo atributy vztahu majitel). Napiš, proč sis vybral.',
+  '<b>Vztahy a kardinality</b> otázkou „kolik X má jeden Y“: Osoba 1 — přivedla — 0..* Pes (každého psa někdo přivedl). Osoba 0..1 — majitel — 0..* Pes (dokud není adoptován, majitele nemá). Pes 0..1 — souvisí s — 0..* Výdaj („některé souvisí se psem“). Pes 1 — &lt;&lt;identif&gt;&gt; — 0..* Kontrola.',
+  '<b>Kontrola podle bodování.</b> Všechny EM jsou? Každý vztah má jméno? Slabá EM je označená? Kardinality na obou koncích? Žádný atribut dvakrát?'],
+  'Dvě EM Majitel a Přivádějící se stejnými atributy, nebo kontrola jako atribut psa (kontrol je víc, atribut by držel jen jednu).'),
+ ('Elektronická evidence diamantů', [
+  '<b>EM a klíče.</b> Trpaslík (jméno je unikátní), Nástroj (číslo), Směna (datum a čas začátku, nic jiného ji neurčuje), Diamant (evidenční číslo), Prodej (číslo).',
+  '<b>Trpaslík a směna.</b> Trpaslík nastupuje na mnoho směn, na směně je mnoho trpaslíků: M:N. „V rámci směny právě jedna pozice“ = pozice patří <b>dvojici</b> trpaslík–směna, tedy atribut vztahu.',
+  '<b>Trpaslík a nástroj.</b> Má či měl přiděleny = historie, M:N. „Nebude stejnému trpaslíkovi přidělen opakovaně“: dvojice se neopakuje, takže stačí vztah s atributy od a do. Kdyby se opakovat mohla, musela by být EM Přidělení.',
+  '<b>Diamant.</b> Kdo ho vytěžil (1 trpaslík) a ve které směně (1 směna): dva vztahy 1 — 0..*. Pozor, ternární vztah tu není potřeba, protože každý diamant má jednoho těžaře i jednu směnu.',
+  '<b>Prodej.</b> Prodej obsahuje víc diamantů, diamant se prodá nejvýš jednou: Prodej 0..1 — 1..* Diamant. Prodejní cena patří diamantu v prodeji (atribut vztahu, nebo atribut Diamantu, protože prodej je nejvýš jeden).',
+  '<b>Kontrola.</b> Každá věta „kdo, kdy, s čím“ ze zadání musí mít svůj vztah. Typicky chybí odpovědný trpaslík za prodej.'],
+  'Pozice jako atribut Trpaslíka. Trpaslík má na různých směnách různé pozice, údaj patří dvojici.'),
+ ('Elektronická evidence tržeb', [
+  '<b>EM.</b> Společnost, Provozovna, Osoba (jednatel i vystavitel účtenky), Účtenka, Položka.',
+  '<b>Provozovna je slabá.</b> „Očíslované v rámci společnosti“ = číslo je unikátní jen uvnitř společnosti. To je přesně slabá EM: &lt;&lt;D&gt;&gt; číslo provozovny, identifikační vztah ke Společnosti.',
+  '<b>Jednatelé.</b> Víc jednatelů najednou, osoba jedná za víc společností, současní i minulí: M:N s atributy od, do. „Ne opakovaně za stejnou“ potvrzuje, že stačí vztah (dvojice se neopakuje).',
+  '<b>Účtenka a položky.</b> Položka nemá vlastní identifikátor a bez účtenky nedává smysl: slabá EM s diskriminátorem pořadí. Účtenka 1 — &lt;&lt;identif&gt;&gt; — 1..* Položka (účtenka bez položky není).',
+  '<b>Odvoditelné údaje.</b> Celková cena a DPH jdou spočítat z položek. Normálně je vynech, ale zadání je výslovně chce, tak je dej do Účtenky a napiš proč.',
+  '<b>Co zadání nechce.</b> Vztah účtenka–provozovna zadání nepožaduje (kód pokladny je atribut). Nepřidávej vztahy navíc, redundantní vztah stojí polovinu bodů jako chybějící.'],
+  'Provozovna jako silná EM s vlastním číslem jako PK. Číslo se opakuje u různých společností, klíč by nebyl unikátní.'),
+ ('Evidence pohádkových postav', [
+  '<b>EM.</b> Postava, Kategorie bytostí, Kniha, Film, Tvůrce, Role (tvůrce).',
+  '<b>Kategorie jako EM.</b> „Patří do právě jedné kategorie“ a kategorie se opakují: číselník Kategorie a vztah Postava 0..* — 1 Kategorie. Text v atributu by připustil překlepy.',
+  '<b>Vystupování.</b> Postava v mnoha knihách, kniha s mnoha postavami: M:N. „V každé knize zvlášť hlavní/vedlejší a kladná/záporná“ = atributy vztahu. Totéž pro Film.',
+  '<b>Film má složený klíč</b> (název + rok vzniku). Zakresli oba atributy jako &lt;&lt;PK&gt;&gt;.',
+  '<b>Tvůrci v rolích, nejtěžší místo.</b> Tvůrce se na jednom díle podílí ve <b>víc rolích</b>: dvojice tvůrce–kniha se opakuje, proto atribut vztahu nestačí. Řešení: ternární vztah Tvůrce–Role–Kniha, nebo vazební EM Účast. Stejně pro Film.',
+  '<b>Inspirace.</b> Film 0..* — inspirován — 0..* Kniha (film podle více knih, kniha pro více filmů).',
+  '<b>Kontrola kardinalit.</b> „Kniha bez postavy se neeviduje“ → u Postavy 1..*. Každé „právě jedna“ je 1, „může“ je 0..'],
+  'Role jako atribut vztahu Tvůrce–Kniha. Když má tvůrce dvě role na stejné knize, musel by vztah existovat dvakrát, a to ER neumí.'),
+]
