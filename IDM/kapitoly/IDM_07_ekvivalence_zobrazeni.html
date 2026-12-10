@@ -370,6 +370,9 @@ ol.kroky{margin:.3em 0;padding-left:1.4em}ol.kroky>li{margin:.45em 0;padding-lef
   <div class="box past"><div class="lbl">Past · obraz intervalu z krajních bodů</div>$f(\langle-1,2\rangle)$ pro $x^2$ není $\langle f(-1),f(2)\rangle=\langle1,4\rangle$. Hledej minimum a maximum na celém intervalu.</div>
   <div class="box past"><div class="lbl">Past · $f^{-1}(\{y\})$ vs. $f^{-1}(y)$</div>Úplný vzor množiny existuje vždy. Inverzní funkce jen pro prosté $f$.</div>
   <div class="box tip"><div class="lbl">Tip ke zkoušce</div>U „je to zobrazení?“ vždy napiš důvod: „každá první složka se vyskytuje jen jednou“ nebo protipříklad „$[3,3],\allowbreak [3,4]\in R$, $3\ne4$“.</div>
+<!--chyby:papir-->
+  <div class="box postup"><div class="lbl">Na papíře za plné body</div><p style="margin:.2em 0">Zkoušející boduje postup, ne jen výsledek. U příkladů z této kapitoly musí být vidět:</p><ul><li>Ekvivalence: reflexivita, symetrie, tranzitivita, nebo tvar $f(a)=f(b)$.</li><li>Rozklad (faktorová množina) se všemi třídami.</li><li>Zobrazení: každý prvek má právě jeden obraz; u $f^{-1}(B)$ všechny vzory.</li></ul></div>
+<!--/chyby:papir-->
 </section>
 
 <section id="procvic" class="wrap" data-nav="Procvičování">
@@ -400,6 +403,16 @@ ol.kroky{margin:.3em 0;padding-left:1.4em}ol.kroky>li{margin:.45em 0;padding-lef
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Najděte $X,Y$ a $f$ tak, aby $f(X\cap Y)\ne f(X)\cap f(Y)$. <span class="badge src">vlastnosti obrazu</span></div>
     <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Víme</b>: $f(X\cap Y)\subseteq f(X)\cap f(Y)$ platí vždy. Rovnost se pokazí, když dva <b>různé</b> prvky, jeden v $X$ a druhý v $Y$, mají stejný obraz.</li><li><b>Nejmenší příklad</b>: $f:\{1,2\}\to\{0\}$, $f(1)=f(2)=0$ (není prosté).</li><li><b>$X=\{1\}$, $Y=\{2\}$</b>: $X\cap Y=\emptyset$, $f(\emptyset)=\emptyset$.</li><li><b>Pravá strana</b>: $f(X)=\{0\}$, $f(Y)=\{0\}$, průnik $\{0\}$.</li><li><b>Závěr</b>: $\emptyset\ne\{0\}$ ✓. Pro prosté $f$ by rovnost platila vždy.</li></ol></div></details>
     <details class="reveal"><summary>Výsledek</summary><div>$f:\{1,2\}\to\{0\}$, $f(1)=f(2)=0$, $X=\{1\}$, $Y=\{2\}$: $f(X\cap Y)=f(\emptyset)=\emptyset$, ale $f(X)\cap f(Y)=\{0\}$. Rovnost kazí to, že $f$ není prosté.</div></details></div>
+<!--chyby:najdi-->
+  <h3 id="najdi-chybu">Najdi chybu</h3>
+  <p class="muted" style="font-size:15px">Tyhle chyby se na zkouškách IDM opakují. Nejdřív sám najdi, kde řešení selhalo, teprve pak rozbal. Hledání cizí chyby trénuje přesně tu kontrolu, kterou potřebuješ na konci písemky. Další najdeš v <a href="../IDM_dukazy.html#chyby">Dílně důkazů</a>.</p>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>$f(x)=x^2$ na $\mathbb R$. Student: $f^{-1}(\{0,1\})=\{0,1\}$. Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>$f^{-1}(B)$ jsou <b>všechny</b> vzory: $x^2=1$ má řešení $\pm1$. Správně $\{-1,0,1\}$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Ekvivalence z rozkladu $\{\{a,b,c\},\{d\}\}$ má podle studenta $3+1=4$ dvojice. Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Třída s $k$ prvky dá $k^2$ dvojic (všechny $[x,y]$ uvnitř třídy, i $[x,x]$). Správně $9+1=10$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Je $\{[1,2],[1,3]\}$ zobrazení? Student: „Ano, druhé složky jsou různé.“ Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Rozhoduje první složka: prvek $1$ má dva obrazy, $2$ a $3$. <b>Není</b> zobrazení. Různé druhé složky by naopak byly potřeba pro prostotu.</div></details></div>
+<!--/chyby:najdi-->
 </section>
 
 <section id="generator" class="wrap" data-nav="Generátor úloh" data-short="Generátor">

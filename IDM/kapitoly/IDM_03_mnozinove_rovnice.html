@@ -395,6 +395,9 @@ ol.kroky{margin:.3em 0;padding-left:1.4em}ol.kroky>li{margin:.45em 0;padding-lef
   <div class="box past"><div class="lbl">Past · „dvojice“ je uspořádaná</div>$(X,Y)=(\{1\},\allowbreak\{2\})$ a $(\{2\},\allowbreak\{1\})$ jsou dvě různá řešení. Nesymetrické podmínky je navíc rozliší.</div>
   <div class="box past"><div class="lbl">Past · obrázek jako důkaz</div>Vennův diagram ukáže, že rovnost platí, ale za důkaz body nedostaneš. Napiš úpravu po prvcích.</div>
   <div class="box tip"><div class="lbl">Tip ke zkoušce · tabulka přihrádek</div>Nakresli tabulku: řádky = prvky $M$, sloupce = „jen X / obě / jen Y“, a křížkuj povolené. Hned vidíš, které prvky jsou pevné a které volné.</div>
+<!--chyby:papir-->
+  <div class="box postup"><div class="lbl">Na papíře za plné body</div><p style="margin:.2em 0">Zkoušející boduje postup, ne jen výsledek. U příkladů z této kapitoly musí být vidět:</p><ul><li>Přeložené podmínky (např. $X\setminus Y=X\iff X\cap Y=\emptyset$) a tabulka „prvek / jen $X$ / jen $Y$ / obě“.</li><li>Výpis <b>všech</b> dvojic $X,Y$ a jejich počet.</li><li>Důkaz rovnosti: „nechť $x$ je libovolný“, řetěz ekvivalencí s pojmenovanými pravidly. Vyvrácení: konkrétní malé množiny.</li></ul></div>
+<!--/chyby:papir-->
 </section>
 
 <section id="procvic" class="wrap" data-nav="Procvičování">
@@ -426,6 +429,14 @@ ol.kroky{margin:.3em 0;padding-left:1.4em}ol.kroky>li{margin:.45em 0;padding-lef
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Dokažte nebo vyvraťte: $A\times(B\setminus C)=(A\times B)\setminus(A\times C)$. <span class="badge src">cvičení 3 (typ)</span></div>
     <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>U kartézských součinů</b> vezmi libovolnou dvojici $[x,y]$ a rozepiš příslušnost do složek.</li><li><b>Levá strana.</b> $[x,y]\in A\times(B\setminus C)\iff x\in A\wedge y\in B\wedge y\notin C$.</li><li><b>Pravá strana.</b> $[x,y]\in A\times B$ a $[x,y]\notin A\times C$: $(x\in A\wedge y\in B)\wedge\neg(x\in A\wedge y\in C)$.</li><li><b>De Morgan</b>: $\neg(x\in A\wedge y\in C)\iff x\notin A\vee y\notin C$.</li><li><b>Zjednoduš.</b> Máme $x\in A\wedge y\in B\wedge(x\notin A\vee y\notin C)$. Větev $x\notin A$ je ve sporu s $x\in A$, zůstává $x\in A\wedge y\in B\wedge y\notin C$.</li><li><b>Stejné jako vlevo</b>, rovnost <b>platí</b>. (Pro srovnání: $(A\setminus B)\times C$ funguje stejně, ale $(A\times B)\setminus(C\times D)$ obecně nerozložíš.)</li></ol></div></details>
     <details class="reveal"><summary>Výsledek</summary><div>Platí. Nechť $[x,y]$ je libovolná dvojice. $[x,y]\in A\times(B\setminus C)\iff x\in A\wedge y\in B\wedge y\notin C$. Pravá strana: $(x\in A\wedge y\in B)\wedge\neg(x\in A\wedge y\in C)\iff x\in A\wedge y\in B\wedge(x\notin A\vee y\notin C)\iff x\in A\wedge y\in B\wedge y\notin C$ (případ $x\notin A$ je ve sporu s $x\in A$).</div></details></div>
+<!--chyby:najdi-->
+  <h3 id="najdi-chybu">Najdi chybu</h3>
+  <p class="muted" style="font-size:15px">Tyhle chyby se na zkouškách IDM opakují. Nejdřív sám najdi, kde řešení selhalo, teprve pak rozbal. Hledání cizí chyby trénuje přesně tu kontrolu, kterou potřebuješ na konci písemky. Další najdeš v <a href="../IDM_dukazy.html#chyby">Dílně důkazů</a>.</p>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Kolik je dvojic $X,Y$ s $X\cup Y=\{1,2\}$? Student: „Každý prvek je v $X$ nebo v $Y$, tedy $2^2=4$.“ Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Prvek může být i v obou. Tři přihrádky (jen $X$, jen $Y$, obě), takže $3^2=9$ dvojic. Dvě přihrádky by platily jen s podmínkou $X\cap Y=\emptyset$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Dokažte nebo vyvraťte $(A\setminus B)\cup B=A$. Student: „Pro $A=\{1,2\}$, $B=\{1\}$: $\{2\}\cup\{1\}=\{1,2\}=A$ ✓, tedy platí.“ Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Jeden příklad rovnost nedokazuje. A tady dokonce neplatí: $A=\emptyset$, $B=\{1\}$ dá vlevo $\{1\}$, vpravo $\emptyset$. Obecně $(A\setminus B)\cup B=A\cup B$, což je $A$ jen pro $B\subseteq A$.</div></details></div>
+<!--/chyby:najdi-->
 </section>
 
 <section id="generator" class="wrap" data-nav="Generátor úloh" data-short="Generátor">

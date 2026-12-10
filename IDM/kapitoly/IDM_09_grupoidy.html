@@ -389,6 +389,9 @@ ol.kroky{margin:.3em 0;padding-left:1.4em}ol.kroky>li{margin:.45em 0;padding-lef
   <div class="box past"><div class="lbl">Past · zapomenuté podgrupoidy</div>Celé $M$ je podgrupoid. Prázdná množina není (grupoid má neprázdný nosič).</div>
   <div class="box past"><div class="lbl">Past · uzavřenost na $\mathbb R$ vs. na podmnožině</div>$\frac{xy}{3}$ je uzavřená na $\mathbb R$, ale na $\{1,2\}$ ne ($\frac{1\cdot2}{3}$). U „ukažte, že je to grupoid“ vždy napiš, proč výsledek leží v množině.</div>
   <div class="box tip"><div class="lbl">Tip ke zkoušce</div>Začni neutrálním prvkem a inverzemi. Prvek se dvěma inverzemi je okamžitý důkaz neasociativity (v monoidu je inverze jediná), ale u zkoušky stejně napiš konkrétní trojici.</div>
+<!--chyby:papir-->
+  <div class="box postup"><div class="lbl">Na papíře za plné body</div><p style="margin:.2em 0">Zkoušející boduje postup, ne jen výsledek. U příkladů z této kapitoly musí být vidět:</p><ul><li>Tabulka operace a uzavřenost.</li><li>Podgrupoidy systematicky, u odmítnutých konkrétní výsledek mimo množinu.</li><li>Asociativita obecným výpočtem, nebo jedna konkrétní trojice jako protipříklad; neutrální prvek z obou stran.</li></ul></div>
+<!--/chyby:papir-->
 </section>
 
 <section id="procvic" class="wrap" data-nav="Procvičování">
@@ -420,6 +423,14 @@ ol.kroky{margin:.3em 0;padding-left:1.4em}ol.kroky>li{margin:.45em 0;padding-lef
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Dokažte, že v grupě platí $(a\circ b)^{-1}=b^{-1}\circ a^{-1}$. <span class="badge src">přednáška Algebra</span></div>
     <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Strategie</b>: inverze k $x$ je <b>jediný</b> prvek $y$ s $x\circ y=y\circ x=e$. Stačí ukázat, že $y=b^{-1}\circ a^{-1}$ tuhle rovnost splní pro $x=a\circ b$.</li><li><b>Zprava</b>: $(a\circ b)\circ(b^{-1}\circ a^{-1})\overset{asoc}=a\circ(b\circ b^{-1})\circ a^{-1}=a\circ e\circ a^{-1}=a\circ a^{-1}=e$.</li><li><b>Zleva</b>: $(b^{-1}\circ a^{-1})\circ(a\circ b)=b^{-1}\circ(a^{-1}\circ a)\circ b=b^{-1}\circ b=e$.</li><li><b>Jednoznačnost inverze</b> (proč to stačí): když $y,y'$ jsou inverze $x$, pak $y=y\circ e=y\circ(x\circ y')=(y\circ x)\circ y'=e\circ y'=y'$.</li><li><b>Závěr</b>: $(a\circ b)^{-1}=b^{-1}\circ a^{-1}$. ∎ Pořadí se otočí, protože grupa nemusí být komutativní.</li></ol></div></details>
     <details class="reveal"><summary>Výsledek</summary><div>$(a\circ b)\circ(b^{-1}\circ a^{-1})=a\circ(b\circ b^{-1})\circ a^{-1}=a\circ e\circ a^{-1}=e$ a stejně zleva. Protože inverze je v monoidu jediná, je to ona. ∎</div></details></div>
+<!--chyby:najdi-->
+  <h3 id="najdi-chybu">Najdi chybu</h3>
+  <p class="muted" style="font-size:15px">Tyhle chyby se na zkouškách IDM opakují. Nejdřív sám najdi, kde řešení selhalo, teprve pak rozbal. Hledání cizí chyby trénuje přesně tu kontrolu, kterou potřebuješ na konci písemky. Další najdeš v <a href="../IDM_dukazy.html#chyby">Dílně důkazů</a>.</p>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Na $\{a,b\}$ je $x\circ y=x$. Student: „$a$ je neutrální, protože $a\circ a=a$ a $b\circ a=b$.“ Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Neutrální prvek musí fungovat z obou stran. $a\circ b=a\ne b$, takže zleva $a$ neutrální není. Stejně $b$. Grupoid neutrální prvek nemá (každý prvek je jen pravý neutrální).</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Student: „Ověřil jsem $(a\circ a)\circ a=a\circ(a\circ a)$ a $(b\circ b)\circ b=b\circ(b\circ b)$, operace je asociativní.“ Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Asociativita je tvrzení pro <b>všechny</b> trojice (na 4 prvcích $64$). Buď obecný důkaz (vzorec), nebo ověření všech. K vyvrácení naopak stačí jedna trojice.</div></details></div>
+<!--/chyby:najdi-->
 </section>
 
 <section id="generator" class="wrap" data-nav="Generátor úloh" data-short="Generátor">

@@ -360,6 +360,9 @@ ol.kroky{margin:.3em 0;padding-left:1.4em}ol.kroky>li{margin:.45em 0;padding-lef
   <div class="box past"><div class="lbl">Past · „stejné stupně ⇒ izomorfní“</div>Neplatí: $K_{3,3}$ a hranol mají oba šest trojek. Opačně ano: různé stupně ⇒ neizomorfní.</div>
   <div class="box past"><div class="lbl">Past · stejný strom nakreslený dvakrát</div>Stromy na obrázku porovnávej posloupností stupňů a tím, jak jsou listy rozmístěné. Zrcadlení ani přesun nejsou nový strom.</div>
   <div class="box tip"><div class="lbl">Tip ke zkoušce</div>Než začneš s větou 1.4, sečti stupně. Polovina testových otázek skončí na lichém součtu.</div>
+<!--chyby:papir-->
+  <div class="box postup"><div class="lbl">Na papíře za plné body</div><p style="margin:.2em 0">Zkoušející boduje postup, ne jen výsledek. U příkladů z této kapitoly musí být vidět:</p><ul><li>Posloupnost stupňů: sudý součet <b>a</b> věta 1.4 krok po kroku.</li><li>Rovinnost: $m\le3n-6$ je jen nutná podmínka, k „ano“ patří nákres bez křížení.</li><li>U izomorfismu invariant (stupně, počet trojúhelníků), který se liší.</li></ul></div>
+<!--/chyby:papir-->
 </section>
 
 <section id="procvic" class="wrap" data-nav="Procvičování">
@@ -388,6 +391,14 @@ ol.kroky{margin:.3em 0;padding-left:1.4em}ol.kroky>li{margin:.45em 0;padding-lef
     <details class="reveal"><summary>Nápověda</summary><div>Třiď podle nejdelší cesty (průměru): 5, 4, 3, 2.</div></details>
     <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Systém</b>: třiď podle délky nejdelší cesty (průměru). Strom na 6 vrcholech má 5 hran, průměr je $2$ až $5$.</li><li><b>Průměr 5</b>: cesta $P_6$. Jeden strom.</li><li><b>Průměr 4</b>: páteř je cesta na 5 vrcholech $v_1\dots v_5$, šestý vrchol přivěs na vnitřní vrchol (na konec by prodloužil průměr). Na $v_2$ (nebo symetricky $v_4$), nebo na $v_3$. <b>Dva</b> stromy; oba mají stupně $3,2,2,1,1,1$, ale liší se tím, zda vrchol stupně 3 sousedí s listem jedním, nebo dvěma.</li><li><b>Průměr 3</b>: páteř $v_1v_2v_3v_4$, dva zbylé vrcholy přivěs na $v_2$ nebo $v_3$. Oba na $v_2$: stupně $4,2,1,1,1,1$. Jeden na $v_2$, jeden na $v_3$: „dvojhvězda“ $3,3,1,1,1,1$. <b>Dva</b> stromy.</li><li><b>Průměr 2</b>: hvězda $K_{1,5}$. Jeden strom.</li><li><b>Celkem 6.</b> Kontrola: součet stupňů vždy $2\cdot5=10$ ✓</li></ol></div></details>
     <details class="reveal"><summary>Výsledek</summary><div>Je jich 6. Průměr 5: cesta $P_6$ (stupně $1,1,2,2,2,2$). Průměr 4: cesta na 5 vrcholech a list přivěšený na 2. vrchol, nebo na prostřední vrchol (oba mají stupně $1,1,1,2,2,3$, a přesto nejsou izomorfní). Průměr 3: dva sousední vrcholy stupně 3, každý se dvěma listy ($1,1,1,1,3,3$), nebo vrchol stupně 4 se třemi listy a cestou délky 2 ($1,1,1,1,2,4$). Průměr 2: hvězda $K_{1,5}$ ($1,1,1,1,1,5$).</div></details></div>
+<!--chyby:najdi-->
+  <h3 id="najdi-chybu">Najdi chybu</h3>
+  <p class="muted" style="font-size:15px">Tyhle chyby se na zkouškách IDM opakují. Nejdřív sám najdi, kde řešení selhalo, teprve pak rozbal. Hledání cizí chyby trénuje přesně tu kontrolu, kterou potřebuješ na konci písemky. Další najdeš v <a href="../IDM_dukazy.html#chyby">Dílně důkazů</a>.</p>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Existuje graf se stupni $3,3,3,1$? Student: „Součet $10$ je sudý, tedy ano.“ Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Sudý součet je jen nutná podmínka. Na 4 vrcholech je vrchol stupně $3$ spojený se všemi, takže tři takové vrcholy dají čtvrtému stupeň $3$, ne $1$. Věta 1.4: $(3,3,3,1)\to(2,2,0)\to(1,-1)$. <b>Neexistuje.</b></div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Je $K_{3,3}$ rovinný? Student: „$m=9\le3\cdot6-6=12$, tedy ano.“ Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>$m\le3n-6$ je jen nutná podmínka, rovinnost nedokazuje. $K_{3,3}$ nemá trojúhelníky, pro takové rovinné grafy platí $m\le2n-4=8\lt9$. $K_{3,3}$ rovinný <b>není</b>.</div></details></div>
+<!--/chyby:najdi-->
 </section>
 
 <section id="generator" class="wrap" data-nav="Generátor úloh" data-short="Generátor">

@@ -387,6 +387,9 @@ ol.kroky{margin:.3em 0;padding-left:1.4em}ol.kroky>li{margin:.45em 0;padding-lef
   <div class="box past"><div class="lbl">Past · obrácená orientace</div>Když $a\preceq b\iff[a,b]\in R$, kresli $b$ výš. U 26-0/3 ($a-b\gt\frac53$) jsou tedy dole velká čísla $6,7$.</div>
   <div class="box tip"><div class="lbl">Tip ke zkoušce</div>Po nakreslení diagramu si napiš k sobě $0$, $1$ a ke každému prvku jeho komplementy. Z toho vyčteš komplementaritu a často i nedistributivitu (dva komplementy) za minutu.</div>
   <div class="box past"><div class="lbl">Past · podmnožina, která je svazem, ale ne podsvazem</div>V dělitelích 12 je $\{1,2,3,12\}$ sama o sobě svaz ($2\vee3=12$), ale podsvazem není, protože v celém svazu $2\vee3=6$. Ve větě 21 (zakázané $N_5$, $M_5$) jde o <b>podsvazy</b>.</div>
+<!--chyby:papir-->
+  <div class="box postup"><div class="lbl">Na papíře za plné body</div><p style="margin:.2em 0">Zkoušející boduje postup, ne jen výsledek. U příkladů z této kapitoly musí být vidět:</p><ul><li>Výčet nebo pokrytí a Hasseův diagram s menšími prvky dole.</li><li>Suprema a infima nesrovnatelných dvojic počítané <b>v dané množině</b>.</li><li>Distributivita: konkrétní $N_5$ nebo $M_5$ s výpočtem; komplementárnost: prvek bez komplementu.</li></ul></div>
+<!--/chyby:papir-->
 </section>
 
 <section id="procvic" class="wrap" data-nav="Procvičování">
@@ -423,6 +426,16 @@ ol.kroky{margin:.3em 0;padding-left:1.4em}ol.kroky>li{margin:.45em 0;padding-lef
   <div class="prob"><div class="q"><span class="lvl l2">Zkouškový standard</span>Nakreslete všechny navzájem neizomorfní svazy na 5 prvcích. Které jsou distributivní? <span class="badge src">test (typ 24-2/10)</span></div>
     <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Postup.</b> Svaz má vždy nejmenší $0$ a největší $1$. Zbývají $3$ prvky uprostřed a třídíme je podle toho, kolik jich je navzájem nesrovnatelných.</li><li><b>Všechny tři v řetězci</b>: řetězec $C_5$.</li><li><b>Tři navzájem nesrovnatelné</b> (každý přímo nad $0$ a pod $1$): $M_5$ (diamant).</li><li><b>Dva nesrovnatelné $x,y$ a jeden srovnatelný s oběma.</b> Třetí prvek $z$ je buď pod oběma (pak $x\wedge y=z$ a vznikne čtverec $z,x,y,1$ s ocáskem $0$ dole), nebo nad oběma ($x\vee y=z$, čtverec $0,x,y,z$ s ocáskem $1$ nahoře).</li><li><b>Dva nesrovnatelné, kde třetí je srovnatelný jen s jedním</b>: $x\prec z$, $y$ bokem. To je pětiúhelník $N_5$ ($0\prec x\prec z\prec1$, $0\prec y\prec1$).</li><li><b>Celkem 5 svazů.</b> Distributivní jsou řetězec a oba čtverce s ocáskem (neobsahují $N_5$ ani $M_5$). $N_5$ a $M_5$ distributivní nejsou; $M_5$ je aspoň modulární, $N_5$ ani to.</li></ol></div></details>
     <details class="reveal"><summary>Výsledek</summary><div>Je jich 5: řetězec (5 prvků v řadě), „$0$ pod čtvercem s ocáskem nahoře“ (čtverec $2\times2$ a nad $1$ ještě jeden prvek), totéž obráceně (prvek pod čtvercem), $N_5$ a $M_5$. Distributivní jsou první tři; $N_5$ a $M_5$ ne.</div></details></div>
+<!--chyby:najdi-->
+  <h3 id="najdi-chybu">Najdi chybu</h3>
+  <p class="muted" style="font-size:15px">Tyhle chyby se na zkouškách IDM opakují. Nejdřív sám najdi, kde řešení selhalo, teprve pak rozbal. Hledání cizí chyby trénuje přesně tu kontrolu, kterou potřebuješ na konci písemky. Další najdeš v <a href="../IDM_dukazy.html#chyby">Dílně důkazů</a>.</p>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>$A=\{1,2,3,5,6,15,30\}$ s dělitelností. Student: $2\vee5=10$. Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Supremum se hledá <b>v množině $A$</b>, a $10\notin A$. Horní závory $2$ a $5$ v $A$ jsou jen $30$, takže $2\vee5=30$.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Hasseův diagram $\{1,2,4\}$ s dělitelností: student nakreslí hrany $1-2$, $2-4$ a $1-4$. Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Hasseův diagram obsahuje jen pokrytí. $1\mid4$ plyne z $1\mid2\mid4$, hrana $1-4$ tam nepatří.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>$\{2,3,6\}$ s dělitelností. Student: „Nejmenší prvky jsou $2$ a $3$.“ Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>$2$ a $3$ jsou <b>minimální</b> (nic pod nimi). Nejmenší prvek musí být pod všemi, ale $2\nmid3$. Nejmenší prvek tu neexistuje.</div></details></div>
+<!--/chyby:najdi-->
 </section>
 
 <section id="generator" class="wrap" data-nav="Generátor úloh" data-short="Generátor">

@@ -362,6 +362,9 @@ ol.kroky{margin:.3em 0;padding-left:1.4em}ol.kroky>li{margin:.45em 0;padding-lef
   <div class="box past"><div class="lbl">Past · dokazuješ to, co předpokládáš</div>Nezačínej z rovnosti pro $n+1$ a neupravuj obě strany, dokud nevyjde $0=0$. Vycházej z levé strany a dojdi k pravé.</div>
   <div class="box past"><div class="lbl">Past · $s_{n+1}$ v testu</div>$s_n=2+4+\dots+(4n-2)$: $s_{n+1}=2+4+\dots+(4n-2)+4n+(4n+2)$, ne jen „$+(4n+2)$“.</div>
   <div class="box tip"><div class="lbl">Tip ke zkoušce · body</div>Body jsou za: základ (spočítané obě strany), správně formulovaný předpoklad, správné nové členy, úpravu a závěrečnou větu. Napiš všechno, i když se to zdá samozřejmé.</div>
+<!--chyby:papir-->
+  <div class="box postup"><div class="lbl">Na papíře za plné body</div><p style="margin:.2em 0">Zkoušející boduje postup, ne jen výsledek. U příkladů z této kapitoly musí být vidět:</p><ul><li>$V(n)$, základ s dosazením do obou stran.</li><li>IP „nechť $V(n)$ platí pro nějaké $n$“ a v kroku vyznačené místo, kde se IP použije.</li><li>Správný počet přidaných členů a závěr „podle principu matematické indukce“.</li></ul></div>
+<!--/chyby:papir-->
 </section>
 
 <section id="procvic" class="wrap" data-nav="Procvičování">
@@ -395,6 +398,14 @@ ol.kroky{margin:.3em 0;padding-left:1.4em}ol.kroky>li{margin:.45em 0;padding-lef
   <div class="prob"><div class="q"><span class="lvl l3">Těžší</span>Dokažte $1^2+2^2+\dots+n^2=\dfrac{n(n+1)(2n+1)}6$. <span class="badge src">klasika</span></div>
     <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Základ</b> $n=1$: $1=\tfrac{1\cdot2\cdot3}6=1$ ✓</li><li><b>Krok.</b> Přibude $(n+1)^2$: $\overset{IP}=\tfrac{n(n+1)(2n+1)}6+(n+1)^2$.</li><li><b>Nevynásobuj všechno!</b> Vytkni $\tfrac{n+1}6$: $\tfrac{n+1}6\big(n(2n+1)+6(n+1)\big)=\tfrac{n+1}6(2n^2+7n+6)$.</li><li><b>Rozlož závorku.</b> Cíl je $\tfrac{(n+1)(n+2)(2n+3)}6$, takže čekáš $2n^2+7n+6=(n+2)(2n+3)$. Ověř: $2n^2+3n+4n+6$ ✓</li><li><b>Závěr</b> podle principu matematické indukce. ∎ Trik s vytknutím společného činitele šetří čas i chyby v každé „součtové“ indukci.</li></ol></div></details>
     <details class="reveal"><summary>Výsledek</summary><div>Základ: $1=\frac{1\cdot2\cdot3}6$. Krok: $\frac{n(n+1)(2n+1)}6+(n+1)^2=\frac{(n+1)\big(n(2n+1)+6(n+1)\big)}6=\frac{(n+1)(2n^2+7n+6)}6=\frac{(n+1)(n+2)(2n+3)}6$ ✓.</div></details></div>
+<!--chyby:najdi-->
+  <h3 id="najdi-chybu">Najdi chybu</h3>
+  <p class="muted" style="font-size:15px">Tyhle chyby se na zkouškách IDM opakují. Nejdřív sám najdi, kde řešení selhalo, teprve pak rozbal. Hledání cizí chyby trénuje přesně tu kontrolu, kterou potřebuješ na konci písemky. Další najdeš v <a href="../IDM_dukazy.html#chyby">Dílně důkazů</a>.</p>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Krok pro $1+3+\dots+(4n+1)=(2n+1)^2$. Student: $(2n+1)^2+(4n+5)=4n^2+8n+6$, „to se nerovná $(2n+3)^2$, tvrzení neplatí“. Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Řada roste po $2$ a poslední člen se zvětší o $4$, takže přibudou <b>dva</b> členy $(4n+3)+(4n+5)=8n+8$. Pak $(2n+1)^2+8n+8=4n^2+12n+9=(2n+3)^2$ ✓. Tvrzení platí.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Student píše: „IP: předpokládejme, že $V(n)$ platí pro všechna $n\in\mathbb N$. Pak platí i $V(n+1)$.“ Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>To je předpoklad toho, co se má dokázat (kruh). IP zní: „nechť $V(n)$ platí pro <b>nějaké</b> (pevné) $n$“, a z toho se odvodí $V(n+1)$.</div></details></div>
+<!--/chyby:najdi-->
 </section>
 
 <section id="generator" class="wrap" data-nav="Generátor úloh" data-short="Generátor">

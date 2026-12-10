@@ -410,6 +410,9 @@ ol.kroky{margin:.3em 0;padding-left:1.4em}ol.kroky>li{margin:.45em 0;padding-lef
   <div class="box past"><div class="lbl">Past · $\{1\}\in\{1\}$</div>Prvkem množiny $\{1\}$ je číslo $1$, ne množina $\{1\}$. Takže $\{1\}\in\{1\}$ je nepravda, ale $\{1\}\subseteq\{1\}$ pravda. Pořádně v kapitole 2.</div>
   <div class="box tip"><div class="lbl">Tip ke zkoušce · kontrola negace</div>Ověř hodnotu původního výroku i negace. Musí vyjít opačně. Když vyjdou stejně, je v negaci chyba.</div>
   <div class="box tip"><div class="lbl">Tip · „Rozhodněte, zda platí“ = 2 body jen se zdůvodněním</div>U „neplatí“ napiš konkrétní protipříklad (konkrétní množiny / čísla). U „platí“ jednu větu proč (např. „$C\subseteq A\cap B\subseteq B$“).</div>
+<!--chyby:papir-->
+  <div class="box postup"><div class="lbl">Na papíře za plné body</div><p style="margin:.2em 0">Zkoušející boduje postup, ne jen výsledek. U příkladů z této kapitoly musí být vidět:</p><ul><li>Negace krok po kroku: každý kvantifikátor otočený ($\forall\leftrightarrow\exists$), obor $\in M$ ponechaný, uvnitř de Morgan.</li><li>Negace implikace jako konjunkce $A\wedge\neg B$, ne jako implikace.</li><li>U pravdivostní hodnoty vyhodnocený každý atom zvlášť a pak složení.</li></ul></div>
+<!--/chyby:papir-->
 </section>
 
 <section id="procvic" class="wrap" data-nav="Procvičování">
@@ -454,6 +457,16 @@ ol.kroky{margin:.3em 0;padding-left:1.4em}ol.kroky>li{margin:.45em 0;padding-lef
   <div class="prob"><div class="q"><span class="lvl l1">Základ</span>Je formule $(A\Rightarrow B)\Leftrightarrow(\neg A\vee B)$ tautologie? A $(A\Rightarrow B)\Leftrightarrow(B\Rightarrow A)$? <span class="badge src">základní ekvivalence</span></div>
     <details class="reveal"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>První formule.</b> Implikace je nepravdivá jen pro $A=1$, $B=0$. $\neg A\vee B$ je nepravdivá také jen pro $A=1$ ($\neg A=0$) a $B=0$. Obě strany mají stejnou tabulku, ekvivalence je vždy $1$: <b>tautologie</b>.</li><li><b>Druhá formule</b> porovnává implikaci s obrácenou implikací. Hledej dosazení, kde se liší: $A=0$, $B=1$. Pak $A\Rightarrow B=1$, ale $B\Rightarrow A=0$. <b>Není</b> tautologie.</li><li><b>Zapamatuj si</b>: s $A\Rightarrow B$ je ekvivalentní obměna $\neg B\Rightarrow\neg A$, ne obrácení $B\Rightarrow A$. Na tom stojí důkaz obměnou.</li></ol></div></details>
     <details class="reveal"><summary>Výsledek</summary><div>První ano (základní ekvivalence). Druhá ne: pro $A=0$, $B=1$ je $A\Rightarrow B=1$, ale $B\Rightarrow A=0$.</div></details></div>
+<!--chyby:najdi-->
+  <h3 id="najdi-chybu">Najdi chybu</h3>
+  <p class="muted" style="font-size:15px">Tyhle chyby se na zkouškách IDM opakují. Nejdřív sám najdi, kde řešení selhalo, teprve pak rozbal. Hledání cizí chyby trénuje přesně tu kontrolu, kterou potřebuješ na konci písemky. Další najdeš v <a href="../IDM_dukazy.html#chyby">Dílně důkazů</a>.</p>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Znegujte „Jestliže prší, je mokro.“ Student: „Jestliže neprší, není mokro.“ Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Negace implikace není implikace: $\neg(A\Rightarrow B)\equiv A\wedge\neg B$. Správně: „Prší a není mokro.“ Studentova věta je jen obrácená obměna a s původní může platit současně.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Znegujte $\forall x\in\mathbb R\ \exists y\in\mathbb R: y\gt x$. Student: $\forall x\in\mathbb R\ \exists y\in\mathbb R: y\le x$. Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Negace musí otočit i oba kvantifikátory: $\exists x\in\mathbb R\ \forall y\in\mathbb R: y\le x$. Studentova formule je navíc pravdivá stejně jako původní, takže negací být nemůže.</div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu</span>Znegujte „Alespoň dvě relace jsou symetrické.“ Student: „Nejvýše dvě relace nejsou symetrické.“ Kde je chyba a jak je to správně?</div>
+    <details class="reveal"><summary>Chyba a správné řešení</summary><div>Neguje se počet, vlastnost zůstává: $\ge2\leftrightarrow\le1$. Správně: „Nejvýše jedna relace je symetrická.“</div></details></div>
+<!--/chyby:najdi-->
 </section>
 
 <section id="generator" class="wrap" data-nav="Generátor úloh" data-short="Generátor">
