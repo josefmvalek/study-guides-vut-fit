@@ -1,0 +1,58 @@
+<body>
+<div class="layout">
+<nav class="side" id="side">
+  <div class="brand">IEL · Elektronika</div>
+  <div class="ch">Archiv zkoušek s řešeními</div>
+  <a href="index.html">← Přehled IEL</a>
+  <a href="#uvod">Jak archiv používat</a>
+  <a href="#denni">Denní dávka</a>
+  <a href="#prehled">Jak jsi na tom</a>
+  <a href="#zkousky">Všechny úlohy</a>
+  <div class="progress"><i id="prog"></i></div>
+  <div class="muted" style="font-size:13px"><a href="IEL_trenazer_zkousky.html">Zkouškový trenažér</a> (zkouška na čas)<br><a href="IEL_tahak.html">Tahák na 2 strany</a></div>
+</nav>
+<main>
+<div class="mobilebar" id="mbar">
+  <a href="index.html">Přehled</a><a href="#uvod">Úvod</a><a href="#denni">Dávka</a><a href="#prehled">Stav</a><a href="#zkousky">Úlohy</a>
+</div>
+
+<section id="uvod" class="wrap">
+  <div class="hero">
+    <span class="badge">IEL · příprava na zkoušku</span>
+    <span class="badge star" id="hStat">7 zkoušek 2015/16–2025</span>
+    <span class="badge">každá úloha s postupem krok za krokem</span>
+    <h1>Archiv zkoušek s řešeními</h1>
+    <p class="muted">Všechny úlohy ze zkoušek IEL, které máme přepsané (2015/16, 2017/18, 2020, 2021, dva termíny 2023 a 2025). U každé je nápověda, postup krok za krokem, výsledek z odpovědní tabulky, bodovací šablona a nejčastější chyba. Obrázky, grafy a schémata jsou stejné jako v zadání.</p>
+    <h3 style="margin-top:1em">Jak s archivem pracovat</h3>
+    <ul class="must">
+      <li><b>Nejdřív sám, na papír.</b> Přečti zadání a zkus úlohu dopočítat bez nápovědy. Teprve když se zasekneš, odkryj <b>nápovědu</b>, pak <b>další krok</b>. Kdo si čte řešení hned, pozná ho, ale nenapíše.</li>
+      <li><b>Porovnej s výsledkem a bodováním</b> a poctivě se ohodnoť: <b>Ne</b> / <b>S chybou</b> / <b>Ano</b>. Podle toho se úloha vrátí za 10 minut, zítra, nebo za několik dní.</li>
+      <li><b>Denní dávka</b> míchá typy úloh napřeskáčku. Je těžší než deset stejných za sebou, ale u zkoušky musíš nejdřív <b>poznat</b>, o jaký typ jde.</li>
+      <li>Úlohy, které ti nejdou, se ukládají do společného <a href="../opakovani.html">Opakování</a>.</li>
+    </ul>
+    <div class="box tip"><div class="lbl">Co není ověřené</div>Zadání jsou přepsaná z fotek a studentských přepisů; kde nebyla čitelná, je to u úlohy napsané. Grafické odečty (dioda, tranzistor) se mohou o pár procent lišit podle toho, jak přesně kreslíš přímku. Rozdělení bodů uvnitř otázky je odhad.</div>
+  </div>
+</section>
+
+<section id="denni" class="wrap">
+  <h2><span class="num">01</span>Denní dávka</h2>
+  <p class="muted">Tři úlohy z různých typů: nejdřív ty, které máš dnes zopakovat, pak ty, které jsi ještě nepočítal. Asi 45 minut.</p>
+  <div class="dose"><button class="primary" id="doseNew">Nová dávka</button><span class="muted" id="doseInfo"></span></div>
+  <div id="doseBox"></div>
+</section>
+
+<section id="prehled" class="wrap">
+  <h2><span class="num">02</span>Jak jsi na tom</h2>
+  <div class="kpi" id="kpi"></div>
+  <div class="mast" id="mast"></div>
+</section>
+
+<section id="zkousky" class="wrap">
+  <h2><span class="num">03</span>Všechny úlohy</h2>
+  <p class="muted">Filtruj podle zkoušky nebo podle typu úlohy. Stejné typy se ve zkouškách opakují skoro beze změny (dioda se sinusem byla ve všech zkouškách 2023–2025, RC v komplexní rovině ve 2/2023 i 2025).</p>
+  <div class="chips" id="fEx"></div>
+  <div class="chips" id="fTyp"></div>
+  <div id="list"></div>
+</section>
+</main>
+</div>

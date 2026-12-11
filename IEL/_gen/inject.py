@@ -21,6 +21,32 @@ CSS = ('ol.kroky{margin:.3em 0;padding-left:1.4em}ol.kroky>li{margin:.5em 0;padd
        'ol.kroky>li.pz{list-style:none;margin-left:-1.4em;padding:8px 12px;border-radius:10px;background:#2a1820;border-left:3px solid var(--past)}'
        'ol.kroky .pr{color:var(--muted)}'
        'ol.kroky table{border-collapse:collapse;margin:.4em 0;font-size:14.5px}ol.kroky td,ol.kroky th{border:1px solid var(--line);padding:3px 9px;text-align:center}')
+# Odkazy do archivu zkoušek: kapitola -> [(typ, název, počet úloh, zkoušky)]
+ARCH = {
+ 'hradlo': ('Logická hradla (diody, tranzistory, CMOS)', 9, '1/2023, 2/2023, 2021, 2020, 2017/18, 2015/16'),
+ 'mereni': ('Měřicí přístroj, dělič', 1, '2025'),
+ 'ac': ('Střídavý obvod v komplexní rovině', 8, '1/2023, 2/2023, 2025, 2020, 2017/18, 2015/16'),
+ 'prechod': ('Přechodový děj RC', 5, '2/2023, 2021, 2020, 2017/18, 2015/16'),
+ 'graf': ('Pracovní bod graficky (dioda, tranzistor)', 7, '1/2023, 2025, 2021, 2020, 2017/18, 2015/16'),
+ 'oz': ('Operační zesilovač, D/A převodník', 8, '1/2023, 2/2023, 2025, 2021, 2017/18, 2015/16'),
+ 'sinus': ('Dioda se sinusovým vstupem', 3, '1/2023, 2/2023, 2025'),
+}
+KAP_ARCH = {1: ['graf', 'hradlo'], 2: ['graf'], 3: ['mereni'], 4: ['prechod', 'ac'], 5: ['prechod'], 6: ['ac'],
+            7: ['graf', 'sinus', 'hradlo'], 8: ['hradlo', 'graf'], 9: ['hradlo'], 10: ['oz'], 11: ['sinus']}
+KAP_NOTE = {1: 'Kirchhoff, dělič a zjednodušování jsou mezikrokem skoro všech zkouškových úloh, nejvíc těchto:',
+            4: 'Kondenzátor a cívka jsou podkladem pro tyto zkouškové typy:',
+            11: 'Usměrňovač s filtračním kondenzátorem je část zkouškové otázky:'}
+
+
+def archiv_box(n):
+    li = ''.join(f'<li><a href="../IEL_archiv.html#typ={t}"><b>{ARCH[t][0]}</b></a>: {ARCH[t][1]} '
+                 f'{"úloha" if ARCH[t][1] == 1 else "úlohy" if ARCH[t][1] < 5 else "úloh"} ze zkoušek {ARCH[t][2]}</li>' for t in KAP_ARCH[n])
+    return ('<!--archiv:odkaz-->\n  <div class="box tip"><div class="lbl">Ze skutečných zkoušek</div><p style="margin:.2em 0 .4em">'
+            + KAP_NOTE.get(n, 'Tahle kapitola v archivu zkoušek, každá úloha se schématem, nápovědou, postupem krok za krokem a bodováním:')
+            + f'</p><ul>{li}</ul><p class="muted" style="margin:.3em 0 0;font-size:14.5px">Postup: nejdřív úlohy níže, pak 2 až 3 zkouškové stejného typu v archivu. '
+            'Další dny už jen v <a href="../IEL_archiv.html#denni">denní dávce</a> napřeskáčku s ostatními typy.</p></div>\n<!--/archiv:odkaz-->')
+
+
 LVL = {1: 'základ', 2: 'zkouška', 3: 'těžší'}
 
 
@@ -61,6 +87,8 @@ def run(n):
     s = open(path, encoding='utf-8').read()
     s = re.sub(r'<!--kroky-->.*?<!--/kroky-->', '', s, flags=re.S)
     s = re.sub(r'\n?<!--nove-->.*?<!--/nove-->\n?', '\n', s, flags=re.S)
+    s = re.sub(r'<!--archiv:odkaz-->.*?<!--/archiv:odkaz-->\n?', '', s, flags=re.S)
+    s = re.sub(r'(<section id="procvic"[^>]*>\s*<h2>.*?</h2>)', lambda mm: mm.group(1) + archiv_box(n), s, count=1, flags=re.S)
     if 'ol.kroky{' not in s:
         s = s.replace('</style>', CSS + '\n</style>', 1)
     a = s.index('id="procvic"')

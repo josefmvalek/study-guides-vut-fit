@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IEL · Archiv zkoušek s řešeními</title>
+<meta name="description" content="Úlohy ze 7 zkoušek IEL (2015/16–2025) se schématy, nápovědou, postupem krok za krokem, výsledkem, bodováním a typickou chybou. Denní dávka s rozloženým opakováním.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#0f1117;--card:#171a23;--card2:#1c202b;--line:#262b38;--text:#e6e8ee;--muted:#9aa3b2;
+  --def:#7aa2f7;--veta:#bb9af7;--postup:#9ece6a;--past:#f7768e;--tip:#e0af68;
+  --r:14px;--sh:0 6px 24px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+a{color:var(--def)}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line);background:#0c0e13}
+nav.side .brand{font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+nav.side .ch{font-weight:700;font-size:19px;line-height:1.3;margin-bottom:22px}
+nav.side a{display:block;color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:9px;font-size:15px;border-left:3px solid transparent;transition:all .18s}
+nav.side a:hover{color:var(--text);background:#151821}
+nav.side .pn a{display:inline;padding:0;border:0;font-size:13px;color:var(--def);text-decoration:none}nav.side .pn a:hover{background:none;text-decoration:underline}
+nav.side a.active{color:var(--text);background:#171b26;border-left-color:var(--def)}
+nav.side .progress{height:4px;background:var(--line);border-radius:4px;margin:18px 0 6px;overflow:hidden}
+nav.side .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--veta));transition:width .2s}
+main{padding:40px 28px 120px}
+.wrap{max-width:760px;margin:0 auto}
+.wide{max-width:980px;margin:0 auto}
+section{padding-top:28px;margin-bottom:28px;scroll-margin-top:12px}
+h1{font-size:38px;line-height:1.15;margin:.2em 0 .3em;letter-spacing:-.01em}
+h2{font-size:27px;margin:0 0 .6em;letter-spacing:-.005em}
+h2 .num{color:var(--muted);font-weight:500;margin-right:.35em}
+h3{font-size:20px;margin:1.4em 0 .5em}
+p{margin:.6em 0}
+.muted{color:var(--muted)}
+.badge{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:#1f2430;border:1px solid var(--line);color:var(--muted);margin:0 6px 6px 0;white-space:nowrap}
+.badge.star{color:var(--tip);border-color:#4a3d25}
+.badge.src{color:var(--postup);border-color:#2f4523}
+.hero{background:radial-gradient(1200px 300px at 10% -20%,rgba(122,162,247,.18),transparent),radial-gradient(800px 300px at 100% 0,rgba(187,154,247,.14),transparent),var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--sh)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;box-shadow:var(--sh);margin:16px 0}
+.box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--def);border-radius:var(--r);padding:14px 20px;margin:16px 0;box-shadow:var(--sh)}
+.box>.lbl{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.box.def{border-left-color:var(--def)}.box.def>.lbl{color:var(--def)}
+.box.veta{border-left-color:var(--veta)}.box.veta>.lbl{color:var(--veta)}
+.box.postup{border-left-color:var(--postup)}.box.postup>.lbl{color:var(--postup)}
+.box.past{border-left-color:var(--past)}.box.past>.lbl{color:var(--past)}
+.box.tip{border-left-color:var(--tip)}.box.tip>.lbl{color:var(--tip)}
+.box ol,.box ul{margin:.4em 0;padding-left:1.3em}
+.ex{font-size:.94em;color:var(--muted);margin-top:.4em}
+.ex b{color:var(--text)}
+.ok{color:var(--postup)}.bad{color:var(--past)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.must li{margin:.25em 0}
+.must .badge{margin:0 0 0 6px;font-size:12px;padding:1px 8px}
+/* buttons */
+button,.btn{font:inherit;font-size:15px;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#1f2430;color:var(--text);padding:7px 14px;transition:all .16s}
+button:hover{border-color:#3a4256;background:#252b39}
+button.primary{background:var(--def);color:#0f1117;border-color:var(--def);font-weight:600}
+button.primary:hover{filter:brightness(1.08)}
+button.ghost{background:transparent}
+button:disabled{opacity:.4;cursor:default}
+input[type=text],input[type=number]{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 10px;width:90px}
+input:focus{outline:none;border-color:var(--def)}
+input[type=range]{accent-color:var(--def);width:100%}
+/* steps */
+.steps{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--postup);border-radius:var(--r);padding:16px 20px;margin:18px 0;box-shadow:var(--sh)}
+.steps .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.steps .title{font-weight:700}
+.steps .task{margin:.5em 0 .8em;padding:10px 14px;background:#12151d;border-radius:10px;border:1px dashed var(--line)}
+.steps .step{display:none;padding:10px 0 10px 42px;position:relative;border-top:1px solid #1f2430;animation:fade .22s ease}
+.steps .step.on{display:block}
+.steps .step::before{content:attr(data-n);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:#1f2a1a;color:var(--postup);font-weight:700;font-size:14px;display:grid;place-items:center}
+.steps .step.final::before{content:"✓";background:var(--postup);color:#0f1117}
+.steps .ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* reveal */
+details.reveal{background:#12151d;border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 14px}
+details.reveal>summary{cursor:pointer;padding:9px 0;color:var(--muted);font-size:15px;list-style:none}
+details.reveal>summary::before{content:"▸ ";transition:.15s}
+details.reveal[open]>summary::before{content:"▾ "}
+details.reveal[open]>summary{color:var(--text)}
+details.reveal>div{padding:0 0 12px}
+.prob{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:14px 0;box-shadow:var(--sh)}
+.prob .q{margin-bottom:6px}
+.lvl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;margin-right:8px}
+.lvl.l1{background:#1d2b1a;color:var(--postup)}.lvl.l2{background:#2e2716;color:var(--tip)}.lvl.l3{background:#2d1820;color:var(--past)}
+/* viz */
+.viz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0;box-shadow:var(--sh)}
+.viz .vgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.viz svg{width:100%;height:auto;background:#0c0e13;border-radius:12px;border:1px solid var(--line);touch-action:none;user-select:none}
+.viz .katex svg{width:100%;height:inherit;background:none;border:0;border-radius:0;touch-action:auto}
+.viz .panel{font-size:15px}
+.readout{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:#12151d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+.readout .k{color:var(--muted)}
+.status{margin-top:10px;padding:8px 12px;border-radius:10px;font-weight:600;font-size:14.5px;background:#1f2430;transition:all .2s}
+.status.good{background:#1d2b1a;color:var(--postup)}
+.status.warn{background:#2e2716;color:var(--tip)}
+.toggles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.toggles label{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;background:#12151d;padding:4px 10px;border-radius:99px;border:1px solid var(--line);cursor:pointer}
+.handle{cursor:grab}
+.handle:active{cursor:grabbing}
+/* quiz */
+.quiz .qitem{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:12px 0}
+.quiz .opts{display:grid;gap:7px;margin-top:8px}
+.quiz .opt{text-align:left;background:#12151d}
+.quiz .opt.right{border-color:var(--postup);background:#1a2617}
+.quiz .opt.wrong{border-color:var(--past);background:#2a1820}
+.quiz .expl{display:none;margin-top:10px;font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.quiz .expl.on{display:block;animation:fade .2s}
+.score{position:sticky;bottom:14px;display:table;margin-left:auto;background:#1f2430;border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-weight:600}
+/* generator */
+.gen .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.gen .typebtn.sel{border-color:var(--def);color:var(--def)}
+.gen .task{font-size:18px;padding:14px 16px;background:#12151d;border-radius:12px;border:1px dashed var(--line);margin:10px 0}
+.gen .fb{margin-top:8px;font-weight:600}
+.streak{color:var(--tip);font-weight:700}
+/* summary */
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sumgrid .box{margin:0}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.katex{font-size:1.06em}
+.katex-display{margin:.7em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.mobilebar{display:none}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  main{min-width:0;overflow-x:clip}
+  .badge{white-space:normal}
+  table.t{display:block;overflow-x:auto;position:relative}
+  .prob,.box,.steps,.hero li,.card{overflow-x:auto}
+  nav.side{display:none}
+  .mobilebar{display:flex;position:sticky;top:0;z-index:5;background:#0c0e13ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 12px;gap:6px;overflow-x:auto}
+  .mobilebar a{white-space:nowrap;font-size:13px;color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+  .mobilebar a.active{color:var(--text);border-color:var(--def)}
+  main{padding:20px 14px 80px}
+  h1{font-size:30px}
+  .viz .vgrid,.grid2,.grid3,.sumgrid{grid-template-columns:1fr}
+  .hero{padding:22px}
+}
+@media print{
+  :root{--bg:#fff;--card:#fff;--card2:#fff;--line:#ccc;--text:#111;--muted:#444}
+  body{background:#fff;color:#111;font-size:12pt}
+  nav.side,.mobilebar,.steps .ctrl,.gen,.viz .toggles,button{display:none!important}
+  .layout{display:block}
+  .steps .step{display:block!important}
+  .quiz .expl{display:block}
+  .card,.box,.steps,.prob,.viz,.hero,.quiz .qitem{box-shadow:none;background:#fff}
+  section{break-inside:avoid-page}
+}
+
+
+/* ===== IEL: schémata, grafy, barvy veličin ===== */
+:root{--cur:#7aa2f7;--volt:#f7768e;--hl:#e0af68;--ink:#d7dbe4;--ink2:#9aa3b2;--grid:#232836}
+.cI{color:var(--cur);font-weight:600}.cU{color:var(--volt);font-weight:600}
+.mark{background:rgba(224,175,104,.16);border-radius:4px;padding:0 4px}
+.legend3{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted);margin:6px 0}
+.legend3 i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+figure.fig{margin:14px 0;text-align:center}
+figure.fig figcaption{font-size:13.5px;color:var(--muted);margin-top:4px}
+.schwrap{background:#0c0e13;border:1px solid var(--line);border-radius:12px;padding:10px;overflow-x:auto}
+svg.sch{max-width:100%;height:auto;overflow:visible;font-family:Inter,system-ui,sans-serif}
+svg.sch .w,svg.sch .ld{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+svg.sch .body{fill:#12151d;stroke:var(--ink);stroke-width:1.7}
+svg.sch .bodyf{fill:var(--ink);stroke:var(--ink);stroke-width:1.2}
+svg.sch .ln{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round}
+svg.sch .dash{fill:none;stroke:var(--ink2);stroke-width:1.3;stroke-dasharray:5 4}
+svg.sch .dot{fill:var(--ink)}
+svg.sch .term{fill:#0c0e13;stroke:var(--ink);stroke-width:1.5}
+svg.sch text{fill:var(--ink);font-size:15px}
+svg.sch text.lab{font-style:italic}
+svg.sch text.val{font-size:12.5px;fill:var(--ink2);font-style:normal}
+svg.sch text.pm{font-size:14px;font-style:normal}
+svg.sch .ia{fill:#0c0e13;stroke:var(--cur);stroke-width:1.6;stroke-linejoin:round}
+svg.sch text.il{fill:var(--cur);font-style:italic}
+svg.sch .ua{stroke:var(--volt);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg.sch text.ul{fill:var(--volt);font-style:italic}
+svg.sch .loop{stroke:var(--cur);stroke-width:1.5;fill:none}
+svg.sch .el{transition:opacity .2s}
+svg.sch.dim .el:not(.hl){opacity:.3}
+svg.sch .el.hl .body{fill:rgba(224,175,104,.35)}
+svg.sch .el.hl .w,svg.sch .el.hl .ld,svg.sch .el.hl .ln{stroke:var(--hl);stroke-width:2.6}
+svg.sch .el.gone{opacity:.1}
+svg.sch .on .ln,svg.sch .on .w{stroke:var(--postup)}
+svg.sch .off{opacity:.35}
+svg.sch .flow{stroke:var(--cur);stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:2 12;animation:flow 1s linear infinite;opacity:.85}
+@keyframes flow{to{stroke-dashoffset:-14}}
+@media (prefers-reduced-motion:reduce){svg.sch .flow{animation:none}}
+svg.plot{display:block;width:100%;height:auto;background:#0c0e13;border:1px solid var(--line);border-radius:12px;font-family:Inter,system-ui,sans-serif}
+svg.plot .ax{stroke:var(--ink2);stroke-width:1.2}
+svg.plot .gr{stroke:var(--grid);stroke-width:.8}
+svg.plot text{fill:var(--ink2);font-size:13px}
+svg.plot text.t{fill:var(--ink);font-size:13.5px}
+svg.plot path{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+svg.plot .s0{stroke:var(--volt)}svg.plot .s1{stroke:var(--cur)}svg.plot .s2{stroke:var(--postup)}svg.plot .s3{stroke:var(--veta)}svg.plot .s4{stroke:var(--tip)}
+svg.plot .sd{stroke:var(--ink2);stroke-dasharray:5 5;stroke-width:1.6}
+svg.plot .sth{stroke-width:1.4!important}
+svg.plot .guide{stroke:var(--tip);stroke-dasharray:4 4;stroke-width:1.2}
+svg.plot circle{stroke:#0c0e13;stroke-width:2}
+svg.plot .ptI{fill:var(--tip)}svg.plot .ptU{fill:var(--volt)}svg.plot .ptG{fill:var(--postup)}
+svg.plot .ph{stroke-width:2.6}
+.ctlgrid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;align-items:center;font-size:15px}
+.ctlgrid output{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;min-width:84px;text-align:right}
+.sw{display:inline-flex;gap:6px;flex-wrap:wrap}
+.sw button.on{border-color:var(--postup);color:var(--postup);background:#1a2617}
+.gen .fld{display:flex;gap:6px;align-items:center;font-size:15px;color:var(--muted)}
+.gen .fld input{width:110px}
+.gen .fld.ok input,.gen .fld.ok select{border-color:var(--postup)}
+.gen .fld.bad input,.gen .fld.bad select{border-color:var(--past)}
+select{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 8px}
+.srcnote{font-size:13px;color:var(--muted)}
+.truth{border-collapse:collapse;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:15px;margin:8px 0}
+.truth td,.truth th{border:1px solid var(--line);padding:4px 12px;text-align:center}
+.truth th{color:var(--muted);font-weight:600}
+.truth td.one{color:var(--postup);font-weight:700}
+@media print{svg.plot,.schwrap{background:#fff;border-color:#ccc}
+  svg.sch .w,svg.sch .ld,svg.sch .ln,svg.sch .body{stroke:#111}svg.sch text{fill:#111}svg.sch .bodyf,svg.sch .dot{fill:#111;stroke:#111}svg.sch .body,svg.sch .term,svg.sch .ia{fill:#fff}
+  svg.plot text{fill:#333}svg.plot .gr{stroke:#ddd}svg.plot .ax{stroke:#555}}
+
+.hide{display:none!important}
+.timer{position:fixed;top:12px;right:16px;z-index:50;background:#171a23;border:1px solid var(--line);border-radius:10px;padding:6px 14px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:18px}
+.timer.low{color:var(--past);border-color:var(--past)}
+.qcard{margin:18px 0}
+.qcard h3{margin-top:0}
+.anstab{margin-top:14px;border:1px solid var(--tip);border-radius:12px;padding:10px 12px;background:#1c1a14}
+.anstab .lbl{color:var(--tip);font-weight:700;font-size:14px;margin-bottom:6px}
+.anstab .row{display:flex;flex-wrap:wrap;gap:8px 16px}
+.scorebar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0}
+.scorebar>div{background:#171a23;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.big{font-size:34px;font-weight:700}
+.status{padding:10px 14px;border-radius:10px;margin:10px 0;font-weight:600}
+.status.ok{background:#1a2617;color:var(--postup);border:1px solid var(--postup)}
+.status.bad{background:#2a1519;color:var(--past);border:1px solid var(--past)}
+.rub{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.rub label{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+@media (max-width:700px){.scorebar{grid-template-columns:1fr}.timer{top:auto;bottom:12px}}
+@media print{.timer{display:none}}
+.anstab .fld{display:flex;gap:6px;align-items:center;font-size:15px;color:var(--muted)}
+.anstab .fld input{width:110px}
+
+
+/* ---------- archiv ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.chip{font-size:14px;padding:5px 12px;border-radius:99px;background:#12151d;border:1px solid var(--line);color:var(--muted);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.chip:hover{color:var(--text);border-color:#3a4256}
+.chip.sel{color:var(--text);border-color:var(--def);background:#18203a}
+.chip .n{font-size:12px;color:var(--muted)}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:#394055}
+.chip .dot.m1{background:var(--past)}.chip .dot.m2{background:var(--tip)}.chip .dot.m3{background:var(--postup)}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin:16px 0;box-shadow:var(--sh);position:relative}
+.pc.done{border-color:#2f4523}
+.pc.failed{border-color:#4a2530}
+.pc .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.pc .meta .badge{margin:0}
+.pc .meta .src{color:var(--muted);font-size:13px}
+.pc .qq{font-size:16.5px}
+.pc .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pc .acts button{font-size:14px;padding:6px 12px}
+.pc .hint{display:none;margin-top:10px;padding:10px 14px;border-radius:10px;background:#221d12;border-left:3px solid var(--tip)}
+.pc .hint.on{display:block;animation:fade .2s}
+.pc .stp{display:none;padding:10px 0 10px 40px;position:relative;border-top:1px solid #1f2430;animation:fade .22s ease;overflow-x:auto}
+.pc .stp.on{display:block}
+.pc .stp::before{content:attr(data-n);position:absolute;left:0;top:10px;width:27px;height:27px;border-radius:50%;background:#1f2a1a;color:var(--postup);font-weight:700;font-size:13.5px;display:grid;place-items:center}
+.pc .resb{display:none;margin-top:10px;padding:10px 14px;border-radius:10px;background:#16211a;border-left:3px solid var(--postup);overflow-x:auto}
+.pc .resb.on{display:block;animation:fade .2s}
+.pc .resb .lbl,.pc .rub2 .lbl,.pc .hint .lbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--postup)}
+.pc .hint .lbl{color:var(--tip)}
+.pc .rub2{display:none;margin-top:10px;padding:10px 14px;border-radius:10px;background:#12151d;border-left:3px solid var(--def);font-size:15px}
+.pc .rub2.on{display:block}
+.pc .rub2 .lbl{color:var(--def)}
+.pc .rub2 ul{margin:.3em 0;padding-left:1.2em}
+.pc .rub2 .pst{color:var(--past)}
+.pc .grade{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);align-items:center;gap:8px;flex-wrap:wrap}
+.pc .grade.on{display:flex}
+.pc .grade .gq{font-size:14px;color:var(--muted);margin-right:4px}
+.pc .grade button.g0{border-color:#4a2530}.pc .grade button.g0:hover{background:#2a1820}
+.pc .grade button.g1{border-color:#4a3d25}.pc .grade button.g1:hover{background:#2e2716}
+.pc .grade button.g2{border-color:#2f4523}.pc .grade button.g2:hover{background:#1a2617}
+.pc .gfb{font-size:14px;color:var(--muted);width:100%}
+.pc .note{font-size:13px;color:var(--tip);margin:2px 0 6px}
+.pc .stamp{position:absolute;top:12px;right:14px;font-size:12.5px;color:var(--muted)}
+.pc .tans{display:none;margin-top:10px;padding:10px 14px;border-radius:10px;background:#16211a;border-left:3px solid var(--postup)}
+.pc .tans.on{display:block}
+.paperhd{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.mast{display:grid;grid-template-columns:minmax(150px,1.3fr) 60px minmax(120px,1.4fr) auto;gap:8px 14px;align-items:center;font-size:15px}
+.mast .bar{height:9px;border-radius:9px;background:#1f2430;overflow:hidden;display:flex}
+.mast .bar i{display:block;height:100%}
+.mast .bar i.a{background:var(--postup)}.mast .bar i.b{background:var(--tip)}.mast .bar i.c{background:var(--past)}
+.mast .fr{font-size:13px;color:var(--muted)}
+.mast .hd{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.mast button{font-size:13px;padding:4px 10px}
+.dose{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pbar{height:8px;border-radius:8px;background:#1f2430;overflow:hidden;margin:10px 0}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--postup),var(--def));transition:width .3s}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px;margin:14px 0}
+.kpi>div{background:#12151d;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.kpi b{display:block;font-size:26px;line-height:1.2}
+.kpi span{font-size:13px;color:var(--muted)}
+.simq .pts input{width:58px}
+.simq .tchk{display:none;gap:8px;align-items:center;margin-top:8px}
+.simres{display:none}
+.simres.on{display:block}
+.ssum{font-size:20px;font-weight:700}
+.pass{color:var(--postup)}.fail{color:var(--past)}
+select.sel{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 10px;max-width:100%}
+.empty{padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center}
+.typehd{background:#12151d;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+.kbd{font:12px "JetBrains Mono",monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--muted)}
+@media (max-width:900px){section{scroll-margin-top:60px}.mast{grid-template-columns:1fr 46px;}.mast .bar{grid-column:1/-1}.mast .hdx{display:none}.pc{padding:14px}.pc .stp{padding-left:34px}}
+
+.pc .steps2 .stp{display:none}.pc .steps2 .stp.on{display:block}
+.pc .qq .fig{margin:10px 0}
+
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side" id="side">
+  <div class="brand">IEL · Elektronika</div>
+  <div class="ch">Archiv zkoušek s řešeními</div>
+  <a href="index.html">← Přehled IEL</a>
+  <a href="#uvod">Jak archiv používat</a>
+  <a href="#denni">Denní dávka</a>
+  <a href="#prehled">Jak jsi na tom</a>
+  <a href="#zkousky">Všechny úlohy</a>
+  <div class="progress"><i id="prog"></i></div>
+  <div class="muted" style="font-size:13px"><a href="IEL_trenazer_zkousky.html">Zkouškový trenažér</a> (zkouška na čas)<br><a href="IEL_tahak.html">Tahák na 2 strany</a></div>
+</nav>
+<main>
+<div class="mobilebar" id="mbar">
+  <a href="index.html">Přehled</a><a href="#uvod">Úvod</a><a href="#denni">Dávka</a><a href="#prehled">Stav</a><a href="#zkousky">Úlohy</a>
+</div>
+
+<section id="uvod" class="wrap">
+  <div class="hero">
+    <span class="badge">IEL · příprava na zkoušku</span>
+    <span class="badge star" id="hStat">7 zkoušek 2015/16–2025</span>
+    <span class="badge">každá úloha s postupem krok za krokem</span>
+    <h1>Archiv zkoušek s řešeními</h1>
+    <p class="muted">Všechny úlohy ze zkoušek IEL, které máme přepsané (2015/16, 2017/18, 2020, 2021, dva termíny 2023 a 2025). U každé je nápověda, postup krok za krokem, výsledek z odpovědní tabulky, bodovací šablona a nejčastější chyba. Obrázky, grafy a schémata jsou stejné jako v zadání.</p>
+    <h3 style="margin-top:1em">Jak s archivem pracovat</h3>
+    <ul class="must">
+      <li><b>Nejdřív sám, na papír.</b> Přečti zadání a zkus úlohu dopočítat bez nápovědy. Teprve když se zasekneš, odkryj <b>nápovědu</b>, pak <b>další krok</b>. Kdo si čte řešení hned, pozná ho, ale nenapíše.</li>
+      <li><b>Porovnej s výsledkem a bodováním</b> a poctivě se ohodnoť: <b>Ne</b> / <b>S chybou</b> / <b>Ano</b>. Podle toho se úloha vrátí za 10 minut, zítra, nebo za několik dní.</li>
+      <li><b>Denní dávka</b> míchá typy úloh napřeskáčku. Je těžší než deset stejných za sebou, ale u zkoušky musíš nejdřív <b>poznat</b>, o jaký typ jde.</li>
+      <li>Úlohy, které ti nejdou, se ukládají do společného <a href="../opakovani.html">Opakování</a>.</li>
+    </ul>
+    <div class="box tip"><div class="lbl">Co není ověřené</div>Zadání jsou přepsaná z fotek a studentských přepisů; kde nebyla čitelná, je to u úlohy napsané. Grafické odečty (dioda, tranzistor) se mohou o pár procent lišit podle toho, jak přesně kreslíš přímku. Rozdělení bodů uvnitř otázky je odhad.</div>
+  </div>
+</section>
+
+<section id="denni" class="wrap">
+  <h2><span class="num">01</span>Denní dávka</h2>
+  <p class="muted">Tři úlohy z různých typů: nejdřív ty, které máš dnes zopakovat, pak ty, které jsi ještě nepočítal. Asi 45 minut.</p>
+  <div class="dose"><button class="primary" id="doseNew">Nová dávka</button><span class="muted" id="doseInfo"></span></div>
+  <div id="doseBox"></div>
+</section>
+
+<section id="prehled" class="wrap">
+  <h2><span class="num">02</span>Jak jsi na tom</h2>
+  <div class="kpi" id="kpi"></div>
+  <div class="mast" id="mast"></div>
+</section>
+
+<section id="zkousky" class="wrap">
+  <h2><span class="num">03</span>Všechny úlohy</h2>
+  <p class="muted">Filtruj podle zkoušky nebo podle typu úlohy. Stejné typy se ve zkouškách opakují skoro beze změny (dioda se sinusem byla ve všech zkouškách 2023–2025, RC v komplexní rovině ve 2/2023 i 2025).</p>
+  <div class="chips" id="fEx"></div>
+  <div class="chips" id="fTyp"></div>
+  <div id="list"></div>
+</section>
+</main>
+</div>
+
+<script>
+/* ===== IEL sdílené jádro (vkládá se do každé stránky) ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function renderMath(node){ if(window.renderMathInElement) renderMathInElement(node||document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false}); }
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function pick(a){return a[rnd(0,a.length-1)];}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;}
+const E12=[1,1.2,1.5,1.8,2.2,2.7,3.3,3.9,4.7,5.6,6.8,8.2];
+function rndE(lo,hi){const out=[];for(let d=-1;d<=7;d++)for(const m of E12){const v=+(m*Math.pow(10,d)).toPrecision(3);if(v>=lo&&v<=hi)out.push(v);}return pick(out);}
+/* čísla: desetinná čárka, sig platných číslic */
+function fmt(x,sig=4){
+  if(!isFinite(x)) return x>0?'∞':'−∞';
+  if(Math.abs(x)<1e-12) return '0';
+  let s=Number(x.toPrecision(sig)).toString();
+  if(s.includes('e')){const [m,e]=s.split('e');s=Number(m).toString()+'·10^'+(+e);}
+  return s.replace('-','−').replace('.',',');
+}
+/* inženýrský zápis s předponou: eng(0.0021,'A') -> "2,1 mA" */
+function eng(x,unit='',sig=3){
+  if(!isFinite(x)) return fmt(x)+' '+unit;
+  if(Math.abs(x)<1e-15) return '0 '+unit;
+  const P=[[1e9,'G'],[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n'],[1e-12,'p']];
+  const a=Math.abs(x);let p=P.find(([f])=>a>=f*0.9995)||P[P.length-1];
+  if(unit==='°'||unit==='%'||unit==='rad/s'||unit==='')p=[1,''];
+  return fmt(x/p[0],sig)+' '+p[1]+unit;
+}
+/* TeX verze čísla (desetinná čárka) */
+const tx=(x,sig=4)=>fmt(x,sig).replace('−','-').replace(',','{,}').replace(/·10\^(-?\d+)/,'\\cdot10^{$1}');
+const txe=(x,unit,sig=3)=>{const s=eng(x,unit,sig);const [n,u]=[s.slice(0,s.lastIndexOf(' ')),s.slice(s.lastIndexOf(' ')+1)];return n.replace('−','-').replace(',','{,}')+'\\,\\text{'+u.replace('µ','\\textmu ')+'}';};
+/* parsování odpovědi: "2,5k", "2.5 kΩ", "-3,3 mA", "1e-3", "0,5V" */
+function parseNum(v){
+  if(v==null) return NaN; let s=String(v).trim().replace(/\s+/g,'').replace(/−/g,'-').replace(',','.');
+  if(!s) return NaN;
+  const m=s.match(/^([-+]?\d*\.?\d+(?:e[-+]?\d+)?)([GMkmuµnp]?)(?:Ω|ohm|V|A|F|H|W|s|Hz|rad\/s|°|%)?$/i);
+  if(!m){const f=s.match(/^([-+]?\d+)\/(\d+)$/);return f?(+f[1])/(+f[2]):NaN;}
+  const mult={G:1e9,M:1e6,k:1e3,K:1e3,m:1e-3,u:1e-6,'µ':1e-6,n:1e-9,p:1e-12}[m[2]]||1;
+  return parseFloat(m[1])*mult;
+}
+function near(x,ans,tol=0.02,abs=1e-9){ if(!isFinite(x)) return false; return Math.abs(x-ans)<=Math.max(Math.abs(ans)*tol,abs); }
+
+/* ===== navigace, krokování, odkrývání ===== */
+function onScroll(){
+  const ids=$$('nav.side a[href^="#"]').map(a=>a.getAttribute('href').slice(1));
+  let cur=ids[0];
+  for(const id of ids){const s=document.getElementById(id);if(s&&s.getBoundingClientRect().top<140)cur=id;}
+  $$('nav.side a, #mbar a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+  const h=document.documentElement,p=$('#prog');if(p)p.style.width=(100*h.scrollTop/(h.scrollHeight-h.clientHeight||1))+'%';
+}
+document.addEventListener('scroll',onScroll,{passive:true});
+function initSteps(root){(root||document).querySelectorAll('.steps').forEach(box=>{
+  if(box.dataset.init)return;box.dataset.init=1;
+  const steps=[...box.querySelectorAll('.step')];let i=0;
+  const ctrl=document.createElement('div');ctrl.className='ctrl';
+  const next=document.createElement('button');next.className='primary';next.textContent='Další krok';
+  const all=document.createElement('button');all.textContent='Ukázat vše';
+  const reset=document.createElement('button');reset.className='ghost';reset.textContent='Od začátku';
+  const cnt=document.createElement('span');cnt.className='muted';cnt.style.cssText='font-size:14px;align-self:center;margin-left:auto';
+  ctrl.append(next,all,reset,cnt);box.appendChild(ctrl);
+  const upd=()=>{steps.forEach((s,k)=>s.classList.toggle('on',k<i));next.disabled=i>=steps.length;cnt.textContent=i+' / '+steps.length;
+    const svg=box.querySelector('svg.sch');if(svg){const cur=steps[i-1];hlSch(svg,cur?cur.dataset.hl:'',cur?cur.dataset.gone:'');}};
+  next.onclick=()=>{i=Math.min(i+1,steps.length);upd();};
+  all.onclick=()=>{i=steps.length;upd();};
+  reset.onclick=()=>{i=0;upd();};
+  upd();
+});}
+window.addEventListener('beforeprint',()=>{$$('details').forEach(d=>d.open=true);$$('.steps .step').forEach(s=>s.classList.add('on'));});
+
+/* ===== kvíz ===== */
+function initQuiz(Q){
+  const box=$('#quiz');if(!box)return;let score=0,done=0;
+  Q.forEach((it,qi)=>{const d=document.createElement('div');d.className='qitem';
+    d.innerHTML=`<div><b>${qi+1}.</b> ${it.q}</div><div class="opts">${it.o.map((o,k)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+k)}) ${o}</button>`).join('')}</div><div class="expl">${it.e}</div>`;
+    box.appendChild(d);
+    d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;done++;
+      const k=+b.dataset.k;if(k===it.a){b.classList.add('right');score++;}else{b.classList.add('wrong');d.querySelector(`.opt[data-k="${it.a}"]`).classList.add('right');}
+      d.querySelector('.expl').classList.add('on');$('#qscore').textContent=`Skóre: ${score} / ${done}`+(done===Q.length?(score>=Q.length-2?'  · výborně':'  · zopakuj si pasti'):'');});
+  });
+}
+
+/* ===== generátor úloh =====
+   TYPES=[{id,name,make:()=>({task, fields:[{l,ans,tol,abs,unit,opts}], sol})}] */
+function initGen(TYPES,rootSel='#gen'){
+  const root=$(rootSel);if(!root)return;
+  root.innerHTML=`<div class="row gtypes"></div><div class="task gtask"></div><div class="row ginput"></div>
+  <div class="row"><button class="primary gcheck">Zkontrolovat</button><button class="gshow">Ukázat postup</button><button class="gnext">Nová úloha →</button><span class="muted" style="margin-left:auto">série: <span class="streak gstreak">0</span></span></div>
+  <div class="fb gfb"></div><div class="gsol"></div>`;
+  let cur=TYPES[0].id,prob=null,streak=0,answered=false;
+  const q=s=>root.querySelector(s);
+  q('.gtypes').innerHTML=TYPES.map(t=>`<button class="typebtn" data-id="${t.id}">${t.name}</button>`).join('');
+  q('.gtypes').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.id;fresh();});
+  function fresh(){
+    q('.gtypes').querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.dataset.id===cur));
+    prob=TYPES.find(t=>t.id===cur).make();answered=false;
+    q('.gtask').innerHTML=prob.task;q('.gfb').textContent='';q('.gsol').innerHTML='';
+    q('.ginput').innerHTML=prob.fields.map((f,k)=>f.opts?`<label class="fld" data-k="${k}">${f.l} <select><option value="">–</option>${f.opts.map(o=>`<option>${o}</option>`).join('')}</select></label>`:`<label class="fld" data-k="${k}">${f.l} <input type="text" autocomplete="off" spellcheck="false"> <span>${f.unit||''}</span></label>`).join('');
+    q('.ginput').querySelectorAll('input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')q('.gcheck').click();}));
+    drawSchIn(q('.gtask'));renderMath(root);
+  }
+  q('.gcheck').onclick=()=>{let ok=true,empty=false;
+    q('.ginput').querySelectorAll('.fld').forEach(l=>{const f=prob.fields[+l.dataset.k];const el=l.querySelector('input,select');const v=el.value;
+      if(!String(v).trim()){empty=true;return;}
+      const good=f.opts?v===f.ans:near(parseNum(v),f.ans,f.tol??0.02,f.abs??1e-9);
+      l.classList.toggle('ok',good);l.classList.toggle('bad',!good);if(!good)ok=false;});
+    const fb=q('.gfb');
+    if(empty){fb.className='fb gfb';fb.textContent='Vyplň všechna pole. Desetinná čárka i předpony (k, m, µ) fungují.';return;}
+    if(ok){fb.className='fb gfb ok';if(!answered)streak++;fb.textContent='✓ Správně! '+(streak>=3?'Série '+streak:'');}
+    else{fb.className='fb gfb bad';streak=0;fb.textContent='✗ Něco nesedí (červené pole). Zkus to znovu nebo si ukaž postup.';}
+    answered=true;q('.gstreak').textContent=streak;};
+  q('.gshow').onclick=()=>{q('.gsol').innerHTML='<div class="box postup" style="margin-top:10px;overflow-x:auto"><div class="lbl">Postup</div>'+prob.sol+'</div>';drawSchIn(q('.gsol'));renderMath(q('.gsol'));if(!answered){streak=0;q('.gstreak').textContent=0;}};
+  q('.gnext').onclick=fresh;
+  fresh();
+}
+
+/* ===== schémata (třída Sch: z původního study guidu k půlsemestrálce, upraveno) ===== */
+function lab(s){
+  s=String(s); if(!s.includes('_')) return esc(s);
+  let out='',low=false;const re=/_(\{[^}]*\}|[^\s_]+)/g;let last=0,m;
+  while((m=re.exec(s))){const pre=s.slice(last,m.index);
+    if(pre){out+=low?`<tspan dy="-4">${esc(pre)}</tspan>`:esc(pre);low=false;} else if(low){out+=`<tspan dy="-4"></tspan>`;low=false;}
+    const sub=m[1].replace(/^\{|\}$/g,'');out+=`<tspan dy="4" font-size="72%" font-style="normal">${esc(sub)}</tspan>`;low=true;last=re.lastIndex;}
+  const rest=s.slice(last); if(rest) out+=low?`<tspan dy="-4">${esc(rest)}</tspan>`:esc(rest);
+  return out;
+}
+class Sch{
+  constructor(w,h,title){this.w=w;this.h=h;this.title=title||'Schéma obvodu';this.o=[];}
+  add(id,inner){this.o.push(`<g class="el"${id?` data-id="${id}"`:''}>${inner}</g>`);return this;}
+  wire(pts,id){return this.add(id,`<path class="w" d="M${pts.map(p=>p.join(' ')).join(' L')}"/>`);}
+  dash(pts){this.o.push(`<path class="dash" d="M${pts.map(p=>p.join(' ')).join(' L')}"/>`);return this;}
+  dot(x,y){this.o.push(`<circle class="dot" cx="${x}" cy="${y}" r="3.3"/>`);return this;}
+  term(x,y,l,dx=0,dy=-10,anchor='middle'){this.o.push(`<circle class="term" cx="${x}" cy="${y}" r="4"/>`);
+    if(l) this.o.push(`<text class="lab" x="${x+dx}" y="${y+dy}" text-anchor="${anchor}">${lab(l)}</text>`);return this;}
+  text(x,y,s,o={}){this.o.push(`<text class="${o.cls||'lab'}" x="${x}" y="${y}" text-anchor="${o.a||'middle'}"${o.fs?` style="font-size:${o.fs}px"`:''}>${o.raw?s:lab(s)}</text>`);return this;}
+  gnd(x,y){this.o.push(`<path class="ln" d="M${x} ${y} v6 M${x-11} ${y+6} h22 M${x-7} ${y+10} h14 M${x-3} ${y+14} h6"/>`);return this;}
+  comp(kind,x1,y1,x2,y2,o={}){
+    const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,mx=(x1+x2)/2,my=(y1+y2)/2,ang=Math.atan2(dy,dx)*180/Math.PI;
+    const BL={R:40,V:28,AC:28,SQ:28,I:28,C:9,L:40,D:16,LED:16,Z:16,M:28,S:30}[kind]||30;
+    const HW={R:7,V:14,AC:14,SQ:14,I:14,C:12,L:7,D:9,LED:9,Z:9,M:14,S:8}[kind]||10;
+    let side=o.side||1;const nx=uy*side,ny=-ux*side;
+    const ax=mx-ux*BL/2,ay=my-uy*BL/2,bx=mx+ux*BL/2,by=my+uy*BL/2;
+    let g=`<path class="ld" d="M${x1} ${y1} L${ax} ${ay} M${bx} ${by} L${x2} ${y2}"/>`;
+    const T=`transform="translate(${mx} ${my}) rotate(${ang})"`;
+    switch(kind){
+      case 'R': g+=`<rect class="body" ${T} x="-20" y="-7" width="40" height="14"/>`;break;
+      case 'V': g+=`<circle class="body" cx="${mx}" cy="${my}" r="14"/><path class="ln" d="M${mx-6} ${my-3} h12 M${mx-6} ${my+3} h12"/>`;break;
+      case 'AC': g+=`<circle class="body" cx="${mx}" cy="${my}" r="14"/><path class="ln" d="M${mx-8} ${my} q4 -7 8 0 q4 7 8 0"/>`;break;
+      case 'SQ': g+=`<circle class="body" cx="${mx}" cy="${my}" r="14"/><path class="ln" d="M${mx-8} ${my+4} h4 v-8 h8 v8 h4" style="stroke-width:1.4"/>`;break;
+      case 'I': {const d=(o.dir||1);g+=`<circle class="body" cx="${mx}" cy="${my}" r="14"/><g ${T}><path class="ln" d="M${-8*d} 0 L${8*d} 0 M${3*d} -4.5 L${8.5*d} 0 L${3*d} 4.5"/></g>`;break;}
+      case 'C': g+=`<g ${T}><path class="ln" d="M-4.5 -12 V12 M4.5 -12 V12" style="stroke-width:2.4"/></g>`;break;
+      case 'L': g+=`<g ${T}><path class="ln" d="M-20 0 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0"/></g>`;break;
+      case 'D': case 'LED': case 'Z': {const r=o.rev?180:0;
+        g+=`<g ${T}><g transform="rotate(${r})"><path class="bodyf" d="M-8 -8 L-8 8 L7 0 Z"/><path class="ln" d="${kind==='Z'?'M4 -10 L7 -8 L7 8 L10 10':'M7 -9 V9'}" style="stroke-width:2"/>`;
+        if(kind==='LED') g+=`<path class="ln" d="M0 10 l7 9 m-4 -1 l4 1 l0 -4 M6 8 l7 9 m-4 -1 l4 1 l0 -4" style="stroke-width:1.3"/>`;
+        g+=`</g></g>`;break;}
+      case 'M': g+=`<circle class="body" cx="${mx}" cy="${my}" r="14"/><text x="${mx}" y="${my+5.5}" text-anchor="middle" style="font-weight:600;font-size:16px">${o.m||'V'}</text>`;break;
+      case 'S': g+=`<g ${T}><circle class="term" cx="-15" cy="0" r="2.6"/><circle class="term" cx="15" cy="0" r="2.6"/><path class="ln" d="${o.closed?'M-13 0 L15 -3':'M-13 0 L13 -13'}"/></g>`;break;
+    }
+    if(kind==='V'&&o.plus){const s=o.plus==='a'?-1:1,px=mx+ux*s*22+nx*13,py=my+uy*s*22+ny*13+5,qx=mx-ux*s*22+nx*13,qy=my-uy*s*22+ny*13+5;
+      g+=`<text class="pm" x="${px}" y="${py}" text-anchor="middle">+</text><text class="pm" x="${qx}" y="${qy}" text-anchor="middle">−</text>`;}
+    const lines=[];if(o.l)lines.push(['lab',o.l]);if(o.v)lines.push(['val',o.v]);
+    if(lines.length){const off=HW+(kind==='V'&&o.plus?20:8)+(o.loff||0);let px=mx+nx*off,py=my+ny*off,anchor='middle';
+      if(Math.abs(nx)>0.5){anchor=nx>0?'start':'end';py=py-(lines.length-1)*7.5+5;} else if(ny<0){py=py-(lines.length-1)*15;} else {py=py+12;}
+      lines.forEach(([c,t],i)=>{g+=`<text class="${c}" x="${px}" y="${py+i*15}" text-anchor="${anchor}">${c==='lab'?lab(t):esc(t)}</text>`;});}
+    if(o.ua){const us=o.ua.side||-side,unx=uy*us,uny=-ux*us,off=HW+9+(o.ua.off||0),half=(BL/2+(o.ua.ext!=null?o.ua.ext:6));const d=o.ua.dir||1;
+      const sx=mx-ux*half*d+unx*off,sy=my-uy*half*d+uny*off,ex=mx+ux*half*d+unx*off,ey=my+uy*half*d+uny*off;
+      g+=this._arrow(sx,sy,ex,ey,'ua');const lx=mx+unx*(off+9),ly=my+uny*(off+9);
+      let an='middle',lyy=ly+5;if(Math.abs(unx)>0.5)an=unx>0?'start':'end';else if(uny<0)lyy=ly-1;else lyy=ly+11;
+      g+=`<text class="ul" x="${lx}" y="${lyy}" text-anchor="${an}">${lab(o.ua.l)}</text>`;}
+    return this.add(o.id||null,g);
+  }
+  _arrow(sx,sy,ex,ey,cls){const L=Math.hypot(ex-sx,ey-sy),ux=(ex-sx)/L,uy=(ey-sy)/L,h=7,w=4;
+    const p1=[ex-ux*h-uy*w,ey-uy*h+ux*w],p2=[ex-ux*h+uy*w,ey-uy*h-ux*w];
+    return `<path class="${cls}" d="M${sx} ${sy} L${ex} ${ey} M${p1[0]} ${p1[1]} L${ex} ${ey} L${p2[0]} ${p2[1]}"/>`;}
+  R(...a){return this.comp('R',...a)} V(...a){return this.comp('V',...a)} Isrc(...a){return this.comp('I',...a)}
+  C(...a){return this.comp('C',...a)} Lc(...a){return this.comp('L',...a)} D(...a){return this.comp('D',...a)}
+  LED(...a){return this.comp('LED',...a)} M(...a){return this.comp('M',...a)}
+  I(x,y,dir,l,o={}){const a={r:0,d:90,l:180,u:270}[dir];
+    let g=`<path class="ia" transform="translate(${x} ${y}) rotate(${a})" d="M-5 -5.5 L6 0 L-5 5.5 Z"/>`;
+    if(l){const p=o.p||(dir==='r'||dir==='l'?'t':'r');const P={t:[x,y-10,'middle'],b:[x,y+20,'middle'],r:[x+10,y+5,'start'],l:[x-10,y+5,'end']}[p];
+      g+=`<text class="il" x="${P[0]+(o.dx||0)}" y="${P[1]+(o.dy||0)}" text-anchor="${P[2]}">${lab(l)}</text>`;}
+    return this.add(o.id||null,g);}
+  U(x1,y1,x2,y2,l,o={}){let g=this._arrow(x1,y1,x2,y2,'ua');
+    if(l){const mx=(x1+x2)/2,my=(y1+y2)/2;g+=`<text class="ul" x="${mx+(o.dx||0)}" y="${my+(o.dy||0)}" text-anchor="${o.a||'middle'}">${lab(l)}</text>`;}
+    return this.add(o.id||null,g);}
+  Uc(x1,y1,x2,y2,bx,by,l,o={}){const cx=(x1+x2)/2+bx,cy=(y1+y2)/2+by;const tx_=x2-cx,ty_=y2-cy,L=Math.hypot(tx_,ty_),ux=tx_/L,uy=ty_/L,h=7,w=4;
+    const p1=[x2-ux*h-uy*w,y2-uy*h+ux*w],p2=[x2-ux*h+uy*w,y2-uy*h-ux*w];
+    let g=`<path class="ua" d="M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2} M${p1[0]} ${p1[1]} L${x2} ${y2} L${p2[0]} ${p2[1]}"/>`;
+    if(l) g+=`<text class="ul" x="${cx+(o.dx||0)}" y="${cy+(o.dy||0)}" text-anchor="${o.a||'middle'}">${lab(l)}</text>`;
+    return this.add(o.id||null,g);}
+  loop(cx,cy,r,cw,l,o={}){const a0=cw?200:-20,a1=cw?470:-290,rad=d=>d*Math.PI/180;
+    const sx=cx+r*Math.cos(rad(a0)),sy=cy+r*Math.sin(rad(a0)),ex=cx+r*Math.cos(rad(a1)),ey=cy+r*Math.sin(rad(a1));
+    const tang=cw?1:-1,tx_=-Math.sin(rad(a1))*tang,ty_=Math.cos(rad(a1))*tang,h=8,w=4.5;
+    const p1=[ex-tx_*h-ty_*w,ey-ty_*h+tx_*w],p2=[ex-tx_*h+ty_*w,ey-ty_*h-tx_*w];
+    let g=`<path class="loop" d="M${sx} ${sy} A${r} ${r} 0 1 ${cw?1:0} ${ex} ${ey}"/><path class="ia" d="M${p1[0]} ${p1[1]} L${ex} ${ey} L${p2[0]} ${p2[1]} Z"/>`;
+    if(l) g+=`<text class="il" x="${cx}" y="${cy+5}" text-anchor="middle">${lab(l)}</text>`;
+    return this.add(o.id||null,g);}
+  /* bipolární tranzistor: (x,y) = střed; NPN: C nahoře, E dole; PNP: E nahoře, C dole */
+  bjt(x,y,pnp,o={}){const top=y-30,bot=y+30;
+    let g=`<path class="ln" d="M${x-30} ${y} H${x-10} M${x-10} ${y-15} V${y+15}" style="stroke-width:2.2"/>`;
+    g+=`<path class="ln" d="M${x-10} ${y-7} L${x+8} ${y-19} V${top} M${x-10} ${y+7} L${x+8} ${y+19} V${bot}"/>`;
+    const arr=pnp?`M${x-2} ${y-17} L${x-10} ${y-8} L${x+1} ${y-9} Z`:`M${x+8} ${y+19} L${x-3} ${y+18} L${x+2} ${y+10} Z`;
+    g+=`<path class="bodyf" d="${arr}"/>`;
+    if(o.circle!==false) g+=`<circle cx="${x}" cy="${y}" r="21" style="fill:none;stroke:var(--ink);stroke-width:1.3"/>`;
+    if(o.labels){g+=`<text class="val" x="${x-30}" y="${y-6}">B</text><text class="val" x="${x+14}" y="${top+12}">${pnp?'E':'C'}</text><text class="val" x="${x+14}" y="${bot-4}">${pnp?'C':'E'}</text>`;}
+    if(o.l) g+=`<text class="lab" x="${x+26}" y="${y+5}">${lab(o.l)}</text>`;
+    return this.add(o.id||null,g);}
+  /* MOSFET: (x,y) střed; G vlevo, D nahoře, S dole (NMOS); PMOS má kroužek na G a S nahoře */
+  mos(x,y,p,o={}){let g=`<path class="ln" d="M${x-26} ${y} H${p?x-15:x-10} M${x-10} ${y-15} V${y+15}" style="stroke-width:2"/>`;
+    if(p) g+=`<circle cx="${x-12.5}" cy="${y}" r="3" style="fill:#0c0e13;stroke:var(--ink);stroke-width:1.5"/>`;
+    g+=`<path class="ln" d="M${x-5} ${y-15} V${y+15}" style="stroke-width:2.4"/><path class="ln" d="M${x-5} ${y-11} H${x+8} V${y-28} M${x-5} ${y+11} H${x+8} V${y+28}"/>`;
+    if(o.l) g+=`<text class="lab" x="${x+14}" y="${y+5}">${lab(o.l)}</text>`;
+    return this.add(o.id||null,g);}
+  /* operační zesilovač: (x,y) = levý horní roh trojúhelníku; vstupy − nahoře (y+15), + dole (y+45), výstup (x+60,y+30) */
+  oz(x,y,o={}){const inv=o.plusTop;let g=`<path class="body" d="M${x} ${y} L${x+60} ${y+30} L${x} ${y+60} Z"/>`;
+    g+=`<text class="pm" x="${x+9}" y="${y+20}">${inv?'+':'−'}</text><text class="pm" x="${x+9}" y="${y+50}">${inv?'−':'+'}</text>`;
+    if(o.vz) g+=`<text class="val" x="${x-6}" y="${y+(inv?40:10)}" text-anchor="end">vz</text>`;
+    return this.add(o.id||null,g);}
+  raw(s){this.o.push(s);return this;}
+  svg(){return `<svg class="sch" viewBox="0 0 ${this.w} ${this.h}" width="${this.w}" role="img" aria-label="${esc(this.title)}">${this.o.join('')}</svg>`;}
+}
+const SCH={};
+function drawSch(el){const f=SCH[el.dataset.sch];if(!f)return;const [w,h]=(el.dataset.size||'420,240').split(',').map(Number);
+  const s=new Sch(w,h,el.dataset.title||el.getAttribute('aria-label'));f(s,el);
+  el.innerHTML=`<div class="schwrap">${s.svg()}</div>`+(el.dataset.cap?`<figcaption>${el.dataset.cap}</figcaption>`:'');}
+function drawSchIn(root){$$('[data-sch]',root||document).forEach(drawSch);}
+function schHTML(w,h,f,cap){const s=new Sch(w,h);f(s);return `<figure class="fig"><div class="schwrap">${s.svg()}</div>${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;}
+function hlSch(svg,ids,gone){if(!svg)return;const want=(ids||'').split(/\s+/).filter(Boolean),g=(gone||'').split(/\s+/).filter(Boolean);
+  svg.classList.toggle('dim',want.length>0);
+  $$('.el',svg).forEach(e=>{const t=(e.dataset.id||'').split(/\s+/);e.classList.toggle('hl',want.some(w=>t.includes(w)));e.classList.toggle('gone',g.some(w=>t.includes(w)));});}
+
+/* ===== grafy ===== */
+function niceTicks(a,b,n=5){const span=b-a,step0=span/n,mag=Math.pow(10,Math.floor(Math.log10(step0))),r=step0/mag;
+  const step=(r<1.5?1:r<3?2:r<7?5:10)*mag,out=[];for(let v=Math.ceil(a/step-1e-9)*step;v<=b+1e-9*step;v+=step)out.push(Math.abs(v)<1e-12?0:v);return out;}
+let _plotId=0;
+function plot(o){
+  const W=o.w||520,H=o.h||300,m=Object.assign({l:52,r:16,t:16,b:40},o.m||{});const id='cp'+(++_plotId);
+  const [x0,x1]=o.x,[y0,y1]=o.y;
+  const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r), Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);
+  let s=`<svg class="plot" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.title||'Graf')}">`;
+  const xt=o.xt||niceTicks(x0,x1,o.nx||6),yt=o.yt||niceTicks(y0,y1,o.ny||5);
+  xt.forEach(v=>{s+=`<line class="gr" x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}"/><text x="${X(v)}" y="${H-m.b+16}" text-anchor="middle">${o.xf?o.xf(v):fmt(v,3)}</text>`});
+  yt.forEach(v=>{s+=`<line class="gr" x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${o.yf?o.yf(v):fmt(v,3)}</text>`});
+  const zy=(y0<=0&&y1>=0)?Y(0):H-m.b,zx=(x0<=0&&x1>=0)?X(0):m.l;
+  s+=`<line class="ax" x1="${m.l}" x2="${W-m.r}" y1="${zy}" y2="${zy}"/><line class="ax" x1="${zx}" x2="${zx}" y1="${m.t}" y2="${H-m.b}"/>`;
+  if(o.xl) s+=`<text class="t" x="${W-m.r}" y="${H-6}" text-anchor="end">${lab(o.xl)}</text>`;
+  if(o.yl) s+=`<text class="t" x="${zx+6}" y="${m.t+12}" text-anchor="start">${lab(o.yl)}</text>`;
+  s+=`<clipPath id="${id}"><rect x="${m.l}" y="${m.t-2}" width="${W-m.l-m.r}" height="${H-m.t-m.b+4}"/></clipPath><g clip-path="url(#${id})">`;
+  (o.guides||[]).forEach(g=>{if(g.x!=null)s+=`<line class="guide" x1="${X(g.x)}" x2="${X(g.x)}" y1="${Y(g.y0!=null?g.y0:y0)}" y2="${Y(g.y1!=null?g.y1:y1)}"/>`;
+    if(g.y!=null)s+=`<line class="guide" y1="${Y(g.y)}" y2="${Y(g.y)}" x1="${X(g.x0!=null?g.x0:x0)}" x2="${X(g.x1!=null?g.x1:x1)}"/>`;});
+  (o.series||[]).forEach(se=>{if(!se.pts.length)return;s+=`<path class="${se.c||'s0'}" d="M${se.pts.map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' L')}"/>`;});
+  (o.arrows||[]).forEach(a=>{const [ax,ay,bx,by]=[X(a.x0),Y(a.y0),X(a.x1),Y(a.y1)];const L=Math.hypot(bx-ax,by-ay)||1,ux=(bx-ax)/L,uy=(by-ay)/L;
+    s+=`<path class="${a.c||'s0'} ph" d="M${ax} ${ay} L${bx} ${by} M${bx-ux*10-uy*5} ${by-uy*10+ux*5} L${bx} ${by} L${bx-ux*10+uy*5} ${by-uy*10-ux*5}"/>`;
+    if(a.l)s+=`<text class="t" x="${bx+(a.dx||6)}" y="${by+(a.dy||-6)}">${lab(a.l)}</text>`;});
+  s+=`</g>`;
+  (o.pts||[]).forEach(p=>{s+=`<circle class="${p.c||'ptI'}" cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.r||5.5}"/>`;
+    if(p.l)s+=`<text class="t" x="${X(p.x)+(p.dx||9)}" y="${Y(p.y)+(p.dy||-8)}" text-anchor="${p.a||'start'}">${lab(p.l)}</text>`;});
+  (o.labels||[]).forEach(t=>{s+=`<text class="t" x="${X(t.x)+(t.dx||0)}" y="${Y(t.y)+(t.dy||0)}" text-anchor="${t.a||'start'}" style="${t.c?'fill:var(--'+t.c+')':''}">${lab(t.t)}</text>`});
+  return s+'</svg>';
+}
+const linspace=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
+/* posuvníky: <input type=range data-o="out"> -> aktualizuje <output id=out> přes fn */
+function bindSliders(root,fn){$$('input[type=range]',root).forEach(r=>r.addEventListener('input',fn));fn();}
+
+window.addEventListener('load',()=>{drawSchIn(document);initSteps();renderMath(document.body);window.PAGE_INIT&&window.PAGE_INIT();onScroll();});
+
+</script>
+<script>
+/* převzato z kapitol (make_lib.py) */
+SCH.meter=s=>{
+  s.term(40,40,'u_{vst}',0,-12);s.term(40,190,'',0,0);
+  s.R(40,40,200,40,{id:'R1',l:'R_1',v:'?'});
+  s.R(200,40,200,190,{id:'R2',l:'R_2',v:'?',side:-1});
+  s.wire([[200,40],[330,40]]);s.M(330,40,330,190,{m:'V',v:'0–200 mV'});s.wire([[200,190],[330,190]]);
+  s.wire([[40,190],[200,190]]);s.dot(200,40);s.dot(200,190);
+  s.U(18,55,18,175,'0–20 V',{dx:-4,a:'end'});
+  s.text(120,215,'R_1 + R_2 = 10 MΩ',{cls:'val'});
+};
+SCH.rcpulse=s=>{
+  s.comp('SQ',50,180,50,40,{l:'U_0'});
+  s.comp('S',50,40,140,40,{l:'S'});
+  s.R(140,40,300,40,{id:'R',l:'R',v:'1 Ω',ua:{l:'u_R',dir:1}});s.I(165,40,'r','i');
+  s.C(300,40,300,180,{id:'C',l:'C',v:'1 F',ua:{l:'u_C',dir:1,side:-1}});
+  s.wire([[50,180],[300,180]]);
+};
+function sqSim(tau,w,T){const pts=[],pr=[],ends=[];let u=0;const n=Math.ceil(T/w);
+  for(let k=0;k<n;k++){const tgt=k%2===0?1:0,t0=k*w;const u0=u;
+    for(let j=0;j<=40;j++){const dt=w*j/40,t=t0+dt;if(t>T+1e-9)break;const uc=tgt+(u0-tgt)*Math.exp(-dt/tau);pts.push([t,uc]);pr.push([t,(j===0?tgt:tgt)-uc]);}
+    u=tgt+(u0-tgt)*Math.exp(-w/tau);ends.push([t0+w,u,tgt]);}
+  return {pts,pr,ends};}
+function sqInput(w,T){const p=[];for(let k=0;k*w<T;k++){const v=k%2===0?1:0;p.push([k*w,v],[Math.min((k+1)*w,T),v]);}return p;}
+const cx=(a,b=0)=>[a,b],cadd=(a,b)=>[a[0]+b[0],a[1]+b[1]],cmul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],
+  cdiv=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return [(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d];},cabs=a=>Math.hypot(a[0],a[1]),carg=a=>Math.atan2(a[1],a[0])*180/Math.PI;
+const ctex=(a,sig=3)=>{const r=+a[0].toPrecision(sig),i=+a[1].toPrecision(sig);const R=Math.abs(r)<1e-9?0:r,I=Math.abs(i)<1e-9?0:i;
+  if(!I)return tx(R,sig);if(!R)return (I===1?'':I===-1?'-':tx(I,sig))+'j';return tx(R,sig)+(I<0?'-':'+')+(Math.abs(I)===1?'':tx(Math.abs(I),sig))+'j';};
+SCH.rcac=s=>{
+  s.comp('AC',50,190,50,40,{ua:{l:'U',dir:-1,side:1}});
+  s.R(50,40,260,40,{id:'R',l:'R',ua:{l:'U_R',dir:1}});s.I(230,40,'r','I');
+  s.C(260,40,260,190,{id:'C',l:'C',ua:{l:'U_C',dir:1,side:-1}});
+  s.wire([[50,190],[260,190]]);
+};
+function phasorPlot(vs,lim,w=440,h=400){const L=lim;return plot({x:[-L,L],y:[-L,L],w,h,xl:'Re',yl:'Im',m:{l:40,r:16,t:16,b:34},
+  arrows:vs.filter(v=>cabs(v.z)>1e-6).map(v=>({x0:v.o?v.o[0]:0,y0:v.o?v.o[1]:0,x1:(v.o?v.o[0]:0)+v.z[0],y1:(v.o?v.o[1]:0)+v.z[1],c:v.c,l:v.l,dx:v.dx,dy:v.dy}))});}
+const DSI={Is:1e-14,nv:0.02585,name:'Si'};
+const DLED={Is:3.386e-11,nv:0.077085,name:'zk. 1/2023'};   /* proloženo charakteristikou ze zadání: 5 mA při 1,45 V, 35 mA při 1,6 V */
+const dI=(d,U)=>d.Is*(Math.exp(U/d.nv)-1);
+const dU=(d,I)=>d.nv*Math.log(I/d.Is+1);
+function opPoint(d,Ui,Ri){let a=0,b=Ui;for(let k=0;k<80;k++){const m=(a+b)/2;if(dI(d,m)-(Ui-m)/Ri>0)b=m;else a=m;}const U=(a+b)/2;return {U,I:(Ui-U)/Ri};}
+function charPts(d,Umax,Imax){const pts=[];for(let k=0;k<=160;k++){const I=Imax*1.2*k/160;const U=dU(d,I);if(U<=Umax)pts.push([U,I]);}return [[0,0],...pts];}
+SCH.dgraf=s=>{
+  s.V(70,190,70,40,{l:'U_0',v:'5 V',plus:'b'});
+  s.R(70,40,200,40,{id:'R1',l:'R_1',v:'100 Ω'});
+  s.wire([[200,40],[340,40]]);s.dot(200,40);
+  s.R(200,40,200,110,{id:'R2',l:'R_2',v:'120 Ω'});
+  s.D(200,110,200,190,{id:'D',l:'D',ua:{l:'U_D',dir:1}});
+  s.R(340,40,340,190,{id:'R3',l:'R_3',v:'400 Ω'});
+  s.wire([[70,190],[340,190]]);s.dot(200,190);
+  s.I(200,128,'d','I_D',{p:'r'});
+};
+function rectSch(s,kind){
+  s.comp('AC',40,170,40,50,{l:'u_{in}'});
+  if(kind==='lim'||kind==='clip'){
+    s.R(40,50,160,50,{id:'R',l:'R_o'});s.wire([[160,50],[320,50]]);s.dot(200,50);s.dot(200,170);
+    s.D(200,50,200,170,{id:'D1',l:kind==='lim'?'D_1':'D'});
+    if(kind==='lim'){s.D(260,170,260,50,{id:'D2',l:'D_2',side:-1});s.dot(260,50);s.dot(260,170);}
+    s.wire([[40,170],[320,170]]);s.term(320,50);s.term(320,170);s.U(334,62,334,158,'u_{out}',{dx:8,a:'start'});
+    return;}
+  s.wire([[40,50],[90,50]]);s.D(90,50,170,50,{id:'D',l:'D'});s.wire([[170,50],[290,50]]);s.I(250,50,'r','i_z');
+  if(kind==='filt'){s.C(210,50,210,170,{id:'C',l:'C_f',side:-1});s.dot(210,50);s.dot(210,170);}
+  s.R(290,50,290,170,{id:'R',l:'R_z',side:-1,ua:{l:'u_z',dir:1}});
+  s.wire([[40,170],[290,170]]);
+}
+SCH.half=s=>rectSch(s,'half');
+SCH.lim=s=>rectSch(s,'lim');
+SCH.or=s=>{
+  s.term(40,50,'A',-14,5,'end');s.term(40,120,'B',-14,5,'end');
+  s.wire([[40,50],[70,50]]);s.wire([[40,120],[70,120]]);
+  s.D(70,50,170,50,{id:'DA',l:'D_A'});s.D(70,120,170,120,{id:'DB',l:'D_B'});
+  s.wire([[170,50],[170,120]]);s.dot(170,50);s.dot(170,120);
+  s.R(170,120,170,200,{id:'R',l:'R',v:'2150 Ω'});s.gnd(170,200);
+  s.wire([[170,50],[300,50]]);s.term(300,50,'C',0,-12);
+  s.I(170,133,'d','I_R',{p:'l'});
+};
+SCH.and=s=>{
+  s.term(170,22,'+5 V',14,5,'start');
+  s.R(170,22,170,100,{id:'R',l:'R',v:'800 Ω'});s.I(170,40,'d','I_R',{p:'l'});
+  s.wire([[170,100],[300,100]]);s.term(300,100,'Y',0,-12);s.dot(170,100);
+  s.D(170,100,70,100,{id:'DA',l:'D_A'});s.wire([[70,100],[40,100]]);s.term(40,100,'A',-14,5,'end');
+  s.wire([[170,100],[170,175]]);
+  s.D(170,175,70,175,{id:'DB',l:'D_B'});s.wire([[70,175],[40,175]]);s.term(40,175,'B',-14,5,'end');
+};
+const sinIn=(Um,t)=>Um*Math.sin(2*Math.PI*t);
+function rectOut(kind,Um,tau,T=2.5,n=500){const pts=[],inp=[];let prev=0;
+  for(let k=0;k<=n;k++){const t=T*k/n,u=sinIn(Um,t);inp.push([t,u]);let y;
+    if(kind==='half')y=Math.max(0,u-0.7);
+    else if(kind==='bridge')y=Math.max(0,Math.abs(u)-1.4);
+    else if(kind==='lim')y=Math.max(-0.7,Math.min(0.7,u));
+    else if(kind==='clip')y=Math.min(0.7,u);
+    else {const dec=prev*Math.exp(-(T/n)/tau);y=Math.max(u-0.7,dec,0);}
+    prev=y;pts.push([t,y]);}
+  return {pts,inp};}
+function charTaskPlot(){const d=DLED;return plot({x:[0,5],y:[0,35],w:460,h:260,xl:'U [V]',yl:'I [mA]',xt:[0,0.5,1,1.5,2,2.5,3,3.5,4,4.5,5],yt:[0,5,10,15,20,25,30,35],
+  xf:v=>v%1===0?fmt(v):'',series:[{pts:charPts(d,5,0.035).map(p=>[p[0],p[1]*1000]),c:'s1'}]});}
+const BCT=[[0,0],[50,6.6],[100,12.3],[150,17.4],[200,22.4],[250,27.2],[300,31.2],[350,35.2],[400,38.8],[450,42.2]];
+function bcK(ib){for(let i=1;i<BCT.length;i++){const [a,ka]=BCT[i-1],[b,kb]=BCT[i];if(ib<=b)return ka+(kb-ka)*(ib-a)/(b-a);}return 42.2;}
+const bcN=1-Math.exp(-4/0.45);
+function bcIc(ib,U){return bcK(ib)*(1+(U-4)/45)*(1-Math.exp(-U/0.45))/bcN;}   /* mA */
+function bcOp(ib,V,R){let a=0,b=V;for(let k=0;k<80;k++){const m=(a+b)/2;if(bcIc(ib,m)-(V-m)/R*1000>0)b=m;else a=m;}const U=(a+b)/2;return {U,I:(V-U)/R*1000};}
+function bcCurves(Umax,sel){const ser=[];for(let ib=50;ib<=400;ib+=50){const pts=linspace(0,Umax,120).map(u=>[u,bcIc(ib,u)]);ser.push({pts,c:'s1'});}
+  if(sel!=null&&sel>0)ser.push({pts:linspace(0,Umax,120).map(u=>[u,bcIc(sel,u)]),c:'s2'});return ser;}
+function bcLabels(Umax){const out=[];for(let ib=100;ib<=400;ib+=100)out.push({x:Umax*0.78,y:bcIc(ib,Umax*0.78)+1.2,t:ib+' µA',c:'cur'});return out;}
+SCH.pnp=s=>{
+  s.wire([[70,30],[420,30]]);s.term(420,30,'+U_{CC} = 10 V',-4,-10,'end');
+  s.R(70,30,70,92,{id:'R1',l:'R_1',v:'6 kΩ',side:-1});s.wire([[70,92],[108,92]]);s.term(112,92);
+  s.R(70,168,70,240,{id:'R2',l:'R_2',v:'6 kΩ',side:-1});s.wire([[70,168],[108,168]]);s.term(112,168);
+  s.text(112,82,'a',{cls:'val'});s.text(112,190,'b',{cls:'val'});
+  s.raw(`<circle class="term" cx="156" cy="130" r="4"/><path class="ln" d="M153 128 L116 166"/>`);
+  s.R(160,130,270,130,{id:'RB',l:'R_B',v:'20 kΩ'});
+  s.bjt(300,130,true,{labels:true,id:'T',l:'BC556'});
+  s.wire([[308,100],[308,30]]);s.dot(308,30);s.I(308,62,'d','I_E',{p:'l'});
+  s.R(308,160,308,240,{id:'RL',l:'R_L',v:'200 Ω'});
+  s.wire([[40,240],[420,240]]);s.wire([[40,30],[70,30]]);s.term(420,240,'0 V',-4,-10,'end');s.dot(70,240);s.dot(308,240);
+  s.raw(`<path class="ln" d="M40 30 V240" style="stroke-dasharray:2 4;opacity:.25"/>`);
+};
+SCH.nor=s=>{
+  s.term(410,18,'U_{CC} = +5 V',12,5,'start');
+  s.R(410,18,410,90,{id:'RC',l:'R_C',v:'2,4 kΩ'});s.I(410,34,'d','I_{RC}',{p:'l'});
+  s.wire([[160,90],[450,90]]);s.dot(410,90);s.dot(360,90);s.term(454,90,'C',10,5,'start');
+  s.term(36,150,'A',-12,5,'end');s.R(40,150,122,150,{id:'RA',l:'R_A'});s.bjt(152,150,false,{id:'TA',l:'T_A'});
+  s.wire([[160,120],[160,90]]);s.gnd(160,180);
+  s.term(236,150,'B',-12,5,'end');s.R(240,150,322,150,{id:'RB',l:'R_B'});s.bjt(352,150,false,{id:'TB',l:'T_B'});
+  s.wire([[360,120],[360,90]]);s.gnd(360,180);
+};
+function rails(s,x0,x1){s.wire([[x0,20],[x1,20]]);s.text(x0,13,'V_{dd}',{a:'start'});s.wire([[x0,280],[x1,280]]);s.text(x0,297,'GND',{a:'start'});}
+function gl(s,x,y,t){s.text(x-31,y+5,t,{a:'end'});}
+function nandAt(s,ox,pre){
+  s.mos(ox+60,80,true,{id:pre+'PA'});gl(s,ox+60,80,'A');s.mos(ox+150,80,true,{id:pre+'PB'});gl(s,ox+150,80,'B');
+  s.wire([[ox+68,52],[ox+68,20]]);s.wire([[ox+158,52],[ox+158,20]]);s.dot(ox+68,20);s.dot(ox+158,20);
+  s.wire([[ox+68,108],[ox+68,130],[ox+158,130],[ox+158,108]]);s.dot(ox+113,130);
+  s.mos(ox+105,175,false,{id:pre+'NA'});gl(s,ox+105,175,'A');s.mos(ox+105,235,false,{id:pre+'NB'});gl(s,ox+105,235,'B');
+  s.wire([[ox+113,147],[ox+113,130]]);s.wire([[ox+113,203],[ox+113,207]]);s.wire([[ox+113,263],[ox+113,280]]);s.dot(ox+113,280);
+  return {x:ox+158,y:130};}
+function norAt(s,ox,pre){
+  s.mos(ox+105,75,true,{id:pre+'PA'});gl(s,ox+105,75,'A');s.mos(ox+105,135,true,{id:pre+'PB'});gl(s,ox+105,135,'B');
+  s.wire([[ox+113,47],[ox+113,20]]);s.dot(ox+113,20);s.wire([[ox+113,103],[ox+113,107]]);s.wire([[ox+113,163],[ox+113,175]]);
+  s.mos(ox+60,230,false,{id:pre+'NA'});gl(s,ox+60,230,'A');s.mos(ox+150,230,false,{id:pre+'NB'});gl(s,ox+150,230,'B');
+  s.wire([[ox+68,202],[ox+68,175],[ox+158,175],[ox+158,202]]);s.dot(ox+113,175);
+  s.wire([[ox+68,258],[ox+68,280]]);s.wire([[ox+158,258],[ox+158,280]]);s.dot(ox+68,280);s.dot(ox+158,280);
+  return {x:ox+158,y:175};}
+function invAt(s,ox,pre){
+  s.mos(ox+60,90,true,{id:pre+'P'});s.mos(ox+60,210,false,{id:pre+'N'});
+  s.wire([[ox+68,62],[ox+68,20]]);s.dot(ox+68,20);s.wire([[ox+68,118],[ox+68,182]]);s.wire([[ox+68,238],[ox+68,280]]);s.dot(ox+68,280);
+  s.wire([[ox+34,90],[ox+34,210]]);s.dot(ox+34,150);s.dot(ox+68,150);
+  return {inx:ox+34,iny:150,x:ox+68,y:150};}
+SCH.cmos=s=>{rails(s,20,350);const o=norAt(s,10,'');
+  const v=invAt(s,200,'');s.wire([[o.x,o.y],[210,o.y],[210,150],[v.inx,150]]);s.text(186,o.y-8,'X',{cls:'val'});s.wire([[v.x,150],[330,150]]);s.term(334,150,'Q',0,-12);
+  /* přejmenování id pro krokování */
+  s.o=s.o.map(x=>x.replace('data-id="PA"','data-id="P1A"').replace('data-id="PB"','data-id="P1B"').replace('data-id="NA"','data-id="N1A"').replace('data-id="NB"','data-id="N1B"').replace('data-id="P"','data-id="P2"').replace('data-id="N"','data-id="N2"'));};
+SCH.kask=s=>{
+  s.term(20,50,'U_{in}',0,-12);s.R(24,50,110,50,{id:'R1',l:'R'});s.wire([[110,50],[150,50]]);s.dot(120,50);
+  s.oz(150,35,{vz:true});s.wire([[150,80],[145,80],[145,98]]);s.gnd(145,98);
+  s.wire([[120,50],[120,15]]);s.R(120,15,250,15,{id:'Rf1',l:'R'});s.wire([[250,15],[250,65]]);s.wire([[210,65],[270,65]]);s.dot(250,65);s.text(255,88,'U_x',{a:'start',cls:'ul'});
+  s.wire([[120,50],[120,120]]);s.R(120,120,120,195,{id:'R4',l:'4R',side:-1});s.wire([[120,195],[120,220],[490,220],[490,80]]);
+  s.R(270,65,350,65,{id:'R2',l:'R'});s.wire([[350,65],[370,65]]);s.dot(355,65);
+  s.oz(370,50,{vz:true});s.wire([[370,95],[365,95],[365,113]]);s.gnd(365,113);
+  s.wire([[355,65],[355,28]]);s.R(355,28,450,28,{id:'Rf2',l:'R'});s.wire([[450,28],[450,80]]);s.wire([[430,80],[516,80]]);s.dot(450,80);s.dot(490,80);s.term(520,80,'U_{out}',-4,-12,'end');
+};
+SCH.sum=s=>{
+  [['u_1','R_1','R1',40],['u_2','R_2','R2',80],['u_3','R_3','R3',120]].forEach(([u,l,id,y])=>{s.term(20,y,u,-10,5,'end');s.R(24,y,120,y,{id,l});});
+  s.wire([[120,40],[140,40]]);s.wire([[120,120],[140,120]]);s.wire([[140,40],[140,120]]);s.wire([[120,80],[170,80]]);s.dot(140,80);s.dot(140,40);
+  s.oz(170,65,{vz:true});s.wire([[170,110],[160,110],[160,128]]);s.gnd(160,128);
+  s.wire([[140,40],[140,26]]);s.R(140,26,250,26,{id:'Rf1',l:'R'});s.wire([[250,26],[250,95]]);s.wire([[230,95],[270,95]]);s.dot(250,95);
+  s.R(270,95,350,95,{id:'Ri',l:'R'});s.wire([[350,95],[380,95]]);s.dot(360,95);
+  s.oz(380,80,{vz:true});s.wire([[380,125],[375,125],[375,143]]);s.gnd(375,143);
+  s.wire([[360,95],[360,55]]);s.R(360,55,460,55,{id:'Rf2',l:'R'});s.wire([[460,55],[460,110]]);s.wire([[440,110],[496,110]]);s.dot(460,110);s.term(500,110,'U_{out}',-4,-12,'end');
+};
+const LADX=[110,180,250,320,390,460];
+function drawLadder(s,sw,U){
+  s.V(30,180,30,50,{l:'U_0',v:'−4 V',plus:'b',side:-1,loff:-4});
+  s.wire([[30,180],[30,190]]);s.gnd(30,190);
+  let px=30;LADX.forEach((x,i)=>{const L='ABCDEF'[i];s.R(px,50,x,50,{id:'s'+i,l:'R'});s.dot(x,50);s.text(x,38,L,{cls:'lab'});
+    s.R(x,50,x,120,{id:'b'+i,l:'2R',side:-1});
+    const on=sw[i];s.raw(`<g class="el${on?' hl':''}" data-id="sw${i}"><path class="ln" d="M${x} 120 L${on?x+10:x-10} 152"/><circle class="term" cx="${x}" cy="120" r="2.5"/><circle class="term" cx="${x-10}" cy="156" r="2.6"/><circle class="term" cx="${x+10}" cy="156" r="2.6"/><path class="w" d="M${x-10} 159 V185 M${x+10} 159 V215"/></g>`);
+    s.text(x-14,170,'0',{cls:'val',a:'end'});s.text(x+14,170,'1',{cls:'val',a:'start'});s.text(x+16,143,'S'+(i+1),{cls:'val',a:'start'});
+    if(U)s.text(x,24,fmt(U[i],3)+' V',{cls:'ul',fs:12});
+    px=x;});
+  s.wire([[460,50],[520,50]]);s.R(520,50,520,130,{id:'bt',l:'2R'});s.wire([[520,130],[520,185]]);
+  s.wire([[30,185],[520,185]]);s.text(50,200,'zem',{cls:'val',a:'start'});
+  s.wire([[110-10,215],[560,215],[560,205],[580,205]]);s.text(96,212,'vz',{cls:'val',a:'end'});
+  s.oz(580,190,{vz:false});s.wire([[580,235],[572,235],[572,250]]);s.gnd(572,250);
+  s.wire([[566,205],[566,160]]);s.dot(566,205);s.R(566,160,650,160,{id:'Rf',l:'2R'});s.wire([[650,160],[650,220]]);s.wire([[640,220],[670,220]]);s.dot(650,220);s.term(672,220,'U_{out}',-2,-12,'end');
+}
+SCH.lad=s=>drawLadder(s,[0,0,0,0,0,0]);
+SCH.lad3=s=>{
+  s.term(30,120,'0',-10,5,'end');s.R(34,120,120,120,{id:'G0',l:'2R',side:-1});s.dot(120,120);
+  [[120,'u_{b0}','B0'],[200,'u_{b1}','B1'],[280,'u_{b2}','B2']].forEach(([x,l,id])=>{s.R(x,120,x,40,{id,l:'2R',side:-1});s.term(x,36,l,0,-10);});
+  s.R(120,120,200,120,{id:'S1',l:'R',side:-1});s.dot(200,120);s.R(200,120,280,120,{id:'S2',l:'R',side:-1});s.dot(280,120);
+  s.wire([[30,124],[30,190]]);s.term(30,194);s.wire([[280,120],[320,120],[320,190]]);s.term(320,194);
+  s.U(316,212,34,212,'u_{out}',{dy:-6});
+};
+function sarRun(u,N=4,Uref=1){let R=0;const st=[];for(let b=N-1;b>=0;b--){R|=1<<b;const uR=R*Uref/2**N,keep=u>uR;st.push({R,uR,keep});if(!keep)R&=~(1<<b);}return {R,st};}
+const bin=(v,N=4)=>v.toString(2).padStart(N,'0');
+SCH.filt=s=>rectSch(s,'filt');
+SCH.cmosand=s=>{rails(s,20,350);const o=nandAt(s,10,'');const v=invAt(s,200,'');s.wire([[o.x,o.y],[210,o.y],[210,150],[v.inx,150]]);s.text(186,o.y-8,'X',{cls:'val'});s.wire([[v.x,150],[330,150]]);s.term(334,150,'Q',0,-12);};
+SCH.bridge17=s=>{s.V(40,170,40,50,{plus:'b',l:'U_1',v:'4 V'});s.R(40,50,200,50,{l:'R_1',v:'200 Ω'});s.R(40,170,200,170,{l:'R_2',v:'100 Ω'});
+  s.dot(200,50);s.dot(200,170);s.text(200,38,'A',{cls:'val'});s.text(200,192,'B',{cls:'val'});s.D(200,50,200,170,{l:'D',side:-1});s.I(200,72,'d','I_D',{p:'r'});
+  s.R(200,50,360,50,{l:'R_3',v:'500 Ω'});s.R(200,170,360,170,{l:'R_4',v:'100 Ω'});s.V(360,170,360,50,{plus:'b',l:'U_2',v:'1 V'});};
+SCH.rcp01=s=>{s.comp('SQ',50,180,50,40,{l:'U_0'});s.comp('S',50,40,140,40,{l:'S'});s.R(140,40,300,40,{l:'R',v:'1 Ω',ua:{l:'u_R',dir:1}});s.I(165,40,'r','i');s.C(300,40,300,180,{l:'C',v:'0,1 F',ua:{l:'u_C',dir:1,side:-1}});s.wire([[50,180],[300,180]]);};
+SCH.d1516=s=>{s.V(50,170,50,40,{plus:'b',l:'U',v:'7,5 V'});s.R(50,40,180,40,{l:'R_1',v:'150 Ω'});s.dot(180,40);s.R(180,40,180,170,{l:'R_2',v:'100 Ω',side:-1});s.wire([[180,40],[300,40]]);s.D(300,40,300,170,{l:'D'});s.I(300,62,'d','i_D',{p:'l'});s.wire([[50,170],[300,170]]);s.dot(180,170);};
+SCH.rlc1516=s=>{s.comp('AC',50,170,50,40,{l:'U',v:'1 V'});s.Lc(50,40,150,40,{l:'L',v:'100 H'});s.R(150,40,250,40,{l:'R',v:'10 Ω'});s.C(250,40,320,40,{l:'C',v:'10⁻⁴ F',ua:{l:'U_C',dir:1}});s.wire([[320,40],[320,170],[50,170]]);};
+SCH.th1516=s=>{s.comp('AC',40,180,40,60,{l:'u_1',v:'80 V'});s.R(40,60,120,60,{l:'R_1',v:'4 Ω'});s.Lc(120,60,200,60,{l:'L_1',v:'1 H'});s.dot(200,60);s.text(200,48,'A',{cls:'val'});
+  s.Lc(200,60,280,60,{l:'L_2',v:'1 H'});s.R(280,60,360,60,{l:'R_2',v:'4 Ω'});s.comp('AC',360,180,360,60,{l:'u_2',v:'12 V'});s.wire([[40,180],[360,180]]);s.dot(200,180);s.text(200,198,'B',{cls:'val'});
+  s.raw('<path class="dash" d="M200 60 V100 M200 140 V180"/>');s.C(200,100,200,140,{l:'C',side:-1});};
+
+/* ===== IEL trenažér ===== */
+const CHF={1:'IEL_01_zaklady_obvodu',2:'IEL_02_metody_reseni',3:'IEL_03_mereni',4:'IEL_04_kondenzator_civka',5:'IEL_05_prechodove_jevy',6:'IEL_06_stridavy_proud',7:'IEL_07_dioda',8:'IEL_08_bipolarni_tranzistor',9:'IEL_09_unipolarni_cmos',10:'IEL_10_operacni_zesilovac',11:'IEL_11_zdroje'};
+const CHN={1:'Základy obvodů',2:'Metody řešení',3:'Měření',4:'Kondenzátor a cívka',5:'Přechodové jevy',6:'Střídavý proud',7:'Dioda',8:'Bipolární tranzistor',9:'Unipolární a CMOS',10:'Operační zesilovač',11:'Zdroje'};
+const chl=n=>`<a href="kapitoly/${CHF[n]}.html" target="_blank">kap. ${n} · ${CHN[n]}</a>`;
+const fig=(k,w,h,cap)=>`<figure class="fig" data-sch="${k}" data-size="${w},${h}"${cap?` data-cap="${cap}"`:''}></figure>`;
+const T01=['0','1'];
+const sinPlot=(Um)=>plot({x:[0,2.5],y:[-Um*1.15,Um*1.15],w:520,h:230,xl:'t [s]',yl:'u_{in}(t) [V]',xt:[0,0.5,1,1.5,2,2.5],series:[{pts:rectOut('half',Um,1).inp,c:'sd'}]});
+const wavePlot=(k,Um)=>{const r=rectOut(k,Um,k==='filt'?3:1);return plot({x:[0,2.5],y:[-Um*1.15,Um*1.15],w:520,h:230,xl:'t [s]',yl:'u [V]',xt:[0,0.5,1,1.5,2,2.5],series:[{pts:r.inp,c:'sd'},{pts:r.pts,c:'s0'}]});};
+const WNAME={half:'jednocestný usměrňovač, výstup $u_{z1}$ na odporu $R_{z1}$',filt:'usměrňovač s filtračním kondenzátorem $C_f$ paralelně k $R_{z2}$, výstup $u_{z2}$',lim:'rezistor $R_o$ a dvě antiparalelní diody $D_1$, $D_2$, výstup na diodách',clip:'rezistor $R_o$ a jedna dioda k zemi (anoda na výstupu), výstup na diodě',bridge:'můstkový usměrňovač, výstup na zátěži'};
+const WMAX={half:U=>U-0.7,filt:U=>U-0.7,lim:()=>0.7,clip:()=>0.7,bridge:U=>U-1.4},WMIN={half:()=>0,filt:null,lim:()=>-0.7,clip:U=>-U,bridge:()=>0};
+const WSCH={half:'half',filt:'filt',lim:'lim',clip:null,bridge:null};
+const ROWS4=[[1,1],[0,1],[1,0],[0,0]];
+
+/* ---------- pevné zkoušky (přepsané z fotek) ---------- */
+function wave5(src,parts,Um=5,note=''){const F=[],R=[];let task=`Analyzujte chování obvodů s polovodičovou diodou a vstupním střídavým zdrojem napětím $u_{in}$ (čárkovaný graf). Předpokládejte křemíkovou diodu s VA charakteristikou podle obrázku (otevírá kolem 0,7 V, průraz kolem −120 V). Zakreslete:${note}`;
+  parts.forEach((k,i)=>{const p='ab'[i];task+=`<p><b>${p})</b> ${WNAME[k]}.</p>`+(WSCH[k]?fig(WSCH[k],360,200):'');
+    F.push({l:`${p}) u_max =`,ans:WMAX[k](Um),unit:'V',abs:0.06});if(WMIN[k])F.push({l:`${p}) u_min =`,ans:WMIN[k](Um),unit:'V',abs:0.06});});
+  task+=`<div style="max-width:530px">${sinPlot(Um)}</div>`;
+  let fi=0;parts.forEach((k,i)=>{const n=WMIN[k]?2:1,idx=[...Array(n).keys()].map(j=>fi+j);fi+=n;R.push([`${'ab'[i]}) tvar průběhu zakreslený do grafu`,3],[`${'ab'[i]}) hodnoty v grafu (${WMIN[k]?'max a min':'vrchol'})`,2,idx]);});
+  R.push(['popsané osy, výstup časově sladěný se vstupem',0]);R[R.length-1][1]=11-R.reduce((a,x)=>a+x[1],0);
+  return {t:'Dioda se sinusovým vstupem',src,ch:7,task,fields:F,rub:R,
+   sol:parts.map((k,i)=>`<p><b>${'ab'[i]})</b> ${RDESCX(k,Um)}</p><div style="max-width:530px">${wavePlot(k,Um)}</div>`).join('')};}
+function RDESCX(k,Um){return {half:`Kladná půlvlna nad 0,7 V projde zmenšená o 0,7 V (vrchol ${fmt(Um-0.7,3)} V), záporná je 0. Průraz (−120 V) se při ±${Um} V neuplatní.`,
+  filt:`Kondenzátor se nabije na vrchol ${fmt(Um-0.7,3)} V a mezi vrcholy se pomalu vybíjí přes $R_{z2}$ (exponenciála), výstup už neklesne na nulu.`,
+  lim:'Při $|u_{in}|\\lt0{,}7$ obě diody zavřené, výstup = vstup. Nad 0,7 V vede $D_1$, pod −0,7 V $D_2$: výstup oříznutý na ±0,7 V.',
+  clip:`Kladně ořez na 0,7 V, záporná půlvlna projde celá (min ${fmt(-Um,3)} V).`,bridge:`Obě půlvlny kladně, vrchol ${fmt(Um-1.4,3)} V (dvě diody).`}[k];}
+
+const EX={
+ A:{name:'1/2023 (27. 1. 2023)',make:()=>[
+  {t:'Tranzistorové hradlo',src:'zk. 1/2023 #1',ch:8,task:`Analyzujte obvod, který se chová jako jednoduché dvouvstupové hradlo. $R_A=R_B=R_C=2{,}4\\ \\text{k}\\Omega$, log. 0 = 0 V, log. 1 = 4 až 5 V, $U_{CC}=+5\\ \\text{V}$. Doplňte do tabulky logickou hodnotu výstupu C. Otevřený tranzistor má $U_{BE}\\approx0{,}7\\ \\text{V}$ a $U_{CE}\\approx0{,}2\\ \\text{V}$. Určete napětí $U_C$ a proud přes $R_C$, je-li $U_A=0\\ \\text{V}$, $U_B=5\\ \\text{V}$.`+fig('nor',490,230),
+   fields:[...ROWS4.map(r=>({l:`C pro A=${r[0]}, B=${r[1]}:`,ans:String(1-(r[0]|r[1])),opts:T01})),{l:'U_C =',ans:0.2,unit:'V',abs:0.02},{l:'I_RC =',ans:0.002,unit:'A',tol:0.02}],
+   rub:[['tabulka C (NOR)',4,[0,1,2,3]],['$U_C=0{,}2\\ \\text{V}$ se zdůvodněním (T_B v saturaci)',3,[4]],['$I_{RC}=(5-0{,}2)/2400=2\\ \\text{mA}$',4,[5]]],
+   sol:`<p>Tranzistory paralelně na společném $R_C$ → NOR: C = 1 jen pro A = B = 0. $U_A=0$: $T_A$ zavřený; $U_B=5$: $I_B=(5-0{,}7)/2400=1{,}79\\ \\text{mA}$, $T_B$ v saturaci, $U_C=0{,}2\\ \\text{V}$, $I_{RC}=4{,}8/2400=2\\ \\text{mA}$.</p>`},
+  {t:'RLC v komplexní rovině',src:'zk. 1/2023 #2',ch:6,task:`(a) (5 b) Sériový obvod $R=2\\ \\Omega$, $L=1\\ \\text{H}$, $C=0{,}5\\ \\text{F}$, $u_1=U_1\\sin(\\omega t)$, $U_1=1\\ \\text{V}$, $\\omega=1\\ \\text{rad/s}$. Zapište výraz pro celkovou impedanci v komplexním tvaru a zakreslete fázory $\\hat U_C$ a $\\hat U_1$ do diagramu (proud $\\hat I$ a $\\hat U_1$ jsou v zadání na reálné ose naznačeny). (b) (3 b) Určete rezonanční úhlový kmitočet $\\omega_r$. (c) (3 b) Obvod: $R_1=1\\ \\Omega$ v sérii s větví $R_2=4\\ \\Omega$, $L=1\\ \\text{H}$, $C=0{,}5\\ \\text{F}$, $U_1=10\\ \\text{V}$; určete amplitudu $U_2$ na větvi $R_2LC$ v rezonanci.`,
+   fields:[{l:'Re Z =',ans:2,unit:'Ω',abs:0.01},{l:'Im Z =',ans:-1,unit:'Ω',abs:0.01},{l:'Re U_C =',ans:0.4,unit:'V',abs:0.01},{l:'Im U_C =',ans:-0.8,unit:'V',abs:0.01},{l:'ω_r =',ans:Math.SQRT2,unit:'rad/s',abs:0.01},{l:'U_2 =',ans:8,unit:'V',abs:0.05}],
+   rub:[['(a) $\\hat Z=2-j\\ \\Omega$',3,[0,1]],['(a) fázor $\\hat U_C=0{,}4-0{,}8j$ v diagramu',2,[2,3]],['(b) $\\omega_r=1/\\sqrt{LC}=\\sqrt2$',3,[4]],['(c) $U_2=8\\ \\text{V}$',3,[5]]],
+   sol:`<p>$\\hat Z=2+j(1-2)=2-j$. $\\hat I=1/(2-j)=0{,}4+0{,}2j$, $\\hat U_C=-2j\\hat I=0{,}4-0{,}8j$ (4. kvadrant), $\\hat U_1=1$ na reálné ose. $\\omega_r=1/\\sqrt{0{,}5}=1{,}414$. V rezonanci se $L$ a $C$ vyruší: dělič $R_1$, $R_2$: $U_2=10\\cdot4/5=8\\ \\text{V}$.</p>`},
+  {t:'Proud diodou graficky',src:'zk. 1/2023 #3',ch:7,task:`$R_1=100\\ \\Omega$, $R_2=120\\ \\Omega$, $R_3=400\\ \\Omega$, $U_0=5\\ \\text{V}$. Určete grafickou metodou přibližnou hodnotu proudu $I_D$ diodou, využijte charakteristiku diody. Tip: zjistěte charakteristiku skutečného zdroje, který pro diodu reprezentuje zbytek obvodu.`+fig('dgraf',440,220)+`<div style="max-width:470px">${charTaskPlot()}</div>`,
+   fields:[{l:'U_i =',ans:4,unit:'V',abs:0.02},{l:'R_i =',ans:200,unit:'Ω',tol:0.01},{l:'I_D ≈',ans:opPoint(DLED,4,200).I,unit:'A',tol:0.15,abs:0.0015}],
+   rub:[['$U_i=4\\ \\text{V}$',3,[0]],['$R_i=200\\ \\Omega$',3,[1]],['přímka v grafu a průsečík, $I_D\\approx12\\ \\text{mA}$',5,[2]]],
+   sol:`<p>$U_i=5\\cdot\\frac{400}{500}=4\\ \\text{V}$, $R_i=120+100\\|400=200\\ \\Omega$. Přímka $(4\\ \\text{V};0)$–$(0;20\\ \\text{mA})$, průsečík asi $1{,}5\\ \\text{V}$, $12\\ \\text{mA}$.</p>`},
+  {t:'R-2R s přepínači',src:'zk. 1/2023 #4',ch:10,task:`$R=1\\ \\text{k}\\Omega$ ($2R=2\\ \\text{k}\\Omega$), $U_0=-4\\ \\text{V}$, v klidu jsou všechny přepínače v poloze 0. Určete napětí $U_A$ až $U_F$. (a) S1 v poloze 1, ostatní 0: $U_{out}$? (b) S3 v poloze 1: $U_{out}$? (c) S1 a S4 v poloze 1: $U_{out}$? (vz = virtuální zem)`+fig('lad',680,290),
+   fields:[...'ABCDEF'.split('').map((L,i)=>({l:`U_${L} =`,ans:-4/2**(i+1),unit:'V',abs:1e-4})),{l:'a) U_out =',ans:2,unit:'V',abs:0.01},{l:'b) U_out =',ans:0.5,unit:'V',abs:0.01},{l:'c) U_out =',ans:2.25,unit:'V',abs:0.01}],
+   rub:[['napětí uzlů A–F (půlení)',5,[0,1,2,3,4,5]],['(a) 2 V',2,[6]],['(b) 0,5 V',2,[7]],['(c) 2,25 V',2,[8]]],
+   sol:`<p>Zem i vz jsou 0 V, z každého uzlu je doprava vidět $R$ → napětí se půlí: −2; −1; −0,5; −0,25; −0,125; −0,0625 V. Se ZV $2R$: $U_{out}=-\\sum U_{uzel}$ pro přepínače v poloze 1: (a) 2 V, (b) 0,5 V, (c) 2,25 V.</p>`},
+  wave5('zk. 1/2023 #5',['half','lim'],5,' <span class="muted">(Část a) je na fotce nečitelná, doplněno podle stejné otázky ze zk. 2/2023 a 2025.)</span>')]},
+ B:{name:'2/2023 (3. 2. 2023)',make:()=>[
+  {t:'CMOS hradlo',src:'zk. 2/2023 #1',ch:9,task:`Na obrázku je schéma logického hradla v technologii CMOS. Tranzistory s kolečkem u G jsou PMOS, bez kolečka NMOS. Na $V_{dd}$ je kladný pól zdroje, na GND záporný. Určete funkci hradla, zapište hodnoty výstupu Q (0 nebo 1) pro všechny kombinace A, B.`+fig('cmos',380,300),
+   fields:[...[[0,0],[0,1],[1,0],[1,1]].map(r=>({l:`Q pro A=${r[0]}, B=${r[1]}:`,ans:String(r[0]|r[1]),opts:T01})),{l:'funkce:',ans:'OR',opts:['AND','OR','NAND','NOR']}],
+   rub:[['Q pro 4 kombinace',9,[0,1,2,3]],['funkce pojmenovaná (OR = NOR + invertor)',2,[4]]],
+   sol:'<p>První stupeň: PMOS v sérii, NMOS paralelně → NOR. Za ním invertor → OR. Q = 0 jen pro A = B = 0.</p>'},
+  {t:'D/A převodník R-2R',src:'zk. 2/2023 #2',ch:10,task:`Analyzujte činnost D/A převodníku. Zjistěte výstupní napětí $u_{out}$ při vstupních napětích $u_{b0}=0\\ \\text{V}$, $u_{b1}=1\\ \\text{V}$, $u_{b2}=1\\ \\text{V}$. $R=1\\ \\Omega$ ($2R=2\\ \\Omega$). Symbol 0 označuje připojení k zemi.`+fig('lad3',360,230),
+   fields:[{l:'u_out =',ans:0.75,unit:'V',abs:0.005}],rub:[['postup (Thévenin uzel po uzlu nebo superpozice)',6],['$u_{out}=0{,}75\\ \\text{V}$',5,[0]]],
+   sol:'<p>Uzel po uzlu: $\\frac{u_{b0}}{2}$ → $\\frac{u_{b0}}4+\\frac{u_{b1}}2$ → $u_{out}=\\frac{u_{b0}}8+\\frac{u_{b1}}4+\\frac{u_{b2}}2=0+0{,}25+0{,}5=0{,}75\\ \\text{V}$.</p>'},
+  {t:'Přechodový děj RC',src:'zk. 2/2023 #3',ch:5,task:`$R=1\\ \\Omega$, $C=1\\ \\text{F}$, $U_0=1\\ \\text{V}$, $u_C(0)=0$. V čase $t=0$ sepne spínač S. Sestavte diferenciální rovnici ve tvaru $f(u_C',u_C)=0$ (neřešte analyticky). Zakreslete $u_C(t)$, je-li $U_0$ série obdélníkových impulzů (1 V v intervalech 0–1, 2–3, …, jinak 0) a určete přibližně $u_C(1\\ \\text{s})$ a $u_C(2\\ \\text{s})$.`+fig('rcpulse',420,210),
+   fields:[{l:'rovnice:',ans:"u′C + uC − u0 = 0",opts:["u′C + uC − u0 = 0","u′C − uC + u0 = 0","u′C + uC = 0","uC = u0·e^(−t)"]},{l:'u_C(1 s) =',ans:1-Math.exp(-1),unit:'V',abs:0.02},{l:'u_C(2 s) =',ans:(1-Math.exp(-1))*Math.exp(-1),unit:'V',abs:0.02}],
+   rub:[['rovnice $u_C\'+u_C-u_0=0$',4,[0]],['graf: exponenciály, start úseku = konec předchozího',3],['$u_C(1)\\approx0{,}63\\ \\text{V}$',2,[1]],['$u_C(2)\\approx0{,}23\\ \\text{V}$',2,[2]]],
+   sol:`<p>$u_0=Ri+u_C$, $i=Cu_C'$ → $u_C'+u_C-u_0=0$. $\\tau=1\\ \\text{s}$: $u_C(1)=1-e^{-1}=0{,}632$, $u_C(2)=0{,}632e^{-1}=0{,}233\\ \\text{V}$, dál 0,72; 0,26; 0,73…</p><div style="max-width:530px">${(()=>{const r=sqSim(1,1,5.5);return plot({x:[0,5.5],y:[-0.05,1.1],w:520,h:230,xl:'t [s]',yl:'u [V]',series:[{pts:sqInput(1,5.5),c:'sd'},{pts:r.pts,c:'s0'}]});})()}</div>`},
+  {t:'RC v komplexní rovině',src:'zk. 2/2023 #4',ch:6,task:`$u(t)=U\\sin(\\omega_1t)$, $R=1\\ \\Omega$, $C=1\\ \\text{F}$, $U=2\\ \\text{V}$, $\\omega_1=1\\ \\text{rad/s}$. Určete fázory $\\hat I$, $\\hat U_C$ (a $\\hat U_R$) a zakreslete je. Zapište $i(t)$ a $u_C(t)$. Porovnejte amplitudu $U_{C0}$ pro $\\omega_1$ a $\\omega_2=100\\ \\text{rad/s}$.`+fig('rcac',380,210),
+   fields:[{l:'Re I =',ans:1,unit:'A',abs:0.01},{l:'Im I =',ans:1,unit:'A',abs:0.01},{l:'Re U_C =',ans:1,unit:'V',abs:0.01},{l:'Im U_C =',ans:-1,unit:'V',abs:0.01},{l:'U_C0(ω₁) ? U_C0(ω₂)',ans:'>',opts:['>','<','=']}],
+   rub:[['$\\hat I=1+j$',3,[0,1]],['$\\hat U_C=1-j$ a fázorový diagram',3,[2,3]],['$i(t)=1{,}41\\sin(t+\\pi/4)$, $u_C(t)=1{,}41\\sin(t-\\pi/4)$',2],['porovnání pro $\\omega_2$',3,[4]]],
+   sol:'<p>$\\hat Z=1-j$, $\\hat I=2/(1-j)=1+j$, $\\hat U_C=-j\\hat I=1-j$, $\\hat U_R=1+j$. Při $\\omega_2=100$ je $X_C=0{,}01\\ \\Omega$, skoro celé napětí je na R: $U_{C0}(\\omega_1)>U_{C0}(\\omega_2)$.</p>'},
+  wave5('zk. 2/2023 #5',['half','filt'],5)]},
+ C:{name:'2025',make:()=>[
+  {t:'Dělič pro měřicí přístroj',src:'zk. 2025 #1',ch:3,task:`Načrtněte zapojení a určete $R_1$ a $R_2$ pro připojení měřicího přístroje. Vstupní napětí zapojení je 0–20 V, měřicí rozsah přístroje 0–200 mV. Vnitřní odpor přístroje zanedbejte. Vnitřní (vstupní) odpor celého zapojení je 10 MΩ.`,
+   fields:[{l:'R_1 =',ans:9.9e6,unit:'Ω'},{l:'R_2 =',ans:1e5,unit:'Ω'}],rub:[['náčrt: dělič, přístroj paralelně k $R_2$',3],['$R_1=9{,}9\\ \\text{M}\\Omega$',4,[0]],['$R_2=100\\ \\text{k}\\Omega$',4,[1]]],
+   sol:'<p>Poměr $0{,}2/20=1/100$, $R_1+R_2=10\\ \\text{M}\\Omega$ → $R_2=100\\ \\text{k}\\Omega$, $R_1=9{,}9\\ \\text{M}\\Omega$.</p>'+fig('meter',420,220)},
+  {t:'RL v komplexní rovině',src:'zk. 2025 #2',ch:6,task:`Stejná otázka jako zk. 2/2023 #4, místo kondenzátoru cívka: $R=2\\ \\Omega$, $L=2\\ \\text{H}$, $U=2\\ \\text{V}$, $\\omega_1=1\\ \\text{rad/s}$. Určete $\\hat I$, $\\hat U_L$, zakreslete fázory, zapište časové průběhy a porovnejte $U_{L0}$ pro $\\omega_1$ a $\\omega_2=100\\ \\text{rad/s}$. <span class="muted">(Přesné znění 2025 #2 máme jen zčásti, odpovídá recyklované otázce z 2/2023.)</span>`,
+   fields:[{l:'Re I =',ans:0.5,unit:'A',abs:0.01},{l:'Im I =',ans:-0.5,unit:'A',abs:0.01},{l:'Re U_L =',ans:1,unit:'V',abs:0.01},{l:'Im U_L =',ans:1,unit:'V',abs:0.01},{l:'U_L0(ω₁) ? U_L0(ω₂)',ans:'<',opts:['>','<','=']}],
+   rub:[['$\\hat I=0{,}5-0{,}5j$',3,[0,1]],['$\\hat U_L=1+j$ a diagram',3,[2,3]],['časové průběhy',2],['porovnání pro $\\omega_2$',3,[4]]],
+   sol:'<p>$\\hat Z=2+2j$, $\\hat I=2/(2+2j)=0{,}5-0{,}5j$, $\\hat U_L=2j\\hat I=1+j$, $\\hat U_R=1-j$. Při $\\omega_2=100$ je $X_L=200\\ \\Omega$, skoro vše na cívce: $U_{L0}(\\omega_1)\\lt U_{L0}(\\omega_2)$.</p>'},
+  {t:'PNP tranzistor s přepínačem',src:'zk. 2025 #3',ch:8,task:`Určete proud $I_E$ pro případ, kdy (a) přepínač je v horní poloze ($R_B$ spojen s $R_1$) a (b) ve spodní poloze ($R_B$ spojen s $R_2$). Tranzistor BC556 (výstupní charakteristiky v grafu, absolutní hodnoty), $U_{CC}=10\\ \\text{V}$, úbytek BE otevřeného tranzistoru 0,9 V, $I_{CES}=4\\ \\text{nA}$, $R_L=200\\ \\Omega$, $R_B=20\\ \\text{k}\\Omega$, $R_1=R_2=6\\ \\text{k}\\Omega$.`+fig('pnp',460,260)+`<div style="max-width:530px">${plot({x:[0,20],y:[0,50],w:520,h:280,xl:'|U_{CE}| [V]',yl:'|I_{C}| [mA]',xt:[0,2,4,6,8,10,12,14,16,18,20],yt:[0,5,10,15,20,25,30,35,40,45,50],series:bcCurves(20),labels:bcLabels(20)})}</div>`,
+   fields:[{l:'a) I_E =',ans:4e-9,unit:'A',tol:0.01},{l:'b) I_B =',ans:350e-6,unit:'A',tol:0.02},{l:'b) I_E ≈',ans:(bcOp(350,10,200).I+0.35)/1000,unit:'A',tol:0.1,abs:0.003}],
+   rub:[['(a) zavřený, $I_E=I_{CES}=4\\ \\text{nA}$',4,[0]],['(b) $I_B=9{,}1/26\\ \\text{k}=350\\ \\mu\\text{A}$',3,[1]],['(b) zatěžovací přímka, průsečík, $I_E\\approx35\\ \\text{mA}$',4,[2]]],
+   sol:'<p>(a) Báze přes $R_1$ na $+U_{CC}$ = potenciál emitoru → zavřený, $I_E=4\\ \\text{nA}$. (b) $I_B=(10-0{,}9)/(20+6)\\ \\text{k}=350\\ \\mu\\text{A}$. Přímka $(10\\ \\text{V};0)$–$(0;50\\ \\text{mA})$ protne křivku 350 µA u $|U_{CE}|\\approx3\\ \\text{V}$, $I_C\\approx34\\ \\text{mA}$, $I_E\\approx35\\ \\text{mA}$ (odečteno z grafu).</p>'},
+  {t:'Kaskáda OZ',src:'zk. 2025 #4',ch:10,task:`$R=1000\\ \\Omega$, $U_{in}=9\\ \\text{V}$. (a) Určete $U_{out}$. (b) Určete přenos $U_{out}/U_{in}$. (vz = virtuální zem)`+fig('kask',540,240),
+   fields:[{l:'U_x =',ans:-12,unit:'V',abs:0.02},{l:'U_out =',ans:12,unit:'V',abs:0.02},{l:'přenos =',ans:4/3,unit:'',abs:0.01}],
+   rub:[['$U_x=-U_{out}$ (druhý stupeň invertor)',3,[0]],['KZ ve vz prvního OZ se třemi proudy',2],['$U_{out}=12\\ \\text{V}$',3,[1]],['přenos 4/3',3,[2]]],
+   sol:'<p>$U_x=-U_{out}$. $\\frac{U_{in}}R+\\frac{U_x}R+\\frac{U_{out}}{4R}=0$ → $U_{in}=\\frac34U_{out}$ → $U_{out}=12\\ \\text{V}$, přenos $4/3$.</p>'},
+  wave5('zk. 2025 #5',['half','lim'],5)]},
+ D:{name:'2021 (přepis studenta)',make:()=>{const a=EX.A.make(),b=EX.B.make();return [
+  {...a[2],src:'zk. 2021 #1 (stejný obvod jako 1/2023 #3)'},
+  {...b[2],src:'zk. 2021 #2'},
+  {t:'Sčítačka s OZ',src:'zk. 2021 #3',ch:10,task:`Určete hodnoty rezistorů $R_1$, $R_2$, $R_3$ tak, aby platilo $U_{out}=5u_1+2u_2+u_3$. $R=1000\\ \\Omega$. Zapojení: invertující sčítačka (vstupy přes $R_1$, $R_2$, $R_3$, zpětná vazba $R$) a za ní invertor se dvěma rezistory $R$.`+fig('sum',520,180),
+   fields:[{l:'R_1 =',ans:200,unit:'Ω'},{l:'R_2 =',ans:500,unit:'Ω'},{l:'R_3 =',ans:1000,unit:'Ω'}],
+   rub:[['princip: sčítačka dává $-\\sum\\frac{R}{R_i}u_i$, invertor otočí znaménko',2],['$R_1=R/5=200\\ \\Omega$',3,[0]],['$R_2=R/2=500\\ \\Omega$',3,[1]],['$R_3=R=1000\\ \\Omega$',3,[2]]],
+   sol:'<p>Za sčítačkou je $U_x=-\\left(\\frac{R}{R_1}u_1+\\frac{R}{R_2}u_2+\\frac{R}{R_3}u_3\\right)$, invertor s poměrem 1 dá $U_{out}=-U_x$. Váha $k_i=R/R_i$ → $R_i=R/k_i$: $R_1=200\\ \\Omega$, $R_2=500\\ \\Omega$, $R_3=1000\\ \\Omega$.</p>'},
+  {...rGate({kind:'NAND',R:2200,A:5,B:5}),src:'zk. 2021 #4 (TTL hradlo; hodnoty R v přepisu nečitelné, zadání je zjednodušené)'},
+  {...rGate({kind:'dOR',R:2150,A:5,B:0}),src:'zk. 2021 #5'}];}},
+ E:{name:'2020 (skupina B)',make:()=>{const b=EX.B.make();const U0=6,R1=100,R2=82,R3=300,Ui=U0*R3/(R1+R3),Ri=R2+R1*R3/(R1+R3),op=opPoint(DLED,Ui,Ri);return [
+  {t:'LED graficky',src:'zk. 2020 #1',ch:7,task:`Zdroj $U_0=${U0}\\ \\text{V}$ přes $R_1=${R1}\\ \\Omega$ napájí paralelní větve $R_3=${R3}\\ \\Omega$ a ($R_2=${R2}\\ \\Omega$ v sérii s LED). Náhradou podle Théveninovy věty určete $U_i$ a $R_i$ a graficky pracovní bod LED (charakteristika v grafu).<div style="max-width:470px">${charTaskPlot()}</div><p class="muted">Původní hodnoty z roku 2020 nemáme celé, obvod a postup odpovídají zadání.</p>`,
+   fields:[{l:'U_i =',ans:Ui,unit:'V',abs:0.03},{l:'R_i =',ans:Ri,unit:'Ω',tol:0.02},{l:'I_D ≈',ans:op.I,unit:'A',tol:0.15,abs:0.0015}],
+   rub:[['$U_i$',3,[0]],['$R_i$',3,[1]],['zatěžovací přímka a průsečík',5,[2]]],
+   sol:`<p>$U_i=${U0}\\cdot\\frac{${R3}}{${R1+R3}}=${tx(Ui,3)}\\ \\text{V}$, $R_i=${R2}+${R1}\\|${R3}=${tx(Ri,4)}\\ \\Omega$. Přímka $(${tx(Ui,3)};0)$–$(0;${tx(Ui/Ri*1000,3)}\\ \\text{mA})$, průsečík $U_D\\approx${tx(op.U,2)}\\ \\text{V}$, $I_D\\approx${tx(op.I*1000,3)}\\ \\text{mA}$.</p>`},
+  {...rGate({kind:'NAND',R:2200,A:5,B:0}),src:'zk. 2020 #3 (NAND se spínačem)'},
+  {t:'Impedance a rezonance',src:'zk. 2020 #4',ch:6,task:`Sériově je zapojena paralelní kombinace $R_1\\|L$, kondenzátor $C$ a rezistor $R_2$. $R_1=2\\ \\Omega$, $L=1\\ \\text{H}$, $C=1\\ \\text{F}$, $R_2=1\\ \\Omega$. (a) Určete impedanci $\\hat Z$ pro $\\omega=1\\ \\text{rad/s}$. (b) Určete rezonanční kmitočet $\\omega_r$ (Im $\\hat Z=0$).`,
+   fields:[{l:'Re Z =',ans:1.4,unit:'Ω',abs:0.01},{l:'Im Z =',ans:-0.2,unit:'Ω',abs:0.01},{l:'ω_r =',ans:2/Math.sqrt(3),unit:'rad/s',abs:0.01}],
+   rub:[['$R_1\\|j\\omega L=0{,}4+0{,}8j$',3],['$\\hat Z=1{,}4-0{,}2j$',3,[0,1]],['podmínka Im $\\hat Z=0$ a $\\omega_r=2/\\sqrt3\\approx1{,}155$',5,[2]]],
+   sol:'<p>(a) $\\frac{R_1\\cdot j\\omega L}{R_1+j\\omega L}=\\frac{2j}{2+j}=\\frac{2j(2-j)}{5}=0{,}4+0{,}8j$; $\\hat Z=0{,}4+0{,}8j-j+1=1{,}4-0{,}2j\\ \\Omega$.<br>(b) Im části $R_1\\|L$ je $\\frac{\\omega LR_1^2}{R_1^2+\\omega^2L^2}=\\frac{4\\omega}{4+\\omega^2}$, musí se rovnat $\\frac1{\\omega C}=\\frac1\\omega$: $4\\omega^2=4+\\omega^2$ → $\\omega_r=2/\\sqrt3\\approx1{,}155\\ \\text{rad/s}$.</p>'},
+  {...rGate({kind:'dAND',R:800,A:0,B:5}),src:'zk. 2020 #6'},
+  {...b[2],src:'zk. 2020 #7 (stejné jako 2/2023 #3)'}];}}
+};
+
+/* zkoušky přepsané z fotek ve fitcheats (6_final_exam/past_questions/17-18 a 15-16) */
+EX.F={name:'2017/18 (2. opravný 1. 2. 2018)',mins:100,make:()=>{const c=EX.C.make();const op=opPoint(DLED,3,200);return [
+  {t:'Most s diodou graficky',src:'zk. 2017/18 #1',ch:2,max:7,task:`$R_1=200\\ \\Omega$, $R_2=100\\ \\Omega$, $R_3=500\\ \\Omega$, $R_4=100\\ \\Omega$, $U_1=4\\ \\text{V}$, $U_2=1\\ \\text{V}$. Určete přibližnou hodnotu proudu $I_D$ diodou. Využijte charakteristiku diody, doporučený postup je Théveninova věta.`+fig('bridge17',420,210)+`<div style="max-width:470px">${charTaskPlot()}</div><p class="muted">Originální graf (Obr. 1b) na fotce chybí, použitá je charakteristika ze zk. 1/2023.</p>`,
+   fields:[{l:'U_i =',ans:3,unit:'V',abs:0.02},{l:'R_i =',ans:200,unit:'Ω',tol:0.01},{l:'I_D ≈',ans:op.I,unit:'A',tol:0.15,abs:0.0015}],
+   rub:[['$U_i=U_1-I_x(R_1+R_2)=3\\ \\text{V}$',2,[0]],['$R_i=300\\|600=200\\ \\Omega$',2,[1]],['přímka a průsečík',3,[2]]],
+   sol:`<p>Bez diody: $I_x=\\frac{4-1}{900}=\\frac1{300}\\ \\text{A}$, $U_i=U_{AB}=4-\\frac{300}{300}=3\\ \\text{V}$. Zdroje zkratovat: $R_i=(R_1+R_2)\\|(R_3+R_4)=300\\|600=200\\ \\Omega$. Přímka $(3\\ \\text{V};0)$–$(0;15\\ \\text{mA})$, průsečík asi $${tx(op.U,2)}\\ \\text{V}$, $${tx(op.I*1000,3)}\\ \\text{mA}$. Pozor: 15 mA je proud nakrátko, ne $I_D$ (přesně tuhle chybu udělal student na fotce).</p>`},
+  {...c[2],src:'zk. 2017/18 #2 (stejná otázka jako 2025 #3)',max:7,rub:[['(a) $I_E=I_{CES}=4\\ \\text{nA}$',2,[0]],['(b) $I_B=350\\ \\mu\\text{A}$',2,[1]],['(b) přímka a průsečík',3,[2]]]},
+  {t:'TTL hradlo se zátěží',src:'zk. 2017/18 #3',ch:8,max:7,task:`Logické hradlo TTL (NAND: víceemitorový T1, T2, totem-pole T3 + D + T4, $R_1=4\\ \\text{k}\\Omega$, $R_2=1{,}6\\ \\text{k}\\Omega$, $R_3=1\\ \\text{k}\\Omega$, $R_4=130\\ \\Omega$), vstup A je připojen na $U_{CC}=5\\ \\text{V}$. Mezi $U_{CC}$ a výstup Y je připojen odpor $R_Z=240\\ \\Omega$. Určete stavy tranzistorů T1–T4 (O = otevřen, prochází proud C–E; Z = uzavřen) a proud $I_{RZ}$. Otevřený tranzistor má $U_{CE}\\approx0{,}2\\ \\text{V}$.`,
+   fields:[...['T1','T2','T3','T4'].map((n,i)=>({l:n+':',ans:['Z','O','Z','O'][i],opts:['O','Z']})),{l:'I_RZ =',ans:4.8/240,unit:'A',tol:0.02}],
+   rub:[['stavy T1–T4',4,[0,1,2,3]],['$I_{RZ}=(5-0{,}2)/240=20\\ \\text{mA}$',3,[4]]],
+   sol:'<p>Vstup v log. 1: přechod B-E tranzistoru T1 je zavřený, proud z $R_1$ teče přes přechod B-C do báze T2 (T1 v inverzním režimu, mezi C a E v obvyklém směru nic neteče: Z). T2 otevřen, z jeho emitoru dostane proud báze T4 → T4 otevřen, výstup Y = 0,2 V. Kolektor T2 je nízko, T3 nemá proud do báze → Z. Odpor $R_Z$ je mezi $U_{CC}$ a výstupem v log. 0: $I_{RZ}=\\frac{5-0{,}2}{240}=20\\ \\text{mA}$ (teče do T4).</p>'},
+  {...EX.A.make()[1],src:'zk. 2017/18 #4 (jako 1/2023 #2, ale $U_1=1$ V)',max:7,task:`(a) (3 b) Sériový obvod $R=2\\ \\Omega$, $L=1\\ \\text{H}$, $C=0{,}5\\ \\text{F}$, $u_1=U_1\\sin(\\omega t)$, $U_1=1\\ \\text{V}$, $\\omega=1\\ \\text{rad/s}$. Zapište výraz pro celkovou impedanci v komplexním tvaru a zakreslete fázory $\\hat U_C$ a $\\hat U_L$. (b) (2 b) Určete $\\omega_r$. (c) (2 b) $R_1=1\\ \\Omega$ v sérii s větví $R_2=4\\ \\Omega$, $L$, $C$, $U_1=1\\ \\text{V}$: amplituda $U_2$ na větvi v rezonanci?`,
+   fields:[{l:'Re Z =',ans:2,unit:'Ω',abs:0.01},{l:'Im Z =',ans:-1,unit:'Ω',abs:0.01},{l:'Re U_L =',ans:-0.2,unit:'V',abs:0.01},{l:'Im U_L =',ans:0.4,unit:'V',abs:0.01},{l:'ω_r =',ans:Math.SQRT2,unit:'rad/s',abs:0.01},{l:'U_2 =',ans:0.8,unit:'V',abs:0.01}],
+   rub:[['(a) $\\hat Z=2-j$',2,[0,1]],['(a) fázory $\\hat U_C=0{,}4-0{,}8j$, $\\hat U_L=-0{,}2+0{,}4j$',1,[2,3]],['(b) $\\omega_r=\\sqrt2$',2,[4]],['(c) $U_2=0{,}8\\ \\text{V}$',2,[5]]],
+   sol:'<p>$\\hat Z=2+j(1-2)=2-j$, $\\hat I=\\frac1{2-j}=0{,}4+0{,}2j$. $\\hat U_L=j\\hat I=-0{,}2+0{,}4j$ (2. kvadrant), $\\hat U_C=-2j\\hat I=0{,}4-0{,}8j$ (4. kvadrant), opačné směry. $\\omega_r=1/\\sqrt{LC}=\\sqrt2$. V rezonanci se $L$ a $C$ ve větvi vyruší, zbývá dělič: $U_2=1\\cdot\\frac4{1+4}=0{,}8\\ \\text{V}$ (napětí celé větve $R_2LC$ = napětí na $R_2$).</p>'},
+  {t:'Sčítačka s OZ',src:'zk. 2017/18 #5',ch:10,max:7,task:`Vypočtěte $R_1$, $R_2$, $R_3$ tak, aby obvod měl na výstupu $u_{out}=10u_1+5u_2+2u_3$. Uvažujte $R=1\\ \\text{k}\\Omega$.`+fig('sum',520,180),
+   fields:[{l:'R_1 =',ans:100,unit:'Ω'},{l:'R_2 =',ans:200,unit:'Ω'},{l:'R_3 =',ans:500,unit:'Ω'}],
+   rub:[['princip (sčítačka + invertor)',1],['$R_1=100\\ \\Omega$',2,[0]],['$R_2=200\\ \\Omega$',2,[1]],['$R_3=500\\ \\Omega$',2,[2]]],
+   sol:'<p>$u_x=-R\\sum u_i/R_i$, invertor: $u_{out}=-u_x$. Váha $=R/R_i$ → $R_i=R/\\text{váha}$: 1000/10 = 100 Ω, 1000/5 = 200 Ω, 1000/2 = 500 Ω.</p>'},
+  {t:'CMOS hradlo',src:'zk. 2017/18 #6',ch:9,max:7,task:`Schéma logického hradla v technologii CMOS (kolečko u gatu = PMOS). Určete funkci hradla, zapište Q pro všechny kombinace A, B.`+fig('cmosand',380,300),
+   fields:[...[[0,0],[0,1],[1,0],[1,1]].map(r=>({l:`Q pro A=${r[0]}, B=${r[1]}:`,ans:String(r[0]&r[1]),opts:T01})),{l:'funkce:',ans:'AND',opts:['AND','OR','NAND','NOR']}],
+   rub:[['Q pro 4 kombinace',5,[0,1,2,3]],['funkce AND (NAND + invertor)',2,[4]]],
+   sol:'<p>První stupeň: PMOS paralelně, NMOS v sérii → NAND (X = 0 jen pro A = B = 1). Za ním invertor (Q5, Q6) → AND. Student na fotce to má správně.</p>'},
+  {t:'Přechodový děj RC, $\\tau=0{,}1$ s',src:'zk. 2017/18 #7',ch:5,max:6,task:`$u_C(0)=0$, $R=1\\ \\Omega$, $C=0{,}1\\ \\text{F}$, $U_0=1\\ \\text{V}$, $U_0$ je série obdélníkových impulzů (1 V v intervalech 0–1, 2–3, … s). Sestavte rovnici $f(u_C',u_C)=0$ a zakreslete $u_C(t)$. Kolik je přibližně $u_C(1\\ \\text{s})$ a $u_C(2\\ \\text{s})$?`+fig('rcp01',420,210),
+   fields:[{l:'rovnice:',ans:'0,1·u′C + uC − u0 = 0',opts:['0,1·u′C + uC − u0 = 0','u′C/0,1 + uC = 0','0,1·u′C − uC + u0 = 0','10 + u′C = 0']},{l:'u_C(1 s) ≈',ans:1,unit:'V',abs:0.02},{l:'u_C(2 s) ≈',ans:0,unit:'V',abs:0.02}],
+   rub:[['rovnice',3,[0]],['graf: skoro obdélník se zaoblenými hranami ($5\\tau=0{,}5\\ \\text{s}$)',2],['hodnoty',1,[1,2]]],
+   sol:`<p>$u_0=Ri+u_C$, $i=Cu_C'$ → $0{,}1u_C'+u_C-u_0=0$. $\\tau=0{,}1\\ \\text{s}$, za $0{,}5\\ \\text{s}$ je nabito na 99 %: průběh kopíruje impulzy se zaoblenými hranami, $u_C(1)\\approx1$, $u_C(2)\\approx0$.</p><div style="max-width:530px">${(()=>{const r=sqSim(0.1,1,5.5);return plot({x:[0,5.5],y:[-0.05,1.1],w:520,h:230,xl:'t [s]',yl:'u [V]',series:[{pts:sqInput(1,5.5),c:'sd'},{pts:r.pts,c:'s0'}]});})()}</div>`},
+  {t:'D/A převodník R-2R',src:'zk. 2017/18 #8',ch:10,max:7,task:`Zjistěte výstupní napětí $u_{out}$ při $u_{b0}=0\\ \\text{V}$, $u_{b1}=0\\ \\text{V}$, $u_{b2}=4\\ \\text{V}$. $R=10\\ \\Omega$.`+fig('lad3',360,230),
+   fields:[{l:'u_out =',ans:2,unit:'V',abs:0.01}],rub:[['postup',3],['$u_{out}=2\\ \\text{V}$',4,[0]]],
+   sol:'<p>$u_{out}=\\frac{4u_{b2}+2u_{b1}+u_{b0}}8=\\frac{16}8=2\\ \\text{V}$ (kód 100 s $U_{ref}=4\\ \\text{V}$: $4\\cdot4/8$). Na $R$ nezáleží.</p>'}];}};
+EX.H={name:'2015/16 předtermín (výběr 8 otázek)',mins:70,make:()=>{const op=opPoint(DLED,3,60);return [
+  {t:'Dioda graficky',src:'zk. 2015/16 #2',ch:7,max:6,task:`$R_1=150\\ \\Omega$, $R_2=100\\ \\Omega$, $U=7{,}5\\ \\text{V}$. Určete grafickou metodou proud $i_D$ diodou (Théveninova věta).`+fig('d1516',340,200)+`<div style="max-width:470px">${charTaskPlot()}</div><p class="muted">Charakteristika z originálu není čitelná, použitá je ze zk. 1/2023.</p>`,
+   fields:[{l:'U_i =',ans:3,unit:'V',abs:0.02},{l:'R_i =',ans:60,unit:'Ω',tol:0.01},{l:'i_D ≈',ans:op.I,unit:'A',tol:0.15,abs:0.002}],
+   rub:[['$U_i=3\\ \\text{V}$',2,[0]],['$R_i=60\\ \\Omega$',2,[1]],['průsečík',2,[2]]],
+   sol:`<p>$U_i=7{,}5\\cdot\\frac{100}{250}=3\\ \\text{V}$, $R_i=150\\|100=60\\ \\Omega$. Přímka $(3;0)$–$(0;50\\ \\text{mA})$, průsečík asi $${tx(op.I*1000,3)}\\ \\text{mA}$.</p>`},
+  {t:'Rezonance RLC',src:'zk. 2015/16 #5',ch:6,max:6,task:`Sériový obvod $R=10\\ \\Omega$, $L=100\\ \\text{H}$, $C=10^{-4}\\ \\text{F}$, $u=U\\sin(\\omega t)$, $U=1\\ \\text{V}$. (a) Impedance v komplexním tvaru. (b) Rezonanční $\\omega_r$. (c) Amplituda $U_C$ při $\\omega_r$. (d) Jak se $U_C$ změní pro $R=1\\ \\Omega$?`+fig('rlc1516',360,200)+'<p class="muted">Exponent u C je na fotce hůř čitelný.</p>',
+   fields:[{l:'ω_r =',ans:10,unit:'rad/s',abs:0.01},{l:'U_C =',ans:100,unit:'V',tol:0.01},{l:'U_C (R=1 Ω) =',ans:1000,unit:'V',tol:0.01}],
+   rub:[['(a) $\\hat Z=R+j(\\omega L-\\frac1{\\omega C})$',2],['(b) $\\omega_r=10$',2,[0]],['(c) 100 V',1,[1]],['(d) 1000 V, 10×',1,[2]]],
+   sol:'<p>$\\omega_r=1/\\sqrt{100\\cdot10^{-4}}=10\\ \\text{rad/s}$. V rezonanci $\\hat Z=R$, $I=0{,}1\\ \\text{A}$, $X_C=\\frac1{10\\cdot10^{-4}}=1000\\ \\Omega$, $U_C=100\\ \\text{V}$. Pro $R=1$: $I=1\\ \\text{A}$, $U_C=1000\\ \\text{V}$.</p>'},
+  {t:'Váhový D/A převodník',src:'zk. 2015/16 #6',ch:10,max:2,task:'Odvoďte z I. KZ výstup sčítačky ($u_0=-R_0\\sum u_i/R_i$) a určete $u_0$ převodníku: rezistory $R$, $2R$, $4R$, …, $64R$ se spínači $S_1$–$S_7$ na $U_{REF}=-100\\ \\text{V}$, ve zpětné vazbě $R_0=R$. Sepnuty jsou $S_1$ ($R$) a $S_3$ ($4R$).',
+   fields:[{l:'u_0 =',ans:125,unit:'V',abs:0.1}],rub:[['odvození a výsledek',2,[0]]],
+   sol:'<p>$u_0=-R\\left(\\frac{-100}{R}+\\frac{-100}{4R}\\right)=100+25=125\\ \\text{V}$ (ideální OZ; reálný by byl omezen napájením).</p>'},
+  {t:'OZ se zpětnovazebním děličem',src:'zk. 2015/16 #7',ch:10,max:6,task:'Součtový člen: OZ se vstupy $u_1$ a $u_\\beta$ přes $R$, ZV $R$ → $u_2$, za ním invertor ($R$, $R$) → $u_3$. Zesilovací člen: OZ s $R_1=R$ na vstupu a $2R$ ve ZV → $u_4$, další stejný stupeň → $u_5$. Zpětná vazba: potenciometrický dělič $u_\\beta=\\beta u_5$. $u_1=0{,}3\\ \\text{V}$, $R=1000\\ \\Omega$, $A=-\\infty$. Určete $u_5$ pro $\\beta=0{,}125$.',
+   fields:[{l:'u_3 = ? (vzorec)',ans:'u1 + uβ',opts:['u1 + uβ','−(u1 + uβ)','u1 − uβ']},{l:'u_5 =',ans:2.4,unit:'V',abs:0.01}],
+   rub:[['$u_2$, $u_3$',2,[0]],['$u_5=4u_3$, $u_\\beta=\\beta u_5$',2],['$u_5=2{,}4\\ \\text{V}$',2,[1]]],
+   sol:'<p>$u_2=-(u_1+u_\\beta)$, $u_3=u_1+u_\\beta$, $u_4=-2u_3$, $u_5=4u_3$. S $u_\\beta=\\beta u_5$: $u_5=\\frac{4u_1}{1-4\\beta}=\\frac{1{,}2}{0{,}5}=2{,}4\\ \\text{V}$.</p>'},
+  {t:'Návrh C z průběhu',src:'zk. 2015/16 #10',ch:5,max:3,task:'$u_C(0)=0$, $R=2\\ \\Omega$, $U_0=4\\ \\text{V}$. V $t=0$ sepne spínač. Sestavte rovnici a určete C tak, aby $u_C(t)=4(1-e^{-0{,}5t})$.'+fig('rcpulse',420,210),
+   fields:[{l:'C =',ans:1,unit:'F',abs:0.01}],rub:[['rovnice $2Cu_C\'+u_C=4$',1],['$C=1\\ \\text{F}$',2,[0]]],
+   sol:'<p>$RCu_C\'+u_C=U_0$, řešení $u_C=U_0(1-e^{-t/RC})$; $RC=1/0{,}5=2$ → $C=1\\ \\text{F}$.</p>'},
+  {t:'RC v komplexní rovině',src:'zk. 2015/16 #11',ch:6,max:2,task:'$u(t)=U\\sin(\\omega t)$, $R=2\\ \\Omega$, $C=1\\ \\text{F}$, $U=10\\ \\text{V}$, $\\omega=1\\ \\text{rad/s}$. Určete ustálené amplitudy $I$, $U_R$, $U_C$.'+fig('rcac',380,210),
+   fields:[{l:'I =',ans:Math.sqrt(20),unit:'A',tol:0.01},{l:'U_R =',ans:2*Math.sqrt(20),unit:'V',tol:0.01},{l:'U_C =',ans:Math.sqrt(20),unit:'V',tol:0.01}],
+   rub:[['amplitudy',2,[0,1,2]]],
+   sol:'<p>$\\hat Z=2-j$, $\\hat I=\\frac{10}{2-j}=4+2j$, $|\\hat I|=\\sqrt{20}=4{,}47\\ \\text{A}$; $\\hat U_R=8+4j$ (8,94 V), $\\hat U_C=-j\\hat I=2-4j$ (4,47 V). Pozor: amplituda je absolutní hodnota fázoru, ne reálná část.</p>'},
+  {t:'Thévenin v komplexním tvaru',src:'zk. 2015/16 #12',ch:6,max:2,task:'$R_1=R_2=4\\ \\Omega$, $L_1=L_2=1\\ \\text{H}$, $u_1=80\\sin(\\omega t)$ V, $u_2=12\\sin(\\omega t)$ V, $\\omega=1\\ \\text{rad/s}$. Větev $R_1L_1$ s $u_1$ a větev $R_2L_2$ s $u_2$ jsou připojeny k uzlům A-B, kde je kondenzátor C. Určete $\\hat Z_i$ a $\\hat U_i$ náhradního zdroje pro C (orientace zdrojů podle obrázku, smyčkový proud $I_x=\\frac{u_1-u_2}{Z_1+Z_2}$).'+fig('th1516',400,210),
+   fields:[{l:'Re Z_i =',ans:2,unit:'Ω',abs:0.01},{l:'Im Z_i =',ans:0.5,unit:'Ω',abs:0.01},{l:'U_i =',ans:46,unit:'V',abs:0.1}],
+   rub:[['$\\hat Z_i=2+0{,}5j$',1,[0,1]],['$\\hat U_i=46\\ \\text{V}$',1,[2]]],
+   sol:'<p>$\\hat Z_1=\\hat Z_2=4+j$, $\\hat Z_i=\\hat Z_1\\|\\hat Z_2=\\frac{4+j}2=2+0{,}5j$. $\\hat I_x=\\frac{80-12}{8+2j}=8-2j$, $\\hat U_i=u_1-\\hat I_x\\hat Z_1=80-(8-2j)(4+j)=80-34=46\\ \\text{V}$ (pro stejné větve je to průměr $\\frac{80+12}2$).</p>'},
+  {t:'Spínání LED tranzistorem',src:'zk. 2015/16 #15',ch:8,max:3,task:'LED má pracovní bod 1,7 V a 20 mA. Rozsvěcí ji mikrokontrolér log. 1 (5 V), proud pinu je omezen na 5 mA, proto spíná NPN tranzistor (LED a $R_L$ v kolektoru na +5 V, $R_B$ z pinu do báze). Tranzistor je plně otevřen při $U_{BE(sat)}=0{,}7\\ \\text{V}$, zesílení asi 50, $U_{CE(sat)}=0{,}2\\ \\text{V}$. Navrhněte $R_L$ a $R_B$.',
+   fields:[{l:'R_L =',ans:155,unit:'Ω',tol:0.01},{l:'R_B,max =',ans:10750,unit:'Ω',tol:0.02},{l:'R_B,min =',ans:860,unit:'Ω',tol:0.01}],
+   rub:[['$R_L=155\\ \\Omega$ (s úbytkem LED)',1,[0]],['rozsah $R_B$ 860 Ω až 10,75 kΩ, zvolená hodnota',2,[1,2]]],
+   sol:'<p>$R_L=\\frac{5-1{,}7-0{,}2}{0{,}02}=155\\ \\Omega$. $I_B\\ge\\frac{20\\ \\text{mA}}{50}=0{,}4\\ \\text{mA}$ → $R_B\\le\\frac{4{,}3}{0{,}4\\ \\text{mA}}=10{,}75\\ \\text{k}\\Omega$; pin max 5 mA → $R_B\\ge860\\ \\Omega$. S rezervou na saturaci např. 2,2 kΩ ($I_B\\approx2\\ \\text{mA}$).</p>'}];}};
+
+/* ---------- náhodné otázky ---------- */
+function rGate(o={}){const kind=o.kind||pick(['NOR','NAND','dAND','dOR']);const R=o.R||(kind[0]==='d'?pick([800,1000,2150,2200,4700]):pick([1000,2200,2400,4700]));const A=o.A??pick([0,5]),B=o.B??pick([0,5]);
+  if(kind[0]==='d'){const and=kind==='dAND';const f=(a,b)=>and?(a&b):(a|b);let U,I;if(and){U=(A&&B)?5:0.7;I=U===5?0:4.3/R;}else{U=(A||B)?4.3:0;I=U/R;}
+    return {t:'Diodové hradlo',ch:7,task:`${and?`Rezistor $R=${R}\\ \\Omega$ z $+5\\ \\text{V}$ do výstupu C, diody katodami ke vstupům A, B`:`Diody anodami ke vstupům A, B, katodami do výstupu C, rezistor $R=${R}\\ \\Omega$ z C na zem`}. Dioda v propustném směru 0,7 V. Doplňte pravdivostní tabulku a určete $U_C$ a $I_R$ pro $U_A=${A}\\ \\text{V}$, $U_B=${B}\\ \\text{V}$.`+fig(and?'and':'or',360,230),
+      fields:[...[[0,0],[0,1],[1,0],[1,1]].map(r=>({l:`C pro ${r[0]}${r[1]}:`,ans:String(f(r[0],r[1])),opts:T01})),{l:'U_C =',ans:U,unit:'V',abs:0.02},{l:'I_R =',ans:I,unit:'A',abs:2e-6}],
+      rub:[['tabulka',4,[0,1,2,3]],['$U_C$',3,[4]],['$I_R$',4,[5]]],
+      sol:`<p>${and?'AND':'OR'}. ${and?(U===5?'Oba vstupy 1: diody zavřené, $U_C=5$, $I_R=0$.':`Vstup 0 V: jeho dioda vede, $U_C=0{,}7$, $I_R=4{,}3/${R}=${txe(I,'A')}$.`):(U===0?'Oba vstupy 0: $U_C=0$, $I_R=0$.':`Vstup 5 V: dioda vede, $U_C=4{,}3$, $I_R=4{,}3/${R}=${txe(I,'A')}$.`)}</p><p class="muted">Ve figuře jsou hodnoty R ze zkoušky, počítej s R ze zadání.</p>`};}
+  const nand=kind==='NAND',a=A?1:0,b=B?1:0,zero=nand?(a&&b):(a||b);const U=zero?(nand?0.4:0.2):5,I=zero?(5-U)/R:0;
+  return {t:'Tranzistorové hradlo',ch:8,task:`Dva NPN tranzistory ${nand?'<b>v sérii</b>':'<b>paralelně</b>'}, báze přes rezistory na vstupy A, B, kolektor přes $R_C=${R}\\ \\Omega$ na $+5\\ \\text{V}$, výstup C na kolektoru. Otevřený tranzistor: $U_{BE}=0{,}7$, $U_{CE}=0{,}2\\ \\text{V}$. Doplňte C a určete $U_C$, $I_{RC}$ pro $U_A=${A}$, $U_B=${B}\\ \\text{V}$.`,
+   fields:[...ROWS4.map(r=>({l:`C pro A=${r[0]}, B=${r[1]}:`,ans:String(nand?1-(r[0]&r[1]):1-(r[0]|r[1])),opts:T01})),{l:'U_C =',ans:U,unit:'V',abs:0.02},{l:'I_RC =',ans:I,unit:'A',abs:2e-6}],
+   rub:[['tabulka',4,[0,1,2,3]],['$U_C$',3,[4]],['$I_{RC}$',4,[5]]],
+   sol:`<p>${nand?'Sériově = NAND, výstup 0 jen když sepnou oba (2 × 0,2 V).':'Paralelně = NOR, stačí jeden sepnutý.'} ${zero?`$U_C=${tx(U)}\\ \\text{V}$, $I_{RC}=(5-${tx(U)})/${R}=${txe(I,'A')}$.`:'Výstup 1: $U_C=5\\ \\text{V}$, $I_{RC}=0$.'}</p>`};}
+function rCmos(){const ser=Math.random()<0.5,inv=Math.random()<0.5;const f=inv?(ser?'AND':'OR'):(ser?'NAND':'NOR');const F={AND:(a,b)=>a&b,OR:(a,b)=>a|b,NAND:(a,b)=>1-(a&b),NOR:(a,b)=>1-(a|b)}[f];
+  return {t:'CMOS hradlo',ch:9,task:`CMOS hradlo: nahoře dva PMOS <b>${ser?'paralelně':'v sérii'}</b> od $V_{dd}$, dole dva NMOS <b>${ser?'v sérii':'paralelně'}</b> ke GND${inv?', za tímto stupněm je ještě dvojice PMOS + NMOS se spojenými hradly (invertor), jejíž výstup je Q':', výstup Q je uzel mezi sítěmi'}. Zapište Q pro všechny kombinace A, B.`,
+   fields:[...[[0,0],[0,1],[1,0],[1,1]].map(r=>({l:`Q pro ${r[0]}${r[1]}:`,ans:String(F(r[0],r[1])),opts:T01})),{l:'funkce:',ans:f,opts:['AND','OR','NAND','NOR']}],
+   rub:[['Q pro 4 kombinace',9,[0,1,2,3]],['funkce',2,[4]]],sol:`<p>NMOS ${ser?'v sérii → NAND':'paralelně → NOR'}${inv?` + invertor → ${f}`:''}.</p>`};}
+function rMeter(){const Uin=pick([10,20,50,100,200]),Um=pick([0.2,2]),Rin=pick([1,2,5,10])*1e6;if(Um>=Uin)return rMeter();const R2=Rin*Um/Uin,R1=Rin-R2;
+  return {t:'Dělič pro měřicí přístroj',ch:3,task:`Vstupní napětí zapojení je 0–${Uin} V, rozsah přístroje 0–${fmt(Um*1000)} mV. Vnitřní odpor přístroje zanedbejte, vstupní odpor zapojení má být $${txe(Rin,'Ω')}$. Načrtněte a určete $R_1$, $R_2$.`,
+   fields:[{l:'R_1 =',ans:R1,unit:'Ω'},{l:'R_2 =',ans:R2,unit:'Ω'}],rub:[['náčrt',3],['$R_1$',4,[0]],['$R_2$',4,[1]]],
+   sol:`<p>Poměr $${tx(Um)}/${Uin}$, $R_2=${txe(Rin,'Ω')}\\cdot${tx(Um/Uin,4)}=${txe(R2,'Ω')}$, $R_1=${txe(R1,'Ω')}$.</p>`+fig('meter',420,220,'Zapojení (popisky hodnot jsou ze zk. 2025)')};}
+function rAC(){const k=pick(['RC','RL','RLC']);
+  if(k==='RLC'){const R=pick([1,2,4]),L=pick([1,2]),C=pick([0.25,0.5,1]),w=1;if(Math.abs(L-1/C)<1e-9)return rAC();const Z=[R,w*L-1/(w*C)],I=cdiv([1,0],Z),Uc=cmul(I,[0,-1/(w*C)]),wr=1/Math.sqrt(L*C);
+    return {t:'RLC v komplexní rovině',ch:6,task:`Sériově $R=${R}\\ \\Omega$, $L=${L}\\ \\text{H}$, $C=${tx(C)}\\ \\text{F}$, $u_1=\\sin(t)$ ($U_1=1\\ \\text{V}$, $\\omega=1$). Impedance v komplexním tvaru, fázor $\\hat U_C$ a rezonanční $\\omega_r$.`,
+     fields:[{l:'Re Z =',ans:Z[0],unit:'Ω',abs:0.01},{l:'Im Z =',ans:Z[1],unit:'Ω',abs:0.01},{l:'Re U_C =',ans:Uc[0],unit:'V',abs:0.01},{l:'Im U_C =',ans:Uc[1],unit:'V',abs:0.01},{l:'ω_r =',ans:wr,unit:'rad/s',abs:0.01}],
+     rub:[['$\\hat Z$',3,[0,1]],['$\\hat U_C$ a diagram',4,[2,3]],['$\\omega_r$',4,[4]]],
+     sol:`<p>$\\hat Z=${R}+j(${L}-${tx(1/C)})=${ctex(Z)}$, $\\hat I=1/\\hat Z=${ctex(I)}$, $\\hat U_C=-j\\frac{1}{\\omega C}\\hat I=${ctex(Uc)}$, $\\omega_r=1/\\sqrt{LC}=${tx(wr,4)}$.</p>`};}
+  const rc=k==='RC',R=pick([1,2]),X=rc?pick([0.5,1,2]):pick([1,2]),U=pick([1,2,4]);const Zx=rc?[0,-1/X]:[0,X];/* X = C nebo L, ω=1 */
+  const I=cdiv([U,0],[R,Zx[1]]),Ux=cmul(I,Zx);
+  return {t:`${k} v komplexní rovině`,ch:6,task:`$u(t)=U\\sin(\\omega_1t)$, $U=${U}\\ \\text{V}$, $\\omega_1=1$, sériově $R=${R}\\ \\Omega$ a ${rc?`$C=${tx(X)}\\ \\text{F}$`:`$L=${X}\\ \\text{H}$`}. Určete $\\hat I$ a $\\hat U_${rc?'C':'L'}$, porovnejte amplitudu $U_{${rc?'C':'L'}0}$ pro $\\omega_1$ a $\\omega_2=100$.`,
+   fields:[{l:'Re I =',ans:I[0],unit:'A',abs:0.01},{l:'Im I =',ans:I[1],unit:'A',abs:0.01},{l:`Re U_${rc?'C':'L'} =`,ans:Ux[0],unit:'V',abs:0.01},{l:`Im U_${rc?'C':'L'} =`,ans:Ux[1],unit:'V',abs:0.01},{l:`U_${rc?'C':'L'}0(ω₁) ? (ω₂)`,ans:rc?'>':'<',opts:['>','<','=']}],
+   rub:[['$\\hat I$',3,[0,1]],['$\\hat U$ na prvku a diagram',3,[2,3]],['časové průběhy',2],['porovnání',3,[4]]],
+   sol:`<p>$\\hat Z=${ctex([R,Zx[1]])}$, $\\hat I=${U}/\\hat Z=${ctex(I)}$ (${fmt(cabs(I),3)} A, ${fmt(carg(I),3)}°), $\\hat U_${rc?'C':'L'}=${ctex(Ux)}$. Při $\\omega_2=100$ je ${rc?'$X_C$ malé → $U_{C0}$ klesne':'$X_L$ velké → $U_{L0}$ vzroste skoro na U'}.</p>`};}
+function rPulse(){const R=pick([1,2,0.5]),C=pick([1,0.5,2]),w=1;const tau=R*C,u1=1-Math.exp(-w/tau),u2=u1*Math.exp(-w/tau);
+  const k=tau===1?'':`${fmt(tau)}·`;const ok=`${k}u′C + uC − u0 = 0`;const opts=[...new Set([ok,tau===1?'u′C + uC + u0 = 0':`u′C + ${fmt(tau)}·uC − u0 = 0`,`${k}u′C − uC + u0 = 0`,'u′C − uC − u0 = 0'])];
+  return {t:'Přechodový děj RC',ch:5,task:`$R=${tx(R)}\\ \\Omega$, $C=${tx(C)}\\ \\text{F}$, $U_0=1\\ \\text{V}$, $u_C(0)=0$, v $t=0$ sepne spínač. Sestavte diferenciální rovnici (neřešte), zakreslete $u_C(t)$ pro obdélníkové impulzy 1 V / 0 V po 1 s a určete $u_C(1)$ a $u_C(2)$.`+fig('rcpulse',420,210),
+   fields:[{l:'rovnice:',ans:ok,opts:shuffle(opts)},{l:'u_C(1 s) =',ans:u1,unit:'V',abs:0.02},{l:'u_C(2 s) =',ans:u2,unit:'V',abs:0.02}],
+   rub:[['rovnice',4,[0]],['graf',3],['$u_C(1)$',2,[1]],['$u_C(2)$',2,[2]]],
+   sol:`<p>$\\tau=${tx(tau)}\\ \\text{s}$; $u_C(1)=1-e^{-1/${tx(tau)}}=${tx(u1,3)}$, $u_C(2)=${tx(u1,3)}e^{-1/${tx(tau)}}=${tx(u2,3)}\\ \\text{V}$.</p><div style="max-width:530px">${(()=>{const r=sqSim(tau,1,5.5);return plot({x:[0,5.5],y:[-0.05,1.1],w:520,h:230,xl:'t [s]',yl:'u [V]',series:[{pts:sqInput(1,5.5),c:'sd'},{pts:r.pts,c:'s0'}]});})()}</div>`};}
+function rDgraf(){for(let k=0;k<50;k++){const R1=pick([50,100,150,200]),R2=pick([47,82,100,120,150]),R3=pick([200,300,400,600]),U0=pick([5,6,8]);const Ui=U0*R3/(R1+R3),Ri=R2+R1*R3/(R1+R3);
+   if(Ui<2.5||Ui>5||Ri<100||Ri>400)continue;const op=opPoint(DLED,Ui,Ri);
+   return {t:'Proud diodou graficky',ch:7,task:`Obvod jako zk. 1/2023 #3: $U_0=${U0}\\ \\text{V}$ přes $R_1=${R1}\\ \\Omega$ napájí paralelní větve $R_3=${R3}\\ \\Omega$ a ($R_2=${R2}\\ \\Omega$ v sérii s diodou). Určete graficky proud diodou.<div style="max-width:470px">${charTaskPlot()}</div>`,
+    fields:[{l:'U_i =',ans:Ui,unit:'V',abs:0.03},{l:'R_i =',ans:Ri,unit:'Ω',tol:0.02},{l:'I_D ≈',ans:op.I,unit:'A',tol:0.15,abs:0.0015}],
+    rub:[['$U_i$',3,[0]],['$R_i$',3,[1]],['přímka a průsečík',5,[2]]],
+    sol:`<p>$U_i=${U0}\\cdot\\frac{${R3}}{${R1+R3}}=${tx(Ui,3)}\\ \\text{V}$, $R_i=${R2}+${R1}\\|${R3}=${tx(Ri,4)}\\ \\Omega$. Přímka $(${tx(Ui,3)};0)$–$(0;${tx(Ui/Ri*1000,3)}\\ \\text{mA})$, průsečík $U_D\\approx${tx(op.U,2)}\\ \\text{V}$, $I_D\\approx${tx(op.I*1000,3)}\\ \\text{mA}$.</p>`};}
+  return rPulse();}
+function rPnp(){const ib0=pick([150,200,250,300,350]),R2=pick([3000,6000,10000]),RL=pick([200,250,300,400]);const Rb=Math.max(1000,Math.round((9.1/(ib0*1e-6)-R2)/1000)*1000),IB=9.1/(Rb+R2);const op=bcOp(IB*1e6,10,RL);
+  return {t:'PNP tranzistor s přepínačem',ch:8,task:`Zapojení jako zk. 2025 #3: BC556, $U_{CC}=10\\ \\text{V}$, $U_{EB}=0{,}9\\ \\text{V}$, $I_{CES}=4\\ \\text{nA}$, $R_L=${RL}\\ \\Omega$, $R_B=${txe(Rb,'Ω')}$, $R_1=R_2=${txe(R2,'Ω')}$. Určete $I_E$ (a) v horní poloze, (b) ve spodní poloze přepínače.`+fig('pnp',460,260)+`<div style="max-width:530px">${plot({x:[0,20],y:[0,50],w:520,h:280,xl:'|U_{CE}| [V]',yl:'|I_{C}| [mA]',xt:[0,2,4,6,8,10,12,14,16,18,20],yt:[0,5,10,15,20,25,30,35,40,45,50],series:bcCurves(20),labels:bcLabels(20)})}</div>`,
+   fields:[{l:'a) I_E =',ans:4e-9,unit:'A',tol:0.01},{l:'b) I_B =',ans:IB,unit:'A',tol:0.02},{l:'b) I_E ≈',ans:(op.I+IB*1000)/1000,unit:'A',tol:0.12,abs:0.003}],
+   rub:[['(a) $I_{CES}$',4,[0]],['(b) $I_B$',3,[1]],['(b) graficky $I_E$',4,[2]]],
+   sol:`<p>(a) zavřený, 4 nA. (b) $I_B=9{,}1/(${txe(Rb,'Ω')}+${txe(R2,'Ω')})=${txe(IB,'A')}$; přímka $(10;0)$–$(0;${tx(10/RL*1000,3)}\\ \\text{mA})$, průsečík $I_C\\approx${tx(op.I,3)}\\ \\text{mA}$, $|U_{CE}|\\approx${tx(op.U,2)}\\ \\text{V}$, $I_E\\approx${tx(op.I+IB*1000,3)}\\ \\text{mA}$${op.U<1?' (saturace)':''}. Interpoluj mezi křivkami, je-li $I_B$ mezi nimi.</p>`};}
+function rOz(){const k=pick(['kask','sum','r2r','lad']);
+  if(k==='kask'){const m=pick([2,3,4,5]),U=pick([1,2,3,4.5,6,9]);const Uo=U*m/(m-1);
+    return {t:'Kaskáda OZ',ch:10,task:`Zapojení jako zk. 2025 #4, ale zpětnovazební rezistor z $U_{out}$ do vz prvního OZ má hodnotu $${m}R$. $U_{in}=${tx(U)}\\ \\text{V}$. Určete $U_x$, $U_{out}$ a přenos.`+fig('kask',540,240),
+     fields:[{l:'U_x =',ans:-Uo,unit:'V',abs:0.02},{l:'U_out =',ans:Uo,unit:'V',abs:0.02},{l:'přenos =',ans:m/(m-1),unit:'',abs:0.01}],
+     rub:[['$U_x=-U_{out}$',3,[0]],['KZ ve vz',2],['$U_{out}$',3,[1]],['přenos',3,[2]]],sol:`<p>$U_{in}-U_{out}+U_{out}/${m}=0$ → $U_{out}=${tx(Uo,4)}\\ \\text{V}$, přenos $${m}/${m-1}$.</p>`};}
+  if(k==='sum'){const w=[pick([2,3,4,5,10]),pick([1,2,4]),pick([1,0.5,3])],R=pick([1000,1200,2000]);
+    return {t:'Sčítačka s OZ',ch:10,task:`Určete $R_1$, $R_2$, $R_3$, aby platilo $U_{out}=${tx(w[0])}u_1+${tx(w[1])}u_2+${tx(w[2])}u_3$, $R=${R}\\ \\Omega$ (sčítačka + invertor jako zk. 2021 #3).`+fig('sum',520,180),
+     fields:w.map((x,i)=>({l:`R_${i+1} =`,ans:R/x,unit:'Ω'})),rub:[['princip (dvakrát invertující → plus)',2],['$R_1$',3,[0]],['$R_2$',3,[1]],['$R_3$',3,[2]]],
+     sol:`<p>$R_i=R/\\text{váha}$: ${w.map((x,i)=>`$R_${i+1}=${tx(R/x,4)}\\ \\Omega$`).join(', ')}.</p>`};}
+  if(k==='r2r'){const U0=pick([-4,-8,4,-2]),sw=[0,0,0,0,0,0];const n=rnd(1,2);for(let i=0;i<n;i++)sw[rnd(0,5)]=1;const Un=[1,2,3,4,5,6].map(i=>U0/2**i);const Uo=-sw.reduce((a,v,i)=>a+(v?Un[i]:0),0);
+    return {t:'R-2R s přepínači',ch:10,task:`R-2R jako zk. 1/2023 #4, ale $U_0=${U0}\\ \\text{V}$. Určete $U_A$, $U_B$, $U_C$ a $U_{out}$, jsou-li v poloze 1 ${sw.map((v,i)=>v?'S'+(i+1):'').filter(Boolean).join(' a ')}.`+fig('lad',680,290),
+     fields:[{l:'U_A =',ans:Un[0],unit:'V',abs:1e-4},{l:'U_B =',ans:Un[1],unit:'V',abs:1e-4},{l:'U_C =',ans:Un[2],unit:'V',abs:1e-4},{l:'U_out =',ans:Uo,unit:'V',abs:1e-3}],
+     rub:[['napětí uzlů',5,[0,1,2]],['$U_{out}$',6,[3]]],sol:`<p>Uzly: ${Un.map(u=>fmt(u,4)).join('; ')} V. $U_{out}=-\\sum U_{uzel}=${tx(Uo,5)}\\ \\text{V}$.</p>`};}
+  const b=[pick([0,1]),pick([0,1]),1],Ur=pick([1,2]);const N=4*b[2]+2*b[1]+b[0];
+  return {t:'D/A převodník R-2R',ch:10,task:`Napěťový žebřík jako zk. 2/2023 #2: $u_{b0}=${b[0]*Ur}$, $u_{b1}=${b[1]*Ur}$, $u_{b2}=${b[2]*Ur}\\ \\text{V}$. Výstupní napětí naprázdno?`+fig('lad3',360,230),
+   fields:[{l:'u_out =',ans:N*Ur/8,unit:'V',abs:1e-3}],rub:[['postup',6],['$u_{out}$',5,[0]]],sol:`<p>$(4u_{b2}+2u_{b1}+u_{b0})/8=${tx(N*Ur/8,4)}\\ \\text{V}$.</p>`};}
+function rWave(){const ps=shuffle(['half','lim','filt','clip']).slice(0,2),Um=pick([5,5,4,8]);return wave5(null,ps,Um);}
+const SLOTS=[[rGate,rGate,rCmos,rMeter],[rAC],[rPulse,rDgraf,rPnp],[rOz],[rWave]];
+
+/* široký žebřík R-2R: na úzkém displeji se posouvá do strany */
+{const st=document.createElement('style');st.textContent='@media (max-width:700px){[data-sch="lad"] svg.sch{min-width:640px}}';document.head.appendChild(st);}
+const showAns=f=>f.opts?f.ans:(typeof f.ans==='number'?(Math.abs(f.ans)<1e-3||Math.abs(f.ans)>=1e4?eng(f.ans,f.unit||'',4):fmt(f.ans,4)+' '+(f.unit||'')):f.ans);
+</script>
+<script>
+/* Vygenerováno IEL/_gen/assemble_archiv.py z archiv_data.py. Needitovat ručně. */
+const ARCH={"TYPY": {"hradlo": "Logická hradla (diody, tranzistory, CMOS)", "mereni": "Měřicí přístroj, dělič", "ac": "Střídavý obvod v komplexní rovině", "prechod": "Přechodový děj RC", "graf": "Pracovní bod graficky (dioda, tranzistor)", "oz": "Operační zesilovač, D/A převodník", "sinus": "Dioda se sinusovým vstupem"}, "S": {"zk. 1/2023 #1": {"typ": "hradlo", "hint": "Rozhodni u každého tranzistoru zvlášť: báze na 0 V = zavřený, báze na 5 V přes $R$ = sepnutý. Tranzistory jsou paralelně na společném $R_C$.", "steps": ["<b>Rozbor zapojení.</b> Dva NPN tranzistory mají kolektory spojené ve výstupu C a společný $R_C$ na $+5\\ \\text{V}$, emitory na zemi. Každá báze je přes svůj rezistor na jednom vstupu.", "<b>Kdy je výstup 0:</b> stačí, aby sepnul <b>jeden</b> z tranzistorů a spojil C se zemí. Výstup je 1 jen tehdy, když jsou zavřené oba, tedy A = B = 0. Funkce <b>NOR</b>.", "<b>Tabulka</b> (v pořadí ze zadání): A=1, B=1 → 0; A=0, B=1 → 0; A=1, B=0 → 0; A=0, B=0 → 1.", "<b>$U_A=0$:</b> báze $T_A$ je na 0 V, $U_{BE}=0\\lt0{,}7\\ \\text{V}$, $T_A$ je zavřený.", "<b>$U_B=5\\ \\text{V}$:</b> $I_B=\\dfrac{5-0{,}7}{2400}=1{,}79\\ \\text{mA}$. To je mnohem víc, než potřebuje proud kolektoru $2\\ \\text{mA}$ při jakémkoli rozumném $\\beta$, tranzistor je v <b>saturaci</b>.", "<b>Výstup:</b> $U_C=U_{CE,sat}=0{,}2\\ \\text{V}$.", "<b>Proud $R_C$:</b> $I_{RC}=\\dfrac{U_{CC}-U_C}{R_C}=\\dfrac{5-0{,}2}{2400}=2\\ \\text{mA}$."], "pozor": "Napsat $U_C=0$ a $I_{RC}=5/2400=2{,}08\\ \\text{mA}$. Zadání dává $U_{CE}\\approx0{,}2\\ \\text{V}$, a to se má použít."}, "zk. 1/2023 #2": {"typ": "ac", "hint": "$\\hat Z=R+j\\left(\\omega L-\\frac{1}{\\omega C}\\right)$. V (c) se v rezonanci $L$ a $C$ vyruší.", "steps": ["<b>(a) Reaktance</b> při $\\omega=1$: $X_L=\\omega L=1\\ \\Omega$, $X_C=\\dfrac1{\\omega C}=\\dfrac1{0{,}5}=2\\ \\Omega$.", "<b>Impedance:</b> $\\hat Z=R+jX_L-jX_C=2+j(1-2)=2-j\\ \\Omega$. Obecný výraz: $\\hat Z=R+j\\left(\\omega L-\\dfrac1{\\omega C}\\right)$.", "<b>Proud:</b> $\\hat I=\\dfrac{\\hat U_1}{\\hat Z}=\\dfrac{1}{2-j}=\\dfrac{2+j}{5}=0{,}4+0{,}2j\\ \\text{A}$ (předbíhá napětí, obvod je kapacitní).", "<b>Fázor $\\hat U_C$:</b> $\\hat U_C=-jX_C\\hat I=-2j(0{,}4+0{,}2j)=0{,}4-0{,}8j\\ \\text{V}$, leží ve 4. kvadrantu, kolmo za proudem. $\\hat U_1=1$ leží na reálné ose.", "<b>(b) Rezonance:</b> $\\omega_rL=\\dfrac1{\\omega_rC}\\Rightarrow\\omega_r=\\dfrac1{\\sqrt{LC}}=\\dfrac1{\\sqrt{0{,}5}}=\\sqrt2\\approx1{,}414\\ \\text{rad/s}$.", "<b>(c)</b> V rezonanci je impedance $L$ a $C$ v sérii nulová, větev $R_2LC$ se chová jako samotný $R_2$. Zbývá dělič $R_1$, $R_2$: $U_2=10\\cdot\\dfrac{4}{1+4}=8\\ \\text{V}$."], "pozor": "V (c) dát $U_2$ jen jako napětí na $R_2$ a myslet si, že na celé větvi je víc. V rezonanci se napětí na $L$ a $C$ navzájem ruší, napětí větve = napětí na $R_2$."}, "zk. 1/2023 #3": {"typ": "graf", "hint": "Vyjmi diodu a obvod, který zbyde, nahraď Théveninovým zdrojem. Pak zatěžovací přímka do grafu.", "steps": ["<b>Vyjmi diodu</b> (je v sérii s $R_2$). Svorky jsou tam, kde byla dioda.", "<b>$U_i$ naprázdno:</b> $R_2$ nevede proud, na svorkách je napětí na $R_3$ z děliče $R_1$, $R_3$: $U_i=5\\cdot\\dfrac{400}{100+400}=4\\ \\text{V}$.", "<b>$R_i$:</b> zdroj zkratuj. Ze svorek vidíš $R_2$ v sérii s $R_1\\|R_3=\\dfrac{100\\cdot400}{500}=80\\ \\Omega$: $R_i=120+80=200\\ \\Omega$.", "<b>Zatěžovací přímka</b> $I=\\dfrac{U_i-U}{R_i}$: body $(4\\ \\text{V};0)$ a $(0;\\,4/200=20\\ \\text{mA})$. Zakresli ji do grafu charakteristiky.", "<b>Průsečík</b> s charakteristikou: asi $U_D\\approx1{,}5\\ \\text{V}$, $I_D\\approx12\\ \\text{mA}$.", "<b>Kontrola:</b> $U_D+R_iI_D=1{,}5+200\\cdot0{,}012=3{,}9\\approx4\\ \\text{V}$ ✓."], "pozor": "Za $I_D$ napsat $20\\ \\text{mA}$ (bod přímky na ose proudu). Pracovní bod je průsečík s charakteristikou."}, "zk. 1/2023 #4": {"typ": "oz", "hint": "Poloha 0 = zem, poloha 1 = virtuální zem; obojí je 0 V, takže žebřík je vždy stejný. Z každého uzlu je doprava vidět $R$.", "steps": ["<b>Klíčové pozorování:</b> přepínač připojuje spodní konec $2R$ buď na zem, nebo na virtuální zem OZ. Obě jsou $0\\ \\text{V}$, proto napětí uzlů na poloze přepínačů nezávisí.", "<b>Odpor žebříku odzadu:</b> v posledním uzlu jsou dva $2R$ paralelně $=R$; s předchozím $R$ v sérii $2R$, paralelně s $2R$ zase $R$… Z každého uzlu je doprava vidět $R$.", "<b>Napětí uzlů:</b> každý uzel je dělič 1:1 vůči předchozímu. $U_A=\\dfrac{U_0}2=-2\\ \\text{V}$, $U_B=-1$, $U_C=-0{,}5$, $U_D=-0{,}25$, $U_E=-0{,}125$, $U_F=-0{,}0625\\ \\text{V}$.", "<b>Proud větví v poloze 1</b> teče do vz: $I_k=\\dfrac{U_k}{2R}$. Do vstupu OZ neteče nic, celý součet proteče zpětnou vazbou $2R$: $U_{out}=-2R\\sum I_k=-\\sum U_k$.", "<b>(a) S1:</b> $U_{out}=-(-2)=2\\ \\text{V}$. <b>(b) S3:</b> $-(-0{,}5)=0{,}5\\ \\text{V}$.", "<b>(c) S1 a S4:</b> $U_{out}=-(-2-0{,}25)=2{,}25\\ \\text{V}$."], "pozor": "Ztratit znaménko: záporné $U_0$ a invertující OZ dávají <b>kladný</b> výstup."}, "zk. 1/2023 #5": {"typ": "sinus", "hint": "U každé diody porovnej napětí anody a katody. Vede, když je anoda aspoň o $0{,}7\\ \\text{V}$ výš.", "steps": ["<b>Vstup:</b> sinus s amplitudou $5\\ \\text{V}$ (čárkovaný). Výstup kresli do stejného grafu, časově pod sebou.", "<b>Jednocestný usměrňovač:</b> dioda v sérii se zátěží. V kladné půlvlně vede, jakmile je vstup nad $0{,}7\\ \\text{V}$: výstup $u_{in}-0{,}7$, vrchol $5-0{,}7=4{,}3\\ \\text{V}$. V záporné půlvlně je zavřená, výstup 0. Na diodě je v závěrném směru nejvýš $5\\ \\text{V}$, průraz ($-120\\ \\text{V}$) nenastane.", "<b>Antiparalelní diody (omezovač):</b> při $|u_{in}|\\lt0{,}7\\ \\text{V}$ jsou obě zavřené, přes $R_o$ neteče proud a výstup = vstup. Nad $0{,}7\\ \\text{V}$ vede $D_1$, pod $-0{,}7\\ \\text{V}$ vede $D_2$; výstup je oříznutý na $\\pm0{,}7\\ \\text{V}$ a zbytek napětí je na $R_o$.", "<b>Do grafu</b> vyznač hodnoty $4{,}3\\ \\text{V}$, $0$, $\\pm0{,}7\\ \\text{V}$ a okamžiky, kdy vstup prochází $\\pm0{,}7\\ \\text{V}$ (tam se průběh láme)."], "pozor": "U omezovače oříznout jen kladnou půlvlnu. Antiparalelní dvojice omezuje obě polarity."}, "zk. 2/2023 #5": {"typ": "sinus", "hint": "Bez kondenzátoru výstup sleduje kladné půlvlny. S kondenzátorem dioda dobíjí jen na vrcholech.", "steps": ["<b>Vstup:</b> sinus s amplitudou $5\\ \\text{V}$.", "<b>Jednocestný usměrňovač:</b> dioda v sérii se zátěží. V kladné půlvlně vede, jakmile je vstup nad $0{,}7\\ \\text{V}$: výstup $u_{in}-0{,}7$, vrchol $5-0{,}7=4{,}3\\ \\text{V}$. V záporné půlvlně je zavřená, výstup 0. Na diodě je v závěrném směru nejvýš $5\\ \\text{V}$, průraz ($-120\\ \\text{V}$) nenastane.", "<b>Usměrňovač s filtračním kondenzátorem:</b> v první kladné půlvlně se $C_f$ nabije na vrchol $4{,}3\\ \\text{V}$. Když vstup klesne, dioda se zavře (katoda je výš než anoda) a $C_f$ se pomalu vybíjí do $R_{z2}$ (exponenciála). Při dalším vrcholu se dobije. Výstup kolísá těsně pod $4{,}3\\ \\text{V}$ a nikdy neklesne k nule.", "<b>Do grafu</b> vyznač vrchol $4{,}3\\ \\text{V}$ a u (b) pilovité zvlnění: rychlé dobití na vrcholu, pomalý exponenciální pokles."], "pozor": "U (b) nakreslit výstup, který mezi vrcholy klesá na nulu jako bez kondenzátoru, nebo vodorovnou čáru na $5\\ \\text{V}$ (bez úbytku na diodě)."}, "zk. 2025 #5": {"typ": "sinus", "hint": "U každé diody porovnej napětí anody a katody. Vede, když je anoda aspoň o $0{,}7\\ \\text{V}$ výš.", "steps": ["<b>Vstup:</b> sinus s amplitudou $5\\ \\text{V}$ (čárkovaný). Výstup kresli do stejného grafu, časově pod sebou.", "<b>Jednocestný usměrňovač:</b> dioda v sérii se zátěží. V kladné půlvlně vede, jakmile je vstup nad $0{,}7\\ \\text{V}$: výstup $u_{in}-0{,}7$, vrchol $5-0{,}7=4{,}3\\ \\text{V}$. V záporné půlvlně je zavřená, výstup 0. Na diodě je v závěrném směru nejvýš $5\\ \\text{V}$, průraz ($-120\\ \\text{V}$) nenastane.", "<b>Antiparalelní diody (omezovač):</b> při $|u_{in}|\\lt0{,}7\\ \\text{V}$ jsou obě zavřené, přes $R_o$ neteče proud a výstup = vstup. Nad $0{,}7\\ \\text{V}$ vede $D_1$, pod $-0{,}7\\ \\text{V}$ vede $D_2$; výstup je oříznutý na $\\pm0{,}7\\ \\text{V}$ a zbytek napětí je na $R_o$.", "<b>Do grafu</b> vyznač hodnoty $4{,}3\\ \\text{V}$, $0$, $\\pm0{,}7\\ \\text{V}$ a okamžiky, kdy vstup prochází $\\pm0{,}7\\ \\text{V}$ (tam se průběh láme)."], "pozor": "U omezovače oříznout jen kladnou půlvlnu. Antiparalelní dvojice omezuje obě polarity."}, "zk. 2/2023 #1": {"typ": "hradlo", "hint": "Rozděl schéma na dva stupně. U každého čti funkci z dolní sítě NMOS (série = AND, paralelně = OR) a neguj.", "steps": ["<b>První stupeň:</b> PMOS v sérii (nahoře), NMOS paralelně (dole). Dolní síť stáhne výstup X na 0, když vede aspoň jeden NMOS, tedy A = 1 nebo B = 1: $X=\\overline{A+B}$ (NOR).", "<b>Druhý stupeň:</b> jeden PMOS a jeden NMOS se společným hradlem = invertor: $Q=\\overline X=A+B$.", "<b>Tabulka:</b> 00 → 0, 01 → 1, 10 → 1, 11 → 1. Funkce <b>OR</b>.", "<b>Kontrola na jednom řádku</b> (A = 1, B = 0): NMOS u A vede, X = 0, invertor dá Q = 1 ✓."], "pozor": "Zapomenout na invertor a odpovědět NOR."}, "zk. 2/2023 #2": {"typ": "oz", "hint": "Postupuj zleva: každý uzel nahraď Théveninovým zdrojem s odporem $R$. Nebo superpozice po bitech.", "steps": ["<b>Uzel 0:</b> na zem přes $2R$ a na $u_{b0}$ přes $2R$. Thévenin: dělič 1:1, $\\dfrac{u_{b0}}2$, odpor $2R\\|2R=R$.", "<b>Přes $R$ do uzlu 1:</b> zdroj $\\dfrac{u_{b0}}2$ s odporem $R+R=2R$, paralelně $u_{b1}$ přes $2R$. Dva stejné odpory = průměr napětí: $\\dfrac{u_{b0}}4+\\dfrac{u_{b1}}2$, odpor $R$.", "<b>Uzel 2 (výstup, naprázdno):</b> stejně $u_{out}=\\dfrac{u_{b0}}8+\\dfrac{u_{b1}}4+\\dfrac{u_{b2}}2=\\dfrac{4u_{b2}+2u_{b1}+u_{b0}}8$.", "<b>Dosaď</b> $u_{b0}=0$, $u_{b1}=u_{b2}=1\\ \\text{V}$: $u_{out}=\\dfrac{4+2}{8}=0{,}75\\ \\text{V}$.", "<b>Kontrola smyslu:</b> kód $110_2=6$, plný rozsah $8$ kroků po $\\frac18\\ \\text{V}$: $6/8=0{,}75$ ✓. Hodnota $R$ na výsledku nezávisí."], "pozor": "Přiřadit nejvyšší váhu bitu $b_0$. Bit u výstupu ($b_2$) má váhu $\\frac12$, ten nejdál $\\frac18$."}, "zk. 2/2023 #3": {"typ": "prechod", "hint": "II. KZ pro smyčku a $i=Cu_C'$. Pak úsek po úseku: nabíjení k 1 V, vybíjení k 0, každý začíná tam, kde skončil předchozí.", "steps": ["<b>Rovnice:</b> smyčka $u_0=u_R+u_C=Ri+u_C$, proud kondenzátorem $i=Cu_C'$. Tedy $RCu_C'+u_C-u_0=0$; s $RC=1\\ \\text{s}$: <b>$u_C'+u_C-u_0=0$</b>.", "<b>Časová konstanta</b> $\\tau=RC=1\\ \\text{s}$ = šířka impulzu. Za každý úsek se rozdíl k cíli zmenší na $e^{-1}=0{,}368$.", "<b>0–1 s</b> ($u_0=1$, start 0): $u_C(1)=1-e^{-1}=0{,}632\\ \\text{V}$.", "<b>1–2 s</b> ($u_0=0$): $u_C(2)=0{,}632\\cdot e^{-1}=0{,}233\\ \\text{V}$.", "<b>Další úseky pro graf:</b> $u_C(3)=1-(1-0{,}233)e^{-1}=0{,}718$, $u_C(4)=0{,}264$, $u_C(5)=0{,}729$… ustálí se mezi $0{,}27$ a $0{,}73\\ \\text{V}$.", "<b>Graf:</b> exponenciály nahoru a dolů, které na sebe plynule navazují (napětí kondenzátoru nemá skoky)."], "pozor": "Začínat každý nabíjecí úsek od nuly. Kondenzátor si napětí pamatuje."}, "zk. 2021 #2": {"typ": "prechod", "hint": "II. KZ pro smyčku a $i=Cu_C'$. Pak úsek po úseku: nabíjení k 1 V, vybíjení k 0, každý začíná tam, kde skončil předchozí.", "steps": ["<b>Rovnice:</b> smyčka $u_0=u_R+u_C=Ri+u_C$, proud kondenzátorem $i=Cu_C'$. Tedy $RCu_C'+u_C-u_0=0$; s $RC=1\\ \\text{s}$: <b>$u_C'+u_C-u_0=0$</b>.", "<b>Časová konstanta</b> $\\tau=RC=1\\ \\text{s}$ = šířka impulzu. Za každý úsek se rozdíl k cíli zmenší na $e^{-1}=0{,}368$.", "<b>0–1 s</b> ($u_0=1$, start 0): $u_C(1)=1-e^{-1}=0{,}632\\ \\text{V}$.", "<b>1–2 s</b> ($u_0=0$): $u_C(2)=0{,}632\\cdot e^{-1}=0{,}233\\ \\text{V}$.", "<b>Další úseky pro graf:</b> $u_C(3)=1-(1-0{,}233)e^{-1}=0{,}718$, $u_C(4)=0{,}264$, $u_C(5)=0{,}729$… ustálí se mezi $0{,}27$ a $0{,}73\\ \\text{V}$.", "<b>Graf:</b> exponenciály nahoru a dolů, které na sebe plynule navazují (napětí kondenzátoru nemá skoky)."], "pozor": "Začínat každý nabíjecí úsek od nuly. Kondenzátor si napětí pamatuje."}, "zk. 2020 #7": {"typ": "prechod", "hint": "II. KZ pro smyčku a $i=Cu_C'$. Pak úsek po úseku: nabíjení k 1 V, vybíjení k 0, každý začíná tam, kde skončil předchozí.", "steps": ["<b>Rovnice:</b> smyčka $u_0=u_R+u_C=Ri+u_C$, proud kondenzátorem $i=Cu_C'$. Tedy $RCu_C'+u_C-u_0=0$; s $RC=1\\ \\text{s}$: <b>$u_C'+u_C-u_0=0$</b>.", "<b>Časová konstanta</b> $\\tau=RC=1\\ \\text{s}$ = šířka impulzu. Za každý úsek se rozdíl k cíli zmenší na $e^{-1}=0{,}368$.", "<b>0–1 s</b> ($u_0=1$, start 0): $u_C(1)=1-e^{-1}=0{,}632\\ \\text{V}$.", "<b>1–2 s</b> ($u_0=0$): $u_C(2)=0{,}632\\cdot e^{-1}=0{,}233\\ \\text{V}$.", "<b>Další úseky pro graf:</b> $u_C(3)=1-(1-0{,}233)e^{-1}=0{,}718$, $u_C(4)=0{,}264$, $u_C(5)=0{,}729$… ustálí se mezi $0{,}27$ a $0{,}73\\ \\text{V}$.", "<b>Graf:</b> exponenciály nahoru a dolů, které na sebe plynule navazují (napětí kondenzátoru nemá skoky)."], "pozor": "Začínat každý nabíjecí úsek od nuly. Kondenzátor si napětí pamatuje."}, "zk. 2/2023 #4": {"typ": "ac", "hint": "$\\hat U=2$ (reálné), $\\hat Z_C=\\frac{1}{j\\omega C}=-j$. Amplituda časového průběhu = modul fázoru, fáze = argument.", "steps": ["<b>Impedance:</b> $\\hat Z_C=\\dfrac1{j\\omega C}=\\dfrac1{j}=-j\\ \\Omega$, $\\hat Z=R+\\hat Z_C=1-j$.", "<b>Proud:</b> $\\hat I=\\dfrac{2}{1-j}=\\dfrac{2(1+j)}{2}=1+j\\ \\text{A}$ (modul $\\sqrt2$, fáze $+45°$).", "<b>Napětí:</b> $\\hat U_R=R\\hat I=1+j$, $\\hat U_C=-j(1+j)=1-j\\ \\text{V}$. Kontrola: $\\hat U_R+\\hat U_C=2$ ✓.", "<b>Fázorový diagram:</b> $\\hat U=2$ na reálné ose, $\\hat I$ a $\\hat U_R$ pod úhlem $+45°$, $\\hat U_C$ pod $-45°$, $\\hat U_R\\perp\\hat U_C$.", "<b>Časové průběhy:</b> $i(t)=\\sqrt2\\sin(t+\\tfrac\\pi4)=1{,}41\\sin(t+\\tfrac\\pi4)$, $u_C(t)=1{,}41\\sin(t-\\tfrac\\pi4)$.", "<b>$\\omega_2=100$:</b> $X_C=\\dfrac1{100}=0{,}01\\ \\Omega\\ll R$, téměř celé napětí je na $R$, $U_{C0}\\approx2\\cdot0{,}01=0{,}02\\ \\text{V}$. Tedy $U_{C0}(\\omega_1)=1{,}41\\ \\text{V}\\gt U_{C0}(\\omega_2)$. Kondenzátor je pro vysoké frekvence zkrat."], "pozor": "Psát $\\hat Z_C=j\\omega C$. Pak vyjdou fázory v opačných kvadrantech a porovnání frekvencí obráceně."}, "zk. 2025 #1": {"typ": "mereni", "hint": "Dvě podmínky: poměr děliče $\\frac{R_2}{R_1+R_2}=\\frac{0{,}2}{20}$ a vstupní odpor $R_1+R_2=10\\ \\text{M}\\Omega$.", "steps": ["<b>Náčrt:</b> vstup → $R_1$ → uzel → $R_2$ → zem; přístroj paralelně k $R_2$. Vnitřní odpor přístroje zanedbáváme (je nekonečný).", "<b>Poměr děliče:</b> při $20\\ \\text{V}$ na vstupu má být na přístroji $200\\ \\text{mV}$: $\\dfrac{R_2}{R_1+R_2}=\\dfrac{0{,}2}{20}=\\dfrac1{100}$.", "<b>Vstupní odpor</b> zapojení je odpor, který vidí zdroj: $R_1+R_2=10\\ \\text{M}\\Omega$.", "<b>Vyřeš:</b> $R_2=\\dfrac{10\\ \\text{M}\\Omega}{100}=100\\ \\text{k}\\Omega$, $R_1=10\\ \\text{M}\\Omega-100\\ \\text{k}\\Omega=9{,}9\\ \\text{M}\\Omega$.", "<b>Kontrola:</b> při $20\\ \\text{V}$ teče $2\\ \\mu\\text{A}$, na $R_2$ je $100\\text{k}\\cdot2\\mu=0{,}2\\ \\text{V}$ ✓."], "pozor": "Prohodit $R_1$ a $R_2$, nebo nakreslit přístroj do série. Přístroj měří napětí, patří paralelně k dolnímu rezistoru."}, "zk. 2025 #2": {"typ": "ac", "hint": "$\\hat Z_L=j\\omega L=2j$. Postup je stejný jako u RC ze 2/2023, jen kvadranty jsou opačně.", "steps": ["<b>Impedance:</b> $\\hat Z_L=j\\omega L=2j\\ \\Omega$, $\\hat Z=2+2j$.", "<b>Proud:</b> $\\hat I=\\dfrac{2}{2+2j}=\\dfrac{2(2-2j)}{8}=0{,}5-0{,}5j\\ \\text{A}$ (modul $0{,}707$, fáze $-45°$, zpožďuje se).", "<b>Napětí:</b> $\\hat U_L=2j(0{,}5-0{,}5j)=1+j\\ \\text{V}$, $\\hat U_R=2\\hat I=1-j\\ \\text{V}$. Součet $2$ ✓.", "<b>Diagram:</b> $\\hat U$ na reálné ose, $\\hat I$ a $\\hat U_R$ pod $-45°$, $\\hat U_L$ pod $+45°$ (předbíhá proud o $90°$).", "<b>Časové průběhy:</b> $i(t)=0{,}707\\sin(t-\\tfrac\\pi4)$, $u_L(t)=1{,}41\\sin(t+\\tfrac\\pi4)$.", "<b>$\\omega_2=100$:</b> $X_L=200\\ \\Omega\\gg R$, skoro celé napětí je na cívce, $U_{L0}\\approx2\\ \\text{V}$. Tedy $U_{L0}(\\omega_1)=1{,}41\\lt U_{L0}(\\omega_2)$."], "pozor": "Převzít závěr z RC úlohy (2/2023 #4) bez přemýšlení. U cívky je to obráceně: s frekvencí napětí na ní roste."}, "zk. 2025 #3": {"typ": "graf", "hint": "(a) Porovnej potenciál báze a emitoru. (b) $I_B$ z obvodu báze, pak zatěžovací přímka do výstupních charakteristik.", "steps": ["<b>Zapojení:</b> PNP, emitor na $+U_{CC}=10\\ \\text{V}$, kolektor přes $R_L$ na zem. Báze přes $R_B$ a přepínač buď přes $R_1$ na $+U_{CC}$, nebo přes $R_2$ na zem.", "<b>(a) Horní poloha:</b> báze je přes $R_B+R_1$ připojena na $+10\\ \\text{V}$, stejný potenciál jako emitor. $U_{EB}=0$, přechod není otevřený, tranzistor je <b>zavřený</b>. Teče jen zbytkový proud: $I_E=I_{CES}=4\\ \\text{nA}$.", "<b>(b) Spodní poloha:</b> obvod báze: $+10\\ \\text{V}$ → přechod EB ($0{,}9\\ \\text{V}$) → $R_B$ → $R_2$ → zem. $I_B=\\dfrac{10-0{,}9}{20\\text{k}+6\\text{k}}=350\\ \\mu\\text{A}$.", "<b>Zatěžovací přímka</b> (absolutní hodnoty): $|U_{CE}|=U_{CC}-R_L|I_C|$, body $(10\\ \\text{V};0)$ a $(0;\\,10/200=50\\ \\text{mA})$.", "<b>Průsečík</b> s křivkou $I_B=350\\ \\mu\\text{A}$: asi $|U_{CE}|\\approx3\\ \\text{V}$, $I_C\\approx34$–$35\\ \\text{mA}$. Tranzistor je v aktivním režimu.", "<b>Emitorový proud:</b> $I_E=I_C+I_B\\approx34{,}8+0{,}35\\approx35\\ \\text{mA}$."], "pozor": "V (a) spočítat $I_B=\\frac{10-0{,}9}{26\\text{k}}$ i pro horní polohu. Napětí na bázi je ale stejné jako na emitoru, přechod se neotevře."}, "zk. 2017/18 #2": {"typ": "graf", "hint": "(a) Porovnej potenciál báze a emitoru. (b) $I_B$ z obvodu báze, pak zatěžovací přímka do výstupních charakteristik.", "steps": ["<b>Zapojení:</b> PNP, emitor na $+U_{CC}=10\\ \\text{V}$, kolektor přes $R_L$ na zem. Báze přes $R_B$ a přepínač buď přes $R_1$ na $+U_{CC}$, nebo přes $R_2$ na zem.", "<b>(a) Horní poloha:</b> báze je přes $R_B+R_1$ připojena na $+10\\ \\text{V}$, stejný potenciál jako emitor. $U_{EB}=0$, přechod není otevřený, tranzistor je <b>zavřený</b>. Teče jen zbytkový proud: $I_E=I_{CES}=4\\ \\text{nA}$.", "<b>(b) Spodní poloha:</b> obvod báze: $+10\\ \\text{V}$ → přechod EB ($0{,}9\\ \\text{V}$) → $R_B$ → $R_2$ → zem. $I_B=\\dfrac{10-0{,}9}{20\\text{k}+6\\text{k}}=350\\ \\mu\\text{A}$.", "<b>Zatěžovací přímka</b> (absolutní hodnoty): $|U_{CE}|=U_{CC}-R_L|I_C|$, body $(10\\ \\text{V};0)$ a $(0;\\,10/200=50\\ \\text{mA})$.", "<b>Průsečík</b> s křivkou $I_B=350\\ \\mu\\text{A}$: asi $|U_{CE}|\\approx3\\ \\text{V}$, $I_C\\approx34$–$35\\ \\text{mA}$. Tranzistor je v aktivním režimu.", "<b>Emitorový proud:</b> $I_E=I_C+I_B\\approx34{,}8+0{,}35\\approx35\\ \\text{mA}$."], "pozor": "V (a) spočítat $I_B=\\frac{10-0{,}9}{26\\text{k}}$ i pro horní polohu. Napětí na bázi je ale stejné jako na emitoru, přechod se neotevře."}, "zk. 2025 #4": {"typ": "oz", "hint": "Druhý stupeň je invertor: $U_x=-U_{out}$. V uzlu vz prvního OZ se potkávají <b>tři</b> proudy.", "steps": ["<b>Pravidla ideálního OZ:</b> vz = 0 V, do vstupů neteče proud.", "<b>Druhý stupeň</b> (invertor $R$, $R$): $U_{out}=-\\dfrac RR U_x$, tedy $U_x=-U_{out}$.", "<b>I. KZ ve vz prvního OZ:</b> do uzlu tečou proudy ze vstupu přes $R$, z $U_x$ přes zpětnou vazbu $R$ a z $U_{out}$ přes $4R$; jejich součet je 0: $\\dfrac{U_{in}}{R}+\\dfrac{U_x}{R}+\\dfrac{U_{out}}{4R}=0$.", "<b>Dosaď $U_x=-U_{out}$ a vynásob $R$:</b> $U_{in}-U_{out}+\\dfrac{U_{out}}4=0\\Rightarrow U_{in}=\\dfrac34U_{out}$.", "<b>(a)</b> $U_{out}=\\dfrac43\\cdot9=12\\ \\text{V}$, $U_x=-12\\ \\text{V}$. <b>(b)</b> přenos $\\dfrac{U_{out}}{U_{in}}=\\dfrac43\\approx1{,}33$.", "<b>Kontrola proudů</b> (mA): $9+(-12)+3=0$ ✓."], "pozor": "Počítat kaskádu jako dva invertory za sebou a vyjde $U_{out}=9\\ \\text{V}$. Rezistor $4R$ z výstupu je globální zpětná vazba a mění výsledek."}, "zk. 2021 #1": {"typ": "graf", "hint": "Vyjmi diodu a obvod, který zbyde, nahraď Théveninovým zdrojem. Pak zatěžovací přímka do grafu.", "steps": ["<b>Vyjmi diodu</b> (je v sérii s $R_2$). Svorky jsou tam, kde byla dioda.", "<b>$U_i$ naprázdno:</b> $R_2$ nevede proud, na svorkách je napětí na $R_3$ z děliče $R_1$, $R_3$: $U_i=5\\cdot\\dfrac{400}{100+400}=4\\ \\text{V}$.", "<b>$R_i$:</b> zdroj zkratuj. Ze svorek vidíš $R_2$ v sérii s $R_1\\|R_3=\\dfrac{100\\cdot400}{500}=80\\ \\Omega$: $R_i=120+80=200\\ \\Omega$.", "<b>Zatěžovací přímka</b> $I=\\dfrac{U_i-U}{R_i}$: body $(4\\ \\text{V};0)$ a $(0;\\,4/200=20\\ \\text{mA})$. Zakresli ji do grafu charakteristiky.", "<b>Průsečík</b> s charakteristikou: asi $U_D\\approx1{,}5\\ \\text{V}$, $I_D\\approx12\\ \\text{mA}$.", "<b>Kontrola:</b> $U_D+R_iI_D=1{,}5+200\\cdot0{,}012=3{,}9\\approx4\\ \\text{V}$ ✓."], "pozor": "Za $I_D$ napsat $20\\ \\text{mA}$ (bod přímky na ose proudu). Pracovní bod je průsečík s charakteristikou."}, "zk. 2021 #3": {"typ": "oz", "hint": "Sčítačka dá $-R\\sum u_i/R_i$, invertor otočí znaménko. Váha vstupu je $R/R_i$.", "steps": ["<b>Sčítačka</b> (vz = 0 V, KZ v uzlu): $\\dfrac{u_1}{R_1}+\\dfrac{u_2}{R_2}+\\dfrac{u_3}{R_3}+\\dfrac{U_x}{R}=0\\Rightarrow U_x=-\\left(\\dfrac{R}{R_1}u_1+\\dfrac{R}{R_2}u_2+\\dfrac{R}{R_3}u_3\\right)$.", "<b>Invertor</b> ($R$, $R$): $U_{out}=-U_x=\\dfrac{R}{R_1}u_1+\\dfrac{R}{R_2}u_2+\\dfrac{R}{R_3}u_3$.", "<b>Porovnej koeficienty</b> s $5u_1+2u_2+u_3$: $\\dfrac{R}{R_1}=5$, $\\dfrac{R}{R_2}=2$, $\\dfrac{R}{R_3}=1$.", "<b>Výsledek:</b> $R_1=200\\ \\Omega$, $R_2=500\\ \\Omega$, $R_3=1000\\ \\Omega$."], "pozor": "$R_1=5R=5\\ \\text{k}\\Omega$. Větší váha potřebuje menší vstupní rezistor (větší proud do uzlu)."}, "zk. 2021 #4": {"typ": "hradlo", "hint": "Dva tranzistory v sérii: výstup je 0, jen když vedou oba. Saturační napětí se sčítají.", "steps": ["<b>Rozbor:</b> NPN tranzistory v sérii mezi výstupem a zemí, společný $R_C=2200\\ \\Omega$ na $+5\\ \\text{V}$.", "<b>Funkce:</b> cesta na zem existuje jen při sepnutí obou, tedy A = B = 1 → výstup 0. Jinak 1. <b>NAND</b>.", "<b>Tabulka:</b> 11 → 0, 01 → 1, 10 → 1, 00 → 1.", "<b>$U_A=U_B=5\\ \\text{V}$:</b> oba v saturaci, $U_C=2\\cdot0{,}2=0{,}4\\ \\text{V}$.", "<b>Proud:</b> $I_{RC}=\\dfrac{5-0{,}4}{2200}=2{,}09\\ \\text{mA}$."], "pozor": "Počítat s jedním $U_{CE}=0{,}2\\ \\text{V}$. Ve dvou sériových tranzistorech jsou dva úbytky."}, "zk. 2021 #5": {"typ": "hradlo", "hint": "Diody anodami na vstupech, katodami ve výstupu, rezistor na zem: vede ta dioda, jejíž vstup je nejvýš.", "steps": ["<b>Rozbor:</b> výstup C je přes $R$ na zemi. Dioda vede, když je její anoda (vstup) aspoň o $0{,}7\\ \\text{V}$ nad výstupem.", "<b>Funkce:</b> stačí jeden vstup na 5 V a výstup je $4{,}3\\ \\text{V}$ (log. 1). Oba na 0: diody nevedou, $C=0$. <b>OR</b>: 00 → 0, 01 → 1, 10 → 1, 11 → 1.", "<b>$U_A=5$, $U_B=0$:</b> $D_A$ vede, $U_C=5-0{,}7=4{,}3\\ \\text{V}$. $D_B$ má anodu na 0 a katodu na $4{,}3\\ \\text{V}$, je v závěrném směru.", "<b>Proud:</b> $I_R=\\dfrac{4{,}3}{2150}=2\\ \\text{mA}$."], "pozor": "Napsat $U_C=5\\ \\text{V}$ a $I_R=5/2150=2{,}33\\ \\text{mA}$, bez úbytku na diodě."}, "zk. 2020 #1": {"typ": "graf", "hint": "Vyjmi LED (i s $R_2$ zůstává ve zbytku obvodu). $U_i$ je napětí na $R_3$, $R_i=R_2+R_1\\|R_3$.", "steps": ["<b>Vyjmi LED.</b> Naprázdno $R_2$ nevede, na svorkách je napětí na $R_3$.", "<b>$U_i=U_0\\dfrac{R_3}{R_1+R_3}=6\\cdot\\dfrac{300}{400}=4{,}5\\ \\text{V}$.</b>", "<b>$R_i$:</b> zdroj zkratovat, $R_i=R_2+R_1\\|R_3=82+75=157\\ \\Omega$.", "<b>Přímka:</b> $(4{,}5\\ \\text{V};0)$ a $(0;\\,4{,}5/157=28{,}7\\ \\text{mA})$.", "<b>Průsečík</b> s charakteristikou LED: $U_D\\approx1{,}6\\ \\text{V}$, $I_D\\approx18{,}8\\ \\text{mA}$. Kontrola: $1{,}6+157\\cdot0{,}0188=4{,}55\\approx4{,}5$ ✓."], "pozor": "Zapomenout $R_2$ v $R_i$, protože „patří k LED“. Do Théveninova zdroje patří všechno kromě samotné diody."}, "zk. 2020 #3": {"typ": "hradlo", "hint": "Sériové tranzistory = NAND. Když je jeden zavřený, $R_C$ neteče proud.", "steps": ["<b>Funkce:</b> dva NPN v sérii, výstup 0 jen pro A = B = 1. <b>NAND</b>: 11 → 0, ostatní → 1.", "<b>$U_A=5$, $U_B=0$:</b> $T_B$ je zavřený, cesta na zem je přerušená.", "<b>Výstup:</b> $R_C$ neteče proud (výstup naprázdno), úbytek na něm je 0, $U_C=5\\ \\text{V}$.", "<b>$I_{RC}=0$.</b> Sepnutý $T_A$ na tom nic nezmění, sám proud do výstupu nevede."], "pozor": "Spočítat $I_{RC}=\\frac{5-0{,}2}{2200}$, protože jeden tranzistor je sepnutý. V sérii musí vést oba."}, "zk. 2020 #4": {"typ": "ac", "hint": "Spočítej $R_1\\|j\\omega L$ přes $\\frac{Z_1Z_2}{Z_1+Z_2}$ a rozšiř sdruženým číslem. Rezonance: $\\operatorname{Im}\\hat Z=0$.", "steps": ["<b>(a) Paralelní část</b> při $\\omega=1$: $\\dfrac{R_1\\cdot j\\omega L}{R_1+j\\omega L}=\\dfrac{2j}{2+j}=\\dfrac{2j(2-j)}{5}=\\dfrac{2+4j}{5}=0{,}4+0{,}8j$.", "<b>Kondenzátor:</b> $\\dfrac{1}{j\\omega C}=-j$. <b>Celkem:</b> $\\hat Z=0{,}4+0{,}8j-j+1=1{,}4-0{,}2j\\ \\Omega$.", "<b>(b) Imaginární část paralely obecně:</b> $\\dfrac{\\omega LR_1^2}{R_1^2+\\omega^2L^2}=\\dfrac{4\\omega}{4+\\omega^2}$.", "<b>Rezonance:</b> $\\dfrac{4\\omega}{4+\\omega^2}=\\dfrac1{\\omega C}=\\dfrac1\\omega\\Rightarrow4\\omega^2=4+\\omega^2\\Rightarrow\\omega_r=\\dfrac{2}{\\sqrt3}\\approx1{,}155\\ \\text{rad/s}$.", "<b>Kontrola:</b> pro $\\omega=1$ vyšlo $\\operatorname{Im}\\hat Z=-0{,}2\\lt0$ (kapacitní), rezonance musí být nad $1$ ✓."], "pozor": "Použít $\\omega_r=1/\\sqrt{LC}=1$. Ten vzorec platí jen pro sériové $L$ a $C$ bez dalších prvků."}, "zk. 2020 #6": {"typ": "hradlo", "hint": "Rezistor z $+5\\ \\text{V}$, diody katodami na vstupech: vede dioda u nejnižšího vstupu.", "steps": ["<b>Rozbor:</b> výstup C je přes $R$ vytažený na $+5\\ \\text{V}$, diody mají anody ve výstupu a katody na vstupech.", "<b>Funkce:</b> stačí jeden vstup na 0 a jeho dioda stáhne výstup na $0{,}7\\ \\text{V}$ (log. 0). Výstup 1 jen pro oba vstupy 5 V. <b>AND</b>.", "<b>$U_A=0$, $U_B=5$:</b> $D_A$ vede, $U_C=0+0{,}7=0{,}7\\ \\text{V}$; $D_B$ má anodu $0{,}7$ a katodu $5\\ \\text{V}$, je zavřená.", "<b>Proud:</b> $I_R=\\dfrac{5-0{,}7}{800}=5{,}375\\ \\text{mA}$, teče do vstupu A."], "pozor": "Napsat $U_C=0$. Na vedoucí diodě zůstává $0{,}7\\ \\text{V}$."}, "zk. 2017/18 #1": {"typ": "graf", "hint": "Vyjmi diodu: zbyde jedna smyčka se dvěma zdroji. $U_i=U_{AB}$ naprázdno, $R_i$ = dvě cesty mezi A a B paralelně.", "steps": ["<b>Vyjmi diodu.</b> Zbyde smyčka $U_1$, $R_1$, $R_3$, $U_2$, $R_4$, $R_2$; zdroje působí proti sobě: $I_x=\\dfrac{U_1-U_2}{R_1+R_2+R_3+R_4}=\\dfrac{3}{900}=3{,}33\\ \\text{mA}$.", "<b>$U_i=U_{AB}$:</b> od $U_1$ odečti úbytky levé strany: $4-3{,}33\\text{m}\\cdot300=3\\ \\text{V}$. Kontrola z pravé strany: $1+3{,}33\\text{m}\\cdot600=3\\ \\text{V}$ ✓.", "<b>$R_i$:</b> zdroje zkratovat, mezi A a B jsou dvě cesty $R_1+R_2=300\\ \\Omega$ a $R_3+R_4=600\\ \\Omega$ paralelně: $R_i=200\\ \\Omega$.", "<b>Přímka:</b> $(3\\ \\text{V};0)$ a $(0;15\\ \\text{mA})$.", "<b>Průsečík:</b> $U_D\\approx1{,}48\\ \\text{V}$, $I_D\\approx7{,}6\\ \\text{mA}$."], "pozor": "$I_D=15\\ \\text{mA}$. Přesně tuhle chybu má student na fotce písemky: proud nakrátko není pracovní bod."}, "zk. 2017/18 #3": {"typ": "hradlo", "hint": "Vstup v log. 1: přechod BE tranzistoru T1 se zavře a proud z $R_1$ jde přes přechod BC do báze T2.", "steps": ["<b>T1 (víceemitorový):</b> emitor A je na $+5\\ \\text{V}$, přechod BE je zavřený. Proud z $R_1$ teče přes přechod báze-kolektor do báze T2. Mezi C a E v obvyklém směru nic neteče: <b>Z</b>.", "<b>T2:</b> má proud do báze, <b>O</b>. Jeho emitorový proud teče do báze T4.", "<b>T4:</b> dostane proud báze, <b>O</b>, výstup Y je na $U_{CE}\\approx0{,}2\\ \\text{V}$ (log. 0, NAND s jedním vstupem v 1 → výstup 0).", "<b>T3:</b> jeho báze je na kolektoru T2, který je sepnutý a nízko. Spolu s diodou D nestačí napětí na otevření: <b>Z</b>.", "<b>Proud $R_Z$</b> (z $U_{CC}$ do výstupu v log. 0): $I_{RZ}=\\dfrac{5-0{,}2}{240}=20\\ \\text{mA}$, teče do T4."], "pozor": "Označit T1 za otevřený, protože „je na něm napětí“. Otevřený tranzistor znamená proud C–E; tady T1 pracuje v inverzním režimu a proud jde přes přechod BC."}, "zk. 2017/18 #4": {"typ": "ac", "hint": "Stejný obvod jako 1/2023 #2. $\\hat U_L=jX_L\\hat I$, $\\hat U_C=-jX_C\\hat I$.", "steps": ["<b>(a)</b> $X_L=1\\ \\Omega$, $X_C=2\\ \\Omega$: $\\hat Z=2+j(1-2)=2-j$.", "<b>Proud:</b> $\\hat I=\\dfrac1{2-j}=\\dfrac{2+j}{5}=0{,}4+0{,}2j\\ \\text{A}$.", "<b>Fázory:</b> $\\hat U_L=j(0{,}4+0{,}2j)=-0{,}2+0{,}4j$ (2. kvadrant), $\\hat U_C=-2j(0{,}4+0{,}2j)=0{,}4-0{,}8j$ (4. kvadrant). Míří opačně, $|U_C|=2|U_L|$.", "<b>(b)</b> $\\omega_r=\\dfrac1{\\sqrt{LC}}=\\sqrt2\\ \\text{rad/s}$.", "<b>(c)</b> V rezonanci se $L$ a $C$ ve větvi vyruší, dělič $R_1$, $R_2$: $U_2=1\\cdot\\dfrac{4}{5}=0{,}8\\ \\text{V}$."], "pozor": "Psát $\\hat U_L=j\\omega L$ bez proudu (to je impedance, ne napětí)."}, "zk. 2017/18 #5": {"typ": "oz", "hint": "Stejné jako 2021 #3: $R_i=R/\\text{váha}$.", "steps": ["<b>Sčítačka + invertor:</b> $u_{out}=\\dfrac{R}{R_1}u_1+\\dfrac{R}{R_2}u_2+\\dfrac{R}{R_3}u_3$.", "<b>Porovnej s $10u_1+5u_2+2u_3$:</b> $R_1=\\dfrac{1000}{10}=100\\ \\Omega$, $R_2=200\\ \\Omega$, $R_3=500\\ \\Omega$."], "pozor": "Váhy obráceně ($R_1=10\\ \\text{k}\\Omega$)."}, "zk. 2017/18 #6": {"typ": "hradlo", "hint": "První stupeň: NMOS v sérii = NAND. Za ním invertor.", "steps": ["<b>První stupeň:</b> PMOS paralelně, NMOS v sérii. Výstup X je 0 jen pro A = B = 1: $X=\\overline{AB}$ (NAND).", "<b>Druhý stupeň:</b> invertor (Q5, Q6): $Q=\\overline X=AB$.", "<b>Tabulka:</b> 00 → 0, 01 → 0, 10 → 0, 11 → 1. Funkce <b>AND</b>."], "pozor": "Číst funkci z horní sítě (paralelně → OR) a odpovědět OR nebo NOR."}, "zk. 2017/18 #7": {"typ": "prechod", "hint": "Rovnice jako vždy, jen $RC=0{,}1\\ \\text{s}$. Porovnej $5\\tau$ se šířkou impulzu.", "steps": ["<b>Rovnice:</b> $u_0=Ri+u_C$, $i=Cu_C'$ → $RCu_C'+u_C-u_0=0$, tedy $0{,}1u_C'+u_C-u_0=0$.", "<b>Časová konstanta</b> $\\tau=0{,}1\\ \\text{s}$, $5\\tau=0{,}5\\ \\text{s}$ je polovina impulzu.", "<b>Hodnoty:</b> $u_C(1)=1-e^{-10}\\approx1\\ \\text{V}$, $u_C(2)=u_C(1)\\,e^{-10}\\approx0\\ \\text{V}$.", "<b>Graf:</b> skoro obdélník se zaoblenými hranami (exponenciála doběhne za $0{,}5\\ \\text{s}$)."], "pozor": "Nakreslit pomalé exponenciály jako pro $\\tau=1\\ \\text{s}$. Tvar průběhu určuje poměr $\\tau$ a šířky impulzu."}, "zk. 2017/18 #8": {"typ": "oz", "hint": "$u_{out}=\\frac{4u_{b2}+2u_{b1}+u_{b0}}{8}$, na $R$ nezáleží.", "steps": ["<b>Thévenin uzel po uzlu</b> (stejně jako 2/2023 #2): $u_{out}=\\dfrac{u_{b2}}2+\\dfrac{u_{b1}}4+\\dfrac{u_{b0}}8$.", "<b>Dosaď:</b> $u_{out}=\\dfrac{4}{2}=2\\ \\text{V}$.", "<b>Kontrola:</b> kód $100_2=4$, $\\frac48\\cdot4\\ \\text{V}=2\\ \\text{V}$ ✓."], "pozor": "Počítat s $R=10\\ \\Omega$ v čitateli. Poměry v žebříku jsou bezrozměrné."}, "zk. 2015/16 #2": {"typ": "graf", "hint": "Dioda je za děličem $R_1$, $R_2$: $U_i=U\\frac{R_2}{R_1+R_2}$, $R_i=R_1\\|R_2$.", "steps": ["<b>$U_i$</b> = napětí naprázdno na $R_2$: $7{,}5\\cdot\\dfrac{100}{250}=3\\ \\text{V}$.", "<b>$R_i=R_1\\|R_2=\\dfrac{150\\cdot100}{250}=60\\ \\Omega$.</b>", "<b>Přímka:</b> $(3\\ \\text{V};0)$ a $(0;50\\ \\text{mA})$.", "<b>Průsečík</b> s charakteristikou: asi $1{,}57\\ \\text{V}$, $i_D\\approx24\\ \\text{mA}$."], "pozor": null}, "zk. 2015/16 #5": {"typ": "ac", "hint": "V rezonanci je $\\hat Z=R$, proud $U/R$; napětí na C je $X_C\\cdot I$ a může být mnohem větší než $U$.", "steps": ["<b>(a)</b> $\\hat Z=R+j\\left(\\omega L-\\dfrac1{\\omega C}\\right)$.", "<b>(b)</b> $\\omega_r=\\dfrac1{\\sqrt{LC}}=\\dfrac1{\\sqrt{100\\cdot10^{-4}}}=10\\ \\text{rad/s}$.", "<b>(c)</b> V rezonanci $\\hat Z=R=10\\ \\Omega$, $I=\\dfrac{1}{10}=0{,}1\\ \\text{A}$. $X_C=\\dfrac1{10\\cdot10^{-4}}=1000\\ \\Omega$, $U_C=X_CI=100\\ \\text{V}$.", "<b>(d)</b> $R=1\\ \\Omega$: $I=1\\ \\text{A}$, $U_C=1000\\ \\text{V}$, desetkrát víc (činitel jakosti $Q=X_C/R$)."], "pozor": "Myslet si, že napětí na součástce nemůže být větší než zdroj. V sériové rezonanci se $U_L$ a $U_C$ navzájem ruší, ale každé zvlášť může být obrovské."}, "zk. 2015/16 #6": {"typ": "oz", "hint": "I. KZ ve vz: $\\sum\\frac{u_i}{R_i}+\\frac{u_0}{R_0}=0$. Rozepnuté spínače nepřispívají.", "steps": ["<b>Odvození:</b> vz = 0 V, do OZ neteče proud. KZ: $\\sum\\dfrac{u_i}{R_i}+\\dfrac{u_0}{R_0}=0\\Rightarrow u_0=-R_0\\sum\\dfrac{u_i}{R_i}$.", "<b>Sepnuté větve:</b> $S_1$ ($R$) a $S_3$ ($4R$), obě na $-100\\ \\text{V}$.", "<b>$u_0=-R\\left(\\dfrac{-100}{R}+\\dfrac{-100}{4R}\\right)=100+25=125\\ \\text{V}$.</b>"], "pozor": "Ztratit minus u $U_{REF}$ a dostat $-125\\ \\text{V}$."}, "zk. 2015/16 #7": {"typ": "oz", "hint": "Vyjádři $u_5$ přes $u_3$ a $u_3$ přes $u_1+\\beta u_5$. Vznikne rovnice s $u_5$ na obou stranách.", "steps": ["<b>Sčítačka:</b> $u_2=-(u_1+u_\\beta)$; <b>invertor:</b> $u_3=u_1+u_\\beta$.", "<b>Dva stupně $R$/$2R$:</b> každý $-2$, tedy $u_5=4u_3$.", "<b>Zpětná vazba:</b> $u_\\beta=\\beta u_5$, takže $u_5=4(u_1+\\beta u_5)\\Rightarrow u_5(1-4\\beta)=4u_1$.", "<b>$u_5=\\dfrac{4\\cdot0{,}3}{1-0{,}5}=2{,}4\\ \\text{V}$.</b> (Pro $\\beta\\ge0{,}25$ by výstup šel do saturace.)"], "pozor": "$u_5=4u_1=1{,}2\\ \\text{V}$, zpětná vazba vynechaná."}, "zk. 2015/16 #10": {"typ": "prechod", "hint": "Řešení rovnice $RCu_C'+u_C=U_0$ je $U_0(1-e^{-t/RC})$. Porovnej exponent.", "steps": ["<b>Rovnice:</b> $RCu_C'+u_C-U_0=0$, tedy $2Cu_C'+u_C-4=0$.", "<b>Řešení</b> se startem z nuly: $u_C=4\\left(1-e^{-t/(RC)}\\right)$.", "<b>Porovnej s $4(1-e^{-0{,}5t})$:</b> $\\dfrac1{RC}=0{,}5\\Rightarrow RC=2\\ \\text{s}\\Rightarrow C=1\\ \\text{F}$."], "pozor": "Položit $RC=0{,}5$ (převrátit)."}, "zk. 2015/16 #11": {"typ": "ac", "hint": "Amplituda je modul fázoru, ne reálná část.", "steps": ["<b>Impedance:</b> $\\hat Z=2-j$ ($X_C=1\\ \\Omega$).", "<b>Proud:</b> $\\hat I=\\dfrac{10}{2-j}=\\dfrac{10(2+j)}{5}=4+2j$, amplituda $|\\hat I|=\\sqrt{20}=4{,}47\\ \\text{A}$.", "<b>Napětí:</b> $\\hat U_R=8+4j$, $U_R=8{,}94\\ \\text{V}$; $\\hat U_C=-j(4+2j)=2-4j$, $U_C=4{,}47\\ \\text{V}$.", "<b>Kontrola:</b> $U_R^2+U_C^2=80+20=100=U^2$ ✓ (napětí se sčítají fázorově, ne aritmeticky)."], "pozor": "Napsat amplitudu proudu $4\\ \\text{A}$ (reálná část)."}, "zk. 2015/16 #12": {"typ": "ac", "hint": "$\\hat Z_i=\\hat Z_1\\|\\hat Z_2$, $\\hat U_i$ = napětí A-B naprázdno ze smyčkového proudu.", "steps": ["<b>Impedance větví:</b> $\\hat Z_1=\\hat Z_2=4+j\\ \\Omega$.", "<b>$\\hat Z_i$</b> (zdroje zkrat): $\\hat Z_1\\|\\hat Z_2=\\dfrac{4+j}2=2+0{,}5j\\ \\Omega$.", "<b>Smyčkový proud naprázdno:</b> $\\hat I_x=\\dfrac{80-12}{8+2j}=\\dfrac{68(8-2j)}{68}=8-2j\\ \\text{A}$.", "<b>$\\hat U_i$:</b> $80-\\hat I_x\\hat Z_1=80-(8-2j)(4+j)=80-34=46\\ \\text{V}$ (pro stejné větve průměr $\\frac{80+12}2$ ✓)."], "pozor": null}, "zk. 2015/16 #15": {"typ": "hradlo", "hint": "$R_L$ z napětí, které zbude na rezistoru při sepnutém tranzistoru. $R_B$ má horní mez (saturace) a dolní mez (proud pinu).", "steps": ["<b>$R_L$:</b> na rezistoru zbývá $5-1{,}7-0{,}2=3{,}1\\ \\text{V}$ při $20\\ \\text{mA}$: $R_L=155\\ \\Omega$.", "<b>Minimální proud báze</b> pro saturaci: $I_B\\ge\\dfrac{20\\ \\text{mA}}{50}=0{,}4\\ \\text{mA}$, tedy $R_B\\le\\dfrac{5-0{,}7}{0{,}4\\ \\text{mA}}=10{,}75\\ \\text{k}\\Omega$.", "<b>Omezení pinu</b> $5\\ \\text{mA}$: $R_B\\ge\\dfrac{4{,}3}{5\\ \\text{mA}}=860\\ \\Omega$.", "<b>Volba</b> s rezervou na saturaci: např. $2{,}2\\ \\text{k}\\Omega$ ($I_B\\approx2\\ \\text{mA}$)."], "pozor": "Zapomenout úbytek LED nebo $U_{CE,sat}$ v $R_L$, nebo zvolit $R_B$ přesně na hranici $10{,}75\\ \\text{k}\\Omega$ bez rezervy."}}};
+</script>
+<script>
+/* IEL · archiv zkoušek: karty úloh z EX (trenažér) + postupy z ARCH (archiv_data.py).
+   Stav jen v tomto prohlížeči: localStorage „iel-archiv-v1“. Úlohy s hodnocením Ne / S chybou jdou do Postup.addMistake. */
+(function(){
+'use strict';
+const KEY='iel-archiv-v1',DAYS=[1,3,7,16,35,80];
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');d.p=d.p||{};return d;}catch(e){return {p:{}};}}
+let S=load();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const DAY=864e5,dayStart=t=>{const d=new Date(t);d.setHours(4,0,0,0);if(d.getTime()>t)d.setDate(d.getDate()-1);return d.getTime();};
+const ORDER=['C','B','A','D','E','F','H'];
+const norm=s=>String(s||'').replace(/\s*\(.*$/,'').trim();
+const stripTags=h=>String(h).replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/<figure[\s\S]*?<\/figure>/g,'').replace(/<div style="max-width[\s\S]*?<\/div>/g,'');
+
+/* ---------- položky ---------- */
+const ITEMS=[];
+for(const k of ORDER){if(!EX[k])continue;let qs;try{qs=EX[k].make();}catch(e){console.error(e);continue;}
+  qs.forEach((q,i)=>{const key=norm(q.src),a=ARCH.S[key]||{};
+    ITEMS.push({id:'IELa'+k+(i+1),ex:k,exName:EX[k].name,n:i+1,key,q,a,typ:a.typ||'jine',ch:q.ch,
+      pts:(q.rub||[]).reduce((s,r)=>s+r[1],0)});});}
+const TYPN=Object.assign({jine:'Ostatní'},ARCH.TYPY);
+
+/* ---------- hodnocení ---------- */
+function grade(it,g){
+  const now=Date.now(),o=S.p[it.id]||{b:0,n:0,h:[]};
+  o.n++;o.g=g;o.lt=now;o.h=(o.h||[]).concat([g]).slice(-12);
+  if(g===2)o.b=Math.min((o.b||0)+1,DAYS.length-1);else if(g===1)o.b=Math.max(0,(o.b||0)-1);else o.b=0;
+  o.due=g===0?now+10*60e3:dayStart(now)+(g===1?1:DAYS[o.b])*DAY;
+  S.p[it.id]=o;save();
+  if(g<2&&window.Postup&&Postup.addMistake){try{Postup.addMistake({s:'IEL',ch:it.ch,src:'Archiv zkoušek',kind:'task',ln:'IEL/IEL_archiv.html#u='+it.id,
+    ti:`zk. ${it.exName}, otázka ${it.n}: ${it.q.t}`,q:stripTags(it.q.task),sol:(it.a.steps||[]).join('<br>')+'<br>'+(it.q.sol?stripTags(it.q.sol):'')});}catch(e){}}
+  refreshStats();
+}
+const mastery=it=>{const o=S.p[it.id];if(!o)return 0;return o.g===2?(o.b>=2?3:2):o.g===1?2:1;};
+
+/* ---------- karta ---------- */
+function ansHTML(q){const f=(q.fields||[]);if(!f.length)return '';
+  return '<table class="t" style="margin:.3em 0"><tr><th>Políčko</th><th>Správně</th></tr>'+f.map(x=>`<tr><td>${esc(x.l)}</td><td>${esc(showAns(x))}</td></tr>`).join('')+'</table>';}
+function card(it,ctx){
+  const q=it.q,a=it.a,o=S.p[it.id];
+  const st=(a.steps||[]).map((s,i)=>`<div class="stp" data-n="${i+1}">${s}</div>`).join('');
+  const rub=(q.rub||[]).map(r=>`<li>${r[0]} <span class="muted">(${r[1]} b)</span></li>`).join('');
+  const stamp=o?`${['✗','~','✓'][o.g]} ${o.n}×`:'nové';
+  return `<div class="pc${o?(o.g===2?' done':o.g===0?' failed':''):''}" id="${ctx}${it.id}" data-id="${it.id}">
+  <span class="stamp">${stamp}</span>
+  <div class="meta"><span class="badge">zk. ${esc(it.exName)}</span><span class="badge">otázka ${it.n}</span><span class="badge star">${esc(TYPN[it.typ]||'')}</span><span class="src">${chl(it.ch)} · ${it.pts||11} b</span></div>
+  <h3 style="margin:.2em 0 .4em">${esc(q.t)}</h3>
+  ${q.src&&q.src!==it.key?`<div class="note">${esc(q.src.replace(it.key,'').replace(/^\s*\(|\)\s*$/g,''))}</div>`:''}
+  <div class="qq">${q.task}</div>
+  <div class="acts">${a.hint?'<button data-a="hint">Nápověda</button>':''}${st?'<button data-a="next">Další krok</button><button data-a="all">Celý postup</button>':''}<button data-a="res">Výsledek a bodování</button></div>
+  ${a.hint?`<div class="hint"><div class="lbl">Nápověda</div>${a.hint}</div>`:''}
+  <div class="steps2">${st}</div>
+  <div class="resb"><div class="lbl">Výsledek (odpovědní tabulka)</div>${ansHTML(q)}${q.sol?`<div style="margin-top:6px">${q.sol}</div>`:''}</div>
+  <div class="rub2"><div class="lbl">Bodování</div><ul>${rub}</ul>${a.pozor?`<div class="pst"><b>Typická chyba:</b> ${a.pozor}</div>`:''}</div>
+  <div class="grade"><span class="gq">Jak to šlo?</span><button class="g0" data-g="0">Ne</button><button class="g1" data-g="1">S chybou</button><button class="g2" data-g="2">Ano, celé</button><span class="gfb"></span></div>
+</div>`;}
+function bind(root){
+  root.querySelectorAll('.pc').forEach(c=>{if(c._b)return;c._b=1;const it=ITEMS.find(x=>x.id===c.dataset.id);
+    const on=sel=>{const e=c.querySelector(sel);if(e)e.classList.add('on');};
+    const showGrade=()=>c.querySelector('.grade').classList.add('on');
+    c.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
+      if(a==='hint')on('.hint');
+      if(a==='next'){const n=c.querySelector('.stp:not(.on)');if(n){n.classList.add('on');}if(!c.querySelector('.stp:not(.on)')){b.disabled=true;on('.resb');on('.rub2');showGrade();}}
+      if(a==='all'){c.querySelectorAll('.stp').forEach(s=>s.classList.add('on'));on('.resb');on('.rub2');showGrade();}
+      if(a==='res'){on('.resb');on('.rub2');showGrade();}
+    });
+    c.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;grade(it,g);
+      c.classList.toggle('done',g===2);c.classList.toggle('failed',g===0);
+      c.querySelector('.gfb').textContent=['Vrátí se za 10 minut a uložil jsem ji do Opakování.','Vrátí se zítra.','Výborně, další opakování za '+DAYS[S.p[it.id].b]+' dní.'][g];
+      const o=S.p[it.id];c.querySelector('.stamp').textContent=`${['✗','~','✓'][o.g]} ${o.n}×`;});
+  });
+  drawSchIn(root);renderMath(root);
+}
+
+/* ---------- seznam s filtry ---------- */
+let fEx='*',fTyp='*';
+function chips(){
+  const exs=[['*','Všechny zkoušky',ITEMS.length]].concat(ORDER.filter(k=>EX[k]).map(k=>[k,EX[k].name.replace(/\s*\(.*$/,''),ITEMS.filter(i=>i.ex===k).length]));
+  $('#fEx').innerHTML=exs.map(([k,n,c])=>`<span class="chip${fEx===k?' sel':''}" data-k="${k}">${esc(n)} <span class="n">${c}</span></span>`).join('');
+  const typs=[['*','Všechny typy',ITEMS.length]].concat(Object.keys(TYPN).map(k=>[k,TYPN[k],ITEMS.filter(i=>i.typ===k).length]).filter(x=>x[2]));
+  $('#fTyp').innerHTML=typs.map(([k,n,c])=>{const its=ITEMS.filter(i=>k==='*'||i.typ===k),m=its.length?Math.min(...its.map(mastery)):0;
+    return `<span class="chip${fTyp===k?' sel':''}" data-k="${k}">${k==='*'?'':`<span class="dot m${m}"></span>`}${esc(n)} <span class="n">${c}</span></span>`;}).join('');
+  $$('#fEx .chip').forEach(c=>c.onclick=()=>{fEx=c.dataset.k;render();});
+  $$('#fTyp .chip').forEach(c=>c.onclick=()=>{fTyp=c.dataset.k;render();});
+}
+function render(){
+  chips();
+  const its=ITEMS.filter(i=>(fEx==='*'||i.ex===fEx)&&(fTyp==='*'||i.typ===fTyp));
+  let h='',last='';
+  for(const it of its){if(it.ex!==last){last=it.ex;h+=`<h3 style="margin-top:26px">Zkouška ${esc(it.exName)}</h3>`;}h+=card(it,'l');}
+  $('#list').innerHTML=h||'<div class="empty">Žádná úloha neodpovídá filtru.</div>';bind($('#list'));
+}
+
+/* ---------- denní dávka ---------- */
+function dose(){
+  const now=Date.now(),due=[],fresh=[];
+  for(const it of ITEMS){const o=S.p[it.id];if(!o)fresh.push(it);else if(o.due<=now)due.push(it);}
+  due.sort((a,b)=>S.p[a.id].due-S.p[b.id].due);shuffle(fresh);
+  const pick=[],used=new Set(),keys=new Set();
+  for(const pool of [due,fresh,shuffle(ITEMS.slice())])for(const it of pool){if(pick.length>=3)break;if(used.has(it.typ)||keys.has(it.key))continue;pick.push(it);used.add(it.typ);keys.add(it.key);}
+  $('#doseInfo').textContent=`K opakování dnes: ${due.length} · nepočítané: ${fresh.length}`;
+  $('#doseBox').innerHTML=pick.map(it=>card(it,'d')).join('');bind($('#doseBox'));
+}
+
+/* ---------- přehled ---------- */
+function refreshStats(){
+  const tot=ITEMS.length,seen=ITEMS.filter(i=>S.p[i.id]).length,ok=ITEMS.filter(i=>mastery(i)>=3).length,now=Date.now(),due=ITEMS.filter(i=>S.p[i.id]&&S.p[i.id].due<=now).length;
+  $('#kpi').innerHTML=`<div><b>${tot}</b><span>úloh v archivu</span></div><div><b>${seen}</b><span>spočítaných</span></div><div><b>${ok}</b><span>jistých (2× správně)</span></div><div><b>${due}</b><span>k opakování dnes</span></div>`;
+  let h='<div class="hd">Typ úlohy</div><div class="hd">Úloh</div><div class="hd">Stav</div><div></div>';
+  for(const k of Object.keys(TYPN)){const its=ITEMS.filter(i=>i.typ===k);if(!its.length)continue;
+    const a=its.filter(i=>mastery(i)>=3).length,b=its.filter(i=>mastery(i)===2).length,c=its.filter(i=>mastery(i)===1).length,n=its.length;
+    h+=`<div>${esc(TYPN[k])}</div><div class="fr">${n}</div><div class="bar"><i class="a" style="width:${100*a/n}%"></i><i class="b" style="width:${100*b/n}%"></i><i class="c" style="width:${100*c/n}%"></i></div><div><button data-t="${k}">Procvičit</button></div>`;}
+  $('#mast').innerHTML=h;
+  $$('#mast [data-t]').forEach(b=>b.onclick=()=>{fTyp=b.dataset.t;fEx='*';render();document.getElementById('zkousky').scrollIntoView();});
+  $('#hStat').textContent=`${Object.keys(EX).filter(k=>ORDER.includes(k)).length} zkoušek, ${tot} úloh`;
+}
+
+window.PAGE_INIT=()=>{
+  $('#doseNew').onclick=dose;
+  render();dose();refreshStats();
+  const t=location.hash.match(/^#typ=(\w+)/);
+  if(t&&TYPN[t[1]]){fTyp=t[1];render();setTimeout(()=>document.getElementById('zkousky').scrollIntoView(),50);}
+  const m=location.hash.match(/^#u=(\w+)/);
+  if(m){const it=ITEMS.find(i=>i.id===m[1]);if(it){fEx=it.ex;fTyp='*';render();const el=document.getElementById('l'+it.id);if(el)setTimeout(()=>el.scrollIntoView(),50);}}
+  addEventListener('storage',e=>{if(e.key===KEY){S=load();refreshStats();}});
+};
+})();
+</script>
+<script src="../postup.js" data-page="IEL/archiv"></script>
+</body>
+</html>

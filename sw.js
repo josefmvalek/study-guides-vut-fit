@@ -5,7 +5,7 @@ const V='vutfit-v3';
 const CORE=['./','index.html','opakovani.html','postup.js','search.json','bank.js','manifest.webmanifest','icon-192.png','icon-512.png',
   'ILG/index.html','IDM/index.html','IZP/index.html','IUS/index.html','IEL/index.html',
   'ILG/ILG_tahak.html','IDM/IDM_tahak.html','IZP/IZP_tahak.html','IUS/IUS_tahak.html','IEL/IEL_tahak.html',
-  'ILG/ILG_archiv.html','IZP/IZP_archiv.html','IDM/IDM_karty.html','IDM/IDM_dukazy.html'];
+  'ILG/ILG_archiv.html','IZP/IZP_archiv.html','IDM/IDM_karty.html','IDM/IDM_dukazy.html','IEL/IEL_archiv.html'];
 const CDN=['https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css','https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js','https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js'];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(V);
   await Promise.all(CORE.map(u=>c.add(u).catch(()=>{})));
