@@ -674,13 +674,19 @@ function Fill(host,spec){const id='f'+(++FILLN);const B=spec.blanks||[];let chec
     if(!force&&checks===0&&!spec.noNudge){nd.hidden=false;nd.innerHTML='<div class="box tip"><div class="lbl">Nejdřív pokus</div>Zkus napsat aspoň kostru a spustit testy. Vybavování z hlavy, i neúspěšné, si mozek zapamatuje mnohem líp než přečtené řešení.'+(HINTS.length?' Můžeš si vzít nápovědu.':'')+'<div class="ctrl" style="margin-top:8px"><button data-a="try">Zkusím to</button><button class="ghost" data-a="force">Ukázat řešení přesto</button></div></div>';return;}
     nd.hidden=true;if(!everAll){solShown=true;record(false);paintStat();}
     let s='';for(let i=0;i<parts.length;i++)s+=i%2===0?hlC(parts[i]):'<mark>'+hlC(B[+parts[i]].sol)+'</mark>';
-    box.innerHTML=`<div class="lbl" style="color:var(--postup);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 4px">Vzorové řešení</div><pre class="code"><code>${s}</code></pre>${spec.expl?`<div class="fexpl">${spec.expl}</div>`:''}<button class="ghost" data-a="ins">Vložit řešení do polí</button>`;box.hidden=false;
+    box.innerHTML=`<div class="lbl" style="color:var(--postup);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 4px">Vzorové řešení</div><pre class="code"><code>${s}</code></pre>${spec.expl?`<div class="fexpl">${spec.expl}</div>`:''}${stepsHTML(spec)}<button class="ghost" data-a="ins">Vložit řešení do polí</button>`;box.hidden=false;
     box.querySelector('[data-a=ins]').onclick=()=>{host.querySelectorAll('.blank').forEach(x=>x.value=B[+x.dataset.b].sol);};}
   host.querySelector('.ctrl').onclick=e=>{const a=e.target.dataset.a;if(a==='check')check();else if(a==='sol')showSol();else if(a==='hint'){const h=host.querySelector('.fhint');if(hintN<HINTS.length){hintN++;h.innerHTML=HINTS.slice(0,hintN).map((x,i)=>`<div class="box tip"><div class="lbl">Nápověda${HINTS.length>1?' '+(i+1):''}</div>${x}</div>`).join('');h.hidden=false;
       const hb=e.target;if(hintN<HINTS.length)hb.textContent='Nápověda '+(hintN+1)+'/'+HINTS.length;else{hb.textContent='Nápověda';hb.disabled=HINTS.length>1;}}else h.hidden=!h.hidden;}else if(a==='clr'){host.querySelectorAll('.blank').forEach(x=>x.value=B[+x.dataset.b].init||'');res.innerHTML='';}};
   host.querySelector('.fnudge').onclick=e=>{const a=e.target.dataset.a;if(a==='try'){e.currentTarget.hidden=true;const f=host.querySelector('.blank');if(f)f.focus();}else if(a==='force')showSol(true);};
   if(B.length===1&&B[0].init){host.querySelector('.blank').value=B[0].init;}
   return {check,values,host,showSol:()=>showSol(true)};}
+/* postup krok za krokem a typická chyba u úlohy (data z tools/src/reseni_NN.js) */
+function stepsHTML(spec){let h='';
+  if(spec.steps&&spec.steps.length)h+=`<details class="fsteps" open><summary>Postup krok za krokem</summary><ol class="kroky">${spec.steps.map(x=>`<li>${x}</li>`).join('')}</ol></details>`;
+  if(spec.chyba)h+=`<div class="box past"><div class="lbl">Typická chyba</div>${spec.chyba}</div>`;
+  if(spec.papir)h+=`<div class="box postup"><div class="lbl">Na papíře za plné body</div>${spec.papir}</div>`;
+  return h;}
 const FILLS={};
 function initFills(){(window.FILL_SPECS||[]).forEach(s=>{const h=document.getElementById(s.id);if(PAGE_CH()&&!s._key)s._key='IZP/'+PAGE_CH()+'/'+s.id;if(h)FILLS[s.id]=Fill(h,s);});}
 /* editor: Tab, Shift+Tab, automatické odsazení, Ctrl+Enter = kontrola */
@@ -842,6 +848,8 @@ function initSbirka(){const h=document.getElementById('sbirka-list');if(h&&windo
 .fstat{margin-left:auto;align-self:center;font-size:12.5px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
 .fstat.ok,.fstat.good{color:var(--postup);border-color:#2f4523}.fstat.master{color:#0f1117;background:var(--postup);border-color:var(--postup)}.fstat.tried{color:var(--tip);border-color:#4a3d25}
 .fhint .box,.fnudge .box{margin:10px 0 0}
+.fsteps{margin:12px 0 6px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:var(--card)}.fsteps>summary{cursor:pointer;font-weight:700;color:var(--postup);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+ol.kroky{margin:.4em 0 .2em;padding-left:1.5em}ol.kroky>li{margin:.5em 0;padding-left:.2em;line-height:1.55}ol.kroky>li::marker{color:var(--postup);font-weight:700}.fsol .box{margin:10px 0}
 .pill{border-radius:99px;padding:5px 13px;font-size:14px}.pill.sel{background:var(--def);color:#0f1117;border-color:var(--def);font-weight:600}
 .sb-top{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
 .sb-flt{display:flex;flex-wrap:wrap;gap:6px}
@@ -1281,6 +1289,78 @@ window.SBIRKA=[
   code:'⟦0⟧',blanks:[{area:true,rows:7,init:'void aboveAnti(int n, int a[n][n])\n{\n    for (int row = 0; row < n; row++)\n        for (int col = 0; col < n - row; col++)\n            printf("%d ", a[row][col]);\n}',sol:'void aboveAnti(int n, int a[n][n])\n{\n    for (int row = 0; row < n - 1; row++)\n        for (int col = 0; col < n - 1 - row; col++)\n            printf("%d ", a[row][col]);\n}'}],
   hints:['Prvek leží na vedlejší diagonále, když <code>col == n - 1 - row</code>. Ostře nad ní je <code>col &lt; n - 1 - row</code>.'],tests:MOut('aboveAnti','upA',false)},
 ];
+/* ===== Postupy krok za krokem: kapitola 5 (struktury, matice) ===== */
+(function(R){for(const s of [...(window.FILL_SPECS||[]),...(window.SBIRKA||[])]){const r=R[s.id];if(r){s.steps=r[0];if(r[1])s.chyba=r[1];if(r[2])s.papir=r[2];}}})({
+f1:[[String.raw`<b>Hlavní diagonála</b> jsou prvky <code>[i][i]</code>. „Pozpátku“ = od <code>[n-1][n-1]</code> k <code>[0][0]</code>.`,
+     String.raw`<b>Varianta A</b> má v těle <code>array[i][i]</code>, takže samo i musí jít pozpátku: <code>i = n - 1; i &gt;= 0; i--</code>.`,
+     String.raw`<b>Varianta B</b> už otáčí index v těle (<code>n-i-1</code>), takže i jde normálně dopředu: <code>i = 0; i &lt; n; i++</code>. Pro i = 0 vypíše [n−1][n−1], pro i = n − 1 vypíše [0][0].`,
+     String.raw`<b>Kontrola</b> 3×3 (1…9): obě vypíšou 9, 5, 1 ✓.`],
+    String.raw`Ve variantě B napsat zase <code>i = n - 1; i &gt;= 0; i--</code>: obrácení se provede dvakrát a vypíše se diagonála shora dolů.`,
+    String.raw`U každé varianty si vedle napiš, který prvek se vypíše pro první a poslední hodnotu i. Ukážeš, že víš, proč se meze liší.`],
+f2:[[String.raw`<b>Vedlejší diagonála:</b> <code>row + col == n - 1</code>. Ostře nad ní: <code>row + col &lt; n - 1</code>, tedy <code>col &lt; n - 1 - row</code>.`,
+     String.raw`<b>Vnitřní cyklus:</b> col od 0 do <code>n - 1 - row</code> (bez něj): <code>col = 0; col &lt; n - 1 - row</code>.`,
+     String.raw`<b>Vnější cyklus:</b> poslední řádek nemá nad diagonálou nic (n − 1 − (n − 1) = 0), takže stačí <code>row &lt; n - 1</code>. <code>row &lt; n</code> by také fungovalo (vnitřní cyklus neproběhne), obě meze jsou správně.`,
+     String.raw`<b>Kontrola</b> (5 9 1 / 4 6 2 / 3 1 5): řádek 0 → col 0, 1 → 5 9; řádek 1 → col 0 → 4 → výstup 5 9 4 ✓.`],
+    String.raw`<code>col &lt;= n - 1 - row</code> vypíše i diagonálu (5 9 1 4 6 3). „Nad“ v zadání znamená ostře.`,
+    String.raw`Nakresli matici 3×3 a vyšrafuj oblast. Pod ni napiš podmínku <code>row + col &lt; n - 1</code>, z ní meze cyklů odvodíš rovnou.`],
+f3:[[String.raw`<b>V každém řádku</b> leží dva diagonální prvky: <code>[i][i]</code> a <code>[i][n-1-i]</code>.`,
+     String.raw`<b>Splývají</b>, když jsou ve stejném sloupci: <code>i == n - 1 - i</code>. To nastane jen pro lichá n v prostředním řádku.`,
+     String.raw`<b>Ternární operátory</b> ve výpisu jen zařídí pořadí zleva doprava (v horní polovině je hlavní diagonála vlevo, v dolní vpravo).`,
+     String.raw`<b>Kontrola</b> 3×3 (1…9): řádek 0 → 1 3, řádek 1 → i == 1 == 3 − 1 − 1 → jen 5, řádek 2 → 7 9 ✓.`],
+    String.raw`<code>i == n / 2</code> funguje jen pro lichá n. Pro n = 4 je n / 2 = 2 a v řádku 2 by se vypsal jen jeden ze dvou různých prvků.`],
+f4:[[String.raw`<b>Transpozice</b> prohodí <code>[r][s]</code> s <code>[s][r]</code>.`,
+     String.raw`<b>Každou dvojici jen jednou:</b> projdi prvky ostře nad diagonálou, <code>sloupec = radek + 1</code>. Kdybys prošel celou matici, každou dvojici prohodíš dvakrát a matice se vrátí do původního stavu.`,
+     String.raw`<b>Diagonála</b> se nemění, proto <code>radek + 1</code> a ne <code>radek</code> (to by fungovalo také, swap prvku se sebou nic nezkazí).`,
+     String.raw`<b>swap chce adresy:</b> <code>&amp;matice[radek][sloupec], &amp;matice[sloupec][radek]</code>.`],
+    String.raw`<code>sloupec = 0</code>: matice po proběhnutí zůstane netransponovaná.`],
+f5:[[String.raw`<b>Alokace:</b> matice řádu n má n·n prvků typu double: <code>malloc(n * n * sizeof(double))</code>.`,
+     String.raw`<b>Kontrola NULL</b> je předtištěná (při chybě n = 0).`,
+     String.raw`<b>Index prvku [r][c]</b> v 1D poli po řádcích: <code>r * n + c</code>.`,
+     String.raw`<b>Hodnota:</b> 1 na diagonále (r == c), jinak 0. Zadání zakazuje jen ternární operátor v úloze 1, tady je <code>(r == c) ? 1.0 : 0.0</code> v pořádku. Stejně dobře <code>(double)(r == c)</code>.`],
+    String.raw`<code>malloc(n * n)</code> bez <code>sizeof(double)</code> alokuje jen n·n bajtů, osmkrát méně. Zápis pak jde mimo alokovanou paměť.`],
+f6:[[String.raw`<b>Oblast:</b> ostře pod vedlejší diagonálou platí <code>row + col &gt; n - 1</code>, tedy <code>col &gt;= n - row</code>.`,
+     String.raw`<b>Řádek 0</b> tam nemá nic (col ≥ n), začni od row = 1.`,
+     String.raw`<b>Meze:</b> <code>row = 1 … n - 1</code>, <code>col = n - row … n - 1</code>.`,
+     String.raw`<b>Kontrola</b> 3×3 (1…9): řádek 1 → col 2 → 6; řádek 2 → col 1, 2 → 8, 9; součet 23.`]],
+s1:[[String.raw`<b>Hlavní diagonála:</b> <code>a[i][i]</code>, i od 0 do n − 1.`]],
+s2:[[String.raw`<b>Vedlejší diagonála:</b> <code>col = n - 1 - row</code>.`,
+     String.raw`<b>Zdola nahoru:</b> row od <code>n - 1</code> do 0 (<code>row &gt;= 0</code>), krok <code>row--</code>.`,
+     String.raw`<b>Kontrola 3×3:</b> [2][0] = 7, [1][1] = 5, [0][2] = 3 ✓.`]],
+s3:[[String.raw`<b>Pod hlavní diagonálou:</b> <code>col &lt; row</code>. Řádek 0 nemá nic, začni řádkem 1.`,
+     String.raw`<b>Vnitřní:</b> <code>col = 0; col &lt; row</code>. Kontrola: řádek 1 → 4, řádek 2 → 7, 8 ✓.`]],
+s4:[[String.raw`<b>Pod vedlejší diagonálou:</b> <code>col &gt;= n - row</code> až do konce řádku (<code>col &lt; n</code>).`,
+     String.raw`<b>Kontrola 3×3:</b> řádek 1 → col 2 → 6; řádek 2 → col 1, 2 → 8, 9 ✓.`]],
+s5:[[String.raw`<b>Nad hlavní diagonálou:</b> <code>col &gt; row</code>.`,
+     String.raw`<b>Pozpátku:</b> řádky od <code>n - 1</code> dolů, v řádku sloupce od <code>n - 1</code> doleva, dokud <code>col &gt; row</code>.`,
+     String.raw`<b>Kontrola:</b> řádek 2 nic, řádek 1 → 6, řádek 0 → 3, 2 ✓.`]],
+s6:[[String.raw`<b>Horní trojúhelník s diagonálou:</b> <code>col &gt;= row</code>, takže col začíná na <code>row</code>.`]],
+s7:[[String.raw`<b>Nejjistější postup:</b> projdi celou matici a vypiš prvek, který leží aspoň na jedné diagonále.`,
+     String.raw`<b>Podmínka:</b> <code>col == row || col == n - 1 - row</code>. Díky || se průsečík vypíše jednou.`],
+    String.raw`Dva samostatné cykly (nejdřív hlavní, pak vedlejší diagonála) vypíšou prostřední prvek dvakrát a pořadí nebude po řádcích.`],
+s8:[[String.raw`<b>Okraj:</b> první nebo poslední řádek, nebo první nebo poslední sloupec. Čtyři podmínky přes ||.`,
+     String.raw`<b>Projdi celou matici</b> po řádcích a vypisuj, když podmínka platí. Rohy se tak vypíšou jednou.`]],
+s9:[[String.raw`<b>Pro každý řádek</b> vynuluj <code>sums[row]</code> a přičti všechny prvky řádku.`],
+    String.raw`Zapomenuté <code>sums[row] = 0</code>: pole od volajícího může obsahovat cokoli.`],
+s10:[[String.raw`<b>Symetrie:</b> <code>a[i][j] == a[j][i]</code>. Diagonála je vždy v pořádku.`,
+      String.raw`<b>Stačí projít horní trojúhelník</b> (<code>col = row + 1</code>) a porovnat se zrcadlovým prvkem. První neshoda → false.`]],
+s11:[[String.raw`<b>Vnější cyklus přes sloupce</b>, vnitřní přes řádky (maximum se hledá ve sloupci).`,
+      String.raw`<b>Kandidát</b> = <code>a[0][col]</code>, pak porovnávej od řádku 1.`]],
+s12:[[String.raw`<b>Diagonální prvek [i][i]</b> leží v 1D poli na <code>i * n + i</code> (= i · (n + 1)).`]],
+s13:[[String.raw`<b>Řádek má cols prvků</b>, řádek r začíná na <code>r * cols</code>. Násobí se počtem <b>sloupců</b>, ne řádků.`,
+      String.raw`<b>Ukazatel:</b> <code>m + r * cols + c</code>.`]],
+s14:[[String.raw`<b>Ulož rozměry</b>, alokuj <code>rows * cols * sizeof(int)</code>.`,
+      String.raw`<b>Chyba alokace:</b> data jsou NULL, rozměry nastav na 0 a vrať.`,
+      String.raw`<b>Vynuluj</b> všech rows·cols prvků jedním cyklem (nebo použij <code>calloc(rows * cols, sizeof(int))</code>).`]],
+s15:[[String.raw`<b>Prvek [r][c]</b> zdroje je v <code>src[r * cols + c]</code> (řádek má cols prvků).`,
+      String.raw`<b>V transpozici</b> je na pozici [c][r] matice cols × rows, kde řádek má <b>rows</b> prvků: <code>dst[c * rows + r]</code>.`],
+     String.raw`<code>dst[c * cols + r]</code>: u nečtvercové matice se násobí špatnou délkou řádku.`],
+s16:[[String.raw`<b>y[i]</b> je skalární součin i-tého řádku s vektorem x.`,
+      String.raw`<b>Vynuluj y[i]</b> a přičítej <code>a[i][j] * x[j]</code> přes j.`]],
+s17:[[String.raw`<b>Pro i = 0</b> čte kód <code>a[0][n]</code>, ten sloupec neexistuje.`,
+      String.raw`<b>Vedlejší diagonála:</b> <code>col = n - 1 - i</code>.`]],
+s18:[[String.raw`<b>Na diagonále</b> je <code>col == n - 1 - row</code>. Podmínka <code>col &lt; n - row</code> ji zahrnuje.`,
+      String.raw`<b>Ostře nad:</b> <code>col &lt; n - 1 - row</code>. Poslední řádek pak nemá nic, takže <code>row &lt; n - 1</code>.`]],
+});
 </script>
 <script src="../../postup.js" data-page="IZP/05"></script>
 </body>

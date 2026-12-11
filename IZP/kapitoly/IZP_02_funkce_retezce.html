@@ -674,13 +674,19 @@ function Fill(host,spec){const id='f'+(++FILLN);const B=spec.blanks||[];let chec
     if(!force&&checks===0&&!spec.noNudge){nd.hidden=false;nd.innerHTML='<div class="box tip"><div class="lbl">Nejdřív pokus</div>Zkus napsat aspoň kostru a spustit testy. Vybavování z hlavy, i neúspěšné, si mozek zapamatuje mnohem líp než přečtené řešení.'+(HINTS.length?' Můžeš si vzít nápovědu.':'')+'<div class="ctrl" style="margin-top:8px"><button data-a="try">Zkusím to</button><button class="ghost" data-a="force">Ukázat řešení přesto</button></div></div>';return;}
     nd.hidden=true;if(!everAll){solShown=true;record(false);paintStat();}
     let s='';for(let i=0;i<parts.length;i++)s+=i%2===0?hlC(parts[i]):'<mark>'+hlC(B[+parts[i]].sol)+'</mark>';
-    box.innerHTML=`<div class="lbl" style="color:var(--postup);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 4px">Vzorové řešení</div><pre class="code"><code>${s}</code></pre>${spec.expl?`<div class="fexpl">${spec.expl}</div>`:''}<button class="ghost" data-a="ins">Vložit řešení do polí</button>`;box.hidden=false;
+    box.innerHTML=`<div class="lbl" style="color:var(--postup);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 4px">Vzorové řešení</div><pre class="code"><code>${s}</code></pre>${spec.expl?`<div class="fexpl">${spec.expl}</div>`:''}${stepsHTML(spec)}<button class="ghost" data-a="ins">Vložit řešení do polí</button>`;box.hidden=false;
     box.querySelector('[data-a=ins]').onclick=()=>{host.querySelectorAll('.blank').forEach(x=>x.value=B[+x.dataset.b].sol);};}
   host.querySelector('.ctrl').onclick=e=>{const a=e.target.dataset.a;if(a==='check')check();else if(a==='sol')showSol();else if(a==='hint'){const h=host.querySelector('.fhint');if(hintN<HINTS.length){hintN++;h.innerHTML=HINTS.slice(0,hintN).map((x,i)=>`<div class="box tip"><div class="lbl">Nápověda${HINTS.length>1?' '+(i+1):''}</div>${x}</div>`).join('');h.hidden=false;
       const hb=e.target;if(hintN<HINTS.length)hb.textContent='Nápověda '+(hintN+1)+'/'+HINTS.length;else{hb.textContent='Nápověda';hb.disabled=HINTS.length>1;}}else h.hidden=!h.hidden;}else if(a==='clr'){host.querySelectorAll('.blank').forEach(x=>x.value=B[+x.dataset.b].init||'');res.innerHTML='';}};
   host.querySelector('.fnudge').onclick=e=>{const a=e.target.dataset.a;if(a==='try'){e.currentTarget.hidden=true;const f=host.querySelector('.blank');if(f)f.focus();}else if(a==='force')showSol(true);};
   if(B.length===1&&B[0].init){host.querySelector('.blank').value=B[0].init;}
   return {check,values,host,showSol:()=>showSol(true)};}
+/* postup krok za krokem a typická chyba u úlohy (data z tools/src/reseni_NN.js) */
+function stepsHTML(spec){let h='';
+  if(spec.steps&&spec.steps.length)h+=`<details class="fsteps" open><summary>Postup krok za krokem</summary><ol class="kroky">${spec.steps.map(x=>`<li>${x}</li>`).join('')}</ol></details>`;
+  if(spec.chyba)h+=`<div class="box past"><div class="lbl">Typická chyba</div>${spec.chyba}</div>`;
+  if(spec.papir)h+=`<div class="box postup"><div class="lbl">Na papíře za plné body</div>${spec.papir}</div>`;
+  return h;}
 const FILLS={};
 function initFills(){(window.FILL_SPECS||[]).forEach(s=>{const h=document.getElementById(s.id);if(PAGE_CH()&&!s._key)s._key='IZP/'+PAGE_CH()+'/'+s.id;if(h)FILLS[s.id]=Fill(h,s);});}
 /* editor: Tab, Shift+Tab, automatické odsazení, Ctrl+Enter = kontrola */
@@ -842,6 +848,8 @@ function initSbirka(){const h=document.getElementById('sbirka-list');if(h&&windo
 .fstat{margin-left:auto;align-self:center;font-size:12.5px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
 .fstat.ok,.fstat.good{color:var(--postup);border-color:#2f4523}.fstat.master{color:#0f1117;background:var(--postup);border-color:var(--postup)}.fstat.tried{color:var(--tip);border-color:#4a3d25}
 .fhint .box,.fnudge .box{margin:10px 0 0}
+.fsteps{margin:12px 0 6px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:var(--card)}.fsteps>summary{cursor:pointer;font-weight:700;color:var(--postup);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+ol.kroky{margin:.4em 0 .2em;padding-left:1.5em}ol.kroky>li{margin:.5em 0;padding-left:.2em;line-height:1.55}ol.kroky>li::marker{color:var(--postup);font-weight:700}.fsol .box{margin:10px 0}
 .pill{border-radius:99px;padding:5px 13px;font-size:14px}.pill.sel{background:var(--def);color:#0f1117;border-color:var(--def);font-weight:600}
 .sb-top{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
 .sb-flt{display:flex;flex-wrap:wrap;gap:6px}
@@ -1304,6 +1312,92 @@ window.SBIRKA=[
   hints:['Dvakrát je tam <code>"…"</code> místo <code>\'…\'</code>.','<code>return bnum;</code> je uvnitř cyklu: funkce skončí po prvním znaku.','Neočekávaný znak se má ohlásit: když znak není číslice, vrať 0.'],
   tests:[['010101/1234',101011234],['9912319999',9912319999],['0101x1/1234',0],['01-101/1234',0]].map(([s,e])=>retS('get_birth_number',s,e))},
 ];
+/* ===== Postupy krok za krokem: kapitola 2 (funkce, řetězce, znaky) ===== */
+(function(R){for(const s of [...(window.FILL_SPECS||[]),...(window.SBIRKA||[])]){const r=R[s.id];if(r){s.steps=r[0];if(r[1])s.chyba=r[1];if(r[2])s.papir=r[2];}}})({
+f1:[[String.raw`<b>Návratový typ:</b> funkce vrací <code>delka</code>, což je <code>int</code>. Proto <code>int foo(…)</code>.`,
+     String.raw`<b>Parametr:</b> tělo používá jen <code>str</code> a indexuje ho jako řetězec, tedy <code>char *str</code>. Funkce do něj nezapisuje, takže správně je <code>const char *str</code>.`,
+     String.raw`<b>Žádný zbytečný parametr:</b> délku si funkce spočítá sama, parametr <code>int len</code> by byl navíc a za něj se strhává.`],
+    String.raw`<code>void foo(char str[])</code>: funkce s <code>return delka;</code> nesmí být void. A <code>char str</code> (bez hvězdičky) je jeden znak, ne řetězec.`],
+f2:[[String.raw`<b>Průchod řetězcem</b> končí na ukončovacím znaku: podmínka <code>s[i] != '\0'</code>.`,
+     String.raw`<b>Test číslice:</b> <code>isdigit(s[i])</code> z &lt;ctype.h&gt; vrací nenulu pro '0' až '9'.`,
+     String.raw`<b>Kontrola:</b> "a1b22" → 1, 2, 2 → 3 ✓; "" → cyklus neproběhne → 0 ✓.`],
+    String.raw`<code>i &lt; strlen(s)</code> funguje, ale v každém průchodu znovu měří délku (O(n²)). Podmínka na <code>'\0'</code> je rychlejší a na zkoušce očekávaná.`],
+f3:[[String.raw`<b>Hornerovo schéma:</b> číslo se skládá zleva. Každá nová číslice posune dosavadní výsledek o řád (×10) a přičte se.`,
+     String.raw`<b>Hodnota číslice</b> je <code>s[i] - '0'</code>, ne <code>s[i]</code> (to je kód znaku).`,
+     String.raw`<b>Výraz:</b> <code>num * 10 + (s[i] - '0')</code>.`,
+     String.raw`<b>Trasování "472":</b> 0·10 + 4 = 4 → 4·10 + 7 = 47 → 47·10 + 2 = 472 ✓.`],
+    String.raw`<code>num * 10 + s[i]</code> přičítá kódy 52, 55, 50, výsledek "472" je 5792.`],
+f4:[[String.raw`<b>Lomítko</b> už ošetřuje předtištěný <code>continue</code>.`,
+     String.raw`<b>Neočekávaný znak:</b> všechno, co není číslice, ukončí funkci s false: <code>if (!isdigit(s[i])) return false;</code>.`,
+     String.raw`<b>Skládání čísla:</b> <code>bnum = bnum * 10 + (s[i] - '0')</code>, typ <code>uint64_t</code>, protože desetimístné rodné číslo se do 32bitového int nevejde.`,
+     String.raw`<b>Výstup přes ukazatel:</b> volající dostane číslo přes parametr <code>result</code>, proto <code>*result = bnum</code> (zápis na adresu), až po projití celého řetězce.`,
+     String.raw`<b>Kontrola:</b> "010101/1234" → 0101011234, true. "0101a1/1234" → false a <code>*result</code> se nezměnil.`],
+    String.raw`<code>result = bnum;</code> přepíše jen lokální kopii ukazatele a volající nic nedostane. Hvězdička před <code>result</code> je to, za co jsou body.`],
+f5:[[String.raw`<b>argv[0] je jméno programu</b>, skutečné argumenty jsou <code>argv[1]</code> až <code>argv[argc - 1]</code>. Cyklus: <code>arg = 1; arg &lt; argc; arg++</code>.`,
+     String.raw`<b>Délka argumentu:</b> <code>strlen(argv[arg])</code>.`,
+     String.raw`<b>První a poslední znak:</b> první <code>argv[arg][0]</code>, poslední na indexu <code>delka - 1</code> (na indexu <code>delka</code> je '\0').`,
+     String.raw`<b>Kontrola:</b> <code>./prog anna ab x</code> → "anna" ano, "ab" ne, "x" ano (první = poslední) → 2.`],
+    String.raw`<code>arg = 0</code> započítá i jméno programu. <code>argv[arg][delka]</code> porovná s nulovým znakem.`],
+f6:[[String.raw`<b>Struktura se předává hodnotou</b> (<code>Seznam osoby</code>), k položkám se přistupuje tečkou: <code>osoby.delka</code>, <code>osoby.pole</code>.`,
+     String.raw`<b>Cyklus přes pole:</b> <code>int i = 0; i &lt; osoby.delka; i++</code>.`,
+     String.raw`<b>Prvek pole je Osoba</b> (ne ukazatel), takže zase tečka: <code>osoby.pole[i].vek &lt; 18</code>.`],
+    String.raw`<code>osoby-&gt;delka</code>: šipka patří k ukazateli na strukturu. Tady je <code>osoby</code> struktura, ne ukazatel.`],
+f7:[[String.raw`<b>Najdi první rozdíl.</b> Postupuj, dokud jsou znaky stejné a první řetězec neskončil: <code>while (a[i] != '\0' &amp;&amp; a[i] == b[i]) i++;</code>`,
+     String.raw`<b>Proč stačí testovat konec jen u a:</b> když <code>a[i] == b[i]</code> a <code>a[i]</code> není '\0', není ani <code>b[i]</code>.`,
+     String.raw`<b>Výsledek je rozdíl znaků</b> na místě, kde se cyklus zastavil: <code>return a[i] - b[i];</code>. Stejné řetězce → '\0' − '\0' = 0. "ab" vs "abc" → 0 − 'c' &lt; 0 (kratší je menší).`],
+    String.raw`Vracet jen 1/−1 podle délky řetězců. strcmp porovnává <b>lexikograficky</b> (jako ve slovníku), "b" &gt; "abc", přestože je kratší.`],
+s1:[[String.raw`<b>Čítač a průchod do '\0':</b> <code>for (int i = 0; s[i] != '\0'; i++)</code>.`,
+     String.raw`<b>Porovnání znaku:</b> <code>if (s[i] == c) n++;</code>`,
+     String.raw`<b>Kontrola:</b> ("banana", 'a') → 3.`]],
+s2:[[String.raw`<b>Rozpoznej malé písmeno:</b> <code>s[i] &gt;= 'a' &amp;&amp; s[i] &lt;= 'z'</code>.`,
+     String.raw`<b>Převod:</b> pozice písmene v abecedě je <code>s[i] - 'a'</code>, totéž písmeno velké je <code>'A' + (s[i] - 'a')</code>.`,
+     String.raw`<b>Zápis na místě:</b> řetězec je <code>char *</code> (ne const), přepisuješ <code>s[i]</code>.`],
+    String.raw`Převádět i znaky mimo a–z: z '1' by se stalo '\x11'. Podmínka je nutná.`],
+s3:[[String.raw`<b>Nepočítej mezery, počítej začátky slov.</b> Mezery mohou být vícenásobné, takže počet mezer + 1 nefunguje.`,
+     String.raw`<b>Začátek slova</b> je znak, který není mezera, a před ním je mezera nebo začátek řetězce: <code>s[i] != ' ' &amp;&amp; (i == 0 || s[i - 1] == ' ')</code>.`,
+     String.raw`<b>Pořadí v podmínce:</b> <code>i == 0</code> je před <code>s[i - 1]</code>, takže se při i = 0 nesáhne na <code>s[-1]</code> (zkrácené vyhodnocení ||).`,
+     String.raw`<b>Kontrola:</b> "  ahoj  svete " → začátky na 'a' a 's' → 2; "" → 0; "   " → 0.`],
+    String.raw`„Počet mezer + 1“: "a  b" dá 3 a "" dá 1.`],
+s4:[[String.raw`<b>Porovnávej dvojice z obou konců:</b> <code>s[i]</code> se <code>s[n - 1 - i]</code>.`,
+     String.raw`<b>Stačí do poloviny:</b> <code>i &lt; n / 2</code>. Prostřední znak u liché délky se porovnává sám se sebou, není třeba.`,
+     String.raw`<b>První neshoda</b> → hned <code>return false</code>. Projde-li cyklus celý → true.`,
+     String.raw`<b>Kontrola:</b> "kajak" → true, "ab" → false, "" → true.`],
+    String.raw`<code>s[n - i]</code>: pro i = 0 porovnáváš s '\0'.`],
+s5:[[String.raw`<b>Prohoď páry z konců</b> přes pomocnou proměnnou <code>t</code>.`,
+     String.raw`<b>Jen do poloviny:</b> <code>i &lt; n / 2</code>. Kdyby cyklus šel do n, každou dvojici by prohodil dvakrát a řetězec by se vrátil do původního stavu.`,
+     String.raw`<b>'\0' zůstává</b> na indexu n, nesaháš na něj.`],
+    String.raw`Cyklus do <code>i &lt; n</code>: řetězec se otočí a zase zpátky.`],
+s6:[[String.raw`<b>Začni na konci:</b> <code>n = strlen(s)</code>, poslední znak je <code>s[n - 1]</code>.`,
+     String.raw`<b>Couvej přes mezery:</b> <code>while (n &gt; 0 &amp;&amp; s[n - 1] == ' ') n--;</code> Podmínka <code>n &gt; 0</code> je první, aby se u řetězce ze samých mezer nesáhlo na <code>s[-1]</code>.`,
+     String.raw`<b>Zkrať řetězec:</b> <code>s[n] = '\0'</code>. Paměť se nemění, jen se posune konec.`],
+    String.raw`Nahrazovat mezery '\0' jednu po druhé zepředu: první mezera uprostřed ("a b ") by usekla i druhé slovo.`],
+s7:[[String.raw`<b>Prázdný řetězec</b> je chyba: <code>if (s[0] == '\0') return false;</code>`,
+     String.raw`<b>Každý znak zkontroluj</b> před použitím: mimo '0'–'9' → <code>return false</code>.`,
+     String.raw`<b>Skládej číslo</b> do lokální proměnné <code>v = v * 10 + (s[i] - '0')</code>.`,
+     String.raw`<b>Až na konci</b> zapiš <code>*out = v</code>. Při chybě uprostřed se tak <code>*out</code> nezmění (zadání to výslovně chce).`],
+    String.raw`Zapisovat průběžně do <code>*out</code>: při vstupu "12a" zůstane v <code>*out</code> 12, i když funkce vrátí false.`],
+s8:[[String.raw`<b>První znak:</b> písmeno nebo podtržítko: <code>isalpha(s[0]) || s[0] == '_'</code>. Prázdný řetězec tím propadne sám ('\0' není písmeno).`,
+     String.raw`<b>Další znaky od indexu 1:</b> písmeno, číslice nebo '_': <code>isalnum(s[i]) || s[i] == '_'</code>.`,
+     String.raw`<b>Negace celé podmínky</b> v if: <code>!( … || … )</code>, jinak by se negovala jen první část.`],
+    String.raw`<code>!isalnum(s[i]) || s[i] == '_'</code>: vrátí false právě pro podtržítko.`],
+s9:[[String.raw`<b>Stejný test začátku slova</b> jako u počítání slov: <code>s[i] != ' ' &amp;&amp; (i == 0 || s[i - 1] == ' ')</code>.`,
+     String.raw`<b>Převod</b> <code>toupper(s[i])</code> mění jen malá písmena, ostatní vrací beze změny, takže další podmínka není potřeba.`]],
+s10:[[String.raw`<b>Porovnávej znak po znaku</b> po převodu na malá: <code>tolower(a[i]) != tolower(b[i])</code> → false.`,
+      String.raw`<b>Cyklus běží, dokud ani jeden řetězec neskončil.</b>`,
+      String.raw`<b>Po cyklu</b> musí skončit oba zároveň: <code>return a[i] == b[i];</code> (oba '\0'). "ab" vs "abc" → '\0' vs 'c' → false.`],
+     String.raw`Vrátit po cyklu rovnou true: "ab" a "abc" by byly „stejné“.`],
+s11:[[String.raw`<b>Příznak:</b> "472" vrací 5792. To je 52·100 + 55·10 + 50, tedy kódy znaků místo číslic.`,
+      String.raw`<b>Oprava:</b> hodnota číslice je <code>s[i] - '0'</code>: <code>n = n * 10 + (s[i] - '0');</code>`]],
+s12:[[String.raw`<b>"/" je řetězec</b>, tedy adresa pole znaků. Porovnání <code>s[i] == "/"</code> srovnává znak s adresou (varování „comparison between pointer and integer“).`,
+      String.raw`<b>Oprava:</b> znaková konstanta v apostrofech <code>'/'</code>.`]],
+s13:[[String.raw`<b>sizeof(s)</b> u parametru <code>const char *s</code> je velikost ukazatele (8 bajtů na 64bit), ne délka textu. Proto se počítá jen prvních 8 znaků.`,
+      String.raw`<b>Oprava:</b> procházej do ukončovacího znaku: <code>s[i] != '\0'</code> (nebo <code>i &lt; strlen(s)</code>).`]],
+s14:[[String.raw`<b>Chyba 1 a 2:</b> <code>"/"</code> a <code>"0"</code> jsou řetězce. Správně <code>'/'</code> a <code>'0'</code>.`,
+      String.raw`<b>Chyba 3:</b> <code>return bnum;</code> je uvnitř cyklu, funkce skončí po prvním znaku. Přesuň ho za cyklus.`,
+      String.raw`<b>Ohlášení chyby:</b> původní kód nečíselné znaky tiše přeskakoval. Zadání chce vrátit 0: <code>if (!isdigit(bnum_str[i])) return 0;</code>`,
+      String.raw`<b>Kontrola:</b> "010101/1234" → 101011234 (úvodní nula se ztratí, to je v pořádku), "01a101/1234" → 0.`],
+     String.raw`Na zkoušce se hodnotí každá nalezená chyba zvlášť. Vypiš je očíslované: kde je, proč je to chyba a opravený řádek.`],
+});
 </script>
 <script src="../../postup.js" data-page="IZP/02"></script>
 </body>

@@ -674,13 +674,19 @@ function Fill(host,spec){const id='f'+(++FILLN);const B=spec.blanks||[];let chec
     if(!force&&checks===0&&!spec.noNudge){nd.hidden=false;nd.innerHTML='<div class="box tip"><div class="lbl">Nejdřív pokus</div>Zkus napsat aspoň kostru a spustit testy. Vybavování z hlavy, i neúspěšné, si mozek zapamatuje mnohem líp než přečtené řešení.'+(HINTS.length?' Můžeš si vzít nápovědu.':'')+'<div class="ctrl" style="margin-top:8px"><button data-a="try">Zkusím to</button><button class="ghost" data-a="force">Ukázat řešení přesto</button></div></div>';return;}
     nd.hidden=true;if(!everAll){solShown=true;record(false);paintStat();}
     let s='';for(let i=0;i<parts.length;i++)s+=i%2===0?hlC(parts[i]):'<mark>'+hlC(B[+parts[i]].sol)+'</mark>';
-    box.innerHTML=`<div class="lbl" style="color:var(--postup);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 4px">Vzorové řešení</div><pre class="code"><code>${s}</code></pre>${spec.expl?`<div class="fexpl">${spec.expl}</div>`:''}<button class="ghost" data-a="ins">Vložit řešení do polí</button>`;box.hidden=false;
+    box.innerHTML=`<div class="lbl" style="color:var(--postup);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 4px">Vzorové řešení</div><pre class="code"><code>${s}</code></pre>${spec.expl?`<div class="fexpl">${spec.expl}</div>`:''}${stepsHTML(spec)}<button class="ghost" data-a="ins">Vložit řešení do polí</button>`;box.hidden=false;
     box.querySelector('[data-a=ins]').onclick=()=>{host.querySelectorAll('.blank').forEach(x=>x.value=B[+x.dataset.b].sol);};}
   host.querySelector('.ctrl').onclick=e=>{const a=e.target.dataset.a;if(a==='check')check();else if(a==='sol')showSol();else if(a==='hint'){const h=host.querySelector('.fhint');if(hintN<HINTS.length){hintN++;h.innerHTML=HINTS.slice(0,hintN).map((x,i)=>`<div class="box tip"><div class="lbl">Nápověda${HINTS.length>1?' '+(i+1):''}</div>${x}</div>`).join('');h.hidden=false;
       const hb=e.target;if(hintN<HINTS.length)hb.textContent='Nápověda '+(hintN+1)+'/'+HINTS.length;else{hb.textContent='Nápověda';hb.disabled=HINTS.length>1;}}else h.hidden=!h.hidden;}else if(a==='clr'){host.querySelectorAll('.blank').forEach(x=>x.value=B[+x.dataset.b].init||'');res.innerHTML='';}};
   host.querySelector('.fnudge').onclick=e=>{const a=e.target.dataset.a;if(a==='try'){e.currentTarget.hidden=true;const f=host.querySelector('.blank');if(f)f.focus();}else if(a==='force')showSol(true);};
   if(B.length===1&&B[0].init){host.querySelector('.blank').value=B[0].init;}
   return {check,values,host,showSol:()=>showSol(true)};}
+/* postup krok za krokem a typická chyba u úlohy (data z tools/src/reseni_NN.js) */
+function stepsHTML(spec){let h='';
+  if(spec.steps&&spec.steps.length)h+=`<details class="fsteps" open><summary>Postup krok za krokem</summary><ol class="kroky">${spec.steps.map(x=>`<li>${x}</li>`).join('')}</ol></details>`;
+  if(spec.chyba)h+=`<div class="box past"><div class="lbl">Typická chyba</div>${spec.chyba}</div>`;
+  if(spec.papir)h+=`<div class="box postup"><div class="lbl">Na papíře za plné body</div>${spec.papir}</div>`;
+  return h;}
 const FILLS={};
 function initFills(){(window.FILL_SPECS||[]).forEach(s=>{const h=document.getElementById(s.id);if(PAGE_CH()&&!s._key)s._key='IZP/'+PAGE_CH()+'/'+s.id;if(h)FILLS[s.id]=Fill(h,s);});}
 /* editor: Tab, Shift+Tab, automatické odsazení, Ctrl+Enter = kontrola */
@@ -842,6 +848,8 @@ function initSbirka(){const h=document.getElementById('sbirka-list');if(h&&windo
 .fstat{margin-left:auto;align-self:center;font-size:12.5px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
 .fstat.ok,.fstat.good{color:var(--postup);border-color:#2f4523}.fstat.master{color:#0f1117;background:var(--postup);border-color:var(--postup)}.fstat.tried{color:var(--tip);border-color:#4a3d25}
 .fhint .box,.fnudge .box{margin:10px 0 0}
+.fsteps{margin:12px 0 6px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:var(--card)}.fsteps>summary{cursor:pointer;font-weight:700;color:var(--postup);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+ol.kroky{margin:.4em 0 .2em;padding-left:1.5em}ol.kroky>li{margin:.5em 0;padding-left:.2em;line-height:1.55}ol.kroky>li::marker{color:var(--postup);font-weight:700}.fsol .box{margin:10px 0}
 .pill{border-radius:99px;padding:5px 13px;font-size:14px}.pill.sel{background:var(--def);color:#0f1117;border-color:var(--def);font-weight:600}
 .sb-top{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
 .sb-flt{display:flex;flex-wrap:wrap;gap:6px}
@@ -1315,6 +1323,44 @@ window.SBIRKA=[
   hints:['Spočítej záporné prvky ručně. Nula záporná není.'],
   tests:mutTests(CNT_OK,[mut(CNT_OK,'arr[i] < 0','arr[i] <= 0','počítá i nulu'),mut(CNT_OK,'i < n;','i < n - 1;','vynechá poslední')])},
 ];
+/* ===== Postupy krok za krokem: kapitola 9 (testování, ladění) ===== */
+(function(R){for(const s of [...(window.FILL_SPECS||[]),...(window.SBIRKA||[])]){const r=R[s.id];if(r){s.steps=r[0];if(r[1])s.chyba=r[1];if(r[2])s.papir=r[2];}}})({
+f1:[[String.raw`<b>Ze specifikace vyčti očekávání.</b> V poli {0, 1, 2, 1} jsou dvě jedničky, takže <code>sum_ones(data, 4)</code> má vrátit 2.`,
+     String.raw`<b>Ověření bez if:</b> porovnání je výraz s hodnotou 0/1, vypiš ho: <code>printf("%d\n", sum_ones(data, 4) == 2);</code> Vypíše 1, když test prošel.`,
+     String.raw`<b>Druhá větev specifikace:</b> pro n ≤ 0 má funkce vrátit záporné číslo: <code>sum_ones(data, 0) &lt; 0</code>.`,
+     String.raw`<b>Struktura testu:</b> příprava (pole data, už je dané), provedení (volání), ověření (porovnání s očekávaným). Úklid tu není potřeba.`],
+    String.raw`<code>printf("%d", sum_ones(data, 4));</code> jen vypíše výsledek a nic neověří. Test bez očekávané hodnoty není test.`,
+    String.raw`Uveď, co testuješ a proč: „data mají dvě jedničky a jednu dvojku, takže chybná verze sčítající hodnoty vrátí 4 místo 2“. Zdůvodnění vstupu bývá bodované.`],
+f2:[[String.raw`<b>Meze intervalu</b> ⟨1, 31⟩ jsou 1 a 31.`,
+     String.raw`<b>Analýza hraničních hodnot (BVA):</b> u každé meze M testuj M − 1, M, M + 1: 0, 1, 2 a 30, 31, 32.`,
+     String.raw`<b>Očekávání:</b> 0 a 32 → 0, ostatní → 1. Každá kontrola je <code>printf("%d\n", is_day(v) == očekávané);</code>`,
+     String.raw`<b>Proč to stačí:</b> chyba o jedničku (<code>&lt;</code> místo <code>&lt;=</code>) se projeví právě na mezi.`]],
+f3:[[String.raw`<b>Příprava:</b> vstupní pole <code>{1, 2, 3}</code>.`,
+     String.raw`<b>Provedení:</b> <code>reverse(a, 3)</code>.`,
+     String.raw`<b>Ověření:</b> po otočení je <code>a[0] == 3</code>, <code>a[1] == 2</code>, <code>a[2] == 1</code>. assert program ukončí s hlášením, když podmínka neplatí.`]],
+f4:[[String.raw`<b>Krokuj na malém vstupu</b>, třeba {1, 1, 2} (n = 3). i jde až do 3 a čte <code>arr[3]</code>: chyba 1, <code>i &lt;= n</code> → <code>i &lt; n</code>.`,
+     String.raw`<b>Co je k:</b> index posledního unikátního prvku. Na konci pro {1, 1, 2} je k = 1, ale unikátních hodnot jsou 2. Chyba 2: vracet <code>k + 1</code>.`,
+     String.raw`<b>Okrajový vstup n = 0:</b> po opravě 2 by funkce vrátila 1. Chyba 3: <code>if (n == 0) return 0;</code>.`,
+     String.raw`<b>Postup ladění,</b> který zkoušející chce vidět: reprodukovat chybu malým vstupem → krokovat (debugger, výpisy) → najít příčinu → opravit → znovu spustit všechny testy.`],
+    String.raw`Opravit jen to, co ukázal první padající test. Po každé opravě spusť znovu všechny testy, chyby se často schovávají za sebou.`],
+s1:[[String.raw`<b>Chybná max3</b> typicky zapomene jeden parametr. Dej maximum postupně na první, druhé a třetí místo.`,
+     String.raw`<b>Každá kontrola</b> <code>printf("%d\n", max3(…) == 9);</code>.`]],
+s2:[[String.raw`<b>Spočítej ručně:</b> v {−1, 0, 5, −3, −7} jsou 3 záporné (nula není záporná).`,
+     String.raw`<b>Druhá kontrola s menším n</b> (n = 2 → jen −1, tedy 1) odhalí funkci, která ignoruje n.`]],
+s3:[[String.raw`<b>Hranice</b> 90, 80, 50. U každé hodnota na hranici a těsně pod ní.`,
+     String.raw`<b>Očekávání:</b> 90 'A', 89 'B', 80 'B', 79 'E', 50 'E', 49 'F'.`]],
+s4:[[String.raw`<b>Třídy ekvivalence:</b> samá velká (true), malé písmeno (false), prázdný řetězec (true podle specifikace), znak těsně vedle rozsahu ('@' = 'A' − 1) (false).`]],
+s5:[[String.raw`<b>double se porovnává s tolerancí:</b> <code>fabs(skutečné - očekávané) &lt; 1e-9</code>.`,
+     String.raw`<b>Vstup s neceločíselným průměrem</b> (2,5) odhalí celočíselné dělení. Druhá kontrola pokrývá n ≤ 0.`]],
+s6:[[String.raw`<b>assert(podmínka)</b> ukončí program s hlášením, když podmínka neplatí.`,
+     String.raw`<b>Pokryj:</b> opakovaný prvek (první výskyt 7 je index 1), prvek na indexu 0, nepřítomný prvek (−1).`]],
+s7:[[String.raw`<b>Čtyři třídy</b> podle specifikace: dělitelný 4 (2024 → 1), nedělitelný 4 (2023 → 0), dělitelný 100 a ne 400 (1900 → 0), dělitelný 400 (2000 → 1).`]],
+s8:[[String.raw`<b>Třídy:</b> uvnitř (5), pod (−3 → 0), nad (15 → 10) a hranice (10 → 10).`]],
+s9:[[String.raw`<b>Chybí ověření.</b> Výpis výsledku neříká, zda je správný.`,
+     String.raw`<b>Oprava:</b> každou kontrolu doplň o porovnání s očekávanou hodnotou ze specifikace: <code>max3(1, 2, 9) == 9</code>.`]],
+s10:[[String.raw`<b>Přepočítej očekávání:</b> prvních 5 prvků má 3 záporné, prvních 3 ({−1, 0, 5}) jen 1.`,
+      String.raw`<b>Ponaučení:</b> když test selže, chyba může být i v testu. Očekávání odvozuj ze specifikace, ne z hlavy.`]],
+});
 </script>
 <script src="../../postup.js" data-page="IZP/09"></script>
 </body>

@@ -674,13 +674,19 @@ function Fill(host,spec){const id='f'+(++FILLN);const B=spec.blanks||[];let chec
     if(!force&&checks===0&&!spec.noNudge){nd.hidden=false;nd.innerHTML='<div class="box tip"><div class="lbl">Nejdřív pokus</div>Zkus napsat aspoň kostru a spustit testy. Vybavování z hlavy, i neúspěšné, si mozek zapamatuje mnohem líp než přečtené řešení.'+(HINTS.length?' Můžeš si vzít nápovědu.':'')+'<div class="ctrl" style="margin-top:8px"><button data-a="try">Zkusím to</button><button class="ghost" data-a="force">Ukázat řešení přesto</button></div></div>';return;}
     nd.hidden=true;if(!everAll){solShown=true;record(false);paintStat();}
     let s='';for(let i=0;i<parts.length;i++)s+=i%2===0?hlC(parts[i]):'<mark>'+hlC(B[+parts[i]].sol)+'</mark>';
-    box.innerHTML=`<div class="lbl" style="color:var(--postup);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 4px">Vzorové řešení</div><pre class="code"><code>${s}</code></pre>${spec.expl?`<div class="fexpl">${spec.expl}</div>`:''}<button class="ghost" data-a="ins">Vložit řešení do polí</button>`;box.hidden=false;
+    box.innerHTML=`<div class="lbl" style="color:var(--postup);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 4px">Vzorové řešení</div><pre class="code"><code>${s}</code></pre>${spec.expl?`<div class="fexpl">${spec.expl}</div>`:''}${stepsHTML(spec)}<button class="ghost" data-a="ins">Vložit řešení do polí</button>`;box.hidden=false;
     box.querySelector('[data-a=ins]').onclick=()=>{host.querySelectorAll('.blank').forEach(x=>x.value=B[+x.dataset.b].sol);};}
   host.querySelector('.ctrl').onclick=e=>{const a=e.target.dataset.a;if(a==='check')check();else if(a==='sol')showSol();else if(a==='hint'){const h=host.querySelector('.fhint');if(hintN<HINTS.length){hintN++;h.innerHTML=HINTS.slice(0,hintN).map((x,i)=>`<div class="box tip"><div class="lbl">Nápověda${HINTS.length>1?' '+(i+1):''}</div>${x}</div>`).join('');h.hidden=false;
       const hb=e.target;if(hintN<HINTS.length)hb.textContent='Nápověda '+(hintN+1)+'/'+HINTS.length;else{hb.textContent='Nápověda';hb.disabled=HINTS.length>1;}}else h.hidden=!h.hidden;}else if(a==='clr'){host.querySelectorAll('.blank').forEach(x=>x.value=B[+x.dataset.b].init||'');res.innerHTML='';}};
   host.querySelector('.fnudge').onclick=e=>{const a=e.target.dataset.a;if(a==='try'){e.currentTarget.hidden=true;const f=host.querySelector('.blank');if(f)f.focus();}else if(a==='force')showSol(true);};
   if(B.length===1&&B[0].init){host.querySelector('.blank').value=B[0].init;}
   return {check,values,host,showSol:()=>showSol(true)};}
+/* postup krok za krokem a typická chyba u úlohy (data z tools/src/reseni_NN.js) */
+function stepsHTML(spec){let h='';
+  if(spec.steps&&spec.steps.length)h+=`<details class="fsteps" open><summary>Postup krok za krokem</summary><ol class="kroky">${spec.steps.map(x=>`<li>${x}</li>`).join('')}</ol></details>`;
+  if(spec.chyba)h+=`<div class="box past"><div class="lbl">Typická chyba</div>${spec.chyba}</div>`;
+  if(spec.papir)h+=`<div class="box postup"><div class="lbl">Na papíře za plné body</div>${spec.papir}</div>`;
+  return h;}
 const FILLS={};
 function initFills(){(window.FILL_SPECS||[]).forEach(s=>{const h=document.getElementById(s.id);if(PAGE_CH()&&!s._key)s._key='IZP/'+PAGE_CH()+'/'+s.id;if(h)FILLS[s.id]=Fill(h,s);});}
 /* editor: Tab, Shift+Tab, automatické odsazení, Ctrl+Enter = kontrola */
@@ -842,6 +848,8 @@ function initSbirka(){const h=document.getElementById('sbirka-list');if(h&&windo
 .fstat{margin-left:auto;align-self:center;font-size:12.5px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
 .fstat.ok,.fstat.good{color:var(--postup);border-color:#2f4523}.fstat.master{color:#0f1117;background:var(--postup);border-color:var(--postup)}.fstat.tried{color:var(--tip);border-color:#4a3d25}
 .fhint .box,.fnudge .box{margin:10px 0 0}
+.fsteps{margin:12px 0 6px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:var(--card)}.fsteps>summary{cursor:pointer;font-weight:700;color:var(--postup);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+ol.kroky{margin:.4em 0 .2em;padding-left:1.5em}ol.kroky>li{margin:.5em 0;padding-left:.2em;line-height:1.55}ol.kroky>li::marker{color:var(--postup);font-weight:700}.fsol .box{margin:10px 0}
 .pill{border-radius:99px;padding:5px 13px;font-size:14px}.pill.sel{background:var(--def);color:#0f1117;border-color:var(--def);font-weight:600}
 .sb-top{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
 .sb-flt{display:flex;flex-wrap:wrap;gap:6px}
@@ -1272,6 +1280,65 @@ window.SBIRKA=[
   hints:['Všechny výskyty x leží na indexech od lb(x) do lb(x + 1) − 1.'],
   tests:[[[1,3,3,3,5],3,3],[[1,3,3,3,5],4,0],[[2,2],2,2],[[],1,0]].map(([a,x,e])=>T.ret('countSorted',[a,a.length,x],e,`${showArr(a)}, x = ${x}`))},
 ];
+/* ===== Postupy krok za krokem: kapitola 8 (vyhledávání, řazení) ===== */
+(function(R){for(const s of [...(window.FILL_SPECS||[]),...(window.SBIRKA||[])]){const r=R[s.id];if(r){s.steps=r[0];if(r[1])s.chyba=r[1];if(r[2])s.papir=r[2];}}})({
+f1:[[String.raw`<b>Projdi všechny indexy</b> <code>i &lt; len</code> a při shodě <code>return i</code>.`,
+     String.raw`<b>Nenalezeno</b> víš až po celém cyklu: <code>return -1</code> za ním.`]],
+f2:[[String.raw`<b>Uzavřený interval</b> ⟨lo, hi⟩ všech kandidátů: na začátku celé pole, <code>hi = len - 1</code>.`,
+     String.raw`<b>Dokud je interval neprázdný:</b> <code>lo &lt;= hi</code> (i jednoprvkový interval je potřeba zkontrolovat).`,
+     String.raw`<b>arr[mid] &lt; key</b> → key leží vpravo, mid už je vyloučený: <code>lo = mid + 1</code>. Jinak <code>hi = mid - 1</code>.`,
+     String.raw`<b>mid = lo + (hi - lo) / 2</b> je totéž co (lo + hi) / 2, jen nepřeteče pro obří indexy.`,
+     String.raw`<b>Trasování</b> {1, 3, 5, 7, 9}, key 7: lo 0, hi 4, mid 2 (5 &lt; 7) → lo 3; mid 3 → 7 nalezeno, index 3 ✓.`],
+    String.raw`Kombinace mezí musí sedět: <code>hi = len - 1</code> patří k <code>lo &lt;= hi</code> a <code>hi = mid - 1</code>. Míchání s variantou <code>hi = len</code>, <code>lo &lt; hi</code>, <code>hi = mid</code> dává zacyklení nebo vynechaný prvek.`],
+f3:[[String.raw`<b>Chyba 1:</b> <code>while (lo &lt; hi)</code> skončí, když zbývá jediný kandidát (lo == hi), a ten se nezkontroluje. Pole {5}, key 5 → −1. Oprava <code>lo &lt;= hi</code>.`,
+     String.raw`<b>Chyba 2:</b> <code>lo = mid</code>. Pro lo = 0, hi = 1 je mid = 0; když arr[0] &lt; key, lo zůstane 0 a cyklus se točí donekonečna. Oprava <code>lo = mid + 1</code>.`,
+     String.raw`<b>Ověř trasováním</b> {1, 3}, key 3: lo 0, hi 1, mid 0 (1 &lt; 3) → lo 1; mid 1 → nalezeno ✓.`],
+    String.raw`Opravit jen jednu ze dvou chyb. Zadání říká „dvě chyby“: po první opravě se vrať a projdi kód znovu na malém poli.`,
+    String.raw`U opravy chyby piš: (1) který řádek, (2) proč je špatně (konkrétní vstup, pro který selže), (3) opravený řádek.`],
+f4:[[String.raw`<b>Řazení výběrem:</b> v i-tém průchodu najdi minimum ze zbytku <code>a[i..n-1]</code> a dej ho na místo i.`,
+     String.raw`<b>Vnější mez:</b> <code>i &lt; n - 1</code>, poslední prvek je pak už na místě sám.`,
+     String.raw`<b>Hledání minima:</b> start <code>min = i</code>, porovnávej od <code>j = i + 1</code>, při <code>a[j] &lt; a[min]</code> ulož index.`,
+     String.raw`<b>Trasování</b> {3, 1, 2}: i 0 → min 1 → {1, 3, 2}; i 1 → min 2 → {1, 2, 3} ✓.`],
+    String.raw`<code>min = 0</code> místo <code>min = i</code>: v dalších průchodech se jako minimum najde už seřazený začátek.`],
+f5:[[String.raw`<b>Bublina:</b> porovnávej sousedy, větší posuň doprava. Po i-tém průchodu je posledních i prvků na místě.`,
+     String.raw`<b>Vnitřní mez:</b> porovnává se <code>a[j]</code> s <code>a[j + 1]</code>, takže j smí být nejvýš n − 2, a hotový konec se vynechá: <code>j &lt; n - 1 - i</code>.`,
+     String.raw`<b>Vzestupně:</b> prohoď, když <code>a[j] &gt; a[j + 1]</code>.`],
+    String.raw`<code>j &lt; n - i</code> čte při i = 0 <code>a[n]</code>.`],
+f6:[[String.raw`<b>Levá část a[0..i−1] je seřazená.</b> Vezmi <code>x = a[i]</code> a najdi mu místo vlevo.`,
+     String.raw`<b>Posouvej větší prvky doprava:</b> <code>while (j &gt;= 0 &amp;&amp; a[j] &gt; x) { a[j + 1] = a[j]; j--; }</code>`,
+     String.raw`<b>Vlož x</b> do uvolněného místa <code>a[j + 1]</code>.`,
+     String.raw`<b>Pořadí podmínek</b> v while: nejdřív <code>j &gt;= 0</code>, jinak se čte a[−1].`,
+     String.raw`<b>Stabilita:</b> ostrá nerovnost <code>&gt;</code> nepřeskakuje stejné hodnoty.`]],
+s1:[[String.raw`<b>Interval je uzavřený</b> (hi = n − 1), takže i lo == hi znamená jednoho nezkontrolovaného kandidáta.`,
+     String.raw`<b>Oprava:</b> <code>lo &lt;= hi</code>.`]],
+s2:[[String.raw`<b>Když lo == hi == mid</b> a prvek nesedí, <code>lo = mid</code> ani <code>hi = mid</code> interval nezmenší.`,
+     String.raw`<b>Oprava:</b> vynech zkontrolovaný mid: <code>lo = mid + 1</code>, <code>hi = mid - 1</code>.`]],
+s3:[[String.raw`<b>arr[mid] &lt; x</b> znamená, že x je vpravo, posouvá se <b>dolní</b> mez. Kód to má obráceně.`,
+     String.raw`<b>Oprava:</b> <code>if (arr[mid] &lt; x) lo = mid + 1; else hi = mid - 1;</code>`]],
+s4:[[String.raw`<b>Pro i = 0</b> jde j až do n − 1 a čte <code>a[j + 1] = a[n]</code>.`,
+     String.raw`<b>Oprava:</b> <code>j &lt; n - 1 - i</code>.`]],
+s5:[[String.raw`<b>min je deklarované jednou</b> mimo cyklus. Ve druhém průchodu začne na indexu z minulého, který už je v seřazené části.`,
+     String.raw`<b>Oprava:</b> <code>int min = i;</code> na začátku každého průchodu.`]],
+s6:[[String.raw`<b>Když j == −1</b>, podmínka <code>a[j] &gt; x</code> se vyhodnotí dřív než <code>j &gt;= 0</code> a čte a[−1].`,
+     String.raw`<b>Oprava:</b> prohoď operandy: <code>j &gt;= 0 &amp;&amp; a[j] &gt; x</code>. Zkrácené vyhodnocení &amp;&amp; pak a[−1] nepřečte.`]],
+s7:[[String.raw`<b>else return -1</b> ukončí funkci hned u prvního prvku, který nesedí.`,
+     String.raw`<b>Oprava:</b> smaž else. „Nenalezeno“ se vrací až za cyklem.`]],
+s8:[[String.raw`<b>Od konce:</b> <code>i = n - 1; i &gt;= 0; i--</code> a první shoda je poslední výskyt.`]],
+s9:[[String.raw`<b>Zarážka:</b> <code>a[n] = x</code> zaručí, že cyklus skončí.`,
+     String.raw`<b>Cyklus</b> má jedinou podmínku <code>a[i] != x</code>.`,
+     String.raw`<b>Vyhodnocení:</b> skončil-li na i &lt; n, je to skutečný nález, jinak jen zarážka → −1.`]],
+s10:[[String.raw`<b>Polootevřený interval</b> [lo, hi), hi = n (odpověď n je přípustná).`,
+      String.raw`<b>a[mid] &lt; x</b> → odpověď je za mid: <code>lo = mid + 1</code>. Jinak může být mid sám: <code>hi = mid</code>.`,
+      String.raw`<b>Konec</b> při lo == hi, to je odpověď. Trasování {1, 3, 3, 5}, x 3: [0, 4) mid 2 (3 ≥ 3) → [0, 2) mid 1 → [0, 1) mid 0 (1 &lt; 3) → [1, 1) → 1 ✓.`]],
+s11:[[String.raw`<b>Porovnávej sousedy</b> od i = 1: <code>a[i - 1] &gt; a[i]</code> → false.`,
+      String.raw`<b>Prázdné a jednoprvkové pole</b> → cyklus neproběhne → true.`]],
+s12:[[String.raw`<b>Sestupně:</b> prohoď, když <code>a[j] &lt; a[j + 1]</code>.`,
+      String.raw`<b>Příznak swapped</b> vynuluj na začátku každého průchodu. Bez výměny → <code>break</code>.`]],
+s13:[[String.raw`<b>Řazení vkládáním</b> je stabilní a pracuje s celými strukturami (<code>Student x = s[i]</code>).`,
+      String.raw`<b>Posouvej</b> jen prvky s ostře větším <code>points</code>.`]],
+s14:[[String.raw`<b>Výskyty x</b> leží na indexech <code>lb(x)</code> … <code>lb(x + 1) - 1</code>.`,
+      String.raw`<b>Počet:</b> <code>lb(a, n, x + 1) - lb(a, n, x)</code>. Dvě binární vyhledávání, O(log n).`]],
+});
 </script>
 <script src="../../postup.js" data-page="IZP/08"></script>
 </body>

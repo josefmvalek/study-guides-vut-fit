@@ -674,13 +674,19 @@ function Fill(host,spec){const id='f'+(++FILLN);const B=spec.blanks||[];let chec
     if(!force&&checks===0&&!spec.noNudge){nd.hidden=false;nd.innerHTML='<div class="box tip"><div class="lbl">Nejdřív pokus</div>Zkus napsat aspoň kostru a spustit testy. Vybavování z hlavy, i neúspěšné, si mozek zapamatuje mnohem líp než přečtené řešení.'+(HINTS.length?' Můžeš si vzít nápovědu.':'')+'<div class="ctrl" style="margin-top:8px"><button data-a="try">Zkusím to</button><button class="ghost" data-a="force">Ukázat řešení přesto</button></div></div>';return;}
     nd.hidden=true;if(!everAll){solShown=true;record(false);paintStat();}
     let s='';for(let i=0;i<parts.length;i++)s+=i%2===0?hlC(parts[i]):'<mark>'+hlC(B[+parts[i]].sol)+'</mark>';
-    box.innerHTML=`<div class="lbl" style="color:var(--postup);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 4px">Vzorové řešení</div><pre class="code"><code>${s}</code></pre>${spec.expl?`<div class="fexpl">${spec.expl}</div>`:''}<button class="ghost" data-a="ins">Vložit řešení do polí</button>`;box.hidden=false;
+    box.innerHTML=`<div class="lbl" style="color:var(--postup);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 4px">Vzorové řešení</div><pre class="code"><code>${s}</code></pre>${spec.expl?`<div class="fexpl">${spec.expl}</div>`:''}${stepsHTML(spec)}<button class="ghost" data-a="ins">Vložit řešení do polí</button>`;box.hidden=false;
     box.querySelector('[data-a=ins]').onclick=()=>{host.querySelectorAll('.blank').forEach(x=>x.value=B[+x.dataset.b].sol);};}
   host.querySelector('.ctrl').onclick=e=>{const a=e.target.dataset.a;if(a==='check')check();else if(a==='sol')showSol();else if(a==='hint'){const h=host.querySelector('.fhint');if(hintN<HINTS.length){hintN++;h.innerHTML=HINTS.slice(0,hintN).map((x,i)=>`<div class="box tip"><div class="lbl">Nápověda${HINTS.length>1?' '+(i+1):''}</div>${x}</div>`).join('');h.hidden=false;
       const hb=e.target;if(hintN<HINTS.length)hb.textContent='Nápověda '+(hintN+1)+'/'+HINTS.length;else{hb.textContent='Nápověda';hb.disabled=HINTS.length>1;}}else h.hidden=!h.hidden;}else if(a==='clr'){host.querySelectorAll('.blank').forEach(x=>x.value=B[+x.dataset.b].init||'');res.innerHTML='';}};
   host.querySelector('.fnudge').onclick=e=>{const a=e.target.dataset.a;if(a==='try'){e.currentTarget.hidden=true;const f=host.querySelector('.blank');if(f)f.focus();}else if(a==='force')showSol(true);};
   if(B.length===1&&B[0].init){host.querySelector('.blank').value=B[0].init;}
   return {check,values,host,showSol:()=>showSol(true)};}
+/* postup krok za krokem a typická chyba u úlohy (data z tools/src/reseni_NN.js) */
+function stepsHTML(spec){let h='';
+  if(spec.steps&&spec.steps.length)h+=`<details class="fsteps" open><summary>Postup krok za krokem</summary><ol class="kroky">${spec.steps.map(x=>`<li>${x}</li>`).join('')}</ol></details>`;
+  if(spec.chyba)h+=`<div class="box past"><div class="lbl">Typická chyba</div>${spec.chyba}</div>`;
+  if(spec.papir)h+=`<div class="box postup"><div class="lbl">Na papíře za plné body</div>${spec.papir}</div>`;
+  return h;}
 const FILLS={};
 function initFills(){(window.FILL_SPECS||[]).forEach(s=>{const h=document.getElementById(s.id);if(PAGE_CH()&&!s._key)s._key='IZP/'+PAGE_CH()+'/'+s.id;if(h)FILLS[s.id]=Fill(h,s);});}
 /* editor: Tab, Shift+Tab, automatické odsazení, Ctrl+Enter = kontrola */
@@ -842,6 +848,8 @@ function initSbirka(){const h=document.getElementById('sbirka-list');if(h&&windo
 .fstat{margin-left:auto;align-self:center;font-size:12.5px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
 .fstat.ok,.fstat.good{color:var(--postup);border-color:#2f4523}.fstat.master{color:#0f1117;background:var(--postup);border-color:var(--postup)}.fstat.tried{color:var(--tip);border-color:#4a3d25}
 .fhint .box,.fnudge .box{margin:10px 0 0}
+.fsteps{margin:12px 0 6px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:var(--card)}.fsteps>summary{cursor:pointer;font-weight:700;color:var(--postup);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+ol.kroky{margin:.4em 0 .2em;padding-left:1.5em}ol.kroky>li{margin:.5em 0;padding-left:.2em;line-height:1.55}ol.kroky>li::marker{color:var(--postup);font-weight:700}.fsol .box{margin:10px 0}
 .pill{border-radius:99px;padding:5px 13px;font-size:14px}.pill.sel{background:var(--def);color:#0f1117;border-color:var(--def);font-weight:600}
 .sb-top{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
 .sb-flt{display:flex;flex-wrap:wrap;gap:6px}
@@ -1230,6 +1238,36 @@ window.SBIRKA=[
   hints:['<code>1 / k</code> jsou dva inty: výsledek je 0 pro každé k &gt; 1.'],
   tests:[[1,1],[2,1.5],[4,25/12],[10,7381/2520]].map(([n,e])=>nearT('harmonic',[n],e,`harmonic(${n})`))},
 ];
+/* ===== Postupy krok za krokem: kapitola 10 (algoritmy, numerika) ===== */
+(function(R){for(const s of [...(window.FILL_SPECS||[]),...(window.SBIRKA||[])]){const r=R[s.id];if(r){s.steps=r[0];if(r[1])s.chyba=r[1];if(r[2])s.papir=r[2];}}})({
+f1:[[String.raw`<b>Absolutní rozdíl</b> <code>fabs(a - b)</code> porovnej s tolerancí, která roste s velikostí čísel: <code>eps * fabs(b)</code>.`,
+     String.raw`<b>Proč relativně:</b> pro čísla kolem 10¹² je absolutní chyba 10⁻⁹ menší než nejmenší rozdíl dvou sousedních double, porovnání by nikdy neprošlo.`],
+    String.raw`<code>a == b</code> u výsledků výpočtu skoro nikdy neplatí (0,1 + 0,2 ≠ 0,3).`],
+f2:[[String.raw`<b>Počáteční odhad:</b> <code>x = a</code> (pro a &gt; 0 metoda konverguje z libovolného kladného startu).`,
+     String.raw`<b>Krok:</b> průměr x a a/x: <code>x = (x + a / x) / 2</code>. Je-li x moc velké, a/x je moc malé, průměr je blíž.`,
+     String.raw`<b>Podmínka pokračování</b> v do-while: relativní změna je větší než eps: <code>fabs(x - prev) &gt; eps * x</code>.`]],
+f3:[[String.raw`<b>Řada</b> eˣ = 1 + x + x²/2! + …, nultý člen 1, takže <code>term = 1</code>, <code>sum = 1</code>.`,
+     String.raw`<b>Další člen z předchozího:</b> <code>term = term * x / i</code>. Žádné pow ani faktoriál (faktoriál přeteče už u 21!).`,
+     String.raw`<b>Pokračuj, dokud</b> je člen větší než eps: <code>fabs(term) &gt; eps</code> (fabs kvůli zápornému x).`]],
+f4:[[String.raw`<b>Horner:</b> a₀xⁿ + … + aₙ = ((a₀·x + a₁)·x + a₂)·x + …`,
+     String.raw`<b>Začni nulou</b> a v každém kroku <code>p = p * x + a[i]</code>, pro i = 0 … n včetně (<code>i &lt;= n</code>, pole má n + 1 prvků).`,
+     String.raw`<b>Kontrola</b> 2x² + 3x + 1 v x = 2: 0 → 2 → 2·2 + 3 = 7 → 7·2 + 1 = 15 ✓.`]],
+s1:[[String.raw`<b>Invariant:</b> lo² ≤ x ≤ hi², začni ⟨0, x⟩ (pro x ≥ 1 je √x ≤ x).`,
+     String.raw`<b>Krok:</b> mid² &gt; x → odmocnina je vlevo (hi = mid), jinak vpravo (lo = mid).`,
+     String.raw`<b>Konec</b> při délce intervalu ≤ eps, vrať střed.`]],
+s2:[[String.raw`<b>Člen</b> 1/k! z předchozího: <code>term = term / k</code>.`,
+     String.raw`<b>Sčítej, dokud</b> je člen větší než eps.`]],
+s3:[[String.raw`<b>Měřítko</b> m = větší z |a|, |b|. Pro dvě nuly je m = 0 a <code>0 &lt;= 0</code> vrátí true.`]],
+s4:[[String.raw`<b>Horner</b> jako u celých čísel: <code>y = y * x + c[i]</code>, i = 0 … n.`]],
+s5:[[String.raw`<b>Cyklus</b> dokud n != 1, v těle větvení podle parity a čítač kroků.`,
+     String.raw`<b>Typ unsigned long</b>, protože mezivýsledky 3n + 1 rostou.`]],
+s6:[[String.raw`<b>n &lt; 2</b> není prvočíslo.`,
+     String.raw`<b>Dělitele</b> stačí zkoušet do √n: má-li n dělitele d &gt; √n, má i dělitele n/d &lt; √n. Podmínka <code>d * d &lt;= n</code> obejde sqrt i zaokrouhlení.`]],
+s7:[[String.raw`<b>0,6 a 0,8</b> nemají ve dvojkové soustavě konečný zápis, součet čtverců vyjde 0,9999999999999999.`,
+     String.raw`<b>Oprava:</b> <code>fabs(x * x + y * y - 1.0) &lt; 1e-9</code>.`]],
+s8:[[String.raw`<b>1 / k</b> jsou dva inty, celočíselné dělení dá 0 pro k &gt; 1.`,
+     String.raw`<b>Oprava:</b> <code>1.0 / k</code> (jeden operand double stačí).`]],
+});
 </script>
 <script src="../../postup.js" data-page="IZP/10"></script>
 </body>

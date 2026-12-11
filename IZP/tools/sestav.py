@@ -26,6 +26,9 @@ def put_sbirka(src, n):
     if not os.path.exists(sp):
         return src
     js = open(sp, encoding='utf-8').read()
+    rp = os.path.join(D, 'tools', 'src', 'reseni_%02d.js' % n)
+    if os.path.exists(rp):
+        js = js.rstrip() + '\n' + open(rp, encoding='utf-8').read()
     intro = re.search(r'^// intro: (.*)$', js, re.M)
     intro = intro.group(1) if intro else ''
     m = re.search(r'<script data-sbirka>(.*?)</script>', src, re.S)

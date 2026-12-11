@@ -674,13 +674,19 @@ function Fill(host,spec){const id='f'+(++FILLN);const B=spec.blanks||[];let chec
     if(!force&&checks===0&&!spec.noNudge){nd.hidden=false;nd.innerHTML='<div class="box tip"><div class="lbl">Nejdřív pokus</div>Zkus napsat aspoň kostru a spustit testy. Vybavování z hlavy, i neúspěšné, si mozek zapamatuje mnohem líp než přečtené řešení.'+(HINTS.length?' Můžeš si vzít nápovědu.':'')+'<div class="ctrl" style="margin-top:8px"><button data-a="try">Zkusím to</button><button class="ghost" data-a="force">Ukázat řešení přesto</button></div></div>';return;}
     nd.hidden=true;if(!everAll){solShown=true;record(false);paintStat();}
     let s='';for(let i=0;i<parts.length;i++)s+=i%2===0?hlC(parts[i]):'<mark>'+hlC(B[+parts[i]].sol)+'</mark>';
-    box.innerHTML=`<div class="lbl" style="color:var(--postup);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 4px">Vzorové řešení</div><pre class="code"><code>${s}</code></pre>${spec.expl?`<div class="fexpl">${spec.expl}</div>`:''}<button class="ghost" data-a="ins">Vložit řešení do polí</button>`;box.hidden=false;
+    box.innerHTML=`<div class="lbl" style="color:var(--postup);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 4px">Vzorové řešení</div><pre class="code"><code>${s}</code></pre>${spec.expl?`<div class="fexpl">${spec.expl}</div>`:''}${stepsHTML(spec)}<button class="ghost" data-a="ins">Vložit řešení do polí</button>`;box.hidden=false;
     box.querySelector('[data-a=ins]').onclick=()=>{host.querySelectorAll('.blank').forEach(x=>x.value=B[+x.dataset.b].sol);};}
   host.querySelector('.ctrl').onclick=e=>{const a=e.target.dataset.a;if(a==='check')check();else if(a==='sol')showSol();else if(a==='hint'){const h=host.querySelector('.fhint');if(hintN<HINTS.length){hintN++;h.innerHTML=HINTS.slice(0,hintN).map((x,i)=>`<div class="box tip"><div class="lbl">Nápověda${HINTS.length>1?' '+(i+1):''}</div>${x}</div>`).join('');h.hidden=false;
       const hb=e.target;if(hintN<HINTS.length)hb.textContent='Nápověda '+(hintN+1)+'/'+HINTS.length;else{hb.textContent='Nápověda';hb.disabled=HINTS.length>1;}}else h.hidden=!h.hidden;}else if(a==='clr'){host.querySelectorAll('.blank').forEach(x=>x.value=B[+x.dataset.b].init||'');res.innerHTML='';}};
   host.querySelector('.fnudge').onclick=e=>{const a=e.target.dataset.a;if(a==='try'){e.currentTarget.hidden=true;const f=host.querySelector('.blank');if(f)f.focus();}else if(a==='force')showSol(true);};
   if(B.length===1&&B[0].init){host.querySelector('.blank').value=B[0].init;}
   return {check,values,host,showSol:()=>showSol(true)};}
+/* postup krok za krokem a typická chyba u úlohy (data z tools/src/reseni_NN.js) */
+function stepsHTML(spec){let h='';
+  if(spec.steps&&spec.steps.length)h+=`<details class="fsteps" open><summary>Postup krok za krokem</summary><ol class="kroky">${spec.steps.map(x=>`<li>${x}</li>`).join('')}</ol></details>`;
+  if(spec.chyba)h+=`<div class="box past"><div class="lbl">Typická chyba</div>${spec.chyba}</div>`;
+  if(spec.papir)h+=`<div class="box postup"><div class="lbl">Na papíře za plné body</div>${spec.papir}</div>`;
+  return h;}
 const FILLS={};
 function initFills(){(window.FILL_SPECS||[]).forEach(s=>{const h=document.getElementById(s.id);if(PAGE_CH()&&!s._key)s._key='IZP/'+PAGE_CH()+'/'+s.id;if(h)FILLS[s.id]=Fill(h,s);});}
 /* editor: Tab, Shift+Tab, automatické odsazení, Ctrl+Enter = kontrola */
@@ -842,6 +848,8 @@ function initSbirka(){const h=document.getElementById('sbirka-list');if(h&&windo
 .fstat{margin-left:auto;align-self:center;font-size:12.5px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
 .fstat.ok,.fstat.good{color:var(--postup);border-color:#2f4523}.fstat.master{color:#0f1117;background:var(--postup);border-color:var(--postup)}.fstat.tried{color:var(--tip);border-color:#4a3d25}
 .fhint .box,.fnudge .box{margin:10px 0 0}
+.fsteps{margin:12px 0 6px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:var(--card)}.fsteps>summary{cursor:pointer;font-weight:700;color:var(--postup);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+ol.kroky{margin:.4em 0 .2em;padding-left:1.5em}ol.kroky>li{margin:.5em 0;padding-left:.2em;line-height:1.55}ol.kroky>li::marker{color:var(--postup);font-weight:700}.fsol .box{margin:10px 0}
 .pill{border-radius:99px;padding:5px 13px;font-size:14px}.pill.sel{background:var(--def);color:#0f1117;border-color:var(--def);font-weight:600}
 .sb-top{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
 .sb-flt{display:flex;flex-wrap:wrap;gap:6px}
@@ -1259,6 +1267,65 @@ window.SBIRKA=[
   hints:['Lokální proměnné žijí na zásobníku jen do konce funkce. Paměť, která má přežít, se alokuje na haldě: <code>malloc</code>.'],
   tests:[R=>{const ok=/malloc|calloc/.test(R.user);return [ok,ok?'pole se alokuje na haldě ✓':'pole je pořád lokální (na zásobníku), po návratu z funkce neplatí'];},...[3,1].map(n=>R=>{const res=R.call('range',[n]);if(res.error)return [false,'běhová chyba: '+esc(res.error)];const d=Array.isArray(res.r)?res.r.slice(0,n):res.r&&res.r.__blk?[res.r[0]]:null;const ok=d&&eqArr(d,Array.from({length:n},(_,i)=>i));return [ok,`range(${n}) → `+(d?showArr(d):'nic')];})]},
 ];
+/* ===== Postupy krok za krokem: kapitola 4 (ukazatele) ===== */
+(function(R){for(const s of [...(window.FILL_SPECS||[]),...(window.SBIRKA||[])]){const r=R[s.id];if(r){s.steps=r[0];if(r[1])s.chyba=r[1];if(r[2])s.papir=r[2];}}})({
+f1:[[String.raw`<b>Parametry jsou adresy.</b> <code>first</code> je adresa, <code>*first</code> je hodnota na ní. Měnit se mají hodnoty, tedy pracuješ s <code>*first</code> a <code>*second</code>.`,
+     String.raw`<b>Pomocná proměnná:</b> <code>int tmp = *first;</code> (bez ní by se původní hodnota přepsala).`,
+     String.raw`<b>Přesun:</b> <code>*first = *second; *second = tmp;</code>`,
+     String.raw`<b>Volání:</b> <code>swap(&amp;x, &amp;y)</code>. Funkce dostane kopie adres, ale přes ně mění původní proměnné.`],
+    String.raw`<code>int *tmp = first; first = second; second = tmp;</code> prohodí jen lokální kopie ukazatelů, proměnné volajícího zůstanou stejné.`,
+    String.raw`Napiš tělo celé i se středníky. Typ <code>tmp</code> je <code>int</code>, ne <code>int *</code>: hodnotitel to sleduje.`],
+f2:[[String.raw`<b>Uložení po řádcích:</b> řádek 0 zabírá indexy 0 … n − 1, řádek 1 indexy n … 2n − 1, řádek <code>row</code> začíná na <code>row * n</code>.`,
+     String.raw`<b>Sloupec</b> je posun v rámci řádku: index <code>row * n + col</code>.`,
+     String.raw`<b>Vrátit se má ukazatel</b>, ne hodnota. Aritmetika ukazatelů: <code>matrix + row * n + col</code> (ekvivalentně <code>&amp;matrix[row * n + col]</code>).`,
+     String.raw`<b>Kontrola:</b> n = 3, prvek [2][1] → 2·3 + 1 = 7. Matice 3×3 má indexy 0–8, [2][1] je osmý prvek ✓.`],
+    String.raw`<code>matrix[row * n + col]</code> vrátí hodnotu (int), ne ukazatel. A <code>col * n + row</code> by bylo uložení po sloupcích.`],
+f3:[[String.raw`<b>Výstupní parametr</b> se zapisuje přes hvězdičku: <code>*min = arr[0]; *max = arr[0];</code>. Začít prvním prvkem je bezpečnější než 0 nebo INT_MAX.`,
+     String.raw`<b>Porovnávej s aktuálním</b> <code>*min</code>/<code>*max</code> a při zlepšení přepiš: <code>*min = arr[i]</code>.`,
+     String.raw`<b>Kontrola</b> {3, −2, 8, 0}: min 3 → −2, max 3 → 8 ✓.`],
+    String.raw`Inicializovat <code>*max = 0</code>: pro pole samých záporných čísel by maximum vyšlo 0, které v poli není.`],
+f4:[[String.raw`<b>Adresa za posledním prvkem:</b> <code>arr + len</code>. Smí se na ni ukázat a porovnávat s ní, ale ne číst <code>*end</code>.`,
+     String.raw`<b>Cyklus:</b> <code>p = arr; p &lt; end; p++</code>. <code>p++</code> posune ukazatel o jeden <b>prvek</b> (o sizeof(int) bajtů).`,
+     String.raw`<b>Hodnota</b> na ukazateli: <code>*p</code>.`],
+    String.raw`<code>p &lt;= end</code> přečte i prvek za koncem pole.`],
+f5:[[String.raw`<b>Posouvej p, dokud neukazuje na '\0':</b> <code>while (*p != '\0') p++;</code>`,
+     String.raw`<b>Rozdíl ukazatelů</b> je počet prvků mezi nimi: <code>p - s</code>. Pro "abc" p skončí na indexu 3, 3 − 0 = 3 ✓.`],
+    String.raw`<code>while (p != '\0')</code> bez hvězdičky porovnává adresu s nulou a cyklus skoro nikdy neskončí.`],
+f6:[[String.raw`<b>Prázdné pole:</b> <code>if (len &lt;= 0) return NULL;</code>`,
+     String.raw`<b>Pamatuj si ukazatel</b> na dosud největší: <code>int *best = arr;</code>`,
+     String.raw`<b>Ostře větší</b> → přesuň ukazatel: <code>best = &amp;arr[i];</code> Při shodě zůstane první.`,
+     String.raw`<b>Vrať best.</b> Volající může přes něj prvek i změnit (<code>*find_max(a, n) = 0;</code>).`],
+    String.raw`Vrátit <code>&amp;max</code>, kde <code>max</code> je lokální kopie hodnoty: ukazatel do zaniklé proměnné na zásobníku.`],
+s1:[[String.raw`<b>Zápis přes ukazatel:</b> <code>*q = a / b; *r = a % b;</code>`,
+     String.raw`<b>Volání:</b> <code>int q, r; divmod(17, 5, &amp;q, &amp;r);</code> → q = 3, r = 2.`]],
+s2:[[String.raw`<b>Jedna hodnota se přepíše první</b>, ulož ji: <code>t = *a</code>.`,
+     String.raw`<b>Posuň dokola:</b> <code>*a = *b; *b = *c; *c = t;</code>`]],
+s3:[[String.raw`<b>Při nálezu</b> vrať adresu prvku: <code>&amp;arr[i]</code> (nebo <code>arr + i</code>).`,
+     String.raw`<b>Po cyklu</b> (nic nenalezeno) vrať NULL.`]],
+s4:[[String.raw`<b>Ukazatel p</b> začne na from, čte <code>*p</code>, posouvá se <code>p++</code>, dokud <code>p &lt; to</code>.`,
+     String.raw`<b>Polootevřený interval</b> [from, to): prvek na <code>to</code> se nepočítá, stejně jako end u pole.`]],
+s5:[[String.raw`<b>l</b> = první prvek (<code>arr</code>), <b>r</b> = poslední (<code>arr + n - 1</code>).`,
+     String.raw`<b>Dokud l &lt; r</b>: prohoď <code>*l</code> a <code>*r</code>, posuň <code>l++</code>, <code>r--</code>.`,
+     String.raw`<b>Prázdné pole:</b> r = arr − 1, l &lt; r neplatí, nic se nestane.`]],
+s6:[[String.raw`<b>Chybový případ napřed:</b> <code>if (n == 0) return false;</code> (bez zápisu do *min).`,
+     String.raw`<b>Pak klasické minimum</b> přes <code>*min</code> a <code>return true</code>.`]],
+s7:[[String.raw`<b>Kopíruj znak po znaku</b> do '\0'.`,
+     String.raw`<b>Cyklus skončí dřív, než '\0' zkopíruje</b>, proto ho zapiš zvlášť: <code>dst[i] = '\0'</code>.`,
+     String.raw`<b>Vrať dst</b> (tak to dělá i knihovní strcpy, kvůli řetězení volání).`],
+    String.raw`Bez <code>dst[i] = '\0'</code> nemá kopie konec a printf vypíše i smetí za ní.`],
+s8:[[String.raw`<b>Rozdíl ukazatelů</b> <code>q - p</code> je počet kroků z p do q, tedy počet prvků bez q.`,
+     String.raw`<b>Včetně obou konců</b> přičti 1: <code>q - p + 1</code>.`]],
+s9:[[String.raw`<b>Aktuální úsek:</b> <code>len</code> roste, když se prvek rovná předchozímu, jinak se vrací na 1.`,
+     String.raw`<b>Rekord:</b> při <code>len &gt; best</code> ulož délku a začátek <code>i - len + 1</code>. Ostrá nerovnost ponechá při shodě první úsek.`,
+     String.raw`<b>Na konci</b> zapiš <code>*start</code> a vrať délku. Kontrola {1, 2, 2, 3, 3, 3}: úsek tří trojek, start 3, vrací 3.`]],
+s10:[[String.raw`<b>Předání hodnotou:</b> funkce dostane kopie x a y a prohodí jen je.`,
+      String.raw`<b>Oprava:</b> parametry <code>int *a, int *b</code>, tělo přes <code>*a</code>, <code>*b</code>, volání <code>swap(&amp;x, &amp;y)</code>.`]],
+s11:[[String.raw`<b>sum = &amp;s</b> změní jen lokální kopii ukazatele. Volající má pořád svou proměnnou s původní hodnotou.`,
+      String.raw`<b>avg = …</b> přiřazuje číslo do ukazatele (chyba typu).`,
+      String.raw`<b>Oprava:</b> zapisuj na adresy: <code>*sum = s; *avg = (double)s / n;</code>`]],
+s12:[[String.raw`<b>Lokální pole</b> žije na zásobníku jen do konce funkce. Vrácený ukazatel ukazuje do paměti, kterou přepíše další volání.`,
+      String.raw`<b>Oprava:</b> <code>malloc(n * sizeof(int))</code> na haldě, kontrola <code>NULL</code>, naplnění a vrácení. Paměť uvolní volající přes <code>free</code>.`]],
+});
 </script>
 <script src="../../postup.js" data-page="IZP/04"></script>
 </body>

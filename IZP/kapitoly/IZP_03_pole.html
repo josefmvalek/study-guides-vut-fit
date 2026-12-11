@@ -674,13 +674,19 @@ function Fill(host,spec){const id='f'+(++FILLN);const B=spec.blanks||[];let chec
     if(!force&&checks===0&&!spec.noNudge){nd.hidden=false;nd.innerHTML='<div class="box tip"><div class="lbl">Nejdřív pokus</div>Zkus napsat aspoň kostru a spustit testy. Vybavování z hlavy, i neúspěšné, si mozek zapamatuje mnohem líp než přečtené řešení.'+(HINTS.length?' Můžeš si vzít nápovědu.':'')+'<div class="ctrl" style="margin-top:8px"><button data-a="try">Zkusím to</button><button class="ghost" data-a="force">Ukázat řešení přesto</button></div></div>';return;}
     nd.hidden=true;if(!everAll){solShown=true;record(false);paintStat();}
     let s='';for(let i=0;i<parts.length;i++)s+=i%2===0?hlC(parts[i]):'<mark>'+hlC(B[+parts[i]].sol)+'</mark>';
-    box.innerHTML=`<div class="lbl" style="color:var(--postup);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 4px">Vzorové řešení</div><pre class="code"><code>${s}</code></pre>${spec.expl?`<div class="fexpl">${spec.expl}</div>`:''}<button class="ghost" data-a="ins">Vložit řešení do polí</button>`;box.hidden=false;
+    box.innerHTML=`<div class="lbl" style="color:var(--postup);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 4px">Vzorové řešení</div><pre class="code"><code>${s}</code></pre>${spec.expl?`<div class="fexpl">${spec.expl}</div>`:''}${stepsHTML(spec)}<button class="ghost" data-a="ins">Vložit řešení do polí</button>`;box.hidden=false;
     box.querySelector('[data-a=ins]').onclick=()=>{host.querySelectorAll('.blank').forEach(x=>x.value=B[+x.dataset.b].sol);};}
   host.querySelector('.ctrl').onclick=e=>{const a=e.target.dataset.a;if(a==='check')check();else if(a==='sol')showSol();else if(a==='hint'){const h=host.querySelector('.fhint');if(hintN<HINTS.length){hintN++;h.innerHTML=HINTS.slice(0,hintN).map((x,i)=>`<div class="box tip"><div class="lbl">Nápověda${HINTS.length>1?' '+(i+1):''}</div>${x}</div>`).join('');h.hidden=false;
       const hb=e.target;if(hintN<HINTS.length)hb.textContent='Nápověda '+(hintN+1)+'/'+HINTS.length;else{hb.textContent='Nápověda';hb.disabled=HINTS.length>1;}}else h.hidden=!h.hidden;}else if(a==='clr'){host.querySelectorAll('.blank').forEach(x=>x.value=B[+x.dataset.b].init||'');res.innerHTML='';}};
   host.querySelector('.fnudge').onclick=e=>{const a=e.target.dataset.a;if(a==='try'){e.currentTarget.hidden=true;const f=host.querySelector('.blank');if(f)f.focus();}else if(a==='force')showSol(true);};
   if(B.length===1&&B[0].init){host.querySelector('.blank').value=B[0].init;}
   return {check,values,host,showSol:()=>showSol(true)};}
+/* postup krok za krokem a typická chyba u úlohy (data z tools/src/reseni_NN.js) */
+function stepsHTML(spec){let h='';
+  if(spec.steps&&spec.steps.length)h+=`<details class="fsteps" open><summary>Postup krok za krokem</summary><ol class="kroky">${spec.steps.map(x=>`<li>${x}</li>`).join('')}</ol></details>`;
+  if(spec.chyba)h+=`<div class="box past"><div class="lbl">Typická chyba</div>${spec.chyba}</div>`;
+  if(spec.papir)h+=`<div class="box postup"><div class="lbl">Na papíře za plné body</div>${spec.papir}</div>`;
+  return h;}
 const FILLS={};
 function initFills(){(window.FILL_SPECS||[]).forEach(s=>{const h=document.getElementById(s.id);if(PAGE_CH()&&!s._key)s._key='IZP/'+PAGE_CH()+'/'+s.id;if(h)FILLS[s.id]=Fill(h,s);});}
 /* editor: Tab, Shift+Tab, automatické odsazení, Ctrl+Enter = kontrola */
@@ -842,6 +848,8 @@ function initSbirka(){const h=document.getElementById('sbirka-list');if(h&&windo
 .fstat{margin-left:auto;align-self:center;font-size:12.5px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
 .fstat.ok,.fstat.good{color:var(--postup);border-color:#2f4523}.fstat.master{color:#0f1117;background:var(--postup);border-color:var(--postup)}.fstat.tried{color:var(--tip);border-color:#4a3d25}
 .fhint .box,.fnudge .box{margin:10px 0 0}
+.fsteps{margin:12px 0 6px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:var(--card)}.fsteps>summary{cursor:pointer;font-weight:700;color:var(--postup);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+ol.kroky{margin:.4em 0 .2em;padding-left:1.5em}ol.kroky>li{margin:.5em 0;padding-left:.2em;line-height:1.55}ol.kroky>li::marker{color:var(--postup);font-weight:700}.fsol .box{margin:10px 0}
 .pill{border-radius:99px;padding:5px 13px;font-size:14px}.pill.sel{background:var(--def);color:#0f1117;border-color:var(--def);font-weight:600}
 .sb-top{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
 .sb-flt{display:flex;flex-wrap:wrap;gap:6px}
@@ -1473,6 +1481,100 @@ void swapHalves(int arr[], unsigned len)
   hints:['Kolikrát se prohodí dvojice arr[0] a arr[len − 1]?'],
   tests:[[1,2,3,4],[1,2,3],[7],[]].map(a=>A('reverse',[a,a.length],showArr(a),expArr(0,a.slice().reverse())))},
 ];
+/* ===== Postupy krok za krokem: kapitola 3 (pole) ===== */
+(function(R){for(const s of [...(window.FILL_SPECS||[]),...(window.SBIRKA||[])]){const r=R[s.id];if(r){s.steps=r[0];if(r[1])s.chyba=r[1];if(r[2])s.papir=r[2];}}})({
+f1:[[String.raw`<b>Nakresli si to.</b> len = 4, idx = 1: {1, 2, 3, 4, _}. Cíl {1, X, 2, 3, 4}. Prvky od idx do konce se posunou o jedno doprava.`,
+     String.raw`<b>Směr:</b> posun doprava musí jít <b>od konce</b>. Kdybys začal u idx, <code>arr[2] = arr[1]</code> přepíše 3 dvojkou a ta se pak rozkopíruje dál. Proto je v kódu <code>i--</code>.`,
+     String.raw`<b>Co je i?</b> Tady cíl zápisu: přesuny jsou a[4] = a[3], a[3] = a[2], a[2] = a[1]. Cíl jde od <code>len</code> dolů, poslední cíl je <code>idx + 1</code>, tedy podmínka <code>i &gt; idx</code>.`,
+     String.raw`<b>Tělo:</b> <code>arr[i] = arr[i - 1]</code> (do cíle přijde prvek zleva).`,
+     String.raw`<b>Okraje:</b> idx = len → cyklus neproběhne a item jde na konec ✓. idx = 0 → poslední průchod i = 1: a[1] = a[0] ✓. Nikde se nesahá pod 0, takže <code>unsigned idx</code> nevadí.`],
+    String.raw`Varianta <code>i = len - 1; i &gt;= idx; arr[i + 1] = arr[i]</code> s <code>unsigned idx</code>: pro idx = 0 je <code>i &gt;= 0</code> po převodu na unsigned vždy pravda a cyklus jede dál pod nulu. Buď <code>(int)idx</code>, nebo varianta s <code>i &gt; idx</code>.`,
+    String.raw`Napiš vedle krátké trasování pro len = 4, idx = 1 (tři přesuny). Ukážeš, že jsi ověřil směr i meze, a dostaneš body i při drobném překlepu.`],
+f2:[[String.raw`<b>Cyklus 1 jde od konce</b> (i = len1 − 1 … idx), i je <b>zdroj</b>. Každý prvek se musí posunout o <code>len2</code> míst doprava, aby vznikla díra pro celé arr2: <code>arr1[i + len2] = arr1[i]</code>.`,
+     String.raw`<b>Cyklus 2</b>: i = 0 … len2 − 1 je index v arr2. Prvek arr2[i] patří na pozici <code>idx + i</code>: <code>arr1[idx + i] = arr2[i]</code>.`,
+     String.raw`<b>Trasování</b> {1, 2, 3} + {8, 9} na idx 1: i = 2: a[4] = 3; i = 1: a[3] = 2 → {1, 2, 3, 2, 3}. Pak a[1] = 8, a[2] = 9 → {1, 8, 9, 2, 3} ✓.`,
+     String.raw`<b>Okraje:</b> idx = len1 → první cyklus neproběhne, arr2 se připojí na konec ✓. len2 = 0 → nic se nestane ✓.`],
+    String.raw`<code>arr1[i + 1] = arr1[i]</code>: posun jen o jedno místo. Funguje jen pro len2 = 1, jinak se vložené prvky přepíšou se zbytkem.`],
+f3:[[String.raw`<b>Dvě fáze:</b> (1) zkopíruj úsek do arr2, (2) zacel díru posunem zbytku doleva.`,
+     String.raw`<b>Fáze 1:</b> i je index v arr2, běží 0 … len2 − 1: podmínka <code>i &lt; len2</code>, <code>arr2[i] = arr1[idx + i]</code>.`,
+     String.raw`<b>Fáze 2:</b> posun doleva jde zepředu. Na místo i přijde prvek z <code>i + len2</code>. Kopíruje se, dokud zdroj leží v poli: <code>i + len2 &lt; len1</code>.`,
+     String.raw`<b>Proč ne i &lt; len1 - len2:</b> u unsigned je to tady bezpečné (len2 ≤ len1), ale tvar se zdrojem v podmínce ukazuje, co hlídáš.`,
+     String.raw`<b>Trasování</b> {1, 2, 3, 4, 5, 6}, len2 = 2, idx = 1: arr2 = {2, 3}; posun: a[1] = a[3] = 4, a[2] = 5, a[3] = 6 → {1, 4, 5, 6} ✓.`],
+    String.raw`Pořadí fází obráceně (nejdřív posun, pak kopie): do arr2 se zkopírují už posunuté prvky {4, 5} místo vyjmutých {2, 3}.`],
+f4:[[String.raw`<b>swap mění hodnoty přes ukazatele:</b> <code>int tmp = *first; *first = *second; *second = tmp;</code> Bez <code>tmp</code> by se jedna hodnota ztratila.`,
+     String.raw`<b>Cyklus přes délku úseku:</b> <code>i = 0; i &lt; len; i++</code>. Indexy obou polí se počítají jako začátek + i.`,
+     String.raw`<b>Argumenty swap jsou adresy:</b> <code>&amp;arr1[idx1 + i]</code> a <code>&amp;arr2[idx2 + i]</code> (ekvivalentně <code>arr1 + idx1 + i</code>).`,
+     String.raw`<b>Příklad ze zkoušky:</b> arr1 = {1, 2, 3, 4, 5}, arr2 = {6, 7, 8}, idx1 = 3, idx2 = 1, len = 2 → arr1 = {1, 2, 3, 7, 8}, arr2 = {6, 4, 5} ✓.`],
+    String.raw`<code>swap(arr1[idx1 + i], arr2[idx2 + i])</code> předá hodnoty, ne adresy. Překladač ohlásí převod int na ukazatel, na papíře je to ztráta bodů.`],
+f5:[[String.raw`<b>Mazání = posun doleva</b>, jde se zepředu od idx. Na místo i přijde <code>arr[i + 1]</code>.`,
+     String.raw`<b>Mez:</b> poslední zápis je <code>arr[len - 2] = arr[len - 1]</code>, takže <code>i &lt; len - 1</code>. S <code>i &lt; len</code> by se četlo <code>arr[len]</code> mimo pole.`,
+     String.raw`<b>Nová délka</b> je o jeden menší: <code>len - 1</code>.`]],
+f6:[[String.raw`<b>Prohazuj dvojice z obou konců:</b> <code>arr[i]</code> a <code>arr[len - 1 - i]</code>.`,
+     String.raw`<b>Jen polovina:</b> <code>i &lt; len / 2</code>. U liché délky prostřední prvek zůstane.`,
+     String.raw`<b>Kontrola</b> {1, 2, 3, 4, 5}: i = 0 prohodí 1 a 5, i = 1 prohodí 2 a 4, konec → {5, 4, 3, 2, 1} ✓.`],
+    String.raw`<code>i &lt; len</code>: každá dvojice se prohodí dvakrát a pole zůstane beze změny.`],
+f7:[[String.raw`<b>Ulož si poslední prvek</b>, posun ho přepíše: <code>int last = arr[len - 1];</code>`,
+     String.raw`<b>Posun doprava od konce:</b> cíl i jde od <code>len - 1</code> do 1: <code>i = len - 1; i &gt; 0; i--</code>, tělo <code>arr[i] = arr[i - 1]</code>.`,
+     String.raw`<b>Ulož last na začátek:</b> <code>arr[0] = last</code>.`,
+     String.raw`<b>Kontrola</b> {1, 2, 3, 4}: last = 4; {1, 1, 2, 3}; arr[0] = 4 → {4, 1, 2, 3} ✓.`]],
+f8:[[String.raw`<b>Dva indexy:</b> <code>r</code> čte všechny prvky, <code>w</code> ukazuje, kam zapsat další prvek, který zůstává.`,
+     String.raw`<b>Prvek různý od x</b> se zapíše na <code>arr[w]</code> a w se posune: <code>arr[w++] = arr[r]</code>. Prvek rovný x se přeskočí.`,
+     String.raw`<b>Proč se nic nepřepíše:</b> vždy platí w ≤ r, zapisuje se jen na místa, která už byla přečtena.`,
+     String.raw`<b>Nová délka</b> je w. Trasování {1, 2, 1, 3}, x = 1: r = 0 skip; r = 1 → a[0] = 2, w = 1; r = 2 skip; r = 3 → a[1] = 3, w = 2 → {2, 3}, vrací 2 ✓.`],
+    String.raw`Mazat každý výskyt posunem celého zbytku a pokračovat s <code>i++</code>: dvě x za sebou ({1, 1, 2}) se smaže jen jedno, protože druhé se posune na již prověřený index.`],
+s1:[[String.raw`<b>Posun doleva zepředu:</b> i od <code>idx</code>.`,
+     String.raw`<b>Mez pro unsigned:</b> poslední zápis <code>arr[len - 2] = arr[len - 1]</code>. Podmínka <code>i + 1 &lt; len</code> to vyjádří bez odečítání (len − 1 by pro len = 0 podteklo).`,
+     String.raw`<b>Tělo:</b> <code>arr[i] = arr[i + 1]</code>.`]],
+s2:[[String.raw`<b>i je zdroj</b> (zapisuje se do <code>arr[i + 1]</code>), začíná na posledním prvku <code>len - 1</code> a jde k idx.`,
+     String.raw`<b>Typy:</b> i je <code>int</code>, len a idx jsou unsigned. Ve výrazu <code>i &gt;= idx</code> by se i převedlo na unsigned a −1 by bylo obrovské číslo, cyklus by pro idx = 0 neskončil.`,
+     String.raw`<b>Řešení:</b> přetypuj: <code>i = (int)len - 1</code>, <code>i &gt;= (int)idx</code>.`]],
+s3:[[String.raw`<b>Posun doleva o count:</b> na místo i přijde <code>arr[i + count]</code>, i od idx.`,
+     String.raw`<b>Kopíruj, dokud zdroj leží v poli:</b> <code>i + count &lt; len</code>.`,
+     String.raw`<b>Vrať</b> <code>len - count</code>.`,
+     String.raw`<b>Kontrola</b> {1, 2, 3, 4, 5, 6}, idx 1, count 2: a[1] = 4, a[2] = 5, a[3] = 6, vrací 4 → {1, 4, 5, 6} ✓.`]],
+s4:[[String.raw`<b>Prázdné pole</b> ošetři hned (jinak <code>arr[len - 1]</code> sáhne na arr[4294967295]).`,
+     String.raw`<b>Ulož první</b>, posuň zbytek doleva zepředu (<code>arr[i] = arr[i + 1]</code>, <code>i + 1 &lt; len</code>), první dej na konec.`]],
+s5:[[String.raw`<b>Kam patří prvek:</b> z indexu i jde na <code>(i + k) % len</code>. Modulo zařídí přetočení i pro k &gt; len.`,
+     String.raw`<b>Zapisuj do tmp</b>, ne do arr, jinak si přepíšeš ještě nepřesunuté prvky.`,
+     String.raw`<b>Zkopíruj tmp zpět.</b> Kontrola {1, 2, 3, 4, 5}, k = 2: 1 → idx 2, 4 → idx 0, 5 → idx 1 → {4, 5, 1, 2, 3} ✓.`],
+    String.raw`Pro len = 0 by <code>% len</code> dělilo nulou. Tady to cyklus nespustí, ale v obecném kódu si to ohlídej.`],
+s6:[[String.raw`<b>Dva indexy proti sobě:</b> i od from, j od to. Prohazuj, dokud <code>i &lt; j</code>.`,
+     String.raw`<b>swap chce adresy:</b> <code>&amp;arr[i], &amp;arr[j]</code>.`]],
+s7:[[String.raw`<b>i indexuje arr2</b> (0 … len2 − 1): <code>i &lt; len2</code>.`,
+     String.raw`<b>Cíl je za koncem arr1:</b> <code>arr1[len1 + i] = arr2[i]</code>.`]],
+s8:[[String.raw`<b>Uvolni místo:</b> každý prvek arr1 se posune o len2 doprava, od konce: <code>i = len1 - 1</code>, <code>arr1[i + len2] = arr1[i]</code>.`,
+     String.raw`<b>Vlož:</b> <code>arr1[i] = arr2[i]</code> pro i = 0 … len2 − 1.`]],
+s9:[[String.raw`<b>Čítač, průchod, porovnání.</b> <code>if (arr[i] == x) n++;</code>`]],
+s10:[[String.raw`<b>Pamatuj si index</b> nejlepšího, začni s 0.`,
+      String.raw`<b>Ostrá nerovnost</b> <code>arr[i] &gt; arr[best]</code> ponechá při shodě první výskyt. S <code>&gt;=</code> bys vrátil poslední.`]],
+s11:[[String.raw`<b>Porovnej</b> <code>arr[i]</code> s <code>arr[len - 1 - i]</code> pro i &lt; len / 2, při neshodě false.`,
+      String.raw`<b>Prázdné pole:</b> len / 2 = 0, cyklus neproběhne a vrátí true ✓. U unsigned nepiš <code>i &lt;= len - 1 - i</code>, při len = 0 podteče.`]],
+s12:[[String.raw`<b>Seřazené pole</b> má stejné hodnoty vedle sebe. Novou hodnotu poznáš tak, že se liší od posledně zapsané.`,
+      String.raw`<b>k</b> = počet již zapsaných různých hodnot (první prvek tam je vždy, k = 1). i čte od 1.`,
+      String.raw`<b>Když</b> <code>arr[i] != arr[k - 1]</code>, zapiš <code>arr[k] = arr[i]</code> a <code>k++</code>.`,
+      String.raw`<b>Kontrola</b> {1, 1, 2, 3, 3, 3}: i = 1 stejné; i = 2 → a[1] = 2, k = 2; i = 3 → a[2] = 3, k = 3; zbytek stejný → vrací 3 ✓.`]],
+s13:[[String.raw`<b>Tři indexy</b> i, j, k. Dokud mají obě pole prvky, přesuň menší z <code>a[i]</code>, <code>b[j]</code> a posuň jeho index.`,
+      String.raw`<b><code>&lt;=</code></b> zajistí stabilitu (při shodě jde první prvek z a).`,
+      String.raw`<b>Dojedení zbytku:</b> po hlavním cyklu má prvky nejvýš jedno pole. Dva další <code>while</code> zkopírují zbytek (jeden z nich neproběhne).`]],
+s14:[[String.raw`<b>Dvojice</b> jsou (0, len/2), (1, len/2 + 1), …: <code>&amp;arr[i]</code> a <code>&amp;arr[i + len / 2]</code>.`,
+      String.raw`<b>Jen první polovina:</b> <code>i &lt; len / 2</code>. Kdyby cyklus šel přes celé pole, prohodil by vše zpět.`]],
+s15:[[String.raw`<b>Ulož přesouvaný prvek</b> <code>x = arr[idx]</code>, posun ho přepíše.`,
+      String.raw`<b>Posun doprava</b> prvků 0 … idx − 1 od konce: cíl i jde od idx k 1, <code>arr[i] = arr[i - 1]</code>.`,
+      String.raw`<b>Vlož x</b> na index 0.`]],
+s16:[[String.raw`<b>Stabilita</b> znamená zachovat pořadí uvnitř skupin. Nejjednodušší: dva průchody do pomocného pole.`,
+      String.raw`<b>Průchod 1</b> zkopíruje sudá (<code>arr[i] % 2 == 0</code>), <b>průchod 2</b> lichá (<code>!= 0</code>), společný index k.`,
+      String.raw`<b>Zkopíruj tmp zpět</b> do arr.`],
+     String.raw`<code>arr[i] % 2 == 1</code> pro liché: −3 % 2 je v C −1, záporná lichá čísla by se ztratila.`],
+s17:[[String.raw`<b>Trasování původního kódu</b> {1, 2, 3}, idx 0: a[1] = a[0] = 1, a[2] = a[1] = 1, a[3] = 1. Pole se zaplní jedničkami.`,
+      String.raw`<b>Příčina:</b> posun doprava zepředu čte prvek, který byl právě přepsán.`,
+      String.raw`<b>Oprava:</b> od konce: <code>for (int i = len - 1; i &gt;= idx; i--)</code>.`]],
+s18:[[String.raw`<b>Poslední průchod</b> i = len − 1 čte <code>arr[len]</code>, ten už do pole nepatří.`,
+      String.raw`<b>Oprava:</b> <code>i &lt; len - 1</code>.`]],
+s19:[[String.raw`<b>Proč se zacyklí:</b> <code>unsigned i</code> nemůže být záporné. Po <code>i = 0</code> udělá <code>i--</code> hodnotu 4294967295 a <code>i &gt;= 0</code> platí pořád.`,
+      String.raw`<b>Oprava bez změny typů:</b> posuň význam i o jedno. i je cíl: <code>i = len; i &gt; idx; i--</code>, <code>arr[i] = arr[i - 1]</code>. Nejmenší i v těle je idx + 1, nikdy se nejde pod nulu.`]],
+s20:[[String.raw`<b>Proč je pole beze změny:</b> cyklus jde přes celé pole, takže dvojici (0, len − 1) prohodí při i = 0 a znovu při i = len − 1.`,
+      String.raw`<b>Oprava:</b> <code>i &lt; len / 2</code>.`]],
+});
 </script>
 <script src="../../postup.js" data-page="IZP/03"></script>
 </body>
