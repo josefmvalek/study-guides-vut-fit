@@ -1095,6 +1095,9 @@ int days_elapsed(int year, int month, int day) {
   <div class="box past"><div class="lbl">Ternární operátor tam, kde je zakázaný</div>Zadání „bez použití ternárního operátoru“ chce výraz bez větvení, takže bezpečnější je vynechat i <code>if</code>. Výsledek podmínky je sám 0 nebo 1: <code>return n % 2 == 0;</code>, ne <code>return n % 2 == 0 ? true : false;</code>.</div>
   <div class="box past"><div class="lbl">unsigned v klesajícím cyklu</div><code>for (unsigned i = n - 1; i &gt;= 0; i--)</code> nikdy neskončí: unsigned nemůže být záporné, po 0 přijde 4 294 967 295. Použij <code>int</code>.</div>
   <div class="box past"><div class="lbl">Přestupný rok</div>Dělitelný 4 nestačí: 1900 přestupný není, 2000 ano. <code>(y % 4 == 0 &amp;&amp; y % 100 != 0) || y % 400 == 0</code>.</div>
+<!--chyby:papir-->
+  <div class="box postup"><div class="lbl">Na papíře za plné body</div><p style="margin:.2em 0">Zkoušku opravuje člověk a boduje i postup. U úloh z této kapitoly ať je v odpovědi vidět:</p><ul><li>Celý výraz v jednom <code>return</code>, bez <code>?:</code> a <code>if</code>, když to zadání zakazuje.</li><li>Vedle výrazu tabulka krajních hodnot (pondělí, neděle, 1900, 2000). Ukazuje, že jsi ověřil kraje.</li><li>Závorky kolem každé části s <code>||</code>, i když by je přednost nevyžadovala.</li></ul></div>
+<!--/chyby:papir-->
 </section>
 
 <!-- ================= 7. DOPLŇ KÓD ================= -->
@@ -1113,6 +1116,29 @@ int f = a << b;          // f = ?
 int g = a > b && b > a;  // g = ?
 </script>
     <details class="reveal"><summary>Řešení</summary><div><code>c = 3.0</code> (dělí se dva int, až pak převod), <code>d = 3.5</code>, <code>e = -1</code> (znaménko podle dělence), <code>f = 28</code> (7 · 2²), <code>g = 0</code>.</div></details></div>
+<!--chyby:najdi-->
+  <h3 id="najdi-chybu">Najdi chybu</h3>
+  <p class="muted" style="font-size:15px">Úlohy typu „oprav chybu v kódu“ jsou ve zkoušce IZP pravidelně (binary_search, rodné číslo, remove_duplicates). Nejdřív sám najdi, kde kód selže, a vymysli konkrétní vstup, který to ukáže. Teprve pak rozbal.</p>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 1</span>Funkce má pro dny 1 (pondělí) až 7 (neděle) vrátit včerejšek. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">int getYesterday(int today)
+{
+    return (today - 1) % 7;
+}</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div>Pro úterý až neděli vrací správně, ale pro pondělí vrátí 0 místo 7 (neděle). Výsledek modula je v rozsahu 0–6, chybí převod zpět do 1–7. Kdo testuje jen „prostřední“ dny, chybu nenajde.<script type="text/x-c">int getYesterday(int today)
+{
+    return (today + 5) % 7 + 1;
+}</script></div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 2</span>Funkce má vrátit true, když je číslo dělitelné 3 nebo 5, ale ne 15. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">bool f(unsigned n)
+{
+    return n % 3 == 0 || n % 5 == 0 && n % 15 != 0;
+}</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div><code>&amp;&amp;</code> se váže silněji než <code>||</code>, výraz je <code>n % 3 == 0 || (n % 5 == 0 &amp;&amp; n % 15 != 0)</code>. Pro n = 15 vrátí true.<script type="text/x-c">bool f(unsigned n)
+{
+    return (n % 3 == 0 || n % 5 == 0) && n % 15 != 0;
+}</script></div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 3</span>Výpočet průměru dvou známek. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">int a = 1, b = 2;
+double prumer = (a + b) / 2;</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div><code>(a + b) / 2</code> jsou dva inty, dělení je celočíselné a výsledek 1 se teprve potom převede na 1.0.<script type="text/x-c">double prumer = (a + b) / 2.0;   /* nebo (double)(a + b) / 2 */</script></div></details></div>
+<!--/chyby:najdi-->
 </section>
 
 <!-- ================= 8. GENERÁTOR ================= -->

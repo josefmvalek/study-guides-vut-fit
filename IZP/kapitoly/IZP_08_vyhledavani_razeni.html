@@ -1030,11 +1030,53 @@ int binary_search(int arr[], int len, int key)
   <div class="box past"><div class="lbl">Bubble sort s j &lt; n</div>Porovnání <code>a[j]</code> s <code>a[j + 1]</code> pro j = n − 1 čte mimo pole. Mez je <code>j &lt; n - 1 - i</code>.</div>
   <div class="box past"><div class="lbl">Výběrem: swap uvnitř vnitřního cyklu</div>Prohazuje se až po nalezení minima, jednou za průchod.</div>
   <div class="box past"><div class="lbl">Vkládání: j &gt;= 0 až za a[j]</div><code>while (a[j] &gt; x &amp;&amp; j &gt;= 0)</code> přečte a[−1]. Kontrola meze musí být první (zkrácené vyhodnocení).</div>
+<!--chyby:papir-->
+  <div class="box postup"><div class="lbl">Na papíře za plné body</div><p style="margin:.2em 0">Zkoušku opravuje člověk a boduje i postup. U úloh z této kapitoly ať je v odpovědi vidět:</p><ul><li>U opravy chyby: řádek, vstup, pro který selže, a opravený řádek.</li><li>Binární vyhledávání: meze a podmínka cyklu ze stejné varianty (uzavřený ⟨lo, hi⟩ nebo polootevřený [lo, hi)).</li><li>U řazení stav pole po prvním průchodu, když je o to žádáno.</li></ul></div>
+<!--/chyby:papir-->
 </section>
 
 <section id="procvic" class="wrap">
   <h2><span class="num">06</span>Doplň a oprav kód</h2>
   <div id="f1"></div><div id="f2"></div><div id="f3"></div><div id="f4"></div><div id="f5"></div><div id="f6"></div>
+<!--chyby:najdi-->
+  <h3 id="najdi-chybu">Najdi chybu</h3>
+  <p class="muted" style="font-size:15px">Úlohy typu „oprav chybu v kódu“ jsou ve zkoušce IZP pravidelně (binary_search, rodné číslo, remove_duplicates). Nejdřív sám najdi, kde kód selže, a vymysli konkrétní vstup, který to ukáže. Teprve pak rozbal.</p>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 1</span>Binární vyhledávání. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">int lo = 0, hi = n;
+while (lo <= hi) {
+    int mid = (lo + hi) / 2;
+    if (a[mid] == x) return mid;
+    if (a[mid] < x) lo = mid + 1;
+    else hi = mid - 1;
+}
+return -1;</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div>Smíchané varianty: <code>hi = n</code> patří k polootevřenému intervalu, ale podmínka <code>lo &lt;= hi</code> k uzavřenému. Pro x větší než všechny prvky dojde k <code>mid = n</code> a čte se <code>a[n]</code>.<script type="text/x-c">int lo = 0, hi = n - 1;
+while (lo <= hi) { … }</script></div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 2</span>Řazení výběrem. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">for (int i = 0; i < n - 1; i++) {
+    int min = i;
+    for (int j = i + 1; j < n; j++) {
+        if (a[j] < a[min])
+            min = j;
+        swap(&a[i], &a[min]);
+    }
+}</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div>swap je uvnitř vnitřního cyklu, takže se prohazuje při každém j, ne jednou po nalezení minima. Navíc po prohození už <code>min</code> neukazuje na minimum. Pro {3, 1, 2} vyjde {2, 1, 3}. Prohoď až po dokončení hledání.<script type="text/x-c">for (int j = i + 1; j < n; j++) {
+    if (a[j] < a[min])
+        min = j;
+}
+swap(&a[i], &a[min]);</script></div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 3</span>Lineární vyhledávání s návratem indexu. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">int find(int a[], int n, int x)
+{
+    int i;
+    for (i = 0; i < n; i++)
+        if (a[i] == x)
+            break;
+    return i;
+}</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div>Když prvek v poli není, cyklus skončí s <code>i == n</code> a funkce vrátí n, ne −1. Volající pak použije neplatný index.<script type="text/x-c">    for (i = 0; i < n; i++)
+        if (a[i] == x)
+            return i;
+    return -1;</script></div></details></div>
+<!--/chyby:najdi-->
 </section>
 
 <section id="sbirka" class="wrap">

@@ -1033,12 +1033,40 @@ $ valgrind --leak-check=full ./prog < vstup.txt
   <div class="box past"><div class="lbl">Krokování bez -g</div>Debugger bez ladicích informací nezná řádky ani jména proměnných. <code>-g</code> musí být před spuštěním debuggeru.</div>
   <div class="box past"><div class="lbl">Zakomentování půlky programu</div>Když víš, že chyba je v <code>remove_duplicates</code>, nezakomentovávej načítání a řazení: funkce pak dostane jiná data (neseřazená nebo žádná) a chyba se může schovat.</div>
   <div class="box past"><div class="lbl">Oprava „na první pohled“</div>Projev chyby (pád v printf) neznamená, že chyba je v printf. Nejdřív pochop příčinu, pak oprav a <b>znovu spusť testy</b>.</div>
+<!--chyby:papir-->
+  <div class="box postup"><div class="lbl">Na papíře za plné body</div><p style="margin:.2em 0">Zkoušku opravuje člověk a boduje i postup. U úloh z této kapitoly ať je v odpovědi vidět:</p><ul><li>Test = příprava, provedení, ověření (porovnání s očekávanou hodnotou), případně úklid.</li><li>Očekávanou hodnotu odvozenou ze specifikace a zdůvodnění, proč zrovna tenhle vstup.</li><li>U postupu ladění jen nutné kroky ve správném pořadí: reprodukce → lokalizace → oprava → znovu testy.</li></ul></div>
+<!--/chyby:papir-->
 </section>
 
 <section id="procvic" class="wrap">
   <h2><span class="num">06</span>Napiš testy a oprav kód</h2>
   <p class="muted">Testy kontroluji pomocí <b>mutantů</b>: tvůj test spustím nad správnou funkcí (musí vypsat jen 1) a nad několika pokaženými verzemi (aspoň jedna kontrola musí vypsat 0 nebo selhat assert). Tak se pozná, jestli test opravdu něco testuje.</p>
   <div id="f1"></div><div id="f2"></div><div id="f3"></div><div id="f4"></div>
+<!--chyby:najdi-->
+  <h3 id="najdi-chybu">Najdi chybu</h3>
+  <p class="muted" style="font-size:15px">Úlohy typu „oprav chybu v kódu“ jsou ve zkoušce IZP pravidelně (binary_search, rodné číslo, remove_duplicates). Nejdřív sám najdi, kde kód selže, a vymysli konkrétní vstup, který to ukáže. Teprve pak rozbal.</p>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 1</span>Jednotkový test funkce abs_val. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">int main(void)
+{
+    printf("%d\n", abs_val(-5));
+    return 0;
+}</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div>Test nic neověřuje: vypíše výsledek, ale neporovná ho s očekávanou hodnotou. A testuje jen jednu třídu vstupů. Chybí kladné číslo a nula.<script type="text/x-c">printf("%d\n", abs_val(-5) == 5);
+printf("%d\n", abs_val(7) == 7);
+printf("%d\n", abs_val(0) == 0);</script></div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 2</span>Postup ladění, který student napsal k úloze „program pro některé vstupy padá“. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">1. přepsat funkci celou znovu
+2. spustit program
+3. pokud nepadá, hotovo</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div>Chybí reprodukce (konkrétní vstup, pro který program padá), lokalizace (debugger, valgrind, výpisy) a ověření opravy celou sadou testů. Přepsání „naslepo“ chybu neodhalí ani nezaručí opravu.<script type="text/x-c">1. najít vstup, který pád vyvolá (reprodukce)
+2. spustit pod valgrindem / v debuggeru, najít řádek
+3. opravit příčinu
+4. spustit všechny testy znovu</script></div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 3</span>Test s assert. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">int a[] = {3, 1, 2};
+assert(sort(a, 3));
+assert(a[0] < a[1] < a[2]);</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div>(1) <code>sort</code> je void, nemá návratovou hodnotu, kterou by šlo ověřovat. (2) <code>a[0] &lt; a[1] &lt; a[2]</code> se vyhodnotí jako <code>(a[0] &lt; a[1]) &lt; a[2]</code>, tedy 0 nebo 1 &lt; a[2], skoro vždy pravda.<script type="text/x-c">int a[] = {3, 1, 2};
+sort(a, 3);
+assert(a[0] == 1 && a[1] == 2 && a[2] == 3);</script></div></details></div>
+<!--/chyby:najdi-->
 </section>
 
 <section id="sbirka" class="wrap">

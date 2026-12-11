@@ -1064,12 +1064,43 @@ bool get_birth_number(const char *bnum_str, uint64_t *result) {
   <div class="box past"><div class="lbl">Pole o jedna menší</div>Řetězec délky n potřebuje pole velikosti n + 1. <code>malloc(strlen(s))</code> je o bajt málo, správně <code>malloc(strlen(s) + 1)</code>.</div>
   <div class="box past"><div class="lbl">argv[0]</div>Je jméno programu. Argumenty začínají od indexu 1 a končí na <code>argc - 1</code>.</div>
   <div class="box past"><div class="lbl">Výsledek isdigit není 1</div><code>count += isdigit(c);</code> může přičíst třeba 2048. Správně <code>count += isdigit(c) != 0;</code> nebo <code>if</code>.</div>
+<!--chyby:papir-->
+  <div class="box postup"><div class="lbl">Na papíře za plné body</div><p style="margin:.2em 0">Zkoušku opravuje člověk a boduje i postup. U úloh z této kapitoly ať je v odpovědi vidět:</p><ul><li>Hlavička funkce: návratový typ, <code>const char *</code> u řetězců, které se nemění, žádný parametr navíc.</li><li>Průchod řetězcem do <code>'\0'</code>, znakové konstanty v apostrofech.</li><li>U převodu na číslo <code>- '0'</code> a u výstupního parametru zápis přes <code>*</code>.</li></ul></div>
+<!--/chyby:papir-->
 </section>
 
 <section id="procvic" class="wrap">
   <h2><span class="num">06</span>Doplň kód</h2>
   <p class="muted">Doplň a zkontroluj. Testy volají funkci s různými řetězci a ukážou, který vstup neprošel.</p>
   <div id="f1"></div><div id="f2"></div><div id="f3"></div><div id="f4"></div><div id="f5"></div><div id="f6"></div><div id="f7"></div>
+<!--chyby:najdi-->
+  <h3 id="najdi-chybu">Najdi chybu</h3>
+  <p class="muted" style="font-size:15px">Úlohy typu „oprav chybu v kódu“ jsou ve zkoušce IZP pravidelně (binary_search, rodné číslo, remove_duplicates). Nejdřív sám najdi, kde kód selže, a vymysli konkrétní vstup, který to ukáže. Teprve pak rozbal.</p>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 1</span>Funkce má vrátit true, když řetězec obsahuje jen číslice. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">bool allDigits(const char *s)
+{
+    for (int i = 0; s[i] != '\0'; i++)
+        if (isdigit(s[i]))
+            return true;
+    return false;
+}</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div>Vrací true hned u první číslice, takže "1abc" projde. „Všechny“ se ověřuje hledáním protipříkladu: první nečíslice → false, po celém cyklu true. (Jestli má prázdný řetězec vrátit true, rozhoduje zadání.)<script type="text/x-c">bool allDigits(const char *s)
+{
+    for (int i = 0; s[i] != '\0'; i++)
+        if (!isdigit(s[i]))
+            return false;
+    return true;
+}</script></div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 2</span>Porovnání hesla zadaného uživatelem. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">char heslo[32];
+scanf("%31s", heslo);
+if (heslo == "tajne")
+    printf("OK\n");</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div><code>==</code> porovná adresu pole s adresou řetězcové konstanty, to nikdy neplatí. Řetězce porovnává <code>strcmp</code>.<script type="text/x-c">if (strcmp(heslo, "tajne") == 0)
+    printf("OK\n");</script></div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 3</span>Kopie řetězce do pole. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">char kopie[5];
+strcpy(kopie, "ahoj!");</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div>"ahoj!" má 5 znaků a k nim ukončovací <code>'\0'</code>, potřebuje tedy 6 bajtů. Zápis přeteče za konec pole.<script type="text/x-c">char kopie[6];
+strcpy(kopie, "ahoj!");</script></div></details></div>
+<!--/chyby:najdi-->
 </section>
 
 <section id="sbirka" class="wrap">

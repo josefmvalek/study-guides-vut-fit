@@ -1013,12 +1013,36 @@ for (int i = 0; i < len2; i++)
   <div class="box past"><div class="lbl">Zapomenuté vložení</div>Po posunu se musí na uvolněné místo ještě zapsat nový prvek (<code>arr[idx] = item</code>). Pokud je řádek předtištěný, nevkládej ho podruhé do cyklu.</div>
   <div class="box past"><div class="lbl">Prohození bez pomocné proměnné</div><code>a[i] = b[j]; b[j] = a[i];</code> zkopíruje jen jedním směrem. Potřebuješ <code>tmp</code> nebo <code>swap</code>.</div>
   <div class="box past"><div class="lbl">swap(arr1[i], arr2[i])</div>Funkce s parametry <code>int *</code> chce adresy. Bez <code>&amp;</code> se předají hodnoty a překladač zahlásí chybu (na papíře ztracené body).</div>
+<!--chyby:papir-->
+  <div class="box postup"><div class="lbl">Na papíře za plné body</div><p style="margin:.2em 0">Zkoušku opravuje člověk a boduje i postup. U úloh z této kapitoly ať je v odpovědi vidět:</p><ul><li>Směr cyklu (od konce při posunu doprava) a meze ověřené na konkrétním poli.</li><li>Krátké trasování: pole před a po, s vyznačenými přesuny.</li><li>Okrajové případy: idx = 0, idx = len, prázdný úsek. U <code>unsigned</code> nic jako <code>i &gt;= 0</code>.</li></ul></div>
+<!--/chyby:papir-->
 </section>
 
 <section id="procvic" class="wrap">
   <h2><span class="num">06</span>Doplň kód</h2>
   <p class="muted">Testy volají funkci na několika polích včetně okrajových případů (idx = 0, vložení na konec). Pole v testech mají přesnou kapacitu ze zadání, takže zápis mimo meze se okamžitě ukáže.</p>
   <div id="f1"></div><div id="f2"></div><div id="f3"></div><div id="f4"></div><div id="f5"></div><div id="f6"></div><div id="f7"></div><div id="f8"></div>
+<!--chyby:najdi-->
+  <h3 id="najdi-chybu">Najdi chybu</h3>
+  <p class="muted" style="font-size:15px">Úlohy typu „oprav chybu v kódu“ jsou ve zkoušce IZP pravidelně (binary_search, rodné číslo, remove_duplicates). Nejdřív sám najdi, kde kód selže, a vymysli konkrétní vstup, který to ukáže. Teprve pak rozbal.</p>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 1</span>Vložení prvku na index idx (kapacita len + 1). Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">for (int i = idx; i < len; i++)
+    arr[i + 1] = arr[i];
+arr[idx] = item;</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div>Posun doprava jde zepředu, takže <code>arr[idx]</code> se rozkopíruje do celého zbytku pole: {1, 2, 3}, idx 0 → {X, 1, 1, 1}.<script type="text/x-c">for (int i = len - 1; i >= idx; i--)
+    arr[i + 1] = arr[i];
+arr[idx] = item;</script></div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 2</span>Součet prvků pole. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">int sum = 0;
+for (int i = 0; i <= len; i++)
+    sum += arr[i];</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div><code>i &lt;= len</code> přečte i <code>arr[len]</code>, který do pole nepatří (valgrind: Invalid read). Výsledek obsahuje náhodnou hodnotu.<script type="text/x-c">for (int i = 0; i < len; i++)
+    sum += arr[i];</script></div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 3</span>Funkce dostane pole a má vrátit počet jeho prvků. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">int count(int arr[])
+{
+    return sizeof(arr) / sizeof(arr[0]);
+}</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div>Pole se do funkce předá jako ukazatel, <code>sizeof(arr)</code> je velikost ukazatele (8), výsledek je vždy 2. Délku pole musí funkce dostat jako parametr.<script type="text/x-c">/* délku pole předává volající */
+int count(int arr[], int len) { return len; }</script></div></details></div>
+<!--/chyby:najdi-->
 </section>
 
 <section id="sbirka" class="wrap">

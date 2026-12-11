@@ -1027,6 +1027,9 @@ void rekzav(unsigned n, int typ)
   <div class="box past"><div class="lbl">Cyklus místo rekurze</div>Zadání „použijte rekurzi“: řešení s for-cyklem nedostane body, i když funguje.</div>
   <div class="box past"><div class="lbl">Ztracená návratová hodnota</div><code>int sum(int n) { if (n == 0) return 0; sum(n - 1) + n; }</code> výsledek zahodí. Musí být <code>return sum(n - 1) + n;</code>.</div>
   <div class="box past"><div class="lbl">Fibonacci: „pomalé, protože rekurze“</div>Odpověď za plné body zmíní <b>exponenciální počet volání kvůli opakovanému počítání stejných hodnot</b>, případně hloubku zásobníku a přetečení int.</div>
+<!--chyby:papir-->
+  <div class="box postup"><div class="lbl">Na papíře za plné body</div><p style="margin:.2em 0">Zkoušku opravuje člověk a boduje i postup. U úloh z této kapitoly ať je v odpovědi vidět:</p><ul><li>Ukončovací podmínka jako první věc ve funkci.</li><li>Rekurzivní volání se zmenšeným parametrem (<code>n - 1</code>, <code>n / 10</code>).</li><li>Pořadí výpisu vůči volání (před = cestou dolů, po = cestou nahoru) a krátké trasování pro n = 2.</li></ul></div>
+<!--/chyby:papir-->
 </section>
 
 <section id="procvic" class="wrap">
@@ -1036,6 +1039,49 @@ void rekzav(unsigned n, int typ)
   <h3>Bez kontroly: vysvětli kód</h3>
   <div class="prob"><div class="q"><span class="lvl l2">zkouška</span>Ukázka 2025, úl. 3 (6 b): u funkce <code>rekfoo</code> výše odpověz: a) Jaký je význam podmíněných výrazů? b) Jaký je problém při volání s vysokou hodnotou parametru?</div>
     <details class="reveal"><summary>Vzorová odpověď</summary><div>a) Podmínky <code>n == 0</code> a <code>n == 1</code> jsou <b>ukončovací podmínky rekurze</b>: pro tyto hodnoty funkce vrací výsledek přímo (0 a 1) a dál se nevolá. Bez nich by rekurze nikdy neskončila. Jsou dvě, protože rekurzivní krok potřebuje dvě předchozí hodnoty.<br>b) Funkce se v každém kroku volá dvakrát a stejné hodnoty počítá opakovaně, počet volání roste <b>exponenciálně</b> (pro n = 40 stovky milionů volání) → výpočet trvá extrémně dlouho. Dále výsledek pro n &gt; 46 přeteče rozsah <code>int</code> a záporné n vede k nekonečné rekurzi a přetečení zásobníku.</div></details></div>
+<!--chyby:najdi-->
+  <h3 id="najdi-chybu">Najdi chybu</h3>
+  <p class="muted" style="font-size:15px">Úlohy typu „oprav chybu v kódu“ jsou ve zkoušce IZP pravidelně (binary_search, rodné číslo, remove_duplicates). Nejdřív sám najdi, kde kód selže, a vymysli konkrétní vstup, který to ukáže. Teprve pak rozbal.</p>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 1</span>Rekurzivní součet číslic. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">int cif(int n)
+{
+    return n % 10 + cif(n / 10);
+}</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div>Chybí ukončovací podmínka. Po dosažení 0 se volá <code>cif(0)</code> pořád dokola, až přeteče zásobník.<script type="text/x-c">int cif(int n)
+{
+    if (n == 0)
+        return 0;
+    return n % 10 + cif(n / 10);
+}</script></div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 2</span>Výpis 1 2 … n rekurzí. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">void vypis(int n)
+{
+    if (n == 0)
+        return;
+    printf("%d ", n);
+    vypis(n - 1);
+}</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div>printf je před rekurzivním voláním, takže se vypisuje cestou dolů: n … 1. Pro vzestupné pořadí patří výpis až za volání.<script type="text/x-c">void vypis(int n)
+{
+    if (n == 0)
+        return;
+    vypis(n - 1);
+    printf("%d ", n);
+}</script></div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 3</span>Maximum z prvních n prvků pole rekurzí. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">int maxr(int a[], int n)
+{
+    if (n == 1)
+        return a[0];
+    if (a[n - 1] > maxr(a, n - 1))
+        return a[n - 1];
+    return maxr(a, n - 1);
+}</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div>Výsledek správný, ale <code>maxr(a, n - 1)</code> se volá dvakrát a každé z nich zase dvakrát: počet volání roste jako 2ⁿ. Pro n = 40 program prakticky neskončí. Výsledek rekurze si ulož.<script type="text/x-c">int maxr(int a[], int n)
+{
+    if (n == 1)
+        return a[0];
+    int m = maxr(a, n - 1);
+    return a[n - 1] > m ? a[n - 1] : m;
+}</script></div></details></div>
+<!--/chyby:najdi-->
 </section>
 
 <section id="sbirka" class="wrap">

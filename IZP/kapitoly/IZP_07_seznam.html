@@ -1046,12 +1046,49 @@ void list_dtor(tlist *list) {             // uvolnění celého seznamu
   <div class="box past"><div class="lbl">Porovnání jmen přes == nebo &lt;</div><code>it-&gt;data.name &lt; other</code> porovná adresy. Vždy <code>strcmp</code>.</div>
   <div class="box past"><div class="lbl">Zapomenutý malloc nebo kontrola NULL</div><code>titem *it; it-&gt;next = …</code> zapisuje do náhodné paměti. Každá nová položka = <code>malloc(sizeof(titem))</code> + kontrola.</div>
   <div class="box past"><div class="lbl">Velké písmeno přes isupper</div>Zadání „velké písmeno anglické abecedy“: bezpečně <code>c &gt;= 'A' &amp;&amp; c &lt;= 'Z'</code>; <code>isupper</code> může podle locale přijmout i jiné znaky.</div>
+<!--chyby:papir-->
+  <div class="box postup"><div class="lbl">Na papíře za plné body</div><p style="margin:.2em 0">Zkoušku opravuje člověk a boduje i postup. U úloh z této kapitoly ať je v odpovědi vidět:</p><ul><li><code>NULL</code> pro prázdný seznam ošetřený dřív, než se sáhne na <code>head-&gt;data</code>.</li><li>Průchod <code>for (titem *it = list-&gt;head; it != NULL; it = it-&gt;next)</code> až do konce.</li><li>Správně <code>-&gt;</code> vs <code>.</code> podle typů a <code>&gt;</code> vs <code>&gt;=</code> podle „první/poslední při shodě“. Řetězce přes <code>strcmp</code>.</li></ul></div>
+<!--/chyby:papir-->
 </section>
 
 <section id="procvic" class="wrap">
   <h2><span class="num">06</span>Napiš funkci nad seznamem</h2>
   <p class="muted">Struktury jsou dané v kódu. Testy staví seznamy včetně prázdného a jednoprvkového a kontrolují i to, kterou položku vracíš.</p>
   <div id="f1"></div><div id="f2"></div><div id="f3"></div><div id="f4"></div><div id="f5"></div><div id="f6"></div><div id="f7"></div>
+<!--chyby:najdi-->
+  <h3 id="najdi-chybu">Najdi chybu</h3>
+  <p class="muted" style="font-size:15px">Úlohy typu „oprav chybu v kódu“ jsou ve zkoušce IZP pravidelně (binary_search, rodné číslo, remove_duplicates). Nejdřív sám najdi, kde kód selže, a vymysli konkrétní vstup, který to ukáže. Teprve pak rozbal.</p>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 1</span>Hledání položky s nejvyšším pay. Zadání: při shodě vrať tu, která je <b>nejdál</b> v pořadí; prázdný seznam → NULL. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">titem *findMax(tlist *list)
+{
+    titem *max = list->head;
+    for (titem *it = list->head; it != NULL; it = it->next)
+        if (it->data->pay > max->data->pay)
+            max = it;
+    return max;
+}</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div>Ostrá nerovnost <code>&gt;</code> ponechá při shodě <b>první</b> položku. Pro pay {5, 9, 9} vrátí druhou místo třetí. Podle zadání musí být <code>&gt;=</code>. Prázdný seznam je v pořádku: max je NULL a cyklus neproběhne.<script type="text/x-c">if (it->data->pay >= max->data->pay)
+    max = it;</script></div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 2</span>Vložení nové položky na začátek seznamu. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">titem *it = malloc(sizeof(titem));
+it->data = data;
+list->head = it;
+it->next = list->head;</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div>Dvě chyby. (1) Chybí kontrola <code>it == NULL</code> po malloc. (2) Špatné pořadí: po <code>list-&gt;head = it</code> ukazuje <code>it-&gt;next</code> sám na sebe a zbytek seznamu je ztracený (únik paměti, cyklus).<script type="text/x-c">titem *it = malloc(sizeof(titem));
+if (it == NULL)
+    return false;
+it->data = data;
+it->next = list->head;
+list->head = it;</script></div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 3</span>Uvolnění celého seznamu. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">for (titem *it = list->head; it != NULL; it = it->next)
+    free(it);
+list->head = NULL;</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div>Krok cyklu <code>it = it-&gt;next</code> se provede až po <code>free(it)</code>, čte se z uvolněné paměti (use after free). Následníka si ulož předem.<script type="text/x-c">titem *it = list->head;
+while (it != NULL) {
+    titem *next = it->next;
+    free(it);
+    it = next;
+}
+list->head = NULL;</script></div></details></div>
+<!--/chyby:najdi-->
 </section>
 
 <section id="sbirka" class="wrap">

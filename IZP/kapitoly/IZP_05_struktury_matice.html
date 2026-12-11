@@ -1034,12 +1034,39 @@ Matrix mkIdentityMatrix(unsigned n)
   <div class="box past"><div class="lbl">Tečka vs. šipka</div><code>list.head</code> pro strukturu, <code>list-&gt;head</code> pro ukazatel na strukturu. <code>p.x</code> u ukazatele se nepřeloží.</div>
   <div class="box past"><div class="lbl">malloc bez kontroly a bez sizeof</div><code>malloc(n * n)</code> alokuje bajty, ne prvky. Správně <code>malloc(n * n * sizeof(double))</code> a pak <code>if (… == NULL)</code>.</div>
   <div class="box past"><div class="lbl">Pořadí indexů</div><code>a[col][row]</code> místo <code>a[row][col]</code> vypíše oblast zrcadlově podle hlavní diagonály.</div>
+<!--chyby:papir-->
+  <div class="box postup"><div class="lbl">Na papíře za plné body</div><p style="margin:.2em 0">Zkoušku opravuje člověk a boduje i postup. U úloh z této kapitoly ať je v odpovědi vidět:</p><ul><li>Náčrt matice 3×3 s vyšrafovanou oblastí a podmínkou (<code>row + col &lt; n - 1</code> apod.).</li><li>Meze obou cyklů odvozené z podmínky, ne odhadnuté.</li><li>Kontrola: který prvek se vypíše první a který poslední.</li></ul></div>
+<!--/chyby:papir-->
 </section>
 
 <section id="procvic" class="wrap">
   <h2><span class="num">06</span>Doplň kód</h2>
   <p class="muted">Testy volají funkci pro matice řádu 1 až 5 a porovnávají výpis.</p>
   <div id="f1"></div><div id="f2"></div><div id="f3"></div><div id="f4"></div><div id="f5"></div><div id="f6"></div>
+<!--chyby:najdi-->
+  <h3 id="najdi-chybu">Najdi chybu</h3>
+  <p class="muted" style="font-size:15px">Úlohy typu „oprav chybu v kódu“ jsou ve zkoušce IZP pravidelně (binary_search, rodné číslo, remove_duplicates). Nejdřív sám najdi, kde kód selže, a vymysli konkrétní vstup, který to ukáže. Teprve pak rozbal.</p>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 1</span>Výpis vedlejší diagonály shora dolů. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">for (int i = 0; i < n; i++)
+    printf("%d ", a[i][n - i]);</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div>Pro i = 0 je sloupec n, ten neexistuje. Na vedlejší diagonále platí <code>row + col == n - 1</code>.<script type="text/x-c">for (int i = 0; i < n; i++)
+    printf("%d ", a[i][n - 1 - i]);</script></div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 2</span>Transpozice čtvercové matice na místě. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">for (int r = 0; r < n; r++)
+    for (int c = 0; c < n; c++)
+        swap(&a[r][c], &a[c][r]);</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div>Každá dvojice se prohodí dvakrát (jednou pro [r][c], podruhé pro [c][r]) a matice zůstane stejná. Stačí prvky nad diagonálou.<script type="text/x-c">for (int r = 0; r < n; r++)
+    for (int c = r + 1; c < n; c++)
+        swap(&a[r][c], &a[c][r]);</script></div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 3</span>Struktura bodu a funkce, která ho posune. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">typedef struct { int x, y; } Bod;
+
+void posun(Bod b, int dx)
+{
+    b.x += dx;
+}</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div>Struktura se předává hodnotou, funkce mění kopii. Volající nic nepozná. Předej ukazatel a pracuj přes <code>-&gt;</code>.<script type="text/x-c">void posun(Bod *b, int dx)
+{
+    b->x += dx;
+}</script></div></details></div>
+<!--/chyby:najdi-->
 </section>
 
 <section id="sbirka" class="wrap">

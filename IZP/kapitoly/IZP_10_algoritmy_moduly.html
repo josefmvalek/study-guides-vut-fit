@@ -1058,11 +1058,38 @@ printf("%d\n", fabs(s - 1.0) < 1e-9);
   <div class="box past"><div class="lbl">Absolutní eps u velkých čísel</div><code>fabs(x - prev) &gt; 1e-9</code> pro x ≈ 10²⁰ nemusí nikdy přestat platit (rozestup sousedních double je tam mnohem větší než 1e-9), takže cyklus nemusí skončit. Použij relativní eps.</div>
   <div class="box past"><div class="lbl">Celočíselné dělení v řadě</div><code>term = term * x / i</code> s <code>int x</code> a <code>int term</code> zaokrouhluje. Člen řady musí být double.</div>
   <div class="box past"><div class="lbl">printf("%d") s double</div>Formát musí odpovídat typu: <code>%f</code> nebo <code>%g</code> pro double. <code>%d</code> s double je nedefinované chování.</div>
+<!--chyby:papir-->
+  <div class="box postup"><div class="lbl">Na papíře za plné body</div><p style="margin:.2em 0">Zkoušku opravuje člověk a boduje i postup. U úloh z této kapitoly ať je v odpovědi vidět:</p><ul><li>U numerického výpočtu ukončovací podmínka s tolerancí (relativní změna, velikost členu).</li><li>Člen řady počítaný z předchozího, ne přes faktoriál a <code>pow</code>.</li><li>U definice algoritmu všech pět vlastností (konečnost, determinovanost, …) s jednou větou ke každé.</li></ul></div>
+<!--/chyby:papir-->
 </section>
 
 <section id="procvic" class="wrap">
   <h2><span class="num">06</span>Doplň kód</h2>
   <div id="f1"></div><div id="f2"></div><div id="f3"></div><div id="f4"></div>
+<!--chyby:najdi-->
+  <h3 id="najdi-chybu">Najdi chybu</h3>
+  <p class="muted" style="font-size:15px">Úlohy typu „oprav chybu v kódu“ jsou ve zkoušce IZP pravidelně (binary_search, rodné číslo, remove_duplicates). Nejdřív sám najdi, kde kód selže, a vymysli konkrétní vstup, který to ukáže. Teprve pak rozbal.</p>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 1</span>Výpočet řady s přesností eps. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">double s = 0, term = 1;
+int k = 0;
+while (term != 0) {
+    s += term;
+    k++;
+    term = term / k;
+}</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div>Podmínka <code>term != 0</code> spoléhá na podtečení do nuly, cyklus jede zbytečně dlouho (stovky iterací) a eps se vůbec nepoužije. Ukonči, když je člen menší než požadovaná přesnost.<script type="text/x-c">while (fabs(term) > eps) { … }</script></div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 2</span>Test, zda je výsledek výpočtu roven 0,3. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">double x = 0.1 + 0.2;
+if (x == 0.3)
+    printf("rovno\n");</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div>0,1 a 0,2 nemají přesný dvojkový zápis, <code>x</code> je 0,30000000000000004. Porovnání <code>==</code> neplatí. Porovnávej s tolerancí.<script type="text/x-c">if (fabs(x - 0.3) < 1e-9)
+    printf("rovno\n");</script></div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 3</span>Faktoriál pro výpočet členu řady xⁿ / n!. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">int fact = 1;
+for (int i = 1; i <= n; i++)
+    fact *= i;
+double term = pow(x, n) / fact;</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div>13! se do <code>int</code> nevejde a přeteče, pro n ≥ 13 je člen nesmyslný. Člen se počítá z předchozího (<code>term *= x / i</code>), pak žádné velké číslo nevzniká.<script type="text/x-c">double term = 1;
+for (int i = 1; i <= n; i++)
+    term *= x / i;</script></div></details></div>
+<!--/chyby:najdi-->
 </section>
 
 <section id="sbirka" class="wrap">

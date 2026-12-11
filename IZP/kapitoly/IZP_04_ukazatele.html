@@ -1021,11 +1021,35 @@ p = &x;
   <div class="box past"><div class="lbl">*p++ místo (*p)++</div><code>*p++</code> posune ukazatel. Pro zvýšení hodnoty piš <code>(*p)++</code>.</div>
   <div class="box past"><div class="lbl">Adresa lokální proměnné jako návratová hodnota</div><code>int *f() { int x = 5; return &amp;x; }</code> vrací adresu proměnné, která po návratu zanikne. Použij <code>malloc</code> nebo výstupní parametr.</div>
   <div class="box past"><div class="lbl">Matice v 1D poli</div>Index je <code>row * n + col</code>, ne <code>row * col</code> ani <code>col * n + row</code> (to by byla matice uložená po sloupcích).</div>
+<!--chyby:papir-->
+  <div class="box postup"><div class="lbl">Na papíře za plné body</div><p style="margin:.2em 0">Zkoušku opravuje člověk a boduje i postup. U úloh z této kapitoly ať je v odpovědi vidět:</p><ul><li>U každého přiřazení jasně, jestli měníš ukazatel (<code>p = …</code>) nebo hodnotu (<code>*p = …</code>).</li><li>Při trasování tabulka proměnných po každém řádku, ne jen konečné hodnoty.</li><li>U matice v 1D poli vzorec <code>row * n + col</code> a jedna dosazená kontrola.</li></ul></div>
+<!--/chyby:papir-->
 </section>
 
 <section id="procvic" class="wrap">
   <h2><span class="num">06</span>Doplň kód</h2>
   <div id="f1"></div><div id="f2"></div><div id="f3"></div><div id="f4"></div><div id="f5"></div><div id="f6"></div>
+<!--chyby:najdi-->
+  <h3 id="najdi-chybu">Najdi chybu</h3>
+  <p class="muted" style="font-size:15px">Úlohy typu „oprav chybu v kódu“ jsou ve zkoušce IZP pravidelně (binary_search, rodné číslo, remove_duplicates). Nejdřív sám najdi, kde kód selže, a vymysli konkrétní vstup, který to ukáže. Teprve pak rozbal.</p>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 1</span>Funkce má zvětšit hodnotu proměnné volajícího o 1. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">void inc(int *p)
+{
+    *p++;
+}</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div><code>*p++</code> je <code>*(p++)</code>: posune ukazatel a hodnotu jen přečte. Proměnná volajícího se nezmění.<script type="text/x-c">void inc(int *p)
+{
+    (*p)++;
+}</script></div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 2</span>Načtení čísla do proměnné. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">int n;
+scanf("%d", n);</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div><code>scanf</code> potřebuje adresu, kam má číslo zapsat. Předaná hodnota <code>n</code> (neinicializovaná) se použije jako adresa a program zapíše bůhvíkam.<script type="text/x-c">int n;
+scanf("%d", &n);</script></div></details></div>
+  <div class="prob"><div class="q"><span class="lvl l2">Najdi chybu 3</span>Ukazatel na prvek matice n × n uložené po řádcích v 1D poli. Kde je chyba a jak ji opravíš?<script type="text/x-c" data-cls="bad">int *at(int *m, int n, int row, int col)
+{
+    return m + col * n + row;
+}</script></div>
+    <details class="reveal"><summary>Chyba a oprava</summary><div>Prohozené role: po řádcích je prvek [row][col] na indexu <code>row * n + col</code>. Tenhle vzorec vrací prvek [col][row], u nesymetrické matice jiný.<script type="text/x-c">return m + row * n + col;</script></div></details></div>
+<!--/chyby:najdi-->
 </section>
 
 <section id="sbirka" class="wrap">
