@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IZP · Archiv zkoušek s řešeními</title>
+<meta name="description" content="Archiv skutečných zkoušek IZP (VUT FIT) 2024–2026 a ukázky 2025: každá úloha se zadáním, rozborem, vzorovým řešením v C a postupem krok za krokem.">
+<style>
+:root{
+  --bg:#0f1117;--card:#171a23;--card2:#1c202b;--line:#262b38;--text:#e6e8ee;--muted:#9aa3b2;
+  --def:#7aa2f7;--veta:#bb9af7;--postup:#9ece6a;--past:#f7768e;--tip:#e0af68;
+  --r:14px;--sh:0 6px 24px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+a{color:var(--def)}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line);background:#0c0e13}
+nav.side .brand{font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+nav.side .ch{font-weight:700;font-size:19px;line-height:1.3;margin-bottom:22px}
+nav.side a{display:block;color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:9px;font-size:15px;border-left:3px solid transparent;transition:all .18s}
+nav.side a:hover{color:var(--text);background:#151821}
+nav.side .pn a{display:inline;padding:0;border:0;font-size:13px;color:var(--def);text-decoration:none}nav.side .pn a:hover{background:none;text-decoration:underline}
+nav.side a.active{color:var(--text);background:#171b26;border-left-color:var(--def)}
+nav.side .progress{height:4px;background:var(--line);border-radius:4px;margin:18px 0 6px;overflow:hidden}
+nav.side .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--veta));transition:width .2s}
+main{padding:40px 28px 120px}
+.wrap{max-width:760px;margin:0 auto}
+.wide{max-width:980px;margin:0 auto}
+section{padding-top:28px;margin-bottom:28px;scroll-margin-top:12px}
+h1{font-size:38px;line-height:1.15;margin:.2em 0 .3em;letter-spacing:-.01em}
+h2{font-size:27px;margin:0 0 .6em;letter-spacing:-.005em}
+h2 .num{color:var(--muted);font-weight:500;margin-right:.35em}
+h3{font-size:20px;margin:1.4em 0 .5em}
+p{margin:.6em 0}
+.muted{color:var(--muted)}
+.badge{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:#1f2430;border:1px solid var(--line);color:var(--muted);margin:0 6px 6px 0;white-space:nowrap}
+.badge.star{color:var(--tip);border-color:#4a3d25}
+.badge.src{color:var(--postup);border-color:#2f4523}
+.hero{background:radial-gradient(1200px 300px at 10% -20%,rgba(122,162,247,.18),transparent),radial-gradient(800px 300px at 100% 0,rgba(187,154,247,.14),transparent),var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--sh)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;box-shadow:var(--sh);margin:16px 0}
+.box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--def);border-radius:var(--r);padding:14px 20px;margin:16px 0;box-shadow:var(--sh)}
+.box>.lbl{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.box.def{border-left-color:var(--def)}.box.def>.lbl{color:var(--def)}
+.box.veta{border-left-color:var(--veta)}.box.veta>.lbl{color:var(--veta)}
+.box.postup{border-left-color:var(--postup)}.box.postup>.lbl{color:var(--postup)}
+.box.past{border-left-color:var(--past)}.box.past>.lbl{color:var(--past)}
+.box.tip{border-left-color:var(--tip)}.box.tip>.lbl{color:var(--tip)}
+.box ol,.box ul{margin:.4em 0;padding-left:1.3em}
+.ex{font-size:.94em;color:var(--muted);margin-top:.4em}
+.ex b{color:var(--text)}
+.ok{color:var(--postup)}.bad{color:var(--past)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.must li{margin:.25em 0}
+.must .badge{margin:0 0 0 6px;font-size:12px;padding:1px 8px}
+/* buttons */
+button,.btn{font:inherit;font-size:15px;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#1f2430;color:var(--text);padding:7px 14px;transition:all .16s}
+button:hover{border-color:#3a4256;background:#252b39}
+button.primary{background:var(--def);color:#0f1117;border-color:var(--def);font-weight:600}
+button.primary:hover{filter:brightness(1.08)}
+button.ghost{background:transparent}
+button:disabled{opacity:.4;cursor:default}
+input[type=text],input[type=number]{font:inherit;font-size:15px;background:#0f1117;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 10px;width:90px}
+input:focus{outline:none;border-color:var(--def)}
+input[type=range]{accent-color:var(--def);width:100%}
+/* steps */
+.steps{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--postup);border-radius:var(--r);padding:16px 20px;margin:18px 0;box-shadow:var(--sh)}
+.steps .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.steps .title{font-weight:700}
+.steps .task{margin:.5em 0 .8em;padding:10px 14px;background:#12151d;border-radius:10px;border:1px dashed var(--line)}
+.steps .step{display:none;padding:10px 0 10px 42px;position:relative;border-top:1px solid #1f2430;animation:fade .22s ease}
+.steps .step.on{display:block}
+.steps .step::before{content:attr(data-n);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:#1f2a1a;color:var(--postup);font-weight:700;font-size:14px;display:grid;place-items:center}
+.steps .step.final::before{content:"✓";background:var(--postup);color:#0f1117}
+.steps .ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* reveal */
+details.reveal{background:#12151d;border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 14px}
+details.reveal>summary{cursor:pointer;padding:9px 0;color:var(--muted);font-size:15px;list-style:none}
+details.reveal>summary::before{content:"▸ ";transition:.15s}
+details.reveal[open]>summary::before{content:"▾ "}
+details.reveal[open]>summary{color:var(--text)}
+details.reveal>div{padding:0 0 12px}
+.prob{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:14px 0;box-shadow:var(--sh)}
+.prob .q{margin-bottom:6px}
+.lvl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;margin-right:8px}
+.lvl.l1{background:#1d2b1a;color:var(--postup)}.lvl.l2{background:#2e2716;color:var(--tip)}.lvl.l3{background:#2d1820;color:var(--past)}
+/* viz */
+.viz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0;box-shadow:var(--sh)}
+.viz .vgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.viz svg{width:100%;height:auto;background:#0c0e13;border-radius:12px;border:1px solid var(--line);touch-action:none;user-select:none}
+.viz .panel{font-size:15px}
+.readout{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:#12151d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+.readout .k{color:var(--muted)}
+.status{margin-top:10px;padding:8px 12px;border-radius:10px;font-weight:600;font-size:14.5px;background:#1f2430;transition:all .2s}
+.status.good{background:#1d2b1a;color:var(--postup)}
+.status.warn{background:#2e2716;color:var(--tip)}
+.toggles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.toggles label{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;background:#12151d;padding:4px 10px;border-radius:99px;border:1px solid var(--line);cursor:pointer}
+.handle{cursor:grab}
+.handle:active{cursor:grabbing}
+/* quiz */
+.quiz .qitem{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;margin:12px 0}
+.quiz .opts{display:grid;gap:7px;margin-top:8px}
+.quiz .opt{text-align:left;background:#12151d}
+.quiz .opt.right{border-color:var(--postup);background:#1a2617}
+.quiz .opt.wrong{border-color:var(--past);background:#2a1820}
+.quiz .expl{display:none;margin-top:10px;font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.quiz .expl.on{display:block;animation:fade .2s}
+.score{position:sticky;bottom:14px;display:inline-block;background:#1f2430;border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-weight:600}
+/* generator */
+.gen .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.gen .typebtn.sel{border-color:var(--def);color:var(--def)}
+.gen .task{font-size:18px;padding:14px 16px;background:#12151d;border-radius:12px;border:1px dashed var(--line);margin:10px 0}
+.gen .fb{margin-top:8px;font-weight:600}
+.streak{color:var(--tip);font-weight:700}
+/* summary */
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sumgrid .box{margin:0}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.katex{font-size:1.06em}
+.katex-display{margin:.7em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.mobilebar{display:none}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  main{min-width:0;overflow-x:clip}
+  .badge{white-space:normal}
+  table.t{display:block;overflow-x:auto;position:relative}
+  .prob,.box,.steps,.hero li,.card{overflow-x:auto}
+  nav.side{display:none}
+  .mobilebar{display:flex;position:sticky;top:0;z-index:5;background:#0c0e13ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 12px;gap:6px;overflow-x:auto}
+  .mobilebar a{white-space:nowrap;font-size:13px;color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+  .mobilebar a.active{color:var(--text);border-color:var(--def)}
+  main{padding:20px 14px 80px}
+  h1{font-size:30px}
+  .viz .vgrid,.grid2,.grid3,.sumgrid{grid-template-columns:1fr}
+  .hero{padding:22px}
+}
+@media print{
+  :root{--bg:#fff;--card:#fff;--card2:#fff;--line:#ccc;--text:#111;--muted:#444}
+  body{background:#fff;color:#111;font-size:12pt}
+  nav.side,.mobilebar,.steps .ctrl,.gen,.viz .toggles,button{display:none!important}
+  .layout{display:block}
+  .steps .step{display:block!important}
+  .quiz .expl{display:block}
+  .card,.box,.steps,.prob,.viz,.hero,.quiz .qitem{box-shadow:none;background:#fff}
+  section{break-inside:avoid-page}
+}
+
+/* ---- IZP: kód, doplňování, krokovač ---- */
+pre.code{background:#0c0e13;border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow-x:auto;font:14.5px/1.55 "JetBrains Mono",ui-monospace,Consolas,monospace;margin:12px 0;position:relative;tab-size:4;white-space:pre}
+pre.code code{font:inherit;font-size:inherit}
+pre.code .ctitle{position:absolute;top:6px;right:10px;font-size:11.5px;color:var(--muted);font-family:Inter,system-ui,sans-serif;letter-spacing:.04em}
+pre.code.bad{border-color:#5a2a35}pre.code.good{border-color:#2f4523}
+.hk{color:#bb9af7}.ht{color:#7aa2f7}.hn{color:#e0af68}.hs{color:#9ece6a}.hc{color:#6b7385;font-style:italic}.hf{color:#7dcfff}.hp{color:#f7768e}
+:not(pre)>code{background:#1a1e29;border:1px solid #232838;border-radius:6px;padding:1px 6px;font-size:.86em}
+.fill{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tip);border-radius:var(--r);padding:14px 18px;margin:18px 0;box-shadow:var(--sh)}
+.fhead{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-bottom:4px}
+.fhead .badge{margin:0}
+.ftask{margin:6px 0 4px}
+.fill .ctrl,.tracer .ctrl{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+input.blank{font:inherit;font-size:14px;background:#191d10;border:1px dashed var(--tip);color:#f3e6c8;border-radius:5px;padding:0 4px;margin:0 1px;height:1.45em;vertical-align:baseline;max-width:100%}
+input.blank:focus,textarea.blank:focus{outline:none;border-style:solid;background:#22281a}
+textarea.blank{display:block;width:100%;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;background:#151a0f;border:1px dashed var(--tip);color:#f3e6c8;border-radius:8px;padding:8px 10px;margin:4px 0;resize:vertical;white-space:pre;tab-size:4}
+pre.fillcode{white-space:pre-wrap;word-break:break-word}
+.tres{margin-top:10px;padding:8px 12px;border-radius:10px;font-weight:600;font-size:15px;background:#1f2430}
+.tres.good{background:#1d2b1a;color:var(--postup)}.tres.bad{background:#2d1820;color:var(--past)}.tres.warn{background:#2e2716;color:var(--tip)}
+ul.tlist{list-style:none;padding:0;margin:8px 0 0;font-size:14.5px;font-family:"JetBrains Mono",ui-monospace,monospace}
+ul.tlist li{padding:3px 0;border-bottom:1px solid #1f2430;overflow-wrap:anywhere}
+ul.tlist li.ok{color:#b7d99a}ul.tlist li.bad{color:#f5a3b2}
+.fsol mark{background:rgba(158,206,106,.16);color:inherit;border-radius:4px;padding:0 2px;outline:1px solid rgba(158,206,106,.35)}
+.fexpl{font-size:15px;color:var(--muted);margin:6px 0}
+.fhint{margin-top:8px;padding:8px 12px;background:#2e2716;border-radius:10px;font-size:15px}
+/* krokovač */
+.tracer{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:18px 0;box-shadow:var(--sh)}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start}
+pre.tcode{max-height:460px;overflow:auto;padding:8px 0;margin:0;white-space:pre}
+pre.tcode .ln{display:block;padding:0 12px 0 0;border-left:3px solid transparent;transition:background .15s}
+pre.tcode .ln i{display:inline-block;width:3.2ch;text-align:right;margin-right:12px;color:#4a5163;font-style:normal;user-select:none}
+pre.tcode .ln.cur{background:rgba(224,175,104,.14);border-left-color:var(--tip)}
+.lbl2{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:2px 0 6px}
+.stack{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.frame{background:#12151d;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px}
+.frame.top{border-color:var(--def)}
+.frame .fn{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700;color:var(--def);font-size:13.5px;margin-bottom:4px}
+.frame:not(.top){opacity:.75}
+.frame table{border-collapse:collapse;width:100%;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px}
+.frame td{padding:3px 6px;border-top:1px solid #1d2230;vertical-align:middle}
+.frame td:first-child{color:var(--muted);width:1%;white-space:nowrap}
+.frame tr.chg td:last-child{background:rgba(224,175,104,.16);border-radius:4px}
+.frame tr.new td:first-child{color:var(--postup)}
+.unk{color:#6b7385}.ptr{color:#7dcfff}
+.cells{display:inline-flex;flex-wrap:wrap;gap:3px}
+.cell{display:inline-flex;flex-direction:column;align-items:center;min-width:2.4em}
+.cell i{font-size:10.5px;color:#4a5163;font-style:normal}
+.cell b{display:block;min-width:2.2em;text-align:center;padding:2px 5px;background:#1a1e29;border:1px solid #2b3142;border-radius:5px;font-weight:500}
+.cell u{text-decoration:none;font-size:11px;color:#7dcfff;font-weight:700}
+.cell.end b{background:transparent;border-style:dashed}
+table.mtx{border-collapse:collapse}table.mtx td,table.mtx th{border:1px solid #2b3142;padding:1px 7px;text-align:center;font-weight:500}table.mtx th{color:#4a5163;font-size:11px;border:0}
+.heap{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.heap .lbl2{width:100%;margin:0}
+.heap .node{background:#141a26;border:1px solid #2c3a55;border-radius:10px;padding:6px 10px;font:13px/1.5 "JetBrains Mono",ui-monospace,monospace;display:flex;flex-direction:column}
+.heap .node b{color:#7dcfff}.heap .node.freed{opacity:.45;border-style:dashed}
+pre.tout{background:#0c0e13;border:1px solid var(--line);border-radius:8px;min-height:2.2em;margin:0 0 8px;padding:6px 10px;font:13.5px/1.5 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap;color:#c8d3a8}
+.tnote{font-size:14.5px}.tnotebox{background:#2e2716;border-radius:8px;padding:6px 10px}
+.tracer input[type=range]{flex:1;min-width:120px}
+/* generátor */
+.gen .task{font-size:16.5px}
+.gen .ans{display:flex;flex-wrap:wrap;gap:10px 18px;margin:8px 0}
+.gen .ans label{display:flex;gap:8px;align-items:center;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14.5px}
+.gen .ans input{width:auto;font-family:"JetBrains Mono",ui-monospace,monospace}
+input.okin{border-color:var(--postup)!important}input.badin{border-color:var(--past)!important}
+.gen .gsol{margin-top:10px;padding:10px 14px;background:#12151d;border-radius:10px;border:1px solid var(--line)}
+/* řazení aktivit */
+.order .olist{display:grid;gap:6px;margin:10px 0}
+.oitem{display:flex;gap:12px;align-items:center;text-align:left;background:#12151d}
+.oitem .onum{min-width:2.4em;height:1.9em;border-radius:7px;border:1px dashed #3a4256;display:grid;place-items:center;font-weight:700;color:var(--tip);font-size:14px}
+.oitem.on{border-color:var(--tip)}.oitem.on .onum{border-style:solid;border-color:var(--tip)}
+ol.omodel{margin:8px 0;padding-left:1.4em}ol.omodel li{margin:3px 0}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cmp>div>.lbl2{margin-top:6px}
+@media (max-width:900px){.tgrid,.cmp{grid-template-columns:minmax(0,1fr)}pre.tcode{max-height:300px}pre.code{font-size:13px}.fill,.tracer{padding:12px}}
+@media print{.fill .ctrl,.tracer .ctrl,.order .row{display:none!important}.fsol{display:block!important}pre.code{background:#f6f6f6;border-color:#ccc}.hk,.ht,.hn,.hs,.hc,.hf,.hp{color:#111}}
+
+pre,code,pre *,input,textarea,.tlist,.frame,.heap,.cells,.gen .ans{font-variant-ligatures:none!important;font-feature-settings:'liga' 0,'calt' 0,'dlig' 0!important}
+
+
+.topbar{position:sticky;top:0;z-index:30;background:rgba(15,17,23,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:6px 16px;align-items:center;padding:8px 18px;flex-wrap:wrap}
+.topbar a{color:var(--muted);text-decoration:none;font-size:14.5px}.topbar a:hover{color:var(--text)}
+.topbar .brand{font-weight:700;color:var(--text);font-size:14.5px;margin-right:6px}
+.timer{font:700 18px "JetBrains Mono",ui-monospace,monospace;color:var(--tip);min-width:70px}
+.timer.low{color:var(--past)}
+main.tr{max-width:1040px;margin:0 auto;padding:10px 18px 120px}
+main.tr section{scroll-margin-top:64px}
+.slot{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:20px 0;background:var(--card)}
+.slot .sh{display:flex;gap:8px 12px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.slot .sh b{font-size:18px}
+.slot .fill{background:transparent;border:0;padding:0;margin:0}
+.exam-on .fill .ctrl,.exam-on .order>.row,.exam-on .order .ores,.exam-on .arow,.exam-on .txtrev{display:none!important}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--card2);color:var(--text);cursor:pointer;font:inherit;font-size:15px}
+.pill.sel{border-color:var(--def);background:#1a2235}
+.choose{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+table.sc{width:100%;border-collapse:collapse;margin:10px 0;font-size:15.5px}
+table.sc td,table.sc th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+table.sc input{width:64px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:3px 6px;font:inherit}
+.big{font-size:30px;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+.kpi .muted{font-size:13.5px}
+.rub label{display:block;margin:4px 0}
+.ansgrid{display:flex;flex-wrap:wrap;gap:10px 18px;margin:10px 0}
+.ansgrid input{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:5px 8px;font:15px "JetBrains Mono",ui-monospace,monospace}
+.ansgrid input.okin{border-color:var(--postup)}.ansgrid input.badin{border-color:var(--past)}
+textarea.free{width:100%;min-height:150px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:15px/1.5 Inter,system-ui,sans-serif}
+.bankex{border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--card)}
+.bankex>summary{cursor:pointer;padding:12px 16px;font-weight:700}
+.bankex ol{margin:0 0 12px;padding:0 16px 0 40px}
+.bankex li{margin:8px 0}
+.bankex .play{margin:8px 0 14px}
+@media (max-width:600px){.topbar{padding:6px 10px;gap:4px 10px}.topbar a{font-size:13.5px}main.tr{padding:6px 10px 100px}.slot{padding:12px}.big{font-size:24px}}
+
+
+.atask{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:16px 0}
+.ahead{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:8px}
+.ahead .badge{margin:0}.ahead a.badge{text-decoration:none}
+.anum{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--def);background:rgba(122,162,247,.12);border-radius:99px;padding:2px 10px}
+.rozbor{font-size:15.5px;color:var(--muted);margin:4px 0 10px}.lbl3{font-weight:700;color:var(--tip);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin-right:4px}
+.ftask{margin:8px 0}
+.blankbox{display:inline-block;min-width:3ch;border-bottom:2px dashed var(--tip);color:transparent}.blankbox.area{display:block;color:var(--muted);border:1px dashed var(--tip);border-radius:6px;padding:4px 6px;margin:2px 0}
+pre.code mark{background:rgba(158,206,106,.16);color:inherit;border-radius:4px;padding:0 2px}
+details.asol{margin:12px 0 4px;border:1px solid var(--line);border-radius:12px;background:var(--card2)}
+details.asol>summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--postup)}
+details.asol>div{padding:2px 16px 12px}
+.lbl2{color:var(--postup);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 4px}
+ol.kroky{margin:.5em 0;padding-left:1.5em}ol.kroky>li{margin:.55em 0;line-height:1.55}ol.kroky>li::marker{color:var(--postup);font-weight:700}
+.fexpl{margin:8px 0;color:var(--text)}
+.arow{display:flex;justify-content:flex-end}.try{font-size:14.5px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px;align-items:center}.toc a{border:1px solid var(--line);border-radius:99px;padding:3px 11px;text-decoration:none;font-size:14px}.toc a.go{border:none;margin-left:auto}
+ul.olist2{columns:2;font-size:15px}@media (max-width:700px){ul.olist2{columns:1}}
+table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+@media print{details.asol{border:none}details.asol>div{display:block!important}.arow,.toc,.topbar{display:none}}
+</style>
+</head>
+<body>
+<div class="topbar"><span class="brand">IZP · Archiv zkoušek</span><a href="#uvod">Úvod</a><a href="#ukazka-2025">Ukázka 2025</a><a href="#zk-2024-25-1">2024/25, 1. termín</a><a href="#zk-2024-25-2">2024/25, 2. termín</a><a href="#zk-2025-26-1">2025/26, 1. termín</a><a href="#pulsem-2025">Půlsemestrálka</a><a href="IZP_trenazer_zkousky.html">Trenažér</a><a href="index.html">← Přehled IZP</a></div>
+<main class="tr">
+<section id="uvod" class="wrap" style="max-width:none">
+  <div class="hero">
+    <span class="badge">IZP · archiv</span><span class="badge">5 zadání · 38 úloh</span>
+    <h1>Archiv zkoušek s řešeními</h1>
+    <p>Všechna dostupná zadání závěrečné zkoušky IZP z let 2024–2026, oficiální ukázka 2025 a půlsemestrální test. U každé úlohy je <b>rozbor</b> (co se testuje a kde je past), <b>vzorové řešení</b> s vyznačeným doplněným kódem a <b>postup krok za krokem</b> s typickou chybou a tím, co musí být na papíře vidět.</p>
+    <h3 style="margin-top:1em">Jak archiv používat</h3>
+    <ul>
+      <li><b>Nejdřív sám.</b> Přečti zadání, napiš řešení na papír nebo do kapitoly (odkaz „Vyřešit s automatickou kontrolou“) a teprve pak rozbal řešení. Vybavování z hlavy si mozek pamatuje mnohem líp než přečtený postup.</li>
+      <li><b>Porovnej postup, ne jen výsledek.</b> Body se dávají i za částečně správný kód: ošetřený NULL, správný směr cyklu, správné meze.</li>
+      <li><b>Jednu celou zkoušku na čas</b> si dej v <a href="IZP_trenazer_zkousky.html">trenažéru</a> (90 minut, automatické bodování). Archiv je na rozbor po ní.</li>
+    </ul>
+    <p class="muted" style="font-size:14px">Zadání 2024–2026 jsou z přepisů studentů. Typy úloh a kód jsou spolehlivé, drobné formulace se od originálu mohou lišit, a kde se přesné znění nedochovalo, je to u úlohy napsané. Body u termínů 2024–2026 jsou podle rozložení v oficiální ukázce.</p>
+  </div>
+</section>
+<section id="typy">
+  <h2><span class="num">01</span>Kostra zkoušky: 8 typů úloh</h2>
+  <p class="muted">Ve všech termínech 2024–2026 se opakuje stejná kostra. Když umíš každý typ, nepřekvapí tě žádné zadání.</p>
+  <table class="t"><tr><th>#</th><th>Typ úlohy</th><th>Body</th><th>Kapitola</th><th>V archivu</th></tr><tr><td>1</td><td>Výraz s modulem nebo logikou, bez ?:</td><td>6 b</td><td><a href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1</a></td><td><a href="#ukazka-2025-1">2025</a> · <a href="#zk-2024-25-1-1">2024/25 1. termín</a> · <a href="#zk-2024-25-2-1">2024/25 2. termín</a> · <a href="#zk-2025-26-1-1">2025/26 1. termín</a></td></tr><tr><td>2</td><td>Pole: posun, vložení, vyjmutí, prohození</td><td>8 b</td><td><a href="kapitoly/IZP_03_pole.html">kap. 3</a></td><td><a href="#ukazka-2025-2">2025</a> · <a href="#zk-2024-25-1-2">2024/25 1. termín</a> · <a href="#zk-2024-25-2-2">2024/25 2. termín</a> · <a href="#zk-2025-26-1-2">2025/26 1. termín</a></td></tr><tr><td>3</td><td>Rekurze: napsat nebo vysvětlit (2024/25 2. t. jako úloha 4)</td><td>6 b</td><td><a href="kapitoly/IZP_06_rekurze.html">kap. 6</a></td><td><a href="#ukazka-2025-3">2025</a> · <a href="#zk-2024-25-1-3">2024/25 1. termín</a> · <a href="#zk-2024-25-2-4">2024/25 2. termín</a> · <a href="#zk-2025-26-1-3">2025/26 1. termín</a></td></tr><tr><td>4</td><td>Matice: diagonály a oblasti</td><td>8 b</td><td><a href="kapitoly/IZP_05_struktury_matice.html">kap. 5</a></td><td><a href="#ukazka-2025-4">2025</a> · <a href="#zk-2024-25-1-4">2024/25 1. termín</a> · <a href="#zk-2024-25-2-3">2024/25 2. termín</a> · <a href="#zk-2025-26-1-4">2025/26 1. termín</a></td></tr><tr><td>5</td><td>Jednosměrně vázaný seznam</td><td>10 b</td><td><a href="kapitoly/IZP_07_seznam.html">kap. 7</a></td><td><a href="#ukazka-2025-5">2025</a> · <a href="#zk-2024-25-1-5">2024/25 1. termín</a> · <a href="#zk-2024-25-2-5">2024/25 2. termín</a> · <a href="#zk-2025-26-1-5">2025/26 1. termín</a></td></tr><tr><td>6</td><td>Ukazatele: hodnoty po řádcích, matice v 1D poli</td><td>6 b</td><td><a href="kapitoly/IZP_04_ukazatele.html">kap. 4</a></td><td><a href="#ukazka-2025-6">2025</a> · <a href="#zk-2024-25-1-6">2024/25 1. termín</a> · <a href="#zk-2024-25-2-6">2024/25 2. termín</a> · <a href="#zk-2025-26-1-6">2025/26 1. termín</a></td></tr><tr><td>7</td><td>Jednotkový test</td><td>4 b</td><td><a href="kapitoly/IZP_09_testovani_ladeni.html">kap. 9</a></td><td><a href="#ukazka-2025-7">2025</a> · <a href="#zk-2024-25-1-7">2024/25 1. termín</a> · <a href="#zk-2024-25-2-7">2024/25 2. termín</a> · <a href="#zk-2025-26-1-7">2025/26 1. termín</a></td></tr><tr><td>8</td><td>Ladění: postup, oprava chyby</td><td>6 b</td><td><a href="kapitoly/IZP_09_testovani_ladeni.html">kap. 9</a></td><td><a href="#ukazka-2025-8">2025</a> · <a href="#zk-2024-25-1-8">2024/25 1. termín</a> · <a href="#zk-2024-25-2-8">2024/25 2. termín</a> · <a href="#zk-2025-26-1-8">2025/26 1. termín</a></td></tr></table>
+  <div class="box tip" style="margin-top:14px"><div class="lbl">Taktika na 90 minut</div>Nejdřív úlohy 7 a 8 (10 b skoro bez psaní kódu), pak krátké výrazy 1 a 6. Zbytek času na 2, 3, 4 a 5. Úloha 5 se seznamem má 10 b: i neúplné řešení s ošetřeným NULL a správným průchodem dostane část bodů. Žádnou úlohu nenechávej prázdnou.</div>
+</section>
+<section id="ukazka-2025">
+  <h2><span class="num">02</span>Ukázka zkoušky 2025 (oficiální)</h2>
+  <p class="muted">Oficiální ukázka od vyučujících: formát, body (54 b, minimum 23 b) i znění jsou ověřené. Ideální první zkouška nanečisto.</p>
+  <div class="toc"><a href="#ukazka-2025-1">1</a><a href="#ukazka-2025-2">2</a><a href="#ukazka-2025-3">3</a><a href="#ukazka-2025-4">4</a><a href="#ukazka-2025-5">5</a><a href="#ukazka-2025-6">6</a><a href="#ukazka-2025-7">7</a><a href="#ukazka-2025-8">8</a><a class="go" href="IZP_trenazer_zkousky.html#banka">celé na čas v trenažéru →</a></div>
+  <div class="atask" id="ukazka-2025-1">
+  <div class="ahead"><span class="anum">Úloha 1</span><b>non2357</b><span class="badge">6 b</span><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Přeložit „není dělitelné žádným z…“ do C. Past: spojka. „Žádným“ znamená, že všechny zbytky jsou nenulové, tedy <code>&amp;&amp;</code>.</div>
+  <div class="ftask">Vrať true, pokud číslo <code>n</code> není dělitelné žádným z čísel 2, 3, 5, 7. Bez ternárního operátoru.</div><pre class="code"><code><span class="ht">bool</span> <span class="hf">non2357</span>(<span class="ht">unsigned</span> <span class="ht">int</span> n)
+{
+    <span class="hk">return</span> <span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">bool</span> <span class="hf">non2357</span>(<span class="ht">unsigned</span> <span class="ht">int</span> n)
+{
+    <span class="hk">return</span> <mark>n % <span class="hn">2</span> != <span class="hn">0</span> &amp;&amp; n % <span class="hn">3</span> != <span class="hn">0</span> &amp;&amp; n % <span class="hn">5</span> != <span class="hn">0</span> &amp;&amp; n % <span class="hn">7</span> != <span class="hn">0</span></mark>;
+}</code></pre><ol class="kroky"><li><b>Přelož větu do logiky.</b> „Není dělitelné žádným z 2, 3, 5, 7“ = není dělitelné 2 <b>a</b> není dělitelné 3 <b>a</b> … (de Morgan: ne (A nebo B) = ne A a ne B).</li><li><b>„Není dělitelné k“</b> v C: <code>n % k != 0</code>.</li><li><b>Spoj přes &amp;&amp;:</b> <code>n % 2 != 0 &amp;&amp; n % 3 != 0 &amp;&amp; n % 5 != 0 &amp;&amp; n % 7 != 0</code>. Výsledek porovnání je 0/1, takže to rovnou vrátíš jako bool.</li><li><b>Kontrola:</b> 11 → všechny zbytky nenulové → true ✓. 49 → 49 % 7 == 0 → false ✓. 1 → true (1 není dělitelné ničím z nich).</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Spojení přes <code>||</code> (<code>n % 2 != 0 || n % 3 != 0 …</code>) je pravdivé skoro vždy: 6 není dělitelné 5, takže vyjde true. U „žádný“ patří <b>a zároveň</b>.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#f4">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="ukazka-2025-2">
+  <div class="ahead"><span class="anum">Úloha 2</span><b>insertArrayItem</b><span class="badge">8 b</span><a class="badge src" href="kapitoly/IZP_03_pole.html">kap. 3 · Pole: vkládání, mazání, posuny</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Posun prvků doprava a vložení. Body jsou za směr cyklu (od konce), meze a indexy. Past: <code>unsigned idx</code> a podmínka <code>i &gt;= idx</code>.</div>
+  <div class="ftask">Vlož <code>item</code> na index <code>idx</code>. Pole má kapacitu <code>len + 1</code>, platí <code>idx ≤ len</code>.</div><pre class="code"><code><span class="ht">void</span> <span class="hf">insertArrayItem</span>(<span class="ht">int</span> arr[], <span class="ht">unsigned</span> len, <span class="ht">unsigned</span> idx, <span class="ht">int</span> item)
+{
+    <span class="hk">for</span> (<span class="ht">int</span> i = <span class="blankbox">&nbsp;&nbsp;&nbsp;</span>; <span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>; i--)
+    {
+        arr[<span class="blankbox">&nbsp;&nbsp;&nbsp;</span>] = arr[<span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>];
+    }
+    arr[idx] = item;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">void</span> <span class="hf">insertArrayItem</span>(<span class="ht">int</span> arr[], <span class="ht">unsigned</span> len, <span class="ht">unsigned</span> idx, <span class="ht">int</span> item)
+{
+    <span class="hk">for</span> (<span class="ht">int</span> i = <mark>len</mark>; <mark>i &gt; idx</mark>; i--)
+    {
+        arr[<mark>i</mark>] = arr[<mark>i - <span class="hn">1</span></mark>];
+    }
+    arr[idx] = item;
+}</code></pre><div class="fexpl">Druhá správná varianta: <code>i = len - 1; i &gt;= (int)idx</code> a <code>arr[i + 1] = arr[i]</code>. Bez přetypování selže test s idx = 0 (unsigned).</div><ol class="kroky"><li><b>Nakresli si to.</b> len = 4, idx = 1: {1, 2, 3, 4, _}. Cíl {1, X, 2, 3, 4}. Prvky od idx do konce se posunou o jedno doprava.</li><li><b>Směr:</b> posun doprava musí jít <b>od konce</b>. Kdybys začal u idx, <code>arr[2] = arr[1]</code> přepíše 3 dvojkou a ta se pak rozkopíruje dál. Proto je v kódu <code>i--</code>.</li><li><b>Co je i?</b> Tady cíl zápisu: přesuny jsou a[4] = a[3], a[3] = a[2], a[2] = a[1]. Cíl jde od <code>len</code> dolů, poslední cíl je <code>idx + 1</code>, tedy podmínka <code>i &gt; idx</code>.</li><li><b>Tělo:</b> <code>arr[i] = arr[i - 1]</code> (do cíle přijde prvek zleva).</li><li><b>Okraje:</b> idx = len → cyklus neproběhne a item jde na konec ✓. idx = 0 → poslední průchod i = 1: a[1] = a[0] ✓. Nikde se nesahá pod 0, takže <code>unsigned idx</code> nevadí.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Varianta <code>i = len - 1; i &gt;= idx; arr[i + 1] = arr[i]</code> s <code>unsigned idx</code>: pro idx = 0 je <code>i &gt;= 0</code> po převodu na unsigned vždy pravda a cyklus jede dál pod nulu. Buď <code>(int)idx</code>, nebo varianta s <code>i &gt; idx</code>.</div><div class="box postup"><div class="lbl">Na papíře za plné body</div>Napiš vedle krátké trasování pro len = 4, idx = 1 (tři přesuny). Ukážeš, že jsi ověřil směr i meze, a dostaneš body i při drobném překlepu.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_03_pole.html#f1">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="ukazka-2025-3">
+  <div class="ahead"><span class="anum">Úloha 3</span><b>rekfoo: význam podmínek a problém velkého n</b><span class="badge">6 b</span><a class="badge src" href="kapitoly/IZP_06_rekurze.html">kap. 6 · Rekurze</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Neprogramuje se, vysvětluje se. Body za dvě věci: význam ukončovacích podmínek a proč je naivní Fibonacci pro velké n nepoužitelný.</div>
+  <div class="ftask">a) Jaký je význam podmíněných výrazů? b) Jaký je problém při volání funkce s vysokou hodnotou parametru?</div><pre class="code"><code><span class="ht">int</span> <span class="hf">rekfoo</span>(<span class="ht">int</span> n) {
+    <span class="hk">if</span> (n == <span class="hn">0</span>) {
+        <span class="hk">return</span> <span class="hn">0</span>;
+    } <span class="hk">else</span> <span class="hk">if</span> (n == <span class="hn">1</span>) {
+        <span class="hk">return</span> <span class="hn">1</span>;
+    } <span class="hk">else</span> {
+        <span class="hk">return</span> <span class="hf">rekfoo</span>(n - <span class="hn">1</span>) + <span class="hf">rekfoo</span>(n - <span class="hn">2</span>);
+    }
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Co funkce počítá.</b> rekfoo(0) = 0, rekfoo(1) = 1 a každé další je součet dvou předchozích. To jsou Fibonacciho čísla: 0, 1, 1, 2, 3, 5, 8, …</li><li><b>a) Podmínky jsou ukončovací (bázové) případy rekurze.</b> Určují hodnoty, které se už nepočítají rekurzí. Bez nich by se funkce volala donekonečna (n by šlo do záporu) a program by spadl na přetečení zásobníku.</li><li><b>Proč jsou dvě.</b> Krok volá n − 1 i n − 2. Z n = 1 by se jinak volalo rekfoo(−1). Rekurze s dvěma předchozími členy potřebuje dva bázové případy.</li><li><b>b) Exponenciální počet volání.</b> Každé volání vyvolá dvě další a stejné hodnoty se počítají znovu: rekfoo(5) volá rekfoo(3) dvakrát, rekfoo(2) třikrát. Počet volání roste asi jako 1,6ⁿ. Pro n kolem 45 to trvá sekundy, pro n = 100 prakticky navždy.</li><li><b>Druhý problém:</b> výsledek přeteče <code>int</code> už pro n = 47 (Fib(47) &gt; 2³¹ − 1).</li><li><b>Řešení (bonus, ale dobře vypadá):</b> iterace se dvěma proměnnými, nebo pamatování už spočítaných hodnot. Pak je složitost lineární.</li></ol><div class="box postup"><div class="lbl">Na papíře za plné body</div>Odpověz ve dvou odstavcích označených a) a b). V b) použij slova „exponenciální počet volání“ a „opakovaný výpočet stejných hodnot“. To jsou místa, za která se dávají body.</div></div></details>
+  <div class="arow"><a class="try" href="IZP_trenazer_zkousky.html#dril">Procvičit v trenažéru →</a></div>
+</div>
+<div class="atask" id="ukazka-2025-4">
+  <div class="ahead"><span class="anum">Úloha 4</span><b>Hlavní diagonála pozpátku, varianta A a B</b><span class="badge">8 b</span><a class="badge src" href="kapitoly/IZP_05_struktury_matice.html">kap. 5 · Struktury a matice</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Dvě varianty téhož výpisu. Ve variantě A se otáčí řídicí proměnná, ve variantě B index v těle. Kdo obě napíše stejně, má jednu špatně.</div>
+  <div class="ftask">Obě funkce mají vypsat hlavní diagonálu po řádcích v opačném pořadí (od posledního prvku).</div><pre class="code"><code><span class="ht">void</span> <span class="hf">printMainDiagRev_A</span>(<span class="ht">int</span> n, <span class="ht">int</span> array[n][n])
+{
+    <span class="hk">for</span> (<span class="ht">int</span> i = <span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>)
+        <span class="hf">printf</span>(<span class="hs">"%d \n"</span>, array[i][i]);
+}
+
+<span class="ht">void</span> <span class="hf">printMainDiagRev_B</span>(<span class="ht">int</span> n, <span class="ht">int</span> array[n][n])
+{
+    <span class="hk">for</span> (<span class="ht">int</span> i = <span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>)
+        <span class="hf">printf</span>(<span class="hs">"%d \n"</span>, array[n-i-<span class="hn">1</span>][n-i-<span class="hn">1</span>]);
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">void</span> <span class="hf">printMainDiagRev_A</span>(<span class="ht">int</span> n, <span class="ht">int</span> array[n][n])
+{
+    <span class="hk">for</span> (<span class="ht">int</span> i = <mark>n - <span class="hn">1</span>; i &gt;= <span class="hn">0</span>; i--</mark>)
+        <span class="hf">printf</span>(<span class="hs">"%d \n"</span>, array[i][i]);
+}
+
+<span class="ht">void</span> <span class="hf">printMainDiagRev_B</span>(<span class="ht">int</span> n, <span class="ht">int</span> array[n][n])
+{
+    <span class="hk">for</span> (<span class="ht">int</span> i = <mark><span class="hn">0</span>; i &lt; n; i++</mark>)
+        <span class="hf">printf</span>(<span class="hs">"%d \n"</span>, array[n-i-<span class="hn">1</span>][n-i-<span class="hn">1</span>]);
+}</code></pre><ol class="kroky"><li><b>Hlavní diagonála</b> jsou prvky <code>[i][i]</code>. „Pozpátku“ = od <code>[n-1][n-1]</code> k <code>[0][0]</code>.</li><li><b>Varianta A</b> má v těle <code>array[i][i]</code>, takže samo i musí jít pozpátku: <code>i = n - 1; i &gt;= 0; i--</code>.</li><li><b>Varianta B</b> už otáčí index v těle (<code>n-i-1</code>), takže i jde normálně dopředu: <code>i = 0; i &lt; n; i++</code>. Pro i = 0 vypíše [n−1][n−1], pro i = n − 1 vypíše [0][0].</li><li><b>Kontrola</b> 3×3 (1…9): obě vypíšou 9, 5, 1 ✓.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Ve variantě B napsat zase <code>i = n - 1; i &gt;= 0; i--</code>: obrácení se provede dvakrát a vypíše se diagonála shora dolů.</div><div class="box postup"><div class="lbl">Na papíře za plné body</div>U každé varianty si vedle napiš, který prvek se vypíše pro první a poslední hodnotu i. Ukážeš, že víš, proč se meze liší.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_05_struktury_matice.html#f1">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="ukazka-2025-5">
+  <div class="ahead"><span class="anum">Úloha 5</span><b>listFindOppositeSign</b><span class="badge">10 b</span><a class="badge src" href="kapitoly/IZP_07_seznam.html">kap. 7 · Dynamická paměť a vázaný seznam</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Průchod seznamem s návratem první vyhovující položky. Body za NULL u prázdného seznamu, průchod až do konce, přístup <code>it-&gt;data.a</code> a správnou podmínku opačných znamének (nula nemá znaménko).</div>
+  <div class="ftask">Vrať ukazatel na první položku, jejíž složky <code>a</code> a <code>b</code> mají vzájemně opačné znaménko. Je-li seznam prázdný nebo taková položka není, vrať NULL.</div><pre class="code"><code><span class="hk">typedef</span> <span class="hk">struct</span>
+{
+    <span class="ht">int</span> a;
+    <span class="ht">int</span> b;
+} <span class="ht">tdata</span>;
+<span class="hk">typedef</span> <span class="hk">struct</span> item <span class="ht">titem</span>;
+<span class="hk">struct</span> item
+{
+    <span class="ht">tdata</span> data;
+    <span class="ht">titem</span> *next; <span class="hc">// poslední položka má hodnotu NULL</span>
+};
+<span class="hk">typedef</span> <span class="hk">struct</span> { <span class="ht">titem</span> *head; } <span class="ht">tlist</span>;
+
+<span class="ht">titem</span> *<span class="hf">listFindOppositeSign</span>(<span class="ht">tlist</span> *list)
+{
+<span class="blankbox area">    // sem doplň kód</span>
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="hk">typedef</span> <span class="hk">struct</span>
+{
+    <span class="ht">int</span> a;
+    <span class="ht">int</span> b;
+} <span class="ht">tdata</span>;
+<span class="hk">typedef</span> <span class="hk">struct</span> item <span class="ht">titem</span>;
+<span class="hk">struct</span> item
+{
+    <span class="ht">tdata</span> data;
+    <span class="ht">titem</span> *next; <span class="hc">// poslední položka má hodnotu NULL</span>
+};
+<span class="hk">typedef</span> <span class="hk">struct</span> { <span class="ht">titem</span> *head; } <span class="ht">tlist</span>;
+
+<span class="ht">titem</span> *<span class="hf">listFindOppositeSign</span>(<span class="ht">tlist</span> *list)
+{
+<mark>    <span class="hk">for</span> (<span class="ht">titem</span> *it = list-&gt;head; it != <span class="hn">NULL</span>; it = it-&gt;next) {
+        <span class="ht">int</span> a = it-&gt;data.a, b = it-&gt;data.b;
+        <span class="hk">if</span> ((a &gt; <span class="hn">0</span> &amp;&amp; b &lt; <span class="hn">0</span>) || (a &lt; <span class="hn">0</span> &amp;&amp; b &gt; <span class="hn">0</span>))
+            <span class="hk">return</span> it;
+    }
+    <span class="hk">return</span> <span class="hn">NULL</span>;</mark>
+}</code></pre><ol class="kroky"><li><b>Opačné znaménko:</b> jedno kladné a druhé záporné. Nula nemá znaménko, takže (0, 5) nevyhovuje.</li><li><b>Podmínka:</b> <code>(a &gt; 0 &amp;&amp; b &lt; 0) || (a &lt; 0 &amp;&amp; b &gt; 0)</code>.</li><li><b>„První položka“:</b> <code>return it;</code> hned uvnitř cyklu, <code>return NULL;</code> za ním.</li></ol><div class="box past"><div class="lbl">Typická chyba</div><code>a * b &lt; 0</code> může přetéct (velké hodnoty) a pak dá opačný výsledek. Porovnání jednotlivě je bezpečné.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_07_seznam.html#f4">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="ukazka-2025-6">
+  <div class="ahead"><span class="anum">Úloha 6</span><b>Jednotková matice v 1D poli</b><span class="badge">6 b</span><a class="badge src" href="kapitoly/IZP_05_struktury_matice.html">kap. 5 · Struktury a matice</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Matice v 1D poli: alokace <code>n * n * sizeof(double)</code>, kontrola NULL a index <code>r * n + c</code>.</div>
+  <div class="ftask">Alokuj data matice řádu n a inicializuj ji jako jednotkovou. Při chybě alokace nastav <code>n = 0</code>.</div><pre class="code"><code><span class="hk">typedef</span> <span class="hk">struct</span> {
+    <span class="ht">double</span> *data;   <span class="hc">// prvky matice</span>
+    <span class="ht">unsigned</span> n;     <span class="hc">// řád matice</span>
+} <span class="ht">Matrix</span>;
+
+<span class="ht">Matrix</span> <span class="hf">mkIdentityMatrix</span>(<span class="ht">unsigned</span> n)
+{
+    <span class="ht">Matrix</span> m;
+    m.n = n;
+    m.data = <span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>;
+    <span class="hk">if</span> (m.data == <span class="hn">NULL</span>) {
+        m.n = <span class="hn">0</span>;
+        <span class="hk">return</span> m;
+    }
+    <span class="hk">for</span> (<span class="ht">unsigned</span> r = <span class="hn">0</span>; r &lt; n; r++)
+        <span class="hk">for</span> (<span class="ht">unsigned</span> c = <span class="hn">0</span>; c &lt; n; c++)
+            m.data[<span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>] = <span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>;
+    <span class="hk">return</span> m;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="hk">typedef</span> <span class="hk">struct</span> {
+    <span class="ht">double</span> *data;   <span class="hc">// prvky matice</span>
+    <span class="ht">unsigned</span> n;     <span class="hc">// řád matice</span>
+} <span class="ht">Matrix</span>;
+
+<span class="ht">Matrix</span> <span class="hf">mkIdentityMatrix</span>(<span class="ht">unsigned</span> n)
+{
+    <span class="ht">Matrix</span> m;
+    m.n = n;
+    m.data = <mark><span class="hf">malloc</span>(n * n * <span class="hk">sizeof</span>(<span class="ht">double</span>))</mark>;
+    <span class="hk">if</span> (m.data == <span class="hn">NULL</span>) {
+        m.n = <span class="hn">0</span>;
+        <span class="hk">return</span> m;
+    }
+    <span class="hk">for</span> (<span class="ht">unsigned</span> r = <span class="hn">0</span>; r &lt; n; r++)
+        <span class="hk">for</span> (<span class="ht">unsigned</span> c = <span class="hn">0</span>; c &lt; n; c++)
+            m.data[<mark>r * n + c</mark>] = <mark>(r == c) ? <span class="hn">1.0</span> : <span class="hn">0.0</span></mark>;
+    <span class="hk">return</span> m;
+}</code></pre><ol class="kroky"><li><b>Alokace:</b> matice řádu n má n·n prvků typu double: <code>malloc(n * n * sizeof(double))</code>.</li><li><b>Kontrola NULL</b> je předtištěná (při chybě n = 0).</li><li><b>Index prvku [r][c]</b> v 1D poli po řádcích: <code>r * n + c</code>.</li><li><b>Hodnota:</b> 1 na diagonále (r == c), jinak 0. Zadání zakazuje jen ternární operátor v úloze 1, tady je <code>(r == c) ? 1.0 : 0.0</code> v pořádku. Stejně dobře <code>(double)(r == c)</code>.</li></ol><div class="box past"><div class="lbl">Typická chyba</div><code>malloc(n * n)</code> bez <code>sizeof(double)</code> alokuje jen n·n bajtů, osmkrát méně. Zápis pak jde mimo alokovanou paměť.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_05_struktury_matice.html#f5">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="ukazka-2025-7">
+  <div class="ahead"><span class="anum">Úloha 7</span><b>Části jednotkového testu</b><span class="badge">4 b</span><a class="badge src" href="kapitoly/IZP_09_testovani_ladeni.html">kap. 9 · Testování a ladění</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Teorie zdarma: čtyři části jednotkového testu a smysl každé.</div>
+  <div class="ftask">Popište, z jakých částí se skládá jednotkový test. Ke každé části popište její smysl.</div>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>1. Příprava (setup):</b> vytvoří vstupní data a výchozí stav (pole, struktura, alokovaná paměť, soubor). Smysl: test je opakovatelný a nezávisí na tom, co proběhlo před ním.</li><li><b>2. Provedení (exercise):</b> zavolá testovanou funkci s připravenými vstupy. Testuje se jedna jednotka (funkce), ne celý program.</li><li><b>3. Ověření (verify):</b> porovná skutečný výsledek s očekávaným, který plyne ze specifikace (assert, výpis porovnání 0/1). Bez ověření to není test, jen spuštění.</li><li><b>4. Úklid (teardown):</b> uvolní paměť, zavře soubory, vrátí prostředí do původního stavu. Smysl: test nic nezanechá a neovlivní další testy.</li><li><b>Krátký příklad</b> k odpovědi: <code>int a[] = {3, 1}; sort(a, 2); assert(a[0] == 1 &amp;&amp; a[1] == 3);</code> (příprava, provedení, ověření; úklid tu není potřeba).</li></ol><div class="box postup"><div class="lbl">Na papíře za plné body</div>Čtyři pojmenované části, u každé jedna věta „k čemu je“. Příklad navíc ukáže, že tomu rozumíš, ale body jsou hlavně za názvy a smysl.</div></div></details>
+  <div class="arow"><a class="try" href="IZP_trenazer_zkousky.html#dril">Procvičit v trenažéru →</a></div>
+</div>
+<div class="atask" id="ukazka-2025-8">
+  <div class="ahead"><span class="anum">Úloha 8</span><b>Postup ladění: seřaď aktivity</b><span class="badge">6 b</span><a class="badge src" href="kapitoly/IZP_09_testovani_ladeni.html">kap. 9 · Testování a ladění</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Řazení aktivit ověřování. Klíč je věta „očekáváš, že je program správný“: debugger a opravy nejsou potřeba, dokud test neselže.</div>
+  <div class="ftask">Program jednoprůchodově zpracovává textové položky ze standardního vstupu, dekóduje je, ověřuje validitu a vypisuje metriky (počet položek, validních, nevalidních). <b>Očekáváš, že je program správný.</b></div><ul class="olist2"><li>Spustím program pomocí nástroje valgrind</li><li>Spustím debugger s daným programem</li><li>Připravím jednoduchý testovací vstup</li><li>Budu sledovat výstup programu</li><li>Přeložím program s parametrem -g</li><li>Spustím program na příkazové řádce</li><li>Nastavím přesměrování vstupu programu ze souboru</li><li>Do programu přidám příkazy s ladicím výstupem</li><li>Krokuji program a sleduji vnitřní proměnné</li><li>Připravím složitý testovací vstup</li><li>Spustím program na příkazové řádce (2. řádek nabídky)</li><li>Opravím nalezenou chybu v programu</li></ul>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové pořadí</div><ol class="kroky"><li>Připravím jednoduchý testovací vstup</li><li>Nastavím přesměrování vstupu programu ze souboru</li><li>Spustím program na příkazové řádce</li><li>Budu sledovat výstup programu</li><li>Připravím složitý testovací vstup</li><li>Nastavím přesměrování vstupu programu ze souboru</li><li>Spustím program na příkazové řádce (2. řádek nabídky)</li><li>Budu sledovat výstup programu</li><li>Spustím program pomocí nástroje valgrind</li></ol><div class="fexpl">Oficiální řešení není zveřejněné, studenti v přepisech uvádějí různé varianty. Klíč k bodům je logika: <b>ověřuji správný program</b>, takže potřebuji vstupy se známým výsledkem, spuštění s přesměrováním a kontrolu výstupu, nejdřív jednoduchý, pak složitý vstup, a nakonec valgrind na chyby paměti. Debugger, <code>-g</code>, krokování, ladicí výpisy a oprava chyby jsou zbytečné, dokud žádný test neselže. Pokud bys přeložení zařadil, dej ho před první spuštění.</div><div class="box postup"><div class="lbl">Na papíře za plné body</div>Ke každé vybrané aktivitě krátké „proč“ (vyvolat chybu, pozorovat, ověřit). Zbytečné aktivity vynech, za každou navíc se strhává.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_09_testovani_ladeni.html#procvic">Seřadit interaktivně →</a></div>
+</div>
+</section>
+<section id="zk-2024-25-1">
+  <h2><span class="num">03</span>Zkouška 2024/25, 1. termín</h2>
+  <p class="muted">Podle přepisů studentů. Typy úloh i hlavní kód jsou spolehlivé, drobné formulace se mohou lišit od originálu.</p>
+  <div class="toc"><a href="#zk-2024-25-1-1">1</a><a href="#zk-2024-25-1-2">2</a><a href="#zk-2024-25-1-3">3</a><a href="#zk-2024-25-1-4">4</a><a href="#zk-2024-25-1-5">5</a><a href="#zk-2024-25-1-6">6</a><a href="#zk-2024-25-1-7">7</a><a href="#zk-2024-25-1-8">8</a><a class="go" href="IZP_trenazer_zkousky.html#banka">celé na čas v trenažéru →</a></div>
+  <div class="atask" id="zk-2024-25-1-1">
+  <div class="ahead"><span class="anum">Úloha 1</span><b>Zítra a včera s enum</b><span class="badge">6 b</span><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Dny jako enum od nuly. Zítra je jednoduché, past je včerejšek: <code>-1 % 7</code> je v C −1.</div>
+  <div class="ftask">Dny jsou <code>enum</code> od MON = 0. Použij konstantu <code>TOTAL_DAYS</code>.</div><pre class="code"><code><span class="hk">enum</span> WoK { <span class="hn">MON</span>, <span class="hn">TUE</span>, <span class="hn">WED</span>, <span class="hn">THU</span>, <span class="hn">FRI</span>, <span class="hn">SAT</span>, <span class="hn">SUN</span>, <span class="hn">TOTAL_DAYS</span> };
+
+<span class="ht">int</span> <span class="hf">getTomorrow</span>(<span class="hk">enum</span> WoK day) {
+    <span class="hk">return</span> <span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>;
+}
+<span class="ht">int</span> <span class="hf">getYesterday</span>(<span class="hk">enum</span> WoK day) {
+    <span class="hk">return</span> <span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="hk">enum</span> WoK { <span class="hn">MON</span>, <span class="hn">TUE</span>, <span class="hn">WED</span>, <span class="hn">THU</span>, <span class="hn">FRI</span>, <span class="hn">SAT</span>, <span class="hn">SUN</span>, <span class="hn">TOTAL_DAYS</span> };
+
+<span class="ht">int</span> <span class="hf">getTomorrow</span>(<span class="hk">enum</span> WoK day) {
+    <span class="hk">return</span> <mark>(day + <span class="hn">1</span>) % <span class="hn">TOTAL_DAYS</span></mark>;
+}
+<span class="ht">int</span> <span class="hf">getYesterday</span>(<span class="hk">enum</span> WoK day) {
+    <span class="hk">return</span> <mark>(day + <span class="hn">TOTAL_DAYS</span> - <span class="hn">1</span>) % <span class="hn">TOTAL_DAYS</span></mark>;
+}</code></pre><ol class="kroky"><li><b>Enum začíná nulou:</b> MON = 0, …, SUN = 6 a <code>TOTAL_DAYS</code> = 7. Hodnoty jsou rovnou v rozsahu 0–6, takže žádné ±1 na převod.</li><li><b>Zítra:</b> <code>(day + 1) % TOTAL_DAYS</code>. SUN (6) → 7 % 7 = 0 = MON ✓.</li><li><b>Včera:</b> odečíst 1 nejde (MON − 1 = −1 a <code>-1 % 7 == -1</code>). Přičti <code>TOTAL_DAYS - 1</code>, tedy o 6 dopředu: <code>(day + TOTAL_DAYS - 1) % TOTAL_DAYS</code>.</li><li><b>Kontrola:</b> MON (0) → 6 = SUN ✓, TUE (1) → 7 % 7 = 0 = MON ✓.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Napsat <code>% 7</code> místo <code>% TOTAL_DAYS</code> funguje, ale zadání konstantu výslovně chce. Na zkoušce za „magické číslo“ můžeš přijít o bod.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#f3">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="zk-2024-25-1-2">
+  <div class="ahead"><span class="anum">Úloha 2</span><b>Vložení pole do pole</b><span class="badge">8 b</span><a class="badge src" href="kapitoly/IZP_03_pole.html">kap. 3 · Pole: vkládání, mazání, posuny</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Vložení celého pole: posun o <code>len2</code>, ne o 1, a pak kopie na <code>idx + i</code>.</div>
+  <div class="ftask">Vlož <code>arr2</code> do <code>arr1</code> na pozici <code>idx</code>; kapacita <code>arr1</code> je <code>len1 + len2</code>.</div><pre class="code"><code><span class="ht">void</span> <span class="hf">insert</span>(<span class="ht">int</span> arr1[], <span class="ht">int</span> len1, <span class="ht">int</span> arr2[], <span class="ht">int</span> len2, <span class="ht">int</span> idx) {
+    <span class="hk">for</span> (<span class="ht">int</span> i = len1 - <span class="hn">1</span>; i &gt;= idx; i--) {
+        arr1[<span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>] = arr1[<span class="blankbox">&nbsp;&nbsp;&nbsp;</span>];
+    }
+    <span class="hk">for</span> (<span class="ht">int</span> i = <span class="hn">0</span>; i &lt; len2; i++) {
+        arr1[<span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>] = arr2[<span class="blankbox">&nbsp;&nbsp;&nbsp;</span>];
+    }
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">void</span> <span class="hf">insert</span>(<span class="ht">int</span> arr1[], <span class="ht">int</span> len1, <span class="ht">int</span> arr2[], <span class="ht">int</span> len2, <span class="ht">int</span> idx) {
+    <span class="hk">for</span> (<span class="ht">int</span> i = len1 - <span class="hn">1</span>; i &gt;= idx; i--) {
+        arr1[<mark>i + len2</mark>] = arr1[<mark>i</mark>];
+    }
+    <span class="hk">for</span> (<span class="ht">int</span> i = <span class="hn">0</span>; i &lt; len2; i++) {
+        arr1[<mark>idx + i</mark>] = arr2[<mark>i</mark>];
+    }
+}</code></pre><ol class="kroky"><li><b>Cyklus 1 jde od konce</b> (i = len1 − 1 … idx), i je <b>zdroj</b>. Každý prvek se musí posunout o <code>len2</code> míst doprava, aby vznikla díra pro celé arr2: <code>arr1[i + len2] = arr1[i]</code>.</li><li><b>Cyklus 2</b>: i = 0 … len2 − 1 je index v arr2. Prvek arr2[i] patří na pozici <code>idx + i</code>: <code>arr1[idx + i] = arr2[i]</code>.</li><li><b>Trasování</b> {1, 2, 3} + {8, 9} na idx 1: i = 2: a[4] = 3; i = 1: a[3] = 2 → {1, 2, 3, 2, 3}. Pak a[1] = 8, a[2] = 9 → {1, 8, 9, 2, 3} ✓.</li><li><b>Okraje:</b> idx = len1 → první cyklus neproběhne, arr2 se připojí na konec ✓. len2 = 0 → nic se nestane ✓.</li></ol><div class="box past"><div class="lbl">Typická chyba</div><code>arr1[i + 1] = arr1[i]</code>: posun jen o jedno místo. Funguje jen pro len2 = 1, jinak se vložené prvky přepíšou se zbytkem.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_03_pole.html#f2">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="zk-2024-25-1-3">
+  <div class="ahead"><span class="anum">Úloha 3</span><b>zavorky</b><span class="badge">6 b</span><a class="badge src" href="kapitoly/IZP_06_rekurze.html">kap. 6 · Rekurze</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Klasická rekurze se závorkami: otevírací před voláním, zavírací po něm, ukončení pro n = 0.</div>
+  <div class="ftask">Vypiš n otevíracích a n zavíracích závorek. Použij rekurzi.</div><pre class="code"><code><span class="ht">void</span> <span class="hf">zavorky</span>(<span class="ht">int</span> n)
+{
+<span class="blankbox area">    // sem doplň kód</span>
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">void</span> <span class="hf">zavorky</span>(<span class="ht">int</span> n)
+{
+<mark>    <span class="hk">if</span> (n &gt; <span class="hn">0</span>) {
+        <span class="hf">printf</span>(<span class="hs">"("</span>);
+        <span class="hf">zavorky</span>(n - <span class="hn">1</span>);
+        <span class="hf">printf</span>(<span class="hs">")"</span>);
+    }</mark>
+}</code></pre><ol class="kroky"><li><b>Struktura výstupu:</b> pro n = 3 chceme ((( ))). Vnější pár obaluje řešení pro n − 1: <code>(</code> + zavorky(n − 1) + <code>)</code>.</li><li><b>Ukončovací podmínka:</b> pro n = 0 se nevypíše nic. Proto celé tělo pod <code>if (n &gt; 0)</code>.</li><li><b>Pořadí:</b> otevírací závorka <b>před</b> rekurzivním voláním (vypíše se cestou dolů), zavírací <b>po něm</b> (cestou zpátky nahoru).</li><li><b>Trasování n = 2:</b> z(2): „(“ → z(1): „(“ → z(0): nic → „)“ → zpět v z(2): „)“ → (()) ✓.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Obě závorky před voláním: <code>printf("()"); zavorky(n - 1);</code> vypíše ()()(), ne ((())).</div><div class="box postup"><div class="lbl">Na papíře za plné body</div>U rekurze se hodnotí tři věci: ukončovací podmínka, správné zmenšení parametru a pořadí výpisu vůči volání. Ať je každá v kódu jasně vidět.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_06_rekurze.html#f1">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="zk-2024-25-1-4">
+  <div class="ahead"><span class="anum">Úloha 4</span><b>Prvky nad vedlejší diagonálou</b><span class="badge">8 b</span><a class="badge src" href="kapitoly/IZP_05_struktury_matice.html">kap. 5 · Struktury a matice</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Oblast nad vedlejší diagonálou: <code>row + col &lt; n - 1</code>. Z toho meze vnitřního cyklu.</div>
+  <div class="ftask">Vypiš prvky nad vedlejší diagonálou po řádcích zleva doprava. (5 9 1 / 4 6 2 / 3 1 5) → <code>5 9 4</code></div><pre class="code"><code><span class="ht">void</span> <span class="hf">diagonala</span>(<span class="ht">int</span> *matrix[], <span class="ht">int</span> n) {
+    <span class="hk">for</span> (<span class="ht">int</span> row = <span class="blankbox">&nbsp;&nbsp;&nbsp;</span>; <span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>; row++) {
+        <span class="hk">for</span> (<span class="ht">int</span> col = <span class="blankbox">&nbsp;&nbsp;&nbsp;</span>; <span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>; col++) {
+            <span class="hf">printf</span>(<span class="hs">"%d "</span>, matrix[row][col]);
+        }
+    }
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">void</span> <span class="hf">diagonala</span>(<span class="ht">int</span> *matrix[], <span class="ht">int</span> n) {
+    <span class="hk">for</span> (<span class="ht">int</span> row = <mark><span class="hn">0</span></mark>; <mark>row &lt; n - <span class="hn">1</span></mark>; row++) {
+        <span class="hk">for</span> (<span class="ht">int</span> col = <mark><span class="hn">0</span></mark>; <mark>col &lt; n - <span class="hn">1</span> - row</mark>; col++) {
+            <span class="hf">printf</span>(<span class="hs">"%d "</span>, matrix[row][col]);
+        }
+    }
+}</code></pre><ol class="kroky"><li><b>Vedlejší diagonála:</b> <code>row + col == n - 1</code>. Ostře nad ní: <code>row + col &lt; n - 1</code>, tedy <code>col &lt; n - 1 - row</code>.</li><li><b>Vnitřní cyklus:</b> col od 0 do <code>n - 1 - row</code> (bez něj): <code>col = 0; col &lt; n - 1 - row</code>.</li><li><b>Vnější cyklus:</b> poslední řádek nemá nad diagonálou nic (n − 1 − (n − 1) = 0), takže stačí <code>row &lt; n - 1</code>. <code>row &lt; n</code> by také fungovalo (vnitřní cyklus neproběhne), obě meze jsou správně.</li><li><b>Kontrola</b> (5 9 1 / 4 6 2 / 3 1 5): řádek 0 → col 0, 1 → 5 9; řádek 1 → col 0 → 4 → výstup 5 9 4 ✓.</li></ol><div class="box past"><div class="lbl">Typická chyba</div><code>col &lt;= n - 1 - row</code> vypíše i diagonálu (5 9 1 4 6 3). „Nad“ v zadání znamená ostře.</div><div class="box postup"><div class="lbl">Na papíře za plné body</div>Nakresli matici 3×3 a vyšrafuj oblast. Pod ni napiš podmínku <code>row + col &lt; n - 1</code>, z ní meze cyklů odvodíš rovnou.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_05_struktury_matice.html#f2">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="zk-2024-25-1-5">
+  <div class="ahead"><span class="anum">Úloha 5</span><b>findMax</b><span class="badge">10 b</span><a class="badge src" href="kapitoly/IZP_07_seznam.html">kap. 7 · Dynamická paměť a vázaný seznam</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Maximum v seznamu. Data přes ukazatel (<code>it-&gt;data-&gt;pay</code>), při shodě poslední (<code>&gt;=</code>), prázdný seznam NULL.</div>
+  <div class="ftask">Vrať ukazatel na položku s maximálním <code>pay</code>. Mají-li dvě položky stejnou hodnotu, vrať tu, která je nejdál v pořadí. Pro prázdný seznam vrať NULL.</div><pre class="code"><code><span class="hk">typedef</span> <span class="hk">struct</span> <span class="ht">tdata</span> {
+    <span class="ht">char</span> *name;
+    <span class="ht">char</span> *surname;
+    <span class="ht">int</span> pay;
+} <span class="ht">tdata</span>;
+<span class="hk">typedef</span> <span class="hk">struct</span> <span class="ht">titem</span> {
+    <span class="ht">tdata</span> *data;
+    <span class="hk">struct</span> <span class="ht">titem</span> *next;
+} <span class="ht">titem</span>;
+<span class="hk">typedef</span> <span class="hk">struct</span> <span class="ht">tlist</span> {
+    <span class="ht">titem</span> *head;
+    <span class="ht">titem</span> *tail;
+} <span class="ht">tlist</span>;
+
+<span class="ht">titem</span> *<span class="hf">findMax</span>(<span class="ht">tlist</span> *list)
+{
+<span class="blankbox area">    // sem doplň kód</span>
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="hk">typedef</span> <span class="hk">struct</span> <span class="ht">tdata</span> {
+    <span class="ht">char</span> *name;
+    <span class="ht">char</span> *surname;
+    <span class="ht">int</span> pay;
+} <span class="ht">tdata</span>;
+<span class="hk">typedef</span> <span class="hk">struct</span> <span class="ht">titem</span> {
+    <span class="ht">tdata</span> *data;
+    <span class="hk">struct</span> <span class="ht">titem</span> *next;
+} <span class="ht">titem</span>;
+<span class="hk">typedef</span> <span class="hk">struct</span> <span class="ht">tlist</span> {
+    <span class="ht">titem</span> *head;
+    <span class="ht">titem</span> *tail;
+} <span class="ht">tlist</span>;
+
+<span class="ht">titem</span> *<span class="hf">findMax</span>(<span class="ht">tlist</span> *list)
+{
+<mark>    <span class="hk">if</span> (list == <span class="hn">NULL</span> || list-&gt;head == <span class="hn">NULL</span>)
+        <span class="hk">return</span> <span class="hn">NULL</span>;
+    <span class="ht">titem</span> *max = list-&gt;head;
+    <span class="hk">for</span> (<span class="ht">titem</span> *it = list-&gt;head; it != <span class="hn">NULL</span>; it = it-&gt;next) {
+        <span class="hk">if</span> (it-&gt;data-&gt;pay &gt;= max-&gt;data-&gt;pay)
+            max = it;
+    }
+    <span class="hk">return</span> max;</mark>
+}</code></pre><ol class="kroky"><li><b>Přečti typy.</b> <code>titem</code> má <code>tdata *data</code> (ukazatel), takže k platu se jde dvěma šipkami: <code>it-&gt;data-&gt;pay</code>.</li><li><b>Prázdný seznam:</b> <code>list-&gt;head == NULL</code> → <code>return NULL</code>, dřív než se sáhne na <code>head-&gt;data</code>. (Kontrola <code>list == NULL</code> je obrana navíc.)</li><li><b>Kandidát</b> = první položka: <code>titem *max = list-&gt;head;</code></li><li><b>Průchod celým seznamem:</b> <code>for (titem *it = list-&gt;head; it != NULL; it = it-&gt;next)</code>. Podmínka je <code>it != NULL</code>, aby se zpracovala i poslední položka.</li><li><b>„Při shodě nejdál v pořadí“</b> = <code>&gt;=</code>: pozdější položka se stejným platem kandidáta přepíše.</li><li><b>Kontrola</b> pay {5, 9, 9}: max → 5 → 9 (druhá) → 9 (třetí, protože &gt;=) ✓. Prázdný → NULL ✓.</li></ol><div class="box past"><div class="lbl">Typická chyba</div><code>while (it-&gt;next != NULL)</code> vynechá poslední položku. Je-li maximum na konci, funkce vrátí špatnou položku.</div><div class="box postup"><div class="lbl">Na papíře za plné body</div>Za tuhle úlohu je 10 bodů a body jdou zvlášť za: NULL u prázdného seznamu, správný průchod do konce, správný přístup k datům (-&gt; vs .) a &gt;= podle zadání. Ať je každá z těch věcí v kódu vidět.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_07_seznam.html#f1">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="zk-2024-25-1-6">
+  <div class="ahead"><span class="anum">Úloha 6</span><b>Ukazatel na prvek matice v 1D poli</b><span class="badge">6 b</span><a class="badge src" href="kapitoly/IZP_04_ukazatele.html">kap. 4 · Ukazatele</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Vrátit se má <b>ukazatel</b>, ne hodnota. Index po řádcích <code>row * n + col</code>.</div>
+  <div class="ftask">Matice n×n je uložená po řádcích v 1D poli. Vrať <b>ukazatel</b> na prvek na pozici row, col.</div><pre class="code"><code><span class="ht">int</span> *<span class="hf">printMatrixValue</span>(<span class="ht">int</span> *matrix, <span class="ht">int</span> row, <span class="ht">int</span> col, <span class="ht">int</span> n)
+{
+    <span class="hk">return</span> <span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">int</span> *<span class="hf">printMatrixValue</span>(<span class="ht">int</span> *matrix, <span class="ht">int</span> row, <span class="ht">int</span> col, <span class="ht">int</span> n)
+{
+    <span class="hk">return</span> <mark>matrix + row * n + col</mark>;
+}</code></pre><ol class="kroky"><li><b>Uložení po řádcích:</b> řádek 0 zabírá indexy 0 … n − 1, řádek 1 indexy n … 2n − 1, řádek <code>row</code> začíná na <code>row * n</code>.</li><li><b>Sloupec</b> je posun v rámci řádku: index <code>row * n + col</code>.</li><li><b>Vrátit se má ukazatel</b>, ne hodnota. Aritmetika ukazatelů: <code>matrix + row * n + col</code> (ekvivalentně <code>&amp;matrix[row * n + col]</code>).</li><li><b>Kontrola:</b> n = 3, prvek [2][1] → 2·3 + 1 = 7. Matice 3×3 má indexy 0–8, [2][1] je osmý prvek ✓.</li></ol><div class="box past"><div class="lbl">Typická chyba</div><code>matrix[row * n + col]</code> vrátí hodnotu (int), ne ukazatel. A <code>col * n + row</code> by bylo uložení po sloupcích.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_04_ukazatele.html#f2">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="zk-2024-25-1-7">
+  <div class="ahead"><span class="anum">Úloha 7</span><b>Jednotkový test pro sum_ones</b><span class="badge">4 b</span><a class="badge src" href="kapitoly/IZP_09_testovani_ladeni.html">kap. 9 · Testování a ladění</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Jednotkový test podle specifikace (v přepisu tohoto termínu je zadání stejného typu jako 2025/26). Ověření porovnáním s očekávanou hodnotou, bez if.</div>
+  <div class="ftask"><code>sum_ones(arr, n)</code> vrací počet jedniček v prvních n prvcích, pro n ≤ 0 záporné číslo. Napiš test, který využije pole <code>data</code>. Nesmíš použít <code>if</code> ani <code>? :</code>. Každá kontrola vypíše 1 (prošla), nebo 0, případně použij <code>assert</code>.</div><pre class="code"><code><span class="ht">int</span> <span class="hf">main</span>(<span class="ht">void</span>)
+{
+    <span class="ht">int</span> data[] = { <span class="hn">0</span>, <span class="hn">1</span>, <span class="hn">2</span>, <span class="hn">1</span> };
+<span class="blankbox area">    // sem doplň kód</span>
+    <span class="hk">return</span> <span class="hn">0</span>;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">int</span> <span class="hf">main</span>(<span class="ht">void</span>)
+{
+    <span class="ht">int</span> data[] = { <span class="hn">0</span>, <span class="hn">1</span>, <span class="hn">2</span>, <span class="hn">1</span> };
+<mark>    <span class="hf">printf</span>(<span class="hs">"%d\n"</span>, <span class="hf">sum_ones</span>(data, <span class="hn">4</span>) == <span class="hn">2</span>);
+    <span class="hf">printf</span>(<span class="hs">"%d\n"</span>, <span class="hf">sum_ones</span>(data, <span class="hn">0</span>) &lt; <span class="hn">0</span>);</mark>
+    <span class="hk">return</span> <span class="hn">0</span>;
+}</code></pre><div class="fexpl">Hlavní kontrola: <code>sum_ones(data, 4) == 2</code>. Druhý řádek ověřuje větev specifikace pro n ≤ 0.</div><ol class="kroky"><li><b>Ze specifikace vyčti očekávání.</b> V poli {0, 1, 2, 1} jsou dvě jedničky, takže <code>sum_ones(data, 4)</code> má vrátit 2.</li><li><b>Ověření bez if:</b> porovnání je výraz s hodnotou 0/1, vypiš ho: <code>printf("%d\n", sum_ones(data, 4) == 2);</code> Vypíše 1, když test prošel.</li><li><b>Druhá větev specifikace:</b> pro n ≤ 0 má funkce vrátit záporné číslo: <code>sum_ones(data, 0) &lt; 0</code>.</li><li><b>Struktura testu:</b> příprava (pole data, už je dané), provedení (volání), ověření (porovnání s očekávaným). Úklid tu není potřeba.</li></ol><div class="box past"><div class="lbl">Typická chyba</div><code>printf("%d", sum_ones(data, 4));</code> jen vypíše výsledek a nic neověří. Test bez očekávané hodnoty není test.</div><div class="box postup"><div class="lbl">Na papíře za plné body</div>Uveď, co testuješ a proč: „data mají dvě jedničky a jednu dvojku, takže chybná verze sčítající hodnoty vrátí 4 místo 2“. Zdůvodnění vstupu bývá bodované.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_09_testovani_ladeni.html#f1">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="zk-2024-25-1-8">
+  <div class="ahead"><span class="anum">Úloha 8</span><b>Postup ladění: seřaď aktivity</b><span class="badge">6 b</span><a class="badge src" href="kapitoly/IZP_09_testovani_ladeni.html">kap. 9 · Testování a ladění</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Postup ověření správnosti, stejný typ jako v ukázce.</div>
+  <div class="ftask">Program jednoprůchodově zpracovává textové položky ze standardního vstupu, dekóduje je, ověřuje validitu a vypisuje metriky (počet položek, validních, nevalidních). <b>Očekáváš, že je program správný.</b></div><ul class="olist2"><li>Spustím program pomocí nástroje valgrind</li><li>Spustím debugger s daným programem</li><li>Připravím jednoduchý testovací vstup</li><li>Budu sledovat výstup programu</li><li>Přeložím program s parametrem -g</li><li>Spustím program na příkazové řádce</li><li>Nastavím přesměrování vstupu programu ze souboru</li><li>Do programu přidám příkazy s ladicím výstupem</li><li>Krokuji program a sleduji vnitřní proměnné</li><li>Připravím složitý testovací vstup</li><li>Spustím program na příkazové řádce (2. řádek nabídky)</li><li>Opravím nalezenou chybu v programu</li></ul>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové pořadí</div><ol class="kroky"><li>Připravím jednoduchý testovací vstup</li><li>Nastavím přesměrování vstupu programu ze souboru</li><li>Spustím program na příkazové řádce</li><li>Budu sledovat výstup programu</li><li>Připravím složitý testovací vstup</li><li>Nastavím přesměrování vstupu programu ze souboru</li><li>Spustím program na příkazové řádce (2. řádek nabídky)</li><li>Budu sledovat výstup programu</li><li>Spustím program pomocí nástroje valgrind</li></ol><div class="fexpl">Oficiální řešení není zveřejněné, studenti v přepisech uvádějí různé varianty. Klíč k bodům je logika: <b>ověřuji správný program</b>, takže potřebuji vstupy se známým výsledkem, spuštění s přesměrováním a kontrolu výstupu, nejdřív jednoduchý, pak složitý vstup, a nakonec valgrind na chyby paměti. Debugger, <code>-g</code>, krokování, ladicí výpisy a oprava chyby jsou zbytečné, dokud žádný test neselže. Pokud bys přeložení zařadil, dej ho před první spuštění.</div><div class="box postup"><div class="lbl">Na papíře za plné body</div>Ke každé vybrané aktivitě krátké „proč“ (vyvolat chybu, pozorovat, ověřit). Zbytečné aktivity vynech, za každou navíc se strhává.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_09_testovani_ladeni.html#procvic">Seřadit interaktivně →</a></div>
+</div>
+</section>
+<section id="zk-2024-25-2">
+  <h2><span class="num">04</span>Zkouška 2024/25, 2. termín</h2>
+  <p class="muted">Podle přepisů studentů. U úlohy 2 a 6 se přesné znění nedochovalo, uvedená verze je jednoznačná varianta stejného typu.</p>
+  <div class="toc"><a href="#zk-2024-25-2-1">1</a><a href="#zk-2024-25-2-2">2</a><a href="#zk-2024-25-2-3">3</a><a href="#zk-2024-25-2-4">4</a><a href="#zk-2024-25-2-5">5</a><a href="#zk-2024-25-2-6">6</a><a href="#zk-2024-25-2-7">7</a><a href="#zk-2024-25-2-8">8</a><a class="go" href="IZP_trenazer_zkousky.html#banka">celé na čas v trenažéru →</a></div>
+  <div class="atask" id="zk-2024-25-2-1">
+  <div class="ahead"><span class="anum">Úloha 1</span><b>days_elapsed</b><span class="badge">6 b</span><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Pořadí dne v roce: meze cyklu přes uplynulé měsíce a přestupný den jen po únoru. Bez if: porovnání má hodnotu 0/1.</div>
+  <div class="ftask">Vrať pořadí dne v roce (1. 1. → 1, 31. 12. přestupného roku → 366). Funkce <code>is_leap</code> už existuje.</div><pre class="code"><code><span class="ht">int</span> <span class="hf">days_elapsed</span>(<span class="ht">int</span> year, <span class="ht">int</span> month, <span class="ht">int</span> day) {
+    <span class="ht">int</span> dom[<span class="hn">12</span>] = {<span class="hn">31</span>,<span class="hn">28</span>,<span class="hn">31</span>,<span class="hn">30</span>,<span class="hn">31</span>,<span class="hn">30</span>,<span class="hn">31</span>,<span class="hn">31</span>,<span class="hn">30</span>,<span class="hn">31</span>,<span class="hn">30</span>,<span class="hn">31</span>};
+    <span class="ht">int</span> elapsed = <span class="hn">0</span>;
+    <span class="hk">for</span> (<span class="ht">int</span> m = <span class="hn">0</span>; <span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>)
+        elapsed += dom[m];
+    <span class="hk">return</span> <span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">int</span> <span class="hf">days_elapsed</span>(<span class="ht">int</span> year, <span class="ht">int</span> month, <span class="ht">int</span> day) {
+    <span class="ht">int</span> dom[<span class="hn">12</span>] = {<span class="hn">31</span>,<span class="hn">28</span>,<span class="hn">31</span>,<span class="hn">30</span>,<span class="hn">31</span>,<span class="hn">30</span>,<span class="hn">31</span>,<span class="hn">31</span>,<span class="hn">30</span>,<span class="hn">31</span>,<span class="hn">30</span>,<span class="hn">31</span>};
+    <span class="ht">int</span> elapsed = <span class="hn">0</span>;
+    <span class="hk">for</span> (<span class="ht">int</span> m = <span class="hn">0</span>; <mark>m &lt; month - <span class="hn">1</span>; m++</mark>)
+        elapsed += dom[m];
+    <span class="hk">return</span> <mark>elapsed + day + (month &gt; <span class="hn">2</span> &amp;&amp; <span class="hf">is_leap</span>(year))</mark>;
+}</code></pre><ol class="kroky"><li><b>Smysl cyklu:</b> sečíst délky všech <b>celých</b> měsíců před aktuálním. Pro březen (month = 3) to jsou leden a únor, indexy 0 a 1.</li><li><b>Meze:</b> pole je od 0, měsíc od 1. Měsíců před <code>month</code> je <code>month - 1</code>, tedy <code>m &lt; month - 1</code>, krok <code>m++</code>.</li><li><b>Návratová hodnota:</b> k uplynulým měsícům přičti den v aktuálním měsíci: <code>elapsed + day</code>.</li><li><b>Přestupný rok:</b> tabulka má únor 28. Den navíc se počítá jen, když už únor celý uplynul (<code>month &gt; 2</code>) a rok je přestupný. Porovnání je 0/1, takže <code>+ (month &gt; 2 &amp;&amp; is_leap(year))</code> přičte 1 nebo 0 bez if.</li><li><b>Kontrola:</b> 1. 1. → cyklus neproběhne, 0 + 1 + 0 = 1 ✓. 31. 12. 2024 → 334 + 31 + 1 = 366 ✓. 29. 2. 2024 → 31 + 29 + 0 = 60 ✓ (únor ještě neskončil).</li></ol><div class="box past"><div class="lbl">Typická chyba</div><code>m &lt;= month</code> nebo <code>m &lt; month</code> přičte i aktuální měsíc celý. A <code>+ is_leap(year)</code> bez podmínky na měsíc posune i lednová data o den.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#f6">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="zk-2024-25-2-2">
+  <div class="ahead"><span class="anum">Úloha 2</span><b>arrayCut: vyjmutí úseku</b><span class="badge">8 b</span><a class="badge src" href="kapitoly/IZP_03_pole.html">kap. 3 · Pole: vkládání, mazání, posuny</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Vyjmout úsek do druhého pole a díru zacelit posunem doleva (zepředu).</div>
+  <div class="ftask">Z <code>arr1</code> (len1 prvků) vyjmi <code>len2</code> prvků od indexu <code>idx</code> na začátek <code>arr2</code> a zbytek <code>arr1</code> posuň doleva, aby nevznikla díra. Platí <code>idx + len2 ≤ len1</code>. <span class="muted">Přepis zadání od studentů je nepřesný, tady je jednoznačná verze.</span></div><pre class="code"><code><span class="ht">void</span> <span class="hf">arrayCut</span>(<span class="ht">int</span> arr1[], <span class="ht">unsigned</span> len1, <span class="ht">int</span> arr2[], <span class="ht">unsigned</span> len2, <span class="ht">unsigned</span> idx)
+{
+    <span class="hk">for</span> (<span class="ht">unsigned</span> i = <span class="hn">0</span>; <span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>; i++)
+        arr2[<span class="blankbox">&nbsp;&nbsp;&nbsp;</span>] = arr1[<span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>];
+    <span class="hk">for</span> (<span class="ht">unsigned</span> i = idx; <span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>; i++)
+        arr1[<span class="blankbox">&nbsp;&nbsp;&nbsp;</span>] = arr1[<span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>];
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">void</span> <span class="hf">arrayCut</span>(<span class="ht">int</span> arr1[], <span class="ht">unsigned</span> len1, <span class="ht">int</span> arr2[], <span class="ht">unsigned</span> len2, <span class="ht">unsigned</span> idx)
+{
+    <span class="hk">for</span> (<span class="ht">unsigned</span> i = <span class="hn">0</span>; <mark>i &lt; len2</mark>; i++)
+        arr2[<mark>i</mark>] = arr1[<mark>idx + i</mark>];
+    <span class="hk">for</span> (<span class="ht">unsigned</span> i = idx; <mark>i + len2 &lt; len1</mark>; i++)
+        arr1[<mark>i</mark>] = arr1[<mark>i + len2</mark>];
+}</code></pre><ol class="kroky"><li><b>Dvě fáze:</b> (1) zkopíruj úsek do arr2, (2) zacel díru posunem zbytku doleva.</li><li><b>Fáze 1:</b> i je index v arr2, běží 0 … len2 − 1: podmínka <code>i &lt; len2</code>, <code>arr2[i] = arr1[idx + i]</code>.</li><li><b>Fáze 2:</b> posun doleva jde zepředu. Na místo i přijde prvek z <code>i + len2</code>. Kopíruje se, dokud zdroj leží v poli: <code>i + len2 &lt; len1</code>.</li><li><b>Proč ne i &lt; len1 - len2:</b> u unsigned je to tady bezpečné (len2 ≤ len1), ale tvar se zdrojem v podmínce ukazuje, co hlídáš.</li><li><b>Trasování</b> {1, 2, 3, 4, 5, 6}, len2 = 2, idx = 1: arr2 = {2, 3}; posun: a[1] = a[3] = 4, a[2] = 5, a[3] = 6 → {1, 4, 5, 6} ✓.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Pořadí fází obráceně (nejdřív posun, pak kopie): do arr2 se zkopírují už posunuté prvky {4, 5} místo vyjmutých {2, 3}.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_03_pole.html#f3">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="zk-2024-25-2-3">
+  <div class="ahead"><span class="anum">Úloha 3</span><b>Obě diagonály, průsečík jednou</b><span class="badge">8 b</span><a class="badge src" href="kapitoly/IZP_05_struktury_matice.html">kap. 5 · Struktury a matice</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Obě diagonály, průsečík jednou. Rozhoduje podmínka „v řádku je jen jeden prvek“: <code>i == n - 1 - i</code>.</div>
+  <div class="ftask">Vypiš prvky hlavní i vedlejší diagonály po řádcích zleva doprava; průsečík jen jednou. Doplň podmínku, kdy je v řádku jen jeden prvek.</div><pre class="code"><code><span class="ht">void</span> <span class="hf">printMainSideDiag</span>(<span class="ht">int</span> n, <span class="ht">int</span> array[n][n])
+{
+    <span class="hk">for</span> (<span class="ht">int</span> i = <span class="hn">0</span>; i &lt; n; i++) {
+        <span class="hk">if</span> (<span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>)
+            <span class="hf">printf</span>(<span class="hs">"%d \n"</span>, array[i][i]);
+        <span class="hk">else</span>
+            <span class="hf">printf</span>(<span class="hs">"%d %d \n"</span>, array[i][i &lt; n/<span class="hn">2</span> ? i : n-i-<span class="hn">1</span>],
+                               array[i][i &lt; n/<span class="hn">2</span> ? n-i-<span class="hn">1</span> : i]);
+    }
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">void</span> <span class="hf">printMainSideDiag</span>(<span class="ht">int</span> n, <span class="ht">int</span> array[n][n])
+{
+    <span class="hk">for</span> (<span class="ht">int</span> i = <span class="hn">0</span>; i &lt; n; i++) {
+        <span class="hk">if</span> (<mark>i == n - <span class="hn">1</span> - i</mark>)
+            <span class="hf">printf</span>(<span class="hs">"%d \n"</span>, array[i][i]);
+        <span class="hk">else</span>
+            <span class="hf">printf</span>(<span class="hs">"%d %d \n"</span>, array[i][i &lt; n/<span class="hn">2</span> ? i : n-i-<span class="hn">1</span>],
+                               array[i][i &lt; n/<span class="hn">2</span> ? n-i-<span class="hn">1</span> : i]);
+    }
+}</code></pre><ol class="kroky"><li><b>V každém řádku</b> leží dva diagonální prvky: <code>[i][i]</code> a <code>[i][n-1-i]</code>.</li><li><b>Splývají</b>, když jsou ve stejném sloupci: <code>i == n - 1 - i</code>. To nastane jen pro lichá n v prostředním řádku.</li><li><b>Ternární operátory</b> ve výpisu jen zařídí pořadí zleva doprava (v horní polovině je hlavní diagonála vlevo, v dolní vpravo).</li><li><b>Kontrola</b> 3×3 (1…9): řádek 0 → 1 3, řádek 1 → i == 1 == 3 − 1 − 1 → jen 5, řádek 2 → 7 9 ✓.</li></ol><div class="box past"><div class="lbl">Typická chyba</div><code>i == n / 2</code> funguje jen pro lichá n. Pro n = 4 je n / 2 = 2 a v řádku 2 by se vypsal jen jeden ze dvou různých prvků.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_05_struktury_matice.html#f3">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="zk-2024-25-2-4">
+  <div class="ahead"><span class="anum">Úloha 4</span><b>Střídání závorek ([{}])</b><span class="badge">6 b</span><a class="badge src" href="kapitoly/IZP_06_rekurze.html">kap. 6 · Rekurze</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Rekurze se závorkami, typ se cyklicky střídá. Typ musí být parametr (lokální v každé úrovni), aby zavírací závorka seděla.</div>
+  <div class="ftask">Přímou rekurzí vypiš páry závorek, typ se střídá ( [ { ( … n = 3 → <code>([{}])</code>, n = 6 → <code>([{([{}])}])</code>.</div><pre class="code"><code><span class="ht">void</span> <span class="hf">rekzav</span>(<span class="ht">unsigned</span> n, <span class="ht">int</span> typ)
+{
+    <span class="hk">const</span> <span class="ht">char</span> otev[] = <span class="hs">"([{"</span>;
+    <span class="hk">const</span> <span class="ht">char</span> zav[] = <span class="hs">")]}"</span>;
+<span class="blankbox area">    // sem doplň kód</span>
+}
+
+<span class="ht">void</span> <span class="hf">zavorky</span>(<span class="ht">unsigned</span> n)
+{
+    <span class="hf">rekzav</span>(n, <span class="hn">0</span>);
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">void</span> <span class="hf">rekzav</span>(<span class="ht">unsigned</span> n, <span class="ht">int</span> typ)
+{
+    <span class="hk">const</span> <span class="ht">char</span> otev[] = <span class="hs">"([{"</span>;
+    <span class="hk">const</span> <span class="ht">char</span> zav[] = <span class="hs">")]}"</span>;
+<mark>    <span class="hk">if</span> (n == <span class="hn">0</span>)
+        <span class="hk">return</span>;
+    <span class="hf">putchar</span>(otev[typ]);
+    <span class="hf">rekzav</span>(n - <span class="hn">1</span>, (typ + <span class="hn">1</span>) % <span class="hn">3</span>);
+    <span class="hf">putchar</span>(zav[typ]);</mark>
+}
+
+<span class="ht">void</span> <span class="hf">zavorky</span>(<span class="ht">unsigned</span> n)
+{
+    <span class="hf">rekzav</span>(n, <span class="hn">0</span>);
+}</code></pre><ol class="kroky"><li><b>Kostra jako zavorky:</b> otevírací, rekurze pro n − 1, zavírací.</li><li><b>Typ závorky</b> je index do řetězců <code>otev</code> a <code>zav</code>. Další úroveň má typ o jeden vyšší, cyklicky: <code>(typ + 1) % 3</code>.</li><li><b>Zavírací závorka stejného typu</b> jako otevírací v téže úrovni: lokální proměnná <code>typ</code> se během rekurze nemění, takže <code>zav[typ]</code> po návratu sedí.</li><li><b>Trasování n = 3:</b> ( → [ → { → n = 0 → } → ] → ) = ([{}]) ✓.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Globální čítač typu místo parametru: zavírací závorky pak dostanou špatný typ, protože se čítač mezitím změnil.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_06_rekurze.html#f4">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="zk-2024-25-2-5">
+  <div class="ahead"><span class="anum">Úloha 5</span><b>listIsValid</b><span class="badge">10 b</span><a class="badge src" href="kapitoly/IZP_07_seznam.html">kap. 7 · Dynamická paměť a vázaný seznam</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> „Všechna data validní“ = hledej první nevalidní a vrať false. Interval roků uzavřený, první písmeno A–Z.</div>
+  <div class="ftask">Data jsou validní, když každé jméno začíná velkým písmenem anglické abecedy a rok je v intervalu ⟨1800, this_year⟩. Vrať true, když jsou validní všechna data (prázdný seznam je validní). <span class="muted">Zadání je z přepisu, přesné znění neověřeno.</span></div><pre class="code"><code><span class="hk">typedef</span> <span class="hk">struct</span> {
+    <span class="ht">char</span> name[<span class="hn">52</span>];
+    <span class="ht">int</span> year;
+} <span class="ht">tdata</span>;
+<span class="hk">typedef</span> <span class="hk">struct</span> item <span class="ht">titem</span>;
+<span class="hk">struct</span> item {
+    <span class="ht">tdata</span> data;
+    <span class="ht">titem</span> *next;
+};
+<span class="hk">typedef</span> <span class="hk">struct</span> {
+    <span class="ht">titem</span> *head;
+    <span class="ht">titem</span> *tail;
+} <span class="ht">tlist</span>;
+
+<span class="ht">bool</span> <span class="hf">listIsValid</span>(<span class="ht">tlist</span> *list, <span class="ht">int</span> this_year)
+{
+<span class="blankbox area">    // sem doplň kód</span>
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="hk">typedef</span> <span class="hk">struct</span> {
+    <span class="ht">char</span> name[<span class="hn">52</span>];
+    <span class="ht">int</span> year;
+} <span class="ht">tdata</span>;
+<span class="hk">typedef</span> <span class="hk">struct</span> item <span class="ht">titem</span>;
+<span class="hk">struct</span> item {
+    <span class="ht">tdata</span> data;
+    <span class="ht">titem</span> *next;
+};
+<span class="hk">typedef</span> <span class="hk">struct</span> {
+    <span class="ht">titem</span> *head;
+    <span class="ht">titem</span> *tail;
+} <span class="ht">tlist</span>;
+
+<span class="ht">bool</span> <span class="hf">listIsValid</span>(<span class="ht">tlist</span> *list, <span class="ht">int</span> this_year)
+{
+<mark>    <span class="hk">for</span> (<span class="ht">titem</span> *it = list-&gt;head; it != <span class="hn">NULL</span>; it = it-&gt;next) {
+        <span class="ht">char</span> c = it-&gt;data.name[<span class="hn">0</span>];
+        <span class="hk">if</span> (!(c &gt;= <span class="hs">'A'</span> &amp;&amp; c &lt;= <span class="hs">'Z'</span>))
+            <span class="hk">return</span> <span class="hn">false</span>;
+        <span class="hk">if</span> (it-&gt;data.year &lt; <span class="hn">1800</span> || it-&gt;data.year &gt; this_year)
+            <span class="hk">return</span> <span class="hn">false</span>;
+    }
+    <span class="hk">return</span> <span class="hn">true</span>;</mark>
+}</code></pre><ol class="kroky"><li><b>„Všechna data validní“</b> = hledej první nevalidní položku a vrať false. Po projití všech true.</li><li><b>Velké písmeno:</b> první znak <code>it-&gt;data.name[0]</code> v rozsahu <code>'A'</code>…<code>'Z'</code> (nebo <code>isupper</code>, ale to závisí na locale; anglická abeceda je jistější rozsahem).</li><li><b>Rok mimo ⟨1800, this_year⟩:</b> <code>year &lt; 1800 || year &gt; this_year</code>. Uzavřený interval: meze samy jsou validní.</li><li><b>Prázdný seznam</b> → cyklus neproběhne → true ✓.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Negace intervalu přes &amp;&amp; (<code>year &lt; 1800 &amp;&amp; year &gt; this_year</code>) nikdy neplatí. Negace „a zároveň“ je „nebo“.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_07_seznam.html#f3">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="zk-2024-25-2-6">
+  <div class="ahead"><span class="anum">Úloha 6</span><b>Hodnoty proměnných po řádcích (varianta)</b><span class="badge">6 b</span><a class="badge src" href="kapitoly/IZP_04_ukazatele.html">kap. 4 · Ukazatele</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Hodnoty proměnných po řádcích. Ukazatele, <code>*p++</code>, <code>&lt;&lt;</code>. Přesný kód se nedochoval, tady je rovnocenná varianta.</div>
+  <p class="muted" style="font-size:14.5px">Přesné zadání tohoto termínu se v přepisech nedochovalo (ukazatele, <code>&lt;&lt;</code>, float). Tahle varianta procvičuje totéž.</p><div class="ftask">Určete hodnoty po provedení označených řádků.</div><pre class="code"><code><span class="ht">int</span> a[<span class="hn">4</span>] = {<span class="hn">3</span>, <span class="hn">8</span>, <span class="hn">1</span>, <span class="hn">6</span>};
+<span class="ht">int</span> *p = a + <span class="hn">1</span>;
+<span class="ht">int</span> x = *p++;      <span class="hc">// x = ?, p -&gt; ?</span>
+*p += <span class="hn">4</span>;           <span class="hc">// a = ?</span>
+x = p[<span class="hn">1</span>] - *a;     <span class="hc">// x = ?</span>
+p = &amp;x;
+*p &lt;&lt;= <span class="hn">2</span>;          <span class="hc">// x = ?</span></code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Start:</b> <code>p = a + 1</code> ukazuje na a[1] (hodnota 8).</li><li><b>x = *p++</b>: postfixový ++ se váže na p, ne na *p. Přečte se <code>*p</code> = 8 a teprve pak se p posune. <b>x = 8, p → a[2]</b>.</li><li><b>*p += 4</b>: a[2] = 1 + 4 → <b>a = {3, 8, 5, 6}</b>.</li><li><b>x = p[1] - *a</b>: <code>p[1]</code> = *(p + 1) = a[3] = 6, <code>*a</code> = a[0] = 3 → <b>x = 3</b>.</li><li><b>*p &lt;&lt;= 2</b> po <code>p = &amp;x</code>: x = 3 · 4 → <b>x = 12</b>.</li></ol><div class="box past"><div class="lbl">Typická chyba</div><code>*p++</code> čtené jako „zvětši hodnotu“: to by bylo <code>(*p)++</code>.</div></div></details>
+  <div class="arow"><a class="try" href="IZP_trenazer_zkousky.html#dril">Procvičit v trenažéru →</a></div>
+</div>
+<div class="atask" id="zk-2024-25-2-7">
+  <div class="ahead"><span class="anum">Úloha 7</span><b>Rodné číslo s kontrolou znaků</b><span class="badge">4 b</span><a class="badge src" href="kapitoly/IZP_02_funkce_retezce.html">kap. 2 · Funkce, řetězce a znaky</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Převod rodného čísla s ohlášením neočekávaného znaku. Body za <code>!isdigit</code>, Hornerovo skládání a zápis přes <code>*result</code>.</div>
+  <div class="ftask">Lomítko přeskoč. Na jiném nečíselném znaku vrať <code>false</code>. Při úspěchu zapiš číslo přes <code>result</code> a vrať <code>true</code>.</div><pre class="code"><code><span class="ht">bool</span> <span class="hf">get_birth_number</span>(<span class="hk">const</span> <span class="ht">char</span> *s, <span class="ht">uint64_t</span> *result)
+{
+    <span class="ht">uint64_t</span> bnum = <span class="hn">0</span>;
+    <span class="hk">for</span> (<span class="ht">int</span> i = <span class="hn">0</span>; s[i] != <span class="hs">'\0'</span>; i++) {
+        <span class="hk">if</span> (s[i] == <span class="hs">'/'</span>) <span class="hk">continue</span>;
+        <span class="hk">if</span> (<span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>)
+            <span class="hk">return</span> <span class="hn">false</span>;
+        bnum = <span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>;
+    }
+    <span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>;
+    <span class="hk">return</span> <span class="hn">true</span>;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">bool</span> <span class="hf">get_birth_number</span>(<span class="hk">const</span> <span class="ht">char</span> *s, <span class="ht">uint64_t</span> *result)
+{
+    <span class="ht">uint64_t</span> bnum = <span class="hn">0</span>;
+    <span class="hk">for</span> (<span class="ht">int</span> i = <span class="hn">0</span>; s[i] != <span class="hs">'\0'</span>; i++) {
+        <span class="hk">if</span> (s[i] == <span class="hs">'/'</span>) <span class="hk">continue</span>;
+        <span class="hk">if</span> (<mark>!<span class="hf">isdigit</span>(s[i])</mark>)
+            <span class="hk">return</span> <span class="hn">false</span>;
+        bnum = <mark>bnum * <span class="hn">10</span> + (s[i] - <span class="hs">'0'</span>)</mark>;
+    }
+    <mark>*result = bnum</mark>;
+    <span class="hk">return</span> <span class="hn">true</span>;
+}</code></pre><ol class="kroky"><li><b>Lomítko</b> už ošetřuje předtištěný <code>continue</code>.</li><li><b>Neočekávaný znak:</b> všechno, co není číslice, ukončí funkci s false: <code>if (!isdigit(s[i])) return false;</code>.</li><li><b>Skládání čísla:</b> <code>bnum = bnum * 10 + (s[i] - '0')</code>, typ <code>uint64_t</code>, protože desetimístné rodné číslo se do 32bitového int nevejde.</li><li><b>Výstup přes ukazatel:</b> volající dostane číslo přes parametr <code>result</code>, proto <code>*result = bnum</code> (zápis na adresu), až po projití celého řetězce.</li><li><b>Kontrola:</b> "010101/1234" → 0101011234, true. "0101a1/1234" → false a <code>*result</code> se nezměnil.</li></ol><div class="box past"><div class="lbl">Typická chyba</div><code>result = bnum;</code> přepíše jen lokální kopii ukazatele a volající nic nedostane. Hvězdička před <code>result</code> je to, za co jsou body.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_02_funkce_retezce.html#f4">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="zk-2024-25-2-8">
+  <div class="ahead"><span class="anum">Úloha 8</span><b>Postup ladění: seřaď aktivity</b><span class="badge">6 b</span><a class="badge src" href="kapitoly/IZP_09_testovani_ladeni.html">kap. 9 · Testování a ladění</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Postup ověření správnosti kódu, stejný typ jako v ukázce.</div>
+  <div class="ftask">Program jednoprůchodově zpracovává textové položky ze standardního vstupu, dekóduje je, ověřuje validitu a vypisuje metriky (počet položek, validních, nevalidních). <b>Očekáváš, že je program správný.</b></div><ul class="olist2"><li>Spustím program pomocí nástroje valgrind</li><li>Spustím debugger s daným programem</li><li>Připravím jednoduchý testovací vstup</li><li>Budu sledovat výstup programu</li><li>Přeložím program s parametrem -g</li><li>Spustím program na příkazové řádce</li><li>Nastavím přesměrování vstupu programu ze souboru</li><li>Do programu přidám příkazy s ladicím výstupem</li><li>Krokuji program a sleduji vnitřní proměnné</li><li>Připravím složitý testovací vstup</li><li>Spustím program na příkazové řádce (2. řádek nabídky)</li><li>Opravím nalezenou chybu v programu</li></ul>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové pořadí</div><ol class="kroky"><li>Připravím jednoduchý testovací vstup</li><li>Nastavím přesměrování vstupu programu ze souboru</li><li>Spustím program na příkazové řádce</li><li>Budu sledovat výstup programu</li><li>Připravím složitý testovací vstup</li><li>Nastavím přesměrování vstupu programu ze souboru</li><li>Spustím program na příkazové řádce (2. řádek nabídky)</li><li>Budu sledovat výstup programu</li><li>Spustím program pomocí nástroje valgrind</li></ol><div class="fexpl">Oficiální řešení není zveřejněné, studenti v přepisech uvádějí různé varianty. Klíč k bodům je logika: <b>ověřuji správný program</b>, takže potřebuji vstupy se známým výsledkem, spuštění s přesměrováním a kontrolu výstupu, nejdřív jednoduchý, pak složitý vstup, a nakonec valgrind na chyby paměti. Debugger, <code>-g</code>, krokování, ladicí výpisy a oprava chyby jsou zbytečné, dokud žádný test neselže. Pokud bys přeložení zařadil, dej ho před první spuštění.</div><div class="box postup"><div class="lbl">Na papíře za plné body</div>Ke každé vybrané aktivitě krátké „proč“ (vyvolat chybu, pozorovat, ověřit). Zbytečné aktivity vynech, za každou navíc se strhává.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_09_testovani_ladeni.html#procvic">Seřadit interaktivně →</a></div>
+</div>
+</section>
+<section id="zk-2025-26-1">
+  <h2><span class="num">05</span>Zkouška 2025/26, 1. termín (15. 1. 2026)</h2>
+  <p class="muted">Podle přepisu se zadáním i řešením. Nejnovější termín, nejbližší tomu, co tě čeká.</p>
+  <div class="toc"><a href="#zk-2025-26-1-1">1</a><a href="#zk-2025-26-1-2">2</a><a href="#zk-2025-26-1-3">3</a><a href="#zk-2025-26-1-4">4</a><a href="#zk-2025-26-1-5">5</a><a href="#zk-2025-26-1-6">6</a><a href="#zk-2025-26-1-7">7</a><a href="#zk-2025-26-1-8">8</a><a class="go" href="IZP_trenazer_zkousky.html#banka">celé na čas v trenažéru →</a></div>
+  <div class="atask" id="zk-2025-26-1-1">
+  <div class="ahead"><span class="anum">Úloha 1</span><b>getTomorrow, dny 1–7</b><span class="badge">6 b</span><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Dny 1–7: <code>% 7</code> a <code>+ 1</code> až za modulem. Ve stejné úloze byl i včerejšek, viz další úloha.</div>
+  <div class="ftask">Pondělí = 1 až neděle = 7. Vrať hodnotu zítřka.</div><pre class="code"><code><span class="ht">int</span> <span class="hf">getTomorrow</span>(<span class="ht">int</span> today)
+{
+    <span class="hk">return</span> <span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">int</span> <span class="hf">getTomorrow</span>(<span class="ht">int</span> today)
+{
+    <span class="hk">return</span> <mark>today % <span class="hn">7</span> + <span class="hn">1</span></mark>;
+}</code></pre><ol class="kroky"><li><b>Převeď na kruh od nuly.</b> Modulo pracuje s hodnotami 0 až 6, dny jsou 1 až 7. Den <code>today</code> má v „nulovém“ číslování hodnotu <code>today - 1</code>.</li><li><b>Posuň o den dopředu:</b> <code>(today - 1) + 1 = today</code>, pak <code>% 7</code> zajistí přetočení: neděle (7) → 7 % 7 = 0.</li><li><b>Vrať se do 1–7:</b> přičti 1. Výsledek <code>today % 7 + 1</code>.</li><li><b>Kontrola krajů:</b> pondělí 1 → 1 % 7 + 1 = 2 ✓, sobota 6 → 7 ✓, neděle 7 → 0 + 1 = 1 ✓.</li></ol><div class="box past"><div class="lbl">Typická chyba</div><code>(today + 1) % 7</code>: pro sobotu (6) vrátí 0, a takový den neexistuje. Při číslování 1–7 se „+1“ dává až <b>za</b> modulo.</div><div class="box postup"><div class="lbl">Na papíře za plné body</div>Na zkoušce stačí výraz, ale napiš si vedle tabulku 1→2, 6→7, 7→1. Opravující vidí, že jsi ověřil kraje.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#f1">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="zk-2025-26-1-1b">
+  <div class="ahead"><span class="anum">Úloha 1</span><b>getYesterday, dny 1–7</b><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Druhá polovina úlohy 1: včerejšek bez ternárního operátoru. O jeden zpět = o 6 dopředu.</div>
+  <div class="ftask">Pondělí = 1 až neděle = 7. Vrať hodnotu včerejška. Bez ternárního operátoru.</div><pre class="code"><code><span class="ht">int</span> <span class="hf">getYesterday</span>(<span class="ht">int</span> today)
+{
+    <span class="hk">return</span> <span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">int</span> <span class="hf">getYesterday</span>(<span class="ht">int</span> today)
+{
+    <span class="hk">return</span> <mark>(today + <span class="hn">5</span>) % <span class="hn">7</span> + <span class="hn">1</span></mark>;
+}</code></pre><ol class="kroky"><li><b>Převeď na 0–6:</b> <code>today - 1</code>.</li><li><b>O jeden den zpět</b> je v kruhu délky 7 totéž co o 6 dopředu. Odčítání by v C dalo pro pondělí <code>-1 % 7 == -1</code>, proto přičítáme: <code>(today - 1 + 6) % 7</code>.</li><li><b>Zpět do 1–7:</b> <code>(today - 1 + 6) % 7 + 1 = (today + 5) % 7 + 1</code>.</li><li><b>Kontrola:</b> pondělí 1 → 6 % 7 + 1 = 7 (neděle) ✓, úterý 2 → 0 + 1 = 1 ✓, neděle 7 → 12 % 7 + 1 = 6 ✓.</li></ol><div class="box past"><div class="lbl">Typická chyba</div><code>(today - 2) % 7 + 1</code> vypadá logicky, ale pro pondělí dá <code>-1 % 7 + 1 = 0</code>. V C má zbytek znaménko dělence, záporný čitatel je vždycky past.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#f2">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="zk-2025-26-1-2">
+  <div class="ahead"><span class="anum">Úloha 2</span><b>swap_arrays</b><span class="badge">8 b</span><a class="badge src" href="kapitoly/IZP_03_pole.html">kap. 3 · Pole: vkládání, mazání, posuny</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Prohození úseků pomocí <code>swap</code>. Body za tělo swap (přes <code>*</code> a <code>tmp</code>) a předání adres <code>&amp;arr1[idx1 + i]</code>.</div>
+  <div class="ftask">Vyměň část <code>arr1</code> od <code>idx1</code> délky <code>len</code> s částí <code>arr2</code> od <code>idx2</code>. Doplň i tělo funkce <code>swap</code>.</div><pre class="code"><code><span class="ht">void</span> <span class="hf">swap</span>(<span class="ht">int</span> *first, <span class="ht">int</span> *second)
+{
+<span class="blankbox area">    // sem doplň kód</span>
+}
+
+<span class="ht">void</span> <span class="hf">swap_arrays</span>(<span class="ht">int</span> arr1[], <span class="ht">int</span> idx1, <span class="ht">int</span> arr2[], <span class="ht">int</span> idx2, <span class="ht">int</span> len)
+{
+    <span class="hk">for</span> (<span class="ht">int</span> i = <span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>)
+    {
+        <span class="hf">swap</span>(<span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>);
+    }
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">void</span> <span class="hf">swap</span>(<span class="ht">int</span> *first, <span class="ht">int</span> *second)
+{
+<mark>    <span class="ht">int</span> tmp = *first;
+    *first = *second;
+    *second = tmp;</mark>
+}
+
+<span class="ht">void</span> <span class="hf">swap_arrays</span>(<span class="ht">int</span> arr1[], <span class="ht">int</span> idx1, <span class="ht">int</span> arr2[], <span class="ht">int</span> idx2, <span class="ht">int</span> len)
+{
+    <span class="hk">for</span> (<span class="ht">int</span> i = <mark><span class="hn">0</span>; i &lt; len; i++</mark>)
+    {
+        <span class="hf">swap</span>(<mark>&amp;arr1[idx1 + i], &amp;arr2[idx2 + i]</mark>);
+    }
+}</code></pre><ol class="kroky"><li><b>swap mění hodnoty přes ukazatele:</b> <code>int tmp = *first; *first = *second; *second = tmp;</code> Bez <code>tmp</code> by se jedna hodnota ztratila.</li><li><b>Cyklus přes délku úseku:</b> <code>i = 0; i &lt; len; i++</code>. Indexy obou polí se počítají jako začátek + i.</li><li><b>Argumenty swap jsou adresy:</b> <code>&amp;arr1[idx1 + i]</code> a <code>&amp;arr2[idx2 + i]</code> (ekvivalentně <code>arr1 + idx1 + i</code>).</li><li><b>Příklad ze zkoušky:</b> arr1 = {1, 2, 3, 4, 5}, arr2 = {6, 7, 8}, idx1 = 3, idx2 = 1, len = 2 → arr1 = {1, 2, 3, 7, 8}, arr2 = {6, 4, 5} ✓.</li></ol><div class="box past"><div class="lbl">Typická chyba</div><code>swap(arr1[idx1 + i], arr2[idx2 + i])</code> předá hodnoty, ne adresy. Překladač ohlásí převod int na ukazatel, na papíře je to ztráta bodů.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_03_pole.html#f4">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="zk-2025-26-1-3">
+  <div class="ahead"><span class="anum">Úloha 3</span><b>posloupnost 0 až n</b><span class="badge">6 b</span><a class="badge src" href="kapitoly/IZP_06_rekurze.html">kap. 6 · Rekurze</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Vzestupný výpis s klesajícím parametrem: printf až <b>po</b> rekurzivním volání.</div>
+  <div class="ftask">Vypiš <code>0 1 … n</code> (čísla oddělená mezerou). Použij rekurzi.</div><pre class="code"><code><span class="ht">void</span> <span class="hf">posloupnost</span>(<span class="ht">unsigned</span> n)
+{
+<span class="blankbox area">    // sem doplň kód</span>
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">void</span> <span class="hf">posloupnost</span>(<span class="ht">unsigned</span> n)
+{
+<mark>    <span class="hk">if</span> (n &gt; <span class="hn">0</span>)
+        <span class="hf">posloupnost</span>(n - <span class="hn">1</span>);
+    <span class="hf">printf</span>(<span class="hs">"%u "</span>, n);</mark>
+}</code></pre><ol class="kroky"><li><b>Chceme vzestupně</b> 0 1 … n, ale parametr klesá. Číslo n tedy musí přijít na řadu <b>až po</b> všech menších.</li><li><b>Proto:</b> nejdřív rekurze <code>posloupnost(n - 1)</code> (vypíše 0 … n − 1), pak <code>printf("%u ", n)</code>.</li><li><b>Ukončení:</b> pro n = 0 se už nevolá dál (<code>if (n &gt; 0)</code>), ale nula se vypsat musí, proto je printf mimo if.</li><li><b>Pozor na unsigned:</b> volání <code>posloupnost(n - 1)</code> pro n = 0 by dalo 4294967295. Podmínka <code>n &gt; 0</code> to hlídá.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>printf před rekurzí vypíše n … 0, tedy obráceně. Typická zkoušková past.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_06_rekurze.html#f2">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="zk-2025-26-1-4">
+  <div class="ahead"><span class="anum">Úloha 4</span><b>Oprav chybu v binary_search</b><span class="badge">8 b</span><a class="badge src" href="kapitoly/IZP_08_vyhledavani_razeni.html">kap. 8 · Vyhledávání a řazení</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Oprava binárního vyhledávání: <code>lo &lt; hi</code> vynechá jednoprvkový interval, <code>lo = mid</code> se zacyklí.</div>
+  <div class="ftask">Funkce obsahuje dvě chyby. Oprav kód přímo v poli. Testy prozradí, pro jaké vstupy selhává.</div><pre class="code"><code><span class="ht">int</span> <span class="hf">binary_search</span>(<span class="ht">int</span> arr[], <span class="ht">int</span> len, <span class="ht">int</span> key)
+{
+    <span class="ht">int</span> lo = <span class="hn">0</span>, hi = len - <span class="hn">1</span>;
+    <span class="hk">while</span> (lo &lt; hi) {
+        <span class="ht">int</span> mid = (lo + hi) / <span class="hn">2</span>;
+        <span class="hk">if</span> (arr[mid] == key)
+            <span class="hk">return</span> mid;
+        <span class="hk">if</span> (arr[mid] &lt; key)
+            lo = mid;
+        <span class="hk">else</span>
+            hi = mid - <span class="hn">1</span>;
+    }
+    <span class="hk">return</span> -<span class="hn">1</span>;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><mark><span class="ht">int</span> <span class="hf">binary_search</span>(<span class="ht">int</span> arr[], <span class="ht">int</span> len, <span class="ht">int</span> key)
+{
+    <span class="ht">int</span> lo = <span class="hn">0</span>, hi = len - <span class="hn">1</span>;
+    <span class="hk">while</span> (lo &lt;= hi) {
+        <span class="ht">int</span> mid = (lo + hi) / <span class="hn">2</span>;
+        <span class="hk">if</span> (arr[mid] == key)
+            <span class="hk">return</span> mid;
+        <span class="hk">if</span> (arr[mid] &lt; key)
+            lo = mid + <span class="hn">1</span>;
+        <span class="hk">else</span>
+            hi = mid - <span class="hn">1</span>;
+    }
+    <span class="hk">return</span> -<span class="hn">1</span>;
+}</mark></code></pre><div class="fexpl">Chyba 1: <code>lo &lt; hi</code> nezkontroluje jednoprvkový interval. Chyba 2: <code>lo = mid</code> u dvouprvkového intervalu nic nezmění a cyklus se zacyklí.</div><ol class="kroky"><li><b>Chyba 1:</b> <code>while (lo &lt; hi)</code> skončí, když zbývá jediný kandidát (lo == hi), a ten se nezkontroluje. Pole {5}, key 5 → −1. Oprava <code>lo &lt;= hi</code>.</li><li><b>Chyba 2:</b> <code>lo = mid</code>. Pro lo = 0, hi = 1 je mid = 0; když arr[0] &lt; key, lo zůstane 0 a cyklus se točí donekonečna. Oprava <code>lo = mid + 1</code>.</li><li><b>Ověř trasováním</b> {1, 3}, key 3: lo 0, hi 1, mid 0 (1 &lt; 3) → lo 1; mid 1 → nalezeno ✓.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Opravit jen jednu ze dvou chyb. Zadání říká „dvě chyby“: po první opravě se vrať a projdi kód znovu na malém poli.</div><div class="box postup"><div class="lbl">Na papíře za plné body</div>U opravy chyby piš: (1) který řádek, (2) proč je špatně (konkrétní vstup, pro který selže), (3) opravený řádek.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_08_vyhledavani_razeni.html#f3">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="zk-2025-26-1-5">
+  <div class="ahead"><span class="anum">Úloha 5</span><b>isSortedByName</b><span class="badge">10 b</span><a class="badge src" href="kapitoly/IZP_07_seznam.html">kap. 7 · Dynamická paměť a vázaný seznam</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Seřazenost seznamu: porovnávají se sousedé přes <code>strcmp</code>, cyklus musí hlídat i <code>it-&gt;next</code>.</div>
+  <div class="ftask">Vrať true, když je seznam seřazený vzestupně podle jména (využij <code>strcmp</code>). Prázdný a jednoprvkový seznam je seřazený.</div><pre class="code"><code><span class="hk">typedef</span> <span class="hk">struct</span> {
+    <span class="ht">char</span> name[<span class="hn">52</span>];
+    <span class="ht">int</span> year;
+} <span class="ht">tdata</span>;
+<span class="hk">typedef</span> <span class="hk">struct</span> item <span class="ht">titem</span>;
+<span class="hk">struct</span> item {
+    <span class="ht">tdata</span> data;
+    <span class="ht">titem</span> *next;
+};
+<span class="hk">typedef</span> <span class="hk">struct</span> {
+    <span class="ht">titem</span> *head;
+    <span class="ht">titem</span> *tail;
+} <span class="ht">tlist</span>;
+
+<span class="ht">bool</span> <span class="hf">isSortedByName</span>(<span class="ht">tlist</span> *list)
+{
+<span class="blankbox area">    // sem doplň kód</span>
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="hk">typedef</span> <span class="hk">struct</span> {
+    <span class="ht">char</span> name[<span class="hn">52</span>];
+    <span class="ht">int</span> year;
+} <span class="ht">tdata</span>;
+<span class="hk">typedef</span> <span class="hk">struct</span> item <span class="ht">titem</span>;
+<span class="hk">struct</span> item {
+    <span class="ht">tdata</span> data;
+    <span class="ht">titem</span> *next;
+};
+<span class="hk">typedef</span> <span class="hk">struct</span> {
+    <span class="ht">titem</span> *head;
+    <span class="ht">titem</span> *tail;
+} <span class="ht">tlist</span>;
+
+<span class="ht">bool</span> <span class="hf">isSortedByName</span>(<span class="ht">tlist</span> *list)
+{
+<mark>    <span class="hk">for</span> (<span class="ht">titem</span> *it = list-&gt;head; it != <span class="hn">NULL</span> &amp;&amp; it-&gt;next != <span class="hn">NULL</span>; it = it-&gt;next) {
+        <span class="hk">if</span> (<span class="hf">strcmp</span>(it-&gt;data.name, it-&gt;next-&gt;data.name) &gt; <span class="hn">0</span>)
+            <span class="hk">return</span> <span class="hn">false</span>;
+    }
+    <span class="hk">return</span> <span class="hn">true</span>;</mark>
+}</code></pre><ol class="kroky"><li><b>Data jsou přímo v položce</b> (<code>tdata data</code>), takže <code>it-&gt;data.name</code> (šipka k položce, tečka do struktury).</li><li><b>Seřazenost = žádná dvojice sousedů není v obráceném pořadí.</b> Hledej protipříklad: první dvojici, kde je jméno větší než následující.</li><li><b>Řetězce porovnává strcmp:</b> <code>strcmp(a, b) &gt; 0</code> znamená, že a je v abecedě za b → <code>return false</code>.</li><li><b>Podmínka cyklu</b> musí zaručit existenci souseda: <code>it != NULL &amp;&amp; it-&gt;next != NULL</code>. Pořadí je důležité (zkrácené vyhodnocení): u prázdného seznamu se <code>it-&gt;next</code> nečte.</li><li><b>Po cyklu</b> <code>return true</code> (prázdný i jednoprvkový seznam projdou).</li></ol><div class="box past"><div class="lbl">Typická chyba</div><code>it-&gt;data.name &gt; it-&gt;next-&gt;data.name</code> porovná adresy polí v paměti, ne abecedu. A <code>strcmp(…) == 1</code> je chyba: strcmp vrací libovolné kladné číslo, ne nutně 1.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_07_seznam.html#f2">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="zk-2025-26-1-6">
+  <div class="ahead"><span class="anum">Úloha 6</span><b>task6: hodnoty a[0], a[1], b, d po řádcích</b><span class="badge">6 b</span><a class="badge src" href="kapitoly/IZP_04_ukazatele.html">kap. 4 · Ukazatele</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Trasování: modulo, porovnání float s double, aritmetika ukazatelů a posun <code>&lt;&lt;</code>. Každý řádek je jedna past.</div>
+  <div class="ftask">Určete hodnoty proměnných po provedení každého z označených řádků.</div><pre class="code"><code><span class="ht">void</span> <span class="hf">task6</span>()
+{
+    <span class="ht">int</span> a[<span class="hn">2</span>] = {<span class="hn">5</span>, <span class="hn">0</span>};
+    <span class="ht">float</span> b = -<span class="hn">1.0</span> / <span class="hn">10</span>;
+    <span class="ht">int</span> *c;
+    <span class="ht">float</span> *d = &amp;b;
+    c = &amp;a[<span class="hn">0</span>];
+
+    a[<span class="hn">1</span>] = a[<span class="hn">0</span>] % <span class="hn">2</span>;          <span class="hc">// a[1] = ?</span>
+    *c = b == -<span class="hn">0.1</span> ? <span class="hn">0</span> : <span class="hn">1</span>;   <span class="hc">// a[0] = ?</span>
+    d = <span class="hn">5</span> + d;                <span class="hc">// d = ?</span>
+    a[<span class="hn">1</span>] = a[<span class="hn">1</span>] &lt;&lt; <span class="hn">3</span>;         <span class="hc">// a[1] = ?</span>
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Stav před označenými řádky:</b> a = {5, 0}; b ≈ −0,1 jako <b>float</b>; c ukazuje na a[0]; d ukazuje na b.</li><li><b>Řádek 1:</b> <code>a[1] = a[0] % 2 = 5 % 2</code> → <b>a[1] = 1</b>.</li><li><b>Řádek 2:</b> <code>*c</code> je a[0]. Porovnává se <code>b</code> (float, −0,100000001…) s <code>-0.1</code> (double, −0,1000000000000000055…). Float má jen asi 7 platných číslic, po rozšíření na double se hodnoty liší, <code>==</code> je 0. Ternární operátor dá 1 → <b>a[0] = 1</b>.</li><li><b>Řádek 3:</b> <code>d = 5 + d</code> je aritmetika ukazatelů: d se posune o 5 prvků typu float, tedy o 5 · 4 = 20 bajtů za b. <b>d = &amp;b + 5</b> (adresa, na které už nic platného není; <code>*d</code> by bylo nedefinované chování).</li><li><b>Řádek 4:</b> <code>a[1] &lt;&lt; 3</code> = 1 · 2³ → <b>a[1] = 8</b>.</li><li><b>Výsledek:</b> a = {1, 8}, b ≈ −0,1 (float, nezměněno), c → a[0], d → 5 floatů za b.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>„a[0] = 0, protože b je −0,1.“ Float a double se v tomhle porovnání neshodují. A „d = 4,9“: d je ukazatel, sčítá se s adresou, ne s hodnotou b.</div><div class="box postup"><div class="lbl">Na papíře za plné body</div>Tabulka: řádek × proměnné a[0], a[1], b, d. U d napiš slovy „adresa b posunutá o 5 floatů (20 B)“, číselnou adresu nikdo nečeká.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#viz">Krokovat kód řádek po řádku →</a></div>
+</div>
+<div class="atask" id="zk-2025-26-1-7">
+  <div class="ahead"><span class="anum">Úloha 7</span><b>Jednotkový test pro sum_ones</b><span class="badge">4 b</span><a class="badge src" href="kapitoly/IZP_09_testovani_ladeni.html">kap. 9 · Testování a ladění</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Test bez if: porovnání je výraz 0/1, vypiš ho. Pokryj hlavní případ i větev n ≤ 0.</div>
+  <div class="ftask"><code>sum_ones(arr, n)</code> vrací počet jedniček v prvních n prvcích, pro n ≤ 0 záporné číslo. Napiš test, který využije pole <code>data</code>. Nesmíš použít <code>if</code> ani <code>? :</code>. Každá kontrola vypíše 1 (prošla), nebo 0, případně použij <code>assert</code>.</div><pre class="code"><code><span class="ht">int</span> <span class="hf">main</span>(<span class="ht">void</span>)
+{
+    <span class="ht">int</span> data[] = { <span class="hn">0</span>, <span class="hn">1</span>, <span class="hn">2</span>, <span class="hn">1</span> };
+<span class="blankbox area">    // sem doplň kód</span>
+    <span class="hk">return</span> <span class="hn">0</span>;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">int</span> <span class="hf">main</span>(<span class="ht">void</span>)
+{
+    <span class="ht">int</span> data[] = { <span class="hn">0</span>, <span class="hn">1</span>, <span class="hn">2</span>, <span class="hn">1</span> };
+<mark>    <span class="hf">printf</span>(<span class="hs">"%d\n"</span>, <span class="hf">sum_ones</span>(data, <span class="hn">4</span>) == <span class="hn">2</span>);
+    <span class="hf">printf</span>(<span class="hs">"%d\n"</span>, <span class="hf">sum_ones</span>(data, <span class="hn">0</span>) &lt; <span class="hn">0</span>);</mark>
+    <span class="hk">return</span> <span class="hn">0</span>;
+}</code></pre><div class="fexpl">Hlavní kontrola: <code>sum_ones(data, 4) == 2</code>. Druhý řádek ověřuje větev specifikace pro n ≤ 0.</div><ol class="kroky"><li><b>Ze specifikace vyčti očekávání.</b> V poli {0, 1, 2, 1} jsou dvě jedničky, takže <code>sum_ones(data, 4)</code> má vrátit 2.</li><li><b>Ověření bez if:</b> porovnání je výraz s hodnotou 0/1, vypiš ho: <code>printf("%d\n", sum_ones(data, 4) == 2);</code> Vypíše 1, když test prošel.</li><li><b>Druhá větev specifikace:</b> pro n ≤ 0 má funkce vrátit záporné číslo: <code>sum_ones(data, 0) &lt; 0</code>.</li><li><b>Struktura testu:</b> příprava (pole data, už je dané), provedení (volání), ověření (porovnání s očekávaným). Úklid tu není potřeba.</li></ol><div class="box past"><div class="lbl">Typická chyba</div><code>printf("%d", sum_ones(data, 4));</code> jen vypíše výsledek a nic neověří. Test bez očekávané hodnoty není test.</div><div class="box postup"><div class="lbl">Na papíře za plné body</div>Uveď, co testuješ a proč: „data mají dvě jedničky a jednu dvojku, takže chybná verze sčítající hodnoty vrátí 4 místo 2“. Zdůvodnění vstupu bývá bodované.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_09_testovani_ladeni.html#f1">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="zk-2025-26-1-8">
+  <div class="ahead"><span class="anum">Úloha 8</span><b>Postup ladění: seřaď aktivity</b><span class="badge">6 b</span><a class="badge src" href="kapitoly/IZP_09_testovani_ladeni.html">kap. 9 · Testování a ladění</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Nezbytné minimum kroků: chybu vyvolat (vstup s duplicitami) a pozorovat přímo v remove_duplicates.</div>
+  <div class="ftask">Program načte čísla ze souboru (ř. 434), seřadí je (ř. 436), vybere prvočísla (ř. 438) a odstraní duplicity (ř. 440, <code>remove_duplicates</code>). Vypíše počet unikátních prvočísel. <b>Víš, že chyba je v remove_duplicates.</b> Vyber nezbytně nutné minimum kroků k nalezení chyby, v pořadí.</div><ul class="olist2"><li>Zakomentovat řádek 434 (načtení souboru)</li><li>Zakomentovat řádek 436 (seřazení)</li><li>Zakomentovat řádek 438 (výběr prvočísel)</li><li>Zakomentovat řádek 440 (remove_duplicates)</li><li>Připravit jednoduchý soubor s prvočísly bez duplicit</li><li>Připravit jednoduchý soubor s prvočísly s duplicitami</li><li>Připravit složitý soubor s náhodnými čísly</li><li>Za řádek 440 přidat funkci, která vytiskne pole</li><li>Přeložit program s -g a spustit debugger</li><li>Přidat breakpoint na 440 a krokovat (step/next)</li><li>Přeložit program a spustit, výstup na stdout</li></ul>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové pořadí</div><ol class="kroky"><li>Připravit jednoduchý soubor s prvočísly s duplicitami</li><li>Přeložit program s -g a spustit debugger</li><li>Přidat breakpoint na 440 a krokovat (step/next)</li></ol><div class="fexpl">Chybu chceme <b>vyvolat</b> (soubor <b>s duplicitami</b>, jinak remove_duplicates nemá co dělat) a <b>pozorovat</b> přímo ve funkci: přeložit s -g, debugger, breakpoint na 440 a krokovat dovnitř (step). Stejně obhajitelná je varianta s ladicím výpisem: soubor s duplicitami, tisk pole za ř. 440, přeložit a spustit. Zakomentování řádků je chyba: remove_duplicates by dostala jiná data. Soubor bez duplicit chybu nevyvolá a složitý náhodný soubor ztíží lokalizaci. Text úlohy je přepis studenta, přesné znění se může lišit.</div><div class="box postup"><div class="lbl">Na papíře za plné body</div>Ke každé vybrané aktivitě krátké „proč“ (vyvolat chybu, pozorovat, ověřit). Zbytečné aktivity vynech, za každou navíc se strhává.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_09_testovani_ladeni.html#procvic">Seřadit interaktivně →</a></div>
+</div>
+</section>
+<section id="pulsem-2025">
+  <h2><span class="num">06</span>Půlsemestrální test 2025</h2>
+  <p class="muted">Krátké úlohy po 1 až 3 bodech. Dobrá rozcvička na úlohy 1 a 2 závěrečné zkoušky.</p>
+  <div class="toc"><a href="#pulsem-2025-1">1</a><a href="#pulsem-2025-2">2</a><a href="#pulsem-2025-4">4</a><a href="#pulsem-2025-5">5</a><a href="#pulsem-2025-6">6</a><a class="go" href="IZP_trenazer_zkousky.html#banka">celé na čas v trenažéru →</a></div>
+  <div class="atask" id="pulsem-2025-1">
+  <div class="ahead"><span class="anum">Úloha 1</span><b>Stejné znaménko</b><span class="badge">1 b</span><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Logický výraz: obě kladná nebo obě záporná, nula nikam.</div>
+  <div class="ftask">Vrať true právě tehdy, když <code>x</code> a <code>y</code> jsou nenulové a mají stejné znaménko.</div><pre class="code"><code><span class="ht">bool</span> <span class="hf">stejne_znamenko</span>(<span class="ht">int</span> x, <span class="ht">int</span> y)
+{
+    <span class="hk">return</span> <span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">bool</span> <span class="hf">stejne_znamenko</span>(<span class="ht">int</span> x, <span class="ht">int</span> y)
+{
+    <span class="hk">return</span> <mark>(x &gt; <span class="hn">0</span> &amp;&amp; y &gt; <span class="hn">0</span>) || (x &lt; <span class="hn">0</span> &amp;&amp; y &lt; <span class="hn">0</span>)</mark>;
+}</code></pre><ol class="kroky"><li><b>Stejné znaménko a nenulová</b> znamená: obě kladná, nebo obě záporná. Nula do žádné skupiny nepatří.</li><li><b>Zapiš obě větve:</b> <code>(x &gt; 0 &amp;&amp; y &gt; 0)</code> a <code>(x &lt; 0 &amp;&amp; y &lt; 0)</code>, spoj přes <code>||</code>.</li><li><b>Kontrola:</b> (3, 5) → true, (−2, −7) → true, (3, −1) → false, (0, 4) → false, (0, 0) → false ✓.</li></ol><div class="box past"><div class="lbl">Typická chyba</div><code>x * y &gt; 0</code> je matematicky správně, ale v C může součin přetéct (<code>INT_MAX * 2</code>) a znaménko se otočí. Porovnání jednotlivě je bezpečné.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#f7">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="pulsem-2025-2">
+  <div class="ahead"><span class="anum">Úloha 2</span><b>Hlavička funkce délky řetězce</b><span class="badge">1 b</span><a class="badge src" href="kapitoly/IZP_02_funkce_retezce.html">kap. 2 · Funkce, řetězce a znaky</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Hlavička: návratový typ podle <code>return</code>, parametr <code>const char *</code>, nic navíc.</div>
+  <div class="ftask">Doplň hlavičku: správné typy, žádný zbytečný parametr.</div><pre class="code"><code><span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+{
+    <span class="ht">int</span> delka = <span class="hn">0</span>;
+    <span class="hk">while</span> (str[delka] != <span class="hs">'\0'</span>)
+        delka++;
+    <span class="hk">return</span> delka;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><mark><span class="ht">int</span> <span class="hf">foo</span>(<span class="hk">const</span> <span class="ht">char</span> *str)</mark>
+{
+    <span class="ht">int</span> delka = <span class="hn">0</span>;
+    <span class="hk">while</span> (str[delka] != <span class="hs">'\0'</span>)
+        delka++;
+    <span class="hk">return</span> delka;
+}</code></pre><ol class="kroky"><li><b>Návratový typ:</b> funkce vrací <code>delka</code>, což je <code>int</code>. Proto <code>int foo(…)</code>.</li><li><b>Parametr:</b> tělo používá jen <code>str</code> a indexuje ho jako řetězec, tedy <code>char *str</code>. Funkce do něj nezapisuje, takže správně je <code>const char *str</code>.</li><li><b>Žádný zbytečný parametr:</b> délku si funkce spočítá sama, parametr <code>int len</code> by byl navíc a za něj se strhává.</li></ol><div class="box past"><div class="lbl">Typická chyba</div><code>void foo(char str[])</code>: funkce s <code>return delka;</code> nesmí být void. A <code>char str</code> (bez hvězdičky) je jeden znak, ne řetězec.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_02_funkce_retezce.html#f1">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="pulsem-2025-4">
+  <div class="ahead"><span class="anum">Úloha 4</span><b>Počet nezletilých</b><span class="badge">2 b</span><a class="badge src" href="kapitoly/IZP_02_funkce_retezce.html">kap. 2 · Funkce, řetězce a znaky</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Struktura předaná hodnotou: všude tečka, ne šipka.</div>
+  <pre class="code"><code><span class="hk">typedef</span> <span class="hk">struct</span> {<span class="ht">int</span> vek;} Osoba;
+<span class="hk">typedef</span> <span class="hk">struct</span> {Osoba* pole; <span class="ht">int</span> delka;} Seznam;
+
+<span class="ht">int</span> <span class="hf">pocet_nezletilych</span>(Seznam osoby)
+{
+    <span class="ht">int</span> pocet = <span class="hn">0</span>;
+    <span class="hk">for</span> (<span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>)
+        <span class="hk">if</span> (<span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>)
+            pocet++;
+    <span class="hk">return</span> pocet;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="hk">typedef</span> <span class="hk">struct</span> {<span class="ht">int</span> vek;} Osoba;
+<span class="hk">typedef</span> <span class="hk">struct</span> {Osoba* pole; <span class="ht">int</span> delka;} Seznam;
+
+<span class="ht">int</span> <span class="hf">pocet_nezletilych</span>(Seznam osoby)
+{
+    <span class="ht">int</span> pocet = <span class="hn">0</span>;
+    <span class="hk">for</span> (<mark><span class="ht">int</span> i = <span class="hn">0</span>; i &lt; osoby.delka; i++</mark>)
+        <span class="hk">if</span> (<mark>osoby.pole[i].vek &lt; <span class="hn">18</span></mark>)
+            pocet++;
+    <span class="hk">return</span> pocet;
+}</code></pre><ol class="kroky"><li><b>Struktura se předává hodnotou</b> (<code>Seznam osoby</code>), k položkám se přistupuje tečkou: <code>osoby.delka</code>, <code>osoby.pole</code>.</li><li><b>Cyklus přes pole:</b> <code>int i = 0; i &lt; osoby.delka; i++</code>.</li><li><b>Prvek pole je Osoba</b> (ne ukazatel), takže zase tečka: <code>osoby.pole[i].vek &lt; 18</code>.</li></ol><div class="box past"><div class="lbl">Typická chyba</div><code>osoby-&gt;delka</code>: šipka patří k ukazateli na strukturu. Tady je <code>osoby</code> struktura, ne ukazatel.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_02_funkce_retezce.html#f6">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="pulsem-2025-5">
+  <div class="ahead"><span class="anum">Úloha 5</span><b>Argumenty se stejným prvním a posledním znakem</b><span class="badge">3 b</span><a class="badge src" href="kapitoly/IZP_02_funkce_retezce.html">kap. 2 · Funkce, řetězce a znaky</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Argumenty příkazové řádky od <code>argv[1]</code>, poslední znak na <code>delka - 1</code>.</div>
+  <pre class="code"><code><span class="ht">int</span> <span class="hf">main</span>(<span class="ht">int</span> argc, <span class="ht">char</span> *argv[])
+{
+    <span class="ht">int</span> pocet = <span class="hn">0</span>;
+    <span class="hk">for</span> (<span class="ht">int</span> arg <span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>)
+    {
+        <span class="ht">int</span> delka = <span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>;
+        <span class="hk">if</span> (<span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>)
+            pocet++;
+    }
+    <span class="hf">printf</span>(<span class="hs">"%i\n"</span>, pocet);
+    <span class="hk">return</span> <span class="hn">0</span>;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">int</span> <span class="hf">main</span>(<span class="ht">int</span> argc, <span class="ht">char</span> *argv[])
+{
+    <span class="ht">int</span> pocet = <span class="hn">0</span>;
+    <span class="hk">for</span> (<span class="ht">int</span> arg <mark>= <span class="hn">1</span>; arg &lt; argc; arg++</mark>)
+    {
+        <span class="ht">int</span> delka = <mark><span class="hf">strlen</span>(argv[arg])</mark>;
+        <span class="hk">if</span> (<mark>argv[arg][<span class="hn">0</span>] == argv[arg][delka - <span class="hn">1</span>]</mark>)
+            pocet++;
+    }
+    <span class="hf">printf</span>(<span class="hs">"%i\n"</span>, pocet);
+    <span class="hk">return</span> <span class="hn">0</span>;
+}</code></pre><ol class="kroky"><li><b>argv[0] je jméno programu</b>, skutečné argumenty jsou <code>argv[1]</code> až <code>argv[argc - 1]</code>. Cyklus: <code>arg = 1; arg &lt; argc; arg++</code>.</li><li><b>Délka argumentu:</b> <code>strlen(argv[arg])</code>.</li><li><b>První a poslední znak:</b> první <code>argv[arg][0]</code>, poslední na indexu <code>delka - 1</code> (na indexu <code>delka</code> je '\0').</li><li><b>Kontrola:</b> <code>./prog anna ab x</code> → "anna" ano, "ab" ne, "x" ano (první = poslední) → 2.</li></ol><div class="box past"><div class="lbl">Typická chyba</div><code>arg = 0</code> započítá i jméno programu. <code>argv[arg][delka]</code> porovná s nulovým znakem.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_02_funkce_retezce.html#f5">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+<div class="atask" id="pulsem-2025-6">
+  <div class="ahead"><span class="anum">Úloha 6</span><b>Transpozice</b><span class="badge">2 b</span><a class="badge src" href="kapitoly/IZP_05_struktury_matice.html">kap. 5 · Struktury a matice</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Transpozice: jen prvky nad diagonálou, jinak se matice prohodí dvakrát.</div>
+  <div class="ftask">Transponuj čtvercovou matici voláním <code>swap</code>.</div><pre class="code"><code><span class="ht">void</span> <span class="hf">swap</span>(<span class="ht">double</span>* a, <span class="ht">double</span>* b)
+{
+    <span class="ht">double</span> c = *a;
+    *a = *b;
+    *b = c;
+}
+
+<span class="ht">void</span> <span class="hf">transponuj_matici</span>(<span class="ht">double</span>** matice, <span class="ht">int</span> delka)
+{
+    <span class="hk">for</span> (<span class="ht">int</span> radek <span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>)
+        <span class="hk">for</span> (<span class="ht">int</span> sloupec <span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>)
+            <span class="hf">swap</span>(<span class="blankbox">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>);
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">void</span> <span class="hf">swap</span>(<span class="ht">double</span>* a, <span class="ht">double</span>* b)
+{
+    <span class="ht">double</span> c = *a;
+    *a = *b;
+    *b = c;
+}
+
+<span class="ht">void</span> <span class="hf">transponuj_matici</span>(<span class="ht">double</span>** matice, <span class="ht">int</span> delka)
+{
+    <span class="hk">for</span> (<span class="ht">int</span> radek <mark>= <span class="hn">0</span>; radek &lt; delka; radek++</mark>)
+        <span class="hk">for</span> (<span class="ht">int</span> sloupec <mark>= radek + <span class="hn">1</span>; sloupec &lt; delka; sloupec++</mark>)
+            <span class="hf">swap</span>(<mark>&amp;matice[radek][sloupec], &amp;matice[sloupec][radek]</mark>);
+}</code></pre><ol class="kroky"><li><b>Transpozice</b> prohodí <code>[r][s]</code> s <code>[s][r]</code>.</li><li><b>Každou dvojici jen jednou:</b> projdi prvky ostře nad diagonálou, <code>sloupec = radek + 1</code>. Kdybys prošel celou matici, každou dvojici prohodíš dvakrát a matice se vrátí do původního stavu.</li><li><b>Diagonála</b> se nemění, proto <code>radek + 1</code> a ne <code>radek</code> (to by fungovalo také, swap prvku se sebou nic nezkazí).</li><li><b>swap chce adresy:</b> <code>&amp;matice[radek][sloupec], &amp;matice[sloupec][radek]</code>.</li></ol><div class="box past"><div class="lbl">Typická chyba</div><code>sloupec = 0</code>: matice po proběhnutí zůstane netransponovaná.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_05_struktury_matice.html#f4">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+</section>
+</main>
+<script src="../postup.js" data-page="IZP/archiv"></script>
+</body>
+</html>
