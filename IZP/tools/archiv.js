@@ -7,6 +7,7 @@ const fs = require('fs'), path = require('path');
 const D = path.join(__dirname, '..');
 const ENG = fs.readFileSync(path.join(__dirname, 'jadro.js'), 'utf8');
 const A = require('./src/archiv_data.js');
+const S = require('./src/archiv_starsi.js');
 const stub = new Proxy(function () {}, {get: (t, k) => k === Symbol.toPrimitive ? () => '' : stub, apply: () => stub, construct: () => stub});
 const CH = fs.readdirSync(path.join(D, 'kapitoly')).filter(f => /^IZP_\d\d_.*\.html$/.test(f)).sort();
 const chFile = c => CH.find(f => f.startsWith('IZP_' + String(c).padStart(2, '0') + '_'));
@@ -47,8 +48,13 @@ function taskCode(spec, withSol) {
 let nTasks = 0;
 function renderTask(ex, t) {
   nTasks++;
-  const it = t.it; let title, body = '', sol = '', link = '', ch;
-  if (it[0] === 'f') {
+  const it = t.it || ['k', t.k]; let title, body = '', sol = '', link = '', ch, rozbor = t.rozbor;
+  if (it[0] === 'k') {
+    const X = S.XS[it[1]]; title = X.title; ch = X.ch; rozbor = rozbor || X.rozbor;
+    body = (X.note ? `<p class="muted" style="font-size:14.5px">${X.note}</p>` : '') + `<div class="ftask">${X.q}</div>` + (X.code ? codeBlock(X.code) : '');
+    sol = (X.sol ? `<div class="lbl2">Vzorové řešení</div>${codeBlock(X.sol)}` : '') + stepsHTML(X.steps, X.chyba, X.papir);
+    link = `<a class="try" href="${href(ch, 'procvic')}">Procvičit v kapitole ${ch} →</a>`;
+  } else if (it[0] === 'f') {
     const s = getSpec(it[1], it[2]); ch = it[1]; title = s.title;
     body = (s.task ? `<div class="ftask">${s.task}</div>` : '') + taskCode(s, false);
     sol = `<div class="lbl2">Vzorové řešení</div>${taskCode(s, true)}${s.expl ? `<div class="fexpl">${s.expl}</div>` : ''}` + stepsHTML(s.steps, s.chyba, s.papir);
@@ -70,7 +76,7 @@ function renderTask(ex, t) {
   const pts = t.pts ? `<span class="badge">${t.pts} b</span>` : '';
   return `<div class="atask" id="${ex.id}-${t.n}${t.pts === 0 ? 'b' : ''}">
   <div class="ahead"><span class="anum">Úloha ${t.n}</span><b>${title}</b>${pts}<a class="badge src" href="${href(ch)}">kap. ${ch} · ${chTitle(ch)}</a></div>
-  <div class="rozbor"><span class="lbl3">Co se testuje</span> ${t.rozbor}</div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> ${rozbor}</div>
   ${body}
   <details class="asol"><summary>Řešení krok za krokem</summary><div>${sol}</div></details>
   <div class="arow">${link}</div>
@@ -84,6 +90,19 @@ const sections = A.EXAMS.map((e, i) => `<section id="${e.id}">
   <h2><span class="num">${String(i + 2).padStart(2, '0')}</span>${e.name}</h2>
   <p class="muted">${e.note}</p>
   <div class="toc">${e.tasks.filter(t => t.pts !== 0).map(t => `<a href="#${e.id}-${t.n}">${t.n}</a>`).join('')}<a class="go" href="IZP_trenazer_zkousky.html#banka">celé na čas v trenažéru →</a></div>
+  ${e.tasks.map(t => renderTask(e, t)).join('\n')}
+</section>`).join('\n');
+const nOld = S.STARSI.reduce((a, e) => a + e.tasks.length, 0);
+const oldSections = `<section id="starsi">
+  <h2><span class="num">${String(A.EXAMS.length + 2).padStart(2, '0')}</span>Starší zkoušky 2013–2023 (jiný formát)</h2>
+  <p class="muted">Do roku 2023 měla zkouška 10 úloh za 50 bodů: zhruba polovina teorie (definice z přednášek) a polovina kódu (hodnoty výrazů, výpis rekurze, matice, seznam). Dnešní zkouška teorii skoro nezkouší, ale kódové úlohy jsou stejného druhu a dobře se na nich trénuje. Většina zadání je z fotek <b>oficiálního vzorového řešení</b>, všechny výstupy kódu jsou ověřené překladem.</p>
+  <div class="box tip"><div class="lbl">Na co se zaměřit</div>Pro dnešní zkoušku mají největší cenu úlohy s maticí (diagonály, meze cyklů), se seznamem (průchod, minimum, počítání) a s výpisem rekurze. Teorii projdi rychle: výrazy typu <code>x++</code>, <code>&amp;</code> proti <code>&amp;&amp;</code> nebo <code>switch</code> s <code>continue</code> se hodí i k úloze 1 a 6.</div>
+  <div class="toc">${S.STARSI.map(e => `<a href="#${e.id}">${e.name.replace('Zkouška ', '').replace(/ \(.*\)/, '').replace('Další úlohy 2013–2024 z přepisů studentů', 'další úlohy')}</a>`).join('')}</div>
+</section>
+` + S.STARSI.map(e => `<section id="${e.id}">
+  <h2 style="font-size:1.35em">${e.name}</h2>
+  <p class="muted">${e.note}</p>
+  <div class="toc">${e.tasks.map(t => `<a href="#${e.id}-${t.n}">${t.n}</a>`).join('')}</div>
   ${e.tasks.map(t => renderTask(e, t)).join('\n')}
 </section>`).join('\n');
 
@@ -117,17 +136,17 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IZP · Archiv zkoušek s řešeními</title>
-<meta name="description" content="Archiv skutečných zkoušek IZP (VUT FIT) 2024–2026 a ukázky 2025: každá úloha se zadáním, rozborem, vzorovým řešením v C a postupem krok za krokem.">
+<meta name="description" content="Archiv skutečných zkoušek IZP (VUT FIT) 2013–2026 a ukázky 2025: každá úloha se zadáním, rozborem, vzorovým řešením v C a postupem krok za krokem.">
 <style>${css}${extra}</style>
 </head>
 <body>
-<div class="topbar"><span class="brand">IZP · Archiv zkoušek</span><a href="#uvod">Úvod</a>${nav}<a href="IZP_trenazer_zkousky.html">Trenažér</a><a href="index.html">← Přehled IZP</a></div>
+<div class="topbar"><span class="brand">IZP · Archiv zkoušek</span><a href="#uvod">Úvod</a>${nav}<a href="#starsi">Starší 2013–23</a><a href="IZP_trenazer_zkousky.html">Trenažér</a><a href="index.html">← Přehled IZP</a></div>
 <main class="tr">
 <section id="uvod" class="wrap" style="max-width:none">
   <div class="hero">
-    <span class="badge">IZP · archiv</span><span class="badge">${A.EXAMS.length} zadání · ${A.EXAMS.reduce((a, e) => a + e.tasks.length, 0)} úloh</span>
+    <span class="badge">IZP · archiv</span><span class="badge">${A.EXAMS.length} zadání · ${A.EXAMS.reduce((a, e) => a + e.tasks.length, 0)} úloh</span><span class="badge">+ starší 2013–2023: ${nOld} úloh</span>
     <h1>Archiv zkoušek s řešeními</h1>
-    <p>Všechna dostupná zadání závěrečné zkoušky IZP z let 2024–2026, oficiální ukázka 2025 a půlsemestrální test. U každé úlohy je <b>rozbor</b> (co se testuje a kde je past), <b>vzorové řešení</b> s vyznačeným doplněným kódem a <b>postup krok za krokem</b> s typickou chybou a tím, co musí být na papíře vidět.</p>
+    <p>Všechna dostupná zadání závěrečné zkoušky IZP z let 2024–2026, oficiální ukázka 2025 a půlsemestrální test. Pod nimi jsou <a href="#starsi">starší zkoušky 2013–2023</a> ve dřívějším formátu, většinou s oficiálním vzorovým řešením. U každé úlohy je <b>rozbor</b> (co se testuje a kde je past), <b>vzorové řešení</b> s vyznačeným doplněným kódem a <b>postup krok za krokem</b> s typickou chybou a tím, co musí být na papíře vidět.</p>
     <h3 style="margin-top:1em">Jak archiv používat</h3>
     <ul>
       <li><b>Nejdřív sám.</b> Přečti zadání, napiš řešení na papír nebo do kapitoly (odkaz „Vyřešit s automatickou kontrolou“) a teprve pak rozbal řešení. Vybavování z hlavy si mozek pamatuje mnohem líp než přečtený postup.</li>
@@ -144,6 +163,7 @@ const html = `<!DOCTYPE html>
   <div class="box tip" style="margin-top:14px"><div class="lbl">Taktika na 90 minut</div>Nejdřív úlohy 7 a 8 (10 b skoro bez psaní kódu), pak krátké výrazy 1 a 6. Zbytek času na 2, 3, 4 a 5. Úloha 5 se seznamem má 10 b: i neúplné řešení s ošetřeným NULL a správným průchodem dostane část bodů. Žádnou úlohu nenechávej prázdnou.</div>
 </section>
 ${sections}
+${oldSections}
 </main>
 <script src="../postup.js" data-page="IZP/archiv"></script>
 </body>
@@ -157,14 +177,19 @@ for (const e of A.EXAMS) for (const t of e.tasks) {
   const title = it[0] === 'f' ? getSpec(it[1], it[2]).title : it[0] === 'o' ? 'postup ladění' : A.X[it[1]].title;
   (byCh[c] = byCh[c] || []).push(`<a href="../IZP_archiv.html#${e.id}-${t.n}${t.pts === 0 ? 'b' : ''}">${e.name.replace(/ \(.*\)/, '')}, úl. ${t.n}</a>: ${title}`);
 }
+const byChOld = {}; const seenK = new Set();
+for (const e of S.STARSI) for (const t of e.tasks) {
+  if (seenK.has(t.k)) continue; seenK.add(t.k); const X = S.XS[t.k];
+  (byChOld[X.ch] = byChOld[X.ch] || []).push(`<a href="../IZP_archiv.html#${e.id}-${t.n}">${X.title}</a>`);
+}
 for (const f of CH) {
   const c = +f.slice(4, 6); const p = path.join(D, 'kapitoly', f); let s = fs.readFileSync(p, 'utf8');
-  const list = byCh[c] || [];
-  const box = list.length ? `<div class="box tip"><div class="lbl">Ze skutečných zkoušek</div><p style="margin:.2em 0 .4em">Úlohy z této kapitoly, které padly u zkoušky. V <a href="../IZP_archiv.html">archivu</a> mají rozbor a řešení krok za krokem:</p><ul>${list.map(x => `<li>${x}</li>`).join('')}</ul></div>\n` : '';
+  const list = byCh[c] || [], old = byChOld[c] || [];
+  const box = (list.length || old.length) ? `<div class="box tip"><div class="lbl">Ze skutečných zkoušek</div><p style="margin:.2em 0 .4em">Úlohy z této kapitoly, které padly u zkoušky. V <a href="../IZP_archiv.html">archivu</a> mají rozbor a řešení krok za krokem:</p>${list.length ? `<ul>${list.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${old.length ? `<p style="margin:.4em 0 .2em"><b>Starší zkoušky 2013–2023:</b> ${old.join(' · ')}</p>` : ''}</div>\n` : '';
   const s0 = '<!--archiv:odkaz-->', s1 = '<!--/archiv:odkaz-->';
   if (s.includes(s0)) s = s.replace(new RegExp(s0 + '[\\s\\S]*?' + s1), s0 + box + s1);
   else { const m = /<section id="procvic"[^>]*>\s*<h2>[\s\S]*?<\/h2>/.exec(s); if (m) s = s.slice(0, m.index + m[0].length) + s0 + box + s1 + s.slice(m.index + m[0].length); }
   fs.writeFileSync(p, s);
 }
 
-console.log(`IZP_archiv.html: ${A.EXAMS.length} zadání, ${nTasks} úloh, ${Math.round(html.length / 1024)} kB`);
+console.log(`IZP_archiv.html: ${A.EXAMS.length} + ${S.STARSI.length} zadání, ${nTasks} úloh, ${Math.round(html.length / 1024)} kB`);

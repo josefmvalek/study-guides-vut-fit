@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IZP · Archiv zkoušek s řešeními</title>
-<meta name="description" content="Archiv skutečných zkoušek IZP (VUT FIT) 2024–2026 a ukázky 2025: každá úloha se zadáním, rozborem, vzorovým řešením v C a postupem krok za krokem.">
+<meta name="description" content="Archiv skutečných zkoušek IZP (VUT FIT) 2013–2026 a ukázky 2025: každá úloha se zadáním, rozborem, vzorovým řešením v C a postupem krok za krokem.">
 <style>
 :root{
   --bg:#0f1117;--card:#171a23;--card2:#1c202b;--line:#262b38;--text:#e6e8ee;--muted:#9aa3b2;
@@ -286,13 +286,13 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th
 </style>
 </head>
 <body>
-<div class="topbar"><span class="brand">IZP · Archiv zkoušek</span><a href="#uvod">Úvod</a><a href="#ukazka-2025">Ukázka 2025</a><a href="#zk-2024-25-1">2024/25, 1. termín</a><a href="#zk-2024-25-2">2024/25, 2. termín</a><a href="#zk-2025-26-1">2025/26, 1. termín</a><a href="#pulsem-2025">Půlsemestrálka</a><a href="IZP_trenazer_zkousky.html">Trenažér</a><a href="index.html">← Přehled IZP</a></div>
+<div class="topbar"><span class="brand">IZP · Archiv zkoušek</span><a href="#uvod">Úvod</a><a href="#ukazka-2025">Ukázka 2025</a><a href="#zk-2024-25-1">2024/25, 1. termín</a><a href="#zk-2024-25-2">2024/25, 2. termín</a><a href="#zk-2025-26-1">2025/26, 1. termín</a><a href="#pulsem-2025">Půlsemestrálka</a><a href="#starsi">Starší 2013–23</a><a href="IZP_trenazer_zkousky.html">Trenažér</a><a href="index.html">← Přehled IZP</a></div>
 <main class="tr">
 <section id="uvod" class="wrap" style="max-width:none">
   <div class="hero">
-    <span class="badge">IZP · archiv</span><span class="badge">5 zadání · 38 úloh</span>
+    <span class="badge">IZP · archiv</span><span class="badge">5 zadání · 38 úloh</span><span class="badge">+ starší 2013–2023: 73 úloh</span>
     <h1>Archiv zkoušek s řešeními</h1>
-    <p>Všechna dostupná zadání závěrečné zkoušky IZP z let 2024–2026, oficiální ukázka 2025 a půlsemestrální test. U každé úlohy je <b>rozbor</b> (co se testuje a kde je past), <b>vzorové řešení</b> s vyznačeným doplněným kódem a <b>postup krok za krokem</b> s typickou chybou a tím, co musí být na papíře vidět.</p>
+    <p>Všechna dostupná zadání závěrečné zkoušky IZP z let 2024–2026, oficiální ukázka 2025 a půlsemestrální test. Pod nimi jsou <a href="#starsi">starší zkoušky 2013–2023</a> ve dřívějším formátu, většinou s oficiálním vzorovým řešením. U každé úlohy je <b>rozbor</b> (co se testuje a kde je past), <b>vzorové řešení</b> s vyznačeným doplněným kódem a <b>postup krok za krokem</b> s typickou chybou a tím, co musí být na papíře vidět.</p>
     <h3 style="margin-top:1em">Jak archiv používat</h3>
     <ul>
       <li><b>Nejdřív sám.</b> Přečti zadání, napiš řešení na papír nebo do kapitoly (odkaz „Vyřešit s automatickou kontrolou“) a teprve pak rozbal řešení. Vybavování z hlavy si mozek pamatuje mnohem líp než přečtený postup.</li>
@@ -1176,6 +1176,924 @@ p = &amp;x;
             <span class="hf">swap</span>(<mark>&amp;matice[radek][sloupec], &amp;matice[sloupec][radek]</mark>);
 }</code></pre><ol class="kroky"><li><b>Transpozice</b> prohodí <code>[r][s]</code> s <code>[s][r]</code>.</li><li><b>Každou dvojici jen jednou:</b> projdi prvky ostře nad diagonálou, <code>sloupec = radek + 1</code>. Kdybys prošel celou matici, každou dvojici prohodíš dvakrát a matice se vrátí do původního stavu.</li><li><b>Diagonála</b> se nemění, proto <code>radek + 1</code> a ne <code>radek</code> (to by fungovalo také, swap prvku se sebou nic nezkazí).</li><li><b>swap chce adresy:</b> <code>&amp;matice[radek][sloupec], &amp;matice[sloupec][radek]</code>.</li></ol><div class="box past"><div class="lbl">Typická chyba</div><code>sloupec = 0</code>: matice po proběhnutí zůstane netransponovaná.</div></div></details>
   <div class="arow"><a class="try" href="kapitoly/IZP_05_struktury_matice.html#f4">Vyřešit s automatickou kontrolou →</a></div>
+</div>
+</section>
+<section id="starsi">
+  <h2><span class="num">07</span>Starší zkoušky 2013–2023 (jiný formát)</h2>
+  <p class="muted">Do roku 2023 měla zkouška 10 úloh za 50 bodů: zhruba polovina teorie (definice z přednášek) a polovina kódu (hodnoty výrazů, výpis rekurze, matice, seznam). Dnešní zkouška teorii skoro nezkouší, ale kódové úlohy jsou stejného druhu a dobře se na nich trénuje. Většina zadání je z fotek <b>oficiálního vzorového řešení</b>, všechny výstupy kódu jsou ověřené překladem.</p>
+  <div class="box tip"><div class="lbl">Na co se zaměřit</div>Pro dnešní zkoušku mají největší cenu úlohy s maticí (diagonály, meze cyklů), se seznamem (průchod, minimum, počítání) a s výpisem rekurze. Teorii projdi rychle: výrazy typu <code>x++</code>, <code>&amp;</code> proti <code>&amp;&amp;</code> nebo <code>switch</code> s <code>continue</code> se hodí i k úloze 1 a 6.</div>
+  <div class="toc"><a href="#zk-2013-14">2013/14</a><a href="#zk-2014-15-2">2014/15, 2. termín</a><a href="#zk-2015-16-1">2015/16, 1. termín</a><a href="#zk-2015-16-2">2015/16, 2. termín</a><a href="#zk-2022-23">2022/23</a><a href="#zk-starsi-dalsi">další úlohy</a></div>
+</section>
+<section id="zk-2013-14">
+  <h2 style="font-size:1.35em">Zkouška 2013/14 (varianty A a B)</h2>
+  <p class="muted">Podle fotek oficiálního vzorového řešení. Zkouška měla dvě varianty, úlohy se stejným číslem jsou stejně těžké. Úloha 7A se nedochovala.</p>
+  <div class="toc"><a href="#zk-2013-14-1A">1A</a><a href="#zk-2013-14-1B">1B</a><a href="#zk-2013-14-2A">2A</a><a href="#zk-2013-14-2B">2B</a><a href="#zk-2013-14-3A">3A</a><a href="#zk-2013-14-3B">3B</a><a href="#zk-2013-14-4A">4A</a><a href="#zk-2013-14-4B">4B</a><a href="#zk-2013-14-5A">5A</a><a href="#zk-2013-14-5B">5B</a><a href="#zk-2013-14-6">6</a><a href="#zk-2013-14-7B">7B</a><a href="#zk-2013-14-8A">8A</a><a href="#zk-2013-14-9A">9A</a><a href="#zk-2013-14-9B">9B</a><a href="#zk-2013-14-10A">10A</a><a href="#zk-2013-14-10B">10B</a></div>
+  <div class="atask" id="zk-2013-14-1A">
+  <div class="ahead"><span class="anum">Úloha 1A</span><b>Syntaxe a sémantika</b><span class="badge">2 b</span><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Čistá definice. Body jsou za dvě klíčová slova: syntaxe = <b>forma</b> (pravidla zápisu), sémantika = <b>význam</b>.</div>
+  <div class="ftask">Vysvětlete pojmy syntaxe a sémantika programovacích jazyků (každý pojem 1–3 věty).</div>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Syntaxe:</b> soubor pravidel, která udávají přípustné konstrukce programu. Popisuje formální strukturu: klíčová slova, identifikátory, čísla a způsob, jak je lze kombinovat. Podle syntaxe se rozhodne, zda text je korektním zápisem programu v daném jazyce.</li><li><b>Sémantika:</b> určuje logický význam jednotlivých konstrukcí jazyka, tedy co se při jejich provedení stane.</li><li><b>Příklad, který rozdíl ukáže:</b> <code>if (a = b)</code> je syntakticky správně (projde překladem), ale sémanticky je to přiřazení, ne porovnání. Syntaktickou chybu najde překladač, sémantickou ne.</li></ol><div class="box postup"><div class="lbl">Na papíře za plné body</div>Dvě věty a jeden příklad. Příklad typu <code>if (a = b)</code> ukáže, že rozdíl chápeš, a stojí jen jeden řádek.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#procvic">Procvičit v kapitole 1 →</a></div>
+</div>
+<div class="atask" id="zk-2013-14-1B">
+  <div class="ahead"><span class="anum">Úloha 1B</span><b>Zarážka při sekvenčním vyhledávání</b><span class="badge">2 b</span><a class="badge src" href="kapitoly/IZP_08_vyhledavani_razeni.html">kap. 8 · Vyhledávání a řazení</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Definice a výhoda, 1 + 1 b.</div>
+  <div class="ftask">Definujte pojem zarážka při sekvenčním vyhledávání v poli se zarážkou. Popište, v čem spočívá její výhoda.</div>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Zarážka</b> je hledaná hodnota uložená <b>za konec</b> prohledávaných dat (do rezervního prvku pole).</li><li><b>Výhoda:</b> při průchodu není nutné v každém kroku testovat konec pole, cyklus má jedinou podmínku <code>a[i] != klic</code>. Hledání vždy skončí na zarážce nebo dřív. Na konci stačí jeden test <code>i &lt; n</code>, zda se našel skutečný prvek.</li><li><b>Kód:</b> <code>a[n] = klic; int i = 0; while (a[i] != klic) i++; return i &lt; n ? i : -1;</code></li></ol></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_08_vyhledavani_razeni.html#procvic">Procvičit v kapitole 8 →</a></div>
+</div>
+<div class="atask" id="zk-2013-14-2A">
+  <div class="ahead"><span class="anum">Úloha 2A</span><b>Výsledek operátoru sizeof</b><span class="badge">2 b</span><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Jedna věta. Past je jen v jednotce: bajty, ne bity a ne počet prvků.</div>
+  <div class="ftask">Co je výsledkem aplikace operátoru sizeof?</div>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Odpověď:</b> velikost operandu (typu nebo výrazu) v <b>bajtech</b>. Typ výsledku je <code>size_t</code> a počítá se při překladu.</li><li><b>Pro jistotu příklad:</b> <code>sizeof(char)</code> je vždy 1. U pole <code>int a[10]</code> dá <code>sizeof a</code> celé pole (typicky 40), ale u parametru funkce <code>int a[]</code> jen velikost ukazatele.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>„Počet prvků pole.“ Ten je <code>sizeof a / sizeof a[0]</code>, a to jen tam, kde je <code>a</code> opravdu pole.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#procvic">Procvičit v kapitole 1 →</a></div>
+</div>
+<div class="atask" id="zk-2013-14-2B">
+  <div class="ahead"><span class="anum">Úloha 2B</span><b>Ukazatel, reference, dereference</b><span class="badge">3 b</span><a class="badge src" href="kapitoly/IZP_04_ukazatele.html">kap. 4 · Ukazatele</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Tři definice a dva řádky kódu se správnými typy.</div>
+  <div class="ftask">Vysvětlete pojmy „ukazatel“, „reference“ a „dereference“. Použijte operátory reference a dereference na vhodných operandech a výsledky uložte do proměnných vhodných typů.</div>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Ukazatel:</b> datový typ, jehož hodnota vyjadřuje adresu dat v paměti.</li><li><b>Reference:</b> hodnota pro nepřímý přístup k proměnné (adresa). Operátor <code>&amp;</code>: <code>int a = 5; int *b = &amp;a;</code></li><li><b>Dereference:</b> přístup k hodnotě proměnné přes referenci. Operátor <code>*</code>: <code>int c = *b;</code> (c = 5).</li></ol><div class="box past"><div class="lbl">Typická chyba</div><code>int b = &amp;a;</code>. Výsledek <code>&amp;</code> je adresa, musí jít do proměnné typu ukazatel.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_04_ukazatele.html#procvic">Procvičit v kapitole 4 →</a></div>
+</div>
+<div class="atask" id="zk-2013-14-3A">
+  <div class="ahead"><span class="anum">Úloha 3A</span><b>Složitost výpisu obvodu matice</b><span class="badge">3 b</span><a class="badge src" href="kapitoly/IZP_05_struktury_matice.html">kap. 5 · Struktury a matice</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Spočítat prvky obvodu a nezapočítat rohy dvakrát.</div>
+  <div class="ftask">Jaký řád časové složitosti má algoritmus pro výpis všech hodnot po obvodu čtvercové matice řádu n? Čím je dán počet vstupních dat? (Obvod = první a poslední řádek, první a poslední sloupec.)</div><pre class="code"><code><span class="ht">int</span> mat[n][n];</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Počet prvků obvodu:</b> horní a dolní řádek 2n, levý a pravý sloupec bez rohů 2(n − 2). Celkem 2n + 2n − 4 = <b>4(n − 1)</b> (pro n ≥ 2).</li><li><b>Složitost:</b> každý prvek se vypíše jednou, počet operací roste lineárně s n → <b>O(n)</b>, lineární.</li><li><b>Pozor:</b> vzhledem k počtu všech prvků matice (n²) je to méně než lineární, ale ptají se vzhledem k řádu n.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>4n (rohy dvakrát) nebo O(n²), protože „matice se prochází dvěma cykly“. Obvod se dvěma vnořenými cykly projít nemusíš.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_05_struktury_matice.html#procvic">Procvičit v kapitole 5 →</a></div>
+</div>
+<div class="atask" id="zk-2013-14-3B">
+  <div class="ahead"><span class="anum">Úloha 3B</span><b>Desetkrát 0,1 se nerovná 1,0</b><span class="badge">2 b</span><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Desetinná čísla nejsou přesná. 0,1 nemá konečný binární zápis.</div>
+  <div class="ftask">Co by se zobrazilo po provedení? Odpověď zdůvodněte.</div><pre class="code"><code><span class="ht">float</span> f = <span class="hn">0.0f</span>;
+<span class="hk">for</span> (<span class="ht">int</span> i = <span class="hn">0</span>; i &lt; <span class="hn">10</span>; i++) f = f + <span class="hn">0.1</span>;
+<span class="hk">if</span> (f == <span class="hn">1.0f</span>) <span class="hf">printf</span>(<span class="hs">"vysledek je %6.4f"</span>, f);   <span class="hc">// XX</span></code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>0,1 ve dvojkové soustavě</b> je nekonečný periodický zlomek, uloží se jen přibližně. Každé sčítání přidá malou chybu.</li><li>Po deseti krocích je f ≈ 1,000000119 (ověřeno v gcc), ne přesně 1. Ostrá rovnost <code>f == 1.0f</code> neplatí.</li><li><b>Odpověď:</b> nezobrazí se nic (rovnost obecně platit nemusí). Typ float je jen aproximace reálných čísel.</li><li><b>Správně se porovnává s tolerancí:</b> <code>if (fabsf(f - 1.0f) &lt; 1e-6f)</code></li></ol><div class="box past"><div class="lbl">Typická chyba</div>Ve studentském přepise je <code>if (f == 1.0f);</code> se středníkem. Pak je tělo if prázdné a printf se provede vždy („vysledek je 1.0000“). Pozor na to, jak přesně zadání zní.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#procvic">Procvičit v kapitole 1 →</a></div>
+</div>
+<div class="atask" id="zk-2013-14-4A">
+  <div class="ahead"><span class="anum">Úloha 4A</span><b>Příklady datových struktur s deklarací</b><span class="badge">4 b</span><a class="badge src" href="kapitoly/IZP_05_struktury_matice.html">kap. 5 · Struktury a matice</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Čtyři dvojice: homogenní, heterogenní, statická, dynamická. Body za název a za deklaraci, která se dá přeložit.</div>
+  <div class="ftask">Uveďte příklady datových struktur. U každé struktury uveďte deklaraci proměnné pro uvedený typ datové struktury.</div>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Homogenní</b> (prvky stejného typu): pole, <code>int pole[10];</code></li><li><b>Heterogenní</b> (prvky různých typů): záznam, <code>struct miry {int vyska; float vaha;} jana, pavel;</code></li><li><b>Statická</b> (velikost daná při překladu): pole, <code>float teplota[10][12][31];</code></li><li><b>Dynamická</b> (velikost se mění za běhu): lineární seznam, <code>typedef struct item titem; struct item {int data; titem *next;}; titem *head = NULL;</code></li></ol><div class="box past"><div class="lbl">Typická chyba</div>V deklaraci seznamu chybí hvězdička u <code>next</code>. Struktura nemůže obsahovat sama sebe, jen ukazatel na sebe.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_05_struktury_matice.html#procvic">Procvičit v kapitole 5 →</a></div>
+</div>
+<div class="atask" id="zk-2013-14-4B">
+  <div class="ahead"><span class="anum">Úloha 4B</span><b>Výrazy s různými druhy operátorů</b><span class="badge">4 b</span><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Body za čtyři různé druhy. Ternární operátor v C je jen jeden (<code>?:</code>), na ten nezapomeň.</div>
+  <div class="ftask">Uveďte minimálně 4 výrazy, které se budou lišit druhem operátorů (varianta B: čím se liší unární, binární a ternární operátory, ke každému příklad).</div>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Unární a binární:</b> <code>++i * a / b</code> (<code>++</code> má jeden operand, <code>*</code> a <code>/</code> dva).</li><li><b>Ternární:</b> <code>(a &gt; b) ? a : b</code> (tři operandy: podmínka a dvě větve).</li><li><b>Logický:</b> <code>a &amp;&amp; b || c</code></li><li><b>Relační:</b> <code>x &lt; z</code></li><li><b>Varianta B, čím se liší:</b> počtem operandů. Unární 1 (<code>-x</code>, <code>~x</code>, <code>!x</code>, <code>sizeof x</code>), binární 2 (<code>a + b</code>, <code>a == b</code>, <code>a = b</code>), ternární 3 (<code>c ? a : b</code>, výsledek je <code>a</code> nebo <code>b</code> podle <code>c</code>).</li></ol></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#procvic">Procvičit v kapitole 1 →</a></div>
+</div>
+<div class="atask" id="zk-2013-14-5A">
+  <div class="ahead"><span class="anum">Úloha 5A</span><b>Přestupný rok jedním výrazem</b><span class="badge">6 b</span><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Převod věty na logiku. „Avšak … jen tehdy“ je OR uvnitř závorky.</div>
+  <div class="ftask">Napište výraz vyjadřující, zda je rok r přestupný (true), nebo ne (false). Přestupné jsou roky dělitelné 4, ale roky dělitelné 100 jen tehdy, když jsou dělitelné i 400. Nepoužívejte ternární operátor.</div><pre class="code"><code><span class="ht">unsigned</span> <span class="ht">int</span> r;   <span class="hc">// inicializace r</span></code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Rozlož:</b> dělitelný 4 <b>a zároveň</b> (není dělitelný 100 <b>nebo</b> je dělitelný 400).</li><li><b>Výraz:</b> <code>(r % 4 == 0) &amp;&amp; ((r % 100 != 0) || (r % 400 == 0))</code></li><li><b>Kratší oficiální zápis:</b> <code>!(r % 4) &amp;&amp; ((r % 100) || !(r % 400))</code></li><li><b>Kontrola:</b> 2024 → ano, 1900 → 1900 % 100 == 0 a 1900 % 400 ≠ 0 → ne, 2000 → ano.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Chybějící závorky: <code>r % 4 == 0 &amp;&amp; r % 100 != 0 || r % 400 == 0</code> funguje náhodou správně, ale bez závorek se strhává za nejasnost.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#procvic">Procvičit v kapitole 1 →</a></div>
+</div>
+<div class="atask" id="zk-2013-14-5B">
+  <div class="ahead"><span class="anum">Úloha 5B</span><b>Není dělitelné žádným z {3, 5, 7}</b><span class="badge">6 b</span><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Převod věty na logiku. „Žádným“ znamená, že všechny tři zbytky jsou nenulové, tedy <code>&amp;&amp;</code>.</div>
+  <div class="ftask">Napište výraz, který nabývá hodnoty true, když hodnota v proměnné x není dělitelná žádným číslem z množiny {3, 5, 7}. Použijte pouze multiplikativní a logické operátory, žádné příkazy (ani if-else) a žádný ternární operátor.</div><pre class="code"><code><span class="ht">int</span> x;   <span class="hc">// inicializace x</span></code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Dělitelnost</b> testuje zbytek: x je dělitelné 3, když <code>x % 3 == 0</code>.</li><li><b>„Není dělitelné žádným“</b> = není dělitelné 3 <b>a</b> není dělitelné 5 <b>a</b> není dělitelné 7 (de Morgan: ne (A nebo B nebo C)).</li><li><b>Výraz:</b> <code>(x % 3 != 0) &amp;&amp; (x % 5 != 0) &amp;&amp; (x % 7 != 0)</code></li><li><b>Kratší oficiální zápis:</b> <code>(x % 3) &amp;&amp; (x % 5) &amp;&amp; (x % 7)</code>, nenulový zbytek je sám o sobě pravda.</li><li><b>Kontrola:</b> x = 11 → 2, 1, 4 → true. x = 21 → zbytek po 3 je 0 → false.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Použít <code>||</code>: výraz by byl pravdivý pro každé číslo, které není dělitelné aspoň jedním z nich (třeba 21).</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#procvic">Procvičit v kapitole 1 →</a></div>
+</div>
+<div class="atask" id="zk-2013-14-6">
+  <div class="ahead"><span class="anum">Úloha 6</span><b>Přiřazení v podmínce if (a = b)</b><span class="badge">4 b</span><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> <code>=</code> je přiřazení. Hodnota výrazu je přiřazená hodnota, tedy b.</div>
+  <div class="ftask">Jaká by musela platit vstupní podmínka (pro parametry) této funkce, aby se vždy provedl příkaz na řádku XX?</div><pre class="code"><code><span class="ht">void</span> <span class="hf">test</span>(<span class="ht">int</span> a, <span class="ht">int</span> b)
+{
+    <span class="hk">if</span> (a = b)
+        <span class="hf">printf</span>(<span class="hs">"a je rovno b\n"</span>);     <span class="hc">// XX</span>
+    <span class="hk">else</span>
+        <span class="hf">printf</span>(<span class="hs">"a neni rovno b\n"</span>);
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><code>a = b</code> uloží b do a a celý výraz má hodnotu b.</li><li><code>if</code> testuje, zda je hodnota nenulová. Řádek XX se provede, právě když b ≠ 0. Na a vůbec nezáleží.</li><li><b>Vstupní podmínka: b ≠ 0.</b></li></ol><div class="box past"><div class="lbl">Typická chyba</div>„b = 0“ (objevuje se ve studentském přepise) nebo „a == b“. Obojí je špatně, oficiální řešení je b ≠ 0.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#procvic">Procvičit v kapitole 1 →</a></div>
+</div>
+<div class="atask" id="zk-2013-14-7B">
+  <div class="ahead"><span class="anum">Úloha 7B</span><b>Hlavní a vedlejší diagonála, průsečík jednou</b><span class="badge">8 b</span><a class="badge src" href="kapitoly/IZP_05_struktury_matice.html">kap. 5 · Struktury a matice</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Tři opravy: meze cyklu, podmínka průsečíku. Ternární operátory už řeší pořadí zleva doprava, ty nech být.</div>
+  <div class="ftask">Upravte funkci tak, aby zobrazila všechny prvky na hlavní a na vedlejší diagonále čtvercové matice řádu n v pořadí zleva doprava, shora dolů. Leží-li prvek na obou diagonálách, zobrazí se v řádku jen jednou.</div><pre class="code"><code><span class="ht">void</span> <span class="hf">printMainSideDiag</span>(<span class="ht">int</span> n, <span class="ht">int</span> array[n][n])
+<span class="hc">// parametr n je řád matice</span>
+{
+    <span class="hk">for</span> (<span class="ht">int</span> i = <span class="hn">1</span>; i &lt; n - <span class="hn">1</span>; i++)
+        <span class="hk">if</span> (i == n)
+            <span class="hf">printf</span>(<span class="hs">"%d \n"</span>, array[i][i]);
+        <span class="hk">else</span>
+            <span class="hf">printf</span>(<span class="hs">"%d %d \n"</span>, array[i][i &lt; n/<span class="hn">2</span> ? i : n-i-<span class="hn">1</span>],
+                               array[i][i &lt; n/<span class="hn">2</span> ? n-i-<span class="hn">1</span> : i]);
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">void</span> <span class="hf">printMainSideDiag</span>(<span class="ht">int</span> n, <span class="ht">int</span> array[n][n])
+{
+    <span class="hk">for</span> (<span class="ht">int</span> i = <span class="hn">0</span>; i &lt; n; i++)
+        <span class="hk">if</span> (i == n - i - <span class="hn">1</span>)
+            <span class="hf">printf</span>(<span class="hs">"%d \n"</span>, array[i][i]);
+        <span class="hk">else</span>
+            <span class="hf">printf</span>(<span class="hs">"%d %d \n"</span>, array[i][i &lt; n/<span class="hn">2</span> ? i : n-i-<span class="hn">1</span>],
+                               array[i][i &lt; n/<span class="hn">2</span> ? n-i-<span class="hn">1</span> : i]);
+}</code></pre><ol class="kroky"><li><b>Řádky:</b> obě diagonály mají prvek v každém řádku: <code>i = 0; i &lt; n</code>.</li><li><b>Průsečík:</b> prvek [i][i] je zároveň na vedlejší diagonále, když i = n − i − 1 (jen při lichém n, prostřední řádek). Podmínka <code>i == n</code> nikdy neplatí.</li><li><b>Ternární operátory:</b> v horní polovině je hlavní diagonála vlevo (sloupec i), v dolní vpravo. Výraz <code>i &lt; n/2 ? i : n-i-1</code> vybere menší sloupec, takže výpis jde zleva doprava.</li><li><b>Kontrola n = 5:</b> řádek 2 vypíše jen [2][2], řádek 3 vypíše [3][1] a [3][3]. Ověřeno v gcc.</li></ol></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_05_struktury_matice.html#procvic">Procvičit v kapitole 5 →</a></div>
+</div>
+<div class="atask" id="zk-2013-14-8A">
+  <div class="ahead"><span class="anum">Úloha 8A</span><b>listFindMin: položka s minimálním pay</b><span class="badge">10 b</span><a class="badge src" href="kapitoly/IZP_07_seznam.html">kap. 7 · Dynamická paměť a vázaný seznam</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Hledání minima v seznamu. Prázdný seznam je vyřešený elegantně: minitem začne na head, a když je head NULL, vrátí se NULL.</div>
+  <div class="ftask">Definujte funkci listFindMin, která vrací ukazatel na položku s minimální hodnotou složky pay v lineárním seznamu (daném parametrem funkce). Je-li seznam prázdný, vrací NULL.</div><pre class="code"><code><span class="hk">typedef</span> <span class="hk">struct</span> { ...; <span class="ht">int</span> pay; } <span class="ht">tdata</span>;
+<span class="hk">struct</span> item { <span class="ht">tdata</span> data; <span class="ht">titem</span> *next; };
+<span class="hk">typedef</span> <span class="hk">struct</span> item <span class="ht">titem</span>;
+<span class="hk">typedef</span> <span class="hk">struct</span> { <span class="ht">titem</span> *head; ... } <span class="ht">tlist</span>;</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">titem</span> *<span class="hf">listFindMin</span>(<span class="ht">tlist</span> *list)
+{
+    <span class="ht">titem</span> *tmp = list-&gt;head;
+    <span class="ht">titem</span> *minitem = tmp;
+    <span class="hk">while</span> (tmp != <span class="hn">NULL</span>)
+    {
+        <span class="hk">if</span> (tmp-&gt;data.pay &lt; minitem-&gt;data.pay)
+            minitem = tmp;
+        tmp = tmp-&gt;next;
+    }
+    <span class="hk">return</span> minitem;
+}</code></pre><ol class="kroky"><li><b>Start:</b> kandidát na minimum je první položka <code>minitem = list-&gt;head</code>.</li><li><b>Prázdný seznam:</b> head je NULL, cyklus se neprovede, vrátí se minitem = NULL. Zvláštní if není potřeba (ale nevadí).</li><li><b>Průchod:</b> <code>while (tmp != NULL)</code>, porovnání přes <code>tmp-&gt;data.pay</code> (data je struktura, ne ukazatel, proto tečka).</li><li><b>Shoda:</b> ostré <code>&lt;</code> ponechá první nalezené minimum. Pro poslední by bylo <code>&lt;=</code>.</li><li><b>Posun</b> <code>tmp = tmp-&gt;next</code> mimo if, jinak se cyklus zastaví.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Posun uvnitř if (nekonečný cyklus) nebo <code>tmp-&gt;next != NULL</code> v podmínce cyklu (poslední položka se nezkontroluje).</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_07_seznam.html#procvic">Procvičit v kapitole 7 →</a></div>
+</div>
+<div class="atask" id="zk-2013-14-9A">
+  <div class="ahead"><span class="anum">Úloha 9A</span><b>myPrint: výpis před a po rekurzivním volání</b><span class="badge">10 b</span><a class="badge src" href="kapitoly/IZP_06_rekurze.html">kap. 6 · Rekurze</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Co je před voláním, vypisuje se „cestou dolů“ (4, 3, 2, 1, 0), co je za ním, „cestou nahoru“ (0, 1, 2, 3, 4).</div>
+  <div class="ftask">Co se zobrazí po provedení programu? Uveďte přesně výsledek. Popište, jaký význam má kód v místech A a B.</div><pre class="code"><code><span class="hp">#include &lt;stdio.h&gt;</span>
+<span class="ht">void</span> <span class="hf">myPrint</span>(<span class="ht">int</span> n) {
+    <span class="hf">printf</span>(<span class="hs">"%d"</span>, n / <span class="hn">2</span>);
+    <span class="hk">if</span> (n &gt; <span class="hn">0</span>)            <span class="hc">// Místo A</span>
+        <span class="hf">myPrint</span>(n - <span class="hn">1</span>);   <span class="hc">// Místo B</span>
+    <span class="hf">printf</span>(<span class="hs">"%d"</span>, n);
+}
+<span class="ht">int</span> <span class="hf">main</span>(<span class="ht">void</span>) { <span class="ht">int</span> count = <span class="hn">4</span>; <span class="hf">myPrint</span>(count); <span class="hk">return</span> <span class="hn">0</span>; }</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Cesta dolů</b> (první printf, n/2): n = 4 → 2, 3 → 1, 2 → 1, 1 → 0, 0 → 0. Vypíše <code>21100</code>.</li><li><b>Dno:</b> n = 0, podmínka A neplatí, rekurze končí.</li><li><b>Cesta nahoru</b> (druhý printf, n) od nejhlubšího volání: 0, 1, 2, 3, 4 → <code>01234</code>.</li><li><b>Zobrazí se: 2110001234</b> (ověřeno v gcc).</li><li><b>Místo A:</b> podmínka ukončení rekurze. <b>Místo B:</b> rekurzivní volání funkce myPrint.</li></ol><div class="box postup"><div class="lbl">Na papíře za plné body</div>Nakresli tabulku volání: sloupec n, sloupec „před voláním“, sloupec „po volání“. Druhý sloupec čti shora, třetí zdola. Za výstup je 6 b, za A a B po 2 b.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_06_rekurze.html#procvic">Procvičit v kapitole 6 →</a></div>
+</div>
+<div class="atask" id="zk-2013-14-9B">
+  <div class="ahead"><span class="anum">Úloha 9B</span><b>myPrint: n % 2 a n / 2</b><span class="badge">10 b</span><a class="badge src" href="kapitoly/IZP_06_rekurze.html">kap. 6 · Rekurze</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Varianta B téže úlohy. Stejný postup, jen jiné výrazy.</div>
+  <div class="ftask">Co se zobrazí po provedení programu? Popište význam kódu v místech A a B.</div><pre class="code"><code><span class="hp">#include &lt;stdio.h&gt;</span>
+<span class="ht">void</span> <span class="hf">myPrint</span>(<span class="ht">int</span> n) {
+    <span class="hf">printf</span>(<span class="hs">"%d"</span>, n % <span class="hn">2</span>);
+    <span class="hk">if</span> (n &gt; <span class="hn">0</span>)            <span class="hc">// Místo A</span>
+        <span class="hf">myPrint</span>(n - <span class="hn">1</span>);   <span class="hc">// Místo B</span>
+    <span class="hf">printf</span>(<span class="hs">"%d"</span>, n / <span class="hn">2</span>);
+}
+<span class="ht">int</span> <span class="hf">main</span>(<span class="ht">void</span>) { <span class="ht">int</span> count = <span class="hn">4</span>; <span class="hf">myPrint</span>(count); <span class="hk">return</span> <span class="hn">0</span>; }</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Dolů</b> (n % 2) pro n = 4, 3, 2, 1, 0: <code>01010</code>.</li><li><b>Nahoru</b> (n / 2) pro n = 0, 1, 2, 3, 4: <code>00112</code>.</li><li><b>Zobrazí se: 0101000112.</b></li><li><b>A:</b> podmínka ukončení rekurze. <b>B:</b> rekurzivní volání myPrint.</li></ol></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_06_rekurze.html#procvic">Procvičit v kapitole 6 →</a></div>
+</div>
+<div class="atask" id="zk-2013-14-10A">
+  <div class="ahead"><span class="anum">Úloha 10A</span><b>Vlastnosti metod řazení</b><span class="badge">6 b</span><a class="badge src" href="kapitoly/IZP_08_vyhledavani_razeni.html">kap. 8 · Vyhledávání a řazení</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Šest vlastností po 1 b. Nejčastěji se plete přirozenost a stabilita.</div>
+  <div class="ftask">Stručně vysvětlete základní vlastnosti metod řazení (1–2 věty pro každou vlastnost).</div>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Sekvenčnost:</b> algoritmus pracuje se vstupními údaji i s mezivýsledky v tom pořadí, v jakém jsou lineárně uspořádány v datové struktuře.</li><li><b>Časová složitost:</b> míra času potřebná k řazení, vyjádřená jako funkce počtu n řazených prvků (bubble sort O(n²)).</li><li><b>Prostorová složitost:</b> míra paměti potřebná k řazení jako funkce n.</li><li><b>Přirozenost:</b> seřazenou posloupnost řadí rychleji než náhodnou a náhodnou rychleji než opačně seřazenou.</li><li><b>Stabilita:</b> zachová vzájemné pořadí prvků se stejným klíčem (dva studenti se stejnou známkou zůstanou v původním pořadí).</li><li><b>In situ:</b> metoda nepotřebuje výrazně více paměti, než zabírá řazená struktura (řadí „na místě“).</li></ol></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_08_vyhledavani_razeni.html#procvic">Procvičit v kapitole 8 →</a></div>
+</div>
+<div class="atask" id="zk-2013-14-10B">
+  <div class="ahead"><span class="anum">Úloha 10B</span><b>Vlastnosti algoritmů a protipříklady</b><span class="badge">6 b</span><a class="badge src" href="kapitoly/IZP_10_algoritmy_moduly.html">kap. 10 · Algoritmy, moduly, numerika</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Čtyři vlastnosti a dva protipříklady. Za protipříklady jsou body zvlášť a mnoho lidí je vynechá.</div>
+  <div class="ftask">Stručně charakterizujte základní vlastnosti algoritmů (1–2 věty pro každou). Uveďte příklad algoritmu, který není konečný, a příklad algoritmu, který není hromadný.</div>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Konečnost (rezultativnost):</b> úloha se vyřeší po konečném počtu kroků.</li><li><b>Hromadnost:</b> jedním algoritmem lze řešit celou třídu úloh stejného druhu (pro různá vstupní data).</li><li><b>Determinovanost:</b> algoritmus je zadaný konečným počtem jednoznačných pravidel, v každém kroku je jasné, co dál.</li><li><b>Efektivnost:</b> nemá vliv na správnost, jen na to, aby výpočet trval co nejkratší dobu (a spotřeboval co nejméně paměti).</li><li><b>Není konečný</b> (oficiální příklad): <code>k = 0; while (1) { k = k + 1; printf("%d", k); }</code>. Vypisuje čísla donekonečna.</li><li><b>Není hromadný</b> (oficiální příklad): <code>soucet = 2.5 * 8.6; printf("%g", soucet);</code>. Řeší jen jednu konkrétní úlohu, nemá žádný vstup.</li></ol><div class="box postup"><div class="lbl">Na papíře za plné body</div>Protipříklady piš jako kód nebo malý vývojový diagram. Slovní „nekonečný cyklus“ bez ukázky bývá za méně bodů.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_10_algoritmy_moduly.html#procvic">Procvičit v kapitole 10 →</a></div>
+</div>
+</section>
+<section id="zk-2014-15-2">
+  <h2 style="font-size:1.35em">Zkouška 2014/15, 2. termín (varianta A)</h2>
+  <p class="muted">Podle fotek oficiálního vzorového řešení.</p>
+  <div class="toc"><a href="#zk-2014-15-2-1">1</a><a href="#zk-2014-15-2-2">2</a><a href="#zk-2014-15-2-3">3</a><a href="#zk-2014-15-2-4">4</a><a href="#zk-2014-15-2-5">5</a><a href="#zk-2014-15-2-6">6</a><a href="#zk-2014-15-2-7">7</a><a href="#zk-2014-15-2-8">8</a><a href="#zk-2014-15-2-9">9</a><a href="#zk-2014-15-2-10">10</a></div>
+  <div class="atask" id="zk-2014-15-2-1">
+  <div class="ahead"><span class="anum">Úloha 1</span><b>Instrumentace programu</b><span class="badge">2 b</span><a class="badge src" href="kapitoly/IZP_09_testovani_ladeni.html">kap. 9 · Testování a ladění</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Jedna věta z přednášky o ladění.</div>
+  <div class="ftask">Vysvětlete jednou větou, co znamená instrumentace programů.</div>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Odpověď (oficiální):</b> instrumentace spočívá v doplnění kontrolních tisků (sond) do programu pro účely ladění.</li><li><b>Pro pochopení:</b> přidáš třeba <code>fprintf(stderr, "i=%d\n", i);</code> a za běhu sleduješ, kudy program jde. Automaticky to dělá například valgrind, který sondy přidá sám.</li></ol></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_09_testovani_ladeni.html#procvic">Procvičit v kapitole 9 →</a></div>
+</div>
+<div class="atask" id="zk-2014-15-2-2">
+  <div class="ahead"><span class="anum">Úloha 2</span><b>Inicializace pole s určeným indexem</b><span class="badge">2 b</span><a class="badge src" href="kapitoly/IZP_03_pole.html">kap. 3 · Pole: vkládání, mazání, posuny</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Zkouška pozornosti: pole o 10 prvcích má indexy 0 až 9.</div>
+  <div class="ftask">Jakou hodnotu bude mít prvek a[10]? (a pro procvičení a[9]?)</div><pre class="code"><code><span class="ht">int</span> a[<span class="hn">10</span>] = {<span class="hn">1</span>, <span class="hn">2</span>, <span class="hn">3</span>, [<span class="hn">8</span>] = <span class="hn">8</span>, <span class="hn">10</span>};</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Rozložení:</b> a[0..2] = 1, 2, 3, a[3..7] = 0 (neuvedené prvky se nulují), <code>[8] = 8</code>, další hodnota jde na následující index: a[9] = 10.</li><li><b>a[10] není definováno.</b> Je to přístup za konec pole (nedefinované chování), takový prvek neexistuje.</li><li><b>Bonus:</b> u <code>int a[10] = {1, 2, 3, [7] = 10, 9, 8};</code> je a[9] = 8.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Odpovědět 0 nebo 10. Index 10 v poli délky 10 neexistuje.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_03_pole.html#procvic">Procvičit v kapitole 3 →</a></div>
+</div>
+<div class="atask" id="zk-2014-15-2-3">
+  <div class="ahead"><span class="anum">Úloha 3</span><b>Bitový a logický AND v jednom výrazu</b><span class="badge">2 b</span><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Rozdíl <code>&amp;</code> (po bitech) a <code>&amp;&amp;</code> (pravdivost) a priorita: <code>&amp;</code> &gt; <code>&amp;&amp;</code> &gt; <code>||</code>.</div>
+  <div class="ftask">Jakou hodnotu bude mít proměnná c po provedení kódu?</div><pre class="code"><code><span class="ht">unsigned</span> <span class="ht">int</span> a = <span class="hn">1</span>, b = <span class="hn">2</span>, c;
+c = a &amp; b || a &amp;&amp; b;</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Závorky podle priority:</b> <code>c = (a &amp; b) || (a &amp;&amp; b)</code>.</li><li><b>a &amp; b</b> po bitech: 01 &amp; 10 = 00 → 0.</li><li><b>a &amp;&amp; b</b>: obě nenulové → 1.</li><li><b>0 || 1 = 1</b>, takže <b>c = 1</b>.</li><li><b>Ověř si varianty:</b> a = 4, b = 0 → 0 || 0 = 0. a = 3, b = 2 → (3 &amp; 2 = 2) || 1 = 1.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Spočítat <code>&amp;</code> jako logický AND (1 &amp; 2 = 1) nebo vyhodnocovat zleva bez priorit.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#procvic">Procvičit v kapitole 1 →</a></div>
+</div>
+<div class="atask" id="zk-2014-15-2-4">
+  <div class="ahead"><span class="anum">Úloha 4</span><b>switch s continue, konec na case 3</b><span class="badge">4 b</span><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Stejný typ jako 2015/16, jen cyklus končí dřív.</div>
+  <div class="ftask">Jaká bude hodnota proměnné sum po provedení kódu?</div><pre class="code"><code><span class="ht">int</span> sum = <span class="hn">1</span>;
+<span class="hk">for</span> (<span class="ht">int</span> i = <span class="hn">0</span>; i &lt; <span class="hn">10</span>; i++) {
+    <span class="hk">switch</span> (i) {
+        <span class="hk">case</span> <span class="hn">1</span>: <span class="hk">case</span> <span class="hn">4</span>: <span class="hk">case</span> <span class="hn">7</span>: sum++;
+        <span class="hk">default</span>: <span class="hk">continue</span>;
+        <span class="hk">case</span> <span class="hn">3</span>: <span class="hk">break</span>;
+    }
+    <span class="hk">break</span>;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li>i = 0 continue, i = 1 sum = 2 a continue, i = 2 continue, i = 3 <code>case 3: break</code> → za switchem <code>break</code> ukončí cyklus.</li><li><b>Výsledek: sum = 2.</b></li></ol></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#procvic">Procvičit v kapitole 1 →</a></div>
+</div>
+<div class="atask" id="zk-2014-15-2-5">
+  <div class="ahead"><span class="anum">Úloha 5</span><b>Zásobník (LIFO)</b><span class="badge">3 b</span><a class="badge src" href="kapitoly/IZP_06_rekurze.html">kap. 6 · Rekurze</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Dvě myšlenky: poslední vložený jde ven první a ukazatel na vrchol.</div>
+  <div class="ftask">Vysvětlete stručně (2–3 věty) princip manipulace s daty abstraktního datového typu zásobník (LIFO).</div>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Princip:</b> data uložená do zásobníku jako poslední se čtou jako první (Last In, First Out).</li><li><b>Ukazatel zásobníku</b> udává pozici poslední přidané položky, tzv. vrchol. Operace <code>push</code> vloží na vrchol a posune ho, <code>pop</code> vrchol odebere, <code>top</code> ho jen přečte.</li><li><b>Kde se potkáš:</b> zásobník volání funkcí (aktivační záznamy rekurze), převod rekurze na iteraci, kontrola závorek.</li></ol></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_06_rekurze.html#procvic">Procvičit v kapitole 6 →</a></div>
+</div>
+<div class="atask" id="zk-2014-15-2-6">
+  <div class="ahead"><span class="anum">Úloha 6</span><b>Prvky pod vedlejší diagonálou</b><span class="badge">8 b</span><a class="badge src" href="kapitoly/IZP_05_struktury_matice.html">kap. 5 · Struktury a matice</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Pod vedlejší diagonálou: i + j &gt; n − 1. „Minimální počet iterací“ znamená, že cyklus nesmí procházet prvky, které nevypíše (žádné if uvnitř).</div>
+  <p class="muted" style="font-size:14.5px">Výchozí chybný kód se mezi termíny lišil (2014/15, 2015/16 B, 2022/23). Oprava vede vždy na stejné řešení s minimálním počtem iterací.</p><div class="ftask">Upravte funkci tak, aby zobrazila všechny prvky pod vedlejší diagonálou čtvercové matice řádu n (po řádcích v původním pořadí, v obou směrech ve směru rostoucích indexů). Výsledný algoritmus musí vykonat minimální možný počet iterací.</div><pre class="code"><code><span class="ht">void</span> <span class="hf">printUnderSideDiag</span>(<span class="ht">int</span> n, <span class="ht">int</span> array[n][n])
+<span class="hc">// parametr n je řád matice</span>
+{
+    <span class="hk">for</span> (<span class="ht">int</span> i = n - <span class="hn">1</span>; i &gt; n; i++)
+    {
+        <span class="hk">for</span> (<span class="ht">int</span> j = <span class="hn">1</span>; j &gt; n; j++)
+            <span class="hf">printf</span>(<span class="hs">"%d "</span>, array[i][j]);   <span class="hc">// !! tento příkaz neupravujte !!</span>
+        <span class="hf">printf</span>(<span class="hs">"\n"</span>);
+    }
+    <span class="hk">return</span>;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">void</span> <span class="hf">printUnderSideDiag</span>(<span class="ht">int</span> n, <span class="ht">int</span> array[n][n])
+{
+    <span class="hk">for</span> (<span class="ht">int</span> i = <span class="hn">1</span>; i &lt; n; i++)
+    {
+        <span class="hk">for</span> (<span class="ht">int</span> j = n - i; j &lt; n; j++)
+            <span class="hf">printf</span>(<span class="hs">"%d "</span>, array[i][j]);
+        <span class="hf">printf</span>(<span class="hs">"\n"</span>);
+    }
+    <span class="hk">return</span>;
+}</code></pre><ol class="kroky"><li><b>Oblast:</b> i + j &gt; n − 1, tedy j ≥ n − i.</li><li><b>Řádky:</b> v řádku 0 by muselo být j ≥ n, nic tam není. Začni od 1: <code>i = 1; i &lt; n</code>.</li><li><b>Sloupce:</b> od n − i do konce řádku: <code>j = n - i; j &lt; n</code>.</li><li><b>Kontrola n = 4:</b> řádek 1 → [1][3], řádek 2 → [2][2], [2][3], řádek 3 → [3][1..3]. Ověřeno v gcc.</li><li><b>Proč ne if:</b> <code>for j in 0..n-1: if (i + j &gt; n - 1)</code> dává správný výstup, ale n² iterací. Za porušení „minimálního počtu iterací“ se strhávají body.</li></ol></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_05_struktury_matice.html#procvic">Procvičit v kapitole 5 →</a></div>
+</div>
+<div class="atask" id="zk-2014-15-2-7">
+  <div class="ahead"><span class="anum">Úloha 7</span><b>countItemDifferentPay: počet položek s jiným pay</b><span class="badge">10 b</span><a class="badge src" href="kapitoly/IZP_07_seznam.html">kap. 7 · Dynamická paměť a vázaný seznam</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Počítání průchodem. Past je v ukončení cyklu: do NULL, ne do tail.</div>
+  <div class="ftask">Definujte funkci countItemDifferentPay, která vrací počet položek seznamu, ve kterých je hodnota pay různá od hodnoty payValue. Předpokládejte, že seznam obsahuje alespoň jednu položku.</div><pre class="code"><code><span class="hk">typedef</span> <span class="hk">struct</span> { <span class="ht">char</span> name[<span class="hn">11</span>]; <span class="ht">char</span> surname[<span class="hn">16</span>]; <span class="ht">int</span> pay; } <span class="ht">tdata</span>;
+<span class="hk">typedef</span> <span class="hk">struct</span> item <span class="ht">titem</span>;
+<span class="hk">struct</span> item { <span class="ht">tdata</span> data; <span class="ht">titem</span> *next; };
+<span class="hk">typedef</span> <span class="hk">struct</span> { <span class="ht">titem</span> *head; <span class="ht">titem</span> *tail; } <span class="ht">tlist</span>;</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">int</span> <span class="hf">countItemDifferentPay</span>(<span class="hk">const</span> <span class="ht">tlist</span> *list, <span class="ht">int</span> payValue)
+{
+    <span class="ht">int</span> count = <span class="hn">0</span>;   <span class="hc">// inicializace počítadla</span>
+    <span class="hk">for</span> (<span class="ht">titem</span> *tmp = list-&gt;head; tmp != <span class="hn">NULL</span>; tmp = tmp-&gt;next)
+        <span class="hk">if</span> (tmp-&gt;data.pay != payValue)
+            count++;
+    <span class="hk">return</span> count;
+}</code></pre><ol class="kroky"><li>Počítadlo na 0, průchod <code>for</code> od head do NULL, porovnání <code>!=</code>, vrácení počtu.</li><li><b>Proč ne <code>tmp != list-&gt;tail</code>:</b> tail ukazuje na poslední položku, ta by se nezapočítala.</li><li><b>Varianta „větší než“</b> (countItemGreaterPay): jen podmínka <code>tmp-&gt;data.pay &gt; payValue</code>. Studentský přepis tam nechává <code>!=</code>, což je špatně.</li></ol><div class="box past"><div class="lbl">Typická chyba</div><code>tmp=&gt;data</code> místo <code>tmp-&gt;data</code> a ukončení na <code>tail</code>. Obojí je ve studentských přepisech.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_07_seznam.html#procvic">Procvičit v kapitole 7 →</a></div>
+</div>
+<div class="atask" id="zk-2014-15-2-8">
+  <div class="ahead"><span class="anum">Úloha 8</span><b>Vstupní podmínky bloků if-else</b><span class="badge">4 b</span><a class="badge src" href="kapitoly/IZP_09_testovani_ladeni.html">kap. 9 · Testování a ladění</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Průnik předpokladu s podmínkou větve. Do else se dostane jen to, co neprošlo předchozí podmínkou.</div>
+  <div class="ftask">Za předpokladu −10,0 ≤ x ≤ 2,0 uveďte platné vstupní podmínky vzhledem k x pro bloky S1 a S2.</div><pre class="code"><code><span class="ht">float</span> x;
+<span class="hc">// v tomto místě platí: -10.0 &lt;= x &lt;= 2.0</span>
+<span class="hk">if</span> (x &lt;= <span class="hn">0.0</span>) {
+    <span class="hc">// příkazy bloku S1</span>
+} <span class="hk">else</span> <span class="hk">if</span> (x &gt;= <span class="hn">2.0</span>) {
+    <span class="hc">// příkazy bloku S2</span>
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>S1:</b> předpoklad ∧ (x ≤ 0) → <b>−10,0 ≤ x ≤ 0,0</b>.</li><li><b>S2:</b> předpoklad ∧ ¬(x ≤ 0) ∧ (x ≥ 2) → 0 &lt; x ≤ 2 a x ≥ 2 → <b>x = 2,0</b>.</li><li><b>Hlídej krajní body:</b> &lt; a ≤ se přenášejí přesně. Opak <code>x &lt; 10.0</code> je <code>x ≥ 10.0</code>.</li></ol><div class="box postup"><div class="lbl">Na papíře za plné body</div>Ke každému bloku napiš celý interval včetně obou mezí a typu nerovnosti. Za každou mez je bod.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_09_testovani_ladeni.html#procvic">Procvičit v kapitole 9 →</a></div>
+</div>
+<div class="atask" id="zk-2014-15-2-9">
+  <div class="ahead"><span class="anum">Úloha 9</span><b>vypocet: rekurzivní NSD s prohozením přes XOR</b><span class="badge">12 b</span><a class="badge src" href="kapitoly/IZP_06_rekurze.html">kap. 6 · Rekurze</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> V tomto termínu x = 204, y = 114 (výsledek 6). Postup je v řešení pro obě varianty.</div>
+  <div class="ftask">Co se zobrazí? Popište, co funkce vypocet ve skutečnosti dělá a jaký význam má kód v místech A, B a C.</div><pre class="code"><code><span class="ht">unsigned</span> <span class="ht">long</span> <span class="hf">vypocet</span>(<span class="ht">unsigned</span> <span class="ht">long</span> a, <span class="ht">unsigned</span> <span class="ht">long</span> b) {
+    <span class="hk">if</span> (a * b == <span class="hn">0</span>) <span class="hk">return</span> <span class="hn">0</span>;                    <span class="hc">// Místo A</span>
+    <span class="hk">if</span> (a &lt; b) {
+        a ^= b; b ^= a; a ^= b;                  <span class="hc">// Místo B</span>
+    }
+    <span class="hk">return</span> (a % b &gt; <span class="hn">0</span>) ? <span class="hf">vypocet</span>(b, a % b) : b;  <span class="hc">// Místo C</span>
+}
+<span class="ht">int</span> <span class="hf">main</span>(<span class="ht">void</span>) {
+    <span class="ht">unsigned</span> <span class="ht">long</span> x = <span class="hn">35</span>;
+    <span class="ht">unsigned</span> <span class="ht">long</span> y = <span class="hn">10</span>;
+    <span class="hf">printf</span>(<span class="hs">"%lu"</span>, <span class="hf">vypocet</span>(x, y));
+    <span class="hk">return</span> <span class="hn">0</span>;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Trasování 35, 10:</b> a ≥ b, 35 % 10 = 5 &gt; 0 → vypocet(10, 5). 10 % 5 = 0 → vrátí 5. <b>Zobrazí se 5.</b></li><li><b>Varianta 204, 114 (2014/15):</b> 204 % 114 = 90 → (114, 90), 114 % 90 = 24 → (90, 24), 90 % 24 = 18 → (24, 18), 24 % 18 = 6 → (18, 6), 18 % 6 = 0 → <b>6</b>.</li><li><b>Co funkce dělá:</b> počítá největšího společného dělitele dvou přirozených čísel (Eukleidův algoritmus).</li><li><b>A:</b> koncová podmínka. Je-li některé číslo 0, vrátí 0 (a chrání před dělením nulou).</li><li><b>B:</b> prohození a a b pomocí XOR (swap bez pomocné proměnné), aby před rekurzivním voláním platilo a ≥ b.</li><li><b>C:</b> rekurzivní volání vypocet(b, a % b). Když zbytek vyjde 0, výsledkem je b.</li></ol><div class="box postup"><div class="lbl">Na papíře za plné body</div>Vypiš řádky volání s hodnotami (a, b, a % b). Bez nich se špatný výsledek nedá ohodnotit částečně.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_06_rekurze.html#procvic">Procvičit v kapitole 6 →</a></div>
+</div>
+<div class="atask" id="zk-2014-15-2-10">
+  <div class="ahead"><span class="anum">Úloha 10</span><b>Vlastnosti metod řazení</b><span class="badge">6 b</span><a class="badge src" href="kapitoly/IZP_08_vyhledavani_razeni.html">kap. 8 · Vyhledávání a řazení</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Šest vlastností po 1 b. Nejčastěji se plete přirozenost a stabilita.</div>
+  <div class="ftask">Stručně vysvětlete základní vlastnosti metod řazení (1–2 věty pro každou vlastnost).</div>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Sekvenčnost:</b> algoritmus pracuje se vstupními údaji i s mezivýsledky v tom pořadí, v jakém jsou lineárně uspořádány v datové struktuře.</li><li><b>Časová složitost:</b> míra času potřebná k řazení, vyjádřená jako funkce počtu n řazených prvků (bubble sort O(n²)).</li><li><b>Prostorová složitost:</b> míra paměti potřebná k řazení jako funkce n.</li><li><b>Přirozenost:</b> seřazenou posloupnost řadí rychleji než náhodnou a náhodnou rychleji než opačně seřazenou.</li><li><b>Stabilita:</b> zachová vzájemné pořadí prvků se stejným klíčem (dva studenti se stejnou známkou zůstanou v původním pořadí).</li><li><b>In situ:</b> metoda nepotřebuje výrazně více paměti, než zabírá řazená struktura (řadí „na místě“).</li></ol></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_08_vyhledavani_razeni.html#procvic">Procvičit v kapitole 8 →</a></div>
+</div>
+</section>
+<section id="zk-2015-16-1">
+  <h2 style="font-size:1.35em">Zkouška 2015/16, 1. termín (varianty A a B)</h2>
+  <p class="muted">Podle fotek oficiálního vzorového řešení. Úlohy 8B a 9B se nedochovaly.</p>
+  <div class="toc"><a href="#zk-2015-16-1-1">1</a><a href="#zk-2015-16-1-2A">2A</a><a href="#zk-2015-16-1-2B">2B</a><a href="#zk-2015-16-1-3A">3A</a><a href="#zk-2015-16-1-3B">3B</a><a href="#zk-2015-16-1-4">4</a><a href="#zk-2015-16-1-5">5</a><a href="#zk-2015-16-1-6A">6A</a><a href="#zk-2015-16-1-6B">6B</a><a href="#zk-2015-16-1-7A">7A</a><a href="#zk-2015-16-1-7B">7B</a><a href="#zk-2015-16-1-8A">8A</a><a href="#zk-2015-16-1-9A">9A</a><a href="#zk-2015-16-1-10A">10A</a><a href="#zk-2015-16-1-10B">10B</a></div>
+  <div class="atask" id="zk-2015-16-1-1">
+  <div class="ahead"><span class="anum">Úloha 1</span><b>Kardinalita výčtového typu</b><span class="badge">2 b</span><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Definice a spočítání hodnot výčtu.</div>
+  <div class="ftask">Definujte, co je kardinalita datového typu. Podle uvedené definice uveďte, jaká je kardinalita typu DOPRAVA (BARVY).</div><pre class="code"><code><span class="hk">typedef</span> <span class="hk">enum</span> {<span class="hn">AUTO</span>, <span class="hn">VLAK</span>, <span class="hn">LETADLO</span>, <span class="hn">AUTOBUS</span>} <span class="hn">DOPRAVA</span>;   <span class="hc">/* varianta A */</span>
+<span class="hk">typedef</span> <span class="hk">enum</span> {<span class="hn">CERVENA</span>, <span class="hn">ZELENA</span>, <span class="hn">ZLUTA</span>} <span class="hn">BARVY</span>;          <span class="hc">/* varianta B */</span></code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Definice:</b> kardinalita datového typu T je počet různých hodnot, které typu T náležejí.</li><li><b>DOPRAVA</b> má hodnoty AUTO, VLAK, LETADLO, AUTOBUS → <b>4</b>. <b>BARVY</b> → <b>3</b>.</li><li><b>Pro srovnání:</b> <code>bool</code> má kardinalitu 2, <code>unsigned char</code> 256.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Odpověď 3 u DOPRAVA „protože poslední hodnota je 3“. Číslování od 0 nemění počet hodnot.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#procvic">Procvičit v kapitole 1 →</a></div>
+</div>
+<div class="atask" id="zk-2015-16-1-2A">
+  <div class="ahead"><span class="anum">Úloha 2A</span><b>Postfixový ++ a celočíselné dělení</b><span class="badge">2 b</span><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Dvě pasti v jednom řádku: hodnota <code>x++</code> a dělení dvou intů.</div>
+  <div class="ftask">Jaká bude hodnota proměnné z po provedení kódu?</div><pre class="code"><code><span class="ht">signed</span> <span class="ht">int</span> z, x = <span class="hn">7</span>, y = <span class="hn">22</span>;
+z = x++ - y/<span class="hn">5</span>;</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>x++</b> má hodnotu <b>před</b> zvýšením: 7 (x je pak 8, ale do výrazu jde 7).</li><li><b>y/5</b> jsou dva inty, dělení je celočíselné: 22 / 5 = <b>4</b> (zbytek se zahodí).</li><li><b>z = 7 − 4 = 3.</b> Varianty: x = 9 → 5, y = 18 → 7 − 3 = 4.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>8 − 4 = 4 (zvýšení před použitím) nebo 7 − 4,4 (desetinné dělení).</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#procvic">Procvičit v kapitole 1 →</a></div>
+</div>
+<div class="atask" id="zk-2015-16-1-2B">
+  <div class="ahead"><span class="anum">Úloha 2B</span><b>Inicializace pole s určeným indexem</b><span class="badge">2 b</span><a class="badge src" href="kapitoly/IZP_03_pole.html">kap. 3 · Pole: vkládání, mazání, posuny</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Zkouška pozornosti: pole o 10 prvcích má indexy 0 až 9.</div>
+  <div class="ftask">Jakou hodnotu bude mít prvek a[10]? (a pro procvičení a[9]?)</div><pre class="code"><code><span class="ht">int</span> a[<span class="hn">10</span>] = {<span class="hn">1</span>, <span class="hn">2</span>, <span class="hn">3</span>, [<span class="hn">8</span>] = <span class="hn">8</span>, <span class="hn">10</span>};</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Rozložení:</b> a[0..2] = 1, 2, 3, a[3..7] = 0 (neuvedené prvky se nulují), <code>[8] = 8</code>, další hodnota jde na následující index: a[9] = 10.</li><li><b>a[10] není definováno.</b> Je to přístup za konec pole (nedefinované chování), takový prvek neexistuje.</li><li><b>Bonus:</b> u <code>int a[10] = {1, 2, 3, [7] = 10, 9, 8};</code> je a[9] = 8.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Odpovědět 0 nebo 10. Index 10 v poli délky 10 neexistuje.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_03_pole.html#procvic">Procvičit v kapitole 3 →</a></div>
+</div>
+<div class="atask" id="zk-2015-16-1-3A">
+  <div class="ahead"><span class="anum">Úloha 3A</span><b>Kopie struktury s částečnou inicializací</b><span class="badge">2 b</span><a class="badge src" href="kapitoly/IZP_05_struktury_matice.html">kap. 5 · Struktury a matice</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Přiřazení struktur kopíruje <b>všechny</b> položky a neuvedené položky v inicializaci jsou 0.</div>
+  <div class="ftask">Co se zobrazí na standardní výstup po provedení?</div><pre class="code"><code><span class="hp">#include &lt;stdio.h&gt;</span>
+<span class="hk">struct</span> osoba { <span class="ht">int</span> vek; <span class="ht">double</span> vaha; <span class="ht">int</span> vyska; };
+<span class="hk">typedef</span> <span class="hk">struct</span> osoba <span class="hn">CLOVEK</span>;
+<span class="ht">int</span> <span class="hf">main</span>(<span class="ht">void</span>)
+{ <span class="hn">CLOVEK</span> c4 = {.vek = <span class="hn">30</span>}; <span class="hn">CLOVEK</span> c3 = {.vyska = <span class="hn">175</span>};
+  c4 = c3; <span class="hf">printf</span>(<span class="hs">"%d "</span>, c4.vek); <span class="hk">return</span> <span class="hn">0</span>; }</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li>c3 = {vek 0, vaha 0, vyska 175}: neuvedené položky se při inicializaci nulují.</li><li><code>c4 = c3</code> přepíše celou c4, včetně vek. Původních 30 zmizí.</li><li><b>Zobrazí se 0.</b> (Varianta s <code>.vek = 25, .vyska = 165</code> a <code>c3 = {.vek = 35}</code>, výpis vyska: také 0.)</li></ol><div class="box past"><div class="lbl">Typická chyba</div>„30, protože c3.vek nebyl nastaven.“ Kopíruje se celá struktura, i nulové položky.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_05_struktury_matice.html#procvic">Procvičit v kapitole 5 →</a></div>
+</div>
+<div class="atask" id="zk-2015-16-1-3B">
+  <div class="ahead"><span class="anum">Úloha 3B</span><b>Bitový a logický AND v jednom výrazu</b><span class="badge">2 b</span><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Rozdíl <code>&amp;</code> (po bitech) a <code>&amp;&amp;</code> (pravdivost) a priorita: <code>&amp;</code> &gt; <code>&amp;&amp;</code> &gt; <code>||</code>.</div>
+  <div class="ftask">Jakou hodnotu bude mít proměnná c po provedení kódu?</div><pre class="code"><code><span class="ht">unsigned</span> <span class="ht">int</span> a = <span class="hn">1</span>, b = <span class="hn">2</span>, c;
+c = a &amp; b || a &amp;&amp; b;</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Závorky podle priority:</b> <code>c = (a &amp; b) || (a &amp;&amp; b)</code>.</li><li><b>a &amp; b</b> po bitech: 01 &amp; 10 = 00 → 0.</li><li><b>a &amp;&amp; b</b>: obě nenulové → 1.</li><li><b>0 || 1 = 1</b>, takže <b>c = 1</b>.</li><li><b>Ověř si varianty:</b> a = 4, b = 0 → 0 || 0 = 0. a = 3, b = 2 → (3 &amp; 2 = 2) || 1 = 1.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Spočítat <code>&amp;</code> jako logický AND (1 &amp; 2 = 1) nebo vyhodnocovat zleva bez priorit.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#procvic">Procvičit v kapitole 1 →</a></div>
+</div>
+<div class="atask" id="zk-2015-16-1-4">
+  <div class="ahead"><span class="anum">Úloha 4</span><b>switch s continue a break v cyklu</b><span class="badge">4 b</span><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Varianta A začíná sum = 0 (výsledek 2), varianta B sum = 1 (výsledek 3).</div>
+  <div class="ftask">Jaká bude hodnota proměnné sum po provedení kódu?</div><pre class="code"><code><span class="ht">int</span> sum = <span class="hn">0</span>;
+<span class="hk">for</span> (<span class="ht">int</span> i = <span class="hn">0</span>; i &lt; <span class="hn">10</span>; i++) {
+    <span class="hk">switch</span> (i) {
+        <span class="hk">case</span> <span class="hn">1</span>: <span class="hk">case</span> <span class="hn">4</span>: <span class="hk">case</span> <span class="hn">7</span>: sum++;
+        <span class="hk">default</span>: <span class="hk">continue</span>;
+        <span class="hk">case</span> <span class="hn">5</span>: <span class="hk">break</span>;
+    }
+    <span class="hk">break</span>;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Klíč ke čtení:</b> <code>continue</code> ve switch se týká <b>cyklu</b> (další i). <code>break</code> ve switch ukončí <b>switch</b>, pak se provede <code>break;</code> za switchem a ten ukončí cyklus.</li><li><b>Propadání:</b> case 1, 4, 7 udělá <code>sum++</code> a propadne do <code>default: continue</code>. Ostatní i (mimo 5) jdou rovnou na continue.</li><li><b>Trasování:</b> i = 0 continue, i = 1 sum = 1, i = 2, 3 continue, i = 4 sum = 2, i = 5 case 5: break ze switch → break z cyklu.</li><li><b>Výsledek: sum = 2.</b> Ve variantě B (start sum = 1) je to <b>3</b>.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Počítat i case 7 (sum = 3), protože „break ukončí jen switch“. Ukončí, ale hned za switchem je druhý <code>break</code>.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#procvic">Procvičit v kapitole 1 →</a></div>
+</div>
+<div class="atask" id="zk-2015-16-1-5">
+  <div class="ahead"><span class="anum">Úloha 5</span><b>Slovní popis typu ukazatel na funkci</b><span class="badge">5 b</span><a class="badge src" href="kapitoly/IZP_04_ukazatele.html">kap. 4 · Ukazatele</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Body za tři údaje: ukazatel na <b>funkci</b>, typy a předávání parametrů, návratový typ.</div>
+  <div class="ftask">Popište slovně tento definovaný typ.</div><pre class="code"><code><span class="hk">typedef</span> <span class="ht">float</span> (*Pcena)(<span class="ht">double</span>, <span class="ht">int</span>);    <span class="hc">/* varianta A, ve variantě B a 22/23 vrací double */</span></code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Čti od jména ven:</b> <code>(*Pcena)</code> = Pcena je ukazatel, <code>(double, int)</code> = na funkci s parametry double a int, <code>float</code> na začátku = funkce vrací float.</li><li><b>Odpověď:</b> Pcena je ukazatel na funkci se dvěma parametry (double a int) předávanými hodnotou, která vrací hodnotu typu float.</li><li><b>Použití:</b> <code>float cena(double z, int n) { … } Pcena p = cena; float x = p(1.5, 3);</code></li></ol><div class="box past"><div class="lbl">Typická chyba</div>„Pcena je funkce vracející ukazatel na float.“ To by bylo <code>float *Pcena(double, int)</code> bez závorek kolem <code>*Pcena</code>.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_04_ukazatele.html#procvic">Procvičit v kapitole 4 →</a></div>
+</div>
+<div class="atask" id="zk-2015-16-1-6A">
+  <div class="ahead"><span class="anum">Úloha 6A</span><b>Výhody modulárního programování</b><span class="badge">4 b</span><a class="badge src" href="kapitoly/IZP_10_algoritmy_moduly.html">kap. 10 · Algoritmy, moduly, numerika</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Body za počet a za charakteristiku. Pět hesel z oficiálního řešení stačí.</div>
+  <div class="ftask">Uveďte výhody modulárního programování (alespoň 4). Každou výhodu stručně charakterizujte.</div>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Srozumitelnost:</b> modul řeší jen jeden problém.</li><li><b>Spolehlivost:</b> jasně definovaná jednotka je lépe testovatelná.</li><li><b>Udržovatelnost:</b> malé části se lépe udržují, mění a upravují.</li><li><b>Znovupoužitelnost:</b> modul se použije jinde bez kopírování kódu (a bez kopírování chyb).</li><li><b>Souběžný vývoj:</b> více modulů může vyvíjet více lidí najednou.</li><li><b>Nevýhody</b> (když se ptají i na ně): problémy při integraci modulů (rozhraní, jejich komunikace se musí testovat) a chyby z neznalosti implementace cizího modulu.</li></ol></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_10_algoritmy_moduly.html#procvic">Procvičit v kapitole 10 →</a></div>
+</div>
+<div class="atask" id="zk-2015-16-1-6B">
+  <div class="ahead"><span class="anum">Úloha 6B</span><b>Co patří do .h a co do .c</b><span class="badge">4 b</span><a class="badge src" href="kapitoly/IZP_10_algoritmy_moduly.html">kap. 10 · Algoritmy, moduly, numerika</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Oficiální řešení chce aspoň 4 konstrukce pro .h a 2 pro .c. Klíč: v .h jsou <b>deklarace</b> (rozhraní), v .c <b>definice</b>.</div>
+  <div class="ftask">Uveďte, které programové konstrukce jsou z hlediska tvorby modulů vhodné v hlavičkovém souboru (.h) a které ve zdrojovém souboru (.c).</div>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>.h (rozhraní, export modulu):</b> prototypy funkcí, deklarace datových typů (<code>typedef</code>, <code>struct</code>), obecná makra a konstanty, dopředné deklarace globálních proměnných (<code>extern int pocet;</code>).</li><li><b>.c (implementace):</b> definice (těla) funkcí, definice globálních proměnných (<code>int pocet = 0;</code>), pomocné <code>static</code> funkce, které modul neexportuje.</li><li><b>Proč:</b> .h se vkládá do více souborů. Kdyby obsahoval definici, vznikla by stejná funkce nebo proměnná vícekrát a linker by selhal.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>„Globální proměnné do obou.“ V .h jen deklarace s <code>extern</code>, definice právě jednou v .c.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_10_algoritmy_moduly.html#procvic">Procvičit v kapitole 10 →</a></div>
+</div>
+<div class="atask" id="zk-2015-16-1-7A">
+  <div class="ahead"><span class="anum">Úloha 7A</span><b>Prvky nad vedlejší diagonálou</b><span class="badge">8 b</span><a class="badge src" href="kapitoly/IZP_05_struktury_matice.html">kap. 5 · Struktury a matice</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Opravit meze dvou cyklů. Vedlejší diagonála: i + j = n − 1, nad ní i + j &lt; n − 1.</div>
+  <div class="ftask">Upravte funkci tak, aby zobrazila všechny prvky nad vedlejší diagonálou čtvercové matice řádu n (po řádcích v původním pořadí).</div><pre class="code"><code><span class="ht">void</span> <span class="hf">printAboveSideDiag</span>(<span class="ht">int</span> n, <span class="ht">int</span> array[n][n])
+{
+    <span class="hk">for</span> (<span class="ht">int</span> i = <span class="hn">1</span>; i &lt; n; i++)
+    {
+        <span class="hk">for</span> (<span class="ht">int</span> j = <span class="hn">1</span>; j &lt; i - <span class="hn">1</span>; j++)
+            <span class="hf">printf</span>(<span class="hs">"%d "</span>, array[i][j]);   <span class="hc">// !! tento příkaz neupravujte !!</span>
+        <span class="hf">printf</span>(<span class="hs">"\n"</span>);
+    }
+    <span class="hk">return</span>;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">void</span> <span class="hf">printAboveSideDiag</span>(<span class="ht">int</span> n, <span class="ht">int</span> array[n][n])
+{
+    <span class="hk">for</span> (<span class="ht">int</span> i = <span class="hn">0</span>; i &lt; n - <span class="hn">1</span>; i++)
+    {
+        <span class="hk">for</span> (<span class="ht">int</span> j = <span class="hn">0</span>; j &lt; n - i - <span class="hn">1</span>; j++)
+            <span class="hf">printf</span>(<span class="hs">"%d "</span>, array[i][j]);
+        <span class="hf">printf</span>(<span class="hs">"\n"</span>);
+    }
+    <span class="hk">return</span>;
+}</code></pre><ol class="kroky"><li><b>Podmínka oblasti:</b> prvek [i][j] je nad vedlejší diagonálou, když i + j &lt; n − 1, tedy j &lt; n − i − 1.</li><li><b>Řádky:</b> v posledním řádku (i = n − 1) by muselo být j &lt; 0, nic se nevypíše. Stačí i od 0 do n − 2: <code>i = 0; i &lt; n - 1</code>.</li><li><b>Sloupce:</b> od začátku řádku: <code>j = 0; j &lt; n - i - 1</code>.</li><li><b>Kontrola pro n = 4:</b> řádek 0 → 3 prvky, řádek 1 → 2, řádek 2 → 1. Celkem 6 = n(n − 1)/2. Ověřeno v gcc.</li></ol><div class="box postup"><div class="lbl">Na papíře za plné body</div>Oprav jen meze přímo v kódu (přeškrtni a napiš nad). Nakresli si matici 4 × 4 a zakroužkuj oblast, tím se nespleteš v ±1.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_05_struktury_matice.html#procvic">Procvičit v kapitole 5 →</a></div>
+</div>
+<div class="atask" id="zk-2015-16-1-7B">
+  <div class="ahead"><span class="anum">Úloha 7B</span><b>Prvky pod vedlejší diagonálou</b><span class="badge">8 b</span><a class="badge src" href="kapitoly/IZP_05_struktury_matice.html">kap. 5 · Struktury a matice</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Pod vedlejší diagonálou: i + j &gt; n − 1. „Minimální počet iterací“ znamená, že cyklus nesmí procházet prvky, které nevypíše (žádné if uvnitř).</div>
+  <p class="muted" style="font-size:14.5px">Výchozí chybný kód se mezi termíny lišil (2014/15, 2015/16 B, 2022/23). Oprava vede vždy na stejné řešení s minimálním počtem iterací.</p><div class="ftask">Upravte funkci tak, aby zobrazila všechny prvky pod vedlejší diagonálou čtvercové matice řádu n (po řádcích v původním pořadí, v obou směrech ve směru rostoucích indexů). Výsledný algoritmus musí vykonat minimální možný počet iterací.</div><pre class="code"><code><span class="ht">void</span> <span class="hf">printUnderSideDiag</span>(<span class="ht">int</span> n, <span class="ht">int</span> array[n][n])
+<span class="hc">// parametr n je řád matice</span>
+{
+    <span class="hk">for</span> (<span class="ht">int</span> i = n - <span class="hn">1</span>; i &gt; n; i++)
+    {
+        <span class="hk">for</span> (<span class="ht">int</span> j = <span class="hn">1</span>; j &gt; n; j++)
+            <span class="hf">printf</span>(<span class="hs">"%d "</span>, array[i][j]);   <span class="hc">// !! tento příkaz neupravujte !!</span>
+        <span class="hf">printf</span>(<span class="hs">"\n"</span>);
+    }
+    <span class="hk">return</span>;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">void</span> <span class="hf">printUnderSideDiag</span>(<span class="ht">int</span> n, <span class="ht">int</span> array[n][n])
+{
+    <span class="hk">for</span> (<span class="ht">int</span> i = <span class="hn">1</span>; i &lt; n; i++)
+    {
+        <span class="hk">for</span> (<span class="ht">int</span> j = n - i; j &lt; n; j++)
+            <span class="hf">printf</span>(<span class="hs">"%d "</span>, array[i][j]);
+        <span class="hf">printf</span>(<span class="hs">"\n"</span>);
+    }
+    <span class="hk">return</span>;
+}</code></pre><ol class="kroky"><li><b>Oblast:</b> i + j &gt; n − 1, tedy j ≥ n − i.</li><li><b>Řádky:</b> v řádku 0 by muselo být j ≥ n, nic tam není. Začni od 1: <code>i = 1; i &lt; n</code>.</li><li><b>Sloupce:</b> od n − i do konce řádku: <code>j = n - i; j &lt; n</code>.</li><li><b>Kontrola n = 4:</b> řádek 1 → [1][3], řádek 2 → [2][2], [2][3], řádek 3 → [3][1..3]. Ověřeno v gcc.</li><li><b>Proč ne if:</b> <code>for j in 0..n-1: if (i + j &gt; n - 1)</code> dává správný výstup, ale n² iterací. Za porušení „minimálního počtu iterací“ se strhávají body.</li></ol></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_05_struktury_matice.html#procvic">Procvičit v kapitole 5 →</a></div>
+</div>
+<div class="atask" id="zk-2015-16-1-8A">
+  <div class="ahead"><span class="anum">Úloha 8A</span><b>listFindMin: položka s minimálním pay</b><span class="badge">10 b</span><a class="badge src" href="kapitoly/IZP_07_seznam.html">kap. 7 · Dynamická paměť a vázaný seznam</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Hledání minima v seznamu. Prázdný seznam je vyřešený elegantně: minitem začne na head, a když je head NULL, vrátí se NULL.</div>
+  <div class="ftask">Definujte funkci listFindMin, která vrací ukazatel na položku s minimální hodnotou složky pay v lineárním seznamu (daném parametrem funkce). Je-li seznam prázdný, vrací NULL.</div><pre class="code"><code><span class="hk">typedef</span> <span class="hk">struct</span> { ...; <span class="ht">int</span> pay; } <span class="ht">tdata</span>;
+<span class="hk">struct</span> item { <span class="ht">tdata</span> data; <span class="ht">titem</span> *next; };
+<span class="hk">typedef</span> <span class="hk">struct</span> item <span class="ht">titem</span>;
+<span class="hk">typedef</span> <span class="hk">struct</span> { <span class="ht">titem</span> *head; ... } <span class="ht">tlist</span>;</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">titem</span> *<span class="hf">listFindMin</span>(<span class="ht">tlist</span> *list)
+{
+    <span class="ht">titem</span> *tmp = list-&gt;head;
+    <span class="ht">titem</span> *minitem = tmp;
+    <span class="hk">while</span> (tmp != <span class="hn">NULL</span>)
+    {
+        <span class="hk">if</span> (tmp-&gt;data.pay &lt; minitem-&gt;data.pay)
+            minitem = tmp;
+        tmp = tmp-&gt;next;
+    }
+    <span class="hk">return</span> minitem;
+}</code></pre><ol class="kroky"><li><b>Start:</b> kandidát na minimum je první položka <code>minitem = list-&gt;head</code>.</li><li><b>Prázdný seznam:</b> head je NULL, cyklus se neprovede, vrátí se minitem = NULL. Zvláštní if není potřeba (ale nevadí).</li><li><b>Průchod:</b> <code>while (tmp != NULL)</code>, porovnání přes <code>tmp-&gt;data.pay</code> (data je struktura, ne ukazatel, proto tečka).</li><li><b>Shoda:</b> ostré <code>&lt;</code> ponechá první nalezené minimum. Pro poslední by bylo <code>&lt;=</code>.</li><li><b>Posun</b> <code>tmp = tmp-&gt;next</code> mimo if, jinak se cyklus zastaví.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Posun uvnitř if (nekonečný cyklus) nebo <code>tmp-&gt;next != NULL</code> v podmínce cyklu (poslední položka se nezkontroluje).</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_07_seznam.html#procvic">Procvičit v kapitole 7 →</a></div>
+</div>
+<div class="atask" id="zk-2015-16-1-9A">
+  <div class="ahead"><span class="anum">Úloha 9A</span><b>vypocet: rekurzivní NSD s prohozením přes XOR</b><span class="badge">12 b</span><a class="badge src" href="kapitoly/IZP_06_rekurze.html">kap. 6 · Rekurze</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Poznat Eukleidův algoritmus a prohození bez pomocné proměnné.</div>
+  <div class="ftask">Co se zobrazí? Popište, co funkce vypocet ve skutečnosti dělá a jaký význam má kód v místech A, B a C.</div><pre class="code"><code><span class="ht">unsigned</span> <span class="ht">long</span> <span class="hf">vypocet</span>(<span class="ht">unsigned</span> <span class="ht">long</span> a, <span class="ht">unsigned</span> <span class="ht">long</span> b) {
+    <span class="hk">if</span> (a * b == <span class="hn">0</span>) <span class="hk">return</span> <span class="hn">0</span>;                    <span class="hc">// Místo A</span>
+    <span class="hk">if</span> (a &lt; b) {
+        a ^= b; b ^= a; a ^= b;                  <span class="hc">// Místo B</span>
+    }
+    <span class="hk">return</span> (a % b &gt; <span class="hn">0</span>) ? <span class="hf">vypocet</span>(b, a % b) : b;  <span class="hc">// Místo C</span>
+}
+<span class="ht">int</span> <span class="hf">main</span>(<span class="ht">void</span>) {
+    <span class="ht">unsigned</span> <span class="ht">long</span> x = <span class="hn">35</span>;
+    <span class="ht">unsigned</span> <span class="ht">long</span> y = <span class="hn">10</span>;
+    <span class="hf">printf</span>(<span class="hs">"%lu"</span>, <span class="hf">vypocet</span>(x, y));
+    <span class="hk">return</span> <span class="hn">0</span>;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Trasování 35, 10:</b> a ≥ b, 35 % 10 = 5 &gt; 0 → vypocet(10, 5). 10 % 5 = 0 → vrátí 5. <b>Zobrazí se 5.</b></li><li><b>Varianta 204, 114 (2014/15):</b> 204 % 114 = 90 → (114, 90), 114 % 90 = 24 → (90, 24), 90 % 24 = 18 → (24, 18), 24 % 18 = 6 → (18, 6), 18 % 6 = 0 → <b>6</b>.</li><li><b>Co funkce dělá:</b> počítá největšího společného dělitele dvou přirozených čísel (Eukleidův algoritmus).</li><li><b>A:</b> koncová podmínka. Je-li některé číslo 0, vrátí 0 (a chrání před dělením nulou).</li><li><b>B:</b> prohození a a b pomocí XOR (swap bez pomocné proměnné), aby před rekurzivním voláním platilo a ≥ b.</li><li><b>C:</b> rekurzivní volání vypocet(b, a % b). Když zbytek vyjde 0, výsledkem je b.</li></ol><div class="box postup"><div class="lbl">Na papíře za plné body</div>Vypiš řádky volání s hodnotami (a, b, a % b). Bez nich se špatný výsledek nedá ohodnotit částečně.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_06_rekurze.html#procvic">Procvičit v kapitole 6 →</a></div>
+</div>
+<div class="atask" id="zk-2015-16-1-10A">
+  <div class="ahead"><span class="anum">Úloha 10A</span><b>Tři základní řídicí struktury</b><span class="badge">6 b</span><a class="badge src" href="kapitoly/IZP_10_algoritmy_moduly.html">kap. 10 · Algoritmy, moduly, numerika</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Tři struktury, ke každé definice, dva příkazy a symbol. Symbol stačí slovně popsat nebo nakreslit.</div>
+  <div class="ftask">Uveďte základní řídicí struktury v programování (3). Každou stručně charakterizujte, uveďte minimálně 2 příkazy, kterými ji lze realizovat, a jeden symbol vývojového diagramu.</div>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Sekvence:</b> příkazy se provedou postupně jeden po druhém. Příkazy: přiřazení, volání funkce. Symbol: obdélník (zpracování), u volání obdélník s dvojitými svislými stranami (předdefinované zpracování).</li><li><b>Selekce (větvení):</b> podle splnění podmínky se příkaz provede, nebo neprovede. Příkazy: <code>if</code>, <code>if-else</code>, <code>switch</code>. Symbol: kosočtverec s podmínkou a větvemi ano/ne.</li><li><b>Iterace (cyklus):</b> podle podmínky se část programu může provést vícekrát. Příkazy: <code>for</code>, <code>while</code>, <code>do-while</code>. Symbol: šestiúhelníky „začátek cyklu“ a „konec cyklu“ (nebo kosočtverec se zpětnou šipkou).</li></ol></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_10_algoritmy_moduly.html#procvic">Procvičit v kapitole 10 →</a></div>
+</div>
+<div class="atask" id="zk-2015-16-1-10B">
+  <div class="ahead"><span class="anum">Úloha 10B</span><b>Vlastnosti algoritmů a protipříklady</b><span class="badge">6 b</span><a class="badge src" href="kapitoly/IZP_10_algoritmy_moduly.html">kap. 10 · Algoritmy, moduly, numerika</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Čtyři vlastnosti a dva protipříklady. Za protipříklady jsou body zvlášť a mnoho lidí je vynechá.</div>
+  <div class="ftask">Stručně charakterizujte základní vlastnosti algoritmů (1–2 věty pro každou). Uveďte příklad algoritmu, který není konečný, a příklad algoritmu, který není hromadný.</div>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Konečnost (rezultativnost):</b> úloha se vyřeší po konečném počtu kroků.</li><li><b>Hromadnost:</b> jedním algoritmem lze řešit celou třídu úloh stejného druhu (pro různá vstupní data).</li><li><b>Determinovanost:</b> algoritmus je zadaný konečným počtem jednoznačných pravidel, v každém kroku je jasné, co dál.</li><li><b>Efektivnost:</b> nemá vliv na správnost, jen na to, aby výpočet trval co nejkratší dobu (a spotřeboval co nejméně paměti).</li><li><b>Není konečný</b> (oficiální příklad): <code>k = 0; while (1) { k = k + 1; printf("%d", k); }</code>. Vypisuje čísla donekonečna.</li><li><b>Není hromadný</b> (oficiální příklad): <code>soucet = 2.5 * 8.6; printf("%g", soucet);</code>. Řeší jen jednu konkrétní úlohu, nemá žádný vstup.</li></ol><div class="box postup"><div class="lbl">Na papíře za plné body</div>Protipříklady piš jako kód nebo malý vývojový diagram. Slovní „nekonečný cyklus“ bez ukázky bývá za méně bodů.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_10_algoritmy_moduly.html#procvic">Procvičit v kapitole 10 →</a></div>
+</div>
+</section>
+<section id="zk-2015-16-2">
+  <h2 style="font-size:1.35em">Zkouška 2015/16, 2. termín</h2>
+  <p class="muted">Podle fotek oficiálního vzorového řešení (deset úloh, 50 bodů).</p>
+  <div class="toc"><a href="#zk-2015-16-2-1">1</a><a href="#zk-2015-16-2-2">2</a><a href="#zk-2015-16-2-3">3</a><a href="#zk-2015-16-2-4">4</a><a href="#zk-2015-16-2-5">5</a><a href="#zk-2015-16-2-6">6</a><a href="#zk-2015-16-2-7">7</a><a href="#zk-2015-16-2-8">8</a><a href="#zk-2015-16-2-9">9</a><a href="#zk-2015-16-2-10">10</a></div>
+  <div class="atask" id="zk-2015-16-2-1">
+  <div class="ahead"><span class="anum">Úloha 1</span><b>Syntaxe a sémantika</b><span class="badge">2 b</span><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Čistá definice. Body jsou za dvě klíčová slova: syntaxe = <b>forma</b> (pravidla zápisu), sémantika = <b>význam</b>.</div>
+  <div class="ftask">Vysvětlete pojmy syntaxe a sémantika programovacích jazyků (každý pojem 1–3 věty).</div>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Syntaxe:</b> soubor pravidel, která udávají přípustné konstrukce programu. Popisuje formální strukturu: klíčová slova, identifikátory, čísla a způsob, jak je lze kombinovat. Podle syntaxe se rozhodne, zda text je korektním zápisem programu v daném jazyce.</li><li><b>Sémantika:</b> určuje logický význam jednotlivých konstrukcí jazyka, tedy co se při jejich provedení stane.</li><li><b>Příklad, který rozdíl ukáže:</b> <code>if (a = b)</code> je syntakticky správně (projde překladem), ale sémanticky je to přiřazení, ne porovnání. Syntaktickou chybu najde překladač, sémantickou ne.</li></ol><div class="box postup"><div class="lbl">Na papíře za plné body</div>Dvě věty a jeden příklad. Příklad typu <code>if (a = b)</code> ukáže, že rozdíl chápeš, a stojí jen jeden řádek.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#procvic">Procvičit v kapitole 1 →</a></div>
+</div>
+<div class="atask" id="zk-2015-16-2-2">
+  <div class="ahead"><span class="anum">Úloha 2</span><b>Výsledek operátoru sizeof</b><span class="badge">2 b</span><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Jedna věta. Past je jen v jednotce: bajty, ne bity a ne počet prvků.</div>
+  <div class="ftask">Co je výsledkem aplikace operátoru sizeof?</div>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Odpověď:</b> velikost operandu (typu nebo výrazu) v <b>bajtech</b>. Typ výsledku je <code>size_t</code> a počítá se při překladu.</li><li><b>Pro jistotu příklad:</b> <code>sizeof(char)</code> je vždy 1. U pole <code>int a[10]</code> dá <code>sizeof a</code> celé pole (typicky 40), ale u parametru funkce <code>int a[]</code> jen velikost ukazatele.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>„Počet prvků pole.“ Ten je <code>sizeof a / sizeof a[0]</code>, a to jen tam, kde je <code>a</code> opravdu pole.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#procvic">Procvičit v kapitole 1 →</a></div>
+</div>
+<div class="atask" id="zk-2015-16-2-3">
+  <div class="ahead"><span class="anum">Úloha 3</span><b>Statická a dynamická analýza</b><span class="badge">2 b</span><a class="badge src" href="kapitoly/IZP_09_testovani_ladeni.html">kap. 9 · Testování a ladění</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Dvě definice a ke každé jedna technika. Rozlišení je „bez spuštění“ proti „za běhu“.</div>
+  <div class="ftask">Vysvětlete 2 základní typy analýz programů. U každé uveďte příklad alespoň jedné techniky ladění.</div>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Statická analýza</b> zkoumá zdrojový kód <b>bez spuštění</b>. Technika: code review, „rubber duck debugging“, varování překladače (<code>-Wall</code>), statické analyzátory.</li><li><b>Dynamická analýza</b> zkoumá <b>průběh</b> běžícího programu. Technika: krokování v debuggeru, ladicí výpisy (instrumentace), valgrind.</li></ol></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_09_testovani_ladeni.html#procvic">Procvičit v kapitole 9 →</a></div>
+</div>
+<div class="atask" id="zk-2015-16-2-4">
+  <div class="ahead"><span class="anum">Úloha 4</span><b>Příklady datových struktur s deklarací</b><span class="badge">4 b</span><a class="badge src" href="kapitoly/IZP_05_struktury_matice.html">kap. 5 · Struktury a matice</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Čtyři dvojice: homogenní, heterogenní, statická, dynamická. Body za název a za deklaraci, která se dá přeložit.</div>
+  <div class="ftask">Uveďte příklady datových struktur. U každé struktury uveďte deklaraci proměnné pro uvedený typ datové struktury.</div>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Homogenní</b> (prvky stejného typu): pole, <code>int pole[10];</code></li><li><b>Heterogenní</b> (prvky různých typů): záznam, <code>struct miry {int vyska; float vaha;} jana, pavel;</code></li><li><b>Statická</b> (velikost daná při překladu): pole, <code>float teplota[10][12][31];</code></li><li><b>Dynamická</b> (velikost se mění za běhu): lineární seznam, <code>typedef struct item titem; struct item {int data; titem *next;}; titem *head = NULL;</code></li></ol><div class="box past"><div class="lbl">Typická chyba</div>V deklaraci seznamu chybí hvězdička u <code>next</code>. Struktura nemůže obsahovat sama sebe, jen ukazatel na sebe.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_05_struktury_matice.html#procvic">Procvičit v kapitole 5 →</a></div>
+</div>
+<div class="atask" id="zk-2015-16-2-5">
+  <div class="ahead"><span class="anum">Úloha 5</span><b>Výrazy s různými druhy operátorů</b><span class="badge">4 b</span><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Body za čtyři různé druhy. Ternární operátor v C je jen jeden (<code>?:</code>), na ten nezapomeň.</div>
+  <div class="ftask">Uveďte minimálně 4 výrazy, které se budou lišit druhem operátorů (varianta B: čím se liší unární, binární a ternární operátory, ke každému příklad).</div>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Unární a binární:</b> <code>++i * a / b</code> (<code>++</code> má jeden operand, <code>*</code> a <code>/</code> dva).</li><li><b>Ternární:</b> <code>(a &gt; b) ? a : b</code> (tři operandy: podmínka a dvě větve).</li><li><b>Logický:</b> <code>a &amp;&amp; b || c</code></li><li><b>Relační:</b> <code>x &lt; z</code></li><li><b>Varianta B, čím se liší:</b> počtem operandů. Unární 1 (<code>-x</code>, <code>~x</code>, <code>!x</code>, <code>sizeof x</code>), binární 2 (<code>a + b</code>, <code>a == b</code>, <code>a = b</code>), ternární 3 (<code>c ? a : b</code>, výsledek je <code>a</code> nebo <code>b</code> podle <code>c</code>).</li></ol></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#procvic">Procvičit v kapitole 1 →</a></div>
+</div>
+<div class="atask" id="zk-2015-16-2-6">
+  <div class="ahead"><span class="anum">Úloha 6</span><b>Není dělitelné žádným z {3, 5, 7}</b><span class="badge">6 b</span><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Převod věty na logiku. „Žádným“ znamená, že všechny tři zbytky jsou nenulové, tedy <code>&amp;&amp;</code>.</div>
+  <div class="ftask">Napište výraz, který nabývá hodnoty true, když hodnota v proměnné x není dělitelná žádným číslem z množiny {3, 5, 7}. Použijte pouze multiplikativní a logické operátory, žádné příkazy (ani if-else) a žádný ternární operátor.</div><pre class="code"><code><span class="ht">int</span> x;   <span class="hc">// inicializace x</span></code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Dělitelnost</b> testuje zbytek: x je dělitelné 3, když <code>x % 3 == 0</code>.</li><li><b>„Není dělitelné žádným“</b> = není dělitelné 3 <b>a</b> není dělitelné 5 <b>a</b> není dělitelné 7 (de Morgan: ne (A nebo B nebo C)).</li><li><b>Výraz:</b> <code>(x % 3 != 0) &amp;&amp; (x % 5 != 0) &amp;&amp; (x % 7 != 0)</code></li><li><b>Kratší oficiální zápis:</b> <code>(x % 3) &amp;&amp; (x % 5) &amp;&amp; (x % 7)</code>, nenulový zbytek je sám o sobě pravda.</li><li><b>Kontrola:</b> x = 11 → 2, 1, 4 → true. x = 21 → zbytek po 3 je 0 → false.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Použít <code>||</code>: výraz by byl pravdivý pro každé číslo, které není dělitelné aspoň jedním z nich (třeba 21).</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#procvic">Procvičit v kapitole 1 →</a></div>
+</div>
+<div class="atask" id="zk-2015-16-2-7">
+  <div class="ahead"><span class="anum">Úloha 7</span><b>Hlavní diagonála v opačném pořadí, dvě varianty</b><span class="badge">8 b</span><a class="badge src" href="kapitoly/IZP_05_struktury_matice.html">kap. 5 · Struktury a matice</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Dvě různé úpravy téhož. V A se mění cyklus, v B index. Kdo napíše obě stejně, má jednu špatně.</div>
+  <div class="ftask">Upravte následující dvě funkce tak, aby každá zobrazila všechny prvky na hlavní diagonále čtvercové matice řádu n po řádcích v opačném pořadí. Úprava jen na řádcích označených xx.</div><pre class="code"><code><span class="ht">void</span> <span class="hf">printMainDiagRev_A</span>(<span class="ht">int</span> n, <span class="ht">int</span> array[n][n])
+{
+    <span class="hk">for</span> (<span class="ht">int</span> i = <span class="hn">0</span>; i &lt; n; i++)             <span class="hc">// xx</span>
+        <span class="hf">printf</span>(<span class="hs">"%d \n"</span>, array[i][i]);
+}
+<span class="ht">void</span> <span class="hf">printMainDiagRev_B</span>(<span class="ht">int</span> n, <span class="ht">int</span> array[n][n])
+{
+    <span class="hk">for</span> (<span class="ht">int</span> i = <span class="hn">0</span>; i &lt; n; i++)
+        <span class="hf">printf</span>(<span class="hs">"%d \n"</span>, array[i][i]);      <span class="hc">// xx</span>
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">void</span> <span class="hf">printMainDiagRev_A</span>(<span class="ht">int</span> n, <span class="ht">int</span> array[n][n])
+{
+    <span class="hk">for</span> (<span class="ht">int</span> i = n - <span class="hn">1</span>; i &gt;= <span class="hn">0</span>; i--)
+        <span class="hf">printf</span>(<span class="hs">"%d \n"</span>, array[i][i]);
+}
+<span class="ht">void</span> <span class="hf">printMainDiagRev_B</span>(<span class="ht">int</span> n, <span class="ht">int</span> array[n][n])
+{
+    <span class="hk">for</span> (<span class="ht">int</span> i = <span class="hn">0</span>; i &lt; n; i++)
+        <span class="hf">printf</span>(<span class="hs">"%d \n"</span>, array[n - i - <span class="hn">1</span>][n - i - <span class="hn">1</span>]);
+}</code></pre><ol class="kroky"><li><b>A (mění se cyklus):</b> i jde od n − 1 dolů do 0: <code>for (int i = n - 1; i &gt;= 0; i--)</code>. Pozor, s <code>unsigned</code> by <code>i &gt;= 0</code> platilo vždy.</li><li><b>B (mění se index):</b> cyklus zůstává 0 → n − 1, převrácený index je n − 1 − i: <code>array[n - i - 1][n - i - 1]</code>.</li><li><b>Kontrola n = 4:</b> obě vypíšou [3][3], [2][2], [1][1], [0][0]. Ověřeno v gcc.</li></ol></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_05_struktury_matice.html#procvic">Procvičit v kapitole 5 →</a></div>
+</div>
+<div class="atask" id="zk-2015-16-2-8">
+  <div class="ahead"><span class="anum">Úloha 8</span><b>initMatrix: alokace 2D pole se zprávou o chybě</b><span class="badge">10 b</span><a class="badge src" href="kapitoly/IZP_05_struktury_matice.html">kap. 5 · Struktury a matice</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Pole ukazatelů na řádky a pak každý řádek zvlášť. Body za obě alokace, správné sizeof a kontrolu NULL.</div>
+  <div class="ftask">Implementujte funkci initMatrix, která alokuje pole a vrátí inicializovanou hodnotu typu TMatrix.</div><pre class="code"><code><span class="hk">typedef</span> <span class="hk">struct</span> {
+    <span class="ht">int</span> rows, cols;   <span class="hc">// rozměry</span>
+    <span class="ht">int</span> **matrix;     <span class="hc">// 2D pole</span>
+} TMatrix;</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code>TMatrix <span class="hf">initMatrix</span>(<span class="ht">int</span> rows, <span class="ht">int</span> cols, <span class="ht">int</span> *errCode)
+{
+    *errCode = <span class="hn">0</span>;
+    TMatrix m = { .rows = rows, .cols = cols };
+    m.matrix = <span class="hf">malloc</span>(rows * <span class="hk">sizeof</span>(<span class="ht">int</span> *));
+    <span class="hk">if</span> (m.matrix == <span class="hn">NULL</span>) { *errCode = -<span class="hn">1</span>; <span class="hk">return</span> m; }
+    <span class="hk">for</span> (<span class="ht">int</span> r = <span class="hn">0</span>; r &lt; rows; r++)
+    {
+        m.matrix[r] = <span class="hf">malloc</span>(cols * <span class="hk">sizeof</span>(<span class="ht">int</span>));
+        <span class="hk">if</span> (m.matrix[r] == <span class="hn">NULL</span>) { *errCode = r + <span class="hn">1</span>; <span class="hk">return</span> m; }
+    }
+    <span class="hk">return</span> m;
+}</code></pre><ol class="kroky"><li><b>Hlavička:</b> rozměry a ukazatel na chybový kód, vrací se struktura hodnotou: <code>TMatrix initMatrix(int rows, int cols, int *errCode)</code>.</li><li><b>1. alokace:</b> pole <code>rows</code> ukazatelů: <code>malloc(rows * sizeof(int *))</code>. Pozor na <code>int *</code>, ne <code>int</code>.</li><li><b>2. alokace:</b> v cyklu každý řádek <code>malloc(cols * sizeof(int))</code>.</li><li><b>Chyby:</b> po každém malloc test na NULL. Oficiální řešení vrací −1 při selhání pole řádků a r + 1 při selhání řádku r, aby volající věděl, co uvolnit.</li><li><b>Varianta horní trojúhelníková matice</b> (initUpperTriangular): řádek r má délku n − r, tedy <code>malloc((n - r) * sizeof(int))</code>.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Ve studentském přepise je v cyklu <code>r &lt; n</code>, ale n v initMatrix neexistuje. Mez je <code>rows</code>.</div><div class="box postup"><div class="lbl">Na papíře za plné body</div>Na papíře se vyplatí po neúspěšném malloc i uvolnit už alokované řádky (cyklus s free). Oficiální řešení to nechává na volajícím, ale za úklid se body neztrácí.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_05_struktury_matice.html#procvic">Procvičit v kapitole 5 →</a></div>
+</div>
+<div class="atask" id="zk-2015-16-2-9">
+  <div class="ahead"><span class="anum">Úloha 9</span><b>zobrazeni: bity po dvojicích</b><span class="badge">12 b</span><a class="badge src" href="kapitoly/IZP_06_rekurze.html">kap. 6 · Rekurze</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Binární zápis, posuvy a pořadí výpisu: printf je až po rekurzi, takže nejvyšší dvojice jde první. Uvnitř dvojice ale nejdřív nižší bit.</div>
+  <div class="ftask">Co se zobrazí? Uveďte přesný výsledek. Jaký význam má kód v místech A a B?</div><pre class="code"><code><span class="ht">void</span> <span class="hf">zobrazeni</span>(<span class="ht">unsigned</span> <span class="ht">long</span> <span class="ht">long</span> cislo, <span class="ht">unsigned</span> <span class="ht">short</span> arg_bitu)   <span class="hc">// Místo A</span>
+{
+    <span class="hk">if</span> (arg_bitu &gt; <span class="hn">2</span>)
+        <span class="hf">zobrazeni</span>(cislo &gt;&gt; <span class="hn">2</span>, arg_bitu - <span class="hn">2</span>);
+    <span class="hf">printf</span>(<span class="hs">"%llu%llu "</span>, cislo &amp; <span class="hn">1</span>, (cislo &gt;&gt; <span class="hn">1</span>) &amp; <span class="hn">1</span>);
+}
+<span class="ht">int</span> <span class="hf">main</span>(<span class="ht">void</span>)
+{
+    <span class="ht">unsigned</span> <span class="ht">short</span> pom = <span class="hn">121</span>;
+    <span class="hf">zobrazeni</span>(pom, <span class="hk">sizeof</span>(pom) * <span class="hn">4</span>);   <span class="hc">// Místo B</span>
+    <span class="hc">// předpokládejte, že velikost typu short je 2 bajty</span>
+    <span class="hk">return</span> <span class="hn">0</span>;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>121 binárně:</b> 0111 1001. <code>sizeof(pom) * 4</code> = 8, zpracuje se tedy 8 bitů po dvojicích (4 volání: 8, 6, 4, 2).</li><li><b>Hodnoty cislo v jednotlivých voláních:</b> 121, 121 &gt;&gt; 2 = 30, 30 &gt;&gt; 2 = 7, 7 &gt;&gt; 2 = 1. Nejhlubší (1) tiskne první.</li><li><b>Každé volání tiskne bit 0 a pak bit 1:</b> 1 (…01) → „10“, 7 (…11) → „11“, 30 (…10) → „01“, 121 (…01) → „10“.</li><li><b>Zobrazí se: 10 11 01 10</b> (ověřeno v gcc).</li><li><b>A:</b> hlavička funkce zobrazeni, dva formální parametry předávané hodnotou. <b>B:</b> volání funkce zobrazeni se dvěma argumenty.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Psát dvojice „po přečtení“ (01 11 10 01). Uvnitř dvojice se tiskne nejdřív <code>cislo &amp; 1</code>, tedy nižší bit.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_06_rekurze.html#procvic">Procvičit v kapitole 6 →</a></div>
+</div>
+<div class="atask" id="zk-2015-16-2-10">
+  <div class="ahead"><span class="anum">Úloha 10</span><b>Tři základní řídicí struktury</b><span class="badge">6 b</span><a class="badge src" href="kapitoly/IZP_10_algoritmy_moduly.html">kap. 10 · Algoritmy, moduly, numerika</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Tři struktury, ke každé definice, dva příkazy a symbol. Symbol stačí slovně popsat nebo nakreslit.</div>
+  <div class="ftask">Uveďte základní řídicí struktury v programování (3). Každou stručně charakterizujte, uveďte minimálně 2 příkazy, kterými ji lze realizovat, a jeden symbol vývojového diagramu.</div>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Sekvence:</b> příkazy se provedou postupně jeden po druhém. Příkazy: přiřazení, volání funkce. Symbol: obdélník (zpracování), u volání obdélník s dvojitými svislými stranami (předdefinované zpracování).</li><li><b>Selekce (větvení):</b> podle splnění podmínky se příkaz provede, nebo neprovede. Příkazy: <code>if</code>, <code>if-else</code>, <code>switch</code>. Symbol: kosočtverec s podmínkou a větvemi ano/ne.</li><li><b>Iterace (cyklus):</b> podle podmínky se část programu může provést vícekrát. Příkazy: <code>for</code>, <code>while</code>, <code>do-while</code>. Symbol: šestiúhelníky „začátek cyklu“ a „konec cyklu“ (nebo kosočtverec se zpětnou šipkou).</li></ol></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_10_algoritmy_moduly.html#procvic">Procvičit v kapitole 10 →</a></div>
+</div>
+</section>
+<section id="zk-2022-23">
+  <h2 style="font-size:1.35em">Zkouška 2022/23 (leden 2023)</h2>
+  <p class="muted">Podle fotek oficiálního vzorového řešení z výkladu (11. 1. 2023). Poslední termín ve starém formátu.</p>
+  <div class="toc"><a href="#zk-2022-23-1">1</a><a href="#zk-2022-23-2">2</a><a href="#zk-2022-23-3">3</a><a href="#zk-2022-23-4">4</a><a href="#zk-2022-23-5">5</a><a href="#zk-2022-23-6">6</a><a href="#zk-2022-23-7">7</a><a href="#zk-2022-23-8">8</a><a href="#zk-2022-23-9">9</a><a href="#zk-2022-23-10">10</a></div>
+  <div class="atask" id="zk-2022-23-1">
+  <div class="ahead"><span class="anum">Úloha 1</span><b>Syntaxe a sémantika</b><span class="badge">3 b</span><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Čistá definice. Body jsou za dvě klíčová slova: syntaxe = <b>forma</b> (pravidla zápisu), sémantika = <b>význam</b>.</div>
+  <div class="ftask">Vysvětlete pojmy syntaxe a sémantika programovacích jazyků (každý pojem 1–3 věty).</div>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Syntaxe:</b> soubor pravidel, která udávají přípustné konstrukce programu. Popisuje formální strukturu: klíčová slova, identifikátory, čísla a způsob, jak je lze kombinovat. Podle syntaxe se rozhodne, zda text je korektním zápisem programu v daném jazyce.</li><li><b>Sémantika:</b> určuje logický význam jednotlivých konstrukcí jazyka, tedy co se při jejich provedení stane.</li><li><b>Příklad, který rozdíl ukáže:</b> <code>if (a = b)</code> je syntakticky správně (projde překladem), ale sémanticky je to přiřazení, ne porovnání. Syntaktickou chybu najde překladač, sémantickou ne.</li></ol><div class="box postup"><div class="lbl">Na papíře za plné body</div>Dvě věty a jeden příklad. Příklad typu <code>if (a = b)</code> ukáže, že rozdíl chápeš, a stojí jen jeden řádek.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#procvic">Procvičit v kapitole 1 →</a></div>
+</div>
+<div class="atask" id="zk-2022-23-2">
+  <div class="ahead"><span class="anum">Úloha 2</span><b>Neuvedené prvky v inicializaci pole</b><span class="badge">3 b</span><a class="badge src" href="kapitoly/IZP_03_pole.html">kap. 3 · Pole: vkládání, mazání, posuny</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Prvky, které v inicializaci chybí, mají hodnotu 0. Neplatí to pro neinicializované lokální pole.</div>
+  <div class="ftask">Jakou hodnotu bude mít prvek a[4]?</div><pre class="code"><code><span class="ht">int</span> a[<span class="hn">11</span>] = {<span class="hn">7</span>, <span class="hn">6</span>, <span class="hn">4</span>, [<span class="hn">7</span>] = <span class="hn">10</span>, <span class="hn">9</span>, <span class="hn">8</span>, <span class="hn">5</span>};</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li>a[0..2] = 7, 6, 4. Pak skok na <code>[7] = 10</code>, dál a[8] = 9, a[9] = 8, a[10] = 5.</li><li>a[3] až a[6] nejsou uvedeny. Když má pole inicializátor, zbylé prvky se nastaví na 0.</li><li><b>a[4] = 0.</b></li></ol><div class="box past"><div class="lbl">Typická chyba</div>„Nedefinovaná hodnota.“ Tak by to bylo jen u <code>int a[11];</code> bez inicializace.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_03_pole.html#procvic">Procvičit v kapitole 3 →</a></div>
+</div>
+<div class="atask" id="zk-2022-23-3">
+  <div class="ahead"><span class="anum">Úloha 3</span><b>Rekurze bez ukončovací podmínky</b><span class="badge">6 b</span><a class="badge src" href="kapitoly/IZP_06_rekurze.html">kap. 6 · Rekurze</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Rekurze bez ukončovací podmínky a co se stane se zásobníkem.</div>
+  <div class="ftask">Jaký bude důsledek spuštění programu? Stručně zdůvodněte (max 1 věta).</div><pre class="code"><code><span class="hp">#include &lt;stdio.h&gt;</span>
+<span class="ht">void</span> <span class="hf">foo</span>(<span class="ht">int</span> x) {
+    <span class="hf">printf</span>(<span class="hs">"%d\n"</span>, x);
+    <span class="hf">foo</span>(x + <span class="hn">1</span>);
+    <span class="hf">printf</span>(<span class="hs">"%d\n"</span>, x);
+}
+<span class="ht">int</span> <span class="hf">main</span>(<span class="ht">void</span>) {
+    <span class="hf">foo</span>(-<span class="hn">5</span>);
+    <span class="hk">return</span> <span class="hn">0</span>;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Průběh:</b> vypíše −5, −4, −3, … Každé volání hned volá další. Druhý printf se nikdy neprovede, žádné volání neskončí.</li><li><b>Každé volání</b> zabere na zásobníku aktivační záznam (parametr, návratová adresa). Zásobník je omezený (typicky 8 MB).</li><li><b>Odpověď (oficiální):</b> program vypíše posloupnost rostoucích čísel a po určité době se násilně ukončí. Zdůvodnění: zásobník se zaplní aktivačními záznamy nekonečné rekurze (stack overflow, segfault).</li></ol><div class="box past"><div class="lbl">Typická chyba</div>„Program běží donekonečna.“ Neběží, spadne, jakmile dojde zásobník. A přetečení int to není, k tomu se nedojde.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_06_rekurze.html#procvic">Procvičit v kapitole 6 →</a></div>
+</div>
+<div class="atask" id="zk-2022-23-4">
+  <div class="ahead"><span class="anum">Úloha 4</span><b>switch s continue (2022/23)</b><span class="badge">4 b</span><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Počítají se jen case, na které se dojde před i = 5.</div>
+  <div class="ftask">Jaká bude hodnota proměnné sum po provedení kódu?</div><pre class="code"><code><span class="ht">int</span> sum = <span class="hn">3</span>;
+<span class="hk">for</span> (<span class="ht">int</span> i = <span class="hn">0</span>; i &lt; <span class="hn">10</span>; i++) {
+    <span class="hk">switch</span> (i) {
+        <span class="hk">case</span> <span class="hn">1</span>: <span class="hk">case</span> <span class="hn">3</span>: <span class="hk">case</span> <span class="hn">6</span>: <span class="hk">case</span> <span class="hn">7</span>: sum++;
+        <span class="hk">default</span>: <span class="hk">continue</span>;
+        <span class="hk">case</span> <span class="hn">5</span>: <span class="hk">break</span>;
+    }
+    <span class="hk">break</span>;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li>i = 1 → sum = 4, i = 3 → sum = 5, ostatní do 4 jen continue.</li><li>i = 5 → break ze switch, pak break z cyklu. Case 6 a 7 se nikdy neprovedou.</li><li><b>Výsledek: sum = 5.</b></li></ol></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#procvic">Procvičit v kapitole 1 →</a></div>
+</div>
+<div class="atask" id="zk-2022-23-5">
+  <div class="ahead"><span class="anum">Úloha 5</span><b>Hodnoty výrazů s ++ a --</b><span class="badge">4 b</span><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Prefix vs. postfix a priorita <code>/</code> a <code>*</code> zleva doprava. „Nezávislé“ = každý počítáš z původních hodnot.</div>
+  <div class="ftask">Jaké budou hodnoty následujících nezávislých výrazů?</div><pre class="code"><code><span class="ht">int</span> a = <span class="hn">2</span>, b = <span class="hn">2</span>, c = <span class="hn">1</span>, d = <span class="hn">0</span>, e = <span class="hn">5</span>;
+(a++ / ++c * --e)   <span class="hc">// nezávislý výraz 1</span>
+(--b * c++ - e)      <span class="hc">// nezávislý výraz 2</span></code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Výraz 1:</b> <code>a++</code> → 2, <code>++c</code> → 2, <code>--e</code> → 4. Zleva: 2 / 2 = 1, 1 * 4 = <b>4</b>.</li><li><b>Výraz 2:</b> <code>--b</code> → 1, <code>c++</code> → 1, e = 5. 1 * 1 − 5 = <b>−4</b>.</li><li><b>Varianta s e = 4 a „− a“:</b> 2 / 2 * 3 = 3 a 1 * 1 − 2 = <b>−1</b> (ne 1, jak uvádí jeden studentský přepis).</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Počítat <code>2 / (2 * 4)</code> = 0. <code>/</code> a <code>*</code> mají stejnou prioritu a vyhodnocují se zleva.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#procvic">Procvičit v kapitole 1 →</a></div>
+</div>
+<div class="atask" id="zk-2022-23-6">
+  <div class="ahead"><span class="anum">Úloha 6</span><b>Zpracování chybových stavů</b><span class="badge">4 b</span><a class="badge src" href="kapitoly/IZP_09_testovani_ladeni.html">kap. 9 · Testování a ladění</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Oficiální řešení má jen dvě části. Kdo napíše i způsoby (prevence, propagace, terminace), neztratí nic.</div>
+  <div class="ftask">Uveďte a stručně popište, ze kterých částí se skládá zpracování chybových stavů v programech.</div>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>1. Detekce chyby:</b> odhalení vady, selhání nebo neočekávaného stavu (např. <code>malloc</code> vrátil NULL, <code>fopen</code> selhal, vstup není číslo).</li><li><b>2. Zotavení po chybě:</b> obsluha chybového stavu, tedy co program udělá dál (uvolní prostředky, ohlásí chybu na stderr, vrátí chybový kód, zkusí jinou cestu).</li><li><b>Bonus, způsoby zpracování:</b> <i>prevence</i> (program navržený tak, aby chyba nenastala), <i>propagace</i> (chyba se detekuje a předá volajícímu, ten se zotaví), <i>terminace</i> (při chybě okamžité ukončení bez zotavení).</li></ol></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_09_testovani_ladeni.html#procvic">Procvičit v kapitole 9 →</a></div>
+</div>
+<div class="atask" id="zk-2022-23-7">
+  <div class="ahead"><span class="anum">Úloha 7</span><b>Prvky pod vedlejší diagonálou</b><span class="badge">8 b</span><a class="badge src" href="kapitoly/IZP_05_struktury_matice.html">kap. 5 · Struktury a matice</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Pod vedlejší diagonálou: i + j &gt; n − 1. „Minimální počet iterací“ znamená, že cyklus nesmí procházet prvky, které nevypíše (žádné if uvnitř).</div>
+  <p class="muted" style="font-size:14.5px">Výchozí chybný kód se mezi termíny lišil (2014/15, 2015/16 B, 2022/23). Oprava vede vždy na stejné řešení s minimálním počtem iterací.</p><div class="ftask">Upravte funkci tak, aby zobrazila všechny prvky pod vedlejší diagonálou čtvercové matice řádu n (po řádcích v původním pořadí, v obou směrech ve směru rostoucích indexů). Výsledný algoritmus musí vykonat minimální možný počet iterací.</div><pre class="code"><code><span class="ht">void</span> <span class="hf">printUnderSideDiag</span>(<span class="ht">int</span> n, <span class="ht">int</span> array[n][n])
+<span class="hc">// parametr n je řád matice</span>
+{
+    <span class="hk">for</span> (<span class="ht">int</span> i = n - <span class="hn">1</span>; i &gt; n; i++)
+    {
+        <span class="hk">for</span> (<span class="ht">int</span> j = <span class="hn">1</span>; j &gt; n; j++)
+            <span class="hf">printf</span>(<span class="hs">"%d "</span>, array[i][j]);   <span class="hc">// !! tento příkaz neupravujte !!</span>
+        <span class="hf">printf</span>(<span class="hs">"\n"</span>);
+    }
+    <span class="hk">return</span>;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">void</span> <span class="hf">printUnderSideDiag</span>(<span class="ht">int</span> n, <span class="ht">int</span> array[n][n])
+{
+    <span class="hk">for</span> (<span class="ht">int</span> i = <span class="hn">1</span>; i &lt; n; i++)
+    {
+        <span class="hk">for</span> (<span class="ht">int</span> j = n - i; j &lt; n; j++)
+            <span class="hf">printf</span>(<span class="hs">"%d "</span>, array[i][j]);
+        <span class="hf">printf</span>(<span class="hs">"\n"</span>);
+    }
+    <span class="hk">return</span>;
+}</code></pre><ol class="kroky"><li><b>Oblast:</b> i + j &gt; n − 1, tedy j ≥ n − i.</li><li><b>Řádky:</b> v řádku 0 by muselo být j ≥ n, nic tam není. Začni od 1: <code>i = 1; i &lt; n</code>.</li><li><b>Sloupce:</b> od n − i do konce řádku: <code>j = n - i; j &lt; n</code>.</li><li><b>Kontrola n = 4:</b> řádek 1 → [1][3], řádek 2 → [2][2], [2][3], řádek 3 → [3][1..3]. Ověřeno v gcc.</li><li><b>Proč ne if:</b> <code>for j in 0..n-1: if (i + j &gt; n - 1)</code> dává správný výstup, ale n² iterací. Za porušení „minimálního počtu iterací“ se strhávají body.</li></ol></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_05_struktury_matice.html#procvic">Procvičit v kapitole 5 →</a></div>
+</div>
+<div class="atask" id="zk-2022-23-8">
+  <div class="ahead"><span class="anum">Úloha 8</span><b>listFindMax: první položka s maximálním pay</b><span class="badge">12 b</span><a class="badge src" href="kapitoly/IZP_07_seznam.html">kap. 7 · Dynamická paměť a vázaný seznam</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Stejné jako listFindMin. „První nalezenou“ = ostré <code>&gt;</code>.</div>
+  <div class="ftask">Definujte funkci listFindMax, která vrací ukazatel na položku s maximální hodnotou pay. Prázdný seznam → NULL. Při více položkách se shodným maximem vrátí první nalezenou.</div><pre class="code"><code><span class="hk">typedef</span> <span class="hk">struct</span> { <span class="ht">char</span> name[<span class="hn">11</span>]; <span class="ht">char</span> surname[<span class="hn">16</span>]; <span class="ht">int</span> pay; } <span class="ht">tdata</span>;
+<span class="hk">typedef</span> <span class="hk">struct</span> item <span class="ht">titem</span>;
+<span class="hk">struct</span> item { <span class="ht">tdata</span> data; <span class="ht">titem</span> *next; };
+<span class="hk">typedef</span> <span class="hk">struct</span> { <span class="ht">titem</span> *head; <span class="ht">titem</span> *tail; } <span class="ht">tlist</span>;</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">titem</span> *<span class="hf">listFindMax</span>(<span class="ht">tlist</span> *list)
+{
+    <span class="ht">titem</span> *tmp = list-&gt;head;
+    <span class="ht">titem</span> *maxitem = tmp;
+    <span class="hk">while</span> (tmp != <span class="hn">NULL</span>)
+    {
+        <span class="hk">if</span> (tmp-&gt;data.pay &gt; maxitem-&gt;data.pay)
+            maxitem = tmp;
+        tmp = tmp-&gt;next;
+    }
+    <span class="hk">return</span> maxitem;
+}</code></pre><ol class="kroky"><li>Kandidát <code>maxitem = list-&gt;head</code>, při prázdném seznamu se rovnou vrátí NULL.</li><li>Porovnání <code>&gt;</code>: shodná hodnota kandidáta nepřepíše, zůstane první. Kdyby zadání chtělo poslední, napsal bys <code>&gt;=</code>.</li><li><b>Kontrola:</b> seznam pay 7, 7, 5 → vrátí první položku. Ověřeno v gcc.</li></ol></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_07_seznam.html#procvic">Procvičit v kapitole 7 →</a></div>
+</div>
+<div class="atask" id="zk-2022-23-9">
+  <div class="ahead"><span class="anum">Úloha 9</span><b>najdi: první město na dané písmeno</b><span class="badge">7 b</span><a class="badge src" href="kapitoly/IZP_05_struktury_matice.html">kap. 5 · Struktury a matice</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Lineární hledání v poli struktur s návratem ukazatele na prvek.</div>
+  <div class="ftask">Definujte funkci najdi, která v poli mesta o velikosti size vyhledá první město, jehož název začíná na písmeno znak. Funkce vrací NULL, pokud takové město neexistuje.</div><pre class="code"><code><span class="hk">typedef</span> <span class="hk">struct</span> { <span class="ht">char</span> *mesto; <span class="ht">int</span> obyvatel; } Mesto;</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code>Mesto *<span class="hf">najdi</span>(Mesto mesta[], <span class="ht">unsigned</span> <span class="ht">int</span> size, <span class="ht">char</span> znak)
+{
+    <span class="hk">for</span> (<span class="ht">unsigned</span> <span class="ht">int</span> i = <span class="hn">0</span>; i &lt; size; i++)
+    {
+        <span class="hk">if</span> (mesta[i].mesto[<span class="hn">0</span>] == znak)
+            <span class="hk">return</span> &amp;mesta[i];
+    }
+    <span class="hk">return</span> <span class="hn">NULL</span>;
+}</code></pre><ol class="kroky"><li><b>Hlavička:</b> vrací ukazatel na prvek: <code>Mesto *najdi(Mesto mesta[], unsigned int size, char znak)</code>.</li><li><b>První písmeno</b> názvu: <code>mesta[i].mesto[0]</code> (mesta[i] je struktura → tečka, mesto je <code>char *</code> → index).</li><li><b>Návrat:</b> adresa prvku <code>&amp;mesta[i]</code> hned při první shodě. Po cyklu <code>return NULL</code>.</li><li><b>Bonus robustnost:</b> přeskočit prvky s <code>mesta[i].mesto == NULL</code>.</li></ol><div class="box past"><div class="lbl">Typická chyba</div><code>return mesta[i];</code> vrací strukturu, ne ukazatel. A <code>int i</code> proti <code>unsigned size</code> dá varování o porovnání se znaménkem.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_05_struktury_matice.html#procvic">Procvičit v kapitole 5 →</a></div>
+</div>
+<div class="atask" id="zk-2022-23-10">
+  <div class="ahead"><span class="anum">Úloha 10</span><b>Slovní popis typu ukazatel na funkci</b><span class="badge">4 b</span><a class="badge src" href="kapitoly/IZP_04_ukazatele.html">kap. 4 · Ukazatele</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> V tomto termínu <code>typedef double (*Pmohutnost)(double, int);</code>: ukazatel na funkci s parametry double a int, která vrací double.</div>
+  <div class="ftask">Popište slovně tento definovaný typ.</div><pre class="code"><code><span class="hk">typedef</span> <span class="ht">float</span> (*Pcena)(<span class="ht">double</span>, <span class="ht">int</span>);    <span class="hc">/* varianta A, ve variantě B a 22/23 vrací double */</span></code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Čti od jména ven:</b> <code>(*Pcena)</code> = Pcena je ukazatel, <code>(double, int)</code> = na funkci s parametry double a int, <code>float</code> na začátku = funkce vrací float.</li><li><b>Odpověď:</b> Pcena je ukazatel na funkci se dvěma parametry (double a int) předávanými hodnotou, která vrací hodnotu typu float.</li><li><b>Použití:</b> <code>float cena(double z, int n) { … } Pcena p = cena; float x = p(1.5, 3);</code></li></ol><div class="box past"><div class="lbl">Typická chyba</div>„Pcena je funkce vracející ukazatel na float.“ To by bylo <code>float *Pcena(double, int)</code> bez závorek kolem <code>*Pcena</code>.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_04_ukazatele.html#procvic">Procvičit v kapitole 4 →</a></div>
+</div>
+</section>
+<section id="zk-starsi-dalsi">
+  <h2 style="font-size:1.35em">Další úlohy 2013–2024 z přepisů studentů</h2>
+  <p class="muted">Úlohy, které padly v termínech bez dochovaného oficiálního řešení. Zadání jsou z přepisů, řešení jsou nová a ověřená. Kde se přepis mýlí, je to u úlohy napsané.</p>
+  <div class="toc"><a href="#zk-starsi-dalsi-1">1</a><a href="#zk-starsi-dalsi-2">2</a><a href="#zk-starsi-dalsi-3">3</a><a href="#zk-starsi-dalsi-4">4</a><a href="#zk-starsi-dalsi-5">5</a><a href="#zk-starsi-dalsi-6">6</a><a href="#zk-starsi-dalsi-7">7</a><a href="#zk-starsi-dalsi-8">8</a><a href="#zk-starsi-dalsi-9">9</a><a href="#zk-starsi-dalsi-10">10</a><a href="#zk-starsi-dalsi-11">11</a></div>
+  <div class="atask" id="zk-starsi-dalsi-1">
+  <div class="ahead"><span class="anum">Úloha 1</span><b>zobrazeni: binární zápis čísla 542</b><span class="badge">10 b</span><a class="badge src" href="kapitoly/IZP_06_rekurze.html">kap. 6 · Rekurze</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Výpis všech 16 bitů od nejvyššího, včetně úvodních nul.</div>
+  <div class="ftask">Co se zobrazí na standardní výstup? Jaký význam má kód v místech A a B?</div><pre class="code"><code><span class="ht">void</span> <span class="hf">zobrazeni</span>(<span class="ht">unsigned</span> <span class="ht">long</span> <span class="ht">long</span> cislo, <span class="ht">unsigned</span> <span class="ht">short</span> arg_bitu) {
+    <span class="hk">if</span> (arg_bitu &gt; <span class="hn">1</span>)                              <span class="hc">// Místo A</span>
+        <span class="hf">zobrazeni</span>(cislo &gt;&gt; <span class="hn">1</span>, arg_bitu - <span class="hn">1</span>);       <span class="hc">// Místo B</span>
+    <span class="hf">printf</span>(<span class="hs">"%llu"</span>, cislo &amp; <span class="hn">1</span>);
+}
+<span class="ht">int</span> <span class="hf">main</span>(<span class="ht">void</span>) {
+    <span class="ht">unsigned</span> <span class="ht">short</span> pom = <span class="hn">542</span>;
+    <span class="hf">zobrazeni</span>(pom, <span class="hk">sizeof</span>(pom) * <span class="hn">8</span>);   <span class="hc">// short má 2 bajty</span>
+    <span class="hk">return</span> <span class="hn">0</span>;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>542 binárně:</b> 512 + 16 + 8 + 4 + 2 = 10 0001 1110.</li><li><b>arg_bitu = 16</b>, rekurze jde do hloubky 16 a tiskne až cestou zpět, takže nejvyšší bit první. Doplní se nuly na 16 míst.</li><li><b>Zobrazí se: 0000001000011110.</b></li><li><b>A:</b> podmínka ukončení rekurze (zbývá-li jeden bit, už se nevolá). <b>B:</b> rekurzivní volání pro číslo posunuté o bit doprava.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Vynechat úvodní nuly (1000011110). Funkce tiskne přesně arg_bitu číslic.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_06_rekurze.html#procvic">Procvičit v kapitole 6 →</a></div>
+</div>
+<div class="atask" id="zk-starsi-dalsi-2">
+  <div class="ahead"><span class="anum">Úloha 2</span><b>vypocet: celočíselné dělení odečítáním</b><span class="badge">12 b</span><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Prohození přes odčítání a dělení opakovaným odčítáním.</div>
+  <div class="ftask">Jaká je hodnota volání vypocet(10, 42, false) a vypocet(100, 42, false)? Co funkce dělá? (Někdy i: jaký invariant platí v místech A a B?)</div><pre class="code"><code><span class="ht">unsigned</span> <span class="ht">int</span> <span class="hf">vypocet</span>(<span class="ht">unsigned</span> <span class="ht">int</span> a, <span class="ht">unsigned</span> <span class="ht">int</span> b, <span class="ht">bool</span> c) {
+    <span class="hk">if</span> (a &lt; b) { a = b - a; b = b - a; a = b + a; }
+    <span class="ht">unsigned</span> <span class="ht">int</span> x = a, y = <span class="hn">0</span>;
+    <span class="hc">// Místo A</span>
+    <span class="hk">if</span> (b &gt; <span class="hn">0</span>)
+        <span class="hk">while</span> (x &gt;= b) {
+            <span class="hc">// Místo B</span>
+            x = x - b; y = y + <span class="hn">1</span>;
+        }
+    <span class="hk">return</span> c ? x : y;
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>První řádek</b> prohodí a a b, je-li a &lt; b (bez pomocné proměnné). Pak vždy a ≥ b.</li><li><b>Cyklus</b> odečítá b od x a počítá, kolikrát se to povedlo. y je podíl, x zbytek.</li><li><b>vypocet(10, 42, false):</b> po prohození 42 / 10 → <b>4</b>.</li><li><b>vypocet(100, 42, false):</b> 100 / 42 → <b>2</b> (zbytek 16 by vrátilo volání s true). Studentský přepis uvádí 16, to je chyba.</li><li><b>Co dělá:</b> celočíselně dělí větší číslo menším a vrací podíl (c = false), nebo zbytek (c = true).</li><li><b>Invariant A:</b> a ≥ b, x = a, y = 0. <b>Invariant B:</b> b &gt; 0, x ≥ b a a = y · b + x.</li></ol></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#procvic">Procvičit v kapitole 1 →</a></div>
+</div>
+<div class="atask" id="zk-starsi-dalsi-3">
+  <div class="ahead"><span class="anum">Úloha 3</span><b>Vstupní podmínky: S1 a S3 u trojí větve</b><span class="badge">4 b</span><a class="badge src" href="kapitoly/IZP_09_testovani_ladeni.html">kap. 9 · Testování a ladění</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Varianta úlohy ze 2013/14 a 2014/15. Přesné meze jsou celá úloha.</div>
+  <div class="ftask">Za předpokladu 0,5 ≤ x ≤ 10,8 uveďte platné vstupní podmínky pro bloky S1 a S3.</div><pre class="code"><code><span class="ht">float</span> x;
+<span class="hc">// v tomto místě platí: 0.5 &lt;= x &lt;= 10.8</span>
+<span class="hk">if</span> (x &lt; <span class="hn">10.0</span>) {
+    <span class="hc">// S1</span>
+} <span class="hk">else</span> <span class="hk">if</span> (x &lt; <span class="hn">10.5</span>) {
+    <span class="hc">// S2</span>
+} <span class="hk">else</span> {
+    <span class="hc">// S3</span>
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>S1:</b> 0,5 ≤ x &lt; 10,0 (dolní mez se přebírá s ≤ z předpokladu).</li><li><b>S3:</b> neplatí x &lt; 10,0 ani x &lt; 10,5 → x ≥ 10,5, s předpokladem <b>10,5 ≤ x ≤ 10,8</b>.</li><li><b>Varianta 0,3 &lt; x &lt; 10,7 s mezemi 10,0 a 10,1:</b> S1: 0,3 &lt; x &lt; 10,0, S3: 10,1 ≤ x &lt; 10,7.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Studentský přepis má u S1 „0,5 &lt; x“ a u S3 „10,5 &lt; x“. Obojí ztrácí krajní bod: 0,5 je v předpokladu povolené a 10,5 do S3 patří.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_09_testovani_ladeni.html#procvic">Procvičit v kapitole 9 →</a></div>
+</div>
+<div class="atask" id="zk-starsi-dalsi-4">
+  <div class="ahead"><span class="anum">Úloha 4</span><b>Zjednodušení vnořených if</b><span class="badge">2 b</span><a class="badge src" href="kapitoly/IZP_01_zaklady_c_vyrazy.html">kap. 1 · Základy C: typy, výrazy, operátory</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Zapsat, kdy funkce vrací 1, a sloučit větve.</div>
+  <div class="ftask">Co nejvíce zjednodušte funkci tak, aby se provedlo co nejméně operací. Upravená funkce musí vracet totožné logické hodnoty.</div><pre class="code"><code><span class="ht">int</span> <span class="hf">test</span>(<span class="ht">int</span> x, <span class="ht">int</span> y, <span class="ht">int</span> z)
+{
+    <span class="hk">if</span> (x &lt;= <span class="hn">0</span>)
+        <span class="hk">if</span> (y &lt; <span class="hn">0</span>) { <span class="hk">return</span> <span class="hn">1</span>; }
+        <span class="hk">else</span>
+            <span class="hk">if</span> (z &gt;= <span class="hn">0</span>) { <span class="hk">return</span> <span class="hn">1</span>; } <span class="hk">else</span> { <span class="hk">return</span> <span class="hn">0</span>; }
+    <span class="hk">else</span>
+        <span class="hk">if</span> (z &gt;= <span class="hn">0</span>) { <span class="hk">return</span> <span class="hn">1</span>; } <span class="hk">else</span> { <span class="hk">return</span> <span class="hn">0</span>; }
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Kdy vrací 1:</b> (x ≤ 0 a y &lt; 0), nebo (x ≤ 0 a y ≥ 0 a z ≥ 0), nebo (x &gt; 0 a z ≥ 0).</li><li><b>Poslední dvě větve</b> dávají z ≥ 0 nezávisle na x a y (pokud nenastala první).</li><li><b>Výsledek:</b> <code>return (x &lt;= 0 &amp;&amp; y &lt; 0) || z &gt;= 0;</code>. Ověřeno v gcc porovnáním na všech kombinacích −2 až 2.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Studentský tip „x ≤ 0 a y ≠ 0 a z ≥ 0“ je špatně, třeba pro x = 1, z = 0 vrací 0 místo 1.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_01_zaklady_c_vyrazy.html#procvic">Procvičit v kapitole 1 →</a></div>
+</div>
+<div class="atask" id="zk-starsi-dalsi-5">
+  <div class="ahead"><span class="anum">Úloha 5</span><b>sumFamilyPay: součet platů podle příjmení</b><span class="badge">10 b</span><a class="badge src" href="kapitoly/IZP_07_seznam.html">kap. 7 · Dynamická paměť a vázaný seznam</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Průchod seznamem a porovnání řetězců. Studentský přepis řešení nemá, tady je ověřené.</div>
+  <div class="ftask">Definujte funkci sumFamilyPay, která vrací součet platů všech osob se zadaným příjmením surname. Přetečení int neřešte. Můžete využít strcmp.</div><pre class="code"><code><span class="hk">typedef</span> <span class="hk">struct</span> { <span class="ht">char</span> name[<span class="hn">11</span>]; <span class="ht">char</span> surname[<span class="hn">16</span>]; <span class="ht">int</span> pay; } <span class="ht">tdata</span>;
+<span class="hk">typedef</span> <span class="hk">struct</span> item <span class="ht">titem</span>;
+<span class="hk">struct</span> item { <span class="ht">tdata</span> data; <span class="ht">titem</span> *next; };
+<span class="hk">typedef</span> <span class="hk">struct</span> { <span class="ht">titem</span> *head; <span class="ht">titem</span> *tail; } <span class="ht">tlist</span>;
+<span class="ht">int</span> <span class="hf">sumFamilyPay</span>(<span class="hk">const</span> <span class="ht">tlist</span> *list, <span class="ht">char</span> *surname);</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">int</span> <span class="hf">sumFamilyPay</span>(<span class="hk">const</span> <span class="ht">tlist</span> *list, <span class="ht">char</span> *surname)
+{
+    <span class="ht">int</span> sum = <span class="hn">0</span>;
+    <span class="hk">for</span> (<span class="ht">titem</span> *it = list-&gt;head; it != <span class="hn">NULL</span>; it = it-&gt;next)
+        <span class="hk">if</span> (<span class="hf">strcmp</span>(it-&gt;data.surname, surname) == <span class="hn">0</span>)
+            sum += it-&gt;data.pay;
+    <span class="hk">return</span> sum;
+}</code></pre><ol class="kroky"><li>Součet na 0, průchod od head do NULL.</li><li><b>Řetězce se porovnávají strcmp</b>, výsledek 0 znamená shodu. <code>it-&gt;data.surname == surname</code> by porovnalo adresy.</li><li>Při shodě přičti <code>it-&gt;data.pay</code>. Prázdný seznam vrátí 0.</li><li><b>Kontrola:</b> Novák 7, Dvořák 7, Novák 5 → sumFamilyPay(…, "Novak") = 12. Ověřeno v gcc.</li></ol></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_07_seznam.html#procvic">Procvičit v kapitole 7 →</a></div>
+</div>
+<div class="atask" id="zk-starsi-dalsi-6">
+  <div class="ahead"><span class="anum">Úloha 6</span><b>Prvky pod hlavní diagonálou</b><span class="badge">8 b</span><a class="badge src" href="kapitoly/IZP_05_struktury_matice.html">kap. 5 · Struktury a matice</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Pod hlavní diagonálou: j &lt; i. Řádek 0 je prázdný.</div>
+  <div class="ftask">Upravte funkci tak, aby zobrazila prvky pod hlavní diagonálou čtvercové matice řádu n (po řádcích v původním pořadí). Úpravu proveďte s ohledem na maximální efektivitu.</div><pre class="code"><code><span class="ht">void</span> <span class="hf">printUnderDiag</span>(<span class="ht">int</span> n, <span class="ht">int</span> array[n][n]) {
+    <span class="hk">for</span> (<span class="ht">int</span> i = <span class="hn">0</span>; i &lt; n - <span class="hn">1</span>; i++) {
+        <span class="hk">for</span> (<span class="ht">int</span> j = <span class="hn">1</span>; j &lt; i; j++)
+            <span class="hf">printf</span>(<span class="hs">"%d "</span>, array[i][j]);   <span class="hc">// !! tento příkaz neupravujte !!</span>
+        <span class="hf">printf</span>(<span class="hs">"\n"</span>);
+    }
+}</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="ht">void</span> <span class="hf">printUnderDiag</span>(<span class="ht">int</span> n, <span class="ht">int</span> array[n][n]) {
+    <span class="hk">for</span> (<span class="ht">int</span> i = <span class="hn">1</span>; i &lt; n; i++) {
+        <span class="hk">for</span> (<span class="ht">int</span> j = <span class="hn">0</span>; j &lt; i; j++)
+            <span class="hf">printf</span>(<span class="hs">"%d "</span>, array[i][j]);
+        <span class="hf">printf</span>(<span class="hs">"\n"</span>);
+    }
+}</code></pre><ol class="kroky"><li><b>Oblast:</b> j &lt; i.</li><li><b>Řádky</b> od 1 do n − 1 (poslední řádek má nejvíc prvků, nesmí chybět): <code>i = 1; i &lt; n</code>.</li><li><b>Sloupce</b> od 0: <code>j = 0; j &lt; i</code>.</li><li><b>Kontrola n = 4:</b> 1 + 2 + 3 = 6 prvků.</li></ol></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_05_struktury_matice.html#procvic">Procvičit v kapitole 5 →</a></div>
+</div>
+<div class="atask" id="zk-starsi-dalsi-7">
+  <div class="ahead"><span class="anum">Úloha 7</span><b>Pole struktur s vnořenou strukturou a inicializací</b><span class="badge">4 b</span><a class="badge src" href="kapitoly/IZP_05_struktury_matice.html">kap. 5 · Struktury a matice</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Velikosti polí o 1 větší kvůli <code>'\0'</code> a inicializace v definici, ne přiřazením.</div>
+  <div class="ftask">Definujte proměnnou strukturovaného typu pro uložení údajů o 500 studentech: příjmení (max. 15 znaků), místo bydliště (max. 30), ulice (max. 30), číslo popisné, stipendium (celé Kč). Místo, ulici a číslo definujte jako vnořenou strukturu. Inicializujte údaje prvního studenta.</div>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><div class="lbl2">Vzorové řešení</div><pre class="code"><code><span class="hk">typedef</span> <span class="hk">struct</span> {
+    <span class="ht">char</span> misto[<span class="hn">31</span>];
+    <span class="ht">char</span> ulice[<span class="hn">31</span>];
+    <span class="ht">int</span> cislo;
+} Tadresa;
+
+<span class="hk">typedef</span> <span class="hk">struct</span> {
+    <span class="ht">char</span> prijmeni[<span class="hn">16</span>];
+    Tadresa adresa;
+    <span class="ht">int</span> stipendium;
+} Tstudent;
+
+Tstudent studenti[<span class="hn">500</span>] = {
+    { .prijmeni = <span class="hs">"Novak"</span>,
+      .adresa = { .misto = <span class="hs">"Brno"</span>, .ulice = <span class="hs">"Bozetechova"</span>, .cislo = <span class="hn">2</span> },
+      .stipendium = <span class="hn">3000</span> },
+};</code></pre><ol class="kroky"><li><b>Řetězec o max. 15 znacích</b> potřebuje pole 16 (ukončovací nula). Stejně 30 → 31.</li><li><b>Vnořená struktura</b> zvlášť (Tadresa) a v Tstudent jako položka.</li><li><b>Inicializace v definici</b> pomocí určených inicializátorů <code>.prijmeni = …</code>. Ostatní studenti se vynulují.</li><li><b>Proč ne přiřazením:</b> <code>studenti[0].prijmeni = "Novak";</code> nejde přeložit, do pole se nedá přiřadit. Musel by to být <code>strcpy</code>.</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Studentský přepis inicializuje <code>student[0].priezvisko = "novak";</code>: pole nejde přiřadit a navíc chybí deklarace pole 50 prvků.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_05_struktury_matice.html#procvic">Procvičit v kapitole 5 →</a></div>
+</div>
+<div class="atask" id="zk-starsi-dalsi-8">
+  <div class="ahead"><span class="anum">Úloha 8</span><b>Přiřazení pole a strcat</b><span class="badge">2 b</span><a class="badge src" href="kapitoly/IZP_02_funkce_retezce.html">kap. 2 · Funkce, řetězce a znaky</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Chyták: pole se v C nedá přiřadit.</div>
+  <div class="ftask">Co kód vypíše?</div><pre class="code"><code><span class="ht">char</span> tmp1[<span class="hn">20</span>] = <span class="hs">"Jupiter"</span>;
+<span class="ht">char</span> tmp2[<span class="hn">20</span>];
+tmp2 = tmp1;
+<span class="hf">strcat</span>(tmp1, tmp2);   <span class="hc">// spojení řetězců</span>
+<span class="hf">printf</span>(<span class="hs">"%s"</span>, tmp1);</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><code>tmp2 = tmp1;</code> je chyba překladu: jméno pole není l-hodnota, pole nejde přiřadit operátorem <code>=</code>. Program se nepřeloží, nic nevypíše.</li><li><b>Opravená verze</b> <code>strcpy(tmp2, tmp1); strcat(tmp1, tmp2);</code> vypíše <b>JupiterJupiter</b> (14 znaků + nula se do 20 vejde).</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Odpovědět rovnou „JupiterJupiter“ (studentský přepis) bez povšimnutí, že se kód nepřeloží.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_02_funkce_retezce.html#procvic">Procvičit v kapitole 2 →</a></div>
+</div>
+<div class="atask" id="zk-starsi-dalsi-9">
+  <div class="ahead"><span class="anum">Úloha 9</span><b>Kopie vstupu na výstup přes getchar</b><span class="badge">2 b</span><a class="badge src" href="kapitoly/IZP_02_funkce_retezce.html">kap. 2 · Funkce, řetězce a znaky</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Záměr je jasný, ale zápis v zadání není platné C.</div>
+  <div class="ftask">Co vykoná daná konstrukce kódu?</div><pre class="code"><code><span class="hk">while</span> ((<span class="ht">int</span> c = <span class="hf">getchar</span>()) != <span class="hn">EOF</span>) <span class="hf">putchar</span>(c);</code></pre>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Záměr:</b> čte znaky ze standardního vstupu, dokud nepřijde EOF, a každý vypíše. Zkopíruje stdin na stdout.</li><li><b>Pozor na zápis:</b> deklarace <code>int c</code> uvnitř výrazu v C není dovolená, překlad selže. Správně: <code>int c; while ((c = getchar()) != EOF) putchar(c);</code></li><li><b>Proč int:</b> getchar vrací int, aby se EOF (−1) dalo odlišit od všech 256 hodnot znaku.</li></ol></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_02_funkce_retezce.html#procvic">Procvičit v kapitole 2 →</a></div>
+</div>
+<div class="atask" id="zk-starsi-dalsi-10">
+  <div class="ahead"><span class="anum">Úloha 10</span><b>Export a import modulu</b><span class="badge">4 b</span><a class="badge src" href="kapitoly/IZP_10_algoritmy_moduly.html">kap. 10 · Algoritmy, moduly, numerika</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Dvě definice, liší se jedním slovem: poskytuje proti vyžaduje.</div>
+  <div class="ftask">Definujte export a import modulu.</div>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Export:</b> množina funkcí, datových typů a identifikátorů, které modul <b>poskytuje</b> ostatním (v C to, co je v jeho .h).</li><li><b>Import:</b> množina funkcí, datových typů a identifikátorů, které modul <b>vyžaduje</b> od jiných modulů (v C jeho <code>#include</code>).</li></ol></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_10_algoritmy_moduly.html#procvic">Procvičit v kapitole 10 →</a></div>
+</div>
+<div class="atask" id="zk-starsi-dalsi-11">
+  <div class="ahead"><span class="anum">Úloha 11</span><b>Eratosthenovo síto</b><span class="badge">4 b</span><a class="badge src" href="kapitoly/IZP_10_algoritmy_moduly.html">kap. 10 · Algoritmy, moduly, numerika</a></div>
+  <div class="rozbor"><span class="lbl3">Co se testuje</span> Princip vyškrtávání násobků a složitost.</div>
+  <div class="ftask">Popište princip Eratosthenova síta a uveďte nejmenší možnou složitost algoritmu.</div>
+  <details class="asol"><summary>Řešení krok za krokem</summary><div><ol class="kroky"><li><b>Princip:</b> seznam čísel 2…N. Nejmenší nevyškrtnuté číslo je prvočíslo, vyškrtneš všechny jeho násobky. Opakuješ, dokud je prvočíslo ≤ √N. Co zbude, jsou prvočísla.</li><li><b>Proč stačí √N:</b> každé složené číslo ≤ N má dělitele ≤ √N, takže už bylo vyškrtnuto.</li><li><b>Složitost: O(N · log log N)</b>, s pamětí O(N).</li></ol><div class="box past"><div class="lbl">Typická chyba</div>Studentské materiály tu míchají O(N log N). Správně je log log N.</div></div></details>
+  <div class="arow"><a class="try" href="kapitoly/IZP_10_algoritmy_moduly.html#procvic">Procvičit v kapitole 10 →</a></div>
 </div>
 </section>
 </main>

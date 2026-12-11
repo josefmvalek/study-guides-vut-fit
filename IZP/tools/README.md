@@ -5,6 +5,7 @@
 - `src/reseni_NN.js`: postup krok za krokem, typická chyba a „na papíře za plné body“ ke každé úloze kapitoly NN (klíč = id úlohy `fN` nebo `sN`). Zobrazí se pod vzorovým řešením.
 - `vloz_chyby.py`: do kapitol vloží cvičení „Najdi chybu“ a box „Na papíře za plné body“.
 - `src/archiv_data.js` + `archiv.js`: archiv skutečných zkoušek `IZP_archiv.html` (zadání, rozbor, řešení krok za krokem) a odkazy „Ze skutečných zkoušek“ v kapitolách.
+- `src/archiv_starsi.js`: starší zkoušky 2013–2023 (dřívější formát, 10 úloh / 50 b) z fotek oficiálních vzorových řešení a přepisů. Výstupy kódu ověřené v gcc, chyby přepisů opravené a označené.
 
 Po změně jádra, sbírky, postupů nebo archivu spusť z kořene repozitáře:
 
