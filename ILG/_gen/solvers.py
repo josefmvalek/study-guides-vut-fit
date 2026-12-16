@@ -302,7 +302,7 @@ def system(Aug, names=None, check=True):
     hAb = hA + (1 if any(all(x == 0 for x in r[:n]) and r[n] != 0 for r in Rr) else 0)
     if hAb > hA:
         st.append(f"Poslední nenulový řádek je $0=\\text{{nenula}}$: $h(A)={hA}<h(A|b)={hAb}$, soustava <b>nemá řešení</b> (Frobeniova věta).")
-        return R("Gauss na rozšířenou matici; pozor na řádek tvaru $0\\;0\\;0\\mid c$.", st, "Soustava nemá řešení.")
+        return R("Gauss na rozšířenou matici; pozor na řádek tvaru $0\\;0\\;0\\mid c$.", st, "Soustava nemá řešení, $S=\\emptyset$.")
     free = [j for j in range(n) if j not in piv]
     pn = ['t', 's', 'r', 'u']
     pname = {f: pn[i] for i, f in enumerate(free)}
@@ -323,11 +323,11 @@ def system(Aug, names=None, check=True):
         j = piv[i]
         eqs.append(f"${names[j]}={vals[j]}$")
     st.append("Zpětně: " + ", ".join(eqs) + ".")
-    vec = '[' + ',\\ '.join(vals) + ']'
+    vec = '(' + ',\\ '.join(vals) + ')'
     if free:
-        res = f"$[{','.join(names)}]={vec}$, ${','.join(pname[f] for f in free)}\\in\\mathbb R$"
+        res = f"$S=\\{{{vec};\\ {','.join(pname[f] for f in free)}\\in\\mathbb R\\}}$"
     else:
-        res = f"$[{','.join(names)}]={vec}$"
+        res = f"$S=\\{{{vec}\\}}$"
     if check:
         # zkouška pro t=0 (nebo jediné řešení)
         x0 = [Rr[piv.index(j)][n] if j in piv else Fr(0) for j in range(n)]
