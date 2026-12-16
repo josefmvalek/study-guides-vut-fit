@@ -337,9 +337,9 @@ table.t td.l{text-align:left}
     (a) právě jedno řešení, (b) žádné řešení, (c) nekonečně mnoho řešení. Pro $a=1$ řešení zapište.
     <div class="sol">
       <div class="st"><b>Determinant.</b> Sečti všechny řádky do prvního: $|A|=(a+2)\begin{vmatrix}1&1&1\\1&a&1\\1&1&a\end{vmatrix}=(a+2)\begin{vmatrix}1&1&1\\0&a-1&0\\0&0&a-1\end{vmatrix}=(a+2)(a-1)^2$.</div>
-      <div class="st"><b>(a)</b> $|A|\ne0\iff a\ne1\wedge a\ne-2$: právě jedno řešení (Cramer, regulární matice). Ze symetrie $x=y=z=\frac1{a+2}$.</div>
-      <div class="st"><b>$a=-2$:</b> součet všech tří rovnic dá $0=3$, spor. $h(A)=2$, $h(A|b)=3$ → <b>(b) žádné řešení</b> (Frobeniova věta).</div>
-      <div class="st"><b>$a=1$:</b> všechny rovnice jsou $x+y+z=1$, $h(A)=h(A|b)=1<3$ → <b>(c) nekonečně mnoho</b>: $(x,y,z)=(1-s-t,\ s,\ t)$, $s,t\in\mathbb R$.</div>
+      <div class="st"><b>(a)</b> $|A|\ne0\iff a\ne1\wedge a\ne-2$: právě jedno řešení (Cramer, regulární matice). Ze symetrie $x=y=z=\frac1{a+2}$, tedy $S=\left\{\left(\frac1{a+2},\frac1{a+2},\frac1{a+2}\right)\right\}$.</div>
+      <div class="st"><b>$a=-2$:</b> součet všech tří rovnic dá $0=3$, spor. $h(A)=2$, $h(A|b)=3$ → <b>(b) žádné řešení</b>, $S=\emptyset$ (Frobeniova věta).</div>
+      <div class="st"><b>$a=1$:</b> všechny rovnice jsou $x+y+z=1$, $h(A)=h(A|b)=1<3$ → <b>(c) nekonečně mnoho</b>: $S=\{(1-s-t,\ s,\ t);\ s,t\in\mathbb R\}=\{(1,0,0)+s(-1,1,0)+t(-1,0,1);\ s,t\in\mathbb R\}$.</div>
     </div>
     <ul class="rub"><li data-p="3">determinant / eliminace s parametrem, kritické hodnoty $1$, $-2$</li><li data-p="2">(a) $a\in\mathbb R\setminus\{1,-2\}$</li><li data-p="2">(b) $a=-2$ se zdůvodněním hodností</li><li data-p="1">(c) $a=1$</li><li data-p="2">řešení pro $a=1$ se dvěma parametry</li></ul></div>
 
@@ -418,7 +418,7 @@ table.t td.l{text-align:left}
     <div class="sol">
       <div class="st">$\left(\begin{array}{cccc|c}1&2&-1&1&2\\2&4&1&-1&7\\1&2&2&-2&5\end{array}\right)\sim\left(\begin{array}{cccc|c}1&2&-1&1&2\\0&0&3&-3&3\\0&0&3&-3&3\end{array}\right)\sim\left(\begin{array}{cccc|c}1&2&-1&1&2\\0&0&1&-1&1\\0&0&0&0&0\end{array}\right)$</div>
       <div class="st">$h(A)=h(A|b)=2<4$ → nekonečně mnoho řešení, $4-2=2$ parametry ($x_2=s$, $x_4=t$).</div>
-      <div class="st">$x_3=1+t$, $x_1=2-2s+x_3-x_4=3-2s$. <b>Řešení:</b> $(x_1,x_2,x_3,x_4)=(3,0,1,0)+s(-2,1,0,0)+t(0,0,1,1)$, $s,t\in\mathbb R$.</div>
+      <div class="st">$x_3=1+t$, $x_1=2-2s+x_3-x_4=3-2s$. <b>Řešení:</b> $S=\{(3,0,1,0)+s(-2,1,0,0)+t(0,0,1,1);\ s,t\in\mathbb R\}=\{(3-2s,\ s,\ 1+t,\ t);\ s,t\in\mathbb R\}$.</div>
       <div class="st">Zkouška pro $s=t=0$: $3-1=2$ ✓, $6+1=7$ ✓, $3+2=5$ ✓.</div>
     </div>
     <ul class="rub"><li data-p="4">Gaussova eliminace</li><li data-p="2">hodnosti a závěr (Frobeniova věta)</li><li data-p="3">parametrický zápis řešení</li><li data-p="1">zkouška</li></ul></div>
@@ -641,15 +641,15 @@ function solveAug(M){ // M echelon or not; returns {type:'none'|'one'|'inf', tex
     for(let i=0;i<m;i++)if(i!==pr&&!Fz(R[i][col])){const k=R[i][col];R[i]=R[i].map((x,j)=>Fsub(x,Fmul(k,R[pr][j])));}
     piv.push(col);pr++;}
   const hA=pr;const hAb=hA+(R.slice(pr).some(r=>!Fz(r[n]))?1:0);
-  if(hAb>hA)return {type:'none',tex:'\\emptyset',hA,hAb,n};
+  if(hAb>hA)return {type:'none',tex:'S=\\emptyset',hA,hAb,n};
   const free=[];for(let j=0;j<n;j++)if(!piv.includes(j))free.push(j);
   const pname={};free.forEach((j,k)=>pname[j]=PAR[k]);
   const vals=[];
   for(let j=0;j<n;j++){if(free.includes(j)){vals.push(pname[j]);continue;}
     const row=R[piv.indexOf(j)];vals.push(linTex(row[n],free.map(f=>[Fneg(row[f]),pname[f]])));}
-  const vec='\\left['+vals.join(',\\ ')+'\\right]';
-  if(!free.length)return {type:'one',tex:vec,hA,hAb,n,vals};
-  return {type:'inf',tex:'\\left\\{'+vec+';\\ '+free.map(f=>pname[f]).join(',')+'\\in\\mathbb R\\right\\}',hA,hAb,n,free:free.length};
+  const vec='\\left('+vals.join(',\\ ')+'\\right)';
+  if(!free.length)return {type:'one',tex:'S=\\left\\{'+vec+'\\right\\}',hA,hAb,n,vals};
+  return {type:'inf',tex:'S=\\left\\{'+vec+';\\ '+free.map(f=>pname[f]).join(',')+'\\in\\mathbb R\\right\\}',hA,hAb,n,free:free.length};
 }
 function augTex(M,aug=true){const N=M[0].length;const spec=aug?'c'.repeat(N-1)+'|c':'c'.repeat(N);
   return '\\left(\\begin{array}{'+spec+'}'+M.map(r=>r.map(Ftex).join('&')).join('\\\\')+'\\end{array}\\right)';}
@@ -747,9 +747,9 @@ const EG=(function(){
     return {_d:{A0,NB:NB[0],roots,At:[At(-1),At(0),At(1),At(2),At(3)],c:[c0,c1,c2]},topic:'Soustava s parametrem',kap:2,
       q:`Určete všechna $a\\in\\mathbb R$, pro která má soustava $$\\begin{aligned}${[0,1,2].map(eq).join('\\\\')}\\end{aligned}$$ (a) právě jedno řešení, (b) nekonečně mnoho řešení. Pro $a=${ra}$ najděte všechna řešení.`,
       sol:st(`<b>Determinant matice soustavy</b> (rozvoj nebo Sarrus) jako polynom v $a$: $|A|=${polyTex([c0,c1,c2],'a')}=${c2===1?'':c2===-1?'-':c2}${roots.length===1?af(roots[0])+'^2':[r1,r2].sort((x,y)=>(x!==0)-(y!==0)).map(af).join("")}$.`)
-        +st(`Soustava je homogenní, takže má vždy aspoň řešení $o$. <b>(a)</b> $|A|\\ne0\\iff a\\notin\\{${roots.join(',')}\\}$: jen triviální řešení $(0,0,0)$.`)
+        +st(`Soustava je homogenní, takže má vždy aspoň řešení $o$. <b>(a)</b> $|A|\\ne0\\iff a\\notin\\{${roots.join(',')}\\}$: jen triviální řešení, $S=\\{(0,0,0)\\}$.`)
         +st(`<b>(b)</b> $a\\in\\{${roots.join(',')}\\}$: $|A|=0$, $h(A)<3$ → nekonečně mnoho řešení.`)
-        +st(`<b>$a=${ra}$:</b> ${chain(A0.map(r=>[...r,0]))} $h(A)=2$ → jeden parametr: $(x,y,z)=t\\,${vT(NB[0])}$, $t\\in\\mathbb R$. Kontrola dosazením.`),
+        +st(`<b>$a=${ra}$:</b> ${chain(A0.map(r=>[...r,0]))} $h(A)=2$ → jeden parametr: $S=\\{t\\,${vT(NB[0])};\\ t\\in\\mathbb R\\}$. Kontrola dosazením.`),
       rub:[[3,'determinant jako polynom v $a$'],[2,'kritické hodnoty'],[2,'(a) a (b) se zdůvodněním'],[3,`řešení pro $a=${ra}$`]]};}
     return sysGauss();}
 
@@ -767,7 +767,7 @@ const EG=(function(){
     const par=['s','t'];const gen=`${vT(x0)}+${par.map((q,i)=>q+vT(NB[i])).join('+')}`;
     return {_d:{A,b,x0,NB},topic:'Soustava (Gauss)',kap:2,q:`Na množině reálných čísel najděte řešení soustavy $$${sysTex(A,b,XN)}$$`,
       sol:st(`<b>Gaussova eliminace</b> rozšířené matice: ${chain(S)}`)+st(`$h(A)=h(A|b)=2<4$ → soustava má nekonečně mnoho řešení se $4-2=2$ parametry (volné neznámé $${fr.map(j=>XN[j]).join(', ')}$).`)
-        +st(`Zpětný chod: $(x_1,x_2,x_3,x_4)=${gen}$, $s,t\\in\\mathbb R$.`)+st(`Zkouška pro $s=t=0$: dosazení $${vT(x0)}$ splní všechny rovnice ✓.`),
+        +st(`Zpětný chod: $S=\\{${gen};\\ s,t\\in\\mathbb R\\}$.`)+st(`Zkouška pro $s=t=0$: dosazení $${vT(x0)}$ splní všechny rovnice ✓.`),
       rub:[[4,'Gaussova eliminace'],[2,'hodnosti a závěr (Frobeniova věta)'],[3,'parametrický zápis řešení'],[1,'zkouška']]};}
     return sysParam();}
 
